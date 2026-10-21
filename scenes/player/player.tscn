@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bdxjduova28d8"]
+
+[ext_resource type="Script" uid="uid://davqlx4c2v0on" path="res://scenes/player/player.gd" id="1_gmlin"]
+[ext_resource type="Texture2D" uid="uid://cwkkl08airpta" path="res://assets/foxy/fox_hat/foxy_hat_sprite_sheet.png" id="2_dovo2"]
+[ext_resource type="AnimationLibrary" uid="uid://bxn6hb7ky7gfi" path="res://scenes/player/player_anims.tres" id="3_gmlin"]
+[ext_resource type="Script" uid="uid://bytwgpxy1wbb3" path="res://scenes/player/states/idle.gd" id="4_0owmy"]
+[ext_resource type="Script" uid="uid://kx1fr4p8vy0f" path="res://scenes/player/states/run.gd" id="5_qek5x"]
+[ext_resource type="Script" uid="uid://dpcr7kcoh7xdh" path="res://scenes/player/states/jump.gd" id="6_5gtgg"]
+[ext_resource type="Script" uid="uid://cqn00yvsknulb" path="res://scenes/player/states/fall.gd" id="7_h17s1"]
+[ext_resource type="Script" uid="uid://dpd26kcua3hy5" path="res://scenes/player/states/wall_cling.gd" id="8_qek5x"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fe31a"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1928380781]
+script = ExtResource("1_gmlin")
+metadata/_custom_type_script = "uid://clw03abs2j8ss"
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=604982565]
+offset = Vector2(0, 22)
+pixel_size = 0.0625
+billboard = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_dovo2")
+hframes = 4
+vframes = 15
+frame = 16
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=69861185]
+libraries/ = ExtResource("3_gmlin")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=612492034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_fe31a")
+
+[node name="States" type="Node" parent="." unique_id=1365175893]
+
+[node name="Idle" type="Node" parent="States" unique_id=1157163842]
+script = ExtResource("4_0owmy")
+
+[node name="Run" type="Node" parent="States" unique_id=73553803]
+script = ExtResource("5_qek5x")
+
+[node name="Jump" type="Node" parent="States" unique_id=1517680678]
+script = ExtResource("6_5gtgg")
+
+[node name="Fall" type="Node" parent="States" unique_id=887957041]
+script = ExtResource("7_h17s1")
+
+[node name="WallCling" type="Node" parent="States" unique_id=1182081874]
+script = ExtResource("8_qek5x")
