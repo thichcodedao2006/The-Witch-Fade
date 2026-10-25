@@ -4,18 +4,82 @@
 [ext_resource type="Texture2D" uid="uid://cwkkl08airpta" path="res://assets/foxy/fox_hat/foxy_hat_sprite_sheet.png" id="2_dovo2"]
 [ext_resource type="AnimationLibrary" uid="uid://bxn6hb7ky7gfi" path="res://scenes/player/player_anims.tres" id="3_gmlin"]
 [ext_resource type="Script" uid="uid://bytwgpxy1wbb3" path="res://scenes/player/states/idle.gd" id="4_0owmy"]
+[ext_resource type="Script" uid="uid://coy8holsj103m" path="res://scripts/area/hurt_area_3d.gd" id="4_qek5x"]
 [ext_resource type="Script" uid="uid://kx1fr4p8vy0f" path="res://scenes/player/states/run.gd" id="5_qek5x"]
-[ext_resource type="Script" uid="uid://dpcr7kcoh7xdh" path="res://scenes/player/states/jump.gd" id="6_5gtgg"]
+[ext_resource type="Script" uid="uid://nbx8cmf2agbf" path="res://scenes/player/states/dash.gd" id="7_0owmy"]
 [ext_resource type="Script" uid="uid://cqn00yvsknulb" path="res://scenes/player/states/fall.gd" id="7_h17s1"]
-[ext_resource type="Script" uid="uid://dpd26kcua3hy5" path="res://scenes/player/states/wall_cling.gd" id="8_qek5x"]
+[ext_resource type="PackedScene" uid="uid://cc7hr0706m6a5" path="res://scenes/effects/Dash.tscn" id="9_5gtgg"]
+[ext_resource type="Texture2D" uid="uid://cps76bn48es36" path="res://assets/sprites/dust/dust.png" id="10_h17s1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fe31a"]
+height = 1.6713867
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ql73s"]
+radius = 0.60009766
+height = 1.8857422
+
+[sub_resource type="Curve" id="Curve_h17s1"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(1, 1.5000001), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_h17s1"]
+curve = SubResource("Curve_h17s1")
+
+[sub_resource type="Gradient" id="Gradient_je7p5"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_j8300"]
+gradient = SubResource("Gradient_je7p5")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fm80t"]
+lifetime_randomness = 0.7
+angle_min = 306.00003
+angle_max = 360.00003
+gravity = Vector3(0, 0.3, 0)
+damping_min = 1.0
+damping_max = 1.5000001
+scale_min = 0.79999995
+color_ramp = SubResource("GradientTexture1D_j8300")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+anim_speed_curve = SubResource("CurveTexture_h17s1")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sdhfp"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("10_h17s1")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 5
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_gx1jg"]
+material = SubResource("StandardMaterial3D_sdhfp")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h17s1"]
+lifetime_randomness = 0.7
+angle_min = 306.00003
+angle_max = 360.00003
+spread = 50.0
+initial_velocity_min = 1.5
+initial_velocity_max = 2.5
+gravity = Vector3(0, 0.3, 0)
+damping_min = 1.0
+damping_max = 1.5000001
+scale_min = 0.79999995
+color_ramp = SubResource("GradientTexture1D_j8300")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+anim_speed_curve = SubResource("CurveTexture_h17s1")
 
 [node name="Player" type="CharacterBody3D" unique_id=1928380781]
 script = ExtResource("1_gmlin")
 metadata/_custom_type_script = "uid://clw03abs2j8ss"
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=604982565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.82243204)
 offset = Vector2(0, 22)
 pixel_size = 0.0625
 billboard = 1
@@ -31,8 +95,18 @@ frame = 16
 libraries/ = ExtResource("3_gmlin")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=612492034]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83569336, 0)
 shape = SubResource("CapsuleShape3D_fe31a")
+
+[node name="Direction" type="Node3D" parent="." unique_id=921974409]
+
+[node name="HurtArea3D" type="Area3D" parent="Direction" unique_id=1957971638]
+script = ExtResource("4_qek5x")
+metadata/_custom_type_script = "uid://coy8holsj103m"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/HurtArea3D" unique_id=826242385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84909546, 0)
+shape = SubResource("CapsuleShape3D_ql73s")
 
 [node name="States" type="Node" parent="." unique_id=1365175893]
 
@@ -42,11 +116,34 @@ script = ExtResource("4_0owmy")
 [node name="Run" type="Node" parent="States" unique_id=73553803]
 script = ExtResource("5_qek5x")
 
-[node name="Jump" type="Node" parent="States" unique_id=1517680678]
-script = ExtResource("6_5gtgg")
-
-[node name="Fall" type="Node" parent="States" unique_id=887957041]
+[node name="Fall" type="Node" parent="States" unique_id=582166440]
 script = ExtResource("7_h17s1")
 
-[node name="WallCling" type="Node" parent="States" unique_id=1182081874]
-script = ExtResource("8_qek5x")
+[node name="Dash" type="Node" parent="States" unique_id=1979286650]
+script = ExtResource("7_0owmy")
+
+[node name="Dash" parent="." unique_id=259426976 node_paths=PackedStringArray("sprite", "dust_burst", "dust_trail", "body") instance=ExtResource("9_5gtgg")]
+distance = 4.0
+sprite = NodePath("../Sprite3D")
+ghost_color = Color(0.09803922, 0.8, 1, 1)
+dust_burst = NodePath("../DustBurst")
+dust_trail = NodePath("../DustTrail")
+body = NodePath("..")
+
+[node name="DustTrail" type="GPUParticles3D" parent="." unique_id=1204491215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.239, 0.4)
+emitting = false
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.7
+process_material = SubResource("ParticleProcessMaterial_fm80t")
+draw_pass_1 = SubResource("QuadMesh_gx1jg")
+
+[node name="DustBurst" type="GPUParticles3D" parent="." unique_id=40781684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4182947, 0.4)
+emitting = false
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_h17s1")
+draw_pass_1 = SubResource("QuadMesh_gx1jg")

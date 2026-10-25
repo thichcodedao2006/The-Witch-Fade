@@ -4,7 +4,7 @@ func _enter() -> void:
 	obj.change_animation("run")
 
 func _update(delta: float):
-	if control_jump():
+	if control_dash():
 		return
 	if not control_moving():
 		change_state(fsm.states.idle)

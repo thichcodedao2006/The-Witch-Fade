@@ -1,13 +1,17 @@
 class_name BaseCharacter
 extends CharacterBody3D
 
-## Y rotation of the Direction node for each facing.
-## A Node3D looks along -Z, and the topdown camera sits on +Z, so -Z is "up" on screen.
+## Quy ước hướng (giống file 1):
+##  - Mặt trước của nhân vật là local +Z (Vector3.MODEL_FRONT).
+##  - Camera topdown đặt ở phía +Z, nên yaw 0 là "down" (nhìn ra camera), PI là "up".
+##  - Trong editor (View → Front / Numpad 1), đặt mọi node con của Direction
+##    (hitbox, điểm bắn đạn, điểm cầm đồ…) lệch về phía +Z, tức là trước mặt sprite.
+##  - Sprite3D nằm NGOÀI node Direction; việc lật trái/phải do animation _left/_right lo.
 const DIRECTION_YAW: Dictionary = {
-	"up": 0.0,
-	"left": PI / 2,
-	"down": PI,
-	"right": -PI / 2,
+	"up": PI,
+	"left": -PI / 2,
+	"down": 0.0,
+	"right": PI / 2,
 }
 
 ## The opposite facing, used by turn_around().
@@ -32,8 +36,13 @@ var count: int = 0
 var coyote_time: float = 0.2
 var is_sprinting: bool = false
 
+## Tắt khi một state tự điều khiển trục Y (vd. Dash): không cộng trọng lực,
+## nhưng move_and_slide() vẫn chạy bình thường.
+var gravity_enabled: bool = true
+
 @onready var sprite: Sprite3D = $Sprite3D
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
+@onready var direction_node: Node3D = $Direction
 
 var _next_animation = null
 var _next_direction: String = "down"
@@ -41,6 +50,7 @@ var _played_direction: String = ""
 
 func _ready() -> void:
 	_next_direction = direction
+	_apply_direction()
 
 func _physics_process(delta: float) -> void:
 	_check_changed_animation()
@@ -52,11 +62,12 @@ func _physics_process(delta: float) -> void:
 
 
 func _update_movement(delta: float) -> void:
-	# O frame dau tien truoc khi goi move_and_slide 
+	# O frame dau tien truoc khi goi move_and_slide
 	# is_on_fllor van la true nen neu de sau thi se bi reset bien count luon
-	# Cach fix la cho ra sau move_and_slide 
+	# Cach fix la cho ra sau move_and_slide
 	if not is_on_floor():
-		velocity.y -= gravity * delta
+		if gravity_enabled:
+			velocity.y -= gravity * delta
 		if count == 0:
 			coyote_time -= delta
 	move_and_slide()
@@ -69,6 +80,19 @@ static func direction_from_input(input: Vector2) -> String:
 	if absf(input.x) > absf(input.y):
 		return "right" if input.x > 0.0 else "left"
 	return "down" if input.y > 0.0 else "up"
+
+## Hướng từ một vị trí tới vị trí khác: trục XZ nào chênh lệch lớn hơn thì thắng.
+## Cùng quy ước với direction_from_input(): +X là "right", +Z là "down". Bỏ qua trục Y.
+static func direction_to(from: Vector3, to: Vector3) -> String:
+	var delta := to - from
+	if absf(delta.x) > absf(delta.z):
+		return "right" if delta.x > 0.0 else "left"
+	return "down" if delta.z > 0.0 else "up"
+
+## Vector hướng mặt trên mặt phẳng XZ. Mặt trước là local +Z (MODEL_FRONT),
+## xoay quanh trục Y đúng bằng yaw của node Direction.
+func forward() -> Vector3:
+	return Vector3.MODEL_FRONT.rotated(Vector3.UP, DIRECTION_YAW[direction])
 
 func turn_around() -> void:
 	if _next_direction != direction:
@@ -141,7 +165,13 @@ func _check_changed_direction() -> void:
 	if _next_direction != direction:
 		direction = _next_direction
 		_on_changed_direction()
-		
+		_apply_direction()
+
+## Xoay node Direction theo hướng hiện tại.
+func _apply_direction() -> void:
+	if direction_node != null:
+		direction_node.rotation.y = DIRECTION_YAW[direction]
+
 func set_sprinting(value: bool) -> void:
 	is_sprinting = value
 	if anim_player != null:
