@@ -28,11 +28,10 @@ func control_moving() -> bool:
 		obj.stop_horizontal()
 	return false
 
-#Control jumping
-#Return true if jumping
-func control_jump() -> bool:
-	if Input.is_action_just_pressed("jump"):
-		obj.jump()
-		change_state(fsm.states.jump)
+## Control dash
+## Can only dash when cooldown <= 0
+func control_dash() -> bool:
+	if Input.is_action_just_pressed("dash") and obj.dash.can_dash():
+		change_state(fsm.states.dash)
 		return true
 	return false

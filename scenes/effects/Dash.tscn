@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cc7hr0706m6a5"]
+
+[ext_resource type="Script" uid="uid://dxefu08thvym4" path="res://scenes/effects/dash.gd" id="1_oirjn"]
+
+[node name="Dash" type="Node" unique_id=259426976]
+script = ExtResource("1_oirjn")
+
+[node name="Duration" type="Timer" parent="." unique_id=487956024]
+
+[node name="Cooldown" type="Timer" parent="." unique_id=1250523230]
