@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="ZPS Practice 2 - 3D Start"
-run/main_scene="uid://bu8ut4dffvfmr"
+run/main_scene="uid://cf4a635osw1dc"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
