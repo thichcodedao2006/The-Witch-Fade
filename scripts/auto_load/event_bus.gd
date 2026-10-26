@@ -1,7 +1,8 @@
 extends Node
 
 # --- Combat ---
-signal damage_dealt(source: Node, target: Node, amount: float, element: Constants.Element)
+#signal damage_dealt(source: Node, target: Node, amount: float, element: Constants.Element)
+signal damage_dealt(target: Node, result: DamageResult)
 signal status_applied(target: Node, status_id: StringName, stacks: int)
 signal status_removed(target: Node, status_id: StringName)
 signal reaction_triggered(target: Node, reaction_id: StringName, position: Vector3)

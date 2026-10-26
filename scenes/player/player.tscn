@@ -5,11 +5,17 @@
 [ext_resource type="AnimationLibrary" uid="uid://bxn6hb7ky7gfi" path="res://scenes/player/player_anims.tres" id="3_gmlin"]
 [ext_resource type="Script" uid="uid://bytwgpxy1wbb3" path="res://scenes/player/states/idle.gd" id="4_0owmy"]
 [ext_resource type="Script" uid="uid://coy8holsj103m" path="res://scripts/area/hurt_area_3d.gd" id="4_qek5x"]
+[ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="5_je7p5"]
 [ext_resource type="Script" uid="uid://kx1fr4p8vy0f" path="res://scenes/player/states/run.gd" id="5_qek5x"]
+[ext_resource type="Script" uid="uid://gprm48dq260n" path="res://resources/combat/status_data.gd" id="6_myrg7"]
 [ext_resource type="Script" uid="uid://nbx8cmf2agbf" path="res://scenes/player/states/dash.gd" id="7_0owmy"]
 [ext_resource type="Script" uid="uid://cqn00yvsknulb" path="res://scenes/player/states/fall.gd" id="7_h17s1"]
+[ext_resource type="Resource" uid="uid://ctulsf28u5p6q" path="res://resources/combat/status/root.tres" id="7_kvlxm"]
 [ext_resource type="PackedScene" uid="uid://cc7hr0706m6a5" path="res://scenes/effects/Dash.tscn" id="9_5gtgg"]
 [ext_resource type="Texture2D" uid="uid://cps76bn48es36" path="res://assets/sprites/dust/dust.png" id="10_h17s1"]
+[ext_resource type="Script" uid="uid://dfofvtwdlxlpy" path="res://scripts/components/health_component.gd" id="12_ugbui"]
+[ext_resource type="Script" uid="uid://dfsajn5c41g4h" path="res://scripts/components/mana_component.gd" id="13_fcs02"]
+[ext_resource type="Script" uid="uid://xe60xdto00vl" path="res://scripts/components/stats_component.gd" id="14_myrg7"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fe31a"]
 height = 1.6713867
@@ -17,6 +23,8 @@ height = 1.6713867
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ql73s"]
 radius = 0.60009766
 height = 1.8857422
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ql73s"]
 
 [sub_resource type="Curve" id="Curve_h17s1"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -102,11 +110,38 @@ shape = SubResource("CapsuleShape3D_fe31a")
 
 [node name="HurtArea3D" type="Area3D" parent="Direction" unique_id=1957971638]
 script = ExtResource("4_qek5x")
+element = 4
 metadata/_custom_type_script = "uid://coy8holsj103m"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/HurtArea3D" unique_id=826242385]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84909546, 0)
 shape = SubResource("CapsuleShape3D_ql73s")
+
+[node name="HitAreaHoa" type="Area3D" parent="Direction" unique_id=395637743]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("5_je7p5")
+element = 4
+auto_hit_on_enter = false
+metadata/_custom_type_script = "uid://bvv36o7f0oebf"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/HitAreaHoa" unique_id=403806677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.796067, 0.97273827)
+shape = SubResource("BoxShape3D_ql73s")
+
+[node name="HitAreaMoc" type="Area3D" parent="Direction" unique_id=174581262]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("5_je7p5")
+power = 40.0
+element = 2
+statuses_on_hit = Array[ExtResource("6_myrg7")]([ExtResource("7_kvlxm")])
+auto_hit_on_enter = false
+metadata/_custom_type_script = "uid://bvv36o7f0oebf"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/HitAreaMoc" unique_id=186604770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.796067, 0.97273827)
+shape = SubResource("BoxShape3D_ql73s")
 
 [node name="States" type="Node" parent="." unique_id=1365175893]
 
@@ -147,3 +182,15 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_h17s1")
 draw_pass_1 = SubResource("QuadMesh_gx1jg")
+
+[node name="HealthComponent" type="Node3D" parent="." unique_id=381889848]
+script = ExtResource("12_ugbui")
+metadata/_custom_type_script = "uid://dfofvtwdlxlpy"
+
+[node name="ManaComponent" type="Node3D" parent="." unique_id=1526988163]
+script = ExtResource("13_fcs02")
+metadata/_custom_type_script = "uid://dfsajn5c41g4h"
+
+[node name="StatsComponent" type="Node3D" parent="." unique_id=1331576187]
+script = ExtResource("14_myrg7")
+metadata/_custom_type_script = "uid://xe60xdto00vl"

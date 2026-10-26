@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c2jqei2lg5n7r"]
+
+[ext_resource type="PackedScene" uid="uid://bu8ut4dffvfmr" path="res://levels/level1/stage_1.tscn" id="1_rmgc5"]
+[ext_resource type="PackedScene" uid="uid://cgknjoairb1hu" path="res://scenes/debug/dummy/training_dummy.tscn" id="2_1t6ge"]
+[ext_resource type="Script" uid="uid://bevqgmbsau7b7" path="res://scenes/debug/test_area/test_area.gd" id="2_asl1r"]
+
+[node name="Stage" unique_id=1819913609 instance=ExtResource("1_rmgc5")]
+script = ExtResource("2_asl1r")
+
+[node name="TrainingDummy" parent="." index="7" unique_id=1872267396 instance=ExtResource("2_1t6ge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.976555, 1.8913174, 25.043917)
+
+[node name="HurtArea3D" parent="TrainingDummy/Direction" parent_id_path=PackedInt32Array(1872267396, 726134717) index="0" unique_id=1347259306]
+element = 1
+
+[node name="TrainingDummy2" parent="." index="8" unique_id=1432053245 instance=ExtResource("2_1t6ge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.901638, 1.721273, 19.549198)
+
+[node name="TrainingDummy3" parent="." index="9" unique_id=1968354901 instance=ExtResource("2_1t6ge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.28104, 1.8480549, 13.340885)
+
+[editable path="TrainingDummy"]

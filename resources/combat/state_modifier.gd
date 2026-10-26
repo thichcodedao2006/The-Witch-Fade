@@ -9,7 +9,7 @@ extends Resource
 ## Các modifier cùng nhóm không cộng dồn: chỉ cái mạnh nhất có tác dụng.
 ## Ví dụ mọi hiệu ứng Làm chậm dùng chung nhóm "slow".
 @export var stack_group: StringName = &""
-
+	
 # Gán lúc chạy, không lưu trong file
 var source: StringName = &""
 var time_left: float = 0.0

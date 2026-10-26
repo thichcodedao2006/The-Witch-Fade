@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ReactionData" format=3 uid="uid://7o3t67jn2flh"]
+
+[ext_resource type="Script" uid="uid://bo1p8tmmcm0tt" path="res://resources/combat/reaction_data.gd" id="1_y3l1n"]
+
+[resource]
+script = ExtResource("1_y3l1n")
+id = &"fire_burn"
+display_name = "Fire Burn"
+primer_tags = Array[StringName]([&"root", &"thorn", &"leech"])
+bonus_stack_tag = &"thorn"
+bonus_power_per_stack = 25.0
+metadata/_custom_type_script = "uid://bo1p8tmmcm0tt"
