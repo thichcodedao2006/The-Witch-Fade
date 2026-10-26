@@ -1,31 +1,14 @@
-extends Node
 class_name Constants
+extends RefCounted
 
-# 5 hệ
-enum Element {
-	NONE,
-	KIM,
-	MOC,
-	THUY,
-	HOA,
-	THO
-}
+enum Element { NONE, KIM, MOC, THUY, HOA, THO }
 
-# Phân loại kĩ năng
-enum SkillCategory {
-	ACTIVE,
-	PASSIVE,
-	ULTIMATE,
-	BUFF,
-	DEBUFF,
-	UTILITY
-}
+enum SkillCategory { BASIC, ATTACK, CONTROL, TRAP_ZONE, SUPPORT_MOBILITY, ULTIMATE }
 
-# Độ hiếm
-enum Rarity {
-	COMMON,
-	UNCOMMON,
-	RARE,
-	EPIC,
-	LEGENDARY
-}
+enum Rarity { COMMON, RARE, EPIC, LEGENDARY }
+
+enum StackRule { ADD_STACK, REFRESH, KEEP_HIGHEST }
+
+enum BossRule { NORMAL, IMMUNE, CONVERT_TO_SLOW, HALF_EFFECT }
+
+enum GameState { PLAYING, PAUSED, DIALOGUE, MENU, LOADING }
