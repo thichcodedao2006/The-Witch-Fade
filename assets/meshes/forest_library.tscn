@@ -1467,7 +1467,7 @@ mesh = SubResource("ArrayMesh_oo5pt")
 shape = SubResource("ConcavePolygonShape3D_k3odm")
 
 [node name="floor_path_2" type="MeshInstance3D" parent="." unique_id=167007792]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 0)
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 18, 0, 0)
 mesh = SubResource("ArrayMesh_2yhec")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="floor_path_2" unique_id=1430084868]
