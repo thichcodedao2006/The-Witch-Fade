@@ -4,8 +4,8 @@ func _enter() -> void:
 	obj.change_animation("idle")
 
 func _update(_delta: float) -> void:
-	#Control jump
-	control_jump()
+	if control_dash():
+		return
 	#Control moving
 	control_moving()
 	#If not on floor change to fall

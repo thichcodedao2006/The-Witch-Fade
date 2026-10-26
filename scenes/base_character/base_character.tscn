@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dngyqkgstbth3"]
+
+[ext_resource type="Script" uid="uid://clw03abs2j8ss" path="res://scenes/base_character/base_character.gd" id="1_base"]
+[ext_resource type="Script" uid="uid://dfofvtwdlxlpy" path="res://scripts/components/health_component.gd" id="2_vwxew"]
+[ext_resource type="Script" uid="uid://dfsajn5c41g4h" path="res://scripts/components/mana_component.gd" id="3_7u52t"]
+[ext_resource type="Script" uid="uid://xe60xdto00vl" path="res://scripts/components/stats_component.gd" id="4_7u52t"]
+
+[node name="BaseCharacter" type="CharacterBody3D" unique_id=1872267396]
+script = ExtResource("1_base")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=262395879]
+pixel_size = 0.0625
+billboard = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1108838924]
+
+[node name="Direction" type="Node3D" parent="." unique_id=726134717]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=742771680]
+
+[node name="States" type="Node" parent="." unique_id=494264847]
+
+[node name="HealthComponent" type="Node3D" parent="." unique_id=551622738]
+script = ExtResource("2_vwxew")
+
+[node name="ManaComponent" type="Node3D" parent="." unique_id=581477379]
+script = ExtResource("3_7u52t")
+
+[node name="StatsComponent" type="Node3D" parent="." unique_id=29283393]
+script = ExtResource("4_7u52t")

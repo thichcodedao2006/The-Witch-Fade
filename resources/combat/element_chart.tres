@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ElementChart" format=3 uid="uid://cqxvr07e5trb4"]
+
+[ext_resource type="Script" uid="uid://vi6febxod34i" path="res://resources/combat/element_chart.gd" id="1_2bijv"]
+
+[resource]
+script = ExtResource("1_2bijv")
+metadata/_custom_type_script = "uid://vi6febxod34i"
