@@ -74,7 +74,7 @@ anim_speed_min = 1.0
 anim_speed_max = 1.0
 anim_speed_curve = SubResource("CurveTexture_h17s1")
 
-[node name="Player" type="CharacterBody3D" unique_id=1928380781]
+[node name="Player" type="CharacterBody3D" unique_id=1928380781 groups=["player"]]
 script = ExtResource("1_gmlin")
 metadata/_custom_type_script = "uid://clw03abs2j8ss"
 
