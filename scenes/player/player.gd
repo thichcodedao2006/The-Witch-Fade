@@ -15,3 +15,7 @@ func get_dash_direction() -> Vector3:
 	if input.length() > 0.1:
 		return Vector3(input.x, 0.0, input.y).normalized()
 	return forward()
+	
+func _on_died() -> void:
+	if fsm.states.has("dead"):
+		fsm.change_state(fsm.states.dead)

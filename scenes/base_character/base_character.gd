@@ -22,7 +22,8 @@ const OPPOSITE_DIRECTION: Dictionary = {
 	"right": "left",
 }
 
-@export var movement_speed: float = 6.0
+const FALLBACK_MOVE_SPEED: float = 6.0
+
 @export var gravity: float = 24.0
 @export var direction: String = "down"
 @export var sprint_multiplier: float = 1.6
@@ -43,6 +44,9 @@ var gravity_enabled: bool = true
 @onready var sprite: Sprite3D = $Sprite3D
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
 @onready var direction_node: Node3D = $Direction
+@onready var stats: StatsComponent = get_node_or_null("StatsComponent")
+@onready var health: HealthComponent = get_node_or_null("HealthComponent")
+@onready var mana: ManaComponent = get_node_or_null("ManaComponent")
 
 var _next_animation = null
 var _next_direction: String = "down"
@@ -51,6 +55,29 @@ var _played_direction: String = ""
 func _ready() -> void:
 	_next_direction = direction
 	_apply_direction()
+	if health:
+		health.died.connect(_on_died)
+	if stats:
+		_sync_from_stats()
+		stats.stat_changed.connect(_on_stat_changed)
+
+func _sync_from_stats() -> void:
+	if health:
+		health.max_health = stats.get_value(Constants.Stat.MAX_HEALTH)
+		health.reset()
+	if mana:
+		mana.max_mana = stats.get_value(Constants.Stat.MAX_MANA)
+		mana.regen_per_second = stats.get_value(Constants.Stat.MANA_REGEN)
+		mana.restore(mana.max_mana)
+	
+func _on_stat_changed(stat: Constants.Stat, value: float) -> void:
+	match stat:
+		Constants.Stat.MAX_HEALTH:
+			if health: health.max_health = value
+		Constants.Stat.MAX_MANA:
+			if mana: mana.max_mana = value
+		Constants.Stat.MANA_REGEN:
+			if mana: mana.regen_per_second = value
 
 func _physics_process(delta: float) -> void:
 	_check_changed_animation()
@@ -173,12 +200,31 @@ func _apply_direction() -> void:
 		direction_node.rotation.y = DIRECTION_YAW[direction]
 
 func set_sprinting(value: bool) -> void:
+	if value == is_sprinting:
+		return                                # control_moving() gọi hàm này mỗi frame
 	is_sprinting = value
+	if stats:
+		if value:
+			stats.add_modifier(Constants.Stat.MOVE_SPEED, Constants.ModifierOp.MULTIPLY,
+				sprint_multiplier, &"move:sprint")
+		else:
+			stats.remove_by_source(&"move:sprint")
 	if anim_player != null:
 		anim_player.speed_scale = sprint_anim_scale if value else 1.0
 
 func get_move_speed() -> float:
-	return movement_speed * (sprint_multiplier if is_sprinting else 1.0)
+	if stats:
+		return stats.get_value(Constants.Stat.MOVE_SPEED)   # đã gồm sprint và mọi buff/debuff
+	# Trường hợp không có StatComponent thì xài tốc độ mặc định
+	return FALLBACK_MOVE_SPEED * (sprint_multiplier if is_sprinting else 1.0)
 
 func _on_changed_direction() -> void:
 	pass
+	
+## Lớp con ghi đè để xử lý khi chết.
+func _on_died() -> void:
+	pass
+
+func take_damage(amount: float, source: Node = null) -> void:
+	if health:
+		health.take_damage(amount, source)
