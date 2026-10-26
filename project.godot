@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="ZPS Practice 2 - 3D Start"
-run/main_scene="uid://bu8ut4dffvfmr"
+run/main_scene="uid://c2jqei2lg5n7r"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -25,6 +25,7 @@ EventBus="*uid://b212t3oqw363r"
 WorldState="*uid://cl1ih5ecj8k8f"
 GameManager="*uid://l7v8osijjw2a"
 SaveManager="*uid://e43fcqftq7i6"
+DamageNumberSpawner="*uid://bhlmgt6puw1lu"
 
 [display]
 
@@ -38,6 +39,7 @@ window/stretch/aspect="expand"
 [global_group]
 
 player=""
+enemy=""
 
 [importer_defaults]
 

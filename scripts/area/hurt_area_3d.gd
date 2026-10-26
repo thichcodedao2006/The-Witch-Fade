@@ -1,11 +1,42 @@
-extends Area3D
 class_name HurtArea3D
+extends Area3D
 
-## The area that RECEIVES damage. It doesn't handle anything itself — it just reports up to the
-## character that owns it, since how much health is lost and which state to switch to is the
-## character's own business.
+signal hit_received(result: DamageResult, dealt: float)
 
-signal hurt(direction: Vector3, damage: float)
+@export var element: Constants.Element = Constants.Element.NONE
+@export var damage_multiplier := 1.0
 
-func take_damage(direction: Vector3, damage: float) -> void:
-	hurt.emit(direction, damage)
+var health: HealthComponent
+var stats: StatsComponent
+var status: StatusComponent
+
+func _ready() -> void:
+	if owner == null:
+		push_warning("%s: không có owner" % name)
+		return
+	health = owner.get_node_or_null("HealthComponent") as HealthComponent
+	stats = owner.get_node_or_null("StatsComponent") as StatsComponent
+	status = owner.get_node_or_null("StatusComponent") as StatusComponent
+	if health == null:
+		push_warning("%s: không tìm thấy HealthComponent trên %s" % [name, owner.name])
+
+func receive_hit(packet: DamagePacket) -> void:
+	if health == null or health.is_dead:
+		return
+	var result := DamageCalculator.calculate(packet, stats, element, damage_multiplier)
+	var dealt := health.take_damage(result.amount, packet.source)
+	hit_received.emit(result, dealt)
+	EventBus.damage_dealt.emit(owner, result)
+
+	if not packet.is_reaction:
+		ReactionResolver.try_trigger(packet, self, status)   # 1. kích nổ hiệu ứng ĐANG CÓ
+		_apply_statuses(packet)                              # 2. rồi mới áp hiệu ứng của đòn này
+
+func _apply_statuses(packet: DamagePacket) -> void:
+	if status == null:
+		return
+	for s: StatusData in packet.apply_statuses:
+		var mult := 1.0
+		if s.is_control:
+			mult = DamageCalculator.CHART.get_control_multiplier(packet.element, element)
+		status.apply(s, packet.source, 1, mult)

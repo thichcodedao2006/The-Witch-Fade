@@ -1,38 +1,75 @@
-extends Area3D
+# res://combat/hit_area_3d.gd
 class_name HitArea3D
+extends Area3D
 
-## The area that DEALS damage. A one-way relationship: Hit looks for Hurt, Hurt never looks for Hit.
-## Who can hit whom is decided by the collision mask — see the layer table in part 3 of the lesson
-## document.
+## Vùng GÂY sát thương. Quan hệ một chiều: Hit tìm Hurt, Hurt không bao giờ tìm Hit.
+## Ai đánh được ai do collision mask quyết định.
 
-## Damage dealt per hit.
-@export var damage: int = 1
-
-## Emitted AFTER damage has been dealt, so outside code can do more with it (a bullet uses it
-## to destroy itself).
+## Phát SAU KHI đã gây sát thương, để code bên ngoài xử lý tiếp
+## (vd. viên đạn tự hủy sau khi trúng).
 signal hitted(area: Area3D)
 
-func _init() -> void:
-	area_entered.connect(_on_area_entered)
+@export_group("Đòn đánh")
+@export var power: float = 32.0
+@export var element: Constants.Element = Constants.Element.NONE
+@export var tags: Array[StringName] = []
+@export var knockback_force: float = 0.0
+@export var statuses_on_hit: Array[StatusData] = []
 
-## Deals damage to a HurtArea3D.
-##
-## The push direction is computed from the hit area's center to the hurt area's center, then
-## FLATTENED ONTO THE XZ PLANE. A topdown hit never launches the character into the air; if it
-## should bounce up, the Hurt state sets velocity.y itself.
-func hit(hurt_area: Node) -> void:
-	if not hurt_area.has_method("take_damage"):
-		return
-	var hit_dir: Vector3 = hurt_area.global_position - global_position
-	hit_dir.y = 0.0
-	# If the two centers coincide (an enemy standing right on top of the fox), normalized() returns
-	# a zero vector and the character doesn't get pushed anywhere. In that case, fall back to the
-	# hit area's own facing direction: its local +Z, the front (Vector3.MODEL_FRONT).
-	if hit_dir.length_squared() < 0.0001:
-		hit_dir = global_transform.basis.z
-		hit_dir.y = 0.0
-	hurt_area.take_damage(hit_dir.normalized(), damage)
+@export_group("Cách kích hoạt")
+## true: tự gây đòn khi có HurtArea đi vào vùng (đạn, thân quái).
+## false: chỉ gây đòn khi gọi hit_once() (đòn bấm phím).
+@export var auto_hit_on_enter := true
+
+func _ready() -> void:
+	monitoring = true
+	monitorable = false
+	if auto_hit_on_enter:
+		area_entered.connect(_on_area_entered)
+
+## Gây đòn lên mọi HurtArea đang nằm trong vùng ngay lúc gọi.
+## Trả về số mục tiêu bị trúng.
+func hit_once() -> int:
+	var count := 0
+	for area in get_overlapping_areas():
+		if hit(area):
+			count += 1
+	return count
+
+## Gây đòn lên một vùng cụ thể. Trả về true nếu thật sự trúng.
+func hit(hurt_area: Area3D) -> bool:
+	if hurt_area.owner == owner:
+		return false                         # không tự đánh vào chính mình
+	if not hurt_area.has_method("receive_hit"):
+		return false
+
+	hurt_area.receive_hit(_build_packet(hurt_area))
+	hitted.emit(hurt_area)
+	return true
 
 func _on_area_entered(area: Area3D) -> void:
 	hit(area)
-	hitted.emit(area)
+
+func _build_packet(hurt_area: Area3D) -> DamagePacket:
+	var p := DamagePacket.new()
+	p.source = owner
+	p.power = power
+	p.element = element
+	p.tags = tags.duplicate()
+	p.hit_position = hurt_area.global_position
+	p.knockback = _get_hit_direction(hurt_area) * knockback_force
+	p.apply_statuses = statuses_on_hit.duplicate()
+	return p
+
+## Hướng đẩy lùi: từ tâm vùng đánh tới tâm vùng nhận, ÉP PHẲNG lên mặt XZ.
+## Đòn topdown không bao giờ hất nhân vật lên trời; nếu cần bật lên,
+## state bị đánh tự đặt velocity.y.
+func _get_hit_direction(hurt_area: Area3D) -> Vector3:
+	var dir: Vector3 = hurt_area.global_position - global_position
+	dir.y = 0.0
+	# Hai tâm trùng nhau (quái đứng chồng lên nhân vật): normalized() sẽ ra vector 0.
+	# Khi đó lấy hướng mặt của chính vùng đánh: local +Z (Vector3.MODEL_FRONT).
+	if dir.length_squared() < 0.0001:
+		dir = global_transform.basis.z
+		dir.y = 0.0
+	return dir.normalized()

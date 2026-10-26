@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cgknjoairb1hu"]
+
+[ext_resource type="PackedScene" uid="uid://dngyqkgstbth3" path="res://scenes/base_character/base_character.tscn" id="1_qhbh1"]
+[ext_resource type="Script" uid="uid://c4virr771lwkf" path="res://scenes/debug/dummy/traning_dummy.gd" id="2_2j8dr"]
+[ext_resource type="Texture2D" uid="uid://bvdrbdh4mwiei" path="res://icon.svg" id="2_r5y2y"]
+[ext_resource type="Script" uid="uid://coy8holsj103m" path="res://scripts/area/hurt_area_3d.gd" id="2_wr7a5"]
+[ext_resource type="Script" uid="uid://b2i0i2q3divly" path="res://scripts/components/status_component.gd" id="4_rhbdb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ql73s"]
+size = Vector3(1.3881044, 1.2804489, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r5y2y"]
+size = Vector3(1.1403198, 1.0228577, 1)
+
+[node name="TrainingDummy" unique_id=1872267396 instance=ExtResource("1_qhbh1")]
+script = ExtResource("2_2j8dr")
+auto_reset_time = 3.0
+
+[node name="Sprite3D" parent="." index="0" unique_id=262395879]
+pixel_size = 0.01
+texture = ExtResource("2_r5y2y")
+
+[node name="HurtArea3D" type="Area3D" parent="Direction" parent_id_path=PackedInt32Array(726134717) index="0" unique_id=1347259306]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_wr7a5")
+metadata/_custom_type_script = "uid://coy8holsj103m"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/HurtArea3D" index="0" unique_id=218446674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016993046, 0.05791855, 0)
+shape = SubResource("BoxShape3D_ql73s")
+
+[node name="CollisionShape3D" parent="." index="3" unique_id=742771680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00491333, 0.002456665, 0)
+shape = SubResource("BoxShape3D_r5y2y")
+
+[node name="StatsComponent" parent="." index="7" unique_id=29283393]
+base_max_health = 180.0
+
+[node name="StatusComponent" type="Node3D" parent="." index="8" unique_id=1597133734]
+script = ExtResource("4_rhbdb")
+
+[node name="Label3D" type="Label3D" parent="." index="9" unique_id=1920492486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8661165, 0)
+font_size = 150

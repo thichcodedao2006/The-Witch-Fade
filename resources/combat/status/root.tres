@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://ctulsf28u5p6q"]
+
+[ext_resource type="Script" uid="uid://gprm48dq260n" path="res://resources/combat/status_data.gd" id="1_lffn8"]
+
+[resource]
+script = ExtResource("1_lffn8")
+id = &"root"
+display_name = "Root"
+duration = 3.0
+tags = Array[StringName]([&"root"])
+is_control = true
+metadata/_custom_type_script = "uid://gprm48dq260n"
