@@ -8,6 +8,12 @@ func _ready() -> void:
 	fsm = FSM.new(self, $States, $States/Idle, true)
 	super._ready()
 
+func can_use_skills() -> bool:
+	return super.can_use_skills() and not _is_dashing()
+
+func _is_dashing() -> bool:
+	return fsm != null and fsm.current_state != null and fsm.current_state == fsm.states.get("dash")
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:

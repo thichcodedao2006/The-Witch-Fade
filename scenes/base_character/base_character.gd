@@ -47,10 +47,12 @@ var gravity_enabled: bool = true
 @onready var stats: StatsComponent = get_node_or_null("StatsComponent")
 @onready var health: HealthComponent = get_node_or_null("HealthComponent")
 @onready var mana: ManaComponent = get_node_or_null("ManaComponent")
+@onready var status: StatusComponent = get_node_or_null("StatusComponent")
 
 var _next_animation = null
 var _next_direction: String = "down"
 var _played_direction: String = ""
+var _move_lock_time: float = 0.0
 
 func _ready() -> void:
 	_next_direction = direction
@@ -92,6 +94,11 @@ func _update_movement(delta: float) -> void:
 	# O frame dau tien truoc khi goi move_and_slide
 	# is_on_fllor van la true nen neu de sau thi se bi reset bien count luon
 	# Cach fix la cho ra sau move_and_slide
+	if _move_lock_time > 0.0:
+		_move_lock_time -= delta
+	if is_move_locked():
+		velocity.x = 0.0
+		velocity.z = 0.0
 	if not is_on_floor():
 		if gravity_enabled:
 			velocity.y -= gravity * delta
@@ -143,6 +150,20 @@ func turn_up() -> void:
 
 func turn_down() -> void:
 	_next_direction = "down"
+
+## Khóa di chuyển ngang trong N giây (thi triển skill, cái giá của tối thượng).
+## Gọi nhiều lần thì giữ thời gian dài nhất.
+func lock_movement(seconds: float) -> void:
+	_move_lock_time = maxf(_move_lock_time, seconds)
+
+## SkillCaster hỏi hàm này trước khi nhắm / thi triển. Lớp con ghi đè để chặn thêm (vd. đang lướt).
+## Bị Trói vẫn thi triển được (docx: "vẫn tấn công tại chỗ").
+func can_use_skills() -> bool:
+	return health == null or not health.is_dead
+
+## true khi đang bị khóa do thi triển hoặc bị Trói.
+func is_move_locked() -> bool:
+	return _move_lock_time > 0.0 or (status != null and status.is_rooted())
 
 func jump() -> void:
 	if count == 0:

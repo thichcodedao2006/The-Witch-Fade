@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_y3l1n")
 id = &"fire_burn"
-display_name = "Fire Burn"
-primer_tags = Array[StringName]([&"root", &"thorn", &"leech"])
+display_name = "Bùng Cháy"
+primer_tags = Array[StringName]([&"thorn", &"leech"])
 bonus_stack_tag = &"thorn"
 bonus_power_per_stack = 25.0
 metadata/_custom_type_script = "uid://bo1p8tmmcm0tt"

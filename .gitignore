@@ -1,3 +1,11 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# CodeGraph index (local cho từng máy, tự build lại được)
+.codegraph/
+
+# Ngữ cảnh cho AI (local, không commit)
+AI/
+/CLAUDE.md
+/AGENTS.md

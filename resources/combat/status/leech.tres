@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://qro47mta8ppa"]
+
+[ext_resource type="Script" uid="uid://bitjutbw28a0t" path="res://resources/combat/state_modifier.gd" id="1_0r0o8"]
+[ext_resource type="Script" uid="uid://gprm48dq260n" path="res://resources/combat/status_data.gd" id="1_status"]
+[ext_resource type="SpriteFrames" uid="uid://ddynbkk5t5q4k" path="res://assets/vfx/moc/MOC-02/MOC-02_frames.tres" id="3_frames"]
+[ext_resource type="Texture2D" uid="uid://cy03rdoedicaa" path="res://assets/vfx/moc/MOC-02/MOC-02_particles.png" id="4_part"]
+
+[sub_resource type="AtlasTexture" id="Drain"]
+atlas = ExtResource("4_part")
+region = Rect2(34, 2, 12, 12)
+
+[resource]
+script = ExtResource("1_status")
+id = &"leech"
+display_name = "Ký Sinh"
+element = 2
+duration = 6.0
+tags = Array[StringName]([&"leech"])
+damage_per_second = 8.0
+heal_source_ratio = 0.5
+vfx_frames = ExtResource("3_frames")
+vfx_animation = &"leech"
+vfx_pixel_size = 0.03
+vfx_offset = Vector2(0, 21)
+tick_particle = SubResource("Drain")

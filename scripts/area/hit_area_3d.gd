@@ -15,11 +15,21 @@ signal hitted(area: Area3D)
 @export var tags: Array[StringName] = []
 @export var knockback_force: float = 0.0
 @export var statuses_on_hit: Array[StatusData] = []
+## Đòn nền đặt false: không kích hoạt phản ứng (Bùng Cháy).
+@export var can_trigger_reaction := true
 
 @export_group("Cách kích hoạt")
 ## true: tự gây đòn khi có HurtArea đi vào vùng (đạn, thân quái).
 ## false: chỉ gây đòn khi gọi hit_once() (đòn bấm phím).
 @export var auto_hit_on_enter := true
+
+## Người gây đòn. Để trống thì lấy owner (hitbox gắn sẵn trong scene nhân vật).
+## Skill/đạn sinh ra lúc chạy phải gán biến này vì owner của chúng không phải nhân vật.
+var source: Node = null
+var skill_id: StringName = &""
+
+func get_source() -> Node:
+	return source if source != null else owner
 
 func _ready() -> void:
 	monitoring = true
@@ -38,7 +48,7 @@ func hit_once() -> int:
 
 ## Gây đòn lên một vùng cụ thể. Trả về true nếu thật sự trúng.
 func hit(hurt_area: Area3D) -> bool:
-	if hurt_area.owner == owner:
+	if hurt_area.owner == get_source():
 		return false                         # không tự đánh vào chính mình
 	if not hurt_area.has_method("receive_hit"):
 		return false
@@ -52,7 +62,9 @@ func _on_area_entered(area: Area3D) -> void:
 
 func _build_packet(hurt_area: Area3D) -> DamagePacket:
 	var p := DamagePacket.new()
-	p.source = owner
+	p.source = get_source()
+	p.skill_id = skill_id
+	p.can_trigger_reaction = can_trigger_reaction
 	p.power = power
 	p.element = element
 	p.tags = tags.duplicate()

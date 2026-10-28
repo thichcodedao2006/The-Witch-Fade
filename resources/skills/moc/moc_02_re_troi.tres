@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://pu3wgwwy2dlc"]
+
+[ext_resource type="Script" uid="uid://b2jqmk6qhx35o" path="res://scripts/skills/skill_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://scenes/skills/moc/re_troi.tscn" id="2_scene"]
+[ext_resource type="Texture2D" uid="uid://k7u7gcofxbnh" path="res://assets/vfx/moc/MOC-02/MOC-02_sheet.png" id="3_sheet"]
+
+[sub_resource type="AtlasTexture" id="Icon"]
+atlas = ExtResource("3_sheet")
+region = Rect2(19, 127, 48, 50)
+
+[resource]
+script = ExtResource("1_data")
+id = &"MOC-02"
+display_name = "Rễ Trói"
+element = 2
+category = 2
+description = "Vòng 2 m trên đất, tầm 8 m, trễ 0,6 s. Power 40, Trói 1,5 s. Lv2: vòng 2,5 m, Trói 1,8 s, Ký Sinh."
+icon = SubResource("Icon")
+area_shape = 1
+area_size = Array[Vector2]([Vector2(2, 0), Vector2(2.5, 0)])
+mana_cost = Array[float]([20.0, 20.0])
+cooldown = Array[float]([10.0, 9.0])
+cast_lock = 0.3
+target_range = 8.0
+scene = ExtResource("2_scene")

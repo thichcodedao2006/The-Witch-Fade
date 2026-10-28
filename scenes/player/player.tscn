@@ -16,6 +16,13 @@
 [ext_resource type="Script" uid="uid://dfofvtwdlxlpy" path="res://scripts/components/health_component.gd" id="12_ugbui"]
 [ext_resource type="Script" uid="uid://dfsajn5c41g4h" path="res://scripts/components/mana_component.gd" id="13_fcs02"]
 [ext_resource type="Script" uid="uid://xe60xdto00vl" path="res://scripts/components/stats_component.gd" id="14_myrg7"]
+[ext_resource type="Script" uid="uid://gdxiht6hv2e5" path="res://scripts/components/skill_caster.gd" id="20_skcast"]
+[ext_resource type="Script" uid="uid://b2jqmk6qhx35o" path="res://scripts/skills/skill_data.gd" id="21_skdata"]
+[ext_resource type="Resource" path="res://resources/skills/moc/moc_00_la_phi_dao.tres" id="22_moc00"]
+[ext_resource type="Resource" path="res://resources/skills/moc/moc_01_roi_day_leo.tres" id="23_moc01"]
+[ext_resource type="Resource" path="res://resources/skills/moc/moc_02_re_troi.tres" id="24_moc02"]
+[ext_resource type="Resource" path="res://resources/skills/moc/moc_04_bai_gai.tres" id="25_moc04"]
+[ext_resource type="Resource" path="res://resources/skills/moc/moc_09_rung_gai.tres" id="26_moc09"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fe31a"]
 height = 1.6713867
@@ -194,3 +201,9 @@ metadata/_custom_type_script = "uid://dfsajn5c41g4h"
 [node name="StatsComponent" type="Node3D" parent="." unique_id=1331576187]
 script = ExtResource("14_myrg7")
 metadata/_custom_type_script = "uid://xe60xdto00vl"
+
+[node name="SkillCaster" type="Node" parent="." unique_id=931318437]
+script = ExtResource("20_skcast")
+basic = ExtResource("22_moc00")
+slots = Array[ExtResource("21_skdata")]([ExtResource("24_moc02"), ExtResource("23_moc01"), ExtResource("25_moc04")])
+ultimate = ExtResource("26_moc09")
