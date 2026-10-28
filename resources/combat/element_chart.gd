@@ -13,13 +13,13 @@ enum Relation { NEUTRAL, COUNTERS, SAME, COUNTERED }
 
 @export_group("Hệ số sát thương")
 @export var damage_counters := 1.25      # hệ đòn khắc hệ quái
-@export var damage_countered := 1.0      # hệ quái khắc hệ đòn: mặc định, không giảm
-@export var damage_same := 0.9           # cùng hệ (theo tài liệu skill)
+@export var damage_countered := 0.8      # hệ quái khắc hệ đòn (docx Skill §2.4)
+@export var damage_same := 1.0           # cùng hệ (decisions.md 26/10: x1,0 thay x0,9)
 @export var damage_neutral := 1.0
 
 @export_group("Hệ số thời gian khống chế")
 @export var control_counters := 1.25
-@export var control_countered := 1.0
+@export var control_countered := 0.75
 @export var control_same := 1.0
 @export var control_neutral := 1.0
 

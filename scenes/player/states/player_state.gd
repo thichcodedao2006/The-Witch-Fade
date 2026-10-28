@@ -13,6 +13,9 @@ func _update(delta: float) -> void:
 #Control moving and changing state to run
 #Return true if moving
 func control_moving() -> bool:
+	if obj.is_move_locked():
+		obj.stop_horizontal()
+		return false
 	var input: Vector2 = Input.get_vector("left", "right", "up", "down")
 	var is_moving: bool = input.length() > 0.1
 	if is_moving:
@@ -31,7 +34,7 @@ func control_moving() -> bool:
 ## Control dash
 ## Can only dash when cooldown <= 0
 func control_dash() -> bool:
-	if Input.is_action_just_pressed("dash") and obj.dash.can_dash():
+	if Input.is_action_just_pressed("dash") and obj.dash.can_dash() and not obj.is_move_locked():
 		change_state(fsm.states.dash)
 		return true
 	return false

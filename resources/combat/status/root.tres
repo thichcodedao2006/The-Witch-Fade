@@ -1,12 +1,17 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://ctulsf28u5p6q"]
 
-[ext_resource type="Script" uid="uid://gprm48dq260n" path="res://resources/combat/status_data.gd" id="1_lffn8"]
+[ext_resource type="Script" path="res://resources/combat/status_data.gd" id="1_status"]
+[ext_resource type="Resource" path="res://resources/combat/status/slow_boss_root.tres" id="5_boss"]
 
 [resource]
-script = ExtResource("1_lffn8")
+script = ExtResource("1_status")
 id = &"root"
-display_name = "Root"
-duration = 3.0
+display_name = "Trói"
+element = 2
+duration = 1.5
 tags = Array[StringName]([&"root"])
 is_control = true
-metadata/_custom_type_script = "uid://gprm48dq260n"
+blocks_movement = true
+immunity_after = 3.0
+boss_rule = 2
+boss_replacement = ExtResource("5_boss")

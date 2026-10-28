@@ -1,8 +1,12 @@
 class_name StatusData
 extends Resource
 
+## Định nghĩa một hiệu ứng trên mục tiêu: khống chế (Trói, Chậm) hoặc trạng thái mồi (Gai, Ký Sinh).
+## StatusComponent đọc resource này để áp modifier, DoT, khóa di chuyển và hiện VFX.
+
 @export var id: StringName = &""
 @export var display_name := ""
+@export var element: Constants.Element = Constants.Element.NONE
 @export var duration := 1.5
 @export var max_stacks := 1
 @export var stack_rule: Constants.StackRule = Constants.StackRule.REFRESH
@@ -10,3 +14,34 @@ extends Resource
 @export var tags: Array[StringName] = []
 ## true: thời gian bị nhân hệ số khống chế của ElementChart (+25% khi khắc…)
 @export var is_control := false
+
+@export_group("Tác dụng")
+## Modifier áp lên StatsComponent của mục tiêu trong lúc hiệu ứng còn.
+@export var modifiers: Array[StatModifier] = []
+## true: giá trị modifier nhân với số tầng (Gai: +5% sát thương nhận mỗi tầng).
+@export var modifiers_scale_with_stacks := false
+## Mục tiêu không di chuyển được (Trói). Vẫn tấn công tại chỗ.
+@export var blocks_movement := false
+## Sát thương mỗi giây, mỗi tầng (Ký Sinh 8, Thiêu đốt 6).
+@export var damage_per_second := 0.0
+@export var tick_interval := 1.0
+## Tỉ lệ sát thương DoT hồi lại cho người gây hiệu ứng (Ký Sinh 0.5).
+@export var heal_source_ratio := 0.0
+## Sau khi hết, mục tiêu miễn hiệu ứng này trong N giây (Trói: 3 s).
+@export var immunity_after := 0.0
+
+@export_group("Boss")
+@export var boss_rule: Constants.BossRule = Constants.BossRule.NORMAL
+## Dùng khi boss_rule = CONVERT_TO_SLOW (Trói → Chậm 30%).
+@export var boss_replacement: StatusData
+
+@export_group("VFX")
+@export var vfx_frames: SpriteFrames
+@export var vfx_animation: StringName = &""
+@export var vfx_pixel_size := 0.035
+## Offset pixel của sprite (đặt chân sprite trùng gốc node).
+@export var vfx_offset := Vector2.ZERO
+## Độ cao (m) so với chân mục tiêu.
+@export var vfx_height := 0.0
+## Hạt bay từ mục tiêu về người gây hiệu ứng mỗi nhịp hồi máu.
+@export var tick_particle: Texture2D

@@ -21,9 +21,13 @@ extends Node3D
 @onready var camera: Camera3D = $Camera3D
 
 var _is_initialized := false
+var _shake_strength := 0.0
+var _shake_time := 0.0
+var _shake_duration := 0.0
 
 
 func _ready() -> void:
+	add_to_group(&"camera_rig")
 	camera.position = camera_offset
 	camera.fov = camera_fov
 	# look_at works out the pitch, so there is no Rotation to type in by hand
@@ -35,6 +39,22 @@ func _ready() -> void:
 ## running it in _process keeps it smooth at the display's refresh rate.
 func _process(delta: float) -> void:
 	_follow(delta)
+	_update_shake(delta)
+
+## Rung camera (mét). Gọi lại khi đang rung thì giữ mức mạnh hơn.
+## Skill tìm rig qua group "camera_rig".
+func shake(strength: float, duration: float) -> void:
+	if strength >= _shake_strength * (_shake_time / maxf(_shake_duration, 0.001)):
+		_shake_strength = strength
+		_shake_duration = duration
+		_shake_time = duration
+
+func _update_shake(delta: float) -> void:
+	if _shake_time <= 0.0:
+		return
+	_shake_time = maxf(_shake_time - delta, 0.0)
+	var k := _shake_strength * (_shake_time / _shake_duration)
+	camera.position = camera_offset + Vector3(randf_range(-k, k), randf_range(-k, k), 0.0)
 
 
 ## Snap the rig onto the character. Called at startup so the camera does not fly in from the origin.

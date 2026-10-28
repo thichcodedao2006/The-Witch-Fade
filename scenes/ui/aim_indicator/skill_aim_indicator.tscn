@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/aim_indicator/skill_aim_indicator.gd" id="1_aim"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_fill"]
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+albedo_color = Color(0.784, 0.961, 0.376, 0.25)
+cull_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Mat_edge"]
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+albedo_color = Color(0.957, 1, 0.878, 0.9)
+cull_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Mat_range"]
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+albedo_color = Color(0.784, 0.961, 0.376, 0.45)
+cull_mode = 2
+
+[sub_resource type="TorusMesh" id="Torus_range"]
+material = SubResource("Mat_range")
+inner_radius = 0.97
+outer_radius = 1.0
+rings = 64
+ring_segments = 4
+
+[sub_resource type="CylinderMesh" id="Cylinder_fill"]
+material = SubResource("Mat_fill")
+top_radius = 1.0
+bottom_radius = 1.0
+height = 0.01
+radial_segments = 48
+rings = 1
+
+[sub_resource type="TorusMesh" id="Torus_edge"]
+material = SubResource("Mat_edge")
+inner_radius = 0.93
+outer_radius = 1.0
+rings = 48
+ring_segments = 4
+
+[sub_resource type="PlaneMesh" id="Plane_line"]
+material = SubResource("Mat_fill")
+size = Vector2(1, 1)
+center_offset = Vector3(0, 0, 0.5)
+
+[node name="SkillAimIndicator" type="Node3D"]
+script = ExtResource("1_aim")
+
+[node name="Range" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("Torus_range")
+
+[node name="Circle" type="Node3D" parent="."]
+
+[node name="Fill" type="MeshInstance3D" parent="Circle"]
+cast_shadow = 0
+mesh = SubResource("Cylinder_fill")
+
+[node name="Edge" type="MeshInstance3D" parent="Circle"]
+cast_shadow = 0
+mesh = SubResource("Torus_edge")
+
+[node name="Line" type="Node3D" parent="."]
+
+[node name="Fill" type="MeshInstance3D" parent="Line"]
+cast_shadow = 0
+mesh = SubResource("Plane_line")
