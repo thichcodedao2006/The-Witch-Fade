@@ -36,3 +36,26 @@ enum ModifierOp {
 	PERCENT_ADD,   # cộng phần trăm, các modifier loại này cộng với nhau: +0.15 = +15%
 	MULTIPLY,      # nhân độc lập: ×0.6
 }
+
+## Tên group dùng chung trong dự án. Luôn dùng hằng số này thay vì gõ chuỗi,
+## để gõ sai tên thì Godot báo lỗi ngay thay vì lặng lẽ không chạy.
+class Groups:
+	const PLAYER := &"player"               # Player: AreaExit, quái tìm mục tiêu
+	const ENEMY := &"enemy"                 # Quái, hình nộm: skill tìm mục tiêu gần nhất
+	const NPC := &"npc"                     # NPC: hội thoại, Karma
+	const SAVEABLE := &"saveable"           # Node có get_save_key/get_save_data/load_save_data
+	const INTERACTABLE := &"interactable"   # Rương, cửa, điểm nghỉ: phím tương tác
+	const BURNABLE := &"burnable"           # Dây leo khô, cỏ khô, tổ côn trùng
+	const CAMERA_RIG := &"camera_rig"       # Camera nhận lệnh rung (SkillInstance.shake_camera)
+
+## Tên chuẩn của animation (không gồm hướng). BaseCharacter tự ghép thêm
+## hậu tố hướng: "run" → "run_down", "run_left"…
+class Anim:
+	const IDLE := "idle"
+	const RUN := "run"
+	const ATTACK := "attack"
+	const HURT := "hurt"
+	const DEAD := "dead"
+	const DASH := "dash"
+	const JUMP := "jump"
+	const FALL := "fall"

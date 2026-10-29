@@ -25,8 +25,10 @@ enum AreaShape { NONE, CIRCLE, LINE }
 @export var area_size: Array[Vector2] = [Vector2.ZERO, Vector2.ZERO]
 
 @export_group("Chi phí theo cấp [Lv1, Lv2]")
+@export var power: Array[float] = [0.0, 0.0]
 @export var mana_cost: Array[float] = [0.0, 0.0]
 @export var cooldown: Array[float] = [0.0, 0.0]
+@export var knockback: Array[float] = [0.0, 0.0]    # lực đẩy lùi (m/s), 0 = không đẩy
 
 @export_group("Thi triển")
 ## Khóa di chuyển của người dùng trong lúc thi triển (giây).
@@ -34,6 +36,7 @@ enum AreaShape { NONE, CIRCLE, LINE }
 ## Skill đặt vùng (CIRCLE): tâm vùng đặt tại con trỏ, kẹp trong tầm này. 0 = vùng tại người dùng.
 @export var target_range := 0.0
 ## Scene chứa SkillInstance, được tạo mỗi lần thi triển.
+@export var cast_point: StringName = &"CastPoint"
 @export var scene: PackedScene
 
 func clamp_level(level: int) -> int:
@@ -45,6 +48,12 @@ func get_mana_cost(level: int) -> float:
 func get_cooldown(level: int) -> float:
 	return _pick(cooldown, level)
 
+func get_power(level: int) -> float:
+	return _pick(power, level)
+
+func get_knockback(level: int) -> float:
+	return _pick(knockback, level)
+
 func get_area_size(level: int) -> Vector2:
 	if area_size.is_empty():
 		return Vector2.ZERO
@@ -54,3 +63,6 @@ func _pick(values: Array[float], level: int) -> float:
 	if values.is_empty():
 		return 0.0
 	return values[clampi(level - 1, 0, values.size() - 1)]
+
+func is_ultimate() -> bool:
+	return category == Constants.SkillCategory.ULTIMATE

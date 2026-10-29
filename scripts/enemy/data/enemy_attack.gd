@@ -1,0 +1,12 @@
+class_name EnemyAttack
+extends Resource
+
+## Một đòn của quái. Quái có thể có nhiều đòn, chọn theo khoảng cách, phase, trọng số.
+
+@export var skill: SkillData
+@export var min_range := 0.0          # người chơi gần hơn mức này thì không dùng
+@export var max_range := 2.0          # xa hơn thì không với tới
+@export var weight := 1.0             # nhiều đòn đủ điều kiện thì chọn ngẫu nhiên theo trọng số
+@export var windup := 0.5             # gồng trước khi ra đòn, để người chơi kịp né
+@export var recover := 0.6            # đứng yên sau đòn
+@export var min_phase := 0            # chỉ dùng từ phase này trở đi

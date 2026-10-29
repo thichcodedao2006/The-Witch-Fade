@@ -31,3 +31,5 @@ script = ExtResource("3_7u52t")
 
 [node name="StatsComponent" type="Node3D" parent="." unique_id=29283393]
 script = ExtResource("4_7u52t")
+
+[node name="HeadPoint" type="Marker3D" parent="." unique_id=923190820]

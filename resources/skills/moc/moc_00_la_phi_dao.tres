@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://m4xbptkqpro1"]
 
 [ext_resource type="Script" uid="uid://b2jqmk6qhx35o" path="res://scripts/skills/skill_data.gd" id="1_data"]
-[ext_resource type="PackedScene" path="res://scenes/skills/moc/la_phi_dao.tscn" id="2_scene"]
+[ext_resource type="PackedScene" uid="uid://cjty8u2yc73sc" path="res://scenes/skills/player/moc/la_phi_dao.tscn" id="2_scene"]
 
 [resource]
 script = ExtResource("1_data")

@@ -3,10 +3,14 @@ extends BaseCharacter
 @onready var dash: DashComponent = $Dash
 @onready var hit_moc: HitArea3D = $Direction/HitAreaMoc
 @onready var hit_hoa: HitArea3D = $Direction/HitAreaHoa
+@onready var hurt_area: HurtArea3D = $Direction/HurtArea3D
+@onready var hit_flash: HitFlash = get_node_or_null("HitFlash")
+@onready var skill_caster: SkillCaster = get_node_or_null("SkillCaster")
 
 func _ready() -> void:
 	fsm = FSM.new(self, $States, $States/Idle, true)
 	super._ready()
+	hurt_area.hit_received.connect(_on_hit_received)
 
 func can_use_skills() -> bool:
 	return super.can_use_skills() and not _is_dashing()
@@ -32,3 +36,15 @@ func get_dash_direction() -> Vector3:
 func _on_died() -> void:
 	if fsm.states.has("dead"):
 		fsm.change_state(fsm.states.dead)
+
+func _on_hit_received(result: DamageResult, _dealt: float) -> void:
+	if health and health.is_dead:
+		return
+	if hit_flash:
+		hit_flash.flash()
+	var kb := result.packet.knockback
+	kb.y = 0.0
+	if kb.length() > 0.01 and fsm.states.has("hurt"):
+		velocity.x = kb.x
+		velocity.z = kb.z
+		fsm.change_state(fsm.states.hurt)

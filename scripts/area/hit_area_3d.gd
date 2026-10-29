@@ -62,7 +62,7 @@ func _on_area_entered(area: Area3D) -> void:
 
 func _build_packet(hurt_area: Area3D) -> DamagePacket:
 	var p := DamagePacket.new()
-	p.source = get_source()
+	p.source = source if source != null else owner
 	p.skill_id = skill_id
 	p.can_trigger_reaction = can_trigger_reaction
 	p.power = power

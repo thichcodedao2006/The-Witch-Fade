@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://d36vt1p0tdpbg"]
+
+[ext_resource type="Script" uid="uid://bcyqmxijuiayv" path="res://scripts/enemy/enemy.gd" id="1_j3bc2"]
+[ext_resource type="Shader" uid="uid://d3jxdmqjmfl5q" path="res://assets/shaders/enemy/hit_flash.gdshader" id="2_j3bc2"]
+[ext_resource type="Script" uid="uid://coy8holsj103m" path="res://scripts/area/hurt_area_3d.gd" id="3_5bgl3"]
+[ext_resource type="Script" uid="uid://xe60xdto00vl" path="res://scripts/components/stats_component.gd" id="4_88d20"]
+[ext_resource type="Script" uid="uid://dfofvtwdlxlpy" path="res://scripts/components/health_component.gd" id="5_hwpuv"]
+[ext_resource type="Script" uid="uid://b2i0i2q3divly" path="res://scripts/components/status_component.gd" id="6_usgit"]
+[ext_resource type="Script" uid="uid://gdxiht6hv2e5" path="res://scripts/components/skill_caster.gd" id="7_l87io"]
+[ext_resource type="Script" uid="uid://cx5axqwydxt15" path="res://scripts/shaders/hit_flash.gd" id="8_mf2bs"]
+[ext_resource type="Script" uid="uid://be5bh8a85gc6l" path="res://scenes/enemy/states/idle.gd" id="9_b0f14"]
+[ext_resource type="Script" uid="uid://c4v0cubhg4vq4" path="res://scenes/enemy/states/patrol.gd" id="10_qnenx"]
+[ext_resource type="Script" uid="uid://hbjoqlrpmj0t" path="res://scenes/enemy/states/chase.gd" id="11_pt3pk"]
+[ext_resource type="Script" uid="uid://bchigd0yu2gtl" path="res://scenes/enemy/states/hurt.gd" id="12_rbtxy"]
+[ext_resource type="Script" uid="uid://dxfny1vcp0h08" path="res://scenes/enemy/states/attack.gd" id="13_itb58"]
+[ext_resource type="Script" uid="uid://vtf5gcl50y6w" path="res://scenes/enemy/states/return_home.gd" id="14_bepl5"]
+[ext_resource type="Script" uid="uid://blsn8qbp104w0" path="res://scenes/enemy/states/dead.gd" id="15_kjku4"]
+[ext_resource type="Script" uid="uid://lphcx45d4qnh" path="res://scenes/enemy/states/run.gd" id="16_5bgl3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ql73s"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_j3bc2")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
+
+[node name="EnemyBase" type="CharacterBody3D" unique_id=614724691]
+collision_layer = 8
+script = ExtResource("1_j3bc2")
+target_hurt_mask = 4
+metadata/_custom_type_script = "uid://clw03abs2j8ss"
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=144102049]
+material_override = SubResource("ShaderMaterial_ql73s")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1326072137]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=341062815]
+
+[node name="Direction" type="Node3D" parent="." unique_id=1255328590]
+
+[node name="FrontRayCast3D" type="RayCast3D" parent="Direction" unique_id=981152585]
+
+[node name="DownRayCast3D" type="RayCast3D" parent="Direction" unique_id=659594651]
+
+[node name="DetectPlayerArea3D" type="Area3D" parent="Direction" unique_id=791235397]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/DetectPlayerArea3D" unique_id=1809624183]
+
+[node name="HurtArea3D" type="Area3D" parent="Direction" unique_id=687628246]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_5bgl3")
+metadata/_custom_type_script = "uid://coy8holsj103m"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/HurtArea3D" unique_id=1376170875]
+
+[node name="HeadPoint" type="Marker3D" parent="Direction" unique_id=2114970548]
+
+[node name="StatsComponent" type="Node3D" parent="." unique_id=732434997]
+script = ExtResource("4_88d20")
+metadata/_custom_type_script = "uid://xe60xdto00vl"
+
+[node name="HealthComponent" type="Node3D" parent="." unique_id=683405800]
+script = ExtResource("5_hwpuv")
+metadata/_custom_type_script = "uid://dfofvtwdlxlpy"
+
+[node name="StatusComponent" type="Node" parent="." unique_id=214149589]
+script = ExtResource("6_usgit")
+metadata/_custom_type_script = "uid://b2i0i2q3divly"
+
+[node name="SkillCaster" type="Node" parent="." unique_id=251160834]
+script = ExtResource("7_l87io")
+metadata/_custom_type_script = "uid://gdxiht6hv2e5"
+
+[node name="HitFlash" type="Node" parent="." unique_id=191334340 node_paths=PackedStringArray("sprite")]
+script = ExtResource("8_mf2bs")
+sprite = NodePath("../Sprite3D")
+metadata/_custom_type_script = "uid://cx5axqwydxt15"
+
+[node name="States" type="Node" parent="." unique_id=761140750]
+
+[node name="Idle" type="Node" parent="States" unique_id=1717340585]
+script = ExtResource("9_b0f14")
+
+[node name="Patrol" type="Node" parent="States" unique_id=7815855]
+script = ExtResource("10_qnenx")
+
+[node name="Chase" type="Node" parent="States" unique_id=1101833765]
+script = ExtResource("11_pt3pk")
+
+[node name="Hurt" type="Node" parent="States" unique_id=1831745287]
+script = ExtResource("12_rbtxy")
+
+[node name="Attack" type="Node" parent="States" unique_id=1617929442]
+script = ExtResource("13_itb58")
+
+[node name="ReturnHome" type="Node" parent="States" unique_id=1067581395]
+script = ExtResource("14_bepl5")
+
+[node name="Dead" type="Node" parent="States" unique_id=558504996]
+script = ExtResource("15_kjku4")
+
+[node name="Run" type="Node" parent="States" unique_id=5382332]
+script = ExtResource("16_5bgl3")

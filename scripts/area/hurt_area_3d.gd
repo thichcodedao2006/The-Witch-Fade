@@ -4,6 +4,7 @@ extends Area3D
 signal hit_received(result: DamageResult, dealt: float)
 
 @export var element: Constants.Element = Constants.Element.NONE
+## Hệ số điểm yếu, vd. lõi boss = 2.0
 @export var damage_multiplier := 1.0
 
 var health: HealthComponent
@@ -36,6 +37,8 @@ func _apply_statuses(packet: DamagePacket) -> void:
 	if status == null:
 		return
 	for s: StatusData in packet.apply_statuses:
+		if status.resists(s.id):
+			continue
 		var mult := 1.0
 		if s.is_control:
 			mult = DamageCalculator.CHART.get_control_multiplier(packet.element, element)

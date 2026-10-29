@@ -1,0 +1,40 @@
+extends Node
+
+## đường dẫn các file thông tin của skill 
+const SKILL_DIR := "res://resources/skills"
+
+var _skills: Dictionary = {}       # id -> SkillData
+
+func _ready() -> void:
+	_scan(SKILL_DIR)
+
+func get_skill(id: StringName) -> SkillData:
+	return _skills.get(id)
+
+func has_skill(id: StringName) -> bool:
+	return _skills.has(id)
+
+func get_all() -> Array[SkillData]:
+	var out: Array[SkillData] = []
+	out.assign(_skills.values())
+	return out
+
+func get_by_element(element: Constants.Element) -> Array[SkillData]:
+	return get_all().filter(func(s: SkillData): return s.element == element)
+
+func _scan(path: String) -> void:
+	var dir := DirAccess.open(path)
+	if dir == null:
+		push_error("SkillDB: không mở được thư mục " + path)
+		return
+	for file in dir.get_files():
+		file = file.trim_suffix(".remap")          # bản export đổi đuôi file thành .remap
+		if not file.ends_with(".tres"):
+			continue
+		var skill := load(path.path_join(file)) as SkillData
+		if skill and skill.id != &"":
+			if _skills.has(skill.id):
+				push_warning("SkillDB: trùng ID " + skill.id)
+			_skills[skill.id] = skill
+	for sub in dir.get_directories():
+		_scan(path.path_join(sub))

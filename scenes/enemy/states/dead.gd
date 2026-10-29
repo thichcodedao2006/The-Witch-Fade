@@ -1,0 +1,36 @@
+# res://enemies/states/dead.gd
+extends EnemyState
+
+@export var hold_time := 0.25      # giữ frame chết trước khi chìm (giây)
+@export var sink_depth := 1.2      # chìm sâu bao nhiêu (mét), nên lớn hơn chiều cao sprite
+@export var sink_time := 0.8       # thời gian chìm (giây)
+
+func _enter() -> void:
+	var e := enemy()
+	e.stop_horizontal()
+	e.velocity = Vector3.ZERO
+	e.play_anim(e.anim_die)
+
+	# Không nhận đòn, không phát hiện người chơi, không cản đường nữa
+	if e.hurt_area:
+		e.hurt_area.set_deferred("monitorable", false)
+	e.disable_check_player_in_sight()
+	var body_shape := e.get_node_or_null("CollisionShape3D") as CollisionShape3D
+	if body_shape:
+		e.gravity_enabled = false                          # tắt va chạm thì phải tắt cả trọng lực
+		body_shape.set_deferred("disabled", true)
+
+	if e.data and e.data.defeat_flag != "":
+		WorldState.set_flag(e.data.defeat_flag, true)
+	EventBus.entity_died.emit(e, null)
+
+	# Giữ frame chết, chìm xuống đất, rồi tự xóa
+	var tween := e.create_tween()
+	tween.tween_interval(hold_time)
+	if e.sprite:
+		tween.tween_property(e.sprite, "position:y", e.sprite.position.y - sink_depth, sink_time) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tween.tween_callback(e.queue_free)
+
+func take_hit(_result: DamageResult) -> void:
+	pass                                                   # đã chết thì bỏ qua mọi đòn
