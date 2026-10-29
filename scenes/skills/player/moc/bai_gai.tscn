@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://btjakdku41jeg"]
+
+[ext_resource type="Script" uid="uid://6qyc0xsvrwo1" path="res://scenes/skills/player/moc/bai_gai.gd" id="1_skill"]
+
+[node name="BaiGai" type="Node3D" unique_id=1166961599]
+script = ExtResource("1_skill")
+lifetime = 10.0

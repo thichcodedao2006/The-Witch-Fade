@@ -18,12 +18,13 @@ class ActiveStatus:
 ## Boss áp dụng StatusData.boss_rule (miễn Trói, đổi thành Chậm…).
 @export var is_boss := false
 
+@onready var _stats: StatsComponent = _find(&"StatsComponent") as StatsComponent
+@onready var _health: HealthComponent = _find(&"HealthComponent") as HealthComponent
+
 var _active: Dictionary = {}               # id -> ActiveStatus
 var _reaction_cooldowns: Dictionary = {}   # reaction id -> giây còn lại
 var _immune: Dictionary = {}               # status id -> giây miễn nhiễm còn lại
-
-@onready var _stats: StatsComponent = _find(&"StatsComponent") as StatsComponent
-@onready var _health: HealthComponent = _find(&"HealthComponent") as HealthComponent
+var resistances: Dictionary = {}       # id hiệu ứng -> tỉ lệ kháng (0.5 = 50%, 1.0 = miễn)
 
 func _physics_process(delta: float) -> void:
 	for id in _active.keys():
@@ -137,6 +138,11 @@ func is_rooted() -> bool:
 
 func get_active() -> Array:
 	return _active.values()
+
+## true nếu hiệu ứng bị kháng (không được áp).
+func resists(id: StringName) -> bool:
+	var chance: float = resistances.get(id, 0.0)
+	return chance > 0.0 and randf() < chance
 
 # ---------- Hồi phản ứng (3 giây mỗi mục tiêu) ----------
 

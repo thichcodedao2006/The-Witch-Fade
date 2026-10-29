@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://2yesckvbk775"]
+
+[ext_resource type="PackedScene" uid="uid://d36vt1p0tdpbg" path="res://scenes/enemy/enemy_base.tscn" id="1_vjqwm"]
+[ext_resource type="Resource" uid="uid://djhhrj2d8xcqq" path="res://resources/enemy/moc/thao_moc.tres" id="2_v2d5y"]
+[ext_resource type="Shader" uid="uid://d3jxdmqjmfl5q" path="res://assets/shaders/enemy/hit_flash.gdshader" id="2_yygo0"]
+[ext_resource type="Texture2D" uid="uid://b35vlmttvdep3" path="res://assets/monsters/starfish/starfish_sprite_sheet.png" id="3_yygo0"]
+[ext_resource type="AnimationLibrary" uid="uid://b6mdwitmfk172" path="res://assets/monsters/starfish/starfish_anims.tres" id="4_73cgt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v2d5y"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_yygo0")
+shader_parameter/sprite_texture = ExtResource("3_yygo0")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hhinx"]
+height = 1.5007324
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_lxpsm"]
+radius = 4.6294904
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v2d5y"]
+radius = 0.54833984
+height = 2.1391602
+
+[node name="ThaoMoc" unique_id=614724691 instance=ExtResource("1_vjqwm")]
+data = ExtResource("2_v2d5y")
+
+[node name="Sprite3D" parent="." index="0" unique_id=144102049]
+material_override = SubResource("ShaderMaterial_v2d5y")
+pixel_size = 0.0625
+billboard = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_yygo0")
+hframes = 3
+vframes = 12
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=1326072137]
+libraries/ = ExtResource("4_73cgt")
+
+[node name="CollisionShape3D" parent="." index="2" unique_id=341062815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03918457, 0)
+shape = SubResource("CapsuleShape3D_hhinx")
+
+[node name="FrontRayCast3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590) index="0" unique_id=981152585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.1044159)
+exclude_parent = false
+target_position = Vector3(0, 0, 0.8)
+
+[node name="DownRayCast3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590) index="1" unique_id=659594651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5349677, 0.91385627)
+exclude_parent = false
+target_position = Vector3(0, -1.2, 0)
+
+[node name="CollisionShape3D" parent="Direction/DetectPlayerArea3D" parent_id_path=PackedInt32Array(791235397) index="0" unique_id=1809624183]
+shape = SubResource("SphereShape3D_lxpsm")
+
+[node name="CollisionShape3D" parent="Direction/HurtArea3D" parent_id_path=PackedInt32Array(687628246) index="0" unique_id=1376170875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04663086, 0)
+shape = SubResource("CapsuleShape3D_v2d5y")
+
+[node name="HeadPoint" parent="Direction" parent_id_path=PackedInt32Array(1255328590) index="4" unique_id=2114970548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3116391, 0)

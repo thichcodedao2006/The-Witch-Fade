@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://pu3wgwwy2dlc"]
 
 [ext_resource type="Script" uid="uid://b2jqmk6qhx35o" path="res://scripts/skills/skill_data.gd" id="1_data"]
-[ext_resource type="PackedScene" path="res://scenes/skills/moc/re_troi.tscn" id="2_scene"]
+[ext_resource type="PackedScene" path="res://scenes/skills/player/moc/re_troi.tscn" id="2_scene"]
 [ext_resource type="Texture2D" uid="uid://k7u7gcofxbnh" path="res://assets/vfx/moc/MOC-02/MOC-02_sheet.png" id="3_sheet"]
 
 [sub_resource type="AtlasTexture" id="Icon"]

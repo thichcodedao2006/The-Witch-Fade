@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://djecgxeiuonxw"]
+
+[ext_resource type="PackedScene" uid="uid://con656yqee1jv" path="res://scenes/skills/enemy/enemy_melee.tscn" id="1_0rypq"]
+[ext_resource type="Script" uid="uid://b2jqmk6qhx35o" path="res://scripts/skills/skill_data.gd" id="1_sa5a3"]
+
+[resource]
+script = ExtResource("1_sa5a3")
+id = &"ENM-THAO_MOC-01"
+display_name = "Thảo Mộc attack"
+element = 2
+area_shape = 1
+area_size = Array[Vector2]([Vector2(1, 0), Vector2(1, 0)])
+power = Array[float]([10.0, 20.0])
+cooldown = Array[float]([1.5, 1.5])
+knockback = Array[float]([6.0, 6.0])
+scene = ExtResource("1_0rypq")
+metadata/_custom_type_script = "uid://b2jqmk6qhx35o"

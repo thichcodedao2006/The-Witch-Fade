@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://djhhrj2d8xcqq"]
+
+[ext_resource type="Script" uid="uid://dbdhpf6wia4xe" path="res://scripts/enemy/data/enemy_attack.gd" id="1_wouqc"]
+[ext_resource type="Script" uid="uid://chvgrbydp4o5k" path="res://scripts/enemy/data/enemy_phase.gd" id="2_cp2tt"]
+[ext_resource type="Resource" uid="uid://djecgxeiuonxw" path="res://resources/enemy/attack/thao_moc_attack.tres" id="2_ixi4q"]
+[ext_resource type="Script" uid="uid://bf8c01vytth2w" path="res://scripts/enemy/data/enemy_data.gd" id="3_ixi4q"]
+
+[sub_resource type="Resource" id="Resource_0rypq"]
+script = ExtResource("1_wouqc")
+skill = ExtResource("2_ixi4q")
+max_range = 1.8
+windup = 0.6
+metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
+
+[resource]
+script = ExtResource("3_ixi4q")
+id = &"thao_moc"
+display_name = "Thảo Mộc"
+element = 2
+max_health = 180.0
+attacks = Array[ExtResource("1_wouqc")]([SubResource("Resource_0rypq")])
+metadata/_custom_type_script = "uid://bf8c01vytth2w"

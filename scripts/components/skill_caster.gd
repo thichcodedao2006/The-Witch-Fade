@@ -1,43 +1,50 @@
 class_name SkillCaster
 extends Node
 
+const SLOT_COUNT := 4
 
+## ========== SIGNAL ==========
 signal skill_cast(data: SkillData, level: int)
 signal cast_failed(data: SkillData, reason: StringName)   # &"cooldown", &"mana", &"locked"
 signal aim_started(data: SkillData)
 signal aim_ended(data: SkillData, casted: bool)
+signal loadout_changed
 
 @export_group("Thanh skill")
-@export var basic: SkillData
-@export var slots: Array[SkillData] = []
-@export var ultimate: SkillData
+@export var basic: SkillData ## Skill mặc định của player
+@export var equipped: Array[SkillData] = [null, null, null, null]
+## Số skill ulti tối đa được gắn cùng lúc.
+@export var max_ultimates := 1
 
 @export_group("Input")
 @export var input_enabled := true
 @export var basic_action: StringName = &"attack"
 ## Action cho từng ô trong `slots`, cùng thứ tự.
-@export var slot_actions: Array[StringName] = [&"skill_1", &"skill_2", &"skill_3"]
+@export var slot_actions: Array[StringName] = [&"skill_1", &"skill_2", &"skill_3", &"skill_4"]
 @export var ultimate_action: StringName = &"ultimate"
 @export var cancel_action: StringName = &"skill_cancel"
 
 @export_group("Nhắm")
 @export var aim_indicator_scene: PackedScene = preload("res://scenes/ui/aim_indicator/skill_aim_indicator.tscn")
 
+@onready var _inventory: SkillInventory = get_parent().get_node_or_null("SkillInventory")
+@onready var _character: BaseCharacter = get_parent() as BaseCharacter
+
 ## Kết quả nhắm: hướng (XZ, chuẩn hóa) và điểm đặt vùng.
 class Aim:
 	var dir := Vector3.MODEL_FRONT
 	var target := Vector3.ZERO
 
-var _levels: Dictionary = {}            # skill id -> cấp; chưa có thì lấy min_level
 var _cooldowns: Dictionary = {}         # skill id -> giây còn lại
 var _cooldown_totals: Dictionary = {}   # skill id -> tổng thời gian hồi của lần dùng gần nhất
 var _aiming: SkillData = null
 var _aiming_action: StringName = &""
 var _indicator: SkillAimIndicator
 
-@onready var _character: BaseCharacter = get_parent() as BaseCharacter
-
 func _ready() -> void:
+	print("equipped: ", equipped.map(func(s): return s.id if s else "trống"))
+	print("slot_actions: ", slot_actions)
+	cast_failed.connect(func(data, reason): print("Không dùng được %s: %s" % [data.id, reason]))
 	if _character == null:
 		push_error("SkillCaster phải là con trực tiếp của một BaseCharacter")
 		set_physics_process(false)
@@ -55,21 +62,63 @@ func _physics_process(delta: float) -> void:
 
 # =================== API công khai ===================
 
+## Cho AI hoặc code khác thi triển skill với hướng và điểm đặt cho trước.
+func cast_skill(data: SkillData, dir: Vector3, target: Vector3) -> bool:
+	var aim := Aim.new()
+	aim.dir = dir.normalized()
+	aim.target = target
+	return _try_cast(data, aim)
+
+## Gắn skill vào ô. Trả về &"" nếu thành công, hoặc lý do thất bại.
+func equip(slot: int, id: StringName) -> StringName:
+	if slot < 0 or slot >= SLOT_COUNT:
+		return &"invalid_slot"
+	var data := SkillDB.get_skill(id)
+	if data == null:
+		return &"unknown"
+	if _inventory and not _inventory.has_skill(id):
+		return &"not_owned"
+
+	# Skill đã nằm ở ô khác thì chuyển sang ô mới
+	var old_slot := equipped.find(data)
+	if old_slot != -1 and old_slot != slot:
+		equipped[old_slot] = null
+
+	if data.is_ultimate():
+		var count := 0
+		for i in SLOT_COUNT:
+			if i != slot and equipped[i] and equipped[i].is_ultimate():
+				count += 1
+		if count >= max_ultimates:
+			return &"too_many_ultimates"
+
+	equipped[slot] = data
+	loadout_changed.emit()
+	return &""
+	
+func unequip(slot: int) -> void:
+	if slot >= 0 and slot < SLOT_COUNT and equipped[slot] != null:
+		equipped[slot] = null
+		loadout_changed.emit()
+
 ## Danh sách ô cho HUD: [{ "data": SkillData, "action": StringName, "is_ultimate": bool }, …]
+## Ô đầu tiên là đòn nền, tiếp theo là 4 ô skill. Ô trống có "data" = null.
 func get_bar_entries() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	out.append({"data": basic, "action": basic_action, "is_ultimate": false})
-	for i in slots.size():
-		out.append({"data": slots[i], "action": _slot_action(i), "is_ultimate": false})
-	out.append({"data": ultimate, "action": ultimate_action, "is_ultimate": true})
+	for i in equipped.size():
+		var data: SkillData = equipped[i]
+		out.append({
+			"data": data,
+			"action": _slot_action(i),
+			"is_ultimate": data != null and data.is_ultimate(),
+		})
 	return out
 
 func get_level(data: SkillData) -> int:
-	return data.clamp_level(_levels.get(data.id, data.min_level))
-
-## Đặt cấp cho một skill (cây kỹ năng / ô Tăng cấp gọi hàm này).
-func set_level(id: StringName, level: int) -> void:
-	_levels[id] = level
+	if _inventory == null:
+		return data.min_level              # enemy không có kho: dùng cấp thấp nhất
+	return data.clamp_level(_inventory.get_level(data.id))
 
 func get_cooldown_left(data: SkillData) -> float:
 	return _cooldowns.get(data.id, 0.0)
@@ -104,9 +153,8 @@ func _read_input() -> void:
 		cancel_aim()
 		return
 
-	for i in slots.size():
-		_check_press(slots[i], _slot_action(i))
-	_check_press(ultimate, ultimate_action)
+	for i in equipped.size():
+		_check_press(equipped[i], _slot_action(i))
 
 	if _aiming and not Input.is_action_pressed(_aiming_action):
 		_release_aim()                    # thả phím (kể cả lỡ mất sự kiện just_released)
@@ -141,7 +189,9 @@ func _update_aim() -> void:
 		return
 	var aim := _compute_aim(_aiming)
 	if _indicator:
-		_indicator.update_aim(_character.global_position, aim.dir, aim.target)
+		var origin := _character.get_cast_origin(_aiming.cast_point, aim.dir)
+		origin.y = _character.global_position.y          # chỉ báo vẽ trên mặt đất
+		_indicator.update_aim(origin, aim.dir, aim.target)
 	_face(aim.dir)
 
 func _release_aim() -> void:

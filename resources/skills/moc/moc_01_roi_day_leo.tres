@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://cr14n5qpyfwr8"]
 
 [ext_resource type="Script" uid="uid://b2jqmk6qhx35o" path="res://scripts/skills/skill_data.gd" id="1_data"]
-[ext_resource type="PackedScene" path="res://scenes/skills/moc/roi_day_leo.tscn" id="2_scene"]
+[ext_resource type="PackedScene" path="res://scenes/skills/player/moc/roi_day_leo.tscn" id="2_scene"]
 [ext_resource type="Texture2D" uid="uid://bgrbu2g6ndgh0" path="res://assets/vfx/moc/MOC-01/MOC-01_sheet.png" id="3_sheet"]
 
 [sub_resource type="AtlasTexture" id="Icon"]
@@ -20,4 +20,5 @@ area_size = Array[Vector2]([Vector2(6, 1.2), Vector2(6, 1.2)])
 mana_cost = Array[float]([10.0, 10.0])
 cooldown = Array[float]([3.0, 3.0])
 cast_lock = 0.2
+cast_point = &"RoiCastPoint"
 scene = ExtResource("2_scene")

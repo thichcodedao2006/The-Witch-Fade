@@ -28,6 +28,7 @@ const FALLBACK_MOVE_SPEED: float = 6.0
 @export var direction: String = "down"
 @export var sprint_multiplier: float = 1.6
 @export var sprint_anim_scale: float = 1.2
+@export_flags_3d_physics var target_hurt_mask := 16
 
 var jump_speed: float = 12.0
 var double_jump_speed: float = 15.0
@@ -183,6 +184,11 @@ func stop_horizontal() -> void:
 func change_animation(new_animation: String) -> void:
 	_next_animation = new_animation
 
+## Chạy animation nếu tên không rỗng. Tên rỗng: giữ nguyên animation đang chạy.
+func play_anim(anim_name: String) -> void:
+	if anim_name != "":
+		change_animation(anim_name)
+
 func change_direction(new_direction: String) -> void:
 	_next_direction = new_direction
 
@@ -249,3 +255,23 @@ func _on_died() -> void:
 func take_damage(amount: float, source: Node = null) -> void:
 	if health:
 		health.take_damage(amount, source)
+	
+
+## Điểm phát ra của skill: nằm trên hướng dir, quanh nhân vật.
+## Độ cao và khoảng cách ra trước đo từ Marker3D point_name trong Direction,
+## không có thì dùng "CastPoint", không có nữa thì cao 0,8 m, trước 0,4 m.
+func get_cast_origin(point_name: StringName, dir: Vector3) -> Vector3:
+	var height := 0.8
+	var forward := 0.4
+	var marker: Node3D = null
+	for n in [point_name, &"CastPoint"]:
+		if n != &"":
+			marker = get_node_or_null(NodePath("Direction/" + String(n))) as Node3D
+			if marker:
+				break
+	if marker:
+		var offset := marker.global_position - global_position
+		height = offset.y
+		offset.y = 0.0
+		forward = offset.length()
+	return global_position + Vector3.UP * height + dir * forward
