@@ -13,6 +13,7 @@ size = Vector3(1.3881044, 1.2804489, 1)
 size = Vector3(1.1403198, 1.0228577, 1)
 
 [node name="TrainingDummy" unique_id=1872267396 instance=ExtResource("1_qhbh1")]
+collision_layer = 8
 script = ExtResource("2_2j8dr")
 auto_reset_time = 3.0
 

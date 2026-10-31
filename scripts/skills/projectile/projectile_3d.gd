@@ -42,9 +42,6 @@ var _visual_scale := Vector3.ONE
 func _ready() -> void:
 	auto_hit_on_enter = true
 	collision_layer = 0
-	if destroy_on_wall:
-		collision_mask |= wall_mask
-		body_entered.connect(_on_body_entered)
 	super._ready()
 	hitted.connect(_on_hitted)
 	_velocity = direction.normalized() * speed
@@ -64,6 +61,8 @@ func _physics_process(delta: float) -> void:
 	if _done:
 		return
 	var step := _velocity * delta
+	if destroy_on_wall and _hit_wall(step):
+		return
 	global_position += step
 	_travelled += step.length()
 	_orient_visual()
@@ -82,9 +81,17 @@ func hit(hurt_area: Area3D) -> bool:
 func _on_hitted(area: Area3D) -> void:
 	_finish(area.global_position + Vector3.UP * hit_effect_height)
 
-func _on_body_entered(_body: Node3D) -> void:
-	if not _done:
-		_finish(global_position)
+## Bắn tia ngang theo quãng sắp bay thay vì dùng body_entered:
+## - Jolt mặc định không cho Area3D thấy StaticBody3D, nên body_entered không bao giờ phát.
+## - Tường và mặt đất cùng layer "world"; tia nằm ngang nên mặt đất không chặn đạn.
+## - Đạn nhanh không xuyên qua tường mỏng.
+func _hit_wall(step: Vector3) -> bool:
+	var query := PhysicsRayQueryParameters3D.create(global_position, global_position + step, wall_mask)
+	var result := get_world_3d().direct_space_state.intersect_ray(query)
+	if result.is_empty():
+		return false
+	_finish(result.position)
+	return true
 
 func _finish(effect_pos: Vector3) -> void:
 	_done = true

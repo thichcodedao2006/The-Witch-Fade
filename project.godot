@@ -132,6 +132,11 @@ skill_cancel={
 3d_physics/layer_5="enemy_hurt"
 3d_physics/layer_6="object"
 
+[physics]
+
+2d/physics_engine="GodotPhysics2D"
+3d/physics_engine="Jolt Physics"
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
