@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bc1nviqt11afm"]
+
+[ext_resource type="Script" uid="uid://bn6xo4imhtmp4" path="res://scenes/skills/player/moc/skills/vine_whip_skill.gd" id="1_jx0bm"]
+[ext_resource type="PackedScene" uid="uid://cpdwfgg1lk2v2" path="res://scenes/skills/player/moc/instances/vine_whip.tscn" id="2_658xv"]
+
+[node name="VineWhipSkill" type="Node" unique_id=1148694272]
+script = ExtResource("1_jx0bm")
+line_scenes = Array[PackedScene]([ExtResource("2_658xv")])
+skill_id = &"MOC-01"

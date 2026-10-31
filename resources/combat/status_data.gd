@@ -36,6 +36,8 @@ extends Resource
 @export var boss_replacement: StatusData
 
 @export_group("VFX")
+## Scene VFX gắn lên mục tiêu suốt thời gian hiệu ứng (ưu tiên hơn vfx_frames).
+@export var vfx_scene: PackedScene
 @export var vfx_frames: SpriteFrames
 @export var vfx_animation: StringName = &""
 @export var vfx_pixel_size := 0.035

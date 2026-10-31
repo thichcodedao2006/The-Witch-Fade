@@ -91,7 +91,10 @@ func remove(id: StringName) -> void:
 	_active.erase(id)
 	_clear_modifiers(id)
 	if is_instance_valid(s.vfx):
-		s.vfx.queue_free()
+		if s.vfx.has_method("finish"):
+			s.vfx.finish()
+		else:
+			s.vfx.queue_free()
 	if s.data.immunity_after > 0.0:
 		_immune[id] = s.data.immunity_after
 	status_removed.emit(s.data)
@@ -209,6 +212,12 @@ func _tick(s: ActiveStatus) -> void:
 				(owner as Node3D).global_position + Vector3.UP, packet.source)
 
 func _spawn_vfx(s: ActiveStatus) -> void:
+	if s.data.vfx_scene and owner is Node3D:
+		var fx: Node3D = s.data.vfx_scene.instantiate()
+		owner.add_child(fx)
+		fx.position = Vector3.UP * s.data.vfx_height
+		s.vfx = fx
+		return
 	if s.data.vfx_frames == null or not (owner is Node3D):
 		return
 	var sprite := Vfx.make_sprite(s.data.vfx_frames, s.data.vfx_animation,

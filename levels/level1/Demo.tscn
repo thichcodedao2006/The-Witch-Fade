@@ -24,9 +24,6 @@ ambient_light_color = Color(1, 1, 1, 1)
 ambient_light_sky_contribution = 0.53
 ambient_light_energy = 0.72
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_ql73s"]
-height = 4.649414
-
 [node name="Stage" type="Node3D" unique_id=1819913609]
 
 [node name="World" type="GridMap" parent="." unique_id=1793770693]
@@ -121,11 +118,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.11394, 1.8366909, 167.0068
 
 [node name="Marker3D11" type="Marker3D" parent="Route" unique_id=1740563320]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 93.907715, 1.8366909, 158.50249)
-
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1538355827]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.224396, 0.8079343, 158.38057)
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1588819555]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.468713, 0)
-shape = SubResource("CylinderShape3D_ql73s")

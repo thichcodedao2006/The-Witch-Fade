@@ -5,11 +5,14 @@ extends Node3D
 ## Script gốc cho node gốc của scene vùng / bẫy do skill sinh ra (vùng rễ, bãi gai…).
 ## SkillInstance gọi configure() TRƯỚC khi thêm vào thế giới, nên _ready() đã có đủ dữ liệu.
 
+@export var scale_with_level := false
+
 var caster: BaseCharacter
 var data: SkillData
 var level := 1
 var aim_dir := Vector3.MODEL_FRONT
 var spawn_position := Vector3.ZERO
+var _base_scale := Vector3.ZERO      # scale của node gốc lúc dựng, lưu ở lần vào cây đầu tiên\
 
 func configure(p_caster: BaseCharacter, p_data: SkillData, p_level: int,
 		p_dir: Vector3, p_pos: Vector3) -> SkillEntity:
@@ -21,7 +24,14 @@ func configure(p_caster: BaseCharacter, p_data: SkillData, p_level: int,
 	return self
 
 func _enter_tree() -> void:
-	global_position = spawn_position             # đứng đúng chỗ trước khi _ready() chạy
+	global_position = spawn_position
+	if _base_scale == Vector3.ZERO:
+		_base_scale = scale
+	if scale_with_level and data:
+		var base := data.get_area_size(data.min_level).x
+		var r := data.get_area_size(level).x
+		if base > 0.0 and r > 0.0:
+			scale = _base_scale * r
 
 func area_size() -> Vector2:
 	return data.get_area_size(level) if data else Vector2.ZERO
@@ -111,3 +121,17 @@ func lay_flat(sprite: SpriteBase3D, height := 0.02) -> void:
 	sprite.axis = Vector3.AXIS_Y
 	sprite.offset = Vector2.ZERO
 	sprite.position.y = height
+
+# =================== Animation ===================
+## Độ dài (giây) của một animation trên sprite. Không có animation thì trả về 0.
+static func anim_length(sprite: AnimatedSprite3D, anim: StringName) -> float:
+	var sf := sprite.sprite_frames
+	if sf == null or not sf.has_animation(anim):
+		return 0.0
+	var fps := sf.get_animation_speed(anim)
+	if fps <= 0.0:
+		return 0.0
+	var units := 0.0
+	for i in sf.get_frame_count(anim):
+		units += sf.get_frame_duration(anim, i)
+	return units / fps

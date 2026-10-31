@@ -58,6 +58,11 @@ func _ready() -> void:
 	if aim_indicator_scene:
 		_indicator = aim_indicator_scene.instantiate()
 		add_child(_indicator)
+	for i in SLOT_COUNT:
+		var inst := equipped[i]
+		print("Ô %d (%s): %s | data: %s" % [i + 1, _slot_action(i), inst,
+			inst.data.id if inst and inst.data else "null"])
+	cast_failed.connect(func(d, r): print("Không dùng được %s: %s" % [d.id if d else "null", r]))
 
 func _physics_process(delta: float) -> void:
 	_tick_cooldowns(delta)

@@ -75,3 +75,19 @@ func _f(values: Array, level: int) -> float:
 func _i(values: Array, level: int, default := 0) -> int:
 	var v: Variant = pick(values, level)
 	return default if v == null else int(v)
+
+## Áp thời gian khống chế theo cấp lên danh sách hiệu ứng.
+## Hiệu ứng is_control được nhân bản với duration mới; hiệu ứng khác giữ nguyên.
+## duration <= 0: giữ thời gian gốc của StatusData.
+static func with_control_duration(statuses: Array[StatusData], duration: float) -> Array[StatusData]:
+	var out: Array[StatusData] = []
+	for s in statuses:
+		if s == null:
+			continue
+		if s.is_control and duration > 0.0:
+			var c: StatusData = s.duplicate()
+			c.duration = duration
+			out.append(c)
+		else:
+			out.append(s)
+	return out

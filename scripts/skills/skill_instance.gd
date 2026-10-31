@@ -8,6 +8,8 @@ extends Node
 ## Không lưu trạng thái của một lần dùng vào biến thành viên.
 
 @export var skill_id: StringName = &""
+## Hiệu ứng tại điểm thi triển lúc vừa bấm (tùy chọn). Hiện trước khi skill chạy.
+@export var cast_effect: PackedScene
 
 var data: SkillData
 var caster: BaseCharacter
@@ -26,6 +28,7 @@ func get_skill_data() -> SkillData:
 func execute(level: int, dir: Vector3, target: Vector3) -> void:
 	if data == null or caster == null:
 		return
+	spawn_effect(cast_effect, get_cast_origin(dir))
 	_execute(level, dir, target)
 
 ## Lớp con ghi đè: cách thi triển.
