@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cpdwfgg1lk2v2"]
+
+[ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="1_r5f53"]
+
+[node name="VineWhip" type="Node3D" unique_id=1915162627]
+
+[node name="Pivot" type="Node3D" parent="." unique_id=2036360456]
+
+[node name="HitArea3D" type="Area3D" parent="Pivot" unique_id=727740922]
+script = ExtResource("1_r5f53")
+metadata/_custom_type_script = "uid://bvv36o7f0oebf"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pivot/HitArea3D" unique_id=541832130]

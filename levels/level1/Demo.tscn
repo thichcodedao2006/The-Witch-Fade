@@ -5,7 +5,6 @@
 [ext_resource type="MeshLibrary" uid="uid://bq7djra5o7euk" path="res://assets/meshes/object_library.meshlib" id="3_2dq4x"]
 [ext_resource type="MeshLibrary" uid="uid://bhl0vcm11v4oo" path="res://assets/meshes/foliage_library.meshlib" id="6_g8sdv"]
 [ext_resource type="PackedScene" uid="uid://bddlknhereu3v" path="res://assets/models/village/house6.glb" id="7_u1g3j"]
-[ext_resource type="PackedScene" uid="uid://2yesckvbk775" path="res://scenes/enemy/moc/thao_moc.tscn" id="8_hhinx"]
 [ext_resource type="PackedScene" uid="uid://bdxjduova28d8" path="res://scenes/player/player.tscn" id="12_6lflr"]
 [ext_resource type="PackedScene" uid="uid://b4lo0kcb1anae" path="res://scenes/camera/camera_rig.tscn" id="13_yibjf"]
 
@@ -24,6 +23,9 @@ ambient_light_source = 3
 ambient_light_color = Color(1, 1, 1, 1)
 ambient_light_sky_contribution = 0.53
 ambient_light_energy = 0.72
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ql73s"]
+height = 4.649414
 
 [node name="Stage" type="Node3D" unique_id=1819913609]
 
@@ -85,28 +87,6 @@ transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 157.78162, 9.636353, 80.53729
 [node name="house65" parent="." unique_id=175032716 instance=ExtResource("7_u1g3j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120.476715, 3, 140.91327)
 
-[node name="Enemy" type="Node3D" parent="." unique_id=1009775921]
-
-[node name="ThaoMoc" parent="Enemy" unique_id=614724691 node_paths=PackedStringArray("patrol_points") instance=ExtResource("8_hhinx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.35185, 2.0311432, 144.90802)
-patrol_points = [NodePath("../../Route/Marker3D"), NodePath("../../Route/Marker3D2"), NodePath("../../Route/Marker3D3"), NodePath("../../Route/Marker3D4")]
-
-[node name="ThaoMoc2" parent="Enemy" unique_id=624179477 node_paths=PackedStringArray("patrol_points") instance=ExtResource("8_hhinx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67.23056, 2.0311432, 165.27103)
-patrol_points = [NodePath("../../Route/Marker3D5"), NodePath("../../Route/Marker3D6"), NodePath("../../Route/Marker3D7")]
-
-[node name="ThaoMoc3" parent="Enemy" unique_id=515373745 node_paths=PackedStringArray("patrol_points") instance=ExtResource("8_hhinx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.46592, 2.0311432, 160.75018)
-patrol_points = [NodePath("../../Route/Marker3D6"), NodePath("../../Route/Marker3D5"), NodePath("../../Route/Marker3D7")]
-
-[node name="ThaoMoc4" parent="Enemy" unique_id=1162574677 node_paths=PackedStringArray("patrol_points") instance=ExtResource("8_hhinx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.6146, 2.0311432, 145.51941)
-patrol_points = [NodePath("../../Route/Marker3D9"), NodePath("../../Route/Marker3D8")]
-
-[node name="ThaoMoc5" parent="Enemy" unique_id=1697216817 node_paths=PackedStringArray("patrol_points") instance=ExtResource("8_hhinx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.5124, 2.0311432, 161.31671)
-patrol_points = [NodePath("../../Route/Marker3D5"), NodePath("../../Route/Marker3D11"), NodePath("../../Route/Marker3D10")]
-
 [node name="Route" type="Node3D" parent="." unique_id=1382572342]
 
 [node name="Marker3D" type="Marker3D" parent="Route" unique_id=1573927521]
@@ -141,3 +121,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.11394, 1.8366909, 167.0068
 
 [node name="Marker3D11" type="Marker3D" parent="Route" unique_id=1740563320]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 93.907715, 1.8366909, 158.50249)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1538355827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.224396, 0.8079343, 158.38057)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1588819555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.468713, 0)
+shape = SubResource("CylinderShape3D_ql73s")

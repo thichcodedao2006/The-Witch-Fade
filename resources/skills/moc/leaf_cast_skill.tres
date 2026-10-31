@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ProjectileSkillData" format=3 uid="uid://bcy0l07hefb7w"]
+
+[ext_resource type="PackedScene" uid="uid://c1x6a4c0av33u" path="res://scenes/skills/player/moc/skills/leaf_cast_skill.tscn" id="1_nxrqs"]
+[ext_resource type="Script" uid="uid://cmax6tu2p5f27" path="res://scripts/skills/data/projectile/projectile_skill_data.gd" id="1_uo1bi"]
+
+[resource]
+script = ExtResource("1_uo1bi")
+projectile_count = Array[int]([3, 1])
+spread_degrees = 15.0
+range_m = Array[float]([14.0, 7.0])
+id = &"MOC-00"
+display_name = "Lá phi đao"
+element = 2
+category = 0
+description = "Đòn nền. Quạt 3 lá bay thẳng 7 m, 3 × Power 9. Mỗi loạt 20% đặt 1 Gai."
+power = Array[float]([9.0, 18.0])
+cooldown = Array[float]([0.6, 0.0])
+scene = ExtResource("1_nxrqs")
+metadata/_custom_type_script = "uid://cmax6tu2p5f27"

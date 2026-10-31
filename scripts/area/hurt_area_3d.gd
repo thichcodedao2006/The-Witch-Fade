@@ -24,8 +24,11 @@ func _ready() -> void:
 func receive_hit(packet: DamagePacket) -> void:
 	if health == null or health.is_dead:
 		return
+	var before := health.current
 	var result := DamageCalculator.calculate(packet, stats, element, damage_multiplier)
 	var dealt := health.take_damage(result.amount, packet.source)
+	print("%s | tính ra %.1f | trừ thật %.1f | máu %.1f → %.1f" % [
+	owner.name, result.amount, dealt, before, health.current])
 	hit_received.emit(result, dealt)
 	EventBus.damage_dealt.emit(owner, result)
 

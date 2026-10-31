@@ -1,7 +1,7 @@
 # training_dummy.gd
 extends CharacterBody3D
 
-@export var auto_reset_time := 3.0      # tự hồi đầy máu sau 3 giây không bị đánh
+@export var auto_reset_time := 10      # tự hồi đầy máu sau 3 giây không bị đánh
 
 @onready var stats: StatsComponent = $StatsComponent
 @onready var health: HealthComponent = $HealthComponent

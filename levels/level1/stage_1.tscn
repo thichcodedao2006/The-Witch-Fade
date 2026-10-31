@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://dja7m3m3wvu13" path="res://scenes/objects/hammer_lv2.tscn" id="9_g3i0t"]
 [ext_resource type="PackedScene" uid="uid://u35y73js6d0q" path="res://assets/models/village/benchchair.glb" id="10_qdcde"]
 [ext_resource type="PackedScene" uid="uid://bddlknhereu3v" path="res://assets/models/village/house6.glb" id="11_chn3h"]
+[ext_resource type="PackedScene" uid="uid://cgknjoairb1hu" path="res://scenes/debug/dummy/training_dummy.tscn" id="15_tedfx"]
 
 [sub_resource type="Animation" id="Animation_rptxx"]
 length = 0.001
@@ -248,3 +249,7 @@ autoplay = &"fire"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1898306662]
 environment = SubResource("Environment_ql73s")
+
+[node name="TrainingDummy" parent="." unique_id=1872267396 instance=ExtResource("15_tedfx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.888805, 2.014761, 15.324655)
+auto_reset_time = 10

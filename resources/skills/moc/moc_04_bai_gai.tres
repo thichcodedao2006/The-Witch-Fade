@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://bor1a1pccf4s2"]
 
-[ext_resource type="Script" uid="uid://b2jqmk6qhx35o" path="res://scripts/skills/skill_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://b2jqmk6qhx35o" path="res://scripts/skills/data/skill_data.gd" id="1_data"]
 [ext_resource type="PackedScene" uid="uid://btjakdku41jeg" path="res://scenes/skills/player/moc/bai_gai.tscn" id="2_scene"]
 [ext_resource type="Texture2D" uid="uid://bxxklab5q0vgw" path="res://assets/vfx/moc/MOC-04/MOC-04_sheet.png" id="3_sheet"]
 
@@ -16,10 +16,10 @@ element = 2
 category = 3
 description = "Bãi bẫy 1,5 m tồn tại 20 s, tối đa 2 bãi. Power 50, Chậm 40% 2 s. Lv2: Power 60, tối đa 3 bãi, 2 Gai."
 icon = SubResource("Icon")
-area_shape = 1
-area_size = Array[Vector2]([Vector2(1.5, 0), Vector2(1.5, 0)])
 mana_cost = Array[float]([15.0, 15.0])
 cooldown = Array[float]([6.0, 6.0])
-cast_lock = 0.25
+area_shape = 1
+area_size = Array[Vector2]([Vector2(1.5, 0), Vector2(1.5, 0)])
 target_range = 4.0
+cast_lock = 0.25
 scene = ExtResource("2_scene")

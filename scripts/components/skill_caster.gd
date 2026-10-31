@@ -1,9 +1,14 @@
+# res://components/skill_caster.gd
 class_name SkillCaster
 extends Node
 
+## Thi triển skill của một nhân vật.
+## - equipped: các SkillInstance đang gắn (tạo từ scene). Bấm phím ô i → nhắm → thả → thi triển.
+## - Mana, hồi chiêu, khóa di chuyển xử lý ở đây; số liệu đọc từ SkillData.
+## - Quái: input_enabled = false, AI gọi cast_skill(data, dir, target).
+
 const SLOT_COUNT := 4
 
-## ========== SIGNAL ==========
 signal skill_cast(data: SkillData, level: int)
 signal cast_failed(data: SkillData, reason: StringName)   # &"cooldown", &"mana", &"locked"
 signal aim_started(data: SkillData)
@@ -11,44 +16,45 @@ signal aim_ended(data: SkillData, casted: bool)
 signal loadout_changed
 
 @export_group("Thanh skill")
-@export var basic: SkillData ## Skill mặc định của player
-@export var equipped: Array[SkillData] = [null, null, null, null]
-## Số skill ulti tối đa được gắn cùng lúc.
+## Scene SkillInstance gắn sẵn khi vào game.
+@export var basic_scene: PackedScene
+@export var default_loadout: Array[PackedScene] = [null, null, null, null]
 @export var max_ultimates := 1
 
 @export_group("Input")
 @export var input_enabled := true
 @export var basic_action: StringName = &"attack"
-## Action cho từng ô trong `slots`, cùng thứ tự.
 @export var slot_actions: Array[StringName] = [&"skill_1", &"skill_2", &"skill_3", &"skill_4"]
-@export var ultimate_action: StringName = &"ultimate"
 @export var cancel_action: StringName = &"skill_cancel"
 
 @export_group("Nhắm")
 @export var aim_indicator_scene: PackedScene = preload("res://scenes/ui/aim_indicator/skill_aim_indicator.tscn")
 
-@onready var _inventory: SkillInventory = get_parent().get_node_or_null("SkillInventory")
-@onready var _character: BaseCharacter = get_parent() as BaseCharacter
-
-## Kết quả nhắm: hướng (XZ, chuẩn hóa) và điểm đặt vùng.
 class Aim:
 	var dir := Vector3.MODEL_FRONT
 	var target := Vector3.ZERO
 
-var _cooldowns: Dictionary = {}         # skill id -> giây còn lại
-var _cooldown_totals: Dictionary = {}   # skill id -> tổng thời gian hồi của lần dùng gần nhất
-var _aiming: SkillData = null
-var _aiming_action: StringName = &""
+var basic: SkillInstance
+var equipped: Array[SkillInstance] = []
+var _others: Dictionary = {}                 # id -> SkillInstance (đòn quái, gọi bằng code)
+var _cooldowns: Dictionary = {}              # id -> giây còn lại
+var _cooldown_totals: Dictionary = {}        # id -> tổng thời gian hồi lần dùng gần nhất
+
+var _aiming_slot := -1
 var _indicator: SkillAimIndicator
 
+@onready var _inventory: SkillInventory = get_parent().get_node_or_null("SkillInventory")
+@onready var _character: BaseCharacter = get_parent() as BaseCharacter
+
 func _ready() -> void:
-	print("equipped: ", equipped.map(func(s): return s.id if s else "trống"))
-	print("slot_actions: ", slot_actions)
-	cast_failed.connect(func(data, reason): print("Không dùng được %s: %s" % [data.id, reason]))
 	if _character == null:
 		push_error("SkillCaster phải là con trực tiếp của một BaseCharacter")
 		set_physics_process(false)
 		return
+	equipped.resize(SLOT_COUNT)
+	basic = _create_from_scene(basic_scene)
+	for i in mini(default_loadout.size(), SLOT_COUNT):
+		equipped[i] = _create_from_scene(default_loadout[i])
 	if aim_indicator_scene:
 		_indicator = aim_indicator_scene.instantiate()
 		add_child(_indicator)
@@ -57,19 +63,51 @@ func _physics_process(delta: float) -> void:
 	_tick_cooldowns(delta)
 	if input_enabled:
 		_read_input()
-	if _aiming:
+	if _aiming_slot != -1:
 		_update_aim()
 
 # =================== API công khai ===================
 
-## Cho AI hoặc code khác thi triển skill với hướng và điểm đặt cho trước.
-func cast_skill(data: SkillData, dir: Vector3, target: Vector3) -> bool:
-	var aim := Aim.new()
-	aim.dir = dir.normalized()
-	aim.target = target
-	return _try_cast(data, aim)
+## Lý do không dùng được skill, hoặc &"" nếu được.
+func can_cast(data: SkillData) -> StringName:
+	if data == null or not _character.can_use_skills():
+		return &"locked"
+	if _cooldowns.has(data.id):
+		return &"cooldown"
+	var mana := _character.mana
+	if mana and not mana.has_mana(data.get_mana_cost(get_level(data))):
+		return &"mana"
+	return &""
 
-## Gắn skill vào ô. Trả về &"" nếu thành công, hoặc lý do thất bại.
+func get_level(data: SkillData) -> int:
+	if _inventory == null:
+		return data.min_level
+	return data.clamp_level(_inventory.get_level(data.id))
+
+func get_cooldown_left(data: SkillData) -> float:
+	return _cooldowns.get(data.id, 0.0)
+
+## 1 = vừa dùng, 0 = sẵn sàng.
+func get_cooldown_ratio(data: SkillData) -> float:
+	var total: float = _cooldown_totals.get(data.id, 0.0)
+	return clampf(get_cooldown_left(data) / total, 0.0, 1.0) if total > 0.0 else 0.0
+
+func execute_slot(index: int, dir: Vector3, target: Vector3) -> bool:
+	if index < 0 or index >= SLOT_COUNT:
+		return false
+	return _try_execute(equipped[index], _make_aim(dir, target))
+
+## Cho AI hoặc code khác thi triển một skill bất kỳ (không cần gắn vào ô).
+func cast_skill(data: SkillData, dir: Vector3, target: Vector3) -> bool:
+	var inst := _find_instance(data.id)
+	if inst == null:
+		inst = _create_from_id(data.id)
+		if inst == null:
+			return false
+		_others[data.id] = inst
+	return _try_execute(inst, _make_aim(dir, target))
+
+## Gắn skill vào ô theo id. Trả về &"" nếu thành công, hoặc lý do thất bại.
 func equip(slot: int, id: StringName) -> StringName:
 	if slot < 0 or slot >= SLOT_COUNT:
 		return &"invalid_slot"
@@ -78,137 +116,121 @@ func equip(slot: int, id: StringName) -> StringName:
 		return &"unknown"
 	if _inventory and not _inventory.has_skill(id):
 		return &"not_owned"
-
-	# Skill đã nằm ở ô khác thì chuyển sang ô mới
-	var old_slot := equipped.find(data)
-	if old_slot != -1 and old_slot != slot:
-		equipped[old_slot] = null
-
 	if data.is_ultimate():
 		var count := 0
 		for i in SLOT_COUNT:
-			if i != slot and equipped[i] and equipped[i].is_ultimate():
+			var s := equipped[i]
+			if i != slot and s and s.data and s.data.is_ultimate() and s.data.id != id:
 				count += 1
 		if count >= max_ultimates:
 			return &"too_many_ultimates"
+	if _aiming_slot == slot:
+		cancel_aim()
 
-	equipped[slot] = data
+	var inst: SkillInstance = null
+	var old_slot := _slot_of(id)
+	if old_slot != -1:                          # đã ở ô khác: chuyển sang
+		inst = equipped[old_slot]
+		equipped[old_slot] = null
+	else:
+		inst = _create_from_id(id)
+		if inst == null:
+			return &"no_scene"
+
+	if equipped[slot] and equipped[slot] != inst:
+		equipped[slot].queue_free()
+	equipped[slot] = inst
 	loadout_changed.emit()
 	return &""
-	
-func unequip(slot: int) -> void:
-	if slot >= 0 and slot < SLOT_COUNT and equipped[slot] != null:
-		equipped[slot] = null
-		loadout_changed.emit()
 
-## Danh sách ô cho HUD: [{ "data": SkillData, "action": StringName, "is_ultimate": bool }, …]
-## Ô đầu tiên là đòn nền, tiếp theo là 4 ô skill. Ô trống có "data" = null.
-func get_bar_entries() -> Array[Dictionary]:
-	var out: Array[Dictionary] = []
-	out.append({"data": basic, "action": basic_action, "is_ultimate": false})
-	for i in equipped.size():
-		var data: SkillData = equipped[i]
-		out.append({
-			"data": data,
-			"action": _slot_action(i),
-			"is_ultimate": data != null and data.is_ultimate(),
-		})
+func unequip(slot: int) -> void:
+	if slot < 0 or slot >= SLOT_COUNT or equipped[slot] == null:
+		return
+	if _aiming_slot == slot:
+		cancel_aim()
+	equipped[slot].queue_free()
+	equipped[slot] = null
+	loadout_changed.emit()
+
+## Cho HUD: [đòn nền, ô 1..4]. Ô trống là null.
+## inst.get_skill_data() lấy icon/tên; get_cooldown_ratio(inst.get_skill_data()) vẽ hồi chiêu.
+func get_bar_entries() -> Array[SkillInstance]:
+	var out: Array[SkillInstance] = [basic]
+	out.append_array(equipped)
 	return out
 
-func get_level(data: SkillData) -> int:
-	if _inventory == null:
-		return data.min_level              # enemy không có kho: dùng cấp thấp nhất
-	return data.clamp_level(_inventory.get_level(data.id))
-
-func get_cooldown_left(data: SkillData) -> float:
-	return _cooldowns.get(data.id, 0.0)
-
-## Tỉ lệ hồi chiêu còn lại: 1 = vừa dùng, 0 = sẵn sàng.
-func get_cooldown_ratio(data: SkillData) -> float:
-	var total: float = _cooldown_totals.get(data.id, 0.0)
-	if total <= 0.0:
-		return 0.0
-	return clampf(get_cooldown_left(data) / total, 0.0, 1.0)
-
-## Đủ Mana cho cấp hiện tại của skill không.
-func can_afford(data: SkillData) -> bool:
-	var mana := _character.mana
-	return mana == null or mana.has_mana(data.get_mana_cost(get_level(data)))
-
 func is_aiming() -> bool:
-	return _aiming != null
+	return _aiming_slot != -1
 
 func get_aiming_skill() -> SkillData:
-	return _aiming
+	if _aiming_slot == -1 or equipped[_aiming_slot] == null:
+		return null
+	return equipped[_aiming_slot].data
 
-## Hủy nhắm (cutscene, bị choáng…).
 func cancel_aim() -> void:
-	if _aiming:
+	if _aiming_slot != -1:
 		_end_aim(false)
 
 # =================== Input ===================
 
 func _read_input() -> void:
-	if _aiming and _has_action(cancel_action) and Input.is_action_just_pressed(cancel_action):
+	if _aiming_slot != -1 and _has_action(cancel_action) and Input.is_action_just_pressed(cancel_action):
 		cancel_aim()
 		return
 
-	for i in equipped.size():
-		_check_press(equipped[i], _slot_action(i))
+	for i in SLOT_COUNT:
+		var action := _slot_action(i)
+		if equipped[i] and _has_action(action) and Input.is_action_just_pressed(action):
+			_begin_aim(i)
 
-	if _aiming and not Input.is_action_pressed(_aiming_action):
-		_release_aim()                    # thả phím (kể cả lỡ mất sự kiện just_released)
+	if _aiming_slot != -1 and not Input.is_action_pressed(_slot_action(_aiming_slot)):
+		_release_aim()
 
-	if _aiming == null and basic and _has_action(basic_action) and Input.is_action_pressed(basic_action):
-		if get_cooldown_left(basic) <= 0.0 and _character.can_use_skills():
-			_try_cast(basic, _compute_aim(basic))
-
-func _check_press(data: SkillData, action: StringName) -> void:
-	if data and _has_action(action) and Input.is_action_just_pressed(action):
-		_begin_aim(data, action)
+	if _aiming_slot == -1 and basic and basic.data and _has_action(basic_action) \
+			and Input.is_action_pressed(basic_action) and can_cast(basic.data) == &"":
+		_try_execute(basic, _compute_aim(basic.data))
 
 # =================== Nhắm ===================
 
-func _begin_aim(data: SkillData, action: StringName) -> void:
-	var reason := _check(data)
+func _begin_aim(slot: int) -> void:
+	var inst := equipped[slot]
+	var reason := can_cast(inst.data)
 	if reason != &"":
-		cast_failed.emit(data, reason)
+		cast_failed.emit(inst.data, reason)
 		return
-	if _aiming:
+	if _aiming_slot != -1:
 		_end_aim(false)
-	_aiming = data
-	_aiming_action = action
+	_aiming_slot = slot
 	if _indicator:
-		_indicator.show_for(data, get_level(data))
-	aim_started.emit(data)
+		_indicator.show_for(inst.data, get_level(inst.data))
+	aim_started.emit(inst.data)
 	_update_aim()
 
 func _update_aim() -> void:
-	if not _character.can_use_skills():
+	var inst := equipped[_aiming_slot]
+	if inst == null or not _character.can_use_skills():
 		cancel_aim()
 		return
-	var aim := _compute_aim(_aiming)
+	var aim := _compute_aim(inst.data)
 	if _indicator:
-		var origin := _character.get_cast_origin(_aiming.cast_point, aim.dir)
-		origin.y = _character.global_position.y          # chỉ báo vẽ trên mặt đất
+		var origin := _character.get_cast_origin(inst.data.cast_point, aim.dir)
+		origin.y = _character.global_position.y
 		_indicator.update_aim(origin, aim.dir, aim.target)
 	_face(aim.dir)
 
 func _release_aim() -> void:
-	var data := _aiming
-	var casted := _try_cast(data, _compute_aim(data))
+	var inst := equipped[_aiming_slot]
+	var casted := _try_execute(inst, _compute_aim(inst.data)) if inst else false
 	_end_aim(casted)
 
 func _end_aim(casted: bool) -> void:
-	var data := _aiming
-	_aiming = null
-	_aiming_action = &""
+	var inst := equipped[_aiming_slot] if _aiming_slot != -1 else null
+	_aiming_slot = -1
 	if _indicator:
 		_indicator.hide_indicator()
-	aim_ended.emit(data, casted)
+	if inst:
+		aim_ended.emit(inst.data, casted)
 
-## Hướng = từ người dùng tới con trỏ chiếu xuống mặt phẳng ngang tại chân.
-## Điểm đặt = con trỏ, kẹp trong target_range (skill có target_range = 0: tại chân người dùng).
 func _compute_aim(data: SkillData) -> Aim:
 	var aim := Aim.new()
 	var origin := _character.global_position
@@ -241,41 +263,54 @@ func _face(dir: Vector3) -> void:
 
 # =================== Thi triển ===================
 
-## Lý do không thi triển được, hoặc &"" nếu được.
-func _check(data: SkillData) -> StringName:
-	if data == null or data.scene == null or not _character.can_use_skills():
-		return &"locked"
-	if _cooldowns.has(data.id):
-		return &"cooldown"
-	if not can_afford(data):
-		return &"mana"
-	return &""
-
-func _try_cast(data: SkillData, aim: Aim) -> bool:
-	var reason := _check(data)
+func _try_execute(inst: SkillInstance, aim: Aim) -> bool:
+	if inst == null or inst.data == null:
+		return false
+	var data := inst.data
+	var reason := can_cast(data)
 	if reason != &"":
 		cast_failed.emit(data, reason)
 		return false
+
 	var level := get_level(data)
 	if _character.mana:
 		_character.mana.spend(data.get_mana_cost(level))
 	_face(aim.dir)
 
-	var instance: SkillInstance = data.scene.instantiate()
-	instance.setup(_character, data, level, aim.dir, aim.target)
-	_world().add_child(instance)
+	inst.execute(level, aim.dir, aim.target)
 
-	if data.cast_lock > 0.0:
-		_character.lock_movement(data.cast_lock)
 	var cd := data.get_cooldown(level)
 	if cd > 0.0:
 		_cooldowns[data.id] = cd
 		_cooldown_totals[data.id] = cd
+	if data.cast_lock > 0.0:
+		_character.lock_movement(data.cast_lock)
 	skill_cast.emit(data, level)
 	EventBus.skill_cast.emit(_character, data.id)
 	return true
 
 # =================== Nội bộ ===================
+
+func _create_from_scene(scene: PackedScene) -> SkillInstance:
+	if scene == null:
+		return null
+	var inst := scene.instantiate() as SkillInstance
+	if inst == null:
+		push_warning("SkillCaster: gốc scene không phải SkillInstance")
+		return null
+	inst.setup(_character)
+	add_child(inst)                              # _ready() của inst nạp data từ SkillDB
+	return inst
+
+func _create_from_id(id: StringName) -> SkillInstance:
+	var data := SkillDB.get_skill(id)
+	if data == null or data.scene == null:
+		push_warning("SkillCaster: skill '%s' không có scene" % id)
+		return null
+	var inst := _create_from_scene(data.scene)
+	if inst and inst.skill_id != id:
+		push_warning("SkillCaster: scene của '%s' đang ghi skill_id '%s'" % [id, inst.skill_id])
+	return inst
 
 func _tick_cooldowns(delta: float) -> void:
 	for id in _cooldowns.keys():
@@ -284,11 +319,37 @@ func _tick_cooldowns(delta: float) -> void:
 			_cooldowns.erase(id)
 			_cooldown_totals.erase(id)
 
+func _all_instances() -> Array[SkillInstance]:
+	var out: Array[SkillInstance] = []
+	if basic:
+		out.append(basic)
+	for inst in equipped:
+		if inst:
+			out.append(inst)
+	for inst in _others.values():
+		out.append(inst)
+	return out
+
+func _find_instance(id: StringName) -> SkillInstance:
+	for inst in _all_instances():
+		if inst.skill_id == id:
+			return inst
+	return null
+
+func _slot_of(id: StringName) -> int:
+	for i in SLOT_COUNT:
+		if equipped[i] and equipped[i].skill_id == id:
+			return i
+	return -1
+
+func _make_aim(dir: Vector3, target: Vector3) -> Aim:
+	var aim := Aim.new()
+	aim.dir = dir.normalized()
+	aim.target = target
+	return aim
+
 func _slot_action(index: int) -> StringName:
 	return slot_actions[index] if index < slot_actions.size() else &""
 
 func _has_action(action: StringName) -> bool:
 	return action != &"" and InputMap.has_action(action)
-
-func _world() -> Node:
-	return _character.get_parent() if _character.get_parent() else get_tree().current_scene
