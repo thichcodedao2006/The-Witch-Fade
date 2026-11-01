@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://6fm653emr583"]
+
+[ext_resource type="Script" uid="uid://cq108o8ek3ftm" path="res://scenes/skills/player/moc/skills/spike_trap_skill.gd" id="1_y4h62"]
+[ext_resource type="PackedScene" uid="uid://cxk8mhvndubft" path="res://scenes/skills/player/moc/instances/spike_seed.tscn" id="2_givy4"]
+[ext_resource type="PackedScene" uid="uid://bjhkxodiuvfv" path="res://scenes/skills/player/moc/instances/spike_trap.tscn" id="3_cdkuu"]
+
+[node name="SpikeTrapSkill" type="Node" unique_id=1915213787]
+script = ExtResource("1_y4h62")
+throw_scene = ExtResource("2_givy4")
+trap_scenes = Array[PackedScene]([ExtResource("3_cdkuu")])
+skill_id = &"MOC-04"

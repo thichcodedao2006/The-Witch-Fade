@@ -1,0 +1,231 @@
+[gd_scene format=3 uid="uid://cpdwfgg1lk2v2"]
+
+[ext_resource type="Script" uid="uid://7babxwpa0bdb" path="res://scenes/skills/player/moc/instances/vine_whip.gd" id="1_5o0ph"]
+[ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="1_r5f53"]
+[ext_resource type="SpriteFrames" uid="uid://djh555jiycakq" path="res://assets/vfx/moc/MOC-01/MOC-01_frames.tres" id="2_f7pu5"]
+[ext_resource type="Resource" uid="uid://dayodgjk4xjw3" path="res://resources/combat/status/slow_vine.tres" id="2_s8lwb"]
+[ext_resource type="Texture2D" uid="uid://bgrbu2g6ndgh0" path="res://assets/vfx/moc/MOC-01/MOC-01_sheet.png" id="4_s8lwb"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ql73s"]
+radius = 0.15576172
+height = 2.8255005
+
+[sub_resource type="AtlasTexture" id="At_11"]
+atlas = ExtResource("4_s8lwb")
+region = Rect2(4, 160, 48, 48)
+
+[sub_resource type="AtlasTexture" id="At_12"]
+atlas = ExtResource("4_s8lwb")
+region = Rect2(56, 160, 48, 48)
+
+[sub_resource type="AtlasTexture" id="At_13"]
+atlas = ExtResource("4_s8lwb")
+region = Rect2(108, 160, 48, 48)
+
+[sub_resource type="AtlasTexture" id="At_14"]
+atlas = ExtResource("4_s8lwb")
+region = Rect2(160, 160, 48, 48)
+
+[sub_resource type="AtlasTexture" id="At_1"]
+atlas = ExtResource("4_s8lwb")
+region = Rect2(4, 4, 112, 48)
+
+[sub_resource type="AtlasTexture" id="At_2"]
+atlas = ExtResource("4_s8lwb")
+region = Rect2(120, 4, 112, 48)
+
+[sub_resource type="AtlasTexture" id="At_3"]
+atlas = ExtResource("4_s8lwb")
+region = Rect2(236, 4, 112, 48)
+
+[sub_resource type="AtlasTexture" id="At_4"]
+atlas = ExtResource("4_s8lwb")
+region = Rect2(352, 4, 112, 48)
+
+[sub_resource type="AtlasTexture" id="At_5"]
+atlas = ExtResource("4_s8lwb")
+region = Rect2(468, 4, 112, 48)
+
+[sub_resource type="AtlasTexture" id="At_6"]
+atlas = ExtResource("4_s8lwb")
+region = Rect2(4, 56, 112, 48)
+
+[sub_resource type="AtlasTexture" id="At_7"]
+atlas = ExtResource("4_s8lwb")
+region = Rect2(120, 56, 112, 48)
+
+[sub_resource type="AtlasTexture" id="At_19"]
+atlas = ExtResource("4_s8lwb")
+region = Rect2(4, 248, 112, 48)
+
+[sub_resource type="AtlasTexture" id="At_20"]
+atlas = ExtResource("4_s8lwb")
+region = Rect2(120, 248, 112, 48)
+
+[sub_resource type="AtlasTexture" id="At_21"]
+atlas = ExtResource("4_s8lwb")
+region = Rect2(236, 248, 112, 48)
+
+[sub_resource type="AtlasTexture" id="At_8"]
+atlas = ExtResource("4_s8lwb")
+region = Rect2(4, 108, 112, 48)
+
+[sub_resource type="AtlasTexture" id="At_9"]
+atlas = ExtResource("4_s8lwb")
+region = Rect2(120, 108, 112, 48)
+
+[sub_resource type="AtlasTexture" id="At_10"]
+atlas = ExtResource("4_s8lwb")
+region = Rect2(236, 108, 112, 48)
+
+[sub_resource type="AtlasTexture" id="At_15"]
+atlas = ExtResource("4_s8lwb")
+region = Rect2(4, 212, 48, 32)
+
+[sub_resource type="AtlasTexture" id="At_16"]
+atlas = ExtResource("4_s8lwb")
+region = Rect2(56, 212, 48, 32)
+
+[sub_resource type="AtlasTexture" id="At_17"]
+atlas = ExtResource("4_s8lwb")
+region = Rect2(108, 212, 48, 32)
+
+[sub_resource type="AtlasTexture" id="At_18"]
+atlas = ExtResource("4_s8lwb")
+region = Rect2(160, 212, 48, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r4l5f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_14")
+}],
+"loop": 0,
+"name": &"hit_leaves",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_5")
+}],
+"loop": 0,
+"name": &"lash",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_7")
+}],
+"loop": 0,
+"name": &"lash_hit",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At_19")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_20")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_21")
+}],
+"loop": 0,
+"name": &"pull",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_10")
+}],
+"loop": 0,
+"name": &"retract",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_17")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_18")
+}],
+"loop": 1,
+"name": &"wrap",
+"speed": 8.0
+}]
+
+[node name="VineWhip" type="Node3D" unique_id=1915162627]
+script = ExtResource("1_5o0ph")
+slow_status = ExtResource("2_s8lwb")
+cast_delay = 0.3
+extend_time = 0.4
+
+[node name="Pivot" type="Node3D" parent="." unique_id=2036360456]
+
+[node name="HitArea3D" type="Area3D" parent="Pivot" unique_id=727740922]
+script = ExtResource("1_r5f53")
+auto_hit_on_enter = false
+metadata/_custom_type_script = "uid://bvv36o7f0oebf"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pivot/HitArea3D" unique_id=541832130]
+transform = Transform3D(-0.01666199, 0.9998612, 0, -0.9998612, -0.01666199, 0, 0, 0, 1, -0.09548229, -0.11810657, 0)
+shape = SubResource("CapsuleShape3D_ql73s")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1344269943]
+
+[node name="Vine" type="AnimatedSprite3D" parent="Visual" unique_id=729916872]
+offset = Vector2(50, 0)
+pixel_size = 0.03
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_r4l5f")
+animation = &"lash"
+frame = 4
+frame_progress = 1.0
+
+[node name="CastEffect" type="AnimatedSprite3D" parent="Visual" unique_id=1912749181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15629077, -0.1)
+pixel_size = 0.03
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = ExtResource("2_f7pu5")
+animation = &"hit_leaves"
+frame = 3
+frame_progress = 1.0

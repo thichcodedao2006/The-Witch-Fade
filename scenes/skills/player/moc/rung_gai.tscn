@@ -1,6 +1,0 @@
-[gd_scene format=3]
-
-[ext_resource type="Script" uid="uid://crv67kf5tirl6" path="res://scenes/skills/player/moc/rung_gai.gd" id="1_skill"]
-
-[node name="RungGai" type="Node3D"]
-script = ExtResource("1_skill")

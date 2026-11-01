@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b2hqsaunks1gx"]
+
+[ext_resource type="Script" uid="uid://b4q844tb7forx" path="res://scenes/skills/player/moc/skills/jungle_skill.gd" id="1_lwcv0"]
+[ext_resource type="PackedScene" uid="uid://cuxboautanchi" path="res://scenes/skills/player/moc/instances/jungle_area.tscn" id="2_p1qv4"]
+[ext_resource type="PackedScene" uid="uid://kck1lukgtyci" path="res://scenes/skills/player/moc/instances/jungle_pillar.tscn" id="3_drj3k"]
+
+[node name="JungleSkill" type="Node" unique_id=1859477618]
+script = ExtResource("1_lwcv0")
+telegraph_scene = ExtResource("2_p1qv4")
+pillar_scene = ExtResource("3_drj3k")
+first_ring = 2.0
+ring_spacing = 2.0
+pillar_spacing = 2.8
+skill_id = &"MOC-09"

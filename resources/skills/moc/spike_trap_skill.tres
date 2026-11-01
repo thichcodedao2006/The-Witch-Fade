@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="TrapSkillData" format=3 uid="uid://b5snhibajtcyd"]
+
+[ext_resource type="Script" uid="uid://qkbvavxpwc7m" path="res://scripts/skills/data/area/trap/trap_skill_data.gd" id="1_xwhv0"]
+
+[resource]
+script = ExtResource("1_xwhv0")
+control_duration = Array[float]([10.0, 10.0])
+id = &"MOC-04"
+display_name = "Bãi gai"
+element = 2
+category = 3
+power = Array[float]([50.0, 60.0])
+mana_cost = Array[float]([15.0, 15.0])
+cooldown = Array[float]([5.0, 5.0])
+area_shape = 1
+area_size = Array[Vector2]([Vector2(1.5, 0), Vector2(1.5, 0)])
+target_range = 6.0
+cast_lock = 0.25
+metadata/_custom_type_script = "uid://qkbvavxpwc7m"

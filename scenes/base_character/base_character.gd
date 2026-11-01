@@ -97,7 +97,7 @@ func _update_movement(delta: float) -> void:
 	# Cach fix la cho ra sau move_and_slide
 	if _move_lock_time > 0.0:
 		_move_lock_time -= delta
-	if is_move_locked():
+	if is_movement_locked():
 		velocity.x = 0.0
 		velocity.z = 0.0
 	if not is_on_floor():
@@ -154,17 +154,23 @@ func turn_down() -> void:
 
 ## Khóa di chuyển ngang trong N giây (thi triển skill, cái giá của tối thượng).
 ## Gọi nhiều lần thì giữ thời gian dài nhất.
+## Khóa di chuyển trong seconds giây (thời gian ngắn nhất, không rút ngắn khóa đang có).
 func lock_movement(seconds: float) -> void:
-	_move_lock_time = maxf(_move_lock_time, seconds)
+	var now := Time.get_ticks_msec() / 1000.0
+	_move_lock_time = maxf(_move_lock_time, now + seconds)
+	velocity.x = 0.0
+	velocity.z = 0.0
+	
+## Mở khóa ngay (skill kết thúc sớm hơn dự kiến).
+func unlock_movement() -> void:
+	_move_lock_time = 0.0
 
-## SkillCaster hỏi hàm này trước khi nhắm / thi triển. Lớp con ghi đè để chặn thêm (vd. đang lướt).
-## Bị Trói vẫn thi triển được (docx: "vẫn tấn công tại chỗ").
+func is_movement_locked() -> bool:
+	return Time.get_ticks_msec() / 1000.0 < _move_lock_time
+
+## Đang khóa thì không dùng skill khác.
 func can_use_skills() -> bool:
-	return health == null or not health.is_dead
-
-## true khi đang bị khóa do thi triển hoặc bị Trói.
-func is_move_locked() -> bool:
-	return _move_lock_time > 0.0 or (status != null and status.is_rooted())
+	return not is_movement_locked() and (health == null or not health.is_dead)
 
 func jump() -> void:
 	if count == 0:

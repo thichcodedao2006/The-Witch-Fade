@@ -33,7 +33,7 @@ func get_source() -> Node:
 
 func _ready() -> void:
 	monitoring = true
-	monitorable = false
+	monitorable = true
 	if auto_hit_on_enter:
 		area_entered.connect(_on_area_entered)
 

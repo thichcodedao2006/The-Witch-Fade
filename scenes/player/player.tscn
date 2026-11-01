@@ -17,15 +17,14 @@
 [ext_resource type="Script" uid="uid://dfofvtwdlxlpy" path="res://scripts/components/health_component.gd" id="12_ugbui"]
 [ext_resource type="Script" uid="uid://dfsajn5c41g4h" path="res://scripts/components/mana_component.gd" id="13_fcs02"]
 [ext_resource type="Script" uid="uid://xe60xdto00vl" path="res://scripts/components/stats_component.gd" id="14_myrg7"]
+[ext_resource type="PackedScene" uid="uid://c1x6a4c0av33u" path="res://scenes/skills/player/moc/skills/leaf_cast_skill.tscn" id="19_3j4b4"]
 [ext_resource type="Script" uid="uid://bnsypn3brmp4t" path="res://scripts/inventory/skill_inventory.gd" id="19_lgqa7"]
 [ext_resource type="Script" uid="uid://gdxiht6hv2e5" path="res://scripts/components/skill_caster.gd" id="20_skcast"]
-[ext_resource type="Script" uid="uid://b2jqmk6qhx35o" path="res://scripts/skills/skill_data.gd" id="21_skdata"]
-[ext_resource type="Resource" uid="uid://m4xbptkqpro1" path="res://resources/skills/moc/moc_00_la_phi_dao.tres" id="22_moc00"]
-[ext_resource type="Resource" uid="uid://cr14n5qpyfwr8" path="res://resources/skills/moc/moc_01_roi_day_leo.tres" id="23_moc01"]
-[ext_resource type="Resource" uid="uid://pu3wgwwy2dlc" path="res://resources/skills/moc/moc_02_re_troi.tres" id="24_moc02"]
+[ext_resource type="PackedScene" uid="uid://bc1nviqt11afm" path="res://scenes/skills/player/moc/skills/vine_whip_skill.tscn" id="20_yj68g"]
+[ext_resource type="PackedScene" uid="uid://cc2mtjhwoew2p" path="res://scenes/skills/player/moc/skills/root_bind_skill.tscn" id="21_ioxgp"]
+[ext_resource type="PackedScene" uid="uid://6fm653emr583" path="res://scenes/skills/player/moc/skills/spike_trap_skill.tscn" id="22_cnsyf"]
+[ext_resource type="PackedScene" uid="uid://b2hqsaunks1gx" path="res://scenes/skills/player/moc/skills/jungle_skill.tscn" id="23_007i1"]
 [ext_resource type="Script" uid="uid://cx5axqwydxt15" path="res://scripts/shaders/hit_flash.gd" id="25_007i1"]
-[ext_resource type="Resource" uid="uid://bor1a1pccf4s2" path="res://resources/skills/moc/moc_04_bai_gai.tres" id="25_moc04"]
-[ext_resource type="Resource" uid="uid://d0qo7qw7mty22" path="res://resources/skills/moc/moc_09_rung_gai.tres" id="26_moc09"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_007i1"]
 resource_local_to_scene = true
@@ -59,18 +58,6 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("HoldPoint:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 1.9, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_ll53q"]
@@ -207,18 +194,6 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("HoldPoint:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.15, 0.3, 0.44999996),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(0, 1.6, 0), Vector3(0, 2, 0), Vector3(0, 1.8, 0), Vector3(0, 1.9, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_rke6w"]
@@ -1300,6 +1275,7 @@ metadata/_custom_type_script = "uid://clw03abs2j8ss"
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=604982565]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.82243204)
 material_override = SubResource("ShaderMaterial_007i1")
+instance_shader_parameters/dim_exempt = 1.0
 offset = Vector2(0, 22)
 pixel_size = 0.0625
 billboard = 1
@@ -1359,7 +1335,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.796067, 0.97273827)
 shape = SubResource("BoxShape3D_ql73s")
 
 [node name="CastPoint" type="Marker3D" parent="Direction" unique_id=1852347286]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33430803, 1.442081)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3452239, 1.442081)
 
 [node name="RoiCastPoint" type="Marker3D" parent="Direction" unique_id=812414671]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4929775, 1.2873037)
@@ -1422,8 +1398,8 @@ metadata/_custom_type_script = "uid://xe60xdto00vl"
 
 [node name="SkillCaster" type="Node" parent="." unique_id=931318437]
 script = ExtResource("20_skcast")
-basic = ExtResource("22_moc00")
-equipped = Array[ExtResource("21_skdata")]([ExtResource("23_moc01"), ExtResource("24_moc02"), ExtResource("25_moc04"), ExtResource("26_moc09")])
+basic_scene = ExtResource("19_3j4b4")
+default_loadout = Array[PackedScene]([ExtResource("20_yj68g"), ExtResource("21_ioxgp"), ExtResource("22_cnsyf"), ExtResource("23_007i1")])
 
 [node name="SkillInventory" type="Node" parent="." unique_id=69961387]
 script = ExtResource("19_lgqa7")

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://brx5svi8gsav3"]
+
+[ext_resource type="Script" uid="uid://bvhdlt84shanc" path="res://scenes/skills/player/moc/instances/root_rise.gd" id="1_1fvfe"]
+[ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="1_6up01"]
+[ext_resource type="Resource" uid="uid://ctulsf28u5p6q" path="res://resources/combat/status/root.tres" id="2_265a3"]
+[ext_resource type="SpriteFrames" uid="uid://ddynbkk5t5q4k" path="res://assets/vfx/moc/MOC-02/MOC-02_frames.tres" id="2_w0hxb"]
+[ext_resource type="Resource" uid="uid://qro47mta8ppa" path="res://resources/combat/status/leech.tres" id="3_wmc0g"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ql73s"]
+height = 1.2128296
+radius = 1.0844727
+
+[node name="RootRise" type="Node3D" unique_id=1125911990 node_paths=PackedStringArray("hit_area", "roots")]
+script = ExtResource("1_1fvfe")
+root_status = ExtResource("2_265a3")
+leech_status_lv2 = ExtResource("3_wmc0g")
+hit_area = NodePath("HitArea3D")
+roots = NodePath("Root")
+scale_with_level = true
+
+[node name="Root" type="AnimatedSprite3D" parent="." unique_id=8103787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0532906, -0.10482299)
+pixel_size = 0.06
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = ExtResource("2_w0hxb")
+animation = &"hold"
+
+[node name="HitArea3D" type="Area3D" parent="." unique_id=1563863425]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("1_6up01")
+metadata/_custom_type_script = "uid://bvv36o7f0oebf"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitArea3D" unique_id=404232232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68859625, 0)
+shape = SubResource("CylinderShape3D_ql73s")

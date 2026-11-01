@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c4j47eyr32c0p"]
+
+[ext_resource type="Script" uid="uid://d4klbu3tt4v3m" path="res://scenes/skills/player/moc/instances/root_area.gd" id="1_b851p"]
+[ext_resource type="SpriteFrames" uid="uid://ddynbkk5t5q4k" path="res://assets/vfx/moc/MOC-02/MOC-02_frames.tres" id="1_i1fif"]
+
+[node name="RootArea" type="Node3D" unique_id=537299378 node_paths=PackedStringArray("ring")]
+script = ExtResource("1_b851p")
+ring = NodePath("Area")
+scale_with_level = true
+
+[node name="Area" type="AnimatedSprite3D" parent="." unique_id=1408802319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0.02, 0)
+offset = Vector2(0, 15)
+pixel_size = 0.06
+axis = 1
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = ExtResource("1_i1fif")
+animation = &"telegraph"

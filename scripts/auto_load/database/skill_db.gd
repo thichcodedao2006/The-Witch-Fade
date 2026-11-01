@@ -1,9 +1,11 @@
+# res://core/skill_db.gd  → Autoload "SkillDB"
 extends Node
 
-## đường dẫn các file thông tin của skill 
+## Thư viện skill của game: id → SkillData. Mọi nơi cần SkillData đều lấy qua đây.
+
 const SKILL_DIR := "res://resources/skills"
 
-var _skills: Dictionary = {}       # id -> SkillData
+var _skills: Dictionary = {}
 
 func _ready() -> void:
 	_scan(SKILL_DIR)
@@ -28,13 +30,13 @@ func _scan(path: String) -> void:
 		push_error("SkillDB: không mở được thư mục " + path)
 		return
 	for file in dir.get_files():
-		file = file.trim_suffix(".remap")          # bản export đổi đuôi file thành .remap
+		file = file.trim_suffix(".remap")              # bản export đổi đuôi .tres thành .remap
 		if not file.ends_with(".tres"):
 			continue
 		var skill := load(path.path_join(file)) as SkillData
 		if skill and skill.id != &"":
 			if _skills.has(skill.id):
-				push_warning("SkillDB: trùng ID " + skill.id)
+				push_warning("SkillDB: trùng id " + skill.id)
 			_skills[skill.id] = skill
 	for sub in dir.get_directories():
 		_scan(path.path_join(sub))

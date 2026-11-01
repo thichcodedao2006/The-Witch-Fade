@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://cjty8u2yc73sc"]
-
-[ext_resource type="Script" uid="uid://dxfma3gtaru1d" path="res://scenes/skills/player/moc/la_phi_dao.gd" id="1_skill"]
-
-[node name="LaPhiDao" type="Node3D" unique_id=1978087643]
-script = ExtResource("1_skill")

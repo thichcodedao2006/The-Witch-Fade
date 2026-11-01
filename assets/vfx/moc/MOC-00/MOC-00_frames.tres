@@ -50,22 +50,6 @@ region = Rect2(316, 56, 48, 48)
 atlas = ExtResource("1_sheet")
 region = Rect2(368, 56, 48, 48)
 
-[sub_resource type="AtlasTexture" id="At_13"]
-atlas = ExtResource("1_sheet")
-region = Rect2(4, 108, 40, 16)
-
-[sub_resource type="AtlasTexture" id="At_14"]
-atlas = ExtResource("1_sheet")
-region = Rect2(48, 108, 40, 16)
-
-[sub_resource type="AtlasTexture" id="At_15"]
-atlas = ExtResource("1_sheet")
-region = Rect2(92, 108, 40, 16)
-
-[sub_resource type="AtlasTexture" id="At_16"]
-atlas = ExtResource("1_sheet")
-region = Rect2(136, 108, 40, 16)
-
 [sub_resource type="AtlasTexture" id="At_17"]
 atlas = ExtResource("1_sheet")
 region = Rect2(4, 128, 48, 48)
@@ -101,6 +85,22 @@ region = Rect2(40, 180, 32, 32)
 [sub_resource type="AtlasTexture" id="At_25"]
 atlas = ExtResource("1_sheet")
 region = Rect2(76, 180, 32, 32)
+
+[sub_resource type="AtlasTexture" id="At_13"]
+atlas = ExtResource("1_sheet")
+region = Rect2(4, 108, 40, 16)
+
+[sub_resource type="AtlasTexture" id="At_14"]
+atlas = ExtResource("1_sheet")
+region = Rect2(48, 108, 40, 16)
+
+[sub_resource type="AtlasTexture" id="At_15"]
+atlas = ExtResource("1_sheet")
+region = Rect2(92, 108, 40, 16)
+
+[sub_resource type="AtlasTexture" id="At_16"]
+atlas = ExtResource("1_sheet")
+region = Rect2(136, 108, 40, 16)
 
 [resource]
 animations = [{
@@ -148,24 +148,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"fly",
-"speed": 16.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("At_13")
-}, {
-"duration": 1.0,
-"texture": SubResource("At_14")
-}, {
-"duration": 1.0,
-"texture": SubResource("At_15")
-}, {
-"duration": 1.0,
-"texture": SubResource("At_16")
-}],
-"loop": 1,
-"name": &"trail",
-"speed": 12.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -203,4 +186,21 @@ animations = [{
 "loop": 1,
 "name": &"thorn",
 "speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_16")
+}],
+"loop": 1,
+"name": &"trail",
+"speed": 12.0
 }]

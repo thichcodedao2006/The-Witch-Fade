@@ -36,18 +36,18 @@ func _set_states_parent_node(parent_node: Node) -> void:
 
 func change_state(new_state: FSMState) -> void:
 	if new_state == null:
-		if debug:
-			print("Warning: Trying to change to null state")
+		#if debug:
+			#print("Warning: Trying to change to null state")
 		return
 
 	if new_state == current_state:
-		if debug:
-			print("Warning: Trying to change to same state")
+		#if debug:
+			#print("Warning: Trying to change to same state")
 		return
 
 	if not states.has(new_state.name.to_lower()):
-		if debug:
-			print("Warning: State ", new_state.name, " not found in states")
+		#if debug:
+			#print("Warning: State ", new_state.name, " not found in states")
 		return
 	_next_state = new_state
 

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ddbmptltvpvfr"]
+
+[ext_resource type="SpriteFrames" uid="uid://djh555jiycakq" path="res://assets/vfx/moc/MOC-01/MOC-01_frames.tres" id="1_aoqlq"]
+
+[node name="VineSlowEffect" type="Node3D" unique_id=1967651655]
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1811845339]
+pixel_size = 0.03
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = ExtResource("1_aoqlq")
+animation = &"wrap"
+autoplay = "wrap"
+frame_progress = 0.9833713

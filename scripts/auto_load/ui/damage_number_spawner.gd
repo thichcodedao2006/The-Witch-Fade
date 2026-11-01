@@ -5,6 +5,8 @@ const SCENE: PackedScene = preload("res://scenes/ui/damage_number.tscn")
 const POOL_SIZE := 24
 ## Độ cao đầu mặc định khi mục tiêu không có node HeadPoint.
 const DEFAULT_HEAD_HEIGHT := 1.2
+const STACK_WINDOW := 0.15        # các số trúng cùng mục tiêu trong 0,15 s sẽ xếp chồng
+const STACK_STEP := 0.3           # mỗi số xếp cao hơn số trước bao nhiêu (mét)
 
 const COLORS := {
 	Constants.Element.NONE: Color.WHITE,
@@ -16,6 +18,7 @@ const COLORS := {
 }
 
 var _free: Array[Label3D] = []
+var _recent := {}                 # target -> { "time": giây, "count": số đã hiện }
 
 func _ready() -> void:
 	for i in POOL_SIZE:
@@ -28,7 +31,7 @@ func _on_damage_dealt(target: Node, result: DamageResult) -> void:
 		result.amount,
 		COLORS.get(result.packet.element, Color.WHITE),
 		result.is_reaction(),
-		_get_head_position(target, result),
+		_get_head_position(target, result) + _stack_offset(target),
 		_get_side(target, result))
 
 ## Vị trí đầu: node HeadPoint của mục tiêu nếu có, không thì độ cao mặc định.
@@ -69,3 +72,15 @@ func _create() -> Label3D:
 
 func _on_number_finished(number: Label3D) -> void:
 	_free.append(number)
+	
+func _stack_offset(target: Node) -> Vector3:
+	var now := Time.get_ticks_msec() / 1000.0
+	var entry: Dictionary = _recent.get(target, {"time": -1.0, "count": 0})
+	if now - float(entry.time) > STACK_WINDOW:
+		entry.count = 0
+	entry.time = now
+	var count: int = entry.count
+	var offset: Vector3 = Vector3.UP * STACK_STEP * count
+	entry.count = count + 1
+	_recent[target] = entry
+	return offset

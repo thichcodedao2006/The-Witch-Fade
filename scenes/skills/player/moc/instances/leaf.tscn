@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bxj22g1usqty1"]
+
+[ext_resource type="Script" uid="uid://c1c5r408naivc" path="res://scenes/skills/player/moc/instances/leaf.gd" id="1_tctsr"]
+[ext_resource type="PackedScene" uid="uid://e3var7i3o2st" path="res://scenes/skills/player/moc/effects/hit_effect.tscn" id="2_e0xxa"]
+[ext_resource type="SpriteFrames" uid="uid://c54sjmy1x0r6j" path="res://assets/vfx/moc/MOC-00/MOC-00_frames.tres" id="2_tctsr"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_tctsr"]
+radius = 0.35366893
+
+[node name="Leaf" type="Area3D" unique_id=535958810 node_paths=PackedStringArray("visual")]
+script = ExtResource("1_tctsr")
+visual = NodePath("Visual")
+hit_effect = ExtResource("2_e0xxa")
+metadata/_custom_type_script = "uid://bbloi2mcbkfh6"
+
+[node name="Visual" type="Node3D" parent="." unique_id=1982947434]
+transform = Transform3D(1, -1.7484555e-07, 0, 1.7484555e-07, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="Visual" unique_id=178944094]
+pixel_size = 0.03
+alpha_cut = 1
+texture_filter = 0
+render_priority = 1
+sprite_frames = ExtResource("2_tctsr")
+animation = &"fly"
+autoplay = "fly"
+frame_progress = 0.97568417
+
+[node name="Trail" type="AnimatedSprite3D" parent="Visual" unique_id=296626500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6109843, -0.013193488, -0.11686796)
+pixel_size = 0.03
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = ExtResource("2_tctsr")
+animation = &"trail"
+autoplay = "trail"
+frame_progress = 0.5513568
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2132030437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13920659, 0.15, 0)
+shape = SubResource("SphereShape3D_tctsr")

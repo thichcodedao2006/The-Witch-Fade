@@ -6,6 +6,13 @@ uniform sampler2D sprite_texture : source_color, filter_nearest;
 uniform vec4 flash_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
 uniform float flash_amount : hint_range(0.0, 1.0) = 0.0;
 
+// Làm tối toàn cảnh (ulti, cutscene). 0 = bình thường, 1 = tối hẳn.
+// Đăng ký trong Project Settings → Shader Globals (tên world_dim, kiểu float, mặc định 0).
+global uniform float world_dim;
+// 1 = sprite này không bị làm tối (Player trong lúc ulti).
+// Đặt riêng cho từng sprite ở mục Instance Shader Parameters.
+instance uniform float dim_exempt = 0.0;
+
 void vertex() {
 	// Billboard giữ scale. Xóa khối này nếu Sprite3D không dùng billboard.
 	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(
@@ -20,7 +27,14 @@ void vertex() {
 
 void fragment() {
 	vec4 tex = texture(sprite_texture, UV);
-	ALBEDO = mix(tex.rgb * COLOR.rgb, flash_color.rgb, flash_amount);
+
+	// Màu gốc (nhân modulate) → chớp trắng khi trúng đòn
+	vec3 col = mix(tex.rgb * COLOR.rgb, flash_color.rgb, flash_amount);
+
+	// Làm tối toàn cảnh, trừ sprite được miễn
+	col *= 1.0 - world_dim * (1.0 - dim_exempt);
+
+	ALBEDO = col;
 	ALPHA = tex.a * COLOR.a;
 	ALPHA_SCISSOR_THRESHOLD = 0.5;
 }
