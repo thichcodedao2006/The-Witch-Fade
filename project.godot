@@ -28,6 +28,7 @@ GameManager="*uid://l7v8osijjw2a"
 SaveManager="*uid://e43fcqftq7i6"
 DamageNumberSpawner="*uid://bhlmgt6puw1lu"
 SkillDB="*uid://cbvojoaqmbly0"
+ScreenFX="*uid://dahybmisjh42i"
 
 [display]
 
@@ -47,6 +48,7 @@ enabled=PackedStringArray("res://addons/phantom_camera/plugin.cfg", "res://addon
 player=""
 enemy=""
 saveable=""
+sun=""
 
 [importer_defaults]
 
@@ -142,3 +144,10 @@ skill_cancel={
 textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+
+[shader_globals]
+
+world_dim={
+"type": "float",
+"value": 0.0
+}

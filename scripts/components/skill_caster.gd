@@ -186,7 +186,13 @@ func _read_input() -> void:
 	for i in SLOT_COUNT:
 		var action := _slot_action(i)
 		if equipped[i] and _has_action(action) and Input.is_action_just_pressed(action):
-			_begin_aim(i)
+			var inst := equipped[i]
+			if inst.data and inst.data.cast_mode == SkillData.CastMode.INSTANT:
+				if _aiming_slot != -1:
+					cancel_aim()                      # đang nhắm skill khác thì hủy
+				_try_execute(inst, _compute_aim(inst.data))
+			else:
+				_begin_aim(i)
 
 	if _aiming_slot != -1 and not Input.is_action_pressed(_slot_action(_aiming_slot)):
 		_release_aim()

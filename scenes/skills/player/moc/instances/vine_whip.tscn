@@ -200,6 +200,7 @@ extend_time = 0.4
 
 [node name="HitArea3D" type="Area3D" parent="Pivot" unique_id=727740922]
 script = ExtResource("1_r5f53")
+auto_hit_on_enter = false
 metadata/_custom_type_script = "uid://bvv36o7f0oebf"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Pivot/HitArea3D" unique_id=541832130]

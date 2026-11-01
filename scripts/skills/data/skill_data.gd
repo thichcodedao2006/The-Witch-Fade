@@ -5,6 +5,7 @@ extends Resource
 ## Thông tin CHUNG của mọi skill. Loại skill nào cần thêm thì extends, không thêm trường vào đây.
 
 enum AreaShape { NONE, CIRCLE, LINE }
+enum CastMode { AIM_RELEASE, INSTANT }
 
 @export var id: StringName = &""
 @export var display_name := ""
@@ -31,6 +32,7 @@ enum AreaShape { NONE, CIRCLE, LINE }
 @export var target_range := 0.0
 
 @export_group("Thi triển")
+@export var cast_mode: CastMode = CastMode.AIM_RELEASE
 @export var cast_lock := 0.0
 @export var cast_point: StringName = &"CastPoint"
 ## Scene SkillInstance của skill này (dùng khi gắn skill theo id, vd. từ cây kỹ năng).

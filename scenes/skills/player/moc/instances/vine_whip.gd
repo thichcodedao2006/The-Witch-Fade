@@ -2,38 +2,55 @@
 class_name VineWhip
 extends SkillEntity
 
-## MOC-01 Roi Dây Leo.
-## Dây vươn dần (animation lash), vùng va chạm dài theo dây, mỗi mục tiêu trúng một lần.
-## Trúng: gây Làm chậm + hiệu ứng trúng. Chờ pull_delay rồi:
-##   Lv2 (pull_distance > 0): chạy pull, giật mục tiêu về phía người dùng.
-##   Lv1: chạy retract, thu dây.
+## MOC-01 Roi Dây Leo — một sợi roi.
+## Luồng: hiệu ứng thi triển → dây vươn dần (lash), vùng va chạm dài theo dây, đâm xuyên:
+##        ai nằm trên đường thì trúng ngay lúc đầu roi chạm tới (sát thương + Làm chậm)
+##        → lash chạy hết → rút dây về.
+##        Lv2 (pull_distance > 0): mọi mục tiêu sợi này đã trúng bị kéo về cùng lúc với dây.
+## Nhiều sợi trong một lần thi triển (LineSkill): mỗi sợi gây đòn độc lập;
+## chỉ sợi chính (is_main) khóa / mở khóa di chuyển người dùng.
 
 @export var slow_status: StatusData
+## Hiệu ứng khi đầu roi trúng mục tiêu (tùy chọn).
 @export var hit_effect: PackedScene
 
 @export_group("Khớp animation")
-## Chờ sau hiệu ứng thi triển rồi dây roi mới hiện ra (khớp độ dài hiệu ứng).
-@export var cast_delay := 0.15
+## Chờ sau khi hiệu ứng thi triển bắt đầu rồi dây mới hiện ra. 0 = chờ hiệu ứng chạy hết.
+@export var cast_delay := 0.0
 ## Thời gian animation lash vươn hết dây (số frame ÷ FPS).
 @export var extend_time := 0.15
-## Khoảng cách pixel từ gốc dây tới đầu roi lúc vươn hết.
+## Khoảng cách pixel từ gốc dây tới đầu roi lúc vươn hết (đo trên sheet).
 @export var vine_px := 102.0
+## Chiều cao vùng va chạm (mét), đủ bao thân quái.
 @export var hit_height := 1.6
-@export var toward_camera := 0.5
+## Đẩy hình về phía camera (mét) để gốc dây không bị thân người dùng che.
+@export var toward_camera := 0.2
+
+@export_group("Tên animation")
+@export var anim_lash: StringName = &"lash"
+@export var anim_retract: StringName = &"retract"
+@export var anim_pull: StringName = &"pull"
 
 @onready var _pivot: Node3D = $Pivot
 @onready var _area: HitArea3D = $Pivot/HitArea3D
 @onready var _shape: CollisionShape3D = $Pivot/HitArea3D/CollisionShape3D
 @onready var _visual: Node3D = $Visual
 @onready var _vine: AnimatedSprite3D = $Visual/Vine
-@onready var _cast_fx: AnimatedSprite3D = $Visual/CastEffect
+@onready var _cast_fx: AnimatedSprite3D = get_node_or_null("Visual/CastEffect") as AnimatedSprite3D
+
+## Sợi chính: khóa / mở khóa di chuyển người dùng. LineSkill gán.
+var is_main := true
+
 var _length := 6.0
 var _width := 1.2
 var _box: BoxShape3D
-var _hit: Dictionary = {}
-var _hit_targets: Array[Node3D] = []
+var _hit: Dictionary = {}                     # vùng sợi này đã xét (mỗi mục tiêu một lần mỗi sợi)
+var _hit_targets: Array[Node3D] = []          # mục tiêu sợi này đánh trúng (để giật ở Lv2)
 
 func _ready() -> void:
+	if is_main:
+		caster.lock_movement(3.0)             # giới hạn an toàn; mở khóa trong _exit_tree()
+
 	var line := data as LineSkillData
 	var size := area_size()
 	_length = size.x
@@ -56,7 +73,7 @@ func _ready() -> void:
 		statuses = line.apply_control_duration(statuses, level)
 	setup_hit_area(_area, data.get_power(level), statuses)
 
-		# 1. Hiệu ứng thi triển chạy trước, dây roi chưa hiện
+	# 1. Hiệu ứng thi triển chạy trước, dây roi chưa hiện
 	_vine.visible = false
 	_vine.stop()
 	if _cast_fx:
@@ -74,34 +91,39 @@ func _ready() -> void:
 
 	# 2. Dây vươn ra, đâm xuyên: ai nằm trên đường thì trúng ngay lúc đầu roi chạm tới
 	_vine.visible = true
-	_vine.play(&"lash")
+	_vine.play(anim_lash)
 	await _extend()
 	if not still_valid():
 		return
-	await _finish_lash()                      # chờ animation lash chạy hết
+	await _finish_lash()                      # chờ lash chạy hết
 	if not still_valid():
 		return
 
-	# 3. Rút dây về. Lv2: kéo mọi mục tiêu đã trúng về cùng lúc với dây.
-	var anim := &"retract"
-	var pull := line.get_pull_distance(level) if line else 0.0
+	# 3. Rút dây về. Lv2: kéo mọi mục tiêu sợi này đã trúng về cùng lúc với dây.
+	var anim := anim_retract
+	var pull: float = line.get_pull_distance(level) if line else 0.0
 	if pull > 0.0 and not _hit_targets.is_empty():
-		if _vine.sprite_frames.has_animation(&"pull"):
-			anim = &"pull"
-		var duration := _anim_length(anim)
+		if _vine.sprite_frames.has_animation(anim_pull):
+			anim = anim_pull
+		var duration := maxf(SkillEntity.anim_length(_vine, anim), 0.1)
 		for t in _hit_targets:
 			_pull(t, pull, line.pull_min_distance, duration)
 	await _play_and_wait(anim)
 	queue_free()
 
-# ---------- Vươn dây ----------
+func _exit_tree() -> void:
+	if is_main and is_instance_valid(caster):
+		caster.unlock_movement()
 
+# =================== Vươn dây ===================
+
+## Kéo dài vùng va chạm theo thời gian, gây đòn mục tiêu mới lọt vào mỗi frame.
 func _extend() -> void:
 	var t := 0.0
 	while t < extend_time:
 		t += get_physics_process_delta_time()
 		_set_reach(minf(t / extend_time, 1.0) * _length)
-		await get_tree().physics_frame
+		await get_tree().physics_frame          # chờ engine cập nhật vùng chồng lên
 		if not still_valid():
 			return
 		_hit_new_targets()
@@ -119,7 +141,7 @@ func _set_reach(reach: float) -> void:
 func _hit_new_targets() -> void:
 	for a in _area.get_overlapping_areas():
 		if _hit.has(a):
-			continue
+			continue                               # sợi này đã xét vùng này rồi
 		_hit[a] = true
 		if _area.hit(a):
 			var target := a.owner as Node3D
@@ -131,11 +153,11 @@ func _hit_new_targets() -> void:
 				get_parent().add_child(fx)
 				fx.global_position = a.global_position + Vector3.UP * 0.8
 
-# ---------- Animation ----------
+# =================== Animation ===================
 
 ## Chờ animation lash chạy hết (dây đứng yên ở frame cuối).
 func _finish_lash() -> void:
-	if _vine.animation == &"lash" and _vine.is_playing():
+	if _vine.animation == anim_lash and _vine.is_playing():
 		await _vine.animation_finished
 
 func _play_and_wait(anim: StringName) -> void:
@@ -143,19 +165,7 @@ func _play_and_wait(anim: StringName) -> void:
 		_vine.play(anim)
 		await _vine.animation_finished
 
-# ---------- Giật địch ----------
-## Độ dài (giây) của một animation trên dây roi.
-func _anim_length(anim: StringName) -> float:
-	var sf := _vine.sprite_frames
-	if sf == null or not sf.has_animation(anim):
-		return 0.15
-	var fps := sf.get_animation_speed(anim)
-	if fps <= 0.0:
-		return 0.15
-	var units := 0.0
-	for i in sf.get_frame_count(anim):
-		units += sf.get_frame_duration(anim, i)
-	return units / fps
+# =================== Giật địch ===================
 
 func _pull(target: Node3D, distance: float, min_distance: float, duration: float) -> void:
 	if not is_instance_valid(target) or not is_instance_valid(caster):

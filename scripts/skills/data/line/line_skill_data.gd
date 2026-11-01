@@ -10,6 +10,12 @@ extends SkillData
 ## Thời gian khống chế theo cấp cho hiệu ứng is_control. 0 = giữ nguyên.
 @export var control_duration: Array[float] = [0.0, 0.0]
 
+@export_group("Nhiều đường")
+## Số đường mỗi lần thi triển theo cấp (vd. Roi Dây Leo: 3 sợi tỏa như cây trượng).
+@export var line_count: Array[int] = [1, 1]
+## Góc giữa hai đường kề nhau (độ).
+@export var spread_degrees := 20.0
+
 @export_group("Giật địch")
 ## Khoảng giật mục tiêu trúng về phía người dùng, theo cấp. 0 = không giật.
 @export var pull_distance: Array[float] = [0.0, 0.0]
@@ -23,3 +29,6 @@ func apply_control_duration(statuses: Array[StatusData], level: int) -> Array[St
 
 func get_pull_distance(level: int) -> float:
 	return _f(pull_distance, level)
+
+func get_line_count(level: int) -> int:
+	return _i(line_count, level, 1)

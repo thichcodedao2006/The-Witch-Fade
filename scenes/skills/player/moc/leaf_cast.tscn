@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://dkk8x7t2umhmx"]
-
-[ext_resource type="Script" uid="uid://c7g2sbw6wdg1k" path="res://scenes/skills/player/moc/skills/leaf_cast_skill.gd" id="1_vnuc6"]
-
-[node name="LeafCast" type="Node3D" unique_id=859676411]
-script = ExtResource("1_vnuc6")

@@ -5,11 +5,12 @@
 [resource]
 script = ExtResource("1_vurcc")
 control_duration = Array[float]([1.5, 1.5])
+line_count = Array[int]([3, 3])
 pull_distance = Array[float]([0.0, 2.0])
 id = &"MOC-01"
 display_name = "Roi dây leo"
 element = 2
-power = Array[float]([70.0, 85.0])
+power = Array[float]([30.0, 50.0])
 mana_cost = Array[float]([10.0, 10.0])
 cooldown = Array[float]([3.0, 3.0])
 area_shape = 2

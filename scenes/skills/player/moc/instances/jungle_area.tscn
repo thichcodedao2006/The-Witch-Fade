@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cuxboautanchi"]
+
+[ext_resource type="Script" uid="uid://dm0sbbpp5o5sc" path="res://scenes/skills/player/moc/instances/jungle_area.gd" id="1_6ptoq"]
+[ext_resource type="SpriteFrames" uid="uid://kno4frpd62cu" path="res://assets/vfx/moc/MOC-09/MOC-09_frames.tres" id="1_728am"]
+
+[node name="JungleArea" type="Node3D" unique_id=1070293503 node_paths=PackedStringArray("ring")]
+script = ExtResource("1_6ptoq")
+ring = NodePath("AnimatedSprite3D")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=682704486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.8, 0, 0.04, -0.393)
+pixel_size = 0.06
+axis = 1
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = ExtResource("1_728am")
+animation = &"ring_bloom"
+frame = 3
+frame_progress = 1.0

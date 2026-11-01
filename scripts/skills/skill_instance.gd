@@ -55,8 +55,11 @@ func spawn_effect(scene: PackedScene, pos: Vector3) -> Node3D:
 	add_to_world(fx, pos)
 	return fx
 
-## Sinh một SkillEntity, cấu hình TRƯỚC khi thêm vào thế giới.
-func spawn_entity(scene: PackedScene, pos: Vector3, level: int, dir: Vector3) -> SkillEntity:
+## Sinh một SkillEntity: cấu hình TRƯỚC khi thêm vào thế giới.
+## before_add (tùy chọn): hàm nhận thực thể, chạy sau configure() và trước add_child(),
+## dùng để gán thêm thuộc tính mà _ready() của thực thể cần.
+func spawn_entity(scene: PackedScene, pos: Vector3, level: int, dir: Vector3,
+		before_add := Callable()) -> SkillEntity:
 	if scene == null:
 		push_warning("%s: thiếu scene thực thể" % skill_id)
 		return null
@@ -65,5 +68,7 @@ func spawn_entity(scene: PackedScene, pos: Vector3, level: int, dir: Vector3) ->
 		push_warning("%s: gốc scene thực thể không phải SkillEntity" % skill_id)
 		return null
 	e.configure(caster, data, level, dir, pos)
+	if before_add.is_valid():
+		before_add.call(e)
 	world().add_child(e)
 	return e

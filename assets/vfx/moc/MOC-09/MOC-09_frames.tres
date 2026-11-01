@@ -2,6 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://hqgjlmi4ok1h" path="res://assets/vfx/moc/MOC-09/MOC-09_sheet.png" id="1_sheet"]
 
+[sub_resource type="AtlasTexture" id="At_15"]
+atlas = ExtResource("1_sheet")
+region = Rect2(4, 420, 80, 136)
+
+[sub_resource type="AtlasTexture" id="At_16"]
+atlas = ExtResource("1_sheet")
+region = Rect2(88, 420, 80, 136)
+
 [sub_resource type="AtlasTexture" id="At_1"]
 atlas = ExtResource("1_sheet")
 region = Rect2(4, 4, 184, 88)
@@ -18,14 +26,6 @@ region = Rect2(380, 4, 184, 88)
 atlas = ExtResource("1_sheet")
 region = Rect2(568, 4, 184, 88)
 
-[sub_resource type="AtlasTexture" id="At_5"]
-atlas = ExtResource("1_sheet")
-region = Rect2(4, 96, 184, 88)
-
-[sub_resource type="AtlasTexture" id="At_6"]
-atlas = ExtResource("1_sheet")
-region = Rect2(192, 96, 184, 88)
-
 [sub_resource type="AtlasTexture" id="At_7"]
 atlas = ExtResource("1_sheet")
 region = Rect2(4, 188, 184, 88)
@@ -37,6 +37,14 @@ region = Rect2(192, 188, 184, 88)
 [sub_resource type="AtlasTexture" id="At_9"]
 atlas = ExtResource("1_sheet")
 region = Rect2(380, 188, 184, 88)
+
+[sub_resource type="AtlasTexture" id="At_5"]
+atlas = ExtResource("1_sheet")
+region = Rect2(4, 96, 184, 88)
+
+[sub_resource type="AtlasTexture" id="At_6"]
+atlas = ExtResource("1_sheet")
+region = Rect2(192, 96, 184, 88)
 
 [sub_resource type="AtlasTexture" id="At_10"]
 atlas = ExtResource("1_sheet")
@@ -58,14 +66,6 @@ region = Rect2(256, 280, 80, 136)
 atlas = ExtResource("1_sheet")
 region = Rect2(340, 280, 80, 136)
 
-[sub_resource type="AtlasTexture" id="At_15"]
-atlas = ExtResource("1_sheet")
-region = Rect2(4, 420, 80, 136)
-
-[sub_resource type="AtlasTexture" id="At_16"]
-atlas = ExtResource("1_sheet")
-region = Rect2(88, 420, 80, 136)
-
 [sub_resource type="AtlasTexture" id="At_17"]
 atlas = ExtResource("1_sheet")
 region = Rect2(4, 560, 80, 136)
@@ -81,6 +81,14 @@ region = Rect2(172, 560, 80, 136)
 [sub_resource type="AtlasTexture" id="At_20"]
 atlas = ExtResource("1_sheet")
 region = Rect2(256, 560, 80, 136)
+
+[sub_resource type="AtlasTexture" id="At_25"]
+atlas = ExtResource("1_sheet")
+region = Rect2(4, 804, 64, 100)
+
+[sub_resource type="AtlasTexture" id="At_26"]
+atlas = ExtResource("1_sheet")
+region = Rect2(72, 804, 64, 100)
 
 [sub_resource type="AtlasTexture" id="At_21"]
 atlas = ExtResource("1_sheet")
@@ -98,14 +106,6 @@ region = Rect2(140, 700, 64, 100)
 atlas = ExtResource("1_sheet")
 region = Rect2(208, 700, 64, 100)
 
-[sub_resource type="AtlasTexture" id="At_25"]
-atlas = ExtResource("1_sheet")
-region = Rect2(4, 804, 64, 100)
-
-[sub_resource type="AtlasTexture" id="At_26"]
-atlas = ExtResource("1_sheet")
-region = Rect2(72, 804, 64, 100)
-
 [sub_resource type="AtlasTexture" id="At_27"]
 atlas = ExtResource("1_sheet")
 region = Rect2(4, 908, 64, 100)
@@ -117,6 +117,14 @@ region = Rect2(72, 908, 64, 100)
 [sub_resource type="AtlasTexture" id="At_29"]
 atlas = ExtResource("1_sheet")
 region = Rect2(140, 908, 64, 100)
+
+[sub_resource type="AtlasTexture" id="At_34"]
+atlas = ExtResource("1_sheet")
+region = Rect2(4, 1088, 48, 72)
+
+[sub_resource type="AtlasTexture" id="At_35"]
+atlas = ExtResource("1_sheet")
+region = Rect2(56, 1088, 48, 72)
 
 [sub_resource type="AtlasTexture" id="At_30"]
 atlas = ExtResource("1_sheet")
@@ -134,14 +142,6 @@ region = Rect2(108, 1012, 48, 72)
 atlas = ExtResource("1_sheet")
 region = Rect2(160, 1012, 48, 72)
 
-[sub_resource type="AtlasTexture" id="At_34"]
-atlas = ExtResource("1_sheet")
-region = Rect2(4, 1088, 48, 72)
-
-[sub_resource type="AtlasTexture" id="At_35"]
-atlas = ExtResource("1_sheet")
-region = Rect2(56, 1088, 48, 72)
-
 [sub_resource type="AtlasTexture" id="At_36"]
 atlas = ExtResource("1_sheet")
 region = Rect2(4, 1164, 48, 72)
@@ -156,6 +156,17 @@ region = Rect2(108, 1164, 48, 72)
 
 [resource]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_16")
+}],
+"loop": 1,
+"name": &"hold",
+"speed": 4.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("At_1")
@@ -175,17 +186,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("At_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("At_6")
-}],
-"loop": 1,
-"name": &"ring_loop",
-"speed": 4.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": SubResource("At_7")
 }, {
 "duration": 1.0,
@@ -197,6 +197,17 @@ animations = [{
 "loop": 0,
 "name": &"ring_fade",
 "speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_6")
+}],
+"loop": 1,
+"name": &"ring_loop",
+"speed": 4.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -220,17 +231,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("At_15")
-}, {
-"duration": 1.0,
-"texture": SubResource("At_16")
-}],
-"loop": 1,
-"name": &"hold",
-"speed": 4.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": SubResource("At_17")
 }, {
 "duration": 1.0,
@@ -245,6 +245,17 @@ animations = [{
 "loop": 0,
 "name": &"sink",
 "speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At_25")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_26")
+}],
+"loop": 1,
+"name": &"young_m_hold",
+"speed": 4.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -265,17 +276,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("At_25")
-}, {
-"duration": 1.0,
-"texture": SubResource("At_26")
-}],
-"loop": 1,
-"name": &"young_m_hold",
-"speed": 4.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": SubResource("At_27")
 }, {
 "duration": 1.0,
@@ -287,6 +287,17 @@ animations = [{
 "loop": 0,
 "name": &"young_m_sink",
 "speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At_34")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_35")
+}],
+"loop": 1,
+"name": &"young_s_hold",
+"speed": 4.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -304,17 +315,6 @@ animations = [{
 "loop": 0,
 "name": &"young_s_rise",
 "speed": 18.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("At_34")
-}, {
-"duration": 1.0,
-"texture": SubResource("At_35")
-}],
-"loop": 1,
-"name": &"young_s_hold",
-"speed": 4.0
 }, {
 "frames": [{
 "duration": 1.0,
