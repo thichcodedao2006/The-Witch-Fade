@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://uka3lc6tpt0b"]
+
+[ext_resource type="SpriteFrames" uid="uid://bnxjnwn0hps4v" path="res://assets/vfx/moc/MOC-04/MOC-04_frames.tres" id="1_buvm8"]
+[ext_resource type="Script" uid="uid://q8qfeno22al8" path="res://scenes/skills/player/moc/instances/spike_area.gd" id="1_wyb1q"]
+
+[node name="SpikeArea" type="Node3D" unique_id=829037335 node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_wyb1q")
+sprite = NodePath("AnimatedSprite3D")
+anim_appear = &"place"
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=290816024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.8, 0, 0, -0.5718624)
+pixel_size = 0.03
+axis = 1
+texture_filter = 0
+sprite_frames = ExtResource("1_buvm8")
+animation = &"trigger"
+autoplay = "place"
+frame = 4
+frame_progress = 1.0

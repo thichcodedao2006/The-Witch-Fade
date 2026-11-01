@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bjhkxodiuvfv"]
+
+[ext_resource type="Script" uid="uid://cvucsmwus44q8" path="res://scenes/skills/player/moc/instances/spike_trap.gd" id="1_4or2q"]
+[ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="1_xl2x0"]
+[ext_resource type="Resource" uid="uid://l07bxv313heb" path="res://resources/combat/status/slow_spikes.tres" id="2_0d2yu"]
+[ext_resource type="PackedScene" uid="uid://uka3lc6tpt0b" path="res://scenes/skills/player/moc/instances/spike_area.tscn" id="2_4or2q"]
+[ext_resource type="Resource" uid="uid://dro653s2iduk8" path="res://resources/combat/status/thorn.tres" id="3_b3a7q"]
+[ext_resource type="SpriteFrames" uid="uid://bnxjnwn0hps4v" path="res://assets/vfx/moc/MOC-04/MOC-04_frames.tres" id="3_poqy0"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_xl2x0"]
+height = 0.5209961
+radius = 0.50097656
+
+[node name="SpikeTrap" type="Node3D" unique_id=33983547 node_paths=PackedStringArray("hit_area", "area", "spikes")]
+script = ExtResource("1_4or2q")
+slow_status = ExtResource("2_0d2yu")
+thorn_status = ExtResource("3_b3a7q")
+hit_area = NodePath("HitArea3D")
+area = NodePath("SpikeArea")
+spikes = NodePath("Spikes")
+scale_with_level = true
+
+[node name="HitArea3D" type="Area3D" parent="." unique_id=2095532364]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("1_xl2x0")
+auto_hit_on_enter = false
+metadata/_custom_type_script = "uid://bvv36o7f0oebf"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitArea3D" unique_id=360889305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27270508, 0)
+shape = SubResource("CylinderShape3D_xl2x0")
+
+[node name="SpikeArea" parent="." unique_id=829037335 instance=ExtResource("2_4or2q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+
+[node name="Spikes" type="AnimatedSprite3D" parent="." unique_id=930422129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43523413, 0)
+pixel_size = 0.03
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = ExtResource("3_poqy0")
+animation = &"trigger"
+frame = 4
+frame_progress = 1.0

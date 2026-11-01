@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cxk8mhvndubft"]
+
+[ext_resource type="SpriteFrames" uid="uid://bnxjnwn0hps4v" path="res://assets/vfx/moc/MOC-04/MOC-04_frames.tres" id="1_klh21"]
+[ext_resource type="Script" uid="uid://e6dfrknf5k3k" path="res://scenes/skills/player/moc/instances/spike_seed.gd" id="1_mkva6"]
+
+[node name="SpikeSeed" type="Node3D" unique_id=1391639275 node_paths=PackedStringArray("body", "shadow")]
+script = ExtResource("1_mkva6")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+
+[node name="Body" type="AnimatedSprite3D" parent="." unique_id=793873211]
+pixel_size = 0.03
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = ExtResource("1_klh21")
+animation = &"throw"
+frame = 3
+frame_progress = 1.0
+
+[node name="Shadow" type="Sprite3D" parent="." unique_id=554700780]
