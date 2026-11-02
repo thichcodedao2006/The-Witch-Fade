@@ -31,6 +31,12 @@ extends SkillEntity
 @export var anim_retract: StringName = &"retract"
 @export var anim_pull: StringName = &"pull"
 
+@export_group("Cảm giác trúng đòn")
+## Dừng hình khi trúng (giây thật). 0 = không dừng.
+@export var hitstop_time := 0.06
+@export var shake_strength := 0.06
+@export var shake_time := 0.08
+
 @onready var _pivot: Node3D = $Pivot
 @onready var _area: HitArea3D = $Pivot/HitArea3D
 @onready var _shape: CollisionShape3D = $Pivot/HitArea3D/CollisionShape3D
@@ -139,20 +145,25 @@ func _set_reach(reach: float) -> void:
 	_shape.position = Vector3(reach * 0.5, 0.0, 0.0)
 
 func _hit_new_targets() -> void:
+	var hit_any := false
 	for a in _area.get_overlapping_areas():
 		if _hit.has(a):
 			continue                               # sợi này đã xét vùng này rồi
 		_hit[a] = true
 		if _area.hit(a):
+			hit_any = true
 			var target := a.owner as Node3D
 			if target:
 				_hit_targets.append(target)
-			shake_camera(0.05, 0.06)
 			if hit_effect:
 				var fx: Node3D = hit_effect.instantiate()
 				get_parent().add_child(fx)
 				fx.global_position = a.global_position + Vector3.UP * 0.8
 
+	if hit_any:
+		shake_camera(shake_strength, shake_time)
+		if hitstop_time > 0.0:
+			ScreenFX.hitstop(hitstop_time)
 # =================== Animation ===================
 
 ## Chờ animation lash chạy hết (dây đứng yên ở frame cuối).

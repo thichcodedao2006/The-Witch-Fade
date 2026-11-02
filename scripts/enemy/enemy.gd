@@ -1,25 +1,27 @@
-# res://enemies/enemy_character.gd
+# res://enemies/core/enemy_character.gd
 class_name EnemyCharacter
 extends BaseCharacter
 
-## Khung chung cho mọi quái. Mọi node con đều TÙY CHỌN, gắn cái nào cần:
+## Phần chung của mọi quái: dữ liệu, phát hiện người chơi, nhận đòn, hung hăng / trung tính,
+## về nhà, phase, chọn đòn.
+## KIỂU DI CHUYỂN do lớp con quyết định (LandEnemy đi đất, FlyingEnemy bay) bằng cách ghi đè
+## move_to_point() và is_path_blocked(). State chỉ quyết định KHI NÀO làm gì.
 ##
-##   <Enemy> (EnemyCharacter)
+##   <Enemy>
 ##   ├── Direction (Node3D)
-##   │   ├── FrontRayCast3D      đụng tường chưa?
-##   │   ├── DownRayCast3D       phía trước còn đất không?
 ##   │   ├── DetectPlayerArea3D  người chơi vào tầm chưa?
 ##   │   └── HurtArea3D          vùng nhận đòn
 ##   ├── StatsComponent, HealthComponent, StatusComponent
 ##   ├── SkillCaster            đòn đánh của quái
 ##   ├── HitFlash               chớp trắng khi trúng đòn
-##   └── States                 Idle, Patrol, Chase, Attack, Hurt, ReturnHome, Dead
+##   └── States                 Idle, Patrol, Chase, Attack, Hurt, Return_Home, Dead
 
 signal phase_changed(phase: int)
 
 @export_group("Thông tin quái")
 @export var data: EnemyData
-## Đặt khi thả quái vào map: kéo các Marker3D của khu vực vào. Trống thì đứng yên.
+## Đặt khi thả quái vào map: kéo các Marker3D của khu vực vào.
+## Trống: đi lòng vòng quanh nhà nếu data.wander_radius > 0, không thì đứng yên.
 @export var patrol_points: Array[Node3D] = []
 
 @export_group("Tên animation")
@@ -40,33 +42,24 @@ var is_hostile := true
 var phase := 0
 var patrol_index := 0
 
-var front_ray_cast: RayCast3D
-var down_ray_cast: RayCast3D
 var detect_player_area: Area3D
 var hurt_area: HurtArea3D
 var found_player: Node3D = null
+var _freeze_until := 0.0
 
 func _ready() -> void:
 	add_to_group(Constants.Groups.ENEMY)
 	home_position = global_position
-	_init_ray_cast()
 	_init_detect_player_area()
 	_init_hurt_area()
 	_apply_data()
-	if fsm == null and has_node("States/Patrol"):
-		fsm = FSM.new(self, $States, $States/Patrol, true)
+	if fsm == null and has_node("States/Idle"):
+		fsm = FSM.new(self, $States, $States/Idle, true)
 	super._ready()
 	if health:
 		health.health_changed.connect(_check_phase)
-	if stats:
-		stats.stat_changed.connect(func(stat, value):
-			if stat == Constants.Stat.MOVE_SPEED:
-				print("%s tốc độ: %.2f" % [name, value]))
-# ---------- Khởi tạo ----------
 
-func _init_ray_cast() -> void:
-	front_ray_cast = get_node_or_null("Direction/FrontRayCast3D")
-	down_ray_cast = get_node_or_null("Direction/DownRayCast3D")
+# =================== Khởi tạo ===================
 
 func _init_detect_player_area() -> void:
 	detect_player_area = get_node_or_null("Direction/DetectPlayerArea3D")
@@ -98,13 +91,58 @@ func _apply_data() -> void:
 	if skill_caster:
 		skill_caster.input_enabled = false
 
-# ---------- Cảm biến ----------
+# =================== Di chuyển (lớp con ghi đè) ===================
 
-func is_touch_wall() -> bool:
-	return front_ray_cast != null and front_ray_cast.is_colliding()
+## Có được phép di chuyển không: không bị Trói, không bị khóa (bị giật, cast skill…).
+func can_move() -> bool:
+	return not is_rooted() and not is_movement_locked()
 
-func is_can_fall() -> bool:
-	return down_ray_cast != null and not down_ray_cast.is_colliding()
+## Di chuyển về phía point trên mặt phẳng ngang. Trả về true khi đã tới nơi.
+## Bản gốc: đi thẳng, không kiểm tra gì. LandEnemy thêm tránh tường / vực, FlyingEnemy thêm giữ độ cao.
+func move_to_point(point: Vector3, arrive_distance := 0.3) -> bool:
+	if not can_move():
+		stop_moving()
+		return false
+	var to := point - global_position
+	to.y = 0.0
+	if to.length() <= arrive_distance:
+		stop_moving()
+		return true
+	var dir := to.normalized()
+	var speed := get_move_speed()
+	velocity.x = dir.x * speed
+	velocity.z = dir.z * speed
+	face_direction(dir)
+	return false
+
+## Dừng di chuyển ngang.
+func stop_moving() -> void:
+	velocity.x = 0.0
+	velocity.z = 0.0
+
+## Đường phía trước có bị chặn không (tường, vực…). Lớp con ghi đè; bản gốc: không bao giờ.
+func is_path_blocked() -> bool:
+	return false
+
+## Quay mặt theo hướng trên mặt phẳng ngang.
+func face_direction(dir: Vector3) -> void:
+	if dir.length() > 0.01:
+		change_direction(BaseCharacter.direction_to(global_position, global_position + dir))
+
+## Điểm ngẫu nhiên quanh nhà để đi lòng vòng (khi không có patrol_points).
+func random_wander_point() -> Vector3:
+	var r: float = data.wander_radius if data else 0.0
+	if r <= 0.0:
+		return home_position
+	var angle := randf() * TAU
+	var dist := sqrt(randf()) * r                 # rải đều trong hình tròn
+	return home_position + Vector3(cos(angle), 0.0, sin(angle)) * dist
+
+## Có cách nào đi tuần không: có điểm tuần, hoặc có bán kính đi lòng vòng.
+func can_wander() -> bool:
+	return not patrol_points.is_empty() or (data != null and data.wander_radius > 0.0)
+
+# =================== Phát hiện người chơi ===================
 
 func enable_check_player_in_sight() -> void:
 	if detect_player_area:
@@ -133,7 +171,7 @@ func _on_player_in_sight(_player_pos: Vector3) -> void:
 func _on_player_not_in_sight() -> void:
 	pass
 
-# ---------- Nhận đòn ----------
+# =================== Nhận đòn ===================
 
 func _on_hit_received(result: DamageResult, _dealt: float) -> void:
 	if health and health.is_dead:
@@ -143,14 +181,14 @@ func _on_hit_received(result: DamageResult, _dealt: float) -> void:
 	var attacker := result.packet.source as Node3D
 	if attacker and attacker.is_in_group(Constants.Groups.PLAYER):
 		target = attacker
-		is_hostile = true                       # quái trung lập nổi giận
+		is_hostile = true                       # quái trung tính nổi giận
 	if fsm and fsm.current_state:
 		fsm.current_state.take_hit(result)      # state quyết định có bị đẩy lùi không
 
 func is_stagger_immune() -> bool:
 	return data != null and (data.stagger_immune or data.is_boss)
 
-# ---------- Mục tiêu và vị trí ----------
+# =================== Mục tiêu và vị trí ===================
 
 func has_valid_target() -> bool:
 	return target != null and is_instance_valid(target)
@@ -169,17 +207,15 @@ func is_too_far_from_home() -> bool:
 func is_rooted() -> bool:
 	return status != null and status.is_rooted()
 
-## Về tới nhà: quái trung lập bình tĩnh lại, quái thường hồi đầy máu.
+## Về tới nhà: bỏ mục tiêu, quái trung tính bình tĩnh lại. Không hồi máu.
 func reset_at_home() -> void:
 	target = null
 	is_hostile = data.aggression == EnemyData.Aggression.AGGRESSIVE
-	if not data.is_boss:
-		health.reset()
 
-# ---------- Phase ----------
+# =================== Phase ===================
 
 func _check_phase(current: float, max_value: float) -> void:
-	if data == null or data.phases.is_empty():
+	if data == null or data.phases.is_empty() or stats == null:
 		return
 	var ratio := current / max_value if max_value > 0.0 else 0.0
 	var new_phase := 0
@@ -192,7 +228,7 @@ func _check_phase(current: float, max_value: float) -> void:
 			data.phases[phase - 1].move_speed_multiplier, &"enemy:phase")
 		phase_changed.emit(phase)
 
-# ---------- Chọn đòn ----------
+# =================== Chọn đòn ===================
 
 ## Chọn ngẫu nhiên theo trọng số trong các đòn: hết hồi chiêu, đúng tầm, đủ phase.
 func pick_attack() -> EnemyAttack:
@@ -222,3 +258,19 @@ func pick_attack() -> EnemyAttack:
 func _on_died() -> void:
 	if fsm and fsm.states.has("dead"):
 		fsm.change_state(fsm.states.dead)
+
+# =================== Hiệu ứng ===================
+## Đóng băng quái trong seconds giây thật: dừng mọi xử lý (di chuyển, FSM, animation, hiệu ứng).
+## Gọi chồng nhau thì giữ tới mốc muộn nhất.
+func freeze(seconds: float) -> void:
+	var now := Time.get_ticks_msec() / 1000.0
+	var first := _freeze_until <= now
+	_freeze_until = maxf(_freeze_until, now + seconds)
+	if not first:
+		return
+	process_mode = Node.PROCESS_MODE_DISABLED
+	while Time.get_ticks_msec() / 1000.0 < _freeze_until:
+		await get_tree().create_timer(0.05, true, false, true).timeout
+		if not is_instance_valid(self):
+			return
+	process_mode = Node.PROCESS_MODE_INHERIT

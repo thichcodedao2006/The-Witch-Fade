@@ -215,14 +215,14 @@ func _spawn_vfx(s: ActiveStatus) -> void:
 	if s.data.vfx_scene and owner is Node3D:
 		var fx: Node3D = s.data.vfx_scene.instantiate()
 		owner.add_child(fx)
-		fx.position = Vector3.UP * s.data.vfx_height
+		fx.position = _vfx_position(s.data)
 		s.vfx = fx
 		return
 	if s.data.vfx_frames == null or not (owner is Node3D):
 		return
 	var sprite := Vfx.make_sprite(s.data.vfx_frames, s.data.vfx_animation,
 		s.data.vfx_pixel_size, s.data.vfx_offset)
-	sprite.position = Vector3.UP * s.data.vfx_height
+	sprite.position = _vfx_position(s.data)
 	sprite.sorting_offset = 0.1               # vẽ đè lên sprite nhân vật
 	owner.add_child(sprite)
 	sprite.play(s.data.vfx_animation)
@@ -242,3 +242,16 @@ func _has_any(a: Array[StringName], b: Array[StringName]) -> bool:
 		if t in b:
 			return true
 	return false
+
+## Vị trí VFX (cục bộ so với mục tiêu) theo điểm neo của hiệu ứng.
+## Đầu lấy từ HeadPoint của mục tiêu; không có thì mặc định 1,5 m.
+func _vfx_position(data: StatusData) -> Vector3:
+	var head := owner.get_node_or_null("HeadPoint") as Node3D
+	var head_y := head.position.y if head else 1.5
+	var y := 0.0
+	match data.vfx_anchor:
+		StatusData.VfxAnchor.HEAD:
+			y = head_y
+		StatusData.VfxAnchor.CENTER:
+			y = head_y * 0.5
+	return Vector3.UP * (y + data.vfx_height)

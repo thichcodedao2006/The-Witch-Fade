@@ -8,33 +8,28 @@ extends FSMState
 func enemy() -> EnemyCharacter:
 	return obj as EnemyCharacter
 
-## Đòn có lực đẩy thì bị đẩy lùi và khựng. Đòn không có lực đẩy thì đánh tiếp.
+## Mặc định khi trúng đòn ở mọi state: bị đẩy lùi (và hất lên nếu có) rồi khựng (Hurt).
+## State nào không muốn bị khựng (Dead…) thì ghi đè.
 func take_hit(result: DamageResult) -> void:
+	var e := enemy()
 	var kb := result.packet.knockback
-	kb.y = 0.0
-	if kb.length() < 0.01 or enemy().is_stagger_immune():
+	if kb.length() < 0.01 or e.is_stagger_immune() or not e.can_move():
 		return
-	obj.velocity.x = kb.x                       # chỉ gán trục ngang, giữ velocity.y
-	obj.velocity.z = kb.z
-	change_state(fsm.states.hurt)
+	e.velocity.x = kb.x
+	e.velocity.z = kb.z
+	if kb.y > 0.0:
+		e.velocity.y = kb.y
+	if fsm.states.has("hurt"):
+		change_state(fsm.states.hurt)
 
-## Đi về phía một điểm. Trả về true khi đã tới. Bị Trói thì đứng yên.
 func move_to_point(point: Vector3, arrive_distance := 0.3) -> bool:
 	var e := enemy()
-	var d := point - e.global_position
-	d.y = 0.0
-	if d.length() <= arrive_distance:
-		e.stop_horizontal()
-		return true
-	var dir := d.normalized()
-	face(dir)
-	if e.is_rooted():
-		e.stop_horizontal()
-		return false
-	var speed := e.get_move_speed()
-	e.velocity.x = dir.x * speed
-	e.velocity.z = dir.z * speed
-	return false
+	var arrived := e.move_to_point(point, arrive_distance)
+	if arrived or e.velocity.length() < 0.01:
+		e.play_anim(e.anim_idle)
+	else:
+		e.play_anim(e.anim_run)
+	return arrived
 
 func face(dir: Vector3) -> void:
 	var e := enemy()

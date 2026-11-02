@@ -5,14 +5,13 @@
 [ext_resource type="Texture2D" uid="uid://cwkkl08airpta" path="res://assets/foxy/fox_hat/foxy_hat_sprite_sheet.png" id="2_dovo2"]
 [ext_resource type="Script" uid="uid://bytwgpxy1wbb3" path="res://scenes/player/states/idle.gd" id="4_0owmy"]
 [ext_resource type="Script" uid="uid://coy8holsj103m" path="res://scripts/area/hurt_area_3d.gd" id="4_qek5x"]
-[ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="5_je7p5"]
+[ext_resource type="Script" uid="uid://h5klldt70rah" path="res://scripts/area/interactor.gd" id="5_cnsyf"]
 [ext_resource type="Script" uid="uid://kx1fr4p8vy0f" path="res://scenes/player/states/run.gd" id="5_qek5x"]
-[ext_resource type="Script" uid="uid://gprm48dq260n" path="res://resources/combat/status_data.gd" id="6_myrg7"]
 [ext_resource type="Script" uid="uid://nbx8cmf2agbf" path="res://scenes/player/states/dash.gd" id="7_0owmy"]
 [ext_resource type="Script" uid="uid://cqn00yvsknulb" path="res://scenes/player/states/fall.gd" id="7_h17s1"]
-[ext_resource type="Resource" uid="uid://ctulsf28u5p6q" path="res://resources/combat/status/root.tres" id="7_kvlxm"]
 [ext_resource type="PackedScene" uid="uid://cc7hr0706m6a5" path="res://scenes/effects/Dash.tscn" id="9_5gtgg"]
 [ext_resource type="Texture2D" uid="uid://cps76bn48es36" path="res://assets/sprites/dust/dust.png" id="10_h17s1"]
+[ext_resource type="Script" uid="uid://c6jvkw1dvst37" path="res://scenes/player/states/dead.gd" id="10_ioxgp"]
 [ext_resource type="Script" uid="uid://xof36pb4vqq6" path="res://scenes/player/states/hurt.gd" id="11_cnsyf"]
 [ext_resource type="Script" uid="uid://dfofvtwdlxlpy" path="res://scripts/components/health_component.gd" id="12_ugbui"]
 [ext_resource type="Script" uid="uid://dfsajn5c41g4h" path="res://scripts/components/mana_component.gd" id="13_fcs02"]
@@ -1280,7 +1279,6 @@ offset = Vector2(0, 22)
 pixel_size = 0.0625
 billboard = 1
 shaded = true
-alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("2_dovo2")
 hframes = 4
@@ -1291,7 +1289,7 @@ frame = 16
 libraries/ = SubResource("AnimationLibrary_ioxgp")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=612492034]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83569336, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.79773295, 0)
 shape = SubResource("CapsuleShape3D_fe31a")
 
 [node name="Direction" type="Node3D" parent="." unique_id=921974409]
@@ -1305,40 +1303,25 @@ element = 4
 metadata/_custom_type_script = "uid://coy8holsj103m"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/HurtArea3D" unique_id=826242385]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84909546, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93140495, 0)
 shape = SubResource("CapsuleShape3D_ql73s")
-
-[node name="HitAreaHoa" type="Area3D" parent="Direction" unique_id=395637743]
-collision_layer = 0
-collision_mask = 16
-script = ExtResource("5_je7p5")
-element = 4
-auto_hit_on_enter = false
-metadata/_custom_type_script = "uid://bvv36o7f0oebf"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/HitAreaHoa" unique_id=403806677]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.796067, 0.97273827)
-shape = SubResource("BoxShape3D_ql73s")
-
-[node name="HitAreaMoc" type="Area3D" parent="Direction" unique_id=174581262]
-collision_layer = 0
-collision_mask = 16
-script = ExtResource("5_je7p5")
-power = 40.0
-element = 2
-statuses_on_hit = Array[ExtResource("6_myrg7")]([ExtResource("7_kvlxm")])
-auto_hit_on_enter = false
-metadata/_custom_type_script = "uid://bvv36o7f0oebf"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/HitAreaMoc" unique_id=186604770]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.796067, 0.97273827)
-shape = SubResource("BoxShape3D_ql73s")
 
 [node name="CastPoint" type="Marker3D" parent="Direction" unique_id=1852347286]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3452239, 1.442081)
 
 [node name="RoiCastPoint" type="Marker3D" parent="Direction" unique_id=812414671]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4929775, 1.2873037)
+
+[node name="Interactor" type="Area3D" parent="Direction" unique_id=2120782613]
+collision_layer = 0
+collision_mask = 64
+monitorable = false
+script = ExtResource("5_cnsyf")
+metadata/_custom_type_script = "uid://h5klldt70rah"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/Interactor" unique_id=2079766835]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7557737, 0.9332652)
+shape = SubResource("BoxShape3D_ql73s")
 
 [node name="States" type="Node" parent="." unique_id=1365175893]
 
@@ -1357,6 +1340,9 @@ script = ExtResource("7_0owmy")
 [node name="Hurt" type="Node" parent="States" unique_id=2122295633]
 script = ExtResource("11_cnsyf")
 duration = 0.25
+
+[node name="Dead" type="Node" parent="States" unique_id=1503221667]
+script = ExtResource("10_ioxgp")
 
 [node name="Dash" parent="." unique_id=259426976 node_paths=PackedStringArray("sprite", "dust_burst", "dust_trail", "body") instance=ExtResource("9_5gtgg")]
 distance = 4.0

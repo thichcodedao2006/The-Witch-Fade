@@ -195,6 +195,7 @@ script = ExtResource("1_5o0ph")
 slow_status = ExtResource("2_s8lwb")
 cast_delay = 0.3
 extend_time = 0.4
+shake_strength = 0.08
 
 [node name="Pivot" type="Node3D" parent="." unique_id=2036360456]
 

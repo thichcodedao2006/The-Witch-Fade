@@ -9,12 +9,11 @@ var _elapsed := 0.0
 func _enter() -> void:
 	_elapsed = 0.0
 	obj.change_animation(Constants.Anim.HURT)
-	obj.set_invulnerable(true)       # bất tử trong lúc bị đẩy, tránh trúng liên tiếp
 	if obj.skill_caster:
 		obj.skill_caster.cancel_aim()
 
 func _exit() -> void:
-	obj.set_invulnerable(false)
+	pass
 
 func _update(delta: float) -> void:
 	_elapsed += delta
