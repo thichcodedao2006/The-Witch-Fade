@@ -1269,6 +1269,9 @@ anim_speed_curve = SubResource("CurveTexture_h17s1")
 [node name="Player" type="CharacterBody3D" unique_id=1928380781 groups=["player"]]
 collision_layer = 2
 collision_mask = 9
+floor_constant_speed = true
+floor_max_angle = 0.87266463
+floor_snap_length = 0.2
 script = ExtResource("1_gmlin")
 metadata/_custom_type_script = "uid://clw03abs2j8ss"
 
