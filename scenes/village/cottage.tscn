@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bedtpc8rxp26h"]
+
+[ext_resource type="PackedScene" uid="uid://s7klsmm3ljn" path="res://assets/meshes/village/02_Village_Builder_Avramnia/mdvl_village_cottage_01.fbx" id="1_g2mja"]
+
+[node name="Cottage" unique_id=430321538 instance=ExtResource("1_g2mja")]

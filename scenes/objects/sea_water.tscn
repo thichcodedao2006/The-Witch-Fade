@@ -1,6 +1,6 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3 uid="uid://bp16ordsno5cg"]
 
-[ext_resource type="Shader" path="res://assets/shaders/sea_water.gdshader" id="1_sea"]
+[ext_resource type="Shader" uid="uid://cx176pbgfyhyb" path="res://assets/shaders/sea_water.gdshader" id="1_sea"]
 
 [sub_resource type="FastNoiseLite" id="Noise_streaks"]
 noise_type = 3
@@ -8,16 +8,16 @@ seed = 7
 frequency = 0.06
 
 [sub_resource type="NoiseTexture2D" id="NoiseTex_streaks"]
-seamless = true
 noise = SubResource("Noise_streaks")
+seamless = true
 
 [sub_resource type="FastNoiseLite" id="Noise_uv"]
 noise_type = 3
 seed = 23
 
 [sub_resource type="NoiseTexture2D" id="NoiseTex_uv"]
-seamless = true
 noise = SubResource("Noise_uv")
+seamless = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sea"]
 render_priority = 20
@@ -55,7 +55,8 @@ size = Vector2(200, 200)
 subdivide_width = 199
 subdivide_depth = 199
 
-[node name="SeaWater" type="MeshInstance3D"]
+[node name="SeaWater" type="MeshInstance3D" unique_id=334270258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.756592, 0)
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("PlaneMesh_sea")
