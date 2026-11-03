@@ -1,14 +1,103 @@
 [gd_scene format=3 uid="uid://kck1lukgtyci"]
 
-[ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="1_2qmok"]
-[ext_resource type="Script" uid="uid://n4r7tjiw1b0c" path="res://scenes/skills/player/moc/instances/jungle_pillar.gd" id="1_rwjxk"]
-[ext_resource type="Resource" uid="uid://ctulsf28u5p6q" path="res://resources/combat/status/root.tres" id="2_qaa68"]
-[ext_resource type="SpriteFrames" uid="uid://kno4frpd62cu" path="res://assets/vfx/moc/MOC-09/MOC-09_frames.tres" id="2_rwjxk"]
-[ext_resource type="Resource" uid="uid://dro653s2iduk8" path="res://resources/combat/status/thorn.tres" id="3_8v1ar"]
+[ext_resource type="Script" path="res://scripts/area/hit_area_3d.gd" id="1_2qmok"]
+[ext_resource type="Script" path="res://scenes/skills/player/moc/instances/jungle_pillar.gd" id="1_rwjxk"]
+[ext_resource type="Resource" path="res://resources/combat/status/root.tres" id="2_qaa68"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-09/MOC-09_frames.tres" id="2_rwjxk"]
+[ext_resource type="Resource" path="res://resources/combat/status/thorn.tres" id="3_8v1ar"]
+[ext_resource type="Texture2D" path="res://assets/vfx/moc/MOC-09/particle_2.png" id="6_u1vjf"]
+[ext_resource type="Texture2D" path="res://assets/vfx/moc/MOC-09/particle_3.png" id="7_h4y12"]
+[ext_resource type="Texture2D" path="res://assets/vfx/moc/MOC-09/particle_0.png" id="8_0gxno"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_2qmok"]
 height = 5.5001907
 radius = 1.0351563
+
+[sub_resource type="Gradient" id="Gradient_p3ww1"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xdxef"]
+gradient = SubResource("Gradient_p3ww1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_iorxh"]
+lifetime_randomness = 0.4
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+spread = 60.0
+initial_velocity_min = 4.5
+initial_velocity_max = 7.5
+damping_min = 2.0
+damping_max = 4.5
+scale_min = 0.8
+scale_max = 1.5
+color_ramp = SubResource("GradientTexture1D_xdxef")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rgo00"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("6_u1vjf")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_8k6c6"]
+material = SubResource("StandardMaterial3D_rgo00")
+size = Vector2(0.728, 0.728)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_u141r"]
+lifetime_randomness = 0.3
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+spread = 75.0
+initial_velocity_min = 3.5
+initial_velocity_max = 6.0
+gravity = Vector3(0, -8, 0)
+damping_min = 2.0
+damping_max = 4.0
+scale_min = 0.8
+scale_max = 1.3
+color_ramp = SubResource("GradientTexture1D_xdxef")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_44sj7"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("7_h4y12")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_oe66q"]
+material = SubResource("StandardMaterial3D_44sj7")
+size = Vector2(0.672, 0.672)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cdcwi"]
+lifetime_randomness = 0.4
+direction = Vector3(0, 1, 0)
+spread = 80.0
+initial_velocity_min = 2.0
+initial_velocity_max = 4.0
+gravity = Vector3(0, 1.2, 0)
+scale_min = 0.8
+scale_max = 1.2
+color_ramp = SubResource("GradientTexture1D_xdxef")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ciqgm"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("8_0gxno")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_g60t2"]
+material = SubResource("StandardMaterial3D_ciqgm")
+size = Vector2(0.616, 0.616)
 
 [node name="JunglePillar" type="Node3D" unique_id=1636726809 node_paths=PackedStringArray("hit_area", "sprite")]
 script = ExtResource("1_rwjxk")
@@ -38,3 +127,27 @@ sprite_frames = ExtResource("2_rwjxk")
 animation = &"rise"
 frame = 4
 frame_progress = 1.0
+
+[node name="EarthRockBurst" type="GPUParticles3D" parent="." unique_id=366396360]
+amount = 20
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_iorxh")
+draw_pass_1 = SubResource("QuadMesh_8k6c6")
+
+[node name="AncientRootBurst" type="GPUParticles3D" parent="." unique_id=277244442]
+amount = 14
+lifetime = 0.55
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_u141r")
+draw_pass_1 = SubResource("QuadMesh_oe66q")
+
+[node name="SpiritBurst" type="GPUParticles3D" parent="." unique_id=1363380807]
+amount = 16
+lifetime = 0.7
+one_shot = true
+explosiveness = 0.8
+process_material = SubResource("ParticleProcessMaterial_cdcwi")
+draw_pass_1 = SubResource("QuadMesh_g60t2")

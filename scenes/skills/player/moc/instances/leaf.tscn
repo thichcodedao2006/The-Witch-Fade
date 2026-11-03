@@ -3,9 +3,72 @@
 [ext_resource type="Script" uid="uid://c1c5r408naivc" path="res://scenes/skills/player/moc/instances/leaf.gd" id="1_tctsr"]
 [ext_resource type="PackedScene" uid="uid://e3var7i3o2st" path="res://scenes/skills/player/moc/effects/hit_effect.tscn" id="2_e0xxa"]
 [ext_resource type="SpriteFrames" uid="uid://c54sjmy1x0r6j" path="res://assets/vfx/moc/MOC-00/MOC-00_frames.tres" id="2_tctsr"]
+[ext_resource type="Texture2D" uid="uid://dkwtoah1fmx67" path="res://assets/vfx/moc/MOC-00/particle_0.png" id="4_isvap"]
+[ext_resource type="Texture2D" uid="uid://o6n0jvkjh8fa" path="res://assets/vfx/moc/MOC-00/particle_2.png" id="5_hbtk1"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_tctsr"]
 radius = 0.35366893
+
+[sub_resource type="Gradient" id="Gradient_hbtk1"]
+colors = PackedColorArray(1, 1, 1, 0.9, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_evqjq"]
+gradient = SubResource("Gradient_hbtk1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_01hw1"]
+lifetime_randomness = 0.3
+angle_max = 360.0
+direction = Vector3(0, 0, 0)
+initial_velocity_min = 0.1
+initial_velocity_max = 0.4
+gravity = Vector3(0, -0.8, 0)
+scale_min = 0.8
+scale_max = 1.2
+color_ramp = SubResource("GradientTexture1D_evqjq")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_blnyb"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("4_isvap")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_4pcoy"]
+material = SubResource("StandardMaterial3D_blnyb")
+size = Vector2(0.45, 0.45)
+
+[sub_resource type="Gradient" id="Gradient_sjodw"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_uatsq"]
+gradient = SubResource("Gradient_sjodw")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_evqjq"]
+lifetime_randomness = 0.3
+direction = Vector3(0, 0, 0)
+initial_velocity_min = 0.05
+initial_velocity_max = 0.2
+gravity = Vector3(0, 0, 0)
+scale_min = 0.8
+scale_max = 1.2
+color_ramp = SubResource("GradientTexture1D_uatsq")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_01hw1"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("5_hbtk1")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_blnyb"]
+material = SubResource("StandardMaterial3D_01hw1")
+size = Vector2(0.45, 0.45)
 
 [node name="Leaf" type="Area3D" unique_id=535958810 node_paths=PackedStringArray("visual")]
 script = ExtResource("1_tctsr")
@@ -39,3 +102,17 @@ frame_progress = 0.5513568
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2132030437]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13920659, 0.15, 0)
 shape = SubResource("SphereShape3D_tctsr")
+
+[node name="TrailParticles" type="GPUParticles3D" parent="." unique_id=1977127752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+amount = 10
+lifetime = 0.25
+process_material = SubResource("ParticleProcessMaterial_01hw1")
+draw_pass_1 = SubResource("QuadMesh_4pcoy")
+
+[node name="SparkleParticles" type="GPUParticles3D" parent="." unique_id=1756859723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+amount = 6
+lifetime = 0.2
+process_material = SubResource("ParticleProcessMaterial_evqjq")
+draw_pass_1 = SubResource("QuadMesh_blnyb")

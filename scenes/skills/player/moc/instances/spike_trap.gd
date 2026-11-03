@@ -85,6 +85,8 @@ func _trigger() -> void:
 
 	# Gai đâm lên rồi ẩn đi; nền bãi vẫn ở idle
 	spikes.visible = true
+	for p in find_children("*", "GPUParticles3D", true, false):
+		(p as GPUParticles3D).restart()
 	if spikes.sprite_frames and spikes.sprite_frames.has_animation(anim_trigger):
 		spikes.play(anim_trigger)
 		await spikes.animation_finished

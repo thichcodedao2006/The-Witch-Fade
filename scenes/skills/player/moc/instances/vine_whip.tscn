@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://cpdwfgg1lk2v2"]
 
-[ext_resource type="Script" uid="uid://7babxwpa0bdb" path="res://scenes/skills/player/moc/instances/vine_whip.gd" id="1_5o0ph"]
-[ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="1_r5f53"]
-[ext_resource type="SpriteFrames" uid="uid://djh555jiycakq" path="res://assets/vfx/moc/MOC-01/MOC-01_frames.tres" id="2_f7pu5"]
-[ext_resource type="Resource" uid="uid://dayodgjk4xjw3" path="res://resources/combat/status/slow_vine.tres" id="2_s8lwb"]
-[ext_resource type="Texture2D" uid="uid://bgrbu2g6ndgh0" path="res://assets/vfx/moc/MOC-01/MOC-01_sheet.png" id="4_s8lwb"]
+[ext_resource type="Script" path="res://scenes/skills/player/moc/instances/vine_whip.gd" id="1_5o0ph"]
+[ext_resource type="Script" path="res://scripts/area/hit_area_3d.gd" id="1_r5f53"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-01/MOC-01_frames.tres" id="2_f7pu5"]
+[ext_resource type="Resource" path="res://resources/combat/status/slow_vine.tres" id="2_s8lwb"]
+[ext_resource type="PackedScene" path="res://scenes/skills/player/moc/effects/hit_effect.tscn" id="3_ea04u"]
+[ext_resource type="Texture2D" path="res://assets/vfx/moc/MOC-01/MOC-01_sheet.png" id="4_s8lwb"]
+[ext_resource type="Texture2D" path="res://assets/vfx/moc/MOC-01/particle_1.png" id="7_5nlld"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ql73s"]
 radius = 0.15576172
@@ -190,12 +192,52 @@ animations = [{
 "speed": 8.0
 }]
 
+[sub_resource type="Gradient" id="Gradient_fc18a"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lubkq"]
+gradient = SubResource("Gradient_fc18a")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5xa8o"]
+lifetime_randomness = 0.4
+angle_max = 360.0
+direction = Vector3(1, 0.2, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 2.5
+gravity = Vector3(0, -6, 0)
+damping_min = 2.0
+damping_max = 3.5
+scale_min = 0.8
+scale_max = 1.2
+color_ramp = SubResource("GradientTexture1D_lubkq")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aqwvq"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("7_5nlld")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_ctw4t"]
+material = SubResource("StandardMaterial3D_aqwvq")
+size = Vector2(0.504, 0.504)
+
 [node name="VineWhip" type="Node3D" unique_id=1915162627]
 script = ExtResource("1_5o0ph")
 slow_status = ExtResource("2_s8lwb")
+hit_effect = ExtResource("3_ea04u")
 cast_delay = 0.3
 extend_time = 0.4
-shake_strength = 0.08
+vine_px = 102.0
+hit_height = 1.6
+toward_camera = 0.2
+anim_lash = &"lash"
+anim_retract = &"retract"
+anim_pull = &"pull"
+scale_with_level = false
 
 [node name="Pivot" type="Node3D" parent="." unique_id=2036360456]
 
@@ -230,3 +272,10 @@ sprite_frames = ExtResource("2_f7pu5")
 animation = &"hit_leaves"
 frame = 3
 frame_progress = 1.0
+
+[node name="LashDebrisParticles" type="GPUParticles3D" parent="Visual" unique_id=1900517330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.2, 0)
+amount = 12
+lifetime = 0.3
+process_material = SubResource("ParticleProcessMaterial_5xa8o")
+draw_pass_1 = SubResource("QuadMesh_ctw4t")

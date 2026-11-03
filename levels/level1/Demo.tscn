@@ -5,6 +5,7 @@
 [ext_resource type="MeshLibrary" uid="uid://bq7djra5o7euk" path="res://assets/meshes/object_library.meshlib" id="3_2dq4x"]
 [ext_resource type="MeshLibrary" uid="uid://bhl0vcm11v4oo" path="res://assets/meshes/foliage_library.meshlib" id="6_g8sdv"]
 [ext_resource type="PackedScene" uid="uid://bddlknhereu3v" path="res://assets/models/village/house6.glb" id="7_u1g3j"]
+[ext_resource type="PackedScene" uid="uid://2yesckvbk775" path="res://scenes/enemy/moc/thao_moc.tscn" id="8_hhinx"]
 [ext_resource type="PackedScene" uid="uid://bdxjduova28d8" path="res://scenes/player/player.tscn" id="12_6lflr"]
 [ext_resource type="PackedScene" uid="uid://b4lo0kcb1anae" path="res://scenes/camera/camera_rig.tscn" id="13_yibjf"]
 
@@ -85,6 +86,9 @@ transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 157.78162, 9.636353, 80.53729
 
 [node name="house65" parent="." unique_id=175032716 instance=ExtResource("7_u1g3j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120.476715, 3, 140.91327)
+
+[node name="ThaoMoc" parent="." unique_id=614724691 instance=ExtResource("8_hhinx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.614014, 2.3415527, 162.00537)
 
 [node name="Route" type="Node3D" parent="." unique_id=1382572342]
 
