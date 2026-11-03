@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://b3r8bwpvfeod3"]
+
+[ext_resource type="Script" uid="uid://ctx2pkm1jyxau" path="res://scenes/npc/npc.gd" id="1_k4ym8"]
+[ext_resource type="Script" uid="uid://xs2yagvwkapl" path="res://scripts/area/interactable.gd" id="2_lnc5x"]
+[ext_resource type="Script" uid="uid://ceo5i3tfw0bgm" path="res://scenes/npc/states/idle.gd" id="3_hahxb"]
+[ext_resource type="Script" uid="uid://dsidd2drbjbe8" path="res://scenes/npc/states/wander.gd" id="4_pimgl"]
+[ext_resource type="Script" uid="uid://cpy2t4kkur6sv" path="res://scenes/npc/states/talk.gd" id="5_kdpw7"]
+[ext_resource type="Script" uid="uid://ddvhh8708bjk4" path="res://scenes/npc/states/flee.gd" id="6_qhhuu"]
+[ext_resource type="Script" uid="uid://cy3m5nqhqhkw2" path="res://scenes/npc/states/return_home.gd" id="7_vgg7b"]
+[ext_resource type="Script" uid="uid://otvtetic7u4u" path="res://scenes/npc/states/follow.gd" id="8_aemu6"]
+
+[node name="NpcBase" type="CharacterBody3D" unique_id=667874076]
+script = ExtResource("1_k4ym8")
+metadata/_custom_type_script = "uid://ctx2pkm1jyxau"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=692653151]
+
+[node name="Direction" type="Node3D" parent="." unique_id=1502360629]
+
+[node name="Interactable" type="Area3D" parent="Direction" unique_id=827355837]
+script = ExtResource("2_lnc5x")
+metadata/_custom_type_script = "uid://xs2yagvwkapl"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/Interactable" unique_id=559674431]
+
+[node name="FrontRayCast3D" type="RayCast3D" parent="Direction" unique_id=795154628]
+
+[node name="DownRayCast3D" type="RayCast3D" parent="Direction" unique_id=1089319093]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1921030827]
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=680664117]
+
+[node name="PromptPoint" type="Marker3D" parent="." unique_id=1157142945]
+
+[node name="States" type="Node" parent="." unique_id=669733460]
+
+[node name="Idle" type="Node" parent="States" unique_id=1153791787]
+script = ExtResource("3_hahxb")
+
+[node name="Wander" type="Node" parent="States" unique_id=1272399085]
+script = ExtResource("4_pimgl")
+
+[node name="Talk" type="Node" parent="States" unique_id=294203128]
+script = ExtResource("5_kdpw7")
+
+[node name="Flee" type="Node" parent="States" unique_id=925789383]
+script = ExtResource("6_qhhuu")
+
+[node name="ReturnHome" type="Node" parent="States" unique_id=683844921]
+script = ExtResource("7_vgg7b")
+
+[node name="Follow" type="Node" parent="States" unique_id=193040080]
+script = ExtResource("8_aemu6")

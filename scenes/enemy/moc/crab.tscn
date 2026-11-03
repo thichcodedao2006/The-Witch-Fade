@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://c0ibt3684fccg"]
+
+[ext_resource type="PackedScene" uid="uid://d36vt1p0tdpbg" path="res://scenes/enemy/enemy_base.tscn" id="1_muspk"]
+[ext_resource type="Shader" uid="uid://d3jxdmqjmfl5q" path="res://assets/shaders/enemy/hit_flash.gdshader" id="2_5ctl1"]
+[ext_resource type="Script" uid="uid://cji5r0aeku21u" path="res://scenes/enemy/moc/crab.gd" id="2_fhslx"]
+[ext_resource type="Resource" uid="uid://bnhdcxm0m7vl1" path="res://resources/enemy/moc/crab.tres" id="3_uxmbo"]
+[ext_resource type="Texture2D" uid="uid://dsn80h3kc0ccy" path="res://assets/monsters/crab/crab_sprite_sheet.png" id="4_fhslx"]
+[ext_resource type="AnimationLibrary" uid="uid://dml40swgv3gyb" path="res://assets/monsters/crab/crab_anims.tres" id="5_eyfd0"]
+[ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="5_h6o2l"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uxmbo"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_5ctl1")
+shader_parameter/sprite_texture = ExtResource("4_fhslx")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_48p3a"]
+radius = 0.5845852
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fhslx"]
+radius = 2.6199076
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_h6o2l"]
+radius = 0.7477854
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ql73s"]
+radius = 0.61291987
+
+[node name="Crab" unique_id=614724691 groups=["enemy"] instance=ExtResource("1_muspk")]
+script = ExtResource("2_fhslx")
+data = ExtResource("3_uxmbo")
+
+[node name="Sprite3D" parent="." index="0" unique_id=144102049]
+material_override = SubResource("ShaderMaterial_uxmbo")
+offset = Vector2(0, 12.5)
+pixel_size = 0.0625
+texture = ExtResource("4_fhslx")
+hframes = 3
+vframes = 5
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=1326072137]
+libraries/ = ExtResource("5_eyfd0")
+
+[node name="CollisionShape3D" parent="." index="2" unique_id=341062815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0772139, 0.49507606, 0)
+shape = SubResource("SphereShape3D_48p3a")
+
+[node name="FrontRayCast3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590) index="0" unique_id=981152585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65803015, 0.74485147)
+exclude_parent = false
+target_position = Vector3(0, 0, 0.8)
+
+[node name="DownRayCast3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590) index="1" unique_id=659594651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15906167, 0.9312779)
+exclude_parent = false
+target_position = Vector3(0, -1.2, 0)
+
+[node name="CollisionShape3D" parent="Direction/DetectPlayerArea3D" parent_id_path=PackedInt32Array(791235397) index="0" unique_id=1809624183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.554548, 0)
+shape = SubResource("SphereShape3D_fhslx")
+
+[node name="HurtArea3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590) index="3" unique_id=687628246]
+element = 2
+
+[node name="CollisionShape3D" parent="Direction/HurtArea3D" index="0" unique_id=1376170875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08386445, 0.50260687, 0)
+shape = SubResource("SphereShape3D_h6o2l")
+
+[node name="HitArea3D" type="Area3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590) index="4" unique_id=1833091077]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("5_h6o2l")
+element = 2
+knockback_force = 8.0
+metadata/_custom_type_script = "uid://bvv36o7f0oebf"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/HitArea3D" index="0" unique_id=765403784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.084652424, 0.49651694, 0)
+shape = SubResource("SphereShape3D_ql73s")
+
+[node name="SkillCaster" parent="." index="7" unique_id=251160834]
+input_enabled = false
+
+[node name="HeadPoint" parent="." index="10" unique_id=1151875831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6590616, 0)

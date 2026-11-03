@@ -31,6 +31,7 @@ animation = &"hold"
 collision_layer = 0
 collision_mask = 16
 script = ExtResource("1_6up01")
+auto_hit_on_enter = false
 metadata/_custom_type_script = "uid://bvv36o7f0oebf"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HitArea3D" unique_id=404232232]

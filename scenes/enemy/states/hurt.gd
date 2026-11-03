@@ -1,19 +1,32 @@
-# res://enemies/states/hurt.gd
+# res://enemies/core/states/hurt.gd
 extends EnemyState
 
-@export var duration := 0.25
-@export var friction := 25.0        # m/s mỗi giây, càng lớn càng dừng nhanh
+## Khựng sau khi trúng đòn có lực: trượt chậm dần theo ma sát.
+## Bị hất lên thì giữ Hurt cho tới khi chạm đất.
 
-var _elapsed := 0.0
+@export var duration := 0.25
+## Ma sát làm chậm vận tốc ngang (m/s²).
+@export var friction := 25.0
+
+var _time := 0.0
 
 func _enter() -> void:
-	_elapsed = 0.0
-	obj.change_animation("hurt")
+	_time = duration
+	var e := enemy()
+	if e.anim_hurt != "":
+		obj.change_animation(e.anim_hurt)
 
 func _update(delta: float) -> void:
-	_elapsed += delta
-	var v := Vector2(obj.velocity.x, obj.velocity.z).move_toward(Vector2.ZERO, friction * delta)
-	obj.velocity.x = v.x
-	obj.velocity.z = v.y
-	if _elapsed >= duration:
-		change_state(fsm.states.chase if can_see_player() else fsm.states.idle)
+	var e := enemy()
+	var h := Vector2(e.velocity.x, e.velocity.z).move_toward(Vector2.ZERO, friction * delta)
+	e.velocity.x = h.x
+	e.velocity.z = h.y
+
+	_time -= delta
+	var airborne := not e.is_on_floor() or e.velocity.y > 0.0
+	if _time > 0.0 or airborne:
+		return
+	if e.is_hostile and e.has_valid_target():
+		change_state(fsm.states.chase)
+	else:
+		change_state(fsm.states.idle)

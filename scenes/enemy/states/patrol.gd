@@ -1,24 +1,48 @@
-# res://enemies/states/patrol.gd
+# res://enemies/core/states/patrol.gd
 extends EnemyState
 
-func _enter() -> void:
-	obj.change_animation("run")
+## Đi tới điểm tuần tiếp theo (patrol_points), hoặc một điểm ngẫu nhiên quanh nhà (wander_radius).
+## Tới nơi, bị chặn (tường / vực, quái bay không bao giờ bị chặn) hoặc đi quá lâu thì về Idle chờ.
 
-func _update(_delta: float) -> void:
+## Thời gian tối đa cho một chặng, phòng khi kẹt vào vật cản mà RayCast không thấy.
+const MAX_LEG_TIME := 6.0
+## Bỏ qua kiểm tra bị chặn ngay đầu chặng: RayCast cần một frame vật lý để quay theo hướng mới.
+const BLOCK_GRACE := 0.15
+
+var _point := Vector3.ZERO
+var _time := 0.0
+
+func _enter() -> void:
+	var e := enemy()
+	_point = _pick_point(e)
+	_time = 0.0
+	if e.anim_run != "":
+		obj.change_animation(e.anim_run)
+
+func _update(delta: float) -> void:
 	var e := enemy()
 	if can_see_player():
 		change_state(fsm.states.chase)
 		return
-	if e.patrol_points.is_empty():
+	if not e.can_wander():
 		change_state(fsm.states.idle)
 		return
-	if e.is_touch_wall() or e.is_can_fall():
-		_next_point(e)
-		return
-	var point := e.patrol_points[e.patrol_index].global_position
-	if move_to_point(point):
-		_next_point(e)
 
-func _next_point(e: EnemyCharacter) -> void:
-	e.patrol_index = (e.patrol_index + 1) % e.patrol_points.size()
-	change_state(fsm.states.idle)               # đứng chờ ở điểm tuần rồi đi tiếp
+	_time += delta
+	var arrived := move_to_point(_point)
+	var blocked := _time > BLOCK_GRACE and e.is_path_blocked()
+	if arrived or blocked or _time > MAX_LEG_TIME:
+		_finish_leg(e)
+
+## Điểm đến của chặng này.
+func _pick_point(e: EnemyCharacter) -> Vector3:
+	if not e.patrol_points.is_empty():
+		e.patrol_index = e.patrol_index % e.patrol_points.size()
+		return e.patrol_points[e.patrol_index].global_position
+	return e.random_wander_point()
+
+## Kết thúc chặng: chuyển sang điểm tuần kế tiếp (nếu có), rồi đứng chờ.
+func _finish_leg(e: EnemyCharacter) -> void:
+	if not e.patrol_points.is_empty():
+		e.patrol_index = (e.patrol_index + 1) % e.patrol_points.size()
+	change_state(fsm.states.idle)

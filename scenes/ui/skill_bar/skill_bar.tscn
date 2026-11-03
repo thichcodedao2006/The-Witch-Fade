@@ -1,21 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cuxi6cu43ra2f"]
 
-[ext_resource type="Script" path="res://scenes/ui/skill_bar/skill_bar.gd" id="1_bar"]
+[ext_resource type="Script" uid="uid://bbc0n4gp6bilh" path="res://scenes/ui/skill_bar/skill_bar.gd" id="1_bar"]
 
-[node name="SkillBar" type="CanvasLayer"]
-layer = 10
+[node name="SkillBar" type="Control" unique_id=1432506844]
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("1_bar")
 
-[node name="Root" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Row" type="HBoxContainer" parent="Root"]
+[node name="Row" type="HBoxContainer" parent="." unique_id=1130161637]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5

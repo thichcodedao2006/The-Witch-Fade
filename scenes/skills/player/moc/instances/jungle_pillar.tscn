@@ -8,7 +8,7 @@
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_2qmok"]
 height = 5.5001907
-radius = 0.93310547
+radius = 1.0351563
 
 [node name="JunglePillar" type="Node3D" unique_id=1636726809 node_paths=PackedStringArray("hit_area", "sprite")]
 script = ExtResource("1_rwjxk")

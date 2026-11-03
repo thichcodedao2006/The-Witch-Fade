@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cwemip6w55st8"]
+
+[ext_resource type="PackedScene" uid="uid://cf4a635osw1dc" path="res://levels/level1/Demo.tscn" id="1_q03bl"]
+[ext_resource type="PackedScene" uid="uid://c0ibt3684fccg" path="res://scenes/enemy/moc/crab.tscn" id="2_vk2xc"]
+[ext_resource type="PackedScene" uid="uid://fyqpfb4nupvy" path="res://scenes/tests/interaction/sign_post.tscn" id="3_8n8vq"]
+[ext_resource type="PackedScene" uid="uid://qlv4o8bc85u6" path="res://scenes/ui/HUD/HUD.tscn" id="4_7jgcv"]
+[ext_resource type="PackedScene" uid="uid://cbfd75femgs6y" path="res://scenes/npc/moc/village_chief.tscn" id="5_vot8m"]
+[ext_resource type="PackedScene" uid="uid://kirhtko1ka3t" path="res://scenes/tests/objects/test.tscn" id="6_gqwrh"]
+
+[node name="Stage" unique_id=1819913609 instance=ExtResource("1_q03bl")]
+
+[node name="CameraRig" parent="." index="2" unique_id=613861027]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, 0, 0)
+camera_fov = 25.0
+
+[node name="Crab" parent="." index="12" unique_id=614724691 instance=ExtResource("2_vk2xc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.452404, 1.27213, 149.94043)
+
+[node name="Crab2" parent="." index="13" unique_id=1705760840 instance=ExtResource("2_vk2xc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.960068, 1.27213, 156.10641)
+
+[node name="Crab3" parent="." index="14" unique_id=35705876 instance=ExtResource("2_vk2xc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.258717, 1.27213, 146.66057)
+
+[node name="Crab4" parent="." index="15" unique_id=1618908236 instance=ExtResource("2_vk2xc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.452404, 1.27213, 140.12265)
+
+[node name="Crab5" parent="." index="16" unique_id=1880659391 instance=ExtResource("2_vk2xc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.76663, 1.27213, 149.94043)
+
+[node name="SignPost" parent="." index="17" unique_id=1728700430 instance=ExtResource("3_8n8vq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.564007, 1.088408, 161.18854)
+
+[node name="Hud" parent="." index="18" unique_id=1002053440 instance=ExtResource("4_7jgcv")]
+
+[node name="VillageChief" parent="." index="19" unique_id=667874076 instance=ExtResource("5_vot8m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.006767, 1.4644632, 160.99455)
+
+[node name="Test" parent="." index="20" unique_id=1107764820 instance=ExtResource("6_gqwrh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.082886, 2.055053, 161.0856)

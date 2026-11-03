@@ -1,6 +1,11 @@
 [gd_resource type="Resource" script_class="LineSkillData" format=3 uid="uid://p6alodrxgsck"]
 
+[ext_resource type="Texture2D" uid="uid://bgrbu2g6ndgh0" path="res://assets/vfx/moc/MOC-01/MOC-01_sheet.png" id="1_n8shw"]
 [ext_resource type="Script" uid="uid://ifdc86ga6kte" path="res://scripts/skills/data/line/line_skill_data.gd" id="1_vurcc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jkb1h"]
+atlas = ExtResource("1_n8shw")
+region = Rect2(467.86148, 6.4395676, 103.27164, 52.455437)
 
 [resource]
 script = ExtResource("1_vurcc")
@@ -10,6 +15,7 @@ pull_distance = Array[float]([0.0, 2.0])
 id = &"MOC-01"
 display_name = "Roi dây leo"
 element = 2
+icon = SubResource("AtlasTexture_jkb1h")
 power = Array[float]([30.0, 50.0])
 mana_cost = Array[float]([10.0, 10.0])
 cooldown = Array[float]([3.0, 3.0])

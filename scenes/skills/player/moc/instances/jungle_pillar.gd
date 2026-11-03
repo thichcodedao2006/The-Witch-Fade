@@ -2,8 +2,8 @@
 class_name JunglePillar
 extends SkillEntity
 
-## Một cột rễ của Rừng Gai Trỗi Dậy: trồi lên → gây đòn mọi quái trong vùng của cột
-## → đứng đúng bằng thời gian Trói → hạ xuống → biến mất.
+## Một cột rễ của Rừng Gai Trỗi Dậy: trồi lên → gây đòn mọi quái trong vùng của cột,
+## hất bay lên và văng ra xa người dùng → đứng đúng bằng thời gian Trói → hạ xuống → biến mất.
 ## Mỗi cột gây đòn độc lập: quái đứng trong vùng của nhiều cột sẽ trúng nhiều lần.
 
 @export var root_status: StatusData
@@ -11,6 +11,18 @@ extends SkillEntity
 @export var thorn_stacks := 3
 ## Gây đòn sau khi bắt đầu trồi bao lâu (khớp frame cột vươn lên).
 @export var hit_delay := 0.05
+
+@export_group("Hất bay")
+## Lực hất lên (m/s). Lực văng ngang lấy từ knockback trong dữ liệu skill.
+@export var launch_up := 7.0
+## Hướng văng tính từ người dùng ra ngoài (true) hay từ tâm cột (false).
+@export var push_from_caster := true
+
+@export_group("Cảm giác trúng đòn")
+## Dừng hình khi cột trúng (giây thật). Nhỏ vì nhiều cột trúng liên tiếp.
+@export var hitstop_time := 0.03
+@export var shake_strength := 0.06
+@export var shake_time := 0.08
 
 @export_group("Tên animation")
 @export var anim_rise: StringName = &"rise"
@@ -34,6 +46,9 @@ func _ready() -> void:
 	if d:
 		statuses = d.apply_control_duration(statuses, level)
 	setup_hit_area(hit_area, data.get_power(level), statuses)
+	hit_area.knockup_force = launch_up
+	if push_from_caster and is_instance_valid(caster):
+		hit_area.knockback_origin = caster.global_position
 
 	# 1. Trồi lên, gây đòn khi cột vươn tới
 	sprite.play(anim_rise)
@@ -41,7 +56,10 @@ func _ready() -> void:
 	await wait_physics()
 	if not still_valid():
 		return
-	hit_area.hit_once()
+	if hit_area.hit_once() > 0:
+		shake_camera(shake_strength, shake_time)
+		if hitstop_time > 0.0:
+			ScreenFX.hitstop(hitstop_time)
 
 	# 2. Đứng đúng bằng thời gian Trói (đã tính cả lúc trồi)
 	var hold: float = d.get_control_duration(level) if d else 2.0

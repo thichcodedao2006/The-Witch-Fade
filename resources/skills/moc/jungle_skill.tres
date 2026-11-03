@@ -1,22 +1,30 @@
 [gd_resource type="Resource" script_class="AreaSkillData" format=3 uid="uid://ggfkwyuprq7d"]
 
 [ext_resource type="PackedScene" uid="uid://b2hqsaunks1gx" path="res://scenes/skills/player/moc/skills/jungle_skill.tscn" id="1_0fejs"]
+[ext_resource type="Texture2D" uid="uid://hqgjlmi4ok1h" path="res://assets/vfx/moc/MOC-09/MOC-09_sheet.png" id="1_lk5rr"]
 [ext_resource type="Script" uid="uid://vpdaq2ifsgfh" path="res://scripts/skills/data/area/area_skill_data.gd" id="1_pgc85"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4lwc0"]
+atlas = ExtResource("1_lk5rr")
+region = Rect2(77.43857, 416.45392, 103.4592, 147.39392)
 
 [resource]
 script = ExtResource("1_pgc85")
-control_duration = Array[float]([2.0, 2.0])
+control_duration = Array[float]([3.0, 3.0])
 id = &"MOC-09"
 display_name = "Rừng gai"
 element = 2
 category = 5
+icon = SubResource("AtlasTexture_4lwc0")
 max_level = 1
 power = Array[float]([120.0])
 mana_cost = Array[float]([50.0])
 cooldown = Array[float]([5.0])
+knockback = Array[float]([12.0])
+knockup = Array[float]([15.0])
 area_shape = 1
 area_size = Array[Vector2]([Vector2(6, 0)])
 cast_mode = 1
-cast_lock = 5.0
+cast_lock = 4.0
 scene = ExtResource("1_0fejs")
 metadata/_custom_type_script = "uid://vpdaq2ifsgfh"

@@ -10,9 +10,16 @@ func _exit() -> void:
 func _update(delta: float) -> void:
 	pass
 
+func _player() -> PlayerCharacter:
+	return obj as PlayerCharacter
+
 #Control moving and changing state to run
 #Return true if moving
 func control_moving() -> bool:
+	if not obj.controls_enabled:
+		obj.velocity.x = 0.0
+		obj.velocity.z = 0.0
+		return false
 	if obj.is_movement_locked():
 		obj.stop_horizontal()
 		return false
@@ -34,6 +41,10 @@ func control_moving() -> bool:
 ## Control dash
 ## Can only dash when cooldown <= 0
 func control_dash() -> bool:
+	if not obj.controls_enabled:
+		obj.velocity.x = 0.0
+		obj.velocity.z = 0.0
+		return false
 	if Input.is_action_just_pressed("dash") and obj.dash.can_dash() and not obj.is_movement_locked():
 		change_state(fsm.states.dash)
 		return true

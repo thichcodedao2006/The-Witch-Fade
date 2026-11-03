@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://fyqpfb4nupvy"]
+
+[ext_resource type="Script" uid="uid://cqm6jjfokopjo" path="res://scenes/tests/interaction/sign_post.gd" id="1_4ahno"]
+[ext_resource type="Script" uid="uid://xs2yagvwkapl" path="res://scripts/area/interactable.gd" id="1_gplrv"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ql73s"]
+size = Vector3(1, 1, 0.25341797)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ql73s"]
+size = Vector3(1, 1, 0.24633789)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4ahno"]
+size = Vector3(1, 1, 0.23754883)
+
+[node name="SignPost" type="Node3D" unique_id=1728700430]
+script = ExtResource("1_4ahno")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=190923699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57988834, 0.01947558)
+mesh = SubResource("BoxMesh_ql73s")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=267627808]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=180228702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.00061035156)
+shape = SubResource("BoxShape3D_ql73s")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=63861778 node_paths=PackedStringArray("prompt_marker")]
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_gplrv")
+prompt_marker = NodePath("../PromptPoint")
+metadata/_custom_type_script = "uid://xs2yagvwkapl"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable" unique_id=107436657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56509966, 0.026489258)
+shape = SubResource("BoxShape3D_4ahno")
+
+[node name="PromptPoint" type="Marker3D" parent="." unique_id=1296608173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3077254, 0)

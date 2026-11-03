@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://fdnj8xse0qj3"]
+
+[ext_resource type="Script" uid="uid://dwpt2qsr70rhp" path="res://scenes/ui/interaction/interact_prompt.gd" id="1_agtnd"]
+[ext_resource type="Texture2D" uid="uid://btvo3imi3815m" path="res://assets/ui/icons/live_help_24dp_000000_FILL0_wght400_GRAD0_opsz24.png" id="2_mpe6v"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ql73s"]
+
+[node name="InteractPrompt" type="PanelContainer" unique_id=887089133 node_paths=PackedStringArray("label")]
+offset_right = 35.0
+offset_bottom = 16.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ql73s")
+script = ExtResource("1_agtnd")
+label = NodePath("HBoxContainer/Label")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1563504949]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=949432]
+texture_filter = 1
+custom_minimum_size = Vector2(16, 10)
+layout_mode = 2
+texture = ExtResource("2_mpe6v")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=1293984258]
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "Đọc"

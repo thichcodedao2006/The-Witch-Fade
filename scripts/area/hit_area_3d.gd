@@ -14,6 +14,8 @@ signal hitted(area: Area3D)
 @export var element: Constants.Element = Constants.Element.NONE
 @export var tags: Array[StringName] = []
 @export var knockback_force: float = 0.0
+## Lực hất lên (m/s). > 0: mục tiêu bị hất bay lên rồi rơi xuống.
+@export var knockup_force: float = 0.0
 @export var statuses_on_hit: Array[StatusData] = []
 ## Đòn nền đặt false: không kích hoạt phản ứng (Bùng Cháy).
 @export var can_trigger_reaction := true
@@ -27,6 +29,7 @@ signal hitted(area: Area3D)
 ## Skill/đạn sinh ra lúc chạy phải gán biến này vì owner của chúng không phải nhân vật.
 var source: Node = null
 var skill_id: StringName = &""
+var knockback_origin := Vector3.INF
 
 func get_source() -> Node:
 	return source if source != null else owner
@@ -69,7 +72,7 @@ func _build_packet(hurt_area: Area3D) -> DamagePacket:
 	p.element = element
 	p.tags = tags.duplicate()
 	p.hit_position = hurt_area.global_position
-	p.knockback = _get_hit_direction(hurt_area) * knockback_force
+	p.knockback = _get_hit_direction(hurt_area) * knockback_force + Vector3.UP * knockup_force
 	p.apply_statuses = statuses_on_hit.duplicate()
 	return p
 
@@ -77,7 +80,8 @@ func _build_packet(hurt_area: Area3D) -> DamagePacket:
 ## Đòn topdown không bao giờ hất nhân vật lên trời; nếu cần bật lên,
 ## state bị đánh tự đặt velocity.y.
 func _get_hit_direction(hurt_area: Area3D) -> Vector3:
-	var dir: Vector3 = hurt_area.global_position - global_position
+	var from := knockback_origin if knockback_origin != Vector3.INF else global_position
+	var dir: Vector3 = hurt_area.global_position - from
 	dir.y = 0.0
 	# Hai tâm trùng nhau (quái đứng chồng lên nhân vật): normalized() sẽ ra vector 0.
 	# Khi đó lấy hướng mặt của chính vùng đánh: local +Z (Vector3.MODEL_FRONT).

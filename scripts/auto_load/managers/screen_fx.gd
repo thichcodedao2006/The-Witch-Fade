@@ -9,16 +9,26 @@ const SUN_GROUP := &"sun"
 
 var _light_energy: Dictionary = {}     # đèn -> cường độ gốc
 var _ambient := -1.0
-var _dim := 0.0       
+var _dim := 0.0     
+var _freeze_until := 0.0
+var _freezing := false  
 
 func _ready() -> void:
 	_set_dim(0.0)
 
-## Dừng hình trong seconds giây thật.
+## Dừng hình trong seconds giây thật. Gọi chồng nhau thì gộp lại: dừng tới mốc muộn nhất,
+## không bị lần gọi trước trả tốc độ về sớm.
 func hitstop(seconds: float) -> void:
+	var now := Time.get_ticks_msec() / 1000.0
+	_freeze_until = maxf(_freeze_until, now + seconds)
+	if _freezing:
+		return                                   # đang dừng: chỉ kéo dài mốc kết thúc
+	_freezing = true
 	Engine.time_scale = 0.0
-	await wait_real(seconds)
+	while Time.get_ticks_msec() / 1000.0 < _freeze_until:
+		await get_tree().process_frame           # vẫn phát mỗi frame dù time_scale = 0
 	Engine.time_scale = 1.0
+	_freezing = false
 
 ## Làm tối thế giới tới amount (0 → 1) trong fade giây thật.
 func dim_world(amount: float, fade := 0.2) -> void:
