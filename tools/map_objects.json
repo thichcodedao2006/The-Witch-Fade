@@ -1,0 +1,369 @@
+{
+ "_note": "Danh sách item của assets/meshes/map_object_library.meshlib. Dùng chung cho tools/build_map_object_library.gd (dựng thư viện trong editor) và tools/wood_map/gen_wood_map.py (đặt ô GridMap MapObjects). Thêm item mới ở CUỐI danh sách để không đổi chỉ số cũ.",
+ "leaf_mask": "res://assets/nature_pack/Leaves_NormalTree.png",
+ "items": [
+  {
+   "name": "CommonTree_1_green_210",
+   "kind": "tree",
+   "group": "green",
+   "mesh": "res://assets/meshes/trees/CommonTree_1.tres",
+   "base": "CommonTree_1",
+   "scale": 2.1,
+   "trunk_radius": 0.3
+  },
+  {
+   "name": "CommonTree_1_green_250",
+   "kind": "tree",
+   "group": "green",
+   "mesh": "res://assets/meshes/trees/CommonTree_1.tres",
+   "base": "CommonTree_1",
+   "scale": 2.5,
+   "trunk_radius": 0.3
+  },
+  {
+   "name": "CommonTree_2_green_210",
+   "kind": "tree",
+   "group": "green",
+   "mesh": "res://assets/meshes/trees/CommonTree_2.tres",
+   "base": "CommonTree_2",
+   "scale": 2.1,
+   "trunk_radius": 0.3
+  },
+  {
+   "name": "CommonTree_2_green_250",
+   "kind": "tree",
+   "group": "green",
+   "mesh": "res://assets/meshes/trees/CommonTree_2.tres",
+   "base": "CommonTree_2",
+   "scale": 2.5,
+   "trunk_radius": 0.3
+  },
+  {
+   "name": "CommonTree_4_green_210",
+   "kind": "tree",
+   "group": "green",
+   "mesh": "res://assets/meshes/trees/CommonTree_4.tres",
+   "base": "CommonTree_4",
+   "scale": 2.1,
+   "trunk_radius": 0.3
+  },
+  {
+   "name": "CommonTree_4_green_250",
+   "kind": "tree",
+   "group": "green",
+   "mesh": "res://assets/meshes/trees/CommonTree_4.tres",
+   "base": "CommonTree_4",
+   "scale": 2.5,
+   "trunk_radius": 0.3
+  },
+  {
+   "name": "Pine_1_green_200",
+   "kind": "tree",
+   "group": "green",
+   "mesh": "res://assets/meshes/trees/Pine_1.tres",
+   "base": "Pine_1",
+   "scale": 2.0,
+   "trunk_radius": 0.29
+  },
+  {
+   "name": "Pine_1_green_240",
+   "kind": "tree",
+   "group": "green",
+   "mesh": "res://assets/meshes/trees/Pine_1.tres",
+   "base": "Pine_1",
+   "scale": 2.4,
+   "trunk_radius": 0.29
+  },
+  {
+   "name": "Pine_3_green_200",
+   "kind": "tree",
+   "group": "green",
+   "mesh": "res://assets/meshes/trees/Pine_3.tres",
+   "base": "Pine_3",
+   "scale": 2.0,
+   "trunk_radius": 0.29
+  },
+  {
+   "name": "Pine_3_green_240",
+   "kind": "tree",
+   "group": "green",
+   "mesh": "res://assets/meshes/trees/Pine_3.tres",
+   "base": "Pine_3",
+   "scale": 2.4,
+   "trunk_radius": 0.29
+  },
+  {
+   "name": "Pine_4_green_200",
+   "kind": "tree",
+   "group": "green",
+   "mesh": "res://assets/meshes/trees/Pine_4.tres",
+   "base": "Pine_4",
+   "scale": 2.0,
+   "trunk_radius": 0.29
+  },
+  {
+   "name": "Pine_4_green_240",
+   "kind": "tree",
+   "group": "green",
+   "mesh": "res://assets/meshes/trees/Pine_4.tres",
+   "base": "Pine_4",
+   "scale": 2.4,
+   "trunk_radius": 0.29
+  },
+  {
+   "name": "CommonTree_1_half_190",
+   "kind": "tree",
+   "group": "half",
+   "mesh": "res://assets/meshes/trees/CommonTree_1.tres",
+   "base": "CommonTree_1",
+   "scale": 1.9,
+   "trunk_radius": 0.3,
+   "tint": [
+    0.52,
+    0.55,
+    0.16
+   ]
+  },
+  {
+   "name": "CommonTree_1_wither_125",
+   "kind": "tree",
+   "group": "wither",
+   "mesh": "res://assets/meshes/trees/CommonTree_1.tres",
+   "base": "CommonTree_1",
+   "scale": 1.25,
+   "trunk_radius": 0.3,
+   "tint": [
+    0.66,
+    0.46,
+    0.13
+   ]
+  },
+  {
+   "name": "CommonTree_1_wither_160",
+   "kind": "tree",
+   "group": "wither",
+   "mesh": "res://assets/meshes/trees/CommonTree_1.tres",
+   "base": "CommonTree_1",
+   "scale": 1.6,
+   "trunk_radius": 0.3,
+   "tint": [
+    0.66,
+    0.46,
+    0.13
+   ]
+  },
+  {
+   "name": "CommonTree_2_half_190",
+   "kind": "tree",
+   "group": "half",
+   "mesh": "res://assets/meshes/trees/CommonTree_2.tres",
+   "base": "CommonTree_2",
+   "scale": 1.9,
+   "trunk_radius": 0.3,
+   "tint": [
+    0.52,
+    0.55,
+    0.16
+   ]
+  },
+  {
+   "name": "CommonTree_2_wither_125",
+   "kind": "tree",
+   "group": "wither",
+   "mesh": "res://assets/meshes/trees/CommonTree_2.tres",
+   "base": "CommonTree_2",
+   "scale": 1.25,
+   "trunk_radius": 0.3,
+   "tint": [
+    0.66,
+    0.46,
+    0.13
+   ]
+  },
+  {
+   "name": "CommonTree_2_wither_160",
+   "kind": "tree",
+   "group": "wither",
+   "mesh": "res://assets/meshes/trees/CommonTree_2.tres",
+   "base": "CommonTree_2",
+   "scale": 1.6,
+   "trunk_radius": 0.3,
+   "tint": [
+    0.66,
+    0.46,
+    0.13
+   ]
+  },
+  {
+   "name": "CommonTree_4_half_190",
+   "kind": "tree",
+   "group": "half",
+   "mesh": "res://assets/meshes/trees/CommonTree_4.tres",
+   "base": "CommonTree_4",
+   "scale": 1.9,
+   "trunk_radius": 0.3,
+   "tint": [
+    0.52,
+    0.55,
+    0.16
+   ]
+  },
+  {
+   "name": "CommonTree_4_wither_125",
+   "kind": "tree",
+   "group": "wither",
+   "mesh": "res://assets/meshes/trees/CommonTree_4.tres",
+   "base": "CommonTree_4",
+   "scale": 1.25,
+   "trunk_radius": 0.3,
+   "tint": [
+    0.66,
+    0.46,
+    0.13
+   ]
+  },
+  {
+   "name": "CommonTree_4_wither_160",
+   "kind": "tree",
+   "group": "wither",
+   "mesh": "res://assets/meshes/trees/CommonTree_4.tres",
+   "base": "CommonTree_4",
+   "scale": 1.6,
+   "trunk_radius": 0.3,
+   "tint": [
+    0.66,
+    0.46,
+    0.13
+   ]
+  },
+  {
+   "name": "DeadTree_1_dead_050",
+   "kind": "tree",
+   "group": "dead",
+   "mesh": "res://assets/meshes/trees/DeadTree_1.tres",
+   "base": "DeadTree_1",
+   "scale": 0.5,
+   "trunk_radius": 0.57
+  },
+  {
+   "name": "DeadTree_1_dead_065",
+   "kind": "tree",
+   "group": "dead",
+   "mesh": "res://assets/meshes/trees/DeadTree_1.tres",
+   "base": "DeadTree_1",
+   "scale": 0.65,
+   "trunk_radius": 0.57
+  },
+  {
+   "name": "DeadTree_2_dead_050",
+   "kind": "tree",
+   "group": "dead",
+   "mesh": "res://assets/meshes/trees/DeadTree_2.tres",
+   "base": "DeadTree_2",
+   "scale": 0.5,
+   "trunk_radius": 0.57
+  },
+  {
+   "name": "DeadTree_2_dead_065",
+   "kind": "tree",
+   "group": "dead",
+   "mesh": "res://assets/meshes/trees/DeadTree_2.tres",
+   "base": "DeadTree_2",
+   "scale": 0.65,
+   "trunk_radius": 0.57
+  },
+  {
+   "name": "DeadTree_3_dead_050",
+   "kind": "tree",
+   "group": "dead",
+   "mesh": "res://assets/meshes/trees/DeadTree_3.tres",
+   "base": "DeadTree_3",
+   "scale": 0.5,
+   "trunk_radius": 0.57
+  },
+  {
+   "name": "DeadTree_3_dead_065",
+   "kind": "tree",
+   "group": "dead",
+   "mesh": "res://assets/meshes/trees/DeadTree_3.tres",
+   "base": "DeadTree_3",
+   "scale": 0.65,
+   "trunk_radius": 0.57
+  },
+  {
+   "name": "TwistedTree_1_red_040",
+   "kind": "tree",
+   "group": "red",
+   "mesh": "res://assets/meshes/trees/TwistedTree_1.tres",
+   "base": "TwistedTree_1",
+   "scale": 0.4,
+   "trunk_radius": 0.6
+  },
+  {
+   "name": "TwistedTree_3_red_040",
+   "kind": "tree",
+   "group": "red",
+   "mesh": "res://assets/meshes/trees/TwistedTree_3.tres",
+   "base": "TwistedTree_3",
+   "scale": 0.4,
+   "trunk_radius": 0.6
+  },
+  {
+   "name": "CommonTree_1_thanmoc_420",
+   "kind": "tree",
+   "group": "thanmoc",
+   "mesh": "res://assets/meshes/trees/CommonTree_1.tres",
+   "base": "CommonTree_1",
+   "scale": 4.2,
+   "trunk_radius": 0.3,
+   "tint": [
+    0.62,
+    0.56,
+    0.22
+   ]
+  },
+  {
+   "name": "Cottage",
+   "kind": "building",
+   "scene": "res://scenes/village/cottage.tscn",
+   "scale": 1.0,
+   "collision_shrink": 0.85
+  },
+  {
+   "name": "Well",
+   "kind": "building",
+   "scene": "res://assets/meshes/village/02_Village_Builder_Avramnia/mdvl_village_well_01.fbx",
+   "scale": 1.0,
+   "collision_shrink": 0.8
+  },
+  {
+   "name": "Stall",
+   "kind": "building",
+   "scene": "res://assets/meshes/village/02_Village_Builder_Avramnia/mdvl_village_stall_01.fbx",
+   "scale": 1.0,
+   "collision_shrink": 0.8
+  },
+  {
+   "name": "Ramp",
+   "kind": "ramp",
+   "width": 6.0,
+   "run": 6.0,
+   "rise": 2.0,
+   "face_z": -4.0,
+   "lip": 0.6,
+   "texture": "res://assets/grid_map/drought/floor_path_brown.png",
+   "save_to": "res://assets/meshes/structures/ramp.tres"
+  },
+  {
+   "name": "BridgeDeck",
+   "kind": "bridge",
+   "width": 4.0,
+   "length": 2.0,
+   "thickness": 0.3,
+   "top": 0.1,
+   "rail_height": 0.9,
+   "texture": "res://assets/meshes/village/02_Village_Builder_Avramnia/mdvl_village_floor_wood_01_0.png",
+   "save_to": "res://assets/meshes/structures/bridge_deck.tres"
+  }
+ ]
+}
