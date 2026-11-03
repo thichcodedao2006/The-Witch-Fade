@@ -1,0 +1,175 @@
+# res://npc/core/npc_character.gd
+class_name NPCCharacter
+extends BaseCharacter
+
+## Phần chung của mọi NPC: dữ liệu, nói chuyện (chọn hội thoại theo cờ WorldState, chạy Dialogic),
+## đi theo, phát hiện quái.
+## KIỂU DI CHUYỂN do lớp con quyết định (LandNPC, FlyingNPC) bằng cách ghi đè
+## move_to_point() và is_path_blocked(). State chỉ quyết định KHI NÀO làm gì.
+
+signal talk_started(by: Node3D)
+signal talk_ended
+
+@export var data: NPCData
+## Đặt khi thả vào map: kéo các Marker3D vào. Ưu tiên hơn đi lòng vòng ngẫu nhiên.
+@export var patrol_points: Array[Node3D] = []
+
+@export_group("Tên animation")
+@export var anim_idle: String = Constants.Anim.IDLE
+@export var anim_walk: String = Constants.Anim.RUN
+@export var anim_run: String = Constants.Anim.RUN
+
+@export_group("Node trong scene")
+@export var interactable: Interactable
+@export var threat_area: Area3D
+
+var follow_target: Node3D = null
+var home_position := Vector3.ZERO
+var patrol_index := 0
+var talk_partner: Node3D = null
+
+var _threats: Array[Node3D] = []
+var _my_timeline := ""
+
+func _ready() -> void:
+	home_position = global_position
+	if threat_area:
+		threat_area.body_entered.connect(_on_threat_entered)
+		threat_area.body_exited.connect(_on_threat_exited)
+	if interactable:
+		interactable.interacted.connect(_on_interacted)
+	DialogManager.dialog_ended.connect(_on_dialog_ended)
+	if fsm == null and has_node("States/Idle"):
+		fsm = FSM.new(self, $States, $States/Idle, true)
+	super._ready()
+
+# =================== Nói chuyện ===================
+
+func _on_interacted(by: Node3D) -> void:
+	if fsm == null or not fsm.states.has("talk"):
+		return
+	if fsm.current_state == fsm.states.get("flee"):
+		return                                   # đang sợ, không nói chuyện
+	var d := pick_dialog()
+	if d == null:
+		return
+	talk_partner = by
+	fsm.change_state(fsm.states.talk)
+	_my_timeline = d.timeline
+	talk_started.emit(by)
+	DialogManager.start(d.timeline)
+
+func _on_dialog_ended(timeline: String) -> void:
+	if timeline != _my_timeline:
+		return                                   # hội thoại của NPC khác
+	_my_timeline = ""
+	end_talk()
+
+## Hội thoại ưu tiên cao nhất đang thỏa điều kiện cờ WorldState.
+func pick_dialog() -> NPCDialog:
+	if data == null:
+		return null
+	var best: NPCDialog = null
+	for d in data.dialogs:
+		if d and d.is_available() and (best == null or d.priority > best.priority):
+			best = d
+	return best
+
+func end_talk() -> void:
+	talk_partner = null
+	talk_ended.emit()
+	if fsm and fsm.current_state == fsm.states.get("talk"):
+		fsm.change_state(fsm.states.follow if is_following() else fsm.states.idle)
+
+# =================== Đi theo ===================
+
+func start_following(target: Node3D) -> void:
+	follow_target = target
+
+func stop_following() -> void:
+	follow_target = null
+
+func is_following() -> bool:
+	return follow_target != null and is_instance_valid(follow_target)
+
+# =================== Quái ===================
+
+func _on_threat_entered(body: Node3D) -> void:
+	if body.is_in_group(Constants.Groups.ENEMY) and not _threats.has(body):
+		_threats.append(body)
+
+func _on_threat_exited(body: Node3D) -> void:
+	_threats.erase(body)
+
+func has_threat() -> bool:
+	_threats = _threats.filter(func(t): return is_instance_valid(t) and not _is_dead(t))
+	return not _threats.is_empty()
+
+func should_flee() -> bool:
+	return data != null and data.can_flee and has_threat()
+
+func nearest_threat() -> Node3D:
+	var best: Node3D = null
+	var best_d := INF
+	for t in _threats:
+		if is_instance_valid(t):
+			var d := flat_distance(t.global_position)
+			if d < best_d:
+				best_d = d
+				best = t
+	return best
+
+func _is_dead(n: Node) -> bool:
+	var h := n.get_node_or_null("HealthComponent") as HealthComponent
+	return h != null and h.is_dead
+
+# =================== Di chuyển (lớp con ghi đè) ===================
+
+func can_wander() -> bool:
+	return not patrol_points.is_empty() or \
+		(data != null and data.idle_behavior == NPCData.IdleBehavior.WANDER and data.wander_radius > 0.0)
+
+func next_wander_point() -> Vector3:
+	if not patrol_points.is_empty():
+		var p := patrol_points[patrol_index % patrol_points.size()].global_position
+		patrol_index = (patrol_index + 1) % patrol_points.size()
+		return p
+	var r := data.wander_radius if data else 0.0
+	var angle := randf() * TAU
+	return home_position + Vector3(cos(angle), 0.0, sin(angle)) * sqrt(randf()) * r
+
+## Di chuyển tới point trên mặt phẳng ngang. Trả về true khi đã tới.
+## Bản gốc: đi thẳng. LandNPC thêm tránh tường / vực, FlyingNPC thêm giữ độ cao.
+func move_to_point(point: Vector3, speed: float, arrive_distance := 0.3) -> bool:
+	var to := point - global_position
+	to.y = 0.0
+	if to.length() <= arrive_distance:
+		stop_moving()
+		return true
+	var dir := to.normalized()
+	velocity.x = dir.x * speed
+	velocity.z = dir.z * speed
+	face_direction(dir)
+	return false
+
+func stop_moving() -> void:
+	velocity.x = 0.0
+	velocity.z = 0.0
+
+## Đường phía trước có bị chặn không. Lớp con ghi đè; bản gốc: chỉ khi đụng tường.
+func is_path_blocked() -> bool:
+	return is_on_wall()
+
+func face_direction(dir: Vector3) -> void:
+	dir.y = 0.0
+	if dir.length() > 0.01:
+		change_direction(BaseCharacter.direction_to(global_position, global_position + dir))
+
+func flat_distance(to: Vector3) -> float:
+	var d := to - global_position
+	d.y = 0.0
+	return d.length()
+
+func play(anim: String) -> void:
+	if anim != "":
+		change_animation(anim)

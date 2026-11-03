@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://kirhtko1ka3t"]
+
+[ext_resource type="Shader" uid="uid://cyh1hmdniq24" path="res://assets/shaders/world/see_through_env.gdshader" id="1_1q8so"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_116fw"]
+render_priority = 0
+shader = ExtResource("1_1q8so")
+shader_parameter/albedo_color = Color(1, 0.2784314, 0, 1)
+shader_parameter/alpha_scissor = 0.5
+shader_parameter/cutout_radius = 0.15
+shader_parameter/cutout_softness = 0.05
+shader_parameter/ground_margin = 0.25
+shader_parameter/depth_margin = 0.3
+
+[sub_resource type="BoxMesh" id="BoxMesh_ql73s"]
+size = Vector3(2.5223389, 3.2416992, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_116fw"]
+size = Vector3(2.515503, 3.1902466, 1.0877686)
+
+[node name="Test" type="MeshInstance3D" unique_id=1107764820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.76116943, 1.6426613, 0)
+material_override = SubResource("ShaderMaterial_116fw")
+mesh = SubResource("BoxMesh_ql73s")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=311195758]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=964441797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008361816, 0.01675415, -0.008361816)
+shape = SubResource("BoxShape3D_116fw")

@@ -1,0 +1,70 @@
+// res://shaders/see_through_env.gdshader
+// Material cho vật cản (cây, đá, tường): khoét lỗ quanh nhân vật khi vật cản che nhân vật.
+// Độ mạnh lỗ (see_through_strength) do see_through_target.gd tính bằng tia từ camera:
+// chỉ mở khi nhân vật thật sự bị che, mở / khép dần.
+shader_type spatial;
+
+uniform sampler2D albedo_texture : source_color, filter_nearest;
+uniform vec4 albedo_color : source_color = vec4(1.0);
+// Mesh tô màu bằng màu đỉnh (vertex color) thay vì texture.
+uniform bool use_vertex_color = false;
+// Ngưỡng trong suốt của texture (lá cây cắt hình). 0 = không cắt.
+uniform float alpha_scissor : hint_range(0.0, 1.0) = 0.5;
+
+group_uniforms Khoet_lo;
+// Bán kính lỗ, tính theo chiều cao màn hình (0.15 = 15%).
+uniform float cutout_radius : hint_range(0.0, 0.5) = 0.15;
+// Độ rộng mép lỗ có hạt lăn tăn (cùng đơn vị với bán kính).
+uniform float cutout_softness : hint_range(0.0, 0.2) = 0.05;
+// Chỉ khoét phần cao hơn chân nhân vật khoảng này (mét), để không khoét mặt đất.
+uniform float ground_margin = 0.25;
+// Vật cản phải gần camera hơn nhân vật ít nhất khoảng này (mét).
+uniform float depth_margin = 0.3;
+group_uniforms;
+
+global uniform vec2 player_screen_uv;
+global uniform float player_view_dist;
+global uniform float player_feet_y;
+global uniform float see_through_strength;
+
+// Ma trận Bayer 4x4 cho mép lỗ kiểu pixel art
+float bayer4(vec2 p) {
+	int x = int(mod(p.x, 4.0));
+	int y = int(mod(p.y, 4.0));
+	int i = x + y * 4;
+	float m[16] = float[16](0.0, 8.0, 2.0, 10.0, 12.0, 4.0, 14.0, 6.0,
+		3.0, 11.0, 1.0, 9.0, 15.0, 7.0, 13.0, 5.0);
+	return (m[i] + 0.5) / 16.0;
+}
+
+void fragment() {
+	vec4 tex = texture(albedo_texture, UV) * albedo_color;
+	if (use_vertex_color) {
+		tex.rgb *= COLOR.rgb;
+	}
+	if (alpha_scissor > 0.0 && tex.a < alpha_scissor) {
+		discard;
+	}
+
+	if (see_through_strength > 0.0 && player_view_dist > 0.0) {
+		// Khoảng cách tới nhân vật trên màn hình, đã bù tỉ lệ khung hình để lỗ tròn
+		vec2 d = SCREEN_UV - player_screen_uv;
+		d.x *= VIEWPORT_SIZE.x / VIEWPORT_SIZE.y;
+		float screen_dist = length(d);
+
+		vec3 world_pos = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+		bool in_front = -VERTEX.z < player_view_dist - depth_margin;
+		bool above_ground = world_pos.y > player_feet_y + ground_margin;
+
+		if (in_front && above_ground) {
+			float radius = cutout_radius * see_through_strength;
+			// 0 ở tâm lỗ → 1 ở ngoài mép
+			float t = smoothstep(radius - cutout_softness, radius, screen_dist);
+			if (t < bayer4(FRAGCOORD.xy)) {
+				discard;
+			}
+		}
+	}
+
+	ALBEDO = tex.rgb;
+}

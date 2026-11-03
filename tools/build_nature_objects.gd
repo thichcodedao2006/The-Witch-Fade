@@ -3,6 +3,8 @@ extends EditorScript
 
 ## Tự động import Cây và Đá (CÓ collision) từ assets/nature_pack vào object_library.
 ## Đồng thời có thể tạo foliage_library cho Cỏ, Hoa, Nấm, Sỏi (KHÔNG collision).
+## Vật có collision (đủ cao để che nhân vật) được thay vật liệu bằng shader khoét lỗ
+## (see_through_env), giữ nguyên màu / texture / màu đỉnh của vật liệu gốc.
 ##
 ## CÁCH CHẠY:
 ## 1. Mở file này trong Godot Script Editor.
@@ -20,13 +22,27 @@ const BUILD_FOLIAGE := true
 const FOLIAGE_SCENE_OUTPUT := "res://assets/meshes/foliage_library.tscn"
 const FOLIAGE_MESHLIB_OUTPUT := "res://assets/meshes/foliage_library.meshlib"
 
+# Shader khoét lỗ cho vật cản. Tắt để dùng vật liệu gốc (so sánh, gỡ lỗi).
+const USE_SEE_THROUGH := true
+const SEE_THROUGH_SHADER_PATH := "res://assets/shaders/world/see_through_env.gdshader"
+
 # Khoảng cách xếp hàng trong scene để dễ quan sát trực quan
 const SHELF_SPACING := 4.0
 const SHELF_COLUMNS := 6
 
+## Vật liệu gốc -> ShaderMaterial khoét lỗ (dùng lại cho các mesh có chung vật liệu).
+var _see_through_cache: Dictionary = {}
+var _see_through_shader: Shader
+
 
 func _run() -> void:
 	print("=== BẮT ĐẦU IMPORT NATURE PACK ===")
+	_see_through_cache.clear()
+	if USE_SEE_THROUGH:
+		_see_through_shader = load(SEE_THROUGH_SHADER_PATH)
+		if _see_through_shader == null:
+			push_warning("Không tìm thấy shader %s, dùng vật liệu gốc" % SEE_THROUGH_SHADER_PATH)
+
 	var dir := DirAccess.open(SOURCE_DIR)
 	if dir == null:
 		push_error("Không thể mở thư mục: %s" % SOURCE_DIR)
@@ -47,24 +63,12 @@ func _run() -> void:
 		else:
 			foliage_files.append(file)
 
-	# 1. Dựng Object Library (Cây & Đá có Collision)
-	_build_library(
-		"ObjectLibrary",
-		object_files,
-		OBJECT_SCENE_OUTPUT,
-		OBJECT_MESHLIB_OUTPUT,
-		true
-	)
+	# 1. Dựng Object Library (Cây & Đá có Collision, có shader khoét lỗ)
+	_build_library("ObjectLibrary", object_files, OBJECT_SCENE_OUTPUT, OBJECT_MESHLIB_OUTPUT, true)
 
-	# 2. Dựng Foliage Library (Cỏ, Hoa, Nấm, Sỏi KHÔNG Collision)
+	# 2. Dựng Foliage Library (Cỏ, Hoa, Nấm, Sỏi KHÔNG Collision, vật liệu gốc)
 	if BUILD_FOLIAGE:
-		_build_library(
-			"FoliageLibrary",
-			foliage_files,
-			FOLIAGE_SCENE_OUTPUT,
-			FOLIAGE_MESHLIB_OUTPUT,
-			false
-		)
+		_build_library("FoliageLibrary", foliage_files, FOLIAGE_SCENE_OUTPUT, FOLIAGE_MESHLIB_OUTPUT, false)
 
 	# Làm mới dock FileSystem trong Godot Editor
 	if Engine.is_editor_hint():
@@ -75,27 +79,15 @@ func _run() -> void:
 
 ## Phân loại: Các vật thể cản đường (Cây, Đá lớn) cần có collision
 func _is_collision_object(item_name: String) -> bool:
-	if item_name.begins_with("CommonTree_"):
-		return true
-	if item_name.begins_with("DeadTree_"):
-		return true
-	if item_name.begins_with("Pine_"):
-		return true
-	if item_name.begins_with("TwistedTree_"):
-		return true
-	if item_name.begins_with("Rock_Medium_"):
-		return true
+	for prefix in ["CommonTree_", "DeadTree_", "Pine_", "TwistedTree_", "Rock_Medium_"]:
+		if item_name.begins_with(prefix):
+			return true
 	return false
 
 
 ## Xây dựng Scene (.tscn) và xuất trực tiếp ra MeshLibrary (.meshlib)
-func _build_library(
-	root_name: String,
-	file_list: Array[String],
-	scene_path: String,
-	meshlib_path: String,
-	with_collision: bool
-) -> void:
+func _build_library(root_name: String, file_list: Array[String], scene_path: String,
+		meshlib_path: String, with_collision: bool) -> void:
 	print("\n--- Đang xử lý %s (%d files) ---" % [root_name, file_list.size()])
 	var root := Node3D.new()
 	root.name = root_name
@@ -107,14 +99,7 @@ func _build_library(
 	if root_name == "ObjectLibrary" and ResourceLoader.exists("res://assets/models/map/tree.tres"):
 		var old_tree_mesh: Mesh = load("res://assets/models/map/tree.tres")
 		if old_tree_mesh:
-			_add_item_to_library(
-				root,
-				mesh_lib,
-				"Tree",
-				old_tree_mesh,
-				index,
-				true
-			)
+			_add_item_to_library(root, mesh_lib, "Tree", old_tree_mesh, index, true)
 			index += 1
 
 	for file in file_list:
@@ -123,15 +108,7 @@ func _build_library(
 		if mesh == null:
 			push_warning("%s: Không tìm thấy Mesh" % file)
 			continue
-
-		_add_item_to_library(
-			root,
-			mesh_lib,
-			item_name,
-			mesh,
-			index,
-			with_collision
-		)
+		_add_item_to_library(root, mesh_lib, item_name, mesh, index, with_collision)
 		index += 1
 
 	# Lưu file .tscn để xem trực quan và chỉnh sửa thủ công nếu cần
@@ -154,14 +131,13 @@ func _build_library(
 	root.free()
 
 
-func _add_item_to_library(
-	root: Node3D,
-	mesh_lib: MeshLibrary,
-	item_name: String,
-	mesh: Mesh,
-	index: int,
-	with_collision: bool
-) -> void:
+func _add_item_to_library(root: Node3D, mesh_lib: MeshLibrary, item_name: String,
+		mesh: Mesh, index: int, with_collision: bool) -> void:
+	# 0. Vật cản (có collision): thay vật liệu bằng shader khoét lỗ
+	var see_through := with_collision and USE_SEE_THROUGH and _see_through_shader != null
+	if see_through:
+		mesh = _make_see_through(mesh)
+
 	# 1. Tạo MeshInstance3D trong Scene
 	var instance := MeshInstance3D.new()
 	instance.name = item_name
@@ -201,7 +177,7 @@ func _add_item_to_library(
 
 		# Gán shape vào MeshLibrary để GridMap tự sinh va chạm
 		mesh_lib.set_item_shapes(item_id, [shape, xform])
-		print("  [+] %-24s -> Collision: %s" % [item_name, shape_desc])
+		print("  [+] %-24s -> Collision: %s%s" % [item_name, shape_desc, " | khoét lỗ" if see_through else ""])
 	else:
 		print("  [-] %-24s -> Không collision (Pass-through)" % item_name)
 
@@ -220,21 +196,27 @@ func _create_shape_for(item_name: String, mesh: Mesh) -> Array:
 		return [cylinder, xform, "Cylinder (bán kính %.2fm, cao %.1fm)" % [cylinder.radius, cylinder.height]]
 
 	elif item_name.begins_with("Rock_Medium"):
-		# Đá lớn: Tạo convex shape đơn giản hóa để va chạm chuẩn xác và tối ưu
 		var convex := mesh.create_convex_shape(true, true)
 		return [convex, Transform3D.IDENTITY, "Convex Shape"]
 
-	# Fallback cho các vật thể khác nếu có
 	return [mesh.create_convex_shape(true, true), Transform3D.IDENTITY, "Convex Shape"]
 
 
+## Đọc mesh từ file glTF, kèm VẬT LIỆU ĐANG DÙNG của từng phần
+## (một số file đặt vật liệu trên MeshInstance thay vì trên mesh).
 func _load_mesh(path: String) -> Mesh:
 	var scene: PackedScene = load(path)
 	if scene == null:
 		return null
 	var root := scene.instantiate()
 	var found := _find_mesh(root)
-	var mesh: Mesh = found.mesh if found != null else null
+	var mesh: Mesh = null
+	if found and found.mesh:
+		mesh = found.mesh.duplicate() as Mesh
+		for i in mesh.get_surface_count():
+			var active := found.get_active_material(i)
+			if active:
+				mesh.surface_set_material(i, active)
 	root.free()
 	return mesh
 
@@ -247,3 +229,30 @@ func _find_mesh(node: Node) -> MeshInstance3D:
 		if result != null:
 			return result
 	return null
+
+
+# =================== Shader khoét lỗ ===================
+
+## Bản sao của mesh với mọi vật liệu được thay bằng shader khoét lỗ.
+func _make_see_through(mesh: Mesh) -> Mesh:
+	var m := mesh.duplicate() as Mesh
+	for i in m.get_surface_count():
+		m.surface_set_material(i, _see_through_material(m.surface_get_material(i)))
+	return m
+
+## ShaderMaterial khoét lỗ giữ màu / texture / màu đỉnh / ngưỡng cắt của vật liệu gốc.
+func _see_through_material(src: Material) -> ShaderMaterial:
+	if _see_through_cache.has(src):
+		return _see_through_cache[src]
+	var sm := ShaderMaterial.new()
+	sm.shader = _see_through_shader
+	var base := src as BaseMaterial3D
+	if base:
+		sm.set_shader_parameter(&"albedo_texture", base.albedo_texture)
+		sm.set_shader_parameter(&"albedo_color", base.albedo_color)
+		sm.set_shader_parameter(&"use_vertex_color", base.vertex_color_use_as_albedo)
+		var scissor := base.alpha_scissor_threshold \
+			if base.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR else 0.0
+		sm.set_shader_parameter(&"alpha_scissor", scissor)
+	_see_through_cache[src] = sm
+	return sm

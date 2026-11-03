@@ -1,4 +1,4 @@
-# res://dialogue/npc_dialogue.gd
+# res://dialog/npc_dialog.gd
 class_name NPCDialog
 extends Resource
 
