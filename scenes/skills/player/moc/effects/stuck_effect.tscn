@@ -1,6 +1,38 @@
 [gd_scene format=3 uid="uid://qlevgggalt8v"]
 
-[ext_resource type="SpriteFrames" uid="uid://bnxjnwn0hps4v" path="res://assets/vfx/moc/MOC-04/MOC-04_frames.tres" id="1_fvwxb"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-04/MOC-04_frames.tres" id="1_fvwxb"]
+[ext_resource type="Texture2D" path="res://assets/vfx/moc/MOC-04/particle_3.png" id="2_ubwqn"]
+
+[sub_resource type="Gradient" id="Gradient_vbny1"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_oxlyh"]
+gradient = SubResource("Gradient_vbny1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1byf7"]
+lifetime_randomness = 0.4
+direction = Vector3(0, 1, 0)
+spread = 120.0
+initial_velocity_min = 0.5
+initial_velocity_max = 1.5
+gravity = Vector3(0, -2, 0)
+scale_min = 0.8
+scale_max = 1.2
+color_ramp = SubResource("GradientTexture1D_oxlyh")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ku3vk"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("2_ubwqn")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_46qdn"]
+material = SubResource("StandardMaterial3D_ku3vk")
+size = Vector2(0.45, 0.45)
 
 [node name="StuckEffect" type="Node3D" unique_id=389255615]
 
@@ -13,3 +45,9 @@ sprite_frames = ExtResource("1_fvwxb")
 animation = &"stuck"
 autoplay = "stuck"
 frame_progress = 0.15644504
+
+[node name="ToxicSparks" type="GPUParticles3D" parent="." unique_id=76725374]
+amount = 6
+lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial_1byf7")
+draw_pass_1 = SubResource("QuadMesh_46qdn")

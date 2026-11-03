@@ -1,11 +1,72 @@
 [gd_scene format=3 uid="uid://b83onjn3mvjln"]
 
-[ext_resource type="Script" uid="uid://c28rm0qgxnquh" path="res://scripts/vfx/one_shot_effect.gd" id="1_7gwbj"]
-[ext_resource type="SpriteFrames" uid="uid://djh555jiycakq" path="res://assets/vfx/moc/MOC-01/MOC-01_frames.tres" id="2_hugc7"]
+[ext_resource type="Script" path="res://scripts/vfx/one_shot_effect.gd" id="1_7gwbj"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-01/MOC-01_frames.tres" id="2_hugc7"]
+[ext_resource type="Texture2D" path="res://assets/vfx/moc/MOC-01/particle_0.png" id="3_vlggg"]
+[ext_resource type="Texture2D" path="res://assets/vfx/moc/MOC-01/particle_2.png" id="4_uj3jj"]
+
+[sub_resource type="Gradient" id="Gradient_fc18a"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lubkq"]
+gradient = SubResource("Gradient_fc18a")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jdctf"]
+lifetime_randomness = 0.4
+angle_max = 360.0
+direction = Vector3(1, 0.5, 0)
+spread = 70.0
+initial_velocity_min = 2.0
+initial_velocity_max = 3.5
+gravity = Vector3(0, -4, 0)
+damping_min = 2.0
+damping_max = 3.5
+scale_min = 0.8
+scale_max = 1.2
+color_ramp = SubResource("GradientTexture1D_lubkq")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f4uqx"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("3_vlggg")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_phjxj"]
+material = SubResource("StandardMaterial3D_f4uqx")
+size = Vector2(0.56, 0.56)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rojsj"]
+lifetime_randomness = 0.3
+direction = Vector3(1, 0.8, 0)
+spread = 90.0
+initial_velocity_min = 2.5
+initial_velocity_max = 4.0
+gravity = Vector3(0, -2, 0)
+scale_min = 0.8
+scale_max = 1.2
+color_ramp = SubResource("GradientTexture1D_lubkq")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u3gsc"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("4_uj3jj")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_buj8d"]
+material = SubResource("StandardMaterial3D_u3gsc")
+size = Vector2(0.45, 0.45)
 
 [node name="VineCastEffect" type="Node3D" unique_id=1144657331]
 script = ExtResource("1_7gwbj")
-lifetime = 0.4
+lifetime = 0.45
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1692156837]
 pixel_size = 0.03
@@ -17,3 +78,18 @@ animation = &"hit_leaves"
 autoplay = "hit_leaves"
 frame = 3
 frame_progress = 1.0
+
+[node name="CastLeafParticles" type="GPUParticles3D" parent="." unique_id=1511019042]
+lifetime = 0.4
+one_shot = true
+explosiveness = 0.95
+process_material = SubResource("ParticleProcessMaterial_jdctf")
+draw_pass_1 = SubResource("QuadMesh_phjxj")
+
+[node name="CastSparkleParticles" type="GPUParticles3D" parent="." unique_id=141768396]
+amount = 6
+lifetime = 0.35
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_rojsj")
+draw_pass_1 = SubResource("QuadMesh_buj8d")

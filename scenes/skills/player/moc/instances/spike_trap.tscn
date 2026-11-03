@@ -1,15 +1,79 @@
 [gd_scene format=3 uid="uid://bjhkxodiuvfv"]
 
-[ext_resource type="Script" uid="uid://cvucsmwus44q8" path="res://scenes/skills/player/moc/instances/spike_trap.gd" id="1_4or2q"]
-[ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="1_xl2x0"]
-[ext_resource type="Resource" uid="uid://l07bxv313heb" path="res://resources/combat/status/slow_spikes.tres" id="2_0d2yu"]
-[ext_resource type="PackedScene" uid="uid://uka3lc6tpt0b" path="res://scenes/skills/player/moc/instances/spike_area.tscn" id="2_4or2q"]
-[ext_resource type="Resource" uid="uid://dro653s2iduk8" path="res://resources/combat/status/thorn.tres" id="3_b3a7q"]
-[ext_resource type="SpriteFrames" uid="uid://bnxjnwn0hps4v" path="res://assets/vfx/moc/MOC-04/MOC-04_frames.tres" id="3_poqy0"]
+[ext_resource type="Script" path="res://scenes/skills/player/moc/instances/spike_trap.gd" id="1_4or2q"]
+[ext_resource type="Script" path="res://scripts/area/hit_area_3d.gd" id="1_xl2x0"]
+[ext_resource type="Resource" path="res://resources/combat/status/slow_spikes.tres" id="2_0d2yu"]
+[ext_resource type="PackedScene" path="res://scenes/skills/player/moc/instances/spike_area.tscn" id="2_4or2q"]
+[ext_resource type="Resource" path="res://resources/combat/status/thorn.tres" id="3_b3a7q"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-04/MOC-04_frames.tres" id="3_poqy0"]
+[ext_resource type="Script" path="res://scenes/skills/player/moc/instances/spike_area.gd" id="6_kpw8f"]
+[ext_resource type="Texture2D" path="res://assets/vfx/moc/MOC-04/particle_2.png" id="8_1ba44"]
+[ext_resource type="Texture2D" path="res://assets/vfx/moc/MOC-04/particle_1.png" id="9_0rqfp"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_xl2x0"]
 height = 0.5209961
 radius = 0.50097656
+
+[sub_resource type="Gradient" id="Gradient_vbny1"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_oxlyh"]
+gradient = SubResource("Gradient_vbny1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_obtod"]
+lifetime_randomness = 0.4
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+initial_velocity_min = 3.5
+initial_velocity_max = 5.5
+gravity = Vector3(0, -7, 0)
+damping_min = 2.0
+damping_max = 4.0
+scale_min = 0.8
+scale_max = 1.2
+color_ramp = SubResource("GradientTexture1D_oxlyh")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lrwv8"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("8_1ba44")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_gxa22"]
+material = SubResource("StandardMaterial3D_lrwv8")
+size = Vector2(0.616, 0.616)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0ib7b"]
+lifetime_randomness = 0.4
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+spread = 90.0
+initial_velocity_min = 2.0
+initial_velocity_max = 4.0
+gravity = Vector3(0, -9, 0)
+damping_min = 2.0
+damping_max = 3.5
+scale_min = 0.8
+scale_max = 1.2
+color_ramp = SubResource("GradientTexture1D_oxlyh")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8oe4i"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("9_0rqfp")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_5bt60"]
+material = SubResource("StandardMaterial3D_8oe4i")
+size = Vector2(0.504, 0.504)
 
 [node name="SpikeTrap" type="Node3D" unique_id=33983547 node_paths=PackedStringArray("hit_area", "area", "spikes")]
 script = ExtResource("1_4or2q")
@@ -31,8 +95,11 @@ metadata/_custom_type_script = "uid://bvv36o7f0oebf"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27270508, 0)
 shape = SubResource("CylinderShape3D_xl2x0")
 
-[node name="SpikeArea" parent="." unique_id=829037335 instance=ExtResource("2_4or2q")]
+[node name="SpikeArea" type="Node3D" parent="." unique_id=829037335 node_paths=PackedStringArray("sprite") instance=ExtResource("2_4or2q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+script = ExtResource("6_kpw8f")
+sprite = NodePath("AnimatedSprite3D")
+anim_appear = &"place"
 
 [node name="Spikes" type="AnimatedSprite3D" parent="." unique_id=930422129]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43523413, 0)
@@ -44,3 +111,20 @@ sprite_frames = ExtResource("3_poqy0")
 animation = &"trigger"
 frame = 4
 frame_progress = 1.0
+
+[node name="ThornBurst" type="GPUParticles3D" parent="." unique_id=375351209]
+emitting = false
+amount = 12
+lifetime = 0.35
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_obtod")
+draw_pass_1 = SubResource("QuadMesh_gxa22")
+
+[node name="ThornDebris" type="GPUParticles3D" parent="." unique_id=1915260050]
+emitting = false
+lifetime = 0.35
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_0ib7b")
+draw_pass_1 = SubResource("QuadMesh_5bt60")
