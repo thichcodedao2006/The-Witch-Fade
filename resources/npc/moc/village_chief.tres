@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="NPCData" format=3 uid="uid://dcnrrm5a4g4tf"]
+
+[ext_resource type="Script" uid="uid://cxvugdvgnuagx" path="res://scripts/npc/data/npc_data.gd" id="1_h8b87"]
+[ext_resource type="Script" uid="uid://cjapja56xd75c" path="res://scripts/dialog/data/npc_dialog.gd" id="1_lw8m5"]
+
+[sub_resource type="Resource" id="Resource_vot8m"]
+script = ExtResource("1_lw8m5")
+timeline = "chief_intro"
+forbid_flags = Array[String](["met_chief"])
+priority = 10
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Resource_gqwrh"]
+script = ExtResource("1_lw8m5")
+timeline = "chief_idle"
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[resource]
+script = ExtResource("1_h8b87")
+npc_id = &"village_chief"
+display_name = "Trưởng làng"
+dialogs = Array[ExtResource("1_lw8m5")]([SubResource("Resource_vot8m"), SubResource("Resource_gqwrh")])
+metadata/_custom_type_script = "uid://cxvugdvgnuagx"

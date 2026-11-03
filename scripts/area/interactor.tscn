@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://pxmwowgc28cr"]
+
+[ext_resource type="Script" uid="uid://h5klldt70rah" path="res://scripts/area/interactor.gd" id="1_yawko"]
+
+[node name="Interactor" type="Area3D" unique_id=1180754415]
+script = ExtResource("1_yawko")

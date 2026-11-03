@@ -59,8 +59,6 @@ metadata/_custom_type_script = "uid://coy8holsj103m"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/HurtArea3D" unique_id=1376170875]
 
-[node name="HeadPoint" type="Marker3D" parent="Direction" unique_id=2114970548]
-
 [node name="StatsComponent" type="Node3D" parent="." unique_id=732434997]
 script = ExtResource("4_88d20")
 metadata/_custom_type_script = "uid://xe60xdto00vl"
@@ -107,3 +105,5 @@ script = ExtResource("15_kjku4")
 
 [node name="Run" type="Node" parent="States" unique_id=5382332]
 script = ExtResource("16_5bgl3")
+
+[node name="HeadPoint" type="Marker3D" parent="." unique_id=1151875831]

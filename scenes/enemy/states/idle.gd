@@ -1,18 +1,27 @@
-# res://enemies/states/idle.gd
+# res://enemies/core/states/idle.gd
 extends EnemyState
+
+## Đứng chờ.
+## - Thấy người chơi (khi đang hung hăng) thì đuổi.
+## - Có cách đi tuần (patrol_points hoặc wander_radius) thì chờ patrol_wait rồi đi tiếp.
 
 var _wait := 0.0
 
 func _enter() -> void:
-	obj.stop_horizontal()
-	obj.change_animation("idle")
-	_wait = enemy().data.patrol_wait if enemy().data else 1.0
+	var e := enemy()
+	e.stop_moving()
+	if e.anim_idle != "":
+		obj.change_animation(e.anim_idle)
+	_wait = e.data.patrol_wait if e.data else 1.0
+	# Đi lòng vòng: thời gian đứng chờ lệch ngẫu nhiên để nhiều con không cùng nhịp
+	if e.patrol_points.is_empty():
+		_wait *= randf_range(0.6, 1.4)
 
 func _update(delta: float) -> void:
 	if can_see_player():
 		change_state(fsm.states.chase)
 		return
-	if not enemy().patrol_points.is_empty():
+	if enemy().can_wander():
 		_wait -= delta
 		if _wait <= 0.0:
 			change_state(fsm.states.patrol)

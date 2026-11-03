@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://qlv4o8bc85u6"]
+
+[ext_resource type="Script" uid="uid://4lerounerdp5" path="res://scenes/ui/HUD/HUD.gd" id="1_s82ne"]
+[ext_resource type="PackedScene" uid="uid://fdnj8xse0qj3" path="res://scenes/ui/interaction/interact_prompt.tscn" id="1_wnuuh"]
+[ext_resource type="PackedScene" uid="uid://cuxi6cu43ra2f" path="res://scenes/ui/skill_bar/skill_bar.tscn" id="3_k1mma"]
+
+[node name="Hud" type="CanvasLayer" unique_id=1002053440]
+script = ExtResource("1_s82ne")
+
+[node name="InteractPrompt" parent="." unique_id=212351058 instance=ExtResource("1_wnuuh")]
+unique_name_in_owner = true
+visible = false
+
+[node name="Root" type="Control" parent="." unique_id=758208651]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SkillBar" parent="Root" unique_id=1432506844 instance=ExtResource("3_k1mma")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0

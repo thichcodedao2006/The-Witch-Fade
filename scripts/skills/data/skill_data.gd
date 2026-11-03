@@ -23,6 +23,8 @@ enum CastMode { AIM_RELEASE, INSTANT }
 @export var mana_cost: Array[float] = [0.0, 0.0]
 @export var cooldown: Array[float] = [0.0, 0.0]
 @export var knockback: Array[float] = [0.0, 0.0]
+## Lực hất lên (m/s) theo cấp. > 0: mục tiêu bị hất bay lên rồi rơi xuống.
+@export var knockup: Array[float] = [0.0, 0.0]
 
 @export_group("Nhắm")
 ## Vùng chỉ báo khi giữ phím nhắm. CIRCLE: x = bán kính. LINE: x = dài, y = rộng.
@@ -53,6 +55,9 @@ func get_cooldown(level: int) -> float:
 
 func get_knockback(level: int) -> float:
 	return _f(knockback, level)
+
+func get_knockup(level: int) -> float:
+	return _f(knockup, level)
 
 func get_area_size(level: int) -> Vector2:
 	var v: Variant = pick(area_size, level)

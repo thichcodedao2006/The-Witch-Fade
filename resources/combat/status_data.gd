@@ -4,6 +4,9 @@ extends Resource
 ## Định nghĩa một hiệu ứng trên mục tiêu: khống chế (Trói, Chậm) hoặc trạng thái mồi (Gai, Ký Sinh).
 ## StatusComponent đọc resource này để áp modifier, DoT, khóa di chuyển và hiện VFX.
 
+## Điểm neo của VFX trên mục tiêu.
+enum VfxAnchor { FEET, CENTER, HEAD }
+
 @export var id: StringName = &""
 @export var display_name := ""
 @export var element: Constants.Element = Constants.Element.NONE
@@ -44,6 +47,8 @@ extends Resource
 ## Offset pixel của sprite (đặt chân sprite trùng gốc node).
 @export var vfx_offset := Vector2.ZERO
 ## Độ cao (m) so với chân mục tiêu.
+## Điểm neo trên mục tiêu: chân (rễ, vòng Chậm), giữa thân (Gai, Ký Sinh), đầu (Choáng).
+@export var vfx_anchor: VfxAnchor = VfxAnchor.HEAD
 @export var vfx_height := 0.0
 ## Hạt bay từ mục tiêu về người gây hiệu ứng mỗi nhịp hồi máu.
 @export var tick_particle: Texture2D

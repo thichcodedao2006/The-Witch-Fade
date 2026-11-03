@@ -8,7 +8,4 @@
 script = ExtResource("1_lwcv0")
 telegraph_scene = ExtResource("2_p1qv4")
 pillar_scene = ExtResource("3_drj3k")
-first_ring = 2.0
-ring_spacing = 2.0
-pillar_spacing = 2.8
 skill_id = &"MOC-09"

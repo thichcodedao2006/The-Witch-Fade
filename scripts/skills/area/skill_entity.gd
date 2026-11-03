@@ -49,6 +49,7 @@ func setup_hit_area(area: HitArea3D, power: float, statuses: Array[StatusData] =
 	area.statuses_on_hit = statuses
 	area.can_trigger_reaction = can_react and not data.is_basic()
 	area.knockback_force = data.get_knockback(level)
+	area.knockup_force = data.get_knockup(level)
 	area.source = caster
 	area.skill_id = data.id
 	return area

@@ -1,17 +1,19 @@
 # res://skills/moc/MOC-02_root_bind/root_rise.gd
 extends SkillEntity
 
-## Rễ trồi lên của Rễ Trói: trồi → gây đòn + Trói mọi quái trong vùng
+## Rễ trồi lên của Rễ Trói: trồi → gây đòn + Trói mọi quái trong vùng (rung + dừng hình)
 ## → đứng đúng bằng thời gian Trói → hạ xuống (quái được thả).
-## Đám rễ co giãn theo bán kính vùng: Lv2 vùng to hơn thì rễ to hơn.
+## Kích thước theo cấp: bật Scale With Level, dựng scene theo bán kính cấp thấp nhất.
 
 @export var root_status: StatusData
 ## Hiệu ứng thêm ở Lv2 (Ký Sinh).
 @export var leech_status_lv2: StatusData
 
-@export_group("Kích thước")
-## Đám rễ rộng bằng bao nhiêu phần đường kính vùng (0,8 = phủ 80% vòng).
-@export_range(0.1, 2.0) var roots_cover := 0.8
+@export_group("Cảm giác trúng đòn")
+## Dừng hình khi rễ trúng ít nhất một mục tiêu (giây thật). 0 = không dừng.
+@export var hitstop_time := 0.08
+@export var shake_strength := 0.08
+@export var shake_time := 0.12
 
 @export_group("Tên animation")
 @export var anim_rise: StringName = &"rise"
@@ -24,7 +26,6 @@ extends SkillEntity
 
 func _ready() -> void:
 	var d := data as AreaSkillData
-	var radius := area_size().x
 
 	var statuses: Array[StatusData] = []
 	if root_status:
@@ -41,7 +42,9 @@ func _ready() -> void:
 	if not still_valid():
 		return
 	if hit_area.hit_once() > 0:
-		shake_camera(0.06, 0.1)
+		shake_camera(shake_strength, shake_time)
+		if hitstop_time > 0.0:
+			ScreenFX.hitstop(hitstop_time)
 
 	# 2. Đứng đúng bằng thời gian Trói (đã tính cả lúc trồi)
 	var hold: float = d.get_control_duration(level) if d else 1.5

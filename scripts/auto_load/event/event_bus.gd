@@ -17,3 +17,7 @@ signal flag_changed(flag: String, value: Variant)
 signal game_state_changed(old_state: Constants.GameState, new_state: Constants.GameState)
 signal area_change_started(area_path: String)
 signal area_change_finished(area_path: String)
+
+# --- Interaction ---
+signal interact_prompt_shown(anchor: Node3D, text: String)
+signal interact_prompt_hidden

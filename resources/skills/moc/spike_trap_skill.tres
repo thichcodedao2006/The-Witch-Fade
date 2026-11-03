@@ -1,6 +1,11 @@
 [gd_resource type="Resource" script_class="TrapSkillData" format=3 uid="uid://b5snhibajtcyd"]
 
+[ext_resource type="Texture2D" uid="uid://bxxklab5q0vgw" path="res://assets/vfx/moc/MOC-04/MOC-04_sheet.png" id="1_jkb1h"]
 [ext_resource type="Script" uid="uid://qkbvavxpwc7m" path="res://scripts/skills/data/area/trap/trap_skill_data.gd" id="1_xwhv0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kk6m5"]
+atlas = ExtResource("1_jkb1h")
+region = Rect2(92.99404, 163.17119, 70.92411, 52.48604)
 
 [resource]
 script = ExtResource("1_xwhv0")
@@ -9,9 +14,11 @@ id = &"MOC-04"
 display_name = "Bãi gai"
 element = 2
 category = 3
+icon = SubResource("AtlasTexture_kk6m5")
 power = Array[float]([50.0, 60.0])
 mana_cost = Array[float]([15.0, 15.0])
 cooldown = Array[float]([5.0, 5.0])
+knockback = Array[float]([5.0, 5.0])
 area_shape = 1
 area_size = Array[Vector2]([Vector2(1.5, 0), Vector2(1.5, 0)])
 target_range = 6.0

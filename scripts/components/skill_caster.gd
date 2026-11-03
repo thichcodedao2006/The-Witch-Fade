@@ -175,6 +175,11 @@ func get_aiming_skill() -> SkillData:
 func cancel_aim() -> void:
 	if _aiming_slot != -1:
 		_end_aim(false)
+	
+## Đủ Mana cho cấp hiện tại của skill không (HUD dùng để tô xám ô).
+func can_afford(data: SkillData) -> bool:
+	var mana := _character.mana
+	return mana == null or mana.has_mana(data.get_mana_cost(get_level(data)))
 
 # =================== Input ===================
 

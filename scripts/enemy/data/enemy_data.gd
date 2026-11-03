@@ -20,6 +20,7 @@ enum Aggression { AGGRESSIVE, NEUTRAL }
 @export var lose_range := 12.0        # người chơi xa hơn thì bỏ đuổi
 @export var leash_range := 15.0       # cách vị trí gốc xa hơn thì quay về
 @export var patrol_wait := 1.5        # đứng chờ ở mỗi điểm tuần tra
+@export var wander_radius := 0.0
 @export var attacks: Array[EnemyAttack] = []
 @export var phases: Array[EnemyPhase] = []
 
@@ -36,4 +37,4 @@ enum Aggression { AGGRESSIVE, NEUTRAL }
 
 @export_group("Đặc tính")
 @export var is_boss := false
-@export var is_flying := false
+@export var is_flying := false	
