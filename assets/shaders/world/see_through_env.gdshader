@@ -1,21 +1,27 @@
-// res://shaders/see_through_env.gdshader
-// Material cho vật cản (cây, đá, tường): khoét lỗ quanh nhân vật khi vật cản che nhân vật.
+// res://assets/shaders/world/see_through_env.gdshader
+// Material cho vật cản (cây, nhà, đá, tường): khoét lỗ quanh nhân vật khi vật cản che nhân vật.
 // Độ mạnh lỗ (see_through_strength) do see_through_target.gd tính bằng tia từ camera:
 // chỉ mở khi nhân vật thật sự bị che, mở / khép dần.
 shader_type spatial;
+render_mode cull_disabled;
 
 uniform sampler2D albedo_texture : source_color, filter_nearest;
 uniform vec4 albedo_color : source_color = vec4(1.0);
 // Mesh tô màu bằng màu đỉnh (vertex color) thay vì texture.
 uniform bool use_vertex_color = false;
 // Ngưỡng trong suốt của texture (lá cây cắt hình). 0 = không cắt.
-uniform float alpha_scissor : hint_range(0.0, 1.0) = 0.5;
+uniform float alpha_scissor : hint_range(0.0, 1.0) = 0.0;
+// Tỉ lệ và độ lệch UV, lấy từ vật liệu gốc (uv1_scale, uv1_offset).
+uniform vec3 uv1_scale = vec3(1.0);
+uniform vec3 uv1_offset = vec3(0.0);
 
 group_uniforms Khoet_lo;
 // Bán kính lỗ, tính theo chiều cao màn hình (0.15 = 15%).
-uniform float cutout_radius : hint_range(0.0, 0.5) = 0.15;
+uniform float cutout_radius : hint_range(0.0, 0.5) = 0.2;
 // Độ rộng mép lỗ có hạt lăn tăn (cùng đơn vị với bán kính).
-uniform float cutout_softness : hint_range(0.0, 0.2) = 0.05;
+uniform float cutout_softness : hint_range(0.0, 0.2) = 0.06;
+// Độ đậm còn lại ở tâm lỗ: 0 = khoét hẳn, 0.3 = mờ còn 30%.
+uniform float min_opacity : hint_range(0.0, 1.0) = 0.0;
 // Chỉ khoét phần cao hơn chân nhân vật khoảng này (mét), để không khoét mặt đất.
 uniform float ground_margin = 0.25;
 // Vật cản phải gần camera hơn nhân vật ít nhất khoảng này (mét).
@@ -35,6 +41,10 @@ float bayer4(vec2 p) {
 	float m[16] = float[16](0.0, 8.0, 2.0, 10.0, 12.0, 4.0, 14.0, 6.0,
 		3.0, 11.0, 1.0, 9.0, 15.0, 7.0, 13.0, 5.0);
 	return (m[i] + 0.5) / 16.0;
+}
+
+void vertex() {
+	UV = UV * uv1_scale.xy + uv1_offset.xy;
 }
 
 void fragment() {
@@ -60,11 +70,16 @@ void fragment() {
 			float radius = cutout_radius * see_through_strength;
 			// 0 ở tâm lỗ → 1 ở ngoài mép
 			float t = smoothstep(radius - cutout_softness, radius, screen_dist);
-			if (t < bayer4(FRAGCOORD.xy)) {
+			float opacity = mix(min_opacity, 1.0, t);
+			if (bayer4(FRAGCOORD.xy) > opacity) {
 				discard;
 			}
 		}
 	}
 
+	// Vẽ hai mặt: mặt sau lật pháp tuyến để ánh sáng đúng
+	if (!FRONT_FACING) {
+		NORMAL = -NORMAL;
+	}
 	ALBEDO = tex.rgb;
 }

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c6nb42rm6fdem"]
+
+[ext_resource type="Script" uid="uid://bctdrjwle7e6e" path="res://scripts/area/see_through_zone.gd" id="1_lu4og"]
+
+[node name="SeeThroughZone" type="Area3D" unique_id=854651222]
+script = ExtResource("1_lu4og")

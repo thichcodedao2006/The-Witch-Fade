@@ -1,4 +1,4 @@
-# res://shaders/see_through_target.gd
+class_name SeeThroughTarget
 extends Node3D
 
 ## Mỗi frame: kiểm tra con cáo có bị vật cản che không (bắn tia từ camera tới vài điểm trên người),
@@ -14,6 +14,10 @@ extends Node3D
 ## Thời gian lỗ mở ra / khép lại (giây).
 @export var fade_time := 0.15
 
+## true: chỉ khoét khi người chơi ở trong một SeeThroughZone. false: khoét ở mọi nơi.
+@export var require_zone := true
+
+var _zones: Array[SeeThroughZone] = []
 var _strength := 0.0
 
 func _process(delta: float) -> void:
@@ -21,7 +25,7 @@ func _process(delta: float) -> void:
 	if cam == null:
 		return
 
-	var target := 1.0 if _is_occluded(cam) else 0.0
+	var target := 1.0 if in_zone() and _is_occluded(cam) else 0.0
 	_strength = move_toward(_strength, target, delta / maxf(fade_time, 0.001))
 
 	var screen := cam.unproject_position(global_position)
@@ -49,3 +53,13 @@ func _is_occluded(cam: Camera3D) -> bool:
 		if not space.intersect_ray(query).is_empty():
 			return true
 	return false
+	
+func add_zone(zone: SeeThroughZone) -> void:
+	if not _zones.has(zone):
+		_zones.append(zone)
+
+func remove_zone(zone: SeeThroughZone) -> void:
+	_zones.erase(zone)
+
+func in_zone() -> bool:
+	return not require_zone or not _zones.is_empty()

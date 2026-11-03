@@ -19,11 +19,27 @@ extends EditorScript
 ##   bridge   → one 2 m deck tile with side rails, saved to `save_to` (.tres); tiles line up along
 ##              local Z. Collision: deck box + two rail boxes.
 ##
+## Khoét lỗ (see-through): tree và building mặc định dùng shader see_through_env (giữ màu, texture,
+## UV, ngưỡng cắt của vật liệu gốc). Ghi đè từng item bằng "see_through": true / false trong JSON.
+##
 ## To run: open this file in the Script Editor and press File | Run (Ctrl + Shift + X).
 
 const SPEC_PATH := "res://tools/map_objects.json"
 const OUTPUT := "res://assets/meshes/map_object_library.meshlib"
 const TRUNK_HEIGHT := 5.0
+
+const SEE_THROUGH_SHADER_PATH := "res://assets/shaders/world/see_through_env.gdshader"
+## Loại item mặc định dùng shader khoét lỗ.
+const SEE_THROUGH_KINDS := ["tree", "building"]
+## Kích thước lỗ (theo chiều cao màn hình) áp cho mọi vật liệu khoét lỗ. Đổi rồi chạy lại script.
+const CUTOUT_RADIUS := 0.2
+const CUTOUT_SOFTNESS := 0.06
+## 0 = khoét hẳn, > 0 = mờ bằng hạt (0.3 = còn 30%).
+const MIN_OPACITY := 0.0
+
+var _see_through_shader: Shader
+## Vật liệu gốc -> ShaderMaterial khoét lỗ (dùng chung để GridMap vẫn gộp lệnh vẽ).
+var _see_through_cache: Dictionary = {}
 
 
 func _run() -> void:
@@ -31,6 +47,12 @@ func _run() -> void:
 	if typeof(spec) != TYPE_DICTIONARY:
 		push_error("Không đọc được %s" % SPEC_PATH)
 		return
+
+	_see_through_cache.clear()
+	_see_through_shader = load(SEE_THROUGH_SHADER_PATH) if ResourceLoader.exists(SEE_THROUGH_SHADER_PATH) else null
+	if _see_through_shader == null:
+		push_warning("Không tìm thấy shader %s, dùng vật liệu gốc" % SEE_THROUGH_SHADER_PATH)
+
 	var leaf_mask: Texture2D = load(spec["leaf_mask"])
 	var items: Array = spec["items"]
 	var lib := MeshLibrary.new()
@@ -72,13 +94,21 @@ func _run() -> void:
 			box.size = Vector3(aabb.size.x * shrink, aabb.size.y, aabb.size.z * shrink) * item_scale
 			shapes = [box, Transform3D(Basis(), aabb.get_center() * item_scale)]
 
+		# Khoét lỗ: theo loại, hoặc theo "see_through" của item trong JSON
+		var see_through := bool(item.get("see_through", item["kind"] in SEE_THROUGH_KINDS))
+		see_through = see_through and _see_through_shader != null
+		if see_through:
+			mesh = _make_see_through(mesh)
+
 		lib.create_item(id)
 		lib.set_item_name(id, item["name"])
 		lib.set_item_mesh(id, mesh)
 		lib.set_item_mesh_transform(id, Transform3D(Basis().scaled(Vector3.ONE * item_scale), Vector3.ZERO))
 		lib.set_item_shapes(id, shapes)
-		print("  %2d  %-28s %s" % [id, item["name"], mesh.get_aabb().size * item_scale])
+		print("  %2d  %-28s %s%s" % [id, item["name"], mesh.get_aabb().size * item_scale,
+			"  | khoét lỗ" if see_through else ""])
 
+	lib.take_over_path(OUTPUT)                    # thay bản cũ đang nằm trong bộ nhớ của editor
 	var error := ResourceSaver.save(lib, OUTPUT)
 	if error != OK:
 		push_error("Lưu %s thất bại: %d" % [OUTPUT, error])
@@ -135,6 +165,62 @@ func _transform_to_root(node: Node3D, root: Node) -> Transform3D:
 		parent = parent.get_parent()
 	return xform
 
+
+# ---------------------------------------------------------------- khoét lỗ
+
+## Bản sao của mesh với vật liệu được thay bằng shader khoét lỗ.
+## Không sửa mesh gốc (các file .tres trong assets/meshes/trees giữ nguyên).
+func _make_see_through(source: Mesh) -> Mesh:
+	var mesh := source.duplicate() as Mesh
+	for surface in mesh.get_surface_count():
+		var converted := _see_through_material(mesh.surface_get_material(surface))
+		if converted:
+			mesh.surface_set_material(surface, converted)
+	return mesh
+
+
+## ShaderMaterial khoét lỗ giữ màu / texture / UV / màu đỉnh / ngưỡng cắt của vật liệu gốc.
+## Trả về null (giữ vật liệu gốc) khi shader không hỗ trợ: không phải BaseMaterial3D,
+## triplanar, hoặc billboard.
+func _see_through_material(src: Material) -> ShaderMaterial:
+	if _see_through_cache.has(src):
+		return _see_through_cache[src]
+
+	var base := src as BaseMaterial3D
+	var reason := ""
+	if base == null:
+		reason = "không phải StandardMaterial (%s)" % (src.get_class() if src else "trống")
+	elif base.uv1_triplanar:
+		reason = "triplanar"
+	elif base.billboard_mode != BaseMaterial3D.BILLBOARD_DISABLED:
+		reason = "billboard"
+	if reason != "":
+		push_warning("Giữ vật liệu gốc %s: %s" % [src.resource_name if src else "?", reason])
+		_see_through_cache[src] = null
+		return null
+
+	var sm := ShaderMaterial.new()
+	sm.shader = _see_through_shader
+	sm.set_shader_parameter(&"albedo_texture", base.albedo_texture)
+	sm.set_shader_parameter(&"albedo_color", base.albedo_color)
+	sm.set_shader_parameter(&"use_vertex_color", base.vertex_color_use_as_albedo)
+	sm.set_shader_parameter(&"uv1_scale", base.uv1_scale)
+	sm.set_shader_parameter(&"uv1_offset", base.uv1_offset)
+	sm.set_shader_parameter(&"alpha_scissor", _scissor_of(base))
+	_see_through_cache[src] = sm
+	print("      vật liệu %-20s → khoét lỗ (cắt alpha %.2f)" % [base.resource_name, _scissor_of(base)])
+	return sm
+
+## Ngưỡng cắt alpha: Alpha Scissor dùng ngưỡng của nó; các chế độ trong suốt khác
+## (Alpha, Alpha Hash, Depth Pre-Pass) đổi thành cắt ở 0.5 để lá cây không bị vẽ đặc.
+func _scissor_of(base: BaseMaterial3D) -> float:
+	match base.transparency:
+		BaseMaterial3D.TRANSPARENCY_DISABLED:
+			return 0.0
+		BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR:
+			return base.alpha_scissor_threshold
+		_:
+			return 0.5
 
 # ---------------------------------------------------------------- dốc / cầu tự dựng
 
