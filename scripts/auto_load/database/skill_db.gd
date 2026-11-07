@@ -3,12 +3,14 @@ extends Node
 
 ## Thư viện skill của game: id → SkillData. Mọi nơi cần SkillData đều lấy qua đây.
 
-const SKILL_DIR := "res://resources/skills"
+## Skill người chơi + đòn đánh của quái (đều là SkillData).
+const SKILL_DIRS: Array[String] = ["res://resources/skills", "res://resources/enemy/attack"]
 
 var _skills: Dictionary = {}
 
 func _ready() -> void:
-	_scan(SKILL_DIR)
+	for d in SKILL_DIRS:
+		_scan(d)
 
 func get_skill(id: StringName) -> SkillData:
 	return _skills.get(id)

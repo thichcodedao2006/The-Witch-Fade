@@ -66,6 +66,20 @@ func change_area(area_path: String, spawn_id: String = "Default") -> void:
 	EventBus.area_change_finished.emit(area_path)
 	_is_changing = false
 
+## Chơi lại level hiện tại từ đầu (rơi xuống nước…): mờ đen → nạp lại scene → hiện lại.
+func restart_level() -> void:
+	if _is_changing:
+		return
+	_is_changing = true
+	set_state(Constants.GameState.LOADING)
+	await _fade_to(1.0)
+	get_tree().reload_current_scene()
+	await get_tree().scene_changed                # scene mới đã vào cây
+	await get_tree().physics_frame
+	await _fade_to(0.0)
+	set_state(Constants.GameState.PLAYING)
+	_is_changing = false
+
 func _place_player(spawn_id: String) -> void:
 	var marker := _current_area.get_node_or_null("SpawnPoints/" + spawn_id) as Node3D
 	if marker == null:

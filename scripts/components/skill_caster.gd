@@ -307,13 +307,16 @@ func _try_execute(inst: SkillInstance, aim: Aim) -> bool:
 
 # =================== Nội bộ ===================
 
-func _create_from_scene(scene: PackedScene) -> SkillInstance:
+## id (tùy chọn): gán cho scene dùng chung để trống skill_id (vd. đòn cận chiến của quái).
+func _create_from_scene(scene: PackedScene, id: StringName = &"") -> SkillInstance:
 	if scene == null:
 		return null
 	var inst := scene.instantiate() as SkillInstance
 	if inst == null:
 		push_warning("SkillCaster: gốc scene không phải SkillInstance")
 		return null
+	if inst.skill_id == &"" and id != &"":
+		inst.skill_id = id
 	inst.setup(_character)
 	add_child(inst)                              # _ready() của inst nạp data từ SkillDB
 	return inst
@@ -323,7 +326,7 @@ func _create_from_id(id: StringName) -> SkillInstance:
 	if data == null or data.scene == null:
 		push_warning("SkillCaster: skill '%s' không có scene" % id)
 		return null
-	var inst := _create_from_scene(data.scene)
+	var inst := _create_from_scene(data.scene, id)
 	if inst and inst.skill_id != id:
 		push_warning("SkillCaster: scene của '%s' đang ghi skill_id '%s'" % [id, inst.skill_id])
 	return inst

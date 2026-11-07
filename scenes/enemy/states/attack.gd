@@ -11,6 +11,7 @@ func _enter() -> void:
 	_elapsed = 0.0
 	_casted = false
 	e.stop_horizontal()
+	print("[DBG-ATK] %s vào Attack | đòn: %s | cách: %.2f" % [e.name, _attack.skill.id if _attack else "null", e.distance_to_target()])  # DEBUG tạm
 	if _attack == null:
 		change_state(fsm.states.chase)
 		return
@@ -25,7 +26,8 @@ func _update(delta: float) -> void:
 	if not _casted and _elapsed >= _attack.windup:
 		_casted = true
 		var point := e.target.global_position if e.has_valid_target() else e.global_position
-		e.skill_caster.cast_skill(_attack.skill, _dir_to_target(e), point)
+		var ok := e.skill_caster.cast_skill(_attack.skill, _dir_to_target(e), point)
+		print("[DBG-ATK] %s cast %s → %s" % [e.name, _attack.skill.id, ok])  # DEBUG tạm
 	if _casted and _elapsed >= _attack.windup + _attack.recover:
 		change_state(fsm.states.chase)
 
