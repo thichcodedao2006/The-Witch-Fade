@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://o1xlfk03vkky" path="res://UI/Scripts/pact_gold.gd" id="1_1tx07"]
+[ext_resource type="Texture2D" uid="uid://b6wvvxcsfdoy" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Pact_Sigil_Base.png" id="2_tqr8a"]
+[ext_resource type="Texture2D" uid="uid://b10vcokuowjv0" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Pact_Sigil_Full.png" id="3_vdcsc"]
+[ext_resource type="Texture2D" uid="uid://brtps3o440s2j" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Pact_Ring_Fill.png" id="4_nd6oa"]
+[ext_resource type="Texture2D" uid="uid://f2d8xq13yuua" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Pact_Counter_Pill.png" id="5_6b6b6"]
+[ext_resource type="Texture2D" uid="uid://deimyg8ipdycy" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Gold_Plate.png" id="6_13t23"]
+[ext_resource type="Texture2D" uid="uid://b83dr7g44jteu" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Icon_Gold.png" id="7_s17pw"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vkd8c"]
+content_margin_left = 14.5
+content_margin_top = 9.0
+content_margin_right = 14.5
+content_margin_bottom = 9.0
+texture = ExtResource("6_13t23")
+texture_margin_left = 14.5
+texture_margin_top = 14.5
+texture_margin_right = 14.5
+texture_margin_bottom = 14.5
+
+[node name="PactGold" type="Control" unique_id=2130419789]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 216.0
+offset_bottom = 90.0
+mouse_filter = 2
+script = ExtResource("1_1tx07")
+sigil_base = ExtResource("2_tqr8a")
+sigil_full = ExtResource("3_vdcsc")
+
+[node name="Pact" type="Control" parent="." unique_id=1782102865]
+anchors_preset = 0
+offset_right = 75.5
+offset_bottom = 90.0
+mouse_filter = 2
+
+[node name="Sigil" type="TextureRect" parent="Pact" unique_id=39595374]
+layout_mode = 0
+offset_right = 76.0
+offset_bottom = 76.0
+mouse_filter = 2
+texture = ExtResource("2_tqr8a")
+
+[node name="Ring" type="TextureProgressBar" parent="Pact" unique_id=683780313]
+layout_mode = 0
+mouse_filter = 2
+value = 58.0
+fill_mode = 4
+texture_progress = ExtResource("4_nd6oa")
+
+[node name="Counter" type="TextureRect" parent="Pact" unique_id=496835419]
+layout_mode = 0
+offset_left = 14.5
+offset_top = 67.0
+offset_right = 61.5
+offset_bottom = 85.0
+mouse_filter = 2
+texture = ExtResource("5_6b6b6")
+
+[node name="Label" type="Label" parent="Pact/Counter" unique_id=183002187]
+layout_mode = 0
+offset_right = 47.0
+offset_bottom = 23.0
+theme_type_variation = &"ValueLabel"
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.9411765, 0.6509804, 0.7490196, 1)
+text = "35/60"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Gold" type="PanelContainer" parent="." unique_id=422437703]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 43.0
+offset_right = 88.0
+offset_bottom = 43.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_vkd8c")
+
+[node name="Row" type="HBoxContainer" parent="Gold" unique_id=1987689991]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="Gold/Row" unique_id=1427093030]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7_s17pw")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Amount" type="Label" parent="Gold/Row" unique_id=854582476]
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+text = "1.240"
+vertical_alignment = 1

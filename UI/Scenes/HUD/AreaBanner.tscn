@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://b6gc8ka0kb7sg"]
+
+[ext_resource type="Script" uid="uid://bcbeie8j3fsr5" path="res://UI/Scripts/banner.gd" id="1_lxx3m"]
+[ext_resource type="Texture2D" uid="uid://cqb0vv7kthjg5" path="res://assets/ui/01_HUD/08_ThongBao/HUD_Banner_Area_Ornament.png" id="2_6tmil"]
+
+[node name="AreaBanner" type="Control" unique_id=1846981207]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 511.0
+offset_bottom = 72.0
+mouse_filter = 2
+script = ExtResource("1_lxx3m")
+
+[node name="Ornament" type="TextureRect" parent="." unique_id=869153560]
+layout_mode = 0
+offset_top = 37.0
+offset_right = 511.0
+offset_bottom = 51.0
+mouse_filter = 2
+texture = ExtResource("2_6tmil")
+
+[node name="Sub" type="Label" parent="." unique_id=225088361]
+layout_mode = 0
+offset_right = 511.0
+offset_bottom = 23.0
+theme_type_variation = &"CapsLabel"
+theme_override_colors/font_color = Color(0.7058824, 0.6666667, 0.57254905, 1)
+text = "KHU VỰC MỚI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="." unique_id=1982971341]
+layout_mode = 0
+offset_top = 13.0
+offset_right = 511.0
+offset_bottom = 64.5
+theme_type_variation = &"BannerTitle"
+text = "Tên khu vực"
+horizontal_alignment = 1
+vertical_alignment = 1

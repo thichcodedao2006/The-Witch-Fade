@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://cygwd84et47t0"]
+
+[ext_resource type="Script" uid="uid://blad5ehh18nk4" path="res://UI/Scripts/quest_tracker.gd" id="1_4fbpm"]
+[ext_resource type="Texture2D" uid="uid://x1dc2r7436jg" path="res://assets/ui/02_Quest/05_TheoDoiHUD/Quest_Tracker_Panel.png" id="2_gsedj"]
+[ext_resource type="Texture2D" uid="uid://blgwb30n2h6mv" path="res://assets/ui/02_Quest/05_TheoDoiHUD/Quest_Icon_Scroll.png" id="3_y42rn"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5ntos"]
+content_margin_left = 14.5
+content_margin_top = 11.0
+content_margin_right = 14.5
+content_margin_bottom = 11.0
+texture = ExtResource("2_gsedj")
+texture_margin_left = 14.5
+texture_margin_top = 14.5
+texture_margin_right = 14.5
+texture_margin_bottom = 14.5
+
+[node name="QuestTracker" type="Control" unique_id=192188266]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 270.0
+offset_bottom = 108.0
+mouse_filter = 2
+script = ExtResource("1_4fbpm")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1126180449]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_5ntos")
+
+[node name="Box" type="VBoxContainer" parent="Panel" unique_id=1084185024]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Header" type="HBoxContainer" parent="Panel/Box" unique_id=369868204]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Icon" type="TextureRect" parent="Panel/Box/Header" unique_id=2005007457]
+custom_minimum_size = Vector2(12.5, 14.5)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_y42rn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="Panel/Box/Header" unique_id=105825743]
+layout_mode = 2
+theme_type_variation = &"CapsLabel"
+text = "NHIỆM VỤ CHÍNH"
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="Panel/Box" unique_id=916004347]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+theme_override_font_sizes/font_size = 19
+text = "Tên nhiệm vụ"
+vertical_alignment = 1
+
+[node name="Rows" type="VBoxContainer" parent="Panel/Box" unique_id=1384277760]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1

@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://oexfdmy56v5h"]
+
+[ext_resource type="Script" uid="uid://cswyxreamamk3" path="res://UI/Scripts/quest_list_item.gd" id="1_14cal"]
+[ext_resource type="Texture2D" uid="uid://lv5m8havqvet" path="res://assets/ui/02_Quest/02_DanhSach/Quest_ListItem_Warning.png" id="2_ntb8k"]
+[ext_resource type="Texture2D" uid="uid://cl0srg3fs25xj" path="res://assets/ui/02_Quest/02_DanhSach/Quest_ListItem_Done.png" id="3_pt27u"]
+[ext_resource type="Texture2D" uid="uid://yirvxa32o1x2" path="res://assets/ui/02_Quest/02_DanhSach/Quest_Icon_Tracked.png" id="4_4xd2r"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_03ptp"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("2_ntb8k")
+texture_margin_left = 11.0
+texture_margin_top = 11.0
+texture_margin_right = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bmf85"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("3_pt27u")
+texture_margin_left = 11.0
+texture_margin_top = 11.0
+texture_margin_right = 11.0
+texture_margin_bottom = 11.0
+
+[node name="QuestListItem" type="Button" unique_id=322383627]
+custom_minimum_size = Vector2(351, 54)
+focus_mode = 0
+theme_type_variation = &"QuestListItem"
+toggle_mode = true
+script = ExtResource("1_14cal")
+style_warning = SubResource("StyleBoxTexture_03ptp")
+style_done = SubResource("StyleBoxTexture_bmf85")
+
+[node name="Box" type="VBoxContainer" parent="." unique_id=1396341324]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 8.5
+offset_right = 319.0
+offset_bottom = 44.5
+mouse_filter = 2
+theme_override_constants/separation = -1
+
+[node name="Title" type="Label" parent="Box" unique_id=2032176762]
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+text = "Tên nhiệm vụ"
+vertical_alignment = 1
+
+[node name="Sub" type="Label" parent="Box" unique_id=579092524]
+layout_mode = 2
+theme_type_variation = &"SmallMuted"
+text = "Chính · Đang làm"
+vertical_alignment = 1
+
+[node name="Pin" type="TextureRect" parent="." unique_id=749089321]
+custom_minimum_size = Vector2(16, 20)
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -10.0
+offset_right = -18.0
+offset_bottom = 10.0
+mouse_filter = 2
+texture = ExtResource("4_4xd2r")
+expand_mode = 1
+stretch_mode = 5

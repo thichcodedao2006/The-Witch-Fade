@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://bc8lelrv32pus"]
+
+[ext_resource type="Texture2D" uid="uid://cay4qvigordpg" path="res://assets/ui/01_HUD/08_ThongBao/HUD_Toast_Panel.png" id="1_k02q2"]
+[ext_resource type="Script" uid="uid://bbl0ppl88xvdv" path="res://UI/Scripts/toast.gd" id="2_t60ep"]
+[ext_resource type="Texture2D" uid="uid://d2irbajfvjk2d" path="res://assets/ui/01_HUD/08_ThongBao/HUD_Toast_Pact_Panel.png" id="3_6cer8"]
+[ext_resource type="Texture2D" uid="uid://djqwf1dwamevl" path="res://assets/ui/01_HUD/08_ThongBao/HUD_Toast_IconFrame.png" id="4_ojrsp"]
+[ext_resource type="Texture2D" uid="uid://cr4s8fekjteph" path="res://assets/ui/03_Icons/PNG_72px/Icon_VatPham.png" id="5_i67i8"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8do0s"]
+content_margin_left = 12.5
+content_margin_top = 9.0
+content_margin_right = 12.5
+content_margin_bottom = 9.0
+texture = ExtResource("1_k02q2")
+texture_margin_left = 14.5
+texture_margin_top = 14.5
+texture_margin_right = 14.5
+texture_margin_bottom = 14.5
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s148b"]
+content_margin_left = 12.5
+content_margin_top = 9.0
+content_margin_right = 12.5
+content_margin_bottom = 9.0
+texture = ExtResource("3_6cer8")
+texture_margin_left = 14.5
+texture_margin_top = 14.5
+texture_margin_right = 14.5
+texture_margin_bottom = 14.5
+
+[node name="Toast" type="PanelContainer" unique_id=1207895320]
+custom_minimum_size = Vector2(245, 0)
+size_flags_horizontal = 8
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_8do0s")
+script = ExtResource("2_t60ep")
+style_normal = SubResource("StyleBoxTexture_8do0s")
+style_pact = SubResource("StyleBoxTexture_s148b")
+
+[node name="Row" type="HBoxContainer" parent="." unique_id=1083220545]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="IconFrame" type="TextureRect" parent="Row" unique_id=980825045]
+custom_minimum_size = Vector2(29, 29)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("4_ojrsp")
+
+[node name="Icon" type="TextureRect" parent="Row/IconFrame" unique_id=1684127992]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 0
+offset_left = 5.5
+offset_top = 5.5
+offset_right = 23.5
+offset_bottom = 23.5
+mouse_filter = 2
+texture = ExtResource("5_i67i8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="VBoxContainer" parent="Row" unique_id=1847763035]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="Row/Text" unique_id=1639091141]
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 13
+text = "Vật phẩm"
+vertical_alignment = 1
+
+[node name="Sub" type="Label" parent="Row/Text" unique_id=1627825682]
+layout_mode = 2
+theme_type_variation = &"SmallMuted"
+vertical_alignment = 1

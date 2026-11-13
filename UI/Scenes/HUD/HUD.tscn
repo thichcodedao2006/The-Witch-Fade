@@ -1,0 +1,195 @@
+[gd_scene format=3 uid="uid://b2ypl1xulcnr0"]
+
+[ext_resource type="Script" uid="uid://hw1c56egw07t" path="res://UI/Scripts/hud.gd" id="1_82jaj"]
+[ext_resource type="Theme" uid="uid://cn2xph4q8xklx" path="res://UI/Theme/TWF_Theme.tres" id="2_rvxp8"]
+[ext_resource type="Texture2D" uid="uid://5yq61yxk8ulc" path="res://assets/ui/01_HUD/10_HieuUngManHinh/HUD_Vignette_LowHP.png" id="3_wwbh3"]
+[ext_resource type="PackedScene" path="res://UI/Scenes/HUD/PlayerFrame.tscn" id="4_57tgl"]
+[ext_resource type="PackedScene" path="res://UI/Scenes/HUD/Minimap.tscn" id="6_ppnhk"]
+[ext_resource type="PackedScene" uid="uid://cygwd84et47t0" path="res://UI/Scenes/HUD/QuestTracker.tscn" id="8_wf0dy"]
+[ext_resource type="PackedScene" uid="uid://b6gc8ka0kb7sg" path="res://UI/Scenes/HUD/AreaBanner.tscn" id="10_8hbik"]
+[ext_resource type="PackedScene" uid="uid://bhva67axwum2w" path="res://UI/Scenes/HUD/QuestBanner.tscn" id="12_vv8v6"]
+[ext_resource type="PackedScene" path="res://UI/Scenes/HUD/BossBar.tscn" id="17_dpe0b"]
+[ext_resource type="PackedScene" uid="uid://48o5ux8rosuq" path="res://UI/Scenes/HUD/SkillBar.tscn" id="19_8w24q"]
+[ext_resource type="Texture2D" uid="uid://ddx4lpulfnk5h" path="res://assets/ui/01_HUD/08_ThongBao/HUD_Whisper_Sigil.png" id="21_wqovk"]
+[ext_resource type="PackedScene" path="res://UI/Scenes/HUD/PactGold.tscn" id="22_bi1lt"]
+[ext_resource type="Script" uid="uid://d4mn7qt5si4h1" path="res://UI/Scripts/toast_stack.gd" id="26_0pxfe"]
+[ext_resource type="PackedScene" uid="uid://83r3wpl6jkqs" path="res://UI/Scenes/HUD/InteractPrompt.tscn" id="27_qmeqk"]
+
+[node name="HUD" type="CanvasLayer" unique_id=238904527]
+script = ExtResource("1_82jaj")
+
+[node name="Root" type="Control" parent="." unique_id=1486653987]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1635.5557
+offset_bottom = 920.00006
+scale = Vector2(0.29347825, 0.29347825)
+mouse_filter = 2
+theme = ExtResource("2_rvxp8")
+
+[node name="LowHPVignette" type="TextureRect" parent="Root" unique_id=445223388]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("3_wwbh3")
+expand_mode = 1
+
+[node name="WorldLayer" type="Control" parent="Root" unique_id=1471262967]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PlayerFrame" parent="Root" unique_id=87454031 instance=ExtResource("4_57tgl")]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 22.0
+offset_right = 430.0
+offset_bottom = 112.0
+
+[node name="Minimap" parent="Root" unique_id=2020327879 instance=ExtResource("6_ppnhk")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -191.0
+offset_top = 22.0
+offset_right = -22.0
+offset_bottom = 226.0
+grow_horizontal = 0
+
+[node name="QuestTracker" parent="Root" unique_id=192188266 instance=ExtResource("8_wf0dy")]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 22.0
+offset_top = -72.0
+offset_right = 292.0
+offset_bottom = 36.0
+grow_vertical = 2
+
+[node name="AreaBanner" parent="Root" unique_id=1846981207 instance=ExtResource("10_8hbik")]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -255.5
+offset_top = 118.0
+offset_right = 255.5
+offset_bottom = 190.0
+grow_horizontal = 2
+
+[node name="QuestBanner" parent="Root" unique_id=1129947283 instance=ExtResource("12_vv8v6")]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -239.5
+offset_top = 200.0
+offset_right = 239.5
+offset_bottom = 286.0
+grow_horizontal = 2
+
+[node name="BossBar" parent="Root" unique_id=233694083 instance=ExtResource("17_dpe0b")]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -257.5
+offset_top = 118.0
+offset_right = 257.5
+offset_bottom = 189.0
+grow_horizontal = 2
+
+[node name="SkillBar" parent="Root" unique_id=1695736338 instance=ExtResource("19_8w24q")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -129.5
+offset_right = 240.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Whisper" type="VBoxContainer" parent="Root" unique_id=2000042714]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -420.0
+offset_top = -195.5
+offset_right = 420.0
+offset_bottom = -141.5
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 2
+
+[node name="Header" type="HBoxContainer" parent="Root/Whisper" unique_id=139424329]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Sigil" type="TextureRect" parent="Root/Whisper/Header" unique_id=1862944419]
+custom_minimum_size = Vector2(12, 14.5)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("21_wqovk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Root/Whisper/Header" unique_id=843558418]
+layout_mode = 2
+theme_type_variation = &"CapsLabel"
+theme_override_colors/font_color = Color(0.8784314, 0.49803922, 0.627451, 1)
+text = "THỰC THỂ"
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="Root/Whisper" unique_id=926866520]
+layout_mode = 2
+theme_type_variation = &"WhisperLabel"
+text = "“Lời thì thầm”"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PactGold" parent="Root" unique_id=2130419789 instance=ExtResource("22_bi1lt")]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = -112.0
+offset_right = 238.0
+offset_bottom = -22.0
+grow_vertical = 0
+
+[node name="ToastStack" type="VBoxContainer" parent="Root" unique_id=2042775111]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -267.0
+offset_top = -262.0
+offset_right = -22.0
+offset_bottom = -22.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 2
+script = ExtResource("26_0pxfe")
+
+[node name="InteractPrompt" parent="Root" unique_id=1596119840 instance=ExtResource("27_qmeqk")]
+layout_mode = 0
