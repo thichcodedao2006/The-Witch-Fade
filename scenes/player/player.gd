@@ -7,8 +7,8 @@ class_name PlayerCharacter
 @export var blink_interval := 0.08
 
 @onready var dash: DashComponent = $Dash
-@onready var hit_moc: HitArea3D = $Direction/HitAreaMoc
-@onready var hit_hoa: HitArea3D = $Direction/HitAreaHoa
+#@onready var hit_moc: HitArea3D = $Direction/HitAreaMoc
+#@onready var hit_hoa: HitArea3D = $Direction/HitAreaHoa
 @onready var hurt_area: HurtArea3D = $Direction/HurtArea3D
 @onready var hit_flash: HitFlash = get_node_or_null("HitFlash")
 @onready var skill_caster: SkillCaster = get_node_or_null("SkillCaster")

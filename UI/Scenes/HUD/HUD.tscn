@@ -19,6 +19,7 @@
 script = ExtResource("1_82jaj")
 
 [node name="Root" type="Control" parent="." unique_id=1486653987]
+texture_filter = 4
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1635.5557
@@ -122,13 +123,13 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -327.11115
-offset_top = -211.25922
-offset_right = 152.88892
-offset_bottom = -99.75922
+offset_left = -190.81488
+offset_top = -156.74072
+offset_right = 289.1853
+offset_bottom = -45.240723
 grow_horizontal = 2
 grow_vertical = 0
-scale = Vector2(1.5099281, 1.5099281)
+scale = Vector2(1.0190645, 1.0190645)
 
 [node name="Whisper" type="VBoxContainer" parent="Root" unique_id=2000042714]
 visible = false

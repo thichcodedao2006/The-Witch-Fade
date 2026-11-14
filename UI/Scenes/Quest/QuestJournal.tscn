@@ -31,6 +31,7 @@ anchors_preset = 0
 offset_right = 1635.5557
 offset_bottom = 920.00006
 scale = Vector2(0.29347825, 0.29347825)
+texture_filter = 4
 theme = ExtResource("1_s3w4c")
 script = ExtResource("2_8e7lr")
 
@@ -156,7 +157,7 @@ offset_right = -29.0
 offset_bottom = 51.0
 theme_type_variation = &"TitleLabel"
 theme_override_colors/font_color = Color(0.6039216, 0.48235294, 0.34509805, 1)
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 26
 text = "Sổ phù thủy"
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -274,7 +275,7 @@ vertical_alignment = 1
 [node name="Title" type="Label" parent="Detail/Box/Head/Info" unique_id=1119931321]
 layout_mode = 2
 theme_type_variation = &"TitleLabel"
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 36
 text = "Tên nhiệm vụ"
 vertical_alignment = 1
 autowrap_mode = 3

@@ -4,6 +4,7 @@
 
 [resource]
 base_font = ExtResource("1_7g3c2")
+variation_embolden = 0.25
 variation_opentype = {
-2003265652: 500
+2003265652: 600
 }

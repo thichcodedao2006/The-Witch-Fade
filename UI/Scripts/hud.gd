@@ -3,8 +3,8 @@
 extends CanvasLayer
 class_name TWFHud
 
-const DMG := preload("res://UI/Scenes/HUD/DamageNumber.tscn")
-const ENEMY_BAR := preload("res://UI/Scenes/HUD/EnemyHealthBar.tscn")
+const DMG := preload("res://UI/Scenes/HUD/Damage_Number.tscn")
+const ENEMY_BAR := preload("res://UI/Scenes/HUD/Enemy_Health_Bar.tscn")
 @onready var player: TWFPlayerFrame = $Root/PlayerFrame
 @onready var minimap: TWFMinimap = $Root/Minimap
 @onready var tracker: TWFQuestTracker = $Root/QuestTracker

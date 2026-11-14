@@ -22,6 +22,6 @@ script = ExtResource("2_77yuq")
 [node name="Label" type="Label" parent="." unique_id=712698495]
 layout_mode = 2
 theme_type_variation = &"BoldLabel"
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 16
 text = "+120 XP"
 vertical_alignment = 1

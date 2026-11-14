@@ -55,7 +55,7 @@ stretch_mode = 5
 [node name="Text" type="Label" parent="Row" unique_id=1189509893]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 16
 text = "Mục tiêu"
 vertical_alignment = 1
 
@@ -70,7 +70,7 @@ layout_mode = 2
 theme_type_variation = &"ValueLabel"
 theme_override_colors/font_color = Color(0.6627451, 0.83137256, 0.41568628, 1)
 theme_override_constants/outline_size = 0
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 12
 text = "Đã ghi nhận trước"
 vertical_alignment = 1
 
