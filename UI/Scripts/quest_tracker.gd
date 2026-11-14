@@ -2,7 +2,7 @@
 extends Control
 class_name TWFQuestTracker
 
-const ROW := preload("res://UI/05_Godot/Scenes/HUD/TrackerRow.tscn")
+const ROW := preload("res://UI/Scenes/HUD/TrackerRow.tscn")
 @onready var header: Label = $Panel/Box/Header/Text
 @onready var title: Label = $Panel/Box/Title
 @onready var rows: VBoxContainer = $Panel/Box/Rows

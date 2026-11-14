@@ -3,10 +3,10 @@ extends Control
 class_name TWFPlayerFrame
 
 const STATUS := {
-	"giap_vo_cay": preload("res://UI/01_HUD/03_HieuUng/HUD_Status_GiapVoCay.png"),
-	"roi_troi": preload("res://UI/01_HUD/03_HieuUng/HUD_Status_RoiTroi.png"),
-	"cham": preload("res://UI/01_HUD/03_HieuUng/HUD_Status_Cham.png"),
-	"bong": preload("res://UI/01_HUD/03_HieuUng/HUD_Status_Bong.png"),
+	"giap_vo_cay": preload("res://assets/ui/01_HUD/03_HieuUng/HUD_Status_GiapVoCay.png"),
+	"roi_troi": preload("res://assets/ui/01_HUD/03_HieuUng/HUD_Status_RoiTroi.png"),
+	"cham": preload("res://assets/ui/01_HUD/03_HieuUng/HUD_Status_Cham.png"),
+	"bong": preload("res://assets/ui/01_HUD/03_HieuUng/HUD_Status_Bong.png"),
 }
 @onready var hp_bar: TWFBar = $Bars/HP
 @onready var hp_label: Label = $Bars/HPLabel

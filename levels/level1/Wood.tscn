@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cwkkl08airpta" path="res://assets/foxy/fox_hat/foxy_hat_sprite_sheet.png" id="3_f8gpv"]
 [ext_resource type="MeshLibrary" uid="uid://6n5tbqt5d6rn" path="res://assets/meshes/map_object_library.meshlib" id="7_2a27j"]
 [ext_resource type="PackedScene" uid="uid://c6nb42rm6fdem" path="res://scripts/area/see_through_zone.tscn" id="10_5mxnq"]
+[ext_resource type="PackedScene" uid="uid://b2ypl1xulcnr0" path="res://UI/Scenes/HUD/HUD.tscn" id="13_f8gpv"]
 [ext_resource type="MeshLibrary" uid="uid://b5fe0kjosmo7d" path="res://assets/meshes/block_library.meshlib" id="block_lib"]
 [ext_resource type="PackedScene" uid="uid://b4lo0kcb1anae" path="res://scenes/camera/camera_rig.tscn" id="camera_rig"]
 [ext_resource type="MeshLibrary" uid="uid://bhl0vcm11v4oo" path="res://assets/meshes/foliage_library.meshlib" id="foliage_lib"]
@@ -227,5 +228,7 @@ collision_mask = 2
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SeeThroughZones/Forest3" unique_id=1335508505]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 191.79063, -2.5308743, 63.908157)
 shape = SubResource("BoxShape3D_v0s4m")
+
+[node name="HUD" parent="." unique_id=238904527 instance=ExtResource("13_f8gpv")]
 
 [editable path="Player"]

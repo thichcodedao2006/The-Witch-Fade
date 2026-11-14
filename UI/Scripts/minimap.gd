@@ -3,10 +3,10 @@ extends Control
 class_name TWFMinimap
 
 const ICONS := {
-	"objective": preload("res://UI/01_HUD/11_Minimap/HUD_Minimap_Icon_Objective.png"),
-	"quest_npc": preload("res://UI/01_HUD/11_Minimap/HUD_Minimap_Icon_QuestNPC.png"),
-	"checkpoint": preload("res://UI/01_HUD/11_Minimap/HUD_Minimap_Icon_Checkpoint.png"),
-	"enemy": preload("res://UI/01_HUD/11_Minimap/HUD_Minimap_Icon_Enemy.png"),
+	"objective": preload("res://assets/ui/01_HUD/11_Minimap/HUD_Minimap_Icon_Objective.png"),
+	"quest_npc": preload("res://assets/ui/01_HUD/11_Minimap/HUD_Minimap_Icon_QuestNPC.png"),
+	"checkpoint": preload("res://assets/ui/01_HUD/11_Minimap/HUD_Minimap_Icon_Checkpoint.png"),
+	"enemy": preload("res://assets/ui/01_HUD/11_Minimap/HUD_Minimap_Icon_Enemy.png"),
 }
 @export var map_texture: Texture2D: set = set_map_texture
 ## vùng thế giới (toạ độ X,Z theo mét) mà ảnh bản đồ phủ

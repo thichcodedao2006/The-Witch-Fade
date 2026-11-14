@@ -2,7 +2,7 @@
 extends Control
 class_name TWFBossBar
 
-const MARKER := preload("res://UI/01_HUD/09_Boss/HUD_Boss_Phase_Marker.png")
+const MARKER := preload("res://assets/ui/01_HUD/09_Boss/HUD_Boss_Phase_Marker.png")
 @onready var name_label: Label = $Name
 @onready var hp: TWFBar = $HP
 @onready var armor: TextureProgressBar = $Armor/Fill

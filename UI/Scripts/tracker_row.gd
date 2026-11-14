@@ -1,5 +1,5 @@
 extends Control
-const CHECK := preload("res://UI/03_Icons/PNG_72px/Icon_Xong.png")
+const CHECK := preload("res://assets/ui/03_Icons/PNG_72px/Icon_Xong.png")
 @onready var bullet: TextureRect = $Row/Bullet
 @onready var label: Label = $Row/Text
 @onready var tag: Control = $Row/Tag
