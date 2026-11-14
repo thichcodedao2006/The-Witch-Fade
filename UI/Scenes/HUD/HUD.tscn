@@ -76,13 +76,15 @@ offset_top = -132.88895
 offset_right = 297.25925
 offset_bottom = -24.888947
 grow_vertical = 2
-scale = Vector2(1.3273357, 1.3273357)
+scale = Vector2(1.027106, 1.027106)
 
 [node name="AreaBanner" parent="Root" unique_id=1846981207 instance=ExtResource("10_8hbik")]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.49791673
-anchor_right = 0.4979168
+anchor_left = 0.51250005
+anchor_top = 0.029629631
+anchor_right = 0.5125001
+anchor_bottom = 0.029629631
 offset_left = -293.0371
 offset_top = 136.2963
 offset_right = 217.96289

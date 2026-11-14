@@ -13,6 +13,21 @@
 [ext_resource type="Texture2D" uid="uid://syqsgl587jnq" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_Mana_Fill.png" id="10_pddle"]
 [ext_resource type="Texture2D" uid="uid://cudwylyckiru0" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_XP_Frame.png" id="11_fak75"]
 [ext_resource type="Texture2D" uid="uid://dcj36c5vxf2qf" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_XP_Fill.png" id="12_tkuvv"]
+[ext_resource type="Texture2D" uid="uid://b4maekph7w727" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_Stamina_Frame.png" id="13_stfr"]
+[ext_resource type="Texture2D" uid="uid://cf4wbm78hv3sv" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_Stamina_Fill.png" id="14_stfl"]
+[ext_resource type="Texture2D" uid="uid://deimyg8ipdycy" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Gold_Plate.png" id="16_urapc"]
+[ext_resource type="Texture2D" uid="uid://b83dr7g44jteu" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Icon_Gold.png" id="17_tvyet"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gi865"]
+content_margin_left = 14.5
+content_margin_top = 9.0
+content_margin_right = 14.5
+content_margin_bottom = 9.0
+texture = ExtResource("16_urapc")
+texture_margin_left = 14.5
+texture_margin_top = 14.5
+texture_margin_right = 14.5
+texture_margin_bottom = 14.5
 
 [node name="PlayerFrame" type="Control" unique_id=87454031]
 layout_mode = 3
@@ -84,7 +99,7 @@ offset_left = -8.536437
 offset_top = -2.5072622
 offset_right = 342.46356
 offset_bottom = 53.492737
-scale = Vector2(0.935, 1.232)
+scale = Vector2(0.935, 1.45)
 texture = ExtResource("5_no635")
 
 [node name="HP" type="Control" parent="Bars" unique_id=1121726482]
@@ -169,11 +184,51 @@ theme_override_colors/font_color = Color(0.6627451, 0.78431374, 0.9490196, 1)
 text = "46 / 80"
 vertical_alignment = 1
 
+[node name="Stamina" type="Control" parent="Bars" unique_id=2124115035]
+anchors_preset = 0
+offset_top = 45.966476
+offset_right = 207.0
+offset_bottom = 54.966476
+mouse_filter = 2
+script = ExtResource("5_c44ch")
+
+[node name="Frame" type="TextureRect" parent="Bars/Stamina" unique_id=1718657233]
+layout_mode = 0
+offset_right = 207.0
+offset_bottom = 9.0
+mouse_filter = 2
+texture = ExtResource("13_stfr")
+expand_mode = 1
+
+[node name="Fill" type="TextureProgressBar" parent="Bars/Stamina" unique_id=939223737]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 206.0
+offset_bottom = 8.0
+mouse_filter = 2
+value = 100.0
+nine_patch_stretch = true
+texture_progress = ExtResource("14_stfl")
+
+[node name="StaminaTag" type="Label" parent="Bars" unique_id=562269015]
+layout_mode = 0
+offset_left = 213.634
+offset_top = 39.280445
+offset_right = 279.634
+offset_bottom = 62.280445
+scale = Vector2(0.9010041, 0.9010041)
+theme_type_variation = &"SmallMuted"
+theme_override_colors/font_color = Color(0.72156864, 0.8352941, 0.47058824, 1)
+text = "Thể lực"
+vertical_alignment = 1
+
 [node name="XP" type="Control" parent="Bars" unique_id=685810204]
 anchors_preset = 0
-offset_top = 45.0
-offset_right = 207.0
-offset_bottom = 50.0
+offset_left = 3.3250434
+offset_top = 61.845806
+offset_right = 210.32504
+offset_bottom = 66.84581
 mouse_filter = 2
 script = ExtResource("5_c44ch")
 
@@ -197,17 +252,47 @@ texture_progress = ExtResource("12_tkuvv")
 [node name="XPLabel" type="Label" parent="Bars" unique_id=1556350065]
 layout_mode = 0
 offset_left = 214.0
-offset_top = 38.5
+offset_top = 55.159767
 offset_right = 280.0
-offset_bottom = 61.5
+offset_bottom = 78.15977
+scale = Vector2(0.85752994, 0.85752994)
 theme_type_variation = &"SmallMuted"
 text = "XP 68%"
 vertical_alignment = 1
 
 [node name="Status" type="HBoxContainer" parent="Bars" unique_id=1015131525]
 layout_mode = 0
-offset_top = 59.0
+offset_top = 72.0
 offset_right = 180.0
-offset_bottom = 86.0
+offset_bottom = 99.0
 mouse_filter = 2
 theme_override_constants/separation = 7
+
+[node name="Gold" type="PanelContainer" parent="." unique_id=689436964]
+layout_mode = 0
+offset_left = 79.80104
+offset_top = 93.60446
+offset_right = 172.80104
+offset_bottom = 134.60446
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_gi865")
+
+[node name="Row" type="HBoxContainer" parent="Gold" unique_id=1604810349]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="Gold/Row" unique_id=568091135]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("17_tvyet")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Amount" type="Label" parent="Gold/Row" unique_id=261100307]
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+text = "1.240"
+vertical_alignment = 1

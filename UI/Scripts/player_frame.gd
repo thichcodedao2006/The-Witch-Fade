@@ -1,4 +1,4 @@
-## Khung nhân vật góc trên trái: chân dung, cấp, Máu / Mana / XP, hiệu ứng trạng thái.
+## Khung nhân vật góc trên trái: chân dung, cấp, Máu / Mana / Thể lực / XP, hiệu ứng trạng thái.
 extends Control
 class_name TWFPlayerFrame
 
@@ -12,6 +12,8 @@ const STATUS := {
 @onready var hp_label: Label = $Bars/HPLabel
 @onready var mp_bar: TWFBar = $Bars/Mana
 @onready var mp_label: Label = $Bars/ManaLabel
+@onready var st_bar: TWFBar = $Bars/Stamina
+@onready var st_fill: TextureProgressBar = $Bars/Stamina/Fill
 @onready var xp_bar: TextureProgressBar = $Bars/XP/Fill
 @onready var xp_label: Label = $Bars/XPLabel
 @onready var level_label: Label = $Portrait/LevelBadge/Label
@@ -25,6 +27,26 @@ func set_hp(cur: float, max_value: float) -> void:
 func set_mana(cur: float, max_value: float) -> void:
 	mp_bar.set_value(cur, max_value)
 	mp_label.text = "%d / %d" % [cur, max_value]
+
+const ST_READY := Color(1, 1, 1, 1)
+const ST_LOW := Color(0.55, 0.5, 0.45, 0.85)      # không đủ để dash: xám mờ
+const ST_DENIED := Color(1.6, 0.45, 0.4, 1)       # bấm dash lúc thiếu thể lực: nháy đỏ
+var _st_tw: Tween
+
+## dash_cost: lượng thể lực 1 lần dash. Thanh sáng khi dash được, xám mờ khi chưa đủ.
+func set_stamina(cur: float, max_value: float, dash_cost := 0.0) -> void:
+	st_bar.set_value(cur, max_value)
+	if _st_tw and _st_tw.is_running(): return
+	st_fill.modulate = ST_READY if cur >= dash_cost else ST_LOW
+
+func flash_stamina_denied() -> void:
+	if _st_tw: _st_tw.kill()
+	_st_tw = create_tween()
+	st_fill.modulate = ST_DENIED
+	st_bar.position.x = 0.0
+	for dx in [3.0, -3.0, 2.0, -2.0, 0.0]:
+		_st_tw.tween_property(st_bar, "position:x", dx, 0.04)
+	_st_tw.tween_property(st_fill, "modulate", ST_LOW, 0.2)
 
 func set_xp(percent: float) -> void:
 	xp_bar.value = percent
