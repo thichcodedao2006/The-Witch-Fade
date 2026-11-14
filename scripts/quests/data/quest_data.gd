@@ -1,0 +1,42 @@
+class_name QuestData
+extends Resource
+
+## Mô tả một nhiệm vụ. Trạng thái không nằm ở đây — QuestData là dữ liệu
+## chỉ đọc, dùng chung cho mọi lần chơi, giống SkillData và ItemData.
+
+enum Type { MAIN, SIDE }
+
+@export var id: StringName = &""
+@export var title := ""
+@export_multiline var summary := ""
+@export var type: Type = Type.MAIN
+
+@export var objectives: Array[QuestObjective] = []
+## Làm lần lượt: chỉ mục tiêu chưa xong đầu tiên mới được tính và hiện.
+## Tắt cho các quest kiểu "gom 3 thứ này, thứ tự tùy ý".
+@export var sequential := true
+
+@export_group("Điều kiện nhận")
+## Dùng chung quy ước với NPCDialog: cờ WorldState.
+@export var require_flags: Array[String] = []
+@export var forbid_flags: Array[String] = []
+## Tự nhận ngay khi đủ điều kiện, không cần NPC giao (SQ-MOC-01, MQ-MOC-05).
+@export var auto_start := false
+## Tự hoàn thành khi xong mục tiêu cuối, không cần quay về báo cáo
+## (MQ-MOC-04A: "không cần NPC trả nhiệm vụ").
+@export var auto_complete := false
+
+@export_group("Phần thưởng")
+@export var reward_gold := 0
+@export var reward_items: Dictionary[StringName, int] = {}
+## Cờ bật khi hoàn thành, ngoài cờ "quest.<id>.done" mà QuestManager tự bật.
+@export var reward_flags: Array[String] = []
+
+func is_available() -> bool:
+	for f in require_flags:
+		if not WorldState.is_set(f):
+			return false
+	for f in forbid_flags:
+		if WorldState.is_set(f):
+			return false
+	return true

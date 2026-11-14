@@ -46,6 +46,35 @@ func _on_signal_event(argument: Variant) -> void:
 			WorldState.set_flag(parts[1], true)
 		"unflag":
 			WorldState.set_flag(parts[1], false)
+		"item":
+			# "item:give:thanh_diep:3"  |  "item:take:thu_gioi_thieu:1"
+			var inv := ItemInventory.of_player(get_tree())
+			var id := StringName(parts[2])
+			var amount: int = int(parts[3]) if parts.size() > 3 else 1
+			if inv == null:
+				push_warning("DialogManager: không tìm thấy ItemInventory")
+			elif parts[1] == "give":
+				inv.add(id, amount)
+			elif parts[1] == "take":
+				inv.remove(id, amount)
+		"gold":
+			# "gold:50"  |  "gold:-30"
+			var inv_g := ItemInventory.of_player(get_tree())
+			if inv_g:
+				inv_g.add_gold(int(parts[1]))
+		"quest":
+			# "quest:start:mq_moc_01" | "quest:complete:mq_moc_01"
+			# "quest:objective:mq_moc_01:1"  (đánh dấu mục tiêu FlagObjective)
+			var quest_id := StringName(parts[2])
+			match parts[1]:
+				"start":
+					QuestManager.start(quest_id)
+				"complete":
+					QuestManager.complete(quest_id)
+				"objective":
+					QuestManager.set_objective_flag(quest_id, int(parts[3]))
+				_:
+					push_warning("DialogManager: quest chưa hỗ trợ: %s" % argument)
 		_:
 			push_warning("DialogManager: signal chưa hỗ trợ: %s" % argument)
 
