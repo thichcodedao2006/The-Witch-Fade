@@ -9,9 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://c0cyi7daorwtl" path="res://assets/ui/03_Icons/PNG_72px/Icon_ChuotTrai.png" id="8_whdpv"]
 [ext_resource type="Texture2D" uid="uid://b173mtp0hvbar" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Icon_Skill_BaiGai.png" id="13_n8y0s"]
 [ext_resource type="Texture2D" uid="uid://rp5113hs4x5" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Icon_Skill_GiapVoCay.png" id="14_yr1wr"]
-[ext_resource type="PackedScene" uid="uid://cvqpsc75l06vd" path="res://UI/Scenes/HUD/UltSlot.tscn" id="15_h8tca"]
-[ext_resource type="Texture2D" uid="uid://b4uvx0xcklw5c" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Dash_Frame.png" id="19_pfu87"]
-[ext_resource type="Texture2D" uid="uid://dee20stpm8i2w" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Icon_Dash.png" id="20_fl47n"]
+[ext_resource type="PackedScene" uid="uid://cvqpsc75l06vd" path="res://UI/Scenes/HUD/Ult_Slot.tscn" id="15_h8tca"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pp1pn"]
 content_margin_left = 18.0
@@ -33,9 +31,13 @@ mouse_filter = 2
 script = ExtResource("1_pbvqh")
 
 [node name="Plate" type="PanelContainer" parent="." unique_id=1248613928]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.0080233, 1.0400002)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_pp1pn")
 
@@ -47,7 +49,8 @@ alignment = 1
 
 [node name="Element" type="VBoxContainer" parent="Plate/Row" unique_id=1009513259]
 layout_mode = 2
-size_flags_vertical = 8
+size_flags_vertical = 4
+offset_transform_enabled = true
 mouse_filter = 2
 theme_override_constants/separation = 1
 
@@ -74,7 +77,7 @@ layout_mode = 2
 
 [node name="Basic" parent="Plate/Row" unique_id=381780943 instance=ExtResource("4_wv5s5")]
 layout_mode = 2
-size_flags_vertical = 8
+size_flags_vertical = 4
 frame_ready = ExtResource("6_d1fvp")
 icon_ready = ExtResource("7_flyhr")
 key_text = ""
@@ -85,7 +88,7 @@ custom_minimum_size = Vector2(1, 45)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
-color = Color(0.29411766, 0.2, 0.14117648, 1)
+color = Color(0.29411766, 0.2, 0.14117648, 0)
 
 [node name="Skill1" parent="Plate/Row" unique_id=1325213371 instance=ExtResource("4_wv5s5")]
 layout_mode = 2
@@ -111,42 +114,18 @@ custom_minimum_size = Vector2(1, 45)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
-color = Color(0.29411766, 0.2, 0.14117648, 1)
+color = Color(0.29411766, 0.2, 0.14117648, 0)
 
 [node name="Ult" parent="Plate/Row" unique_id=78419204 instance=ExtResource("15_h8tca")]
 layout_mode = 2
 size_flags_vertical = 8
+start_charge = 0.0
 
 [node name="Dash" type="VBoxContainer" parent="Plate/Row" unique_id=245772552]
 layout_mode = 2
 size_flags_vertical = 8
 mouse_filter = 2
 theme_override_constants/separation = 2
-
-[node name="Frame" type="TextureRect" parent="Plate/Row/Dash" unique_id=850685244]
-custom_minimum_size = Vector2(40, 40)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("19_pfu87")
-
-[node name="Icon" type="TextureRect" parent="Plate/Row/Dash/Frame" unique_id=1759874555]
-custom_minimum_size = Vector2(21.5, 21.5)
-layout_mode = 0
-offset_left = 14.0
-offset_top = 11.0
-offset_right = 35.5
-offset_bottom = 32.5
-mouse_filter = 2
-texture = ExtResource("20_fl47n")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Key" type="Label" parent="Plate/Row/Dash" unique_id=1538555550]
-layout_mode = 2
-theme_type_variation = &"SmallMuted"
-text = "Space"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Pad" type="Control" parent="Plate/Row/Dash" unique_id=1809806269]
 custom_minimum_size = Vector2(0, 12)

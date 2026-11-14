@@ -72,8 +72,10 @@ texture = ExtResource("7_f0whv")
 
 [node name="Label" type="Label" parent="Key" unique_id=2030870607]
 layout_mode = 0
-offset_right = 20.0
-offset_bottom = 23.0
+offset_left = 0.5
+offset_top = -1.0
+offset_right = 20.5
+offset_bottom = 22.0
 theme_type_variation = &"ValueLabel"
 theme_override_font_sizes/font_size = 11
 text = "1"
@@ -94,9 +96,11 @@ stretch_mode = 5
 
 [node name="Cost" type="Label" parent="." unique_id=802187998]
 layout_mode = 0
-offset_top = 60.0
-offset_right = 56.0
-offset_bottom = 83.0
+offset_left = -11.0
+offset_top = 54.0
+offset_right = 45.0
+offset_bottom = 77.0
+scale = Vector2(1.4399993, 1.3999994)
 theme_type_variation = &"ValueLabel"
 theme_override_colors/font_color = Color(0.6627451, 0.78431374, 0.9490196, 1)
 theme_override_font_sizes/font_size = 11

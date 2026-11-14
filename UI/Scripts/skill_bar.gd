@@ -1,4 +1,4 @@
-## Thanh kỹ năng: 1 đánh thường + 3 kỹ năng (phím 1–3) + tuyệt kỹ (R) + né (Space).
+## Thanh kỹ năng: 1 đánh thường + 3 kỹ năng (phím 1–3) + tuyệt kỹ (4).
 extends Control
 class_name TWFSkillBar
 

@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c1x4piy7lfeb3"]
 
 [ext_resource type="Script" uid="uid://o1xlfk03vkky" path="res://UI/Scripts/pact_gold.gd" id="1_1tx07"]
 [ext_resource type="Texture2D" uid="uid://b6wvvxcsfdoy" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Pact_Sigil_Base.png" id="2_tqr8a"]
@@ -60,11 +60,13 @@ texture = ExtResource("5_6b6b6")
 
 [node name="Label" type="Label" parent="Pact/Counter" unique_id=183002187]
 layout_mode = 0
-offset_right = 47.0
-offset_bottom = 23.0
+offset_left = -0.5
+offset_top = -2.0
+offset_right = 46.5
+offset_bottom = 21.0
 theme_type_variation = &"ValueLabel"
-theme_override_font_sizes/font_size = 11
 theme_override_colors/font_color = Color(0.9411765, 0.6509804, 0.7490196, 1)
+theme_override_font_sizes/font_size = 11
 text = "35/60"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -86,6 +88,7 @@ theme_override_constants/separation = 6
 [node name="Icon" type="TextureRect" parent="Gold/Row" unique_id=1427093030]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
+size_flags_horizontal = 4
 mouse_filter = 2
 texture = ExtResource("7_s17pw")
 expand_mode = 1

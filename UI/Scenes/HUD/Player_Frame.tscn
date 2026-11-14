@@ -1,10 +1,11 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b1ebrknvwy4s0"]
 
 [ext_resource type="Script" uid="uid://0bi3a5yyq2m2" path="res://UI/Scripts/player_frame.gd" id="1_4rvd4"]
 [ext_resource type="Texture2D" uid="uid://culw87slnotty" path="res://assets/ui/01_HUD/01_KhungNhanVat/HUD_Portrait_Frame.png" id="2_7my5s"]
 [ext_resource type="Texture2D" uid="uid://dn2glcwh1xp88" path="res://assets/ui/03_Icons/PNG_72px/Icon_ChanDung.png" id="3_p4p1y"]
 [ext_resource type="Texture2D" uid="uid://bh1s28ifxls4l" path="res://assets/ui/01_HUD/01_KhungNhanVat/HUD_Level_Badge.png" id="4_lpqic"]
 [ext_resource type="Script" uid="uid://dmuk0n1453hw4" path="res://UI/Scripts/twf_bar.gd" id="5_c44ch"]
+[ext_resource type="Texture2D" uid="uid://be5cvc5hx36wi" path="res://assets/ui/02_Quest/02_DanhSach/Quest_ListItem_Selected.png" id="5_no635"]
 [ext_resource type="Texture2D" uid="uid://op2uwxmut603" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_HP_Frame.png" id="6_ile0k"]
 [ext_resource type="Texture2D" uid="uid://c6t0bxerhewm3" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_Lag_Fill.png" id="7_g8jm5"]
 [ext_resource type="Texture2D" uid="uid://d3xhtdb1tnor5" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_HP_Fill.png" id="8_127fb"]
@@ -18,6 +19,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 408.0
 offset_bottom = 90.0
+scale = Vector2(1.2029918, 1.1965241)
 mouse_filter = 2
 script = ExtResource("1_4rvd4")
 
@@ -58,8 +60,10 @@ texture = ExtResource("4_lpqic")
 
 [node name="Label" type="Label" parent="Portrait/LevelBadge" unique_id=547818153]
 layout_mode = 0
-offset_right = 52.0
-offset_bottom = 23.0
+offset_left = 0.13765189
+offset_top = -1.8111748
+offset_right = 52.137653
+offset_bottom = 21.188826
 theme_type_variation = &"ValueLabel"
 theme_override_font_sizes/font_size = 11
 text = "Cấp 4"
@@ -68,10 +72,20 @@ vertical_alignment = 1
 
 [node name="Bars" type="Control" parent="." unique_id=38220412]
 anchors_preset = 0
-offset_left = 90.0
-offset_right = 384.0
-offset_bottom = 90.0
+offset_left = 89.77617
+offset_top = 11.700559
+offset_right = 383.77618
+offset_bottom = 101.70056
 mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="Bars" unique_id=1632362482]
+layout_mode = 0
+offset_left = -8.536437
+offset_top = -2.5072622
+offset_right = 342.46356
+offset_bottom = 53.492737
+scale = Vector2(0.935, 1.232)
+texture = ExtResource("5_no635")
 
 [node name="HP" type="Control" parent="Bars" unique_id=1121726482]
 anchors_preset = 0

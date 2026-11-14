@@ -14,7 +14,7 @@
 [ext_resource type="MeshLibrary" uid="uid://7k15rlvgmuvx" path="res://assets/meshes/village_floor_library.meshlib" id="village_lib"]
 [ext_resource type="MeshLibrary" uid="uid://tlm5aeoib5r0" path="res://assets/meshes/drought_world.meshlib" id="world_lib"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ofqvb"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f8gpv"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_ofqvb")
@@ -52,7 +52,7 @@ size = Vector3(120, 50, 71.782036)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 349.3333, 1, 157.6667)
 
 [node name="Sprite3D" parent="Player" index="0" unique_id=604982565]
-material_override = SubResource("ShaderMaterial_ofqvb")
+material_override = SubResource("ShaderMaterial_f8gpv")
 
 [node name="CameraRig" parent="." unique_id=613861027 node_paths=PackedStringArray("target") instance=ExtResource("camera_rig")]
 target = NodePath("../Player")
