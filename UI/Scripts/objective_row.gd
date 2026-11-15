@@ -1,8 +1,8 @@
 extends VBoxContainer
 const ICON := {
-	"todo": preload("res://UI/02_Quest/03_ChiTiet/Quest_Obj_Todo.png"),
-	"done": preload("res://UI/02_Quest/03_ChiTiet/Quest_Obj_Done.png"),
-	"fail": preload("res://UI/02_Quest/03_ChiTiet/Quest_Obj_Failed.png"),
+	"todo": preload("res://assets/ui/02_Quest/03_ChiTiet/Quest_Obj_Todo.png"),
+	"done": preload("res://assets/ui/02_Quest/03_ChiTiet/Quest_Obj_Done.png"),
+	"fail": preload("res://assets/ui/02_Quest/03_ChiTiet/Quest_Obj_Failed.png"),
 }
 @onready var icon: TextureRect = $Row/Icon
 @onready var text_label: Label = $Row/Text
