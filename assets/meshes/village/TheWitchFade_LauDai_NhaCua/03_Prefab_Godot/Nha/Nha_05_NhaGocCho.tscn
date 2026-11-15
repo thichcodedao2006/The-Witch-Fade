@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=3]
 
 [ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Wall_Plaster_Door_Round.gltf" id="1_r"]
-[ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Door_1_Round.glb" id="2_r"]
+[ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Door_1_Round.gltf" id="2_r"]
 [ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Wall_Plaster_Window_Wide_Round.gltf" id="3_r"]
 [ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Window_Wide_Round1.gltf" id="4_r"]
 [ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/WindowShutters_Wide_Round_Open.gltf" id="5_r"]

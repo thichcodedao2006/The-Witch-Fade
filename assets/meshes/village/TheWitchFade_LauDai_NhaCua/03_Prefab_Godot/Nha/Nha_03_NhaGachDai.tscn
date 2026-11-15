@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Wall_UnevenBrick_Straight.gltf" id="1_r"]
 [ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Wall_UnevenBrick_Door_Round.gltf" id="2_r"]
-[ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Door_1_Round.glb" id="3_r"]
+[ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Door_1_Round.gltf" id="3_r"]
 [ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Wall_UnevenBrick_Window_Wide_Round.gltf" id="4_r"]
 [ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Window_Wide_Round1.gltf" id="5_r"]
 [ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Corner_Exterior_Brick.gltf" id="6_r"]
