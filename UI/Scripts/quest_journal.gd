@@ -14,9 +14,9 @@ signal open_documents(quest_id: String)
 signal tab_changed(tab_name: String)
 signal closed
 
-const ITEM := preload("res://UI/05_Godot/Scenes/Quest/QuestListItem.tscn")
-const OBJ := preload("res://UI/05_Godot/Scenes/Quest/ObjectiveRow.tscn")
-const CHIP := preload("res://UI/05_Godot/Scenes/Quest/RewardChip.tscn")
+const ITEM := preload("res://assets/ui/05_Godot/Scenes/Quest/QuestListItem.tscn")
+const OBJ := preload("res://assets/ui/05_Godot/Scenes/Quest/ObjectiveRow.tscn")
+const CHIP := preload("res://assets/ui/05_Godot/Scenes/Quest/RewardChip.tscn")
 const TYPE_TEXT := {"main": "Chính", "side": "Phụ"}
 
 @onready var tabs: HBoxContainer = $TabBar/Tabs

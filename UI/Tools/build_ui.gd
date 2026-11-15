@@ -1,8 +1,8 @@
-## Chạy lại: godot --headless --path <thư mục project> --script res://UI/05_Godot/Tools/build_ui.gd
+## Chạy lại: godot --headless --path <thư mục project> --script res://assets/ui/05_Godot/Tools/build_ui.gd
 extends SceneTree
 ## Dựng toàn bộ scene UI cho khung 1080×920. Mọi số đo thiết kế gốc (1920×1080) đi qua k() = ×0.6
-const A := "res://UI/"
-const G := "res://UI/05_Godot/"
+const A := "res://assets/ui/"
+const G := "res://assets/ui/05_Godot/"
 const K := 0.6
 const M := 22.0   # lề màn hình
 var theme: Theme

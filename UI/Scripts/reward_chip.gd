@@ -1,9 +1,9 @@
 extends PanelContainer
 const TEX := {
-	"xp": preload("res://UI/02_Quest/03_ChiTiet/Quest_Chip_XP.png"),
-	"gold": preload("res://UI/02_Quest/03_ChiTiet/Quest_Chip_Gold.png"),
-	"pact": preload("res://UI/02_Quest/03_ChiTiet/Quest_Chip_Pact.png"),
-	"item": preload("res://UI/02_Quest/03_ChiTiet/Quest_Chip_Item.png"),
+	"xp": preload("res://assets/ui/02_Quest/03_ChiTiet/Quest_Chip_XP.png"),
+	"gold": preload("res://assets/ui/02_Quest/03_ChiTiet/Quest_Chip_Gold.png"),
+	"pact": preload("res://assets/ui/02_Quest/03_ChiTiet/Quest_Chip_Pact.png"),
+	"item": preload("res://assets/ui/02_Quest/03_ChiTiet/Quest_Chip_Item.png"),
 }
 const COLOR := {"xp": "#E3C25C", "gold": "#EBC27A", "pact": "#F0A6BF", "item": "#E4D6A9"}
 @onready var label: Label = $Label
