@@ -1,0 +1,86 @@
+{
+"Co_01": [
+0,
+0
+],
+"Co_02_Hoa": [
+1,
+0
+],
+"Co_03_CoBaLa": [
+2,
+0
+],
+"Co_04_Toi": [
+3,
+0
+],
+"Co_05_ToiHoa": [
+4,
+0
+],
+"Dat_01": [
+5,
+0
+],
+"Dat_02_SoiDa": [
+6,
+0
+],
+"Dat_03_LuongCay": [
+7,
+0
+],
+"DuongDa_01_CuoiSang": [
+0,
+1
+],
+"DuongGach_01": [
+1,
+1
+],
+"DuongGach_02_Mon": [
+2,
+1
+],
+"DuongDa_02_CuoiXam": [
+3,
+1
+],
+"DaPhien_01": [
+4,
+1
+],
+"Cat_01": [
+5,
+1
+],
+"Cat_02_GonSong": [
+6,
+1
+],
+"Cat_03_SoiDa": [
+7,
+1
+],
+"Cat_04_NutKho": [
+0,
+2
+],
+"Cat_05_Toi": [
+1,
+2
+],
+"Vach_TrenCo": [
+2,
+2
+],
+"Vach_Duoi": [
+3,
+2
+],
+"Vach_DaCat": [
+4,
+2
+]
+}

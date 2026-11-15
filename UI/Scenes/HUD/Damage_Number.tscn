@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bjne1fdq6o2pg"]
+
+[ext_resource type="FontFile" uid="uid://cuwopoqltxfg3" path="res://assets/ui/04_Fonts/AlegreyaSans-Bold.ttf" id="1_wgg02"]
+[ext_resource type="Script" uid="uid://dfvsqewsohubf" path="res://UI/Scripts/damage_number.gd" id="2_gcqpf"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_mk713"]
+font = ExtResource("1_wgg02")
+font_size = 22
+font_color = Color(0.9490196, 0.9019608, 0.78431374, 1)
+outline_size = 5
+outline_color = Color(0.043137256, 0.03529412, 0.02745098, 1)
+
+[node name="DamageNumber" type="Label" unique_id=190139087]
+text = "−48"
+label_settings = SubResource("LabelSettings_mk713")
+script = ExtResource("2_gcqpf")

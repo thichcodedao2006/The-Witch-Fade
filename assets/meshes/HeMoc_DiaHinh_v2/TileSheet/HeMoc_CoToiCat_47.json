@@ -1,0 +1,190 @@
+{
+"CoToiCat_O": [
+0,
+0
+],
+"CoToiCat_O_LNW": [
+1,
+0
+],
+"CoToiCat_O_LNE": [
+2,
+0
+],
+"CoToiCat_O_LNW-NE": [
+3,
+0
+],
+"CoToiCat_O_LSE": [
+4,
+0
+],
+"CoToiCat_O_LNW-SE": [
+5,
+0
+],
+"CoToiCat_O_LNE-SE": [
+6,
+0
+],
+"CoToiCat_O_LNW-NE-SE": [
+7,
+0
+],
+"CoToiCat_O_LSW": [
+0,
+1
+],
+"CoToiCat_O_LNW-SW": [
+1,
+1
+],
+"CoToiCat_O_LNE-SW": [
+2,
+1
+],
+"CoToiCat_O_LNW-NE-SW": [
+3,
+1
+],
+"CoToiCat_O_LSE-SW": [
+4,
+1
+],
+"CoToiCat_O_LNW-SE-SW": [
+5,
+1
+],
+"CoToiCat_O_LNE-SE-SW": [
+6,
+1
+],
+"CoToiCat_O_LNW-NE-SE-SW": [
+7,
+1
+],
+"CoToiCat_N": [
+0,
+2
+],
+"CoToiCat_N_LSE": [
+1,
+2
+],
+"CoToiCat_N_LSW": [
+2,
+2
+],
+"CoToiCat_N_LSE-SW": [
+3,
+2
+],
+"CoToiCat_E": [
+4,
+2
+],
+"CoToiCat_E_LNW": [
+5,
+2
+],
+"CoToiCat_E_LSW": [
+6,
+2
+],
+"CoToiCat_E_LNW-SW": [
+7,
+2
+],
+"CoToiCat_NE": [
+0,
+3
+],
+"CoToiCat_NE_LSW": [
+1,
+3
+],
+"CoToiCat_S": [
+2,
+3
+],
+"CoToiCat_S_LNW": [
+3,
+3
+],
+"CoToiCat_S_LNE": [
+4,
+3
+],
+"CoToiCat_S_LNW-NE": [
+5,
+3
+],
+"CoToiCat_NS": [
+6,
+3
+],
+"CoToiCat_ES": [
+7,
+3
+],
+"CoToiCat_ES_LNW": [
+0,
+4
+],
+"CoToiCat_NES": [
+1,
+4
+],
+"CoToiCat_W": [
+2,
+4
+],
+"CoToiCat_W_LNE": [
+3,
+4
+],
+"CoToiCat_W_LSE": [
+4,
+4
+],
+"CoToiCat_W_LNE-SE": [
+5,
+4
+],
+"CoToiCat_NW": [
+6,
+4
+],
+"CoToiCat_NW_LSE": [
+7,
+4
+],
+"CoToiCat_EW": [
+0,
+5
+],
+"CoToiCat_NEW": [
+1,
+5
+],
+"CoToiCat_SW": [
+2,
+5
+],
+"CoToiCat_SW_LNE": [
+3,
+5
+],
+"CoToiCat_NSW": [
+4,
+5
+],
+"CoToiCat_ESW": [
+5,
+5
+],
+"CoToiCat_NESW": [
+6,
+5
+]
+}

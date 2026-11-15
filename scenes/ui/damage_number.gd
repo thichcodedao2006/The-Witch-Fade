@@ -1,4 +1,4 @@
-# res://ui/damage_numbers/damage_number.gd
+# res://assets/ui/damage_numbers/damage_number.gd
 extends Label3D
 
 signal finished(number: Label3D)

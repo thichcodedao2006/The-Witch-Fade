@@ -1,4 +1,4 @@
-# res://ui/hud/hud.gd
+# res://assets/ui/hud/hud.gd
 extends CanvasLayer
 
 ## HUD trong lúc chơi. Tìm Player rồi giao component tương ứng cho từng thành phần.
