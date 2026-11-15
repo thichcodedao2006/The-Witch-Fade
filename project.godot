@@ -31,6 +31,9 @@ SkillDB="*uid://cbvojoaqmbly0"
 ScreenFX="*uid://dahybmisjh42i"
 Dialogic="*uid://ds2q0uclmolvu"
 DialogManager="*uid://bt60q45kx0lun"
+ItemDB="*uid://dxkg5tbyml0u8"
+QuestDB="*uid://dda5lx0jouuks"
+QuestManager="*uid://5k3g1i3fxbu3"
 
 [dialogic]
 

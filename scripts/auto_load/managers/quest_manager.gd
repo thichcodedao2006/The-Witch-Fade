@@ -1,0 +1,167 @@
+extends Node
+
+## Điều phối nhiệm vụ. KHÔNG giữ trạng thái: mọi thứ nằm trong WorldState,
+## tiến độ luôn được hỏi lại từ WorldState / ItemInventory.
+##
+## Hệ quả: SaveManager lưu quest miễn phí (đã lưu WorldState.to_dict()),
+## và load save không cần đồng bộ cache nào cả.
+##
+## Quy ước cờ:
+##   quest.<id>.active        bool  đang nhận
+##   quest.<id>.ready         bool  đủ mục tiêu, chờ NPC trả nhiệm vụ
+##   quest.<id>.done          bool  đã trả nhiệm vụ
+##   quest.<id>.obj.<n>       bool/int  cờ riêng của mục tiêu
+##   quest.<id>.obj.<n>.base  int   mốc counter lúc nhận (KillObjective)
+##   kill.<enemy_id>          int   counter toàn cục, tăng cả khi chưa nhận quest
+
+const F_ACTIVE := "quest.%s.active"
+const F_READY := "quest.%s.ready"
+const F_DONE := "quest.%s.done"
+const F_KILL := "kill.%s"
+
+## Chặn đệ quy: mọi thay đổi cờ bên trong vòng duyệt sẽ bật _dirty
+## thay vì gọi lại _refresh() lồng nhau.
+var _refreshing := false
+var _dirty := false
+## Các quest đang trong quá trình nhận — chặn _refresh() gọi lồng vào start().
+var _starting: Array[StringName] = []
+
+func _ready() -> void:
+	EventBus.entity_died.connect(_on_entity_died)
+	EventBus.flag_changed.connect(_refresh.unbind(2))
+	EventBus.item_changed.connect(_refresh.unbind(4))
+	# Sau khi load save hoặc đổi map: WorldState.from_dict không phát signal,
+	# nên quét lại một lần để bắt các quest auto_start.
+	EventBus.area_change_finished.connect(_refresh.unbind(1))
+
+# =================== Tra cứu ===================
+
+func inventory() -> ItemInventory:
+	return ItemInventory.of_player(get_tree())
+
+func kill_counter(enemy_id: StringName) -> String:
+	return F_KILL % enemy_id
+
+func is_active(id: StringName) -> bool:
+	return WorldState.is_set(F_ACTIVE % id)
+
+func is_done(id: StringName) -> bool:
+	return WorldState.is_set(F_DONE % id)
+
+## Đủ mục tiêu, đang chờ người chơi quay về báo cáo.
+func is_ready(id: StringName) -> bool:
+	return WorldState.is_set(F_READY % id)
+
+func can_start(quest: QuestData) -> bool:
+	return quest != null and not is_active(quest.id) \
+		and not is_done(quest.id) and quest.is_available()
+
+func get_active() -> Array[QuestData]:
+	return QuestDB.get_all().filter(func(q: QuestData): return is_active(q.id))
+
+## Chỉ số mục tiêu đang làm. -1 = đã xong hết.
+func get_current_index(quest: QuestData) -> int:
+	for i in quest.objectives.size():
+		if not quest.objectives[i].is_complete(quest.id, i):
+			return i
+	return -1
+
+## Các mục tiêu nên vẽ trong nhật ký, theo thứ tự.
+func get_visible_indices(quest: QuestData) -> Array[int]:
+	var out: Array[int] = []
+	var current := get_current_index(quest)
+	for i in quest.objectives.size():
+		var obj: QuestObjective = quest.objectives[i]
+		if obj.hidden_until_reached and current >= 0 and i > current:
+			continue
+		if quest.sequential and current >= 0 and i > current:
+			continue
+		out.append(i)
+	return out
+
+# =================== Điều khiển ===================
+
+func start(id: StringName) -> bool:
+	var quest := QuestDB.get_quest(id)
+	if not can_start(quest):
+		return false
+	_starting.append(id)
+	for i in quest.objectives.size():
+		quest.objectives[i].on_started(quest.id, i)
+	WorldState.set_flag(F_ACTIVE % id, true)
+	_starting.erase(id)
+	EventBus.quest_started.emit(quest)
+	_evaluate(quest)        # có thể xong sẵn: nguyên liệu nhặt từ trước
+	return true
+
+func complete(id: StringName) -> bool:
+	var quest := QuestDB.get_quest(id)
+	if quest == null or not is_active(id) or get_current_index(quest) != -1:
+		return false
+
+	# Đặt cờ TRƯỚC: mọi _refresh() sinh ra bên dưới sẽ bỏ qua quest này.
+	WorldState.set_flag(F_ACTIVE % id, false)
+	WorldState.set_flag(F_READY % id, false)
+	WorldState.set_flag(F_DONE % id, true)
+
+	for i in quest.objectives.size():
+		quest.objectives[i].on_turned_in(quest.id, i)
+
+	var inv := inventory()
+	if inv:
+		if quest.reward_gold != 0:
+			inv.add_gold(quest.reward_gold)
+		for item_id in quest.reward_items:
+			inv.add(item_id, quest.reward_items[item_id])
+	for f in quest.reward_flags:
+		WorldState.set_flag(f, true)
+
+	EventBus.quest_completed.emit(quest)
+	return true
+
+func set_objective_flag(id: StringName, index: int, value: Variant = true) -> void:
+	var quest := QuestDB.get_quest(id)
+	if quest == null or index >= quest.objectives.size():
+		push_warning("QuestManager: không có mục tiêu %s[%d]" % [id, index])
+		return
+	WorldState.set_flag(quest.objectives[index].get_own_flag(id, index), value)
+
+# =================== Vòng duyệt ===================
+
+func _evaluate(quest: QuestData) -> void:
+	if not is_active(quest.id):
+		return
+	var finished := get_current_index(quest) == -1
+	if finished and quest.auto_complete:
+		complete(quest.id)
+	elif finished or WorldState.is_set(F_READY % quest.id):
+		WorldState.set_flag(F_READY % quest.id, finished)
+	EventBus.quest_progress_changed.emit(quest)
+
+## Quét lại toàn bộ quest. Rẻ: ~12 quest × vài mục tiêu = vài chục phép so sánh.
+## Đổi lại, KHÔNG có đường nào để quên cập nhật tiến độ.
+func _refresh() -> void:
+	if _refreshing:
+		_dirty = true          # thay đổi sinh ra bên trong vòng duyệt
+		return
+	_refreshing = true
+	_dirty = true
+	var guard := 0
+	while _dirty and guard < 8:  # quest này xong mở quest kia, lặp tới khi ổn định
+		_dirty = false
+		guard += 1
+		for quest in QuestDB.get_all():
+			if is_done(quest.id):
+				continue
+			if is_active(quest.id):
+				_evaluate(quest)
+			elif quest.auto_start and can_start(quest):
+				start(quest.id)
+	_refreshing = false
+
+func _on_entity_died(entity: Node, _killer: Node) -> void:
+	var enemy := entity as EnemyCharacter
+	if enemy == null or enemy.data == null or enemy.data.id == &"":
+		return
+	WorldState.add_counter(kill_counter(enemy.data.id))
+	# add_counter → set_flag → flag_changed → _refresh(). Không gọi tay.

@@ -76,7 +76,7 @@ func _finish() -> void:
 	if _sprite:
 		_sprite.visible = false
 	finished.emit()
-	EventBus.entity_died.emit(obj)
+	EventBus.entity_died.emit(obj, null)
 
 ## Độ dài animation đang chạy (giây). Không có AnimationPlayer thì coi như 0.
 func _animation_length(p: Node) -> float:

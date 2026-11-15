@@ -21,3 +21,12 @@ signal area_change_finished(area_path: String)
 # --- Interaction ---
 signal interact_prompt_shown(anchor: Node3D, text: String)
 signal interact_prompt_hidden
+
+# --- Inventory ---
+signal item_changed(inventory: Node, item_id: StringName, total: int, delta: int)
+signal gold_changed(inventory: Node, total: int, delta: int)
+
+# --- Quest ---
+signal quest_started(quest: QuestData)
+signal quest_progress_changed(quest: QuestData)
+signal quest_completed(quest: QuestData)

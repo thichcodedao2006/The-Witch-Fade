@@ -23,6 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://cc2mtjhwoew2p" path="res://scenes/skills/player/moc/skills/root_bind_skill.tscn" id="21_ioxgp"]
 [ext_resource type="PackedScene" uid="uid://6fm653emr583" path="res://scenes/skills/player/moc/skills/spike_trap_skill.tscn" id="22_cnsyf"]
 [ext_resource type="PackedScene" uid="uid://b2hqsaunks1gx" path="res://scenes/skills/player/moc/skills/jungle_skill.tscn" id="23_007i1"]
+[ext_resource type="Script" uid="uid://nn8vndcwpet0" path="res://scripts/inventory/item_inventory.gd" id="24_6cv16"]
 [ext_resource type="Script" uid="uid://ck3aodwlw50qf" path="res://scripts/camera/player/see_through_point.gd" id="25_6cv16"]
 [ext_resource type="Script" uid="uid://cx5axqwydxt15" path="res://scripts/shaders/hit_flash.gd" id="25_007i1"]
 
@@ -1393,6 +1394,9 @@ default_loadout = Array[PackedScene]([ExtResource("20_yj68g"), ExtResource("21_i
 
 [node name="SkillInventory" type="Node" parent="." unique_id=69961387]
 script = ExtResource("19_lgqa7")
+
+[node name="ItemInventory" type="Node" parent="." unique_id=788117328]
+script = ExtResource("24_6cv16")
 
 [node name="HitFlash" type="Node" parent="." unique_id=1373544323 node_paths=PackedStringArray("sprite")]
 script = ExtResource("25_007i1")
