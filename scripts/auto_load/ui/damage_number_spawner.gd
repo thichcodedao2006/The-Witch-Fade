@@ -1,4 +1,4 @@
-# res://ui/damage_numbers/damage_number_spawner.gd  → Autoload tên "DamageNumbers"
+# res://assets/ui/damage_numbers/damage_number_spawner.gd  → Autoload tên "DamageNumbers"
 extends Node
 
 const SCENE: PackedScene = preload("res://scenes/ui/damage_number.tscn")

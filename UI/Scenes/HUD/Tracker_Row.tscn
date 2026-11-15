@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://3rj3mgfkrlfv"]
+
+[ext_resource type="Script" uid="uid://bxkuy7b6cd1se" path="res://UI/Scripts/tracker_row.gd" id="1_xmuf3"]
+[ext_resource type="Texture2D" uid="uid://51qr3u3che6" path="res://assets/ui/02_Quest/05_TheoDoiHUD/Quest_Tracker_Highlight.png" id="2_pfiqd"]
+[ext_resource type="Texture2D" uid="uid://im5d1e8h1iqi" path="res://assets/ui/02_Quest/05_TheoDoiHUD/Quest_Tracker_Bullet.png" id="3_0rwmf"]
+[ext_resource type="Texture2D" uid="uid://cd1w5qcrx12ar" path="res://assets/ui/02_Quest/03_ChiTiet/Quest_Tag_DaGhiNhanTruoc.png" id="4_8buii"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d6ywd"]
+content_margin_left = 7.0
+content_margin_top = 1.0
+content_margin_right = 7.0
+content_margin_bottom = 1.0
+texture = ExtResource("4_8buii")
+texture_margin_left = 8.5
+texture_margin_top = 8.5
+texture_margin_right = 8.5
+texture_margin_bottom = 8.5
+
+[node name="TrackerRow" type="Control" unique_id=1711314847]
+custom_minimum_size = Vector2(241, 21.5)
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_xmuf3")
+
+[node name="Highlight" type="NinePatchRect" parent="." unique_id=1337971090]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.5
+offset_right = 3.5
+texture = ExtResource("2_pfiqd")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Row" type="HBoxContainer" parent="." unique_id=99225732]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Bullet" type="TextureRect" parent="Row" unique_id=687868623]
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_0rwmf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="Row" unique_id=1189509893]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Mục tiêu"
+vertical_alignment = 1
+
+[node name="Tag" type="PanelContainer" parent="Row" unique_id=862409376]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_d6ywd")
+
+[node name="Label" type="Label" parent="Row/Tag" unique_id=283752112]
+layout_mode = 2
+theme_type_variation = &"ValueLabel"
+theme_override_colors/font_color = Color(0.6627451, 0.83137256, 0.41568628, 1)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 12
+text = "Đã ghi nhận trước"
+vertical_alignment = 1
+
+[node name="Progress" type="Label" parent="Row" unique_id=1123551771]
+layout_mode = 2
+theme_type_variation = &"ValueLabel"
+vertical_alignment = 1

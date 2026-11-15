@@ -1,4 +1,4 @@
-# res://ui/hud/interact_prompt.gd
+# res://assets/ui/hud/interact_prompt.gd
 class_name InteractPrompt
 extends PanelContainer
 

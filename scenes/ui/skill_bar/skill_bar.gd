@@ -1,4 +1,4 @@
-# res://ui/hud/skill_bar/skill_bar.gd
+# res://assets/ui/hud/skill_bar/skill_bar.gd
 class_name SkillBar
 extends Control
 

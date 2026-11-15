@@ -39,13 +39,17 @@ func control_moving() -> bool:
 	return false
 
 ## Control dash
-## Can only dash when cooldown <= 0
+## Can only dash when cooldown <= 0 and đủ thể lực
 func control_dash() -> bool:
 	if not obj.controls_enabled:
 		obj.velocity.x = 0.0
 		obj.velocity.z = 0.0
 		return false
-	if Input.is_action_just_pressed("dash") and obj.dash.can_dash() and not obj.is_movement_locked():
+	if not Input.is_action_just_pressed("dash") or obj.is_movement_locked():
+		return false
+	if obj.dash.can_dash():
 		change_state(fsm.states.dash)
 		return true
+	if not obj.dash.has_stamina():
+		obj.dash.notify_denied()
 	return false
