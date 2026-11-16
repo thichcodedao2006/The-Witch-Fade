@@ -18,7 +18,7 @@ const OBJECT_SCENE_OUTPUT := "res://assets/meshes/object_library.tscn"
 const OBJECT_MESHLIB_OUTPUT := "res://assets/meshes/object_library.meshlib"
 
 # Đầu ra cho vật thể KHÔNG collision (Cỏ, Hoa, Nấm, Sỏi) -> Dùng cho GridMap "Foliage/Decors"
-const BUILD_FOLIAGE := true
+const BUILD_FOLIAGE := false
 const FOLIAGE_SCENE_OUTPUT := "res://assets/meshes/foliage_library.tscn"
 const FOLIAGE_MESHLIB_OUTPUT := "res://assets/meshes/foliage_library.meshlib"
 
@@ -30,12 +30,20 @@ const SEE_THROUGH_SHADER_PATH := "res://assets/shaders/world/see_through_env.gds
 const SHELF_SPACING := 4.0
 const SHELF_COLUMNS := 6
 
+# Scale dành cho các khối núi đá tạo từ Rock_Medium
+const MOUNTAIN_SCALE := 5.0
+const MOUNTAIN_LARGE_SCALE := 10.0
+
 ## Vật liệu gốc -> ShaderMaterial khoét lỗ (dùng lại cho các mesh có chung vật liệu).
-var _see_through_cache: Dictionary = {}
-var _see_through_shader: Shader
+static var _see_through_cache: Dictionary = {}
+static var _see_through_shader: Shader
 
 
 func _run() -> void:
+	run_build()
+
+
+static func run_build() -> void:
 	print("=== BẮT ĐẦU IMPORT NATURE PACK ===")
 	_see_through_cache.clear()
 	if USE_SEE_THROUGH:
@@ -78,7 +86,7 @@ func _run() -> void:
 
 
 ## Phân loại: Các vật thể cản đường (Cây, Đá lớn) cần có collision
-func _is_collision_object(item_name: String) -> bool:
+static func _is_collision_object(item_name: String) -> bool:
 	for prefix in ["CommonTree_", "DeadTree_", "Pine_", "TwistedTree_", "Rock_Medium_"]:
 		if item_name.begins_with(prefix):
 			return true
@@ -86,7 +94,7 @@ func _is_collision_object(item_name: String) -> bool:
 
 
 ## Xây dựng Scene (.tscn) và xuất trực tiếp ra MeshLibrary (.meshlib)
-func _build_library(root_name: String, file_list: Array[String], scene_path: String,
+static func _build_library(root_name: String, file_list: Array[String], scene_path: String,
 		meshlib_path: String, with_collision: bool) -> void:
 	print("\n--- Đang xử lý %s (%d files) ---" % [root_name, file_list.size()])
 	var root := Node3D.new()
@@ -111,6 +119,34 @@ func _build_library(root_name: String, file_list: Array[String], scene_path: Str
 		_add_item_to_library(root, mesh_lib, item_name, mesh, index, with_collision)
 		index += 1
 
+	# Thêm các khối núi đá (5x và 10x) từ Rock_Medium vào cuối ObjectLibrary
+	if root_name == "ObjectLibrary":
+		# 1. Núi đá vừa (scale 5x)
+		var rocks_5x := [
+			{"name": "Rock_Mountain_1", "file": "Rock_Medium_1.gltf"},
+			{"name": "Rock_Mountain_2", "file": "Rock_Medium_2.gltf"},
+			{"name": "Rock_Mountain_3", "file": "Rock_Medium_3.gltf"}
+		]
+		for m_info in rocks_5x:
+			var base_mesh := _load_mesh(SOURCE_DIR + "/" + m_info["file"])
+			if base_mesh:
+				var mountain_mesh := _scale_mesh(base_mesh, MOUNTAIN_SCALE)
+				_add_item_to_library(root, mesh_lib, m_info["name"], mountain_mesh, index, with_collision)
+				index += 1
+
+		# 2. Núi đá lớn (scale 10x)
+		var rocks_10x := [
+			{"name": "Rock_Mountain_Large_1", "file": "Rock_Medium_1.gltf"},
+			{"name": "Rock_Mountain_Large_2", "file": "Rock_Medium_2.gltf"},
+			{"name": "Rock_Mountain_Large_3", "file": "Rock_Medium_3.gltf"}
+		]
+		for m_info in rocks_10x:
+			var base_mesh := _load_mesh(SOURCE_DIR + "/" + m_info["file"])
+			if base_mesh:
+				var mountain_mesh := _scale_mesh(base_mesh, MOUNTAIN_LARGE_SCALE)
+				_add_item_to_library(root, mesh_lib, m_info["name"], mountain_mesh, index, with_collision)
+				index += 1
+
 	# Lưu file .tscn để xem trực quan và chỉnh sửa thủ công nếu cần
 	var packed := PackedScene.new()
 	var err := packed.pack(root)
@@ -131,7 +167,7 @@ func _build_library(root_name: String, file_list: Array[String], scene_path: Str
 	root.free()
 
 
-func _add_item_to_library(root: Node3D, mesh_lib: MeshLibrary, item_name: String,
+static func _add_item_to_library(root: Node3D, mesh_lib: MeshLibrary, item_name: String,
 		mesh: Mesh, index: int, with_collision: bool) -> void:
 	# 0. Vật cản (có collision): thay vật liệu bằng shader khoét lỗ
 	var see_through := with_collision and USE_SEE_THROUGH and _see_through_shader != null
@@ -142,11 +178,17 @@ func _add_item_to_library(root: Node3D, mesh_lib: MeshLibrary, item_name: String
 	var instance := MeshInstance3D.new()
 	instance.name = item_name
 	instance.mesh = mesh
-	instance.position = Vector3(
-		(index % SHELF_COLUMNS) * SHELF_SPACING,
-		0.0,
-		(index / SHELF_COLUMNS) * SHELF_SPACING
-	)
+	var pos_x := (index % SHELF_COLUMNS) * SHELF_SPACING
+	var pos_z := (index / SHELF_COLUMNS) * SHELF_SPACING
+	if item_name.begins_with("Rock_Mountain_Large"):
+		var m_idx := int(item_name.substr(item_name.length() - 1)) - 1
+		pos_x = m_idx * 40.0
+		pos_z = 52.0
+	elif item_name.begins_with("Rock_Mountain"):
+		var m_idx := int(item_name.substr(item_name.length() - 1)) - 1
+		pos_x = m_idx * 20.0
+		pos_z = 24.0
+	instance.position = Vector3(pos_x, 0.0, pos_z)
 	root.add_child(instance)
 	instance.owner = root
 
@@ -185,7 +227,7 @@ func _add_item_to_library(root: Node3D, mesh_lib: MeshLibrary, item_name: String
 ## Tạo hình dạng va chạm thông minh:
 ## - Cây: Dùng Cylinder bao quanh gốc để nhân vật di chuyển mượt mà, không vướng lá/cành
 ## - Đá: Dùng Convex polygon bao sát khối đá
-func _create_shape_for(item_name: String, mesh: Mesh) -> Array:
+static func _create_shape_for(item_name: String, mesh: Mesh) -> Array:
 	if item_name.contains("Tree") or item_name.contains("Pine"):
 		var cylinder := CylinderShape3D.new()
 		cylinder.height = 2.0
@@ -195,16 +237,32 @@ func _create_shape_for(item_name: String, mesh: Mesh) -> Array:
 		var xform := Transform3D(Basis.IDENTITY, Vector3(0.0, 1.0, 0.0))
 		return [cylinder, xform, "Cylinder (bán kính %.2fm, cao %.1fm)" % [cylinder.radius, cylinder.height]]
 
-	elif item_name.begins_with("Rock_Medium"):
+	elif item_name.begins_with("Rock_"):
 		var convex := mesh.create_convex_shape(true, true)
 		return [convex, Transform3D.IDENTITY, "Convex Shape"]
 
 	return [mesh.create_convex_shape(true, true), Transform3D.IDENTITY, "Convex Shape"]
 
 
+## Scale mesh đồng đều theo hệ số factor (phóng to các đỉnh của từng surface)
+static func _scale_mesh(src_mesh: Mesh, factor: float) -> ArrayMesh:
+	var scaled := ArrayMesh.new()
+	for s in range(src_mesh.get_surface_count()):
+		var arrays := src_mesh.surface_get_arrays(s)
+		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		for v in range(verts.size()):
+			verts[v] = verts[v] * factor
+		arrays[Mesh.ARRAY_VERTEX] = verts
+		scaled.add_surface_from_arrays(src_mesh.surface_get_primitive_type(s), arrays)
+		var mat := src_mesh.surface_get_material(s)
+		if mat:
+			scaled.surface_set_material(s, mat)
+	return scaled
+
+
 ## Đọc mesh từ file glTF, kèm VẬT LIỆU ĐANG DÙNG của từng phần
 ## (một số file đặt vật liệu trên MeshInstance thay vì trên mesh).
-func _load_mesh(path: String) -> Mesh:
+static func _load_mesh(path: String) -> Mesh:
 	var scene: PackedScene = load(path)
 	if scene == null:
 		return null
@@ -221,7 +279,7 @@ func _load_mesh(path: String) -> Mesh:
 	return mesh
 
 
-func _find_mesh(node: Node) -> MeshInstance3D:
+static func _find_mesh(node: Node) -> MeshInstance3D:
 	if node is MeshInstance3D:
 		return node
 	for child in node.get_children():
@@ -234,14 +292,15 @@ func _find_mesh(node: Node) -> MeshInstance3D:
 # =================== Shader khoét lỗ ===================
 
 ## Bản sao của mesh với mọi vật liệu được thay bằng shader khoét lỗ.
-func _make_see_through(mesh: Mesh) -> Mesh:
+static func _make_see_through(mesh: Mesh) -> Mesh:
 	var m := mesh.duplicate() as Mesh
 	for i in m.get_surface_count():
 		m.surface_set_material(i, _see_through_material(m.surface_get_material(i)))
 	return m
 
+
 ## ShaderMaterial khoét lỗ giữ màu / texture / màu đỉnh / ngưỡng cắt của vật liệu gốc.
-func _see_through_material(src: Material) -> ShaderMaterial:
+static func _see_through_material(src: Material) -> ShaderMaterial:
 	if _see_through_cache.has(src):
 		return _see_through_cache[src]
 	var sm := ShaderMaterial.new()
