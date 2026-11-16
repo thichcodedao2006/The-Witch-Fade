@@ -1,0 +1,110 @@
+class_name HudBinder
+extends Node
+
+## Cầu nối DUY NHẤT giữa gameplay và HUD.
+## UI/ không biết gameplay tồn tại; scripts/ không biết HUD tồn tại.
+## Muốn thay bộ UI khác thì chỉ sửa file này.
+
+@export var hud: TWFHud
+
+var _player: PlayerCharacter
+var _inventory: ItemInventory
+
+func _ready() -> void:
+	if hud == null:
+		hud = get_parent() as TWFHud
+	if hud == null:
+		push_error("HudBinder: phải là con của HUD, hoặc gán hud trong Inspector")
+		set_process(false)
+		return
+
+	# --- Thứ HUD không giữ được tham chiếu: nghe EventBus ---
+	EventBus.damage_dealt.connect(_on_damage_dealt)
+	EventBus.interact_prompt_shown.connect(_on_prompt_shown)
+	EventBus.interact_prompt_hidden.connect(_on_prompt_hidden)
+	EventBus.gold_changed.connect(_on_gold_changed)
+	EventBus.item_changed.connect(_on_item_changed)
+	EventBus.quest_started.connect(_on_quest_started)
+	EventBus.quest_completed.connect(_on_quest_completed)
+	EventBus.quest_progress_changed.connect(_on_quest_progress)
+
+	await get_tree().process_frame            # chờ Player và các component _ready xong
+	bind_player(get_tree().get_first_node_in_group(Constants.Groups.PLAYER) as PlayerCharacter)
+
+# =================== Thuộc về Player: nối trực tiếp ===================
+
+func bind_player(p: PlayerCharacter) -> void:
+	if p == null:
+		return
+	_player = p
+	_inventory = p.get_node_or_null("ItemInventory") as ItemInventory
+
+	if p.health:
+		p.health.health_changed.connect(hud.set_hp)
+		hud.set_hp(p.health.current, p.health.max_health)     # vẽ ngay, đừng đợi lần đổi đầu
+	if p.mana:
+		p.mana.mana_changed.connect(hud.set_mana)
+		hud.set_mana(p.mana.current, p.mana.max_mana)
+	if p.dash:
+		hud.bind_dash(p.dash)
+	if p.skill_caster:
+		hud.bind_skills(p.skill_caster)
+	#if _inventory:
+		#hud.set_gold(_inventory.gold)
+
+func _process(_delta: float) -> void:
+	if _player and is_instance_valid(_player):
+		hud.minimap.set_player_position(
+			Vector2(_player.global_position.x, _player.global_position.z))
+
+# =================== Nghe EventBus ===================
+
+func _on_damage_dealt(target: Node, result: DamageResult) -> void:
+	var node := target as Node3D
+	if node == null:
+		return
+	var kind := "thuong"
+	match result.relation:
+		ElementChart.Relation.COUNTERS:  kind = "khac_che"
+		ElementChart.Relation.COUNTERED: kind = "bi_tru"
+	hud.spawn_damage(node.global_position + Vector3.UP, int(roundi(result.amount)), kind)
+
+func _on_prompt_shown(anchor: Node3D, text: String) -> void:
+	hud.prompt.show_for(anchor, text, "")
+
+func _on_prompt_hidden() -> void:
+	hud.prompt.hide()
+
+## Chủ thể trong signal cho phép lọc đúng túi đồ của Player —
+## rương hay cửa hàng dùng chung ItemInventory sẽ không làm HUD nhảy số.
+func _on_gold_changed(inventory: Node, total: int, _delta: int) -> void:
+	if inventory == _inventory:
+		hud.set_gold(total)
+
+func _on_item_changed(inventory: Node, item_id: StringName, _total: int, delta: int) -> void:
+	if inventory != _inventory or delta <= 0:
+		return
+	var data := ItemDB.get_item(item_id)
+	if data:
+		hud.toast(data.icon, data.display_name, "+%d" % delta)
+
+func _on_quest_started(quest: QuestData) -> void:
+	hud.show_quest_banner("new", quest.title)
+	_show_tracker(quest)
+
+func _on_quest_completed(quest: QuestData) -> void:
+	hud.show_quest_banner("done", quest.title)
+
+func _on_quest_progress(quest: QuestData) -> void:
+	_show_tracker(quest)
+
+func _show_tracker(quest: QuestData) -> void:
+	var rows: Array = []
+	for i in QuestManager.get_visible_indices(quest):
+		var obj: QuestObjective = quest.objectives[i]
+		var done := obj.is_complete(quest.id, i)
+		var progress := ""
+		if obj.shows_counter():
+			progress = "%d/%d" % [obj.get_progress(quest.id, i), obj.get_required()]
+		rows.append({ "text": obj.description, "progress": progress, "done": done })
+	hud.tracker.set_quest("NHIỆM VỤ", quest.title, rows)

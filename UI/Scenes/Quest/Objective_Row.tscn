@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cswmfx1fgtcxe"]
 
-[ext_resource type="Script" uid="uid://ij0ou44uhxl0" path="res://UI/Scripts/objective_row.gd" id="1_8yyyo"]
+[ext_resource type="Script" uid="uid://ij0ou44uhxl0" path="res://ui/scripts/objective_row.gd" id="1_8yyyo"]
 [ext_resource type="Texture2D" uid="uid://tha81c42yef3" path="res://assets/ui/02_Quest/03_ChiTiet/Quest_Obj_Todo.png" id="2_7vo2t"]
 [ext_resource type="Texture2D" uid="uid://cd1w5qcrx12ar" path="res://assets/ui/02_Quest/03_ChiTiet/Quest_Tag_DaGhiNhanTruoc.png" id="3_s5plm"]
 [ext_resource type="Texture2D" uid="uid://nfuh2y6yn21f" path="res://assets/ui/02_Quest/03_ChiTiet/Quest_Divider.png" id="4_ryc6y"]

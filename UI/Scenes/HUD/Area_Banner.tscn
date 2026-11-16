@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b6gc8ka0kb7sg"]
 
-[ext_resource type="Script" uid="uid://bcbeie8j3fsr5" path="res://UI/Scripts/banner.gd" id="1_lxx3m"]
+[ext_resource type="Script" uid="uid://bcbeie8j3fsr5" path="res://ui/scripts/banner.gd" id="1_lxx3m"]
 [ext_resource type="Texture2D" uid="uid://cqb0vv7kthjg5" path="res://assets/ui/01_HUD/08_ThongBao/HUD_Banner_Area_Ornament.png" id="2_6tmil"]
 
 [node name="AreaBanner" type="Control" unique_id=1846981207]

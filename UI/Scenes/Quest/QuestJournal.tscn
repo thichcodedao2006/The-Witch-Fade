@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://2ok5emn8pnt1"]
 
-[ext_resource type="Theme" uid="uid://cn2xph4q8xklx" path="res://UI/Theme/TWF_Theme.tres" id="1_s3w4c"]
-[ext_resource type="Script" uid="uid://bhfcs1hwtn2uh" path="res://UI/Scripts/quest_journal.gd" id="2_8e7lr"]
+[ext_resource type="Theme" uid="uid://cn2xph4q8xklx" path="res://ui/theme/TWF_Theme.tres" id="1_s3w4c"]
+[ext_resource type="Script" uid="uid://bhfcs1hwtn2uh" path="res://ui/scripts/quest_journal.gd" id="2_8e7lr"]
 [ext_resource type="Texture2D" uid="uid://bkmy5xdcmrsxo" path="res://assets/ui/02_Quest/01_KhungSo/Quest_Book_Background.png" id="3_mvghk"]
 [ext_resource type="Texture2D" uid="uid://bd06ggcudmt63" path="res://assets/ui/02_Quest/01_KhungSo/Quest_TabBar.png" id="4_lftvr"]
 [ext_resource type="Texture2D" uid="uid://mcq1bnalyybl" path="res://assets/ui/02_Quest/01_KhungSo/Quest_Keycap_Small.png" id="5_sa2h0"]

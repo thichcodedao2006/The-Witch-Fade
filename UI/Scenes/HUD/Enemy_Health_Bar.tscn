@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://vvv2i8n83qso"]
 
-[ext_resource type="Script" uid="uid://0fv1cxnj68jf" path="res://UI/Scripts/enemy_health_bar.gd" id="1_cfu7q"]
-[ext_resource type="Script" uid="uid://dmuk0n1453hw4" path="res://UI/Scripts/twf_bar.gd" id="2_3g04c"]
+[ext_resource type="Script" uid="uid://0fv1cxnj68jf" path="res://ui/scripts/enemy_health_bar.gd" id="1_cfu7q"]
+[ext_resource type="Script" uid="uid://dmuk0n1453hw4" path="res://ui/scripts/twf_bar.gd" id="2_3g04c"]
 [ext_resource type="Texture2D" uid="uid://bye8bbmr4g4yg" path="res://assets/ui/01_HUD/07_KeDich/HUD_Enemy_Bar_Frame.png" id="3_ueg03"]
 [ext_resource type="Texture2D" uid="uid://ot0iwwiiwid8" path="res://assets/ui/01_HUD/07_KeDich/HUD_Enemy_Bar_Lag.png" id="4_lyf05"]
 [ext_resource type="Texture2D" uid="uid://dkghnavnjb32e" path="res://assets/ui/01_HUD/07_KeDich/HUD_Enemy_Bar_Fill.png" id="5_gfiwt"]
