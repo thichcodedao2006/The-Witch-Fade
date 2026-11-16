@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://83r3wpl6jkqs"]
 
-[ext_resource type="Script" uid="uid://cnu8104yynjk6" path="res://UI/Scripts/interact_prompt.gd" id="1_k62rn"]
+[ext_resource type="Script" uid="uid://cnu8104yynjk6" path="res://ui/scripts/interact_prompt.gd" id="1_k62rn"]
 [ext_resource type="Texture2D" uid="uid://d1wpu3gdx8vhs" path="res://assets/ui/01_HUD/06_TuongTac/HUD_Prompt_Panel.png" id="2_o3std"]
 [ext_resource type="Texture2D" uid="uid://c8fs74y08th34" path="res://assets/ui/01_HUD/06_TuongTac/HUD_Keycap.png" id="3_q6y7c"]
 

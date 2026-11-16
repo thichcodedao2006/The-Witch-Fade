@@ -1,17 +1,17 @@
 [gd_scene format=3 uid="uid://bc8lelrv32pus"]
 
-[ext_resource type="Texture2D" uid="uid://cay4qvigordpg" path="res://assets/ui/01_HUD/08_ThongBao/HUD_Toast_Panel.png" id="1_k02q2"]
-[ext_resource type="Script" uid="uid://bbl0ppl88xvdv" path="res://UI/Scripts/toast.gd" id="2_t60ep"]
-[ext_resource type="Texture2D" uid="uid://d2irbajfvjk2d" path="res://assets/ui/01_HUD/08_ThongBao/HUD_Toast_Pact_Panel.png" id="3_6cer8"]
-[ext_resource type="Texture2D" uid="uid://djqwf1dwamevl" path="res://assets/ui/01_HUD/08_ThongBao/HUD_Toast_IconFrame.png" id="4_ojrsp"]
-[ext_resource type="Texture2D" uid="uid://cr4s8fekjteph" path="res://assets/ui/03_Icons/PNG_72px/Icon_VatPham.png" id="5_i67i8"]
+[ext_resource type="Texture2D" uid="uid://cay4qvigordpg" path="res://assets/ui/01_HUD/08_ThongBao/HUD_Toast_Panel.png" id="1_a83lb"]
+[ext_resource type="Script" uid="uid://bbl0ppl88xvdv" path="res://ui/scripts/toast.gd" id="2_8qbar"]
+[ext_resource type="Texture2D" uid="uid://d2irbajfvjk2d" path="res://assets/ui/01_HUD/08_ThongBao/HUD_Toast_Pact_Panel.png" id="3_3odyn"]
+[ext_resource type="Texture2D" uid="uid://djqwf1dwamevl" path="res://assets/ui/01_HUD/08_ThongBao/HUD_Toast_IconFrame.png" id="4_0nsk8"]
+[ext_resource type="Texture2D" uid="uid://cr4s8fekjteph" path="res://assets/ui/03_Icons/PNG_72px/Icon_VatPham.png" id="5_hr35g"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8do0s"]
 content_margin_left = 12.5
 content_margin_top = 9.0
 content_margin_right = 12.5
 content_margin_bottom = 9.0
-texture = ExtResource("1_k02q2")
+texture = ExtResource("1_a83lb")
 texture_margin_left = 14.5
 texture_margin_top = 14.5
 texture_margin_right = 14.5
@@ -22,7 +22,7 @@ content_margin_left = 12.5
 content_margin_top = 9.0
 content_margin_right = 12.5
 content_margin_bottom = 9.0
-texture = ExtResource("3_6cer8")
+texture = ExtResource("3_3odyn")
 texture_margin_left = 14.5
 texture_margin_top = 14.5
 texture_margin_right = 14.5
@@ -33,7 +33,7 @@ custom_minimum_size = Vector2(245, 0)
 size_flags_horizontal = 8
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_8do0s")
-script = ExtResource("2_t60ep")
+script = ExtResource("2_8qbar")
 style_normal = SubResource("StyleBoxTexture_8do0s")
 style_pact = SubResource("StyleBoxTexture_s148b")
 
@@ -47,7 +47,7 @@ custom_minimum_size = Vector2(29, 29)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
-texture = ExtResource("4_ojrsp")
+texture = ExtResource("4_0nsk8")
 
 [node name="Icon" type="TextureRect" parent="Row/IconFrame" unique_id=1684127992]
 custom_minimum_size = Vector2(18, 18)
@@ -57,7 +57,7 @@ offset_top = 5.5
 offset_right = 23.5
 offset_bottom = 23.5
 mouse_filter = 2
-texture = ExtResource("5_i67i8")
+texture = ExtResource("5_hr35g")
 expand_mode = 1
 stretch_mode = 5
 

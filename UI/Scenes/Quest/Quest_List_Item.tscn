@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://oexfdmy56v5h"]
 
-[ext_resource type="Script" uid="uid://cswyxreamamk3" path="res://UI/Scripts/quest_list_item.gd" id="1_14cal"]
+[ext_resource type="Script" uid="uid://cswyxreamamk3" path="res://ui/scripts/quest_list_item.gd" id="1_14cal"]
 [ext_resource type="Texture2D" uid="uid://lv5m8havqvet" path="res://assets/ui/02_Quest/02_DanhSach/Quest_ListItem_Warning.png" id="2_ntb8k"]
 [ext_resource type="Texture2D" uid="uid://cl0srg3fs25xj" path="res://assets/ui/02_Quest/02_DanhSach/Quest_ListItem_Done.png" id="3_pt27u"]
 [ext_resource type="Texture2D" uid="uid://yirvxa32o1x2" path="res://assets/ui/02_Quest/02_DanhSach/Quest_Icon_Tracked.png" id="4_4xd2r"]

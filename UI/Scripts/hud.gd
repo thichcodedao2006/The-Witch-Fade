@@ -3,14 +3,13 @@
 extends CanvasLayer
 class_name TWFHud
 
-const DMG := preload("res://UI/Scenes/HUD/Damage_Number.tscn")
-const ENEMY_BAR := preload("res://UI/Scenes/HUD/Enemy_Health_Bar.tscn")
+const DMG := preload("res://ui/scenes/hud/Damage_Number.tscn")
+const ENEMY_BAR := preload("res://ui/scenes/hud/Enemy_Health_Bar.tscn")
 @onready var player: TWFPlayerFrame = $Root/PlayerFrame
 @onready var minimap: TWFMinimap = $Root/Minimap
 @onready var tracker: TWFQuestTracker = $Root/QuestTracker
 @onready var toasts: TWFToastStack = $Root/ToastStack
 @onready var skills: TWFSkillBar = $Root/SkillBar
-@onready var pact_gold: TWFPactGold = $Root/PactGold
 @onready var area_banner: TWFBanner = $Root/AreaBanner
 @onready var quest_banner: TWFBanner = $Root/QuestBanner
 @onready var boss: TWFBossBar = $Root/BossBar
@@ -24,6 +23,8 @@ const ENEMY_BAR := preload("res://UI/Scenes/HUD/Enemy_Health_Bar.tscn")
 ## (Trong editor giữ cố định 1080×920.)
 @export var fit_viewport := true
 
+var _dash: DashComponent
+
 func _ready() -> void:
 	if not Engine.is_editor_hint():
 		_bind_player.call_deferred()
@@ -31,15 +32,21 @@ func _ready() -> void:
 	_fit()
 	if not Engine.is_editor_hint():
 		get_viewport().size_changed.connect(_fit)
-
-## Tự tìm Player và nối thanh Thể lực với DashComponent.
+		
+## Tự tìm Player rồi nối thanh Thể lực và thanh kỹ năng.
 func _bind_player() -> void:
 	await get_tree().process_frame
 	var p := get_tree().get_first_node_in_group(Constants.Groups.PLAYER) as PlayerCharacter
-	if p == null or p.dash == null: return
-	bind_dash(p.dash)
-
-var _dash: DashComponent
+	if p == null:
+		return
+	if p.dash:
+		bind_dash(p.dash)
+	if p.skill_caster:
+		bind_skills(p.skill_caster)
+		
+## Gọi lại khi Player được tạo mới (chuyển khu, hồi sinh).
+func bind_skills(caster: SkillCaster) -> void:
+	skills.bind(caster)
 
 ## Gọi lại khi Player được tạo mới (chuyển khu, hồi sinh).
 func bind_dash(dash: DashComponent) -> void:
@@ -68,9 +75,9 @@ func set_xp(percent: float) -> void: player.set_xp(percent)
 func set_level(lv: int) -> void: player.set_level(lv)
 func add_status(kind: String, seconds: float) -> void: player.add_status(kind, seconds)
 
-# ---- Giao kèo / tiền ----
-func set_pact(cur: int, required: int) -> void: pact_gold.set_pact(cur, required)
-func set_gold(amount: int) -> void: pact_gold.set_gold(amount)
+## ---- Giao kèo / tiền ----
+#func set_pact(cur: int, required: int) -> void: pact_gold.set_pact(cur, required)
+#func set_gold(amount: int) -> void: pact_gold.set_gold(amount)
 
 # ---- Thông báo ----
 func toast(icon: Texture2D, text: String, sub_text := "", kind := "normal", lifetime := 3.5) -> void:

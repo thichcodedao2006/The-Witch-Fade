@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://duot4ln0e6vx1"]
 
 [ext_resource type="Texture2D" uid="uid://ckt4wj446k7fx" path="res://assets/ui/02_Quest/03_ChiTiet/Quest_Chip_XP.png" id="1_cufey"]
-[ext_resource type="Script" uid="uid://bfbb2yf8ltx5n" path="res://UI/Scripts/reward_chip.gd" id="2_77yuq"]
+[ext_resource type="Script" uid="uid://bfbb2yf8ltx5n" path="res://ui/scripts/reward_chip.gd" id="2_77yuq"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rmnmu"]
 content_margin_left = 29.0

@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://dr6hastbtdpjt"]
 
-[ext_resource type="Script" uid="uid://dn7kqt63a1572" path="res://UI/Scripts/skill_slot.gd" id="1_1yic6"]
-[ext_resource type="Texture2D" uid="uid://c6g0ctr5m4pgp" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Slot_Skill_Ready.png" id="2_ie80s"]
-[ext_resource type="Texture2D" uid="uid://dd6y8puikeajy" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Slot_Skill_Active.png" id="3_n6hkp"]
-[ext_resource type="Texture2D" uid="uid://dws6k7ic7lcfm" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Slot_Skill_NoMana.png" id="4_omqyq"]
-[ext_resource type="Texture2D" uid="uid://vp4olg0fuhjq" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Icon_Skill_RoiTroi.png" id="5_4ki23"]
-[ext_resource type="Texture2D" uid="uid://cloigvw7sue04" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Slot_Cooldown_Overlay.png" id="6_0nkco"]
-[ext_resource type="Texture2D" uid="uid://ddcopak7od8hv" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_KeyBadge.png" id="7_f0whv"]
+[ext_resource type="Script" uid="uid://dn7kqt63a1572" path="res://ui/scripts/skill_slot.gd" id="1_vj5rr"]
+[ext_resource type="Texture2D" uid="uid://c6g0ctr5m4pgp" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Slot_Skill_Ready.png" id="2_5s2c0"]
+[ext_resource type="Texture2D" uid="uid://dd6y8puikeajy" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Slot_Skill_Active.png" id="3_1cxio"]
+[ext_resource type="Texture2D" uid="uid://dws6k7ic7lcfm" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Slot_Skill_NoMana.png" id="4_aqxff"]
+[ext_resource type="Texture2D" uid="uid://vp4olg0fuhjq" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Icon_Skill_RoiTroi.png" id="5_a48oq"]
+[ext_resource type="Texture2D" uid="uid://cloigvw7sue04" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Slot_Cooldown_Overlay.png" id="6_3q7x0"]
+[ext_resource type="Texture2D" uid="uid://ddcopak7od8hv" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_KeyBadge.png" id="7_un6l8"]
 
 [node name="SkillSlot" type="Control" unique_id=381780943]
 custom_minimum_size = Vector2(56, 85)
@@ -15,18 +15,18 @@ anchors_preset = 0
 offset_right = 56.0
 offset_bottom = 85.0
 mouse_filter = 2
-script = ExtResource("1_1yic6")
-frame_ready = ExtResource("2_ie80s")
-frame_active = ExtResource("3_n6hkp")
-frame_nomana = ExtResource("4_omqyq")
-icon_ready = ExtResource("5_4ki23")
+script = ExtResource("1_vj5rr")
+frame_ready = ExtResource("2_5s2c0")
+frame_active = ExtResource("3_1cxio")
+frame_nomana = ExtResource("4_aqxff")
+icon_ready = ExtResource("5_a48oq")
 
 [node name="Frame" type="TextureRect" parent="." unique_id=119960492]
 layout_mode = 0
 offset_right = 56.0
 offset_bottom = 56.0
 mouse_filter = 2
-texture = ExtResource("2_ie80s")
+texture = ExtResource("2_5s2c0")
 
 [node name="Icon" type="TextureRect" parent="." unique_id=1771961124]
 custom_minimum_size = Vector2(32.5, 32.5)
@@ -36,7 +36,7 @@ offset_top = 11.5
 offset_right = 44.0
 offset_bottom = 44.0
 mouse_filter = 2
-texture = ExtResource("5_4ki23")
+texture = ExtResource("5_a48oq")
 expand_mode = 1
 stretch_mode = 5
 
@@ -49,7 +49,7 @@ offset_right = 2.0
 offset_bottom = 2.0
 mouse_filter = 2
 fill_mode = 5
-texture_progress = ExtResource("6_0nkco")
+texture_progress = ExtResource("6_3q7x0")
 
 [node name="CooldownLabel" type="Label" parent="." unique_id=1032737551]
 visible = false
@@ -68,7 +68,7 @@ offset_top = -7.0
 offset_right = 14.5
 offset_bottom = 11.0
 mouse_filter = 2
-texture = ExtResource("7_f0whv")
+texture = ExtResource("7_un6l8")
 
 [node name="Label" type="Label" parent="Key" unique_id=2030870607]
 layout_mode = 0

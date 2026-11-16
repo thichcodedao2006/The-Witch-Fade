@@ -1,10 +1,8 @@
 [gd_scene format=3 uid="uid://c1x4piy7lfeb3"]
 
-[ext_resource type="Script" uid="uid://o1xlfk03vkky" path="res://UI/Scripts/pact_gold.gd" id="1_1tx07"]
-[ext_resource type="Texture2D" uid="uid://b6wvvxcsfdoy" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Pact_Sigil_Base.png" id="2_tqr8a"]
-[ext_resource type="Texture2D" uid="uid://b10vcokuowjv0" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Pact_Sigil_Full.png" id="3_vdcsc"]
-[ext_resource type="Texture2D" uid="uid://brtps3o440s2j" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Pact_Ring_Fill.png" id="4_nd6oa"]
-[ext_resource type="Texture2D" uid="uid://f2d8xq13yuua" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Pact_Counter_Pill.png" id="5_6b6b6"]
+[ext_resource type="Texture2D" uid="uid://b6wvvxcsfdoy" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Pact_Sigil_Base.png" id="2_2bbvq"]
+[ext_resource type="Texture2D" uid="uid://brtps3o440s2j" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Pact_Ring_Fill.png" id="4_h83mj"]
+[ext_resource type="Texture2D" uid="uid://f2d8xq13yuua" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Pact_Counter_Pill.png" id="5_kngqy"]
 
 [node name="PactGold" type="Control" unique_id=2130419789]
 layout_mode = 3
@@ -12,9 +10,6 @@ anchors_preset = 0
 offset_right = 216.0
 offset_bottom = 90.0
 mouse_filter = 2
-script = ExtResource("1_1tx07")
-sigil_base = ExtResource("2_tqr8a")
-sigil_full = ExtResource("3_vdcsc")
 
 [node name="Pact" type="Control" parent="." unique_id=1782102865]
 anchors_preset = 0
@@ -27,14 +22,14 @@ layout_mode = 0
 offset_right = 76.0
 offset_bottom = 76.0
 mouse_filter = 2
-texture = ExtResource("2_tqr8a")
+texture = ExtResource("2_2bbvq")
 
 [node name="Ring" type="TextureProgressBar" parent="Pact" unique_id=683780313]
 layout_mode = 0
 mouse_filter = 2
 value = 58.0
 fill_mode = 4
-texture_progress = ExtResource("4_nd6oa")
+texture_progress = ExtResource("4_h83mj")
 
 [node name="Counter" type="TextureRect" parent="Pact" unique_id=496835419]
 layout_mode = 0
@@ -43,7 +38,7 @@ offset_top = 67.0
 offset_right = 61.5
 offset_bottom = 85.0
 mouse_filter = 2
-texture = ExtResource("5_6b6b6")
+texture = ExtResource("5_kngqy")
 
 [node name="Label" type="Label" parent="Pact/Counter" unique_id=183002187]
 layout_mode = 0
