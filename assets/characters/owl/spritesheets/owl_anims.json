@@ -1,0 +1,14 @@
+{
+ "idle": {
+  "frames": 4,
+  "fps": 8,
+  "loop": true,
+  "size": 64
+ },
+ "move": {
+  "frames": 6,
+  "fps": 12,
+  "loop": true,
+  "size": 64
+ }
+}
