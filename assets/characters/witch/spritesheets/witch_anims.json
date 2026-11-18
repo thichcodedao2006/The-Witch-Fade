@@ -1,0 +1,44 @@
+{
+ "idle": {
+  "frames": 6,
+  "fps": 6,
+  "loop": true,
+  "size": 128
+ },
+ "walk": {
+  "frames": 8,
+  "fps": 12,
+  "loop": true,
+  "size": 128
+ },
+ "sprint": {
+  "frames": 8,
+  "fps": 15,
+  "loop": true,
+  "size": 128
+ },
+ "dash": {
+  "frames": 6,
+  "fps": 16,
+  "loop": false,
+  "size": 128
+ },
+ "attack_staff": {
+  "frames": 6,
+  "fps": 14,
+  "loop": false,
+  "size": 128
+ },
+ "cast_heal": {
+  "frames": 7,
+  "fps": 9,
+  "loop": false,
+  "size": 128
+ },
+ "cast_ult": {
+  "frames": 9,
+  "fps": 10,
+  "loop": false,
+  "size": 128
+ }
+}
