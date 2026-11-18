@@ -24,19 +24,22 @@ func control_moving() -> bool:
 		obj.stop_horizontal()
 		return false
 	var input: Vector2 = Input.get_vector("left", "right", "up", "down")
-	var is_moving: bool = input.length() > 0.1
-	if is_moving:
-		obj.change_direction(BaseCharacter.direction_from_input(input))
-		obj.set_sprinting(Input.is_action_pressed("sprint"))
-		var speed: float = obj.get_move_speed()
-		obj.velocity.x = speed * input.x
-		obj.velocity.z = speed * input.y
-		if obj.is_on_floor():
-			change_state(fsm.states.run)
-		return true
-	else:
+	if input.length() <= 0.1:
 		obj.stop_horizontal()
-	return false
+		return false
+	obj.face_input(input)
+	var speed: float = obj.get_move_speed()
+	obj.velocity.x = speed * input.x
+	obj.velocity.z = speed * input.y
+	if obj.is_on_floor():
+		change_state(_ground_move_state())
+	return true
+
+## Run hoặc Sprint tùy phím. Chưa có node Sprint thì luôn là Run.
+func _ground_move_state() -> FSMState:
+	if Input.is_action_pressed("sprint") and fsm.states.has("sprint"):
+		return fsm.states.sprint
+	return fsm.states.walk
 
 ## Control dash
 ## Can only dash when cooldown <= 0 and đủ thể lực
