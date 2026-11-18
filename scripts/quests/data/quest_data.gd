@@ -25,6 +25,10 @@ enum Type { MAIN, SIDE }
 ## Tự hoàn thành khi xong mục tiêu cuối, không cần quay về báo cáo
 ## (MQ-MOC-04A: "không cần NPC trả nhiệm vụ").
 @export var auto_complete := false
+## Ẩn khỏi HUD. Vẫn chạy ngầm: tiến độ vẫn tính, thưởng vẫn trao.
+@export var hidden := false
+## Tự lộ ra khi có tiến độ đầu tiên — kiểu "làm rồi mới biết".
+@export var reveal_on_progress := false
 
 @export_group("Phần thưởng")
 @export var reward_gold := 0

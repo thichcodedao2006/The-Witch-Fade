@@ -30,3 +30,4 @@ signal gold_changed(inventory: Node, total: int, delta: int)
 signal quest_started(quest: QuestData)
 signal quest_progress_changed(quest: QuestData)
 signal quest_completed(quest: QuestData)
+signal quest_tracked_changed(quest: QuestData)   # null = không theo dõi gì
