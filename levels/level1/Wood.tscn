@@ -19,7 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://bp16ordsno5cg" path="res://scenes/objects/sea_water.tscn" id="sea_water"]
 [ext_resource type="MeshLibrary" uid="uid://7k15rlvgmuvx" path="res://assets/meshes/village_floor_library.meshlib" id="village_lib"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_3ewpd"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fcgcq"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_ofqvb")
@@ -93,7 +93,7 @@ size = Vector3(120, 50, 71.782036)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 320.81445, 14.728882, 49.451065)
 
 [node name="Sprite3D" parent="Player" index="0" unique_id=604982565]
-material_override = SubResource("ShaderMaterial_3ewpd")
+material_override = SubResource("ShaderMaterial_fcgcq")
 
 [node name="CameraRig" parent="." unique_id=613861027 node_paths=PackedStringArray("target") instance=ExtResource("camera_rig")]
 target = NodePath("../Player")

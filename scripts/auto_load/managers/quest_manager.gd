@@ -18,6 +18,8 @@ const F_ACTIVE := "quest.%s.active"
 const F_READY := "quest.%s.ready"
 const F_DONE := "quest.%s.done"
 const F_KILL := "kill.%s"
+const F_REVEALED := "quest.%s.revealed"
+const F_TRACKED := "quest.tracked"   # String id, "" = người chơi chủ động bỏ theo dõi
 
 ## Chặn đệ quy: mọi thay đổi cờ bên trong vòng duyệt sẽ bật _dirty
 ## thay vì gọi lại _refresh() lồng nhau.
@@ -78,6 +80,21 @@ func get_visible_indices(quest: QuestData) -> Array[int]:
 			continue
 		out.append(i)
 	return out
+	
+func is_revealed(id: StringName) -> bool:
+	return WorldState.is_set(F_REVEALED % id)
+
+## Quest có được vẽ lên HUD không. Quest ẩn vẫn chạy, chỉ là không ai thấy.
+func is_shown(quest: QuestData) -> bool:
+	return quest != null and (not quest.hidden or is_revealed(quest.id))
+
+## Cho một nhiệm vụ ẩn lộ ra. Gọi từ timeline: quest:reveal:sq_moc_02
+func reveal(id: StringName) -> void:
+	var quest := QuestDB.get_quest(id)
+	if quest == null or is_revealed(id):
+		return
+	WorldState.set_flag(F_REVEALED % id, true)
+	EventBus.quest_progress_changed.emit(quest)      # để HUD vẽ lại
 
 # =================== Điều khiển ===================
 
@@ -92,6 +109,7 @@ func start(id: StringName) -> bool:
 	_starting.erase(id)
 	EventBus.quest_started.emit(quest)
 	_evaluate(quest)        # có thể xong sẵn: nguyên liệu nhặt từ trước
+	_auto_track_on_start(quest)
 	return true
 
 func complete(id: StringName) -> bool:
@@ -116,6 +134,7 @@ func complete(id: StringName) -> bool:
 	for f in quest.reward_flags:
 		WorldState.set_flag(f, true)
 
+	_auto_track_on_complete(quest)
 	EventBus.quest_completed.emit(quest)
 	return true
 
@@ -131,12 +150,22 @@ func set_objective_flag(id: StringName, index: int, value: Variant = true) -> vo
 func _evaluate(quest: QuestData) -> void:
 	if not is_active(quest.id):
 		return
+	if quest.hidden and quest.reveal_on_progress and not is_revealed(quest.id) \
+			and has_progress(quest):
+		reveal(quest.id)
 	var finished := get_current_index(quest) == -1
 	if finished and quest.auto_complete:
 		complete(quest.id)
 	elif finished or WorldState.is_set(F_READY % quest.id):
 		WorldState.set_flag(F_READY % quest.id, finished)
 	EventBus.quest_progress_changed.emit(quest)
+
+## Đã chạm vào quest này chưa — bất kỳ mục tiêu nào có tiến độ > 0.
+func has_progress(quest: QuestData) -> bool:
+	for i in quest.objectives.size():
+		if quest.objectives[i].get_progress(quest.id, i) > 0:
+			return true
+	return false
 
 ## Quét lại toàn bộ quest. Rẻ: ~12 quest × vài mục tiêu = vài chục phép so sánh.
 ## Đổi lại, KHÔNG có đường nào để quên cập nhật tiến độ.
@@ -165,3 +194,46 @@ func _on_entity_died(entity: Node, _killer: Node) -> void:
 		return
 	WorldState.add_counter(kill_counter(enemy.data.id))
 	# add_counter → set_flag → flag_changed → _refresh(). Không gọi tay.
+
+# =================== Theo dõi (HUD) ===================
+
+## Quest đang hiện trên HUD. null nếu không có hoặc quest đó không còn hợp lệ.
+func get_tracked() -> QuestData:
+	var id := StringName(str(WorldState.get_flag(F_TRACKED, "")))
+	if id == &"":
+		return null
+	var quest := QuestDB.get_quest(id)
+	if quest == null or not is_active(id) or not is_shown(quest):
+		return null
+	return quest
+
+## Chọn quest hiện trên HUD. Truyền &"" để bỏ theo dõi.
+func track(id: StringName) -> bool:
+	if id != &"":
+		var quest := QuestDB.get_quest(id)
+		if quest == null or not is_active(id) or not is_shown(quest):
+			push_warning("QuestManager: không thể theo dõi '%s'" % id)
+			return false
+	WorldState.set_flag(F_TRACKED, String(id))
+	EventBus.quest_tracked_changed.emit(get_tracked())
+	return true
+
+## Main quest đang làm, ưu tiên theo id để kết quả cố định (04a < 04c < 04d).
+func _pick_fallback() -> QuestData:
+	var mains := get_active().filter(func(q: QuestData):
+		return q.type == QuestData.Type.MAIN and is_shown(q))
+	if mains.is_empty():
+		return null
+	mains.sort_custom(func(a: QuestData, b: QuestData): return String(a.id) < String(b.id))
+	return mains[0]
+
+func _auto_track_on_start(quest: QuestData) -> void:
+	if quest.type == QuestData.Type.MAIN and is_active(quest.id) \
+	 and is_shown(quest) and get_tracked() == null:
+		track(quest.id)
+
+func _auto_track_on_complete(quest: QuestData) -> void:
+	if str(WorldState.get_flag(F_TRACKED, "")) != String(quest.id):
+		return                                   # không phải quest đang theo dõi
+	var next := _pick_fallback()
+	track(next.id if next else &"")

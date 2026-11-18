@@ -9,7 +9,7 @@ extends Node
 
 var _player: PlayerCharacter
 var _inventory: ItemInventory
-
+	
 func _ready() -> void:
 	if hud == null:
 		hud = get_parent() as TWFHud
@@ -27,10 +27,12 @@ func _ready() -> void:
 	EventBus.quest_started.connect(_on_quest_started)
 	EventBus.quest_completed.connect(_on_quest_completed)
 	EventBus.quest_progress_changed.connect(_on_quest_progress)
+	EventBus.quest_tracked_changed.connect(_on_tracked_changed)
+	EventBus.area_change_finished.connect(_redraw_tracker.unbind(1))   # sau load save / đổi map
 
 	await get_tree().process_frame            # chờ Player và các component _ready xong
 	bind_player(get_tree().get_first_node_in_group(Constants.Groups.PLAYER) as PlayerCharacter)
-
+	_redraw_tracker()
 # =================== Thuộc về Player: nối trực tiếp ===================
 
 func bind_player(p: PlayerCharacter) -> void:
@@ -89,22 +91,47 @@ func _on_item_changed(inventory: Node, item_id: StringName, _total: int, delta: 
 		hud.toast(data.icon, data.display_name, "+%d" % delta)
 
 func _on_quest_started(quest: QuestData) -> void:
-	hud.show_quest_banner("new", quest.title)
-	_show_tracker(quest)
+	if QuestManager.is_shown(quest):
+		hud.show_quest_banner("new", quest.title)
+	# Tracker được vẽ qua quest_tracked_changed, không vẽ ở đây.
 
 func _on_quest_completed(quest: QuestData) -> void:
-	hud.show_quest_banner("done", quest.title)
+	# Quest ẩn cũng báo — đây là lúc duy nhất người chơi biết đến nó.
+	hud.show_quest_banner("done", quest.title, _reward_text(quest))
 
+## _evaluate() phát signal này cho MỌI quest active ở MỖI lần đổi cờ,
+## nên chỉ vẽ lại khi đúng quest đang theo dõi.
 func _on_quest_progress(quest: QuestData) -> void:
-	_show_tracker(quest)
+	if quest == QuestManager.get_tracked():
+		_show_tracker(quest)
+
+func _on_tracked_changed(quest: QuestData) -> void:
+	if quest:
+		_show_tracker(quest)
+	else:
+		hud.tracker.visible = false
+
+func _redraw_tracker() -> void:
+	_on_tracked_changed(QuestManager.get_tracked())
 
 func _show_tracker(quest: QuestData) -> void:
 	var rows: Array = []
 	for i in QuestManager.get_visible_indices(quest):
 		var obj: QuestObjective = quest.objectives[i]
-		var done := obj.is_complete(quest.id, i)
 		var progress := ""
 		if obj.shows_counter():
 			progress = "%d/%d" % [obj.get_progress(quest.id, i), obj.get_required()]
-		rows.append({ "text": obj.description, "progress": progress, "done": done })
-	hud.tracker.set_quest("NHIỆM VỤ", quest.title, rows)
+		rows.append({ "text": obj.description, "progress": progress,
+			"done": obj.is_complete(quest.id, i) })
+	var header := "Nhiệm vụ chính" if quest.type == QuestData.Type.MAIN else "Nhiệm vụ phụ"
+	hud.tracker.set_quest(header, quest.title, rows)
+
+func _reward_text(quest: QuestData) -> String:
+	var parts: PackedStringArray = []
+	if quest.reward_gold > 0:
+		parts.append("+%d vàng" % quest.reward_gold)
+	for item_id in quest.reward_items:
+		var data := ItemDB.get_item(item_id)
+		var item_name := data.display_name if data else String(item_id)
+		parts.append("%s ×%d" % [item_name, quest.reward_items[item_id]])
+	return "  ·  ".join(parts)

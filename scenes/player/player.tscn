@@ -19,10 +19,6 @@
 [ext_resource type="PackedScene" uid="uid://c1x6a4c0av33u" path="res://scenes/skills/player/moc/skills/leaf_cast_skill.tscn" id="19_3j4b4"]
 [ext_resource type="Script" uid="uid://bnsypn3brmp4t" path="res://scripts/inventory/skill_inventory.gd" id="19_lgqa7"]
 [ext_resource type="Script" uid="uid://gdxiht6hv2e5" path="res://scripts/components/skill_caster.gd" id="20_skcast"]
-[ext_resource type="PackedScene" uid="uid://bc1nviqt11afm" path="res://scenes/skills/player/moc/skills/vine_whip_skill.tscn" id="20_yj68g"]
-[ext_resource type="PackedScene" uid="uid://cc2mtjhwoew2p" path="res://scenes/skills/player/moc/skills/root_bind_skill.tscn" id="21_ioxgp"]
-[ext_resource type="PackedScene" uid="uid://6fm653emr583" path="res://scenes/skills/player/moc/skills/spike_trap_skill.tscn" id="22_cnsyf"]
-[ext_resource type="PackedScene" uid="uid://b2hqsaunks1gx" path="res://scenes/skills/player/moc/skills/jungle_skill.tscn" id="23_007i1"]
 [ext_resource type="Script" uid="uid://nn8vndcwpet0" path="res://scripts/inventory/item_inventory.gd" id="24_6cv16"]
 [ext_resource type="Script" uid="uid://ck3aodwlw50qf" path="res://scripts/camera/player/see_through_point.gd" id="25_6cv16"]
 [ext_resource type="Script" uid="uid://cx5axqwydxt15" path="res://scripts/shaders/hit_flash.gd" id="25_007i1"]
@@ -1390,7 +1386,6 @@ metadata/_custom_type_script = "uid://xe60xdto00vl"
 [node name="SkillCaster" type="Node" parent="." unique_id=931318437]
 script = ExtResource("20_skcast")
 basic_scene = ExtResource("19_3j4b4")
-default_loadout = Array[PackedScene]([ExtResource("20_yj68g"), ExtResource("21_ioxgp"), ExtResource("22_cnsyf"), ExtResource("23_007i1")])
 
 [node name="SkillInventory" type="Node" parent="." unique_id=69961387]
 script = ExtResource("19_lgqa7")

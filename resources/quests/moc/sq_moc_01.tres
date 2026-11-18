@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3 uid="uid://ccqo5rymai5gh"]
+
+[ext_resource type="Script" uid="uid://bsx6h2wfc6eur" path="res://scripts/quests/data/quest_objective.gd" id="1_yyfmt"]
+[ext_resource type="Script" uid="uid://boc5lo5v53qj5" path="res://scripts/quests/data/quest_data.gd" id="2_02feh"]
+[ext_resource type="Script" uid="uid://bjjm27e3cg61e" path="res://scripts/quests/data/flag_objective.gd" id="2_76qdl"]
+
+[sub_resource type="Resource" id="Resource_76qdl"]
+script = ExtResource("2_76qdl")
+flag = "moc.ambush.killed"
+required_count = 5
+description = "Đánh bại bầy Ong đang tấn công thương đội"
+metadata/_custom_type_script = "uid://bjjm27e3cg61e"
+
+[sub_resource type="Resource" id="Resource_x6shx"]
+script = ExtResource("2_76qdl")
+description = "Nói chuyện với chủ thương"
+metadata/_custom_type_script = "uid://bjjm27e3cg61e"
+
+[resource]
+script = ExtResource("2_02feh")
+id = &"sq_moc_01"
+title = "Giải cứu thương đội"
+summary = "Một thương đội nhỏ đang bị bầy Ong rừng vây đánh bên vệ đường."
+type = 1
+objectives = Array[ExtResource("1_yyfmt")]([SubResource("Resource_76qdl"), SubResource("Resource_x6shx")])
+auto_start = true
+auto_complete = true
+hidden = true
+reward_gold = 30
+reward_flags = Array[String](["moc.merchant.saved"])
+metadata/_custom_type_script = "uid://boc5lo5v53qj5"

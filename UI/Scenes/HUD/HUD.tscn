@@ -3,16 +3,16 @@
 [ext_resource type="Script" uid="uid://hw1c56egw07t" path="res://ui/scripts/hud.gd" id="1_dhege"]
 [ext_resource type="Theme" uid="uid://cn2xph4q8xklx" path="res://ui/theme/TWF_Theme.tres" id="2_rvxp8"]
 [ext_resource type="Texture2D" uid="uid://5yq61yxk8ulc" path="res://assets/ui/01_HUD/10_HieuUngManHinh/HUD_Vignette_LowHP.png" id="3_wwbh3"]
-[ext_resource type="PackedScene" uid="uid://b1ebrknvwy4s0" path="res://UI/Scenes/HUD/Player_Frame.tscn" id="4_dk5cu"]
-[ext_resource type="PackedScene" uid="uid://b881qedakc2r4" path="res://UI/Scenes/HUD/Minimap.tscn" id="5_pf6pt"]
-[ext_resource type="PackedScene" uid="uid://cygwd84et47t0" path="res://UI/Scenes/HUD/Quest_Tracker.tscn" id="6_c47mu"]
-[ext_resource type="PackedScene" uid="uid://b6gc8ka0kb7sg" path="res://UI/Scenes/HUD/Area_Banner.tscn" id="7_348h4"]
-[ext_resource type="PackedScene" uid="uid://bhva67axwum2w" path="res://UI/Scenes/HUD/QuestBanner.tscn" id="8_a0bi2"]
+[ext_resource type="PackedScene" uid="uid://b1ebrknvwy4s0" path="res://ui/scenes/hud/Player_Frame.tscn" id="4_dk5cu"]
+[ext_resource type="PackedScene" uid="uid://b881qedakc2r4" path="res://ui/scenes/hud/Minimap.tscn" id="5_pf6pt"]
+[ext_resource type="PackedScene" uid="uid://cygwd84et47t0" path="res://ui/scenes/hud/Quest_Tracker.tscn" id="6_c47mu"]
+[ext_resource type="PackedScene" uid="uid://b6gc8ka0kb7sg" path="res://ui/scenes/hud/Area_Banner.tscn" id="7_348h4"]
+[ext_resource type="PackedScene" uid="uid://bhva67axwum2w" path="res://ui/scenes/hud/QuestBanner.tscn" id="8_a0bi2"]
 [ext_resource type="PackedScene" path="res://UI/Scenes/HUD/Boss_Bar.tscn" id="9_xiqk4"]
-[ext_resource type="PackedScene" uid="uid://48o5ux8rosuq" path="res://UI/Scenes/HUD/Skill_Bar.tscn" id="10_tjx0j"]
-[ext_resource type="PackedScene" uid="uid://c1x4piy7lfeb3" path="res://UI/Scenes/HUD/Pact_Gold.tscn" id="12_i4me4"]
+[ext_resource type="PackedScene" uid="uid://48o5ux8rosuq" path="res://ui/scenes/hud/Skill_Bar.tscn" id="10_tjx0j"]
+[ext_resource type="PackedScene" uid="uid://c1x4piy7lfeb3" path="res://ui/scenes/hud/Pact_Gold.tscn" id="12_i4me4"]
 [ext_resource type="Script" uid="uid://d4mn7qt5si4h1" path="res://ui/scripts/toast_stack.gd" id="13_hpflq"]
-[ext_resource type="PackedScene" uid="uid://83r3wpl6jkqs" path="res://UI/Scenes/HUD/Interact_Prompt.tscn" id="14_ndbxt"]
+[ext_resource type="PackedScene" uid="uid://83r3wpl6jkqs" path="res://ui/scenes/hud/Interact_Prompt.tscn" id="14_ndbxt"]
 [ext_resource type="Script" uid="uid://dqo648jmajrrv" path="res://ui/scripts/hud_binder.gd" id="15_pf6pt"]
 [ext_resource type="Texture2D" uid="uid://ddx4lpulfnk5h" path="res://assets/ui/01_HUD/08_ThongBao/HUD_Whisper_Sigil.png" id="21_wqovk"]
 
@@ -69,13 +69,16 @@ scale = Vector2(1.3029991, 1.3029991)
 
 [node name="QuestTracker" parent="Root" unique_id=192188266 instance=ExtResource("6_c47mu")]
 layout_mode = 1
-anchors_preset = 4
+anchors_preset = 6
+anchor_left = 1.0
 anchor_top = 0.5
+anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = 27.259258
-offset_top = -132.88895
-offset_right = 297.25925
-offset_bottom = -24.888947
+offset_left = -295.55566
+offset_top = -110.00003
+offset_right = -25.555664
+offset_bottom = -2.000061
+grow_horizontal = 0
 grow_vertical = 2
 scale = Vector2(1.027106, 1.027106)
 
