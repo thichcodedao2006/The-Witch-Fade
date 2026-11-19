@@ -1,6 +1,7 @@
 extends PlayerState
 
 func _enter() -> void:
+	obj.set_sprinting(false)
 	obj.change_animation("idle")
 
 func _update(_delta: float) -> void:

@@ -5,6 +5,7 @@ class_name PlayerCharacter
 @export var hurt_invulnerable_time := 0.8
 ## Nhịp nhấp nháy khi bất tử (giây).
 @export var blink_interval := 0.08
+@export var diagonal_release_grace := 0.08
 
 @onready var dash: DashComponent = $Dash
 @onready var hit_moc: HitArea3D = $Direction/HitAreaMoc
@@ -18,12 +19,21 @@ var _blinking := false
 var _invulnerable_until := 0.0
 var _invulnerable_running := false
 var controls_enabled := true
+var _diag_left_at := -1.0
 
 func _ready() -> void:
 	fsm = FSM.new(self, $States, $States/Idle, true)
 	super._ready()
 	hurt_area.hit_received.connect(_on_hit_received)
 	health.died.connect(_on_died)
+	if skill_caster:
+		skill_caster.skill_cast.connect(_on_skill_cast)
+		
+func _on_skill_cast(data: SkillData, _level: int) -> void:
+	var cast: FSMState = fsm.states.get("cast")
+	if cast == null or data.cast_anim == &"" or (health and health.is_dead):
+		return
+	cast.begin(data)
 
 func can_use_skills() -> bool:
 	return super.can_use_skills() and not _is_dashing()
@@ -119,3 +129,14 @@ func set_controls_enabled(on: bool) -> void:
 	if not on:
 		velocity.x = 0.0
 		velocity.z = 0.0
+		
+## Quay mặt theo input, có xử lý thả phím chéo.
+func face_input(input: Vector2) -> void:
+	var dir := BaseCharacter.direction_from_input(input, use_8_directions)
+	if DIAGONAL_FALLBACK.has(direction) and not DIAGONAL_FALLBACK.has(dir):
+		if _diag_left_at < 0.0:
+			_diag_left_at = _now()
+		if _now() - _diag_left_at < diagonal_release_grace:
+			return
+	_diag_left_at = -1.0
+	change_direction(dir)

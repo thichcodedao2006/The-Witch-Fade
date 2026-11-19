@@ -9,25 +9,46 @@ extends CharacterBody3D
 ##  - Sprite3D nằm NGOÀI node Direction; việc lật trái/phải do animation _left/_right lo.
 const DIRECTION_YAW: Dictionary = {
 	"up": PI,
-	"left": -PI / 2,
+	"up_right": 3.0 * PI / 4.0,
+	"right": PI / 2.0,
+	"down_right": PI / 4.0,
 	"down": 0.0,
-	"right": PI / 2,
+	"down_left": -PI / 4.0,
+	"left": -PI / 2.0,
+	"up_left": -3.0 * PI / 4.0,
 }
 
-## The opposite facing, used by turn_around().
 const OPPOSITE_DIRECTION: Dictionary = {
-	"up": "down",
-	"down": "up",
-	"left": "right",
-	"right": "left",
+	"up": "down", "down": "up", "left": "right", "right": "left",
+	"up_left": "down_right", "down_right": "up_left",
+	"up_right": "down_left", "down_left": "up_right",
+}
+
+## Theo góc Vector2.angle() (+y là xuống màn hình), mỗi ô 45°, bắt đầu từ "right".
+const DIRECTIONS_8: Array[String] = [
+	"right", "down_right", "down", "down_left", "left", "up_left", "up", "up_right",
+]
+
+## Thiếu animation chéo thì thử các hướng thẳng này (ưu tiên ngang).
+const DIAGONAL_FALLBACK: Dictionary = {
+	"up_left": ["left", "up"], "up_right": ["right", "up"],
+	"down_left": ["left", "down"], "down_right": ["right", "down"],
+}
+
+## Thư viện không có animation này thì dùng animation thay thế (để không báo lỗi).
+const ANIM_FALLBACK: Dictionary = {
+	"run": "walk", "walk": "run", "sprint": "walk",
+	"jump": "idle", "fall": "idle", "hurt": "idle",
+	"wall_cling": "idle", "dead": "idle",
 }
 
 const FALLBACK_MOVE_SPEED: float = 6.0
 
 @export var gravity: float = 24.0
 @export var direction: String = "down"
+## Bật nếu bộ animation có đủ 8 hướng (Player, Owl). Tắt: làm tròn về 4 hướng như cũ.
+@export var use_8_directions: bool = false
 @export var sprint_multiplier: float = 1.6
-@export var sprint_anim_scale: float = 1.2
 @export_flags_3d_physics var target_hurt_mask := 16
 
 var jump_speed: float = 12.0
@@ -54,6 +75,8 @@ var _next_animation = null
 var _next_direction: String = "down"
 var _played_direction: String = ""
 var _move_lock_time: float = 0.0
+var _missing_warned: Dictionary = {}
+var _force_replay := false
 
 func _ready() -> void:
 	_next_direction = direction
@@ -95,8 +118,6 @@ func _update_movement(delta: float) -> void:
 	# O frame dau tien truoc khi goi move_and_slide
 	# is_on_fllor van la true nen neu de sau thi se bi reset bien count luon
 	# Cach fix la cho ra sau move_and_slide
-	if _move_lock_time > 0.0:
-		_move_lock_time -= delta
 	if is_movement_locked():
 		velocity.x = 0.0
 		velocity.z = 0.0
@@ -110,19 +131,20 @@ func _update_movement(delta: float) -> void:
 		count = 0
 		coyote_time = 0.2
 
-# Pick the facing from the input vector: whichever axis is stronger wins
-static func direction_from_input(input: Vector2) -> String:
+## Hướng từ vector input (x: phải +, y: xuống +).
+## eight = true: chia 8 ô 45°. false: trục mạnh hơn thắng (4 hướng như cũ).
+static func direction_from_input(input: Vector2, eight: bool = true) -> String:
+	if eight:
+		var idx := wrapi(roundi(input.angle() / (PI / 4.0)), 0, 8)
+		return DIRECTIONS_8[idx]
 	if absf(input.x) > absf(input.y):
 		return "right" if input.x > 0.0 else "left"
 	return "down" if input.y > 0.0 else "up"
 
-## Hướng từ một vị trí tới vị trí khác: trục XZ nào chênh lệch lớn hơn thì thắng.
-## Cùng quy ước với direction_from_input(): +X là "right", +Z là "down". Bỏ qua trục Y.
-static func direction_to(from: Vector3, to: Vector3) -> String:
-	var delta := to - from
-	if absf(delta.x) > absf(delta.z):
-		return "right" if delta.x > 0.0 else "left"
-	return "down" if delta.z > 0.0 else "up"
+## Hướng từ from tới to trên mặt phẳng XZ (+X right, +Z down).
+static func direction_to(from: Vector3, to: Vector3, eight: bool = true) -> String:
+	var d := to - from
+	return direction_from_input(Vector2(d.x, d.z), eight)
 
 ## Vector hướng mặt trên mặt phẳng XZ. Mặt trước là local +Z (MODEL_FRONT),
 ## xoay quanh trục Y đúng bằng yaw của node Direction.
@@ -196,30 +218,82 @@ func play_anim(anim_name: String) -> void:
 		change_animation(anim_name)
 
 func change_direction(new_direction: String) -> void:
+	if not DIRECTION_YAW.has(new_direction):
+		return
+	if not use_8_directions and DIAGONAL_FALLBACK.has(new_direction):
+		new_direction = DIAGONAL_FALLBACK[new_direction][0]
 	_next_direction = new_direction
 
-# The actual animation name played on AnimationPlayer, e.g. "run" + "left" -> "run_left"
+## Tìm tên animation có thật trong AnimationPlayer.
+## Thứ tự thử: base_hướng → base_hướng-gần (chéo → ngang → dọc) → base không hướng
+## → ANIM_FALLBACK[base] rồi lặp lại. Không có gì thì trả "" (không play, không lỗi).
+func resolve_animation(base: String, dir: String = direction) -> String:
+	if anim_player == null or base == "":
+		return ""
+	var dirs: Array = [dir]
+	dirs.append_array(DIAGONAL_FALLBACK.get(dir, []))
+	var tried := {}
+	var b := base
+	while b != "" and not tried.has(b):
+		tried[b] = true
+		for d in dirs:
+			var n: String = "%s_%s" % [b, d]
+			if anim_player.has_animation(n):
+				return n
+		if anim_player.has_animation(b):
+			return b
+		b = ANIM_FALLBACK.get(b, "")
+	if not _missing_warned.has(base):
+		_missing_warned[base] = true
+		push_warning("%s: không có animation '%s_%s'" % [name, base, dir])
+	return ""
+
 func get_animation_name() -> String:
 	if current_animation == null:
 		return ""
-	return "%s_%s" % [current_animation, direction]
+	return resolve_animation(current_animation)
 
 func restart_animation() -> void:
-	if anim_player != null and current_animation != null:
+	var anim_name := get_animation_name()
+	if anim_player != null and anim_name != "":
 		anim_player.stop()
-		anim_player.play(get_animation_name())
+		anim_player.play(anim_name)
 
 func _check_changed_animation() -> void:
-	var need_play: bool = false
-	if _next_animation != current_animation:
-		current_animation = _next_animation
-		need_play = true
-	# Changing facing must replay the animation too: each facing is its own animation
-	if direction != _played_direction:
-		_played_direction = direction
-		need_play = true
-	if need_play and anim_player != null and current_animation != null:
-		anim_player.play(get_animation_name())
+	var force := _force_replay
+	_force_replay = false
+	var anim_changed: bool = _next_animation != current_animation
+	var dir_changed: bool = direction != _played_direction
+	if not anim_changed and not dir_changed and not force:
+		return
+	current_animation = _next_animation
+	_played_direction = direction
+	if anim_player == null or current_animation == null:
+		return
+	var anim_name := get_animation_name()
+	if anim_name == "":
+		return
+	if force:
+		anim_player.stop()
+		anim_player.play(anim_name)
+		return
+	if anim_name == anim_player.current_animation:
+		return
+	# Chỉ đổi hướng, cùng động tác: giữ nhịp, không chạy lại từ frame 0
+	var keep_pos := not anim_changed and anim_player.is_playing()
+	var pos := anim_player.current_animation_position
+	anim_player.play(anim_name)
+	if keep_pos and anim_player.current_animation_length > 0.0:
+		anim_player.seek(fmod(pos, anim_player.current_animation_length), true)
+
+## Ép chạy lại animation từ frame 0 ở frame sau (bắn liên tục cùng một animation).
+func replay_animation() -> void:
+	_force_replay = true
+
+## Độ dài (giây) của animation base theo hướng hiện tại. Không có thì 0.
+func get_animation_length(base: String) -> float:
+	var n := resolve_animation(base)
+	return anim_player.get_animation(n).length if n != "" else 0.0
 
 func _check_changed_direction() -> void:
 	if _next_direction != direction:
@@ -242,8 +316,6 @@ func set_sprinting(value: bool) -> void:
 				sprint_multiplier, &"move:sprint")
 		else:
 			stats.remove_by_source(&"move:sprint")
-	if anim_player != null:
-		anim_player.speed_scale = sprint_anim_scale if value else 1.0
 
 func get_move_speed() -> float:
 	if stats:
