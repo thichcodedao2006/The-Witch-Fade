@@ -8,18 +8,18 @@ class_name PlayerCharacter
 @export var diagonal_release_grace := 0.08
 
 @onready var dash: DashComponent = $Dash
-@onready var hit_moc: HitArea3D = $Direction/HitAreaMoc
-@onready var hit_hoa: HitArea3D = $Direction/HitAreaHoa
 @onready var hurt_area: HurtArea3D = $Direction/HurtArea3D
 @onready var hit_flash: HitFlash = get_node_or_null("HitFlash")
 @onready var skill_caster: SkillCaster = get_node_or_null("SkillCaster")
-
+@onready var experience: ExperienceComponent = get_node_or_null("ExperienceComponent")
 
 var _blinking := false
 var _invulnerable_until := 0.0
 var _invulnerable_running := false
 var controls_enabled := true
 var _diag_left_at := -1.0
+## Cạn thể lực khi sprint: phải thả phím sprint rồi bấm lại mới được sprint tiếp.
+var sprint_exhausted := false
 
 func _ready() -> void:
 	fsm = FSM.new(self, $States, $States/Idle, true)
@@ -40,12 +40,6 @@ func can_use_skills() -> bool:
 
 func _is_dashing() -> bool:
 	return fsm != null and fsm.current_state != null and fsm.current_state == fsm.states.get("dash")
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo:
-		match event.keycode:
-			KEY_J: print("Mộc trúng %d" % hit_moc.hit_once())
-			KEY_K: print("Hỏa trúng %d" % hit_hoa.hit_once())
 
 func set_invulnerable(value: bool) -> void:
 	$Direction/HurtArea3D.set_deferred("monitorable", not value)
@@ -140,3 +134,7 @@ func face_input(input: Vector2) -> void:
 			return
 	_diag_left_at = -1.0
 	change_direction(dir)
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_released("sprint"):
+		sprint_exhausted = false

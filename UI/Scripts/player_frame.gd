@@ -8,6 +8,10 @@ const STATUS := {
 	"cham": preload("res://assets/ui/01_HUD/03_HieuUng/HUD_Status_Cham.png"),
 	"bong": preload("res://assets/ui/01_HUD/03_HieuUng/HUD_Status_Bong.png"),
 }
+const ST_READY := Color(1, 1, 1, 1)
+const ST_LOW := Color(0.55, 0.5, 0.45, 0.85)      # dưới mốc: xám mờ
+const ST_DENIED := Color(1.6, 0.45, 0.4, 1)       # bị từ chối: nháy đỏ
+
 @onready var hp_bar: TWFBar = $Bars/HP
 @onready var hp_label: Label = $Bars/HPLabel
 @onready var mp_bar: TWFBar = $Bars/Mana
@@ -19,6 +23,10 @@ const STATUS := {
 @onready var level_label: Label = $Portrait/LevelBadge/Label
 @onready var status_box: HBoxContainer = $Bars/Status
 
+var _st_tw: Tween
+var _st_threshold := 0.0
+var _st_cur := 0.0
+
 func set_hp(cur: float, max_value: float) -> void:
 	hp_bar.set_value(cur, max_value)
 	hp_label.text = "%d / %d" % [cur, max_value]
@@ -28,16 +36,15 @@ func set_mana(cur: float, max_value: float) -> void:
 	mp_bar.set_value(cur, max_value)
 	mp_label.text = "%d / %d" % [cur, max_value]
 
-const ST_READY := Color(1, 1, 1, 1)
-const ST_LOW := Color(0.55, 0.5, 0.45, 0.85)      # không đủ để dash: xám mờ
-const ST_DENIED := Color(1.6, 0.45, 0.4, 1)       # bấm dash lúc thiếu thể lực: nháy đỏ
-var _st_tw: Tween
+## Mốc thể lực: dưới mốc thì thanh xám mờ (vd. đủ cho 1 lần dash). 0 = không dùng mốc.
+func set_stamina_threshold(value: float) -> void:
+	_st_threshold = value
+	_update_stamina_tint()
 
-## dash_cost: lượng thể lực 1 lần dash. Thanh sáng khi dash được, xám mờ khi chưa đủ.
-func set_stamina(cur: float, max_value: float, dash_cost := 0.0) -> void:
+func set_stamina(cur: float, max_value: float) -> void:
+	_st_cur = cur
 	st_bar.set_value(cur, max_value)
-	if _st_tw and _st_tw.is_running(): return
-	st_fill.modulate = ST_READY if cur >= dash_cost else ST_LOW
+	_update_stamina_tint()
 
 func flash_stamina_denied() -> void:
 	if _st_tw: _st_tw.kill()
@@ -46,11 +53,23 @@ func flash_stamina_denied() -> void:
 	st_bar.position.x = 0.0
 	for dx in [3.0, -3.0, 2.0, -2.0, 0.0]:
 		_st_tw.tween_property(st_bar, "position:x", dx, 0.04)
-	_st_tw.tween_property(st_fill, "modulate", ST_LOW, 0.2)
+	_st_tw.tween_property(st_fill, "modulate", _stamina_tint(), 0.2)
 
-func set_xp(percent: float) -> void:
-	xp_bar.value = percent
-	xp_label.text = "XP %d%%" % percent
+func _update_stamina_tint() -> void:
+	if _st_tw and _st_tw.is_running(): return
+	st_fill.modulate = _stamina_tint()
+
+func _stamina_tint() -> Color:
+	return ST_READY if _st_cur >= _st_threshold else ST_LOW
+
+## needed = 0: cấp tối đa, thanh đầy.
+func set_xp(current: int, needed: int) -> void:
+	if needed <= 0:
+		xp_bar.value = xp_bar.max_value
+		xp_label.text = "MAX"
+		return
+	xp_bar.value = xp_bar.max_value * current / needed
+	xp_label.text = "XP %d%%" % (100 * current / needed)
 
 func set_level(lv: int) -> void:
 	level_label.text = "Cấp %d" % lv

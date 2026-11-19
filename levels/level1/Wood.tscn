@@ -2,6 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://d3jxdmqjmfl5q" path="res://assets/shaders/enemy/hit_flash.gdshader" id="2_ofqvb"]
 [ext_resource type="Texture2D" uid="uid://cwkkl08airpta" path="res://assets/foxy/fox_hat/foxy_hat_sprite_sheet.png" id="3_f8gpv"]
+[ext_resource type="PackedScene" uid="uid://dcyql2djk0qf1" path="res://scenes/npc/moc/companion.tscn" id="4_6252v"]
 [ext_resource type="Shader" uid="uid://cgnb5ur7cswd1" path="res://assets/shaders/stylized_sky.gdshader" id="5_tdyr3"]
 [ext_resource type="MeshLibrary" uid="uid://bso23mbuvlg72" path="res://assets/meshes/map_object_library.meshlib" id="7_2a27j"]
 [ext_resource type="PackedScene" uid="uid://c6nb42rm6fdem" path="res://scripts/area/see_through_zone.tscn" id="10_5mxnq"]
@@ -19,7 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://bp16ordsno5cg" path="res://scenes/objects/sea_water.tscn" id="sea_water"]
 [ext_resource type="MeshLibrary" uid="uid://7k15rlvgmuvx" path="res://assets/meshes/village_floor_library.meshlib" id="village_lib"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_fcgcq"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3ewpd"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_ofqvb")
@@ -93,8 +94,9 @@ size = Vector3(120, 50, 71.782036)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 325.5197, 1.7423928, 49.451065)
 
 [node name="Sprite3D" parent="Player" index="0" unique_id=604982565]
-material_override = SubResource("ShaderMaterial_fcgcq")
-frame = 288
+material_override = SubResource("ShaderMaterial_3ewpd")
+
+[node name="Companion" parent="." unique_id=667874076 instance=ExtResource("4_6252v")]
 
 [node name="CameraRig" parent="." unique_id=613861027 node_paths=PackedStringArray("target") instance=ExtResource("camera_rig")]
 target = NodePath("../Player")

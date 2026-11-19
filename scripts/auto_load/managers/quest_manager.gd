@@ -133,6 +133,8 @@ func complete(id: StringName) -> bool:
 			inv.add(item_id, quest.reward_items[item_id])
 	for f in quest.reward_flags:
 		WorldState.set_flag(f, true)
+	if quest.reward_xp > 0:
+		EventBus.xp_granted.emit(quest.reward_xp, quest)
 
 	_auto_track_on_complete(quest)
 	EventBus.quest_completed.emit(quest)

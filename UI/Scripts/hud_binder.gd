@@ -47,8 +47,16 @@ func bind_player(p: PlayerCharacter) -> void:
 	if p.mana:
 		p.mana.mana_changed.connect(hud.set_mana)
 		hud.set_mana(p.mana.current, p.mana.max_mana)
+	if p.stamina:
+		p.stamina.stamina_changed.connect(hud.set_stamina)
+		p.stamina.denied.connect(hud.flash_stamina_denied)
+		hud.set_stamina(p.stamina.current, p.stamina.max_stamina)
 	if p.dash:
-		hud.bind_dash(p.dash)
+		hud.set_stamina_threshold(p.dash.stamina_cost)    # thanh xám khi không đủ dash
+	if p.experience:
+		p.experience.xp_changed.connect(hud.set_xp)
+		p.experience.level_changed.connect(hud.set_level)
+		p.experience.leveled_up.connect(hud.show_level_up)
 	if p.skill_caster:
 		hud.bind_skills(p.skill_caster)
 	#if _inventory:
@@ -110,6 +118,7 @@ func _on_tracked_changed(quest: QuestData) -> void:
 		_show_tracker(quest)
 	else:
 		hud.tracker.visible = false
+
 
 func _redraw_tracker() -> void:
 	_on_tracked_changed(QuestManager.get_tracked())
