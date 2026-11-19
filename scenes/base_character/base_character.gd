@@ -70,6 +70,7 @@ var gravity_enabled: bool = true
 @onready var health: HealthComponent = get_node_or_null("HealthComponent")
 @onready var mana: ManaComponent = get_node_or_null("ManaComponent")
 @onready var status: StatusComponent = get_node_or_null("StatusComponent")
+@onready var stamina: StaminaComponent = get_node_or_null("StaminaComponent")
 
 var _next_animation = null
 var _next_direction: String = "down"

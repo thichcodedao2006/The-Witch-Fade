@@ -22,7 +22,11 @@ func _enter() -> void:
 
 	if e.data and e.data.defeat_flag != "":
 		WorldState.set_flag(e.data.defeat_flag, true)
+	if e.data and e.data.xp > 0:
+		EventBus.xp_granted.emit(e.data.xp, e)
+	
 	EventBus.entity_died.emit(e, null)
+	
 
 	# Giữ frame chết, chìm xuống đất, rồi tự xóa
 	var tween := e.create_tween()

@@ -35,14 +35,18 @@ func control_moving() -> bool:
 		change_state(_ground_move_state())
 	return true
 
-## Run hoặc Sprint tùy phím. Chưa có node Sprint thì luôn là Run.
+## Walk hoặc Sprint. Đang Sprint thì ở lại (Sprint tự thoát khi cạn hoặc thả phím).
 func _ground_move_state() -> FSMState:
-	if Input.is_action_pressed("sprint") and fsm.states.has("sprint"):
-		return fsm.states.sprint
-	return fsm.states.walk
+	var sprint = fsm.states.get("sprint")
+	if sprint == null:
+		return fsm.states.walk
+	if fsm.current_state == sprint:
+		return sprint if Input.is_action_pressed("sprint") else fsm.states.walk
+	return sprint if sprint.can_enter() else fsm.states.walk
 
 ## Control dash
 ## Can only dash when cooldown <= 0 and đủ thể lực
+## Bấm dash: kiểm tra hồi chiêu và thể lực. Thể lực bị trừ khi Dash thật sự bắt đầu.
 func control_dash() -> bool:
 	if not obj.controls_enabled:
 		obj.velocity.x = 0.0
@@ -50,9 +54,10 @@ func control_dash() -> bool:
 		return false
 	if not Input.is_action_just_pressed("dash") or obj.is_movement_locked():
 		return false
-	if obj.dash.can_dash():
-		change_state(fsm.states.dash)
-		return true
-	if not obj.dash.has_stamina():
-		obj.dash.notify_denied()
-	return false
+	if obj.stamina and not obj.stamina.has(obj.dash.stamina_cost):
+		obj.stamina.notify_denied()
+		return false
+	if not obj.dash.can_dash():
+		return false
+	change_state(fsm.states.dash)
+	return true

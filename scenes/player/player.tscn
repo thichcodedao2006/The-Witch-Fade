@@ -21,7 +21,9 @@
 [ext_resource type="Script" uid="uid://xe60xdto00vl" path="res://scripts/components/stats_component.gd" id="14_myrg7"]
 [ext_resource type="PackedScene" uid="uid://c1x6a4c0av33u" path="res://scenes/skills/player/moc/skills/leaf_cast_skill.tscn" id="19_3j4b4"]
 [ext_resource type="Script" uid="uid://bnsypn3brmp4t" path="res://scripts/inventory/skill_inventory.gd" id="19_lgqa7"]
+[ext_resource type="Script" uid="uid://bid16lttfyb3f" path="res://scripts/components/experience_component.gd" id="20_6cv16"]
 [ext_resource type="Script" uid="uid://gdxiht6hv2e5" path="res://scripts/components/skill_caster.gd" id="20_skcast"]
+[ext_resource type="Script" uid="uid://dnyp24lblf61t" path="res://scripts/components/stamina_component.gd" id="21_j4nxn"]
 [ext_resource type="Script" uid="uid://nn8vndcwpet0" path="res://scripts/inventory/item_inventory.gd" id="24_6cv16"]
 [ext_resource type="Script" uid="uid://ck3aodwlw50qf" path="res://scripts/camera/player/see_through_point.gd" id="25_6cv16"]
 [ext_resource type="Script" uid="uid://cx5axqwydxt15" path="res://scripts/shaders/hit_flash.gd" id="25_007i1"]
@@ -121,7 +123,7 @@ texture_filter = 0
 texture = ExtResource("3_ioxgp")
 hframes = 9
 vframes = 56
-frame = 315
+frame = 288
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=69861185]
 libraries/ = ExtResource("4_cnsyf")
@@ -131,6 +133,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.79773295, 0)
 shape = SubResource("CapsuleShape3D_fe31a")
 
 [node name="Direction" type="Node3D" parent="." unique_id=921974409]
+
+[node name="CastPoint" type="Marker3D" parent="Direction" unique_id=1852347286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3452239, 1.442081)
+
+[node name="RoiCastPoint" type="Marker3D" parent="Direction" unique_id=812414671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4929775, 1.2873037)
+
+[node name="CompanionAnchor" type="Marker3D" parent="Direction" unique_id=2114061905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1908119, 2.331224, 0.44447076)
 
 [node name="HurtArea3D" type="Area3D" parent="Direction" unique_id=1957971638]
 collision_layer = 4
@@ -143,12 +154,6 @@ metadata/_custom_type_script = "uid://coy8holsj103m"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/HurtArea3D" unique_id=826242385]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93140495, 0)
 shape = SubResource("CapsuleShape3D_ql73s")
-
-[node name="CastPoint" type="Marker3D" parent="Direction" unique_id=1852347286]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3452239, 1.442081)
-
-[node name="RoiCastPoint" type="Marker3D" parent="Direction" unique_id=812414671]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4929775, 1.2873037)
 
 [node name="Interactor" type="Area3D" parent="Direction" unique_id=2120782613]
 collision_layer = 0
@@ -225,6 +230,13 @@ metadata/_custom_type_script = "uid://dfsajn5c41g4h"
 [node name="StatsComponent" type="Node3D" parent="." unique_id=1331576187]
 script = ExtResource("14_myrg7")
 metadata/_custom_type_script = "uid://xe60xdto00vl"
+
+[node name="ExperienceComponent" type="Node3D" parent="." unique_id=657033974]
+script = ExtResource("20_6cv16")
+metadata/_custom_type_script = "uid://xe60xdto00vl"
+
+[node name="StaminaComponent" type="Node3D" parent="." unique_id=42605988]
+script = ExtResource("21_j4nxn")
 
 [node name="SkillCaster" type="Node" parent="." unique_id=931318437]
 script = ExtResource("20_skcast")

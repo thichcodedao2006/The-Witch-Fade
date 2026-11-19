@@ -31,3 +31,7 @@ signal quest_started(quest: QuestData)
 signal quest_progress_changed(quest: QuestData)
 signal quest_completed(quest: QuestData)
 signal quest_tracked_changed(quest: QuestData)   # null = không theo dõi gì
+
+# --- Exp ---
+## Cộng XP cho Player. source: kẻ địch bị hạ, QuestData…
+signal xp_granted(amount: int, source: Object)
