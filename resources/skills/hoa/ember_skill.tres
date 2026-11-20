@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EmberSkillData" format=3 uid="uid://bbkibnksoghd7"]
+
+[ext_resource type="Script" uid="uid://cni46pw5crhdb" path="res://scripts/skills/data/projectile/ember/ember_skill_data.gd" id="1_7834p"]
+[ext_resource type="Texture2D" uid="uid://dj0k7k825vvyd" path="res://assets/vfx/hoa/ember/ember_projectile/ember_projectile_00.png" id="1_pbft4"]
+[ext_resource type="PackedScene" uid="uid://cveg5g618gyn6" path="res://scenes/skills/player/hoa/skills/ember_skill.tscn" id="2_nop0x"]
+
+[resource]
+script = ExtResource("1_7834p")
+range_m = Array[float]([14.0, 6.0])
+bonus_chance = 0.15
+id = &"HOA-00"
+display_name = "Tàn lửa"
+element = 4
+category = 0
+description = "Đòn nền. Cầu lửa bay thẳng 6 m, Power 32, 15% gây 1 tầng Thiêu đốt. Bắn liên tục: phát thứ 3 to hơn, Power ×1,5.	"
+icon = ExtResource("1_pbft4")
+max_level = 1
+power = Array[float]([32.0, 0.0])
+cooldown = Array[float]([0.7, 0.0])
+scene = ExtResource("2_nop0x")
+metadata/_custom_type_script = "uid://cni46pw5crhdb"

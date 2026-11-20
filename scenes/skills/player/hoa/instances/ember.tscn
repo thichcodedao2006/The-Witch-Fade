@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cq2l1rbmte578"]
+
+[ext_resource type="Script" uid="uid://bere20240ukx2" path="res://scenes/skills/player/hoa/instances/ember.gd" id="1_kukdr"]
+[ext_resource type="PackedScene" uid="uid://cl8tk51rbh3ap" path="res://scenes/skills/player/hoa/effects/ember_big_hit_effect.tscn" id="2_k2f88"]
+[ext_resource type="SpriteFrames" uid="uid://bnftedylhuvy6" path="res://assets/vfx/hoa/HOA-00/HOA-00.tres" id="2_kukdr"]
+[ext_resource type="Resource" uid="uid://cjk5cvnbts1b8" path="res://resources/combat/status/burn.tres" id="2_q8x4q"]
+[ext_resource type="PackedScene" uid="uid://qlm5s42hfkkr" path="res://scenes/skills/player/hoa/effects/ember_hit_effect.tscn" id="3_3iwhc"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_to0j5"]
+radius = 0.25336745
+
+[node name="Ember" type="Area3D" unique_id=1725911529 node_paths=PackedStringArray("collision_shape", "visual")]
+collision_layer = 0
+collision_mask = 17
+monitorable = false
+script = ExtResource("1_kukdr")
+collision_shape = NodePath("CollisionShape3D")
+empowered_hit_effect = ExtResource("2_k2f88")
+visual = NodePath("Visual")
+hit_effect = ExtResource("3_3iwhc")
+bonus_status = ExtResource("2_q8x4q")
+metadata/_custom_type_script = "uid://bbloi2mcbkfh6"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1227377181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13531214, -0.0045980215, 0)
+shape = SubResource("SphereShape3D_to0j5")
+
+[node name="Visual" type="Node3D" parent="." unique_id=347574305]
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="Visual" unique_id=1063252734]
+pixel_size = 0.06
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = ExtResource("2_kukdr")
+animation = &"fly"
+autoplay = "fly"
+frame_progress = 0.34843534

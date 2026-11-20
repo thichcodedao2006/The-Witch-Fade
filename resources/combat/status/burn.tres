@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://cjk5cvnbts1b8"]
+
+[ext_resource type="Script" uid="uid://bitjutbw28a0t" path="res://resources/combat/state_modifier.gd" id="1_0qtct"]
+[ext_resource type="Script" uid="uid://gprm48dq260n" path="res://resources/combat/status_data.gd" id="2_qros3"]
+[ext_resource type="SpriteFrames" uid="uid://bnftedylhuvy6" path="res://assets/vfx/hoa/HOA-00/HOA-00.tres" id="3_qros3"]
+
+[sub_resource type="Resource" id="Resource_3if0x"]
+script = ExtResource("1_0qtct")
+stat = 6
+op = 2
+value = 0.9
+metadata/_custom_type_script = "uid://bitjutbw28a0t"
+
+[resource]
+script = ExtResource("2_qros3")
+id = &"burn"
+display_name = "Thiêu đốt"
+element = 4
+duration = 4.0
+max_stacks = 3
+stack_rule = 0
+tags = Array[StringName]([&"burn"])
+modifiers = Array[ExtResource("1_0qtct")]([SubResource("Resource_3if0x")])
+damage_per_second = 6.0
+vfx_frames = ExtResource("3_qros3")
+vfx_animation = &"burn"
+vfx_pixel_size = 0.03
+vfx_anchor = 1
+metadata/_custom_type_script = "uid://gprm48dq260n"
