@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://qlm5s42hfkkr"]
+
+[ext_resource type="Script" uid="uid://c28rm0qgxnquh" path="res://scripts/vfx/one_shot_effect.gd" id="1_66j4d"]
+[ext_resource type="SpriteFrames" uid="uid://bnftedylhuvy6" path="res://assets/vfx/hoa/HOA-00/HOA-00.tres" id="1_tbnrc"]
+
+[node name="EmberHitEffect" type="Node3D" unique_id=541943736]
+script = ExtResource("1_66j4d")
+lifetime = 0.5
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=325940135]
+pixel_size = 0.06
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = ExtResource("1_tbnrc")
+animation = &"impact"

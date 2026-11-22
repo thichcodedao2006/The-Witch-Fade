@@ -1,29 +1,29 @@
 [gd_scene format=3 uid="uid://b1ebrknvwy4s0"]
 
-[ext_resource type="Script" uid="uid://0bi3a5yyq2m2" path="res://UI/Scripts/player_frame.gd" id="1_4rvd4"]
-[ext_resource type="Texture2D" uid="uid://culw87slnotty" path="res://assets/ui/01_HUD/01_KhungNhanVat/HUD_Portrait_Frame.png" id="2_7my5s"]
-[ext_resource type="Texture2D" uid="uid://dn2glcwh1xp88" path="res://assets/ui/03_Icons/PNG_72px/Icon_ChanDung.png" id="3_p4p1y"]
-[ext_resource type="Texture2D" uid="uid://bh1s28ifxls4l" path="res://assets/ui/01_HUD/01_KhungNhanVat/HUD_Level_Badge.png" id="4_lpqic"]
-[ext_resource type="Script" uid="uid://dmuk0n1453hw4" path="res://UI/Scripts/twf_bar.gd" id="5_c44ch"]
-[ext_resource type="Texture2D" uid="uid://be5cvc5hx36wi" path="res://assets/ui/02_Quest/02_DanhSach/Quest_ListItem_Selected.png" id="5_no635"]
-[ext_resource type="Texture2D" uid="uid://op2uwxmut603" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_HP_Frame.png" id="6_ile0k"]
-[ext_resource type="Texture2D" uid="uid://c6t0bxerhewm3" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_Lag_Fill.png" id="7_g8jm5"]
-[ext_resource type="Texture2D" uid="uid://d3xhtdb1tnor5" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_HP_Fill.png" id="8_127fb"]
-[ext_resource type="Texture2D" uid="uid://bmrm8dpya6pkg" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_Mana_Frame.png" id="9_0p0ef"]
-[ext_resource type="Texture2D" uid="uid://syqsgl587jnq" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_Mana_Fill.png" id="10_pddle"]
-[ext_resource type="Texture2D" uid="uid://cudwylyckiru0" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_XP_Frame.png" id="11_fak75"]
-[ext_resource type="Texture2D" uid="uid://dcj36c5vxf2qf" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_XP_Fill.png" id="12_tkuvv"]
-[ext_resource type="Texture2D" uid="uid://b4maekph7w727" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_Stamina_Frame.png" id="13_stfr"]
-[ext_resource type="Texture2D" uid="uid://cf4wbm78hv3sv" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_Stamina_Fill.png" id="14_stfl"]
-[ext_resource type="Texture2D" uid="uid://deimyg8ipdycy" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Gold_Plate.png" id="16_urapc"]
-[ext_resource type="Texture2D" uid="uid://b83dr7g44jteu" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Icon_Gold.png" id="17_tvyet"]
+[ext_resource type="Script" uid="uid://0bi3a5yyq2m2" path="res://ui/scripts/player_frame.gd" id="1_w2etv"]
+[ext_resource type="Texture2D" uid="uid://culw87slnotty" path="res://assets/ui/01_HUD/01_KhungNhanVat/HUD_Portrait_Frame.png" id="2_m0cv4"]
+[ext_resource type="Texture2D" uid="uid://dn2glcwh1xp88" path="res://assets/ui/03_Icons/PNG_72px/Icon_ChanDung.png" id="3_6d2pv"]
+[ext_resource type="Texture2D" uid="uid://bh1s28ifxls4l" path="res://assets/ui/01_HUD/01_KhungNhanVat/HUD_Level_Badge.png" id="4_3dw00"]
+[ext_resource type="Texture2D" uid="uid://be5cvc5hx36wi" path="res://assets/ui/02_Quest/02_DanhSach/Quest_ListItem_Selected.png" id="5_ncyy6"]
+[ext_resource type="Script" uid="uid://dmuk0n1453hw4" path="res://ui/scripts/twf_bar.gd" id="6_3uvn6"]
+[ext_resource type="Texture2D" uid="uid://op2uwxmut603" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_HP_Frame.png" id="7_e6uor"]
+[ext_resource type="Texture2D" uid="uid://c6t0bxerhewm3" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_Lag_Fill.png" id="8_djcpt"]
+[ext_resource type="Texture2D" uid="uid://d3xhtdb1tnor5" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_HP_Fill.png" id="9_y7ub3"]
+[ext_resource type="Texture2D" uid="uid://bmrm8dpya6pkg" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_Mana_Frame.png" id="10_f82pi"]
+[ext_resource type="Texture2D" uid="uid://syqsgl587jnq" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_Mana_Fill.png" id="11_xh6ba"]
+[ext_resource type="Texture2D" uid="uid://b4maekph7w727" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_Stamina_Frame.png" id="12_xnsl7"]
+[ext_resource type="Texture2D" uid="uid://cf4wbm78hv3sv" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_Stamina_Fill.png" id="13_hc7p4"]
+[ext_resource type="Texture2D" uid="uid://cudwylyckiru0" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_XP_Frame.png" id="14_fpbjs"]
+[ext_resource type="Texture2D" uid="uid://dcj36c5vxf2qf" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_XP_Fill.png" id="15_f4g61"]
+[ext_resource type="Texture2D" uid="uid://deimyg8ipdycy" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Gold_Plate.png" id="16_t15hh"]
+[ext_resource type="Texture2D" uid="uid://b83dr7g44jteu" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Icon_Gold.png" id="17_vr417"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gi865"]
 content_margin_left = 14.5
 content_margin_top = 9.0
 content_margin_right = 14.5
 content_margin_bottom = 9.0
-texture = ExtResource("16_urapc")
+texture = ExtResource("16_t15hh")
 texture_margin_left = 14.5
 texture_margin_top = 14.5
 texture_margin_right = 14.5
@@ -36,12 +36,13 @@ offset_right = 408.0
 offset_bottom = 90.0
 scale = Vector2(1.2029918, 1.1965241)
 mouse_filter = 2
-script = ExtResource("1_4rvd4")
+script = ExtResource("1_w2etv")
 
 [node name="Portrait" type="Control" parent="." unique_id=1708117143]
 anchors_preset = 0
+offset_top = 10.0
 offset_right = 75.5
-offset_bottom = 87.0
+offset_bottom = 97.0
 mouse_filter = 2
 
 [node name="Frame" type="TextureRect" parent="Portrait" unique_id=299314226]
@@ -49,7 +50,7 @@ layout_mode = 0
 offset_right = 76.0
 offset_bottom = 76.0
 mouse_filter = 2
-texture = ExtResource("2_7my5s")
+texture = ExtResource("2_m0cv4")
 
 [node name="Image" type="TextureRect" parent="Portrait" unique_id=1704669996]
 modulate = Color(0.6039216, 0.48235294, 0.34509805, 1)
@@ -60,7 +61,7 @@ offset_top = 18.0
 offset_right = 57.5
 offset_bottom = 57.5
 mouse_filter = 2
-texture = ExtResource("3_p4p1y")
+texture = ExtResource("3_6d2pv")
 expand_mode = 1
 stretch_mode = 5
 
@@ -71,7 +72,7 @@ offset_top = 67.0
 offset_right = 63.5
 offset_bottom = 85.0
 mouse_filter = 2
-texture = ExtResource("4_lpqic")
+texture = ExtResource("4_3dw00")
 
 [node name="Label" type="Label" parent="Portrait/LevelBadge" unique_id=547818153]
 layout_mode = 0
@@ -87,10 +88,10 @@ vertical_alignment = 1
 
 [node name="Bars" type="Control" parent="." unique_id=38220412]
 anchors_preset = 0
-offset_left = 89.77617
-offset_top = 11.700559
-offset_right = 383.77618
-offset_bottom = 101.70056
+offset_left = 89.776
+offset_top = 12.0
+offset_right = 383.776
+offset_bottom = 102.0
 mouse_filter = 2
 
 [node name="TextureRect" type="TextureRect" parent="Bars" unique_id=1632362482]
@@ -100,7 +101,7 @@ offset_top = -2.5072622
 offset_right = 342.46356
 offset_bottom = 53.492737
 scale = Vector2(0.935, 1.45)
-texture = ExtResource("5_no635")
+texture = ExtResource("5_ncyy6")
 
 [node name="HP" type="Control" parent="Bars" unique_id=1121726482]
 anchors_preset = 0
@@ -108,14 +109,14 @@ offset_top = 5.5
 offset_right = 243.0
 offset_bottom = 19.5
 mouse_filter = 2
-script = ExtResource("5_c44ch")
+script = ExtResource("6_3uvn6")
 
 [node name="Frame" type="TextureRect" parent="Bars/HP" unique_id=140144710]
 layout_mode = 0
 offset_right = 243.0
 offset_bottom = 14.0
 mouse_filter = 2
-texture = ExtResource("6_ile0k")
+texture = ExtResource("7_e6uor")
 
 [node name="Lag" type="TextureProgressBar" parent="Bars/HP" unique_id=66870722]
 layout_mode = 0
@@ -126,7 +127,7 @@ offset_bottom = 14.0
 mouse_filter = 2
 value = 100.0
 nine_patch_stretch = true
-texture_progress = ExtResource("7_g8jm5")
+texture_progress = ExtResource("8_djcpt")
 
 [node name="Fill" type="TextureProgressBar" parent="Bars/HP" unique_id=199430249]
 layout_mode = 0
@@ -136,7 +137,7 @@ offset_right = 1.0
 offset_bottom = 1.0
 mouse_filter = 2
 value = 100.0
-texture_progress = ExtResource("8_127fb")
+texture_progress = ExtResource("9_y7ub3")
 
 [node name="HPLabel" type="Label" parent="Bars" unique_id=1111458776]
 layout_mode = 0
@@ -154,14 +155,14 @@ offset_top = 27.0
 offset_right = 207.0
 offset_bottom = 38.0
 mouse_filter = 2
-script = ExtResource("5_c44ch")
+script = ExtResource("6_3uvn6")
 
 [node name="Frame" type="TextureRect" parent="Bars/Mana" unique_id=1328832364]
 layout_mode = 0
 offset_right = 207.0
 offset_bottom = 11.0
 mouse_filter = 2
-texture = ExtResource("9_0p0ef")
+texture = ExtResource("10_f82pi")
 
 [node name="Fill" type="TextureProgressBar" parent="Bars/Mana" unique_id=987331130]
 layout_mode = 0
@@ -171,7 +172,7 @@ offset_right = 1.0
 offset_bottom = 1.0
 mouse_filter = 2
 value = 100.0
-texture_progress = ExtResource("10_pddle")
+texture_progress = ExtResource("11_xh6ba")
 
 [node name="ManaLabel" type="Label" parent="Bars" unique_id=1310282354]
 layout_mode = 0
@@ -190,14 +191,14 @@ offset_top = 45.966476
 offset_right = 207.0
 offset_bottom = 54.966476
 mouse_filter = 2
-script = ExtResource("5_c44ch")
+script = ExtResource("6_3uvn6")
 
 [node name="Frame" type="TextureRect" parent="Bars/Stamina" unique_id=1718657233]
 layout_mode = 0
 offset_right = 207.0
 offset_bottom = 9.0
 mouse_filter = 2
-texture = ExtResource("13_stfr")
+texture = ExtResource("12_xnsl7")
 expand_mode = 1
 
 [node name="Fill" type="TextureProgressBar" parent="Bars/Stamina" unique_id=939223737]
@@ -209,7 +210,7 @@ offset_bottom = 8.0
 mouse_filter = 2
 value = 100.0
 nine_patch_stretch = true
-texture_progress = ExtResource("14_stfl")
+texture_progress = ExtResource("13_hc7p4")
 
 [node name="StaminaTag" type="Label" parent="Bars" unique_id=562269015]
 layout_mode = 0
@@ -230,14 +231,14 @@ offset_top = 61.845806
 offset_right = 210.32504
 offset_bottom = 66.84581
 mouse_filter = 2
-script = ExtResource("5_c44ch")
+script = ExtResource("6_3uvn6")
 
 [node name="Frame" type="TextureRect" parent="Bars/XP" unique_id=772509353]
 layout_mode = 0
 offset_right = 207.0
 offset_bottom = 5.0
 mouse_filter = 2
-texture = ExtResource("11_fak75")
+texture = ExtResource("14_fpbjs")
 
 [node name="Fill" type="TextureProgressBar" parent="Bars/XP" unique_id=668352767]
 layout_mode = 0
@@ -247,7 +248,7 @@ offset_right = 1.0
 offset_bottom = 1.0
 mouse_filter = 2
 value = 100.0
-texture_progress = ExtResource("12_tkuvv")
+texture_progress = ExtResource("15_f4g61")
 
 [node name="XPLabel" type="Label" parent="Bars" unique_id=1556350065]
 layout_mode = 0
@@ -269,11 +270,14 @@ mouse_filter = 2
 theme_override_constants/separation = 7
 
 [node name="Gold" type="PanelContainer" parent="." unique_id=689436964]
-layout_mode = 0
-offset_left = 79.80104
-offset_top = 93.60446
-offset_right = 172.80104
-offset_bottom = 134.60446
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = 55.0
+offset_right = 93.0
+offset_bottom = 96.0
+grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_gi865")
 
@@ -287,7 +291,7 @@ custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
-texture = ExtResource("17_tvyet")
+texture = ExtResource("17_vr417")
 expand_mode = 1
 stretch_mode = 5
 

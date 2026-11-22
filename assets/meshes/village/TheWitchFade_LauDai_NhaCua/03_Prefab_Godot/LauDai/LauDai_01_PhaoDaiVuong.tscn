@@ -1,0 +1,76 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="PackedScene" path="../../01_CastleKit_DoiMau/GLB/TWF_Castle_Corner_1.glb" id="1_r"]
+[ext_resource type="PackedScene" path="../../01_CastleKit_DoiMau/GLB/TWF_Castle_Gate_1_Open.glb" id="2_r"]
+[ext_resource type="PackedScene" path="../../01_CastleKit_DoiMau/GLB/TWF_Castle_Wall_Double.glb" id="3_r"]
+[ext_resource type="PackedScene" path="../../01_CastleKit_DoiMau/GLB/TWF_Castle_Wall_Single.glb" id="4_r"]
+[ext_resource type="PackedScene" path="../../01_CastleKit_DoiMau/GLB/TWF_Castle_Tower_1.glb" id="5_r"]
+[ext_resource type="PackedScene" path="../Nha/Nha_02_NhaHaiTang.tscn" id="6_r"]
+[ext_resource type="PackedScene" path="../Nha/Nha_03_NhaGachDai.tscn" id="7_r"]
+[ext_resource type="PackedScene" path="../Nha/Nha_01_NhaDanNho.tscn" id="8_r"]
+[ext_resource type="PackedScene" path="../Nha/Nha_05_NhaGocCho.tscn" id="9_r"]
+[ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Prop_Crate.gltf" id="10_r"]
+[ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Prop_Wagon.gltf" id="11_r"]
+
+[node name="LauDai_01_PhaoDaiVuong" type="Node3D"]
+editor_description = "Pháo đài vuông ~54×64 m: tháp vuông, cổng mở phía nam, tháp chính + 4 nhà trong sân"
+
+[node name="Corner_1_01" parent="." instance=ExtResource("1_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.91, 0, 32.52)
+
+[node name="Corner_1_02" parent="." instance=ExtResource("1_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -27.72, 0, 31.71)
+
+[node name="Corner_1_03" parent="." instance=ExtResource("1_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -26.91, 0, -32.52)
+
+[node name="Corner_1_04" parent="." instance=ExtResource("1_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 27.72, 0, -31.71)
+
+[node name="Gate_1_Open_01" parent="." instance=ExtResource("2_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.125773, 0, 32.02)
+
+[node name="Wall_Double_01" parent="." instance=ExtResource("3_r")]
+transform = Transform3D(0, 0, 0.929106, 0, 1, 0, -1, 0, 0, 0.145773, 0, -32)
+
+[node name="Wall_Single_01" parent="." instance=ExtResource("4_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.03002, 27.18, 0, -9.72814)
+
+[node name="Tower_1_01" parent="." instance=ExtResource("5_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.2, 0, 0.175773)
+
+[node name="Wall_Single_02" parent="." instance=ExtResource("4_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.03002, 27.18, 0, 10.0797)
+
+[node name="Wall_Single_03" parent="." instance=ExtResource("4_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.03002, -27.22, 0, -10.0797)
+
+[node name="Tower_1_02" parent="." instance=ExtResource("5_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.2, 0, -0.175773)
+
+[node name="Wall_Single_04" parent="." instance=ExtResource("4_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.03002, -27.22, 0, 9.72814)
+
+[node name="Tower_1_03" parent="." instance=ExtResource("5_r")]
+transform = Transform3D(1.4, 0, 0, 0, 1.25, 0, 0, 0, 1.4, 0, 0, -20)
+
+[node name="Nha_02_NhaHaiTang_01" parent="." instance=ExtResource("6_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, -14)
+
+[node name="Nha_03_NhaGachDai_01" parent="." instance=ExtResource("7_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16, 0, -2)
+
+[node name="Nha_01_NhaDanNho_01" parent="." instance=ExtResource("8_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15, 0, 8)
+
+[node name="Nha_05_NhaGocCho_01" parent="." instance=ExtResource("9_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10, 0, 16)
+
+[node name="Prop_Crate_01" parent="." instance=ExtResource("10_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 24)
+
+[node name="Prop_Crate_02" parent="." instance=ExtResource("10_r")]
+transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, 7.2, 0, 24.6)
+
+[node name="Prop_Wagon_01" parent="." instance=ExtResource("11_r")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -6, 0, 22)

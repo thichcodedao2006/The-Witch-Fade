@@ -24,22 +24,29 @@ func control_moving() -> bool:
 		obj.stop_horizontal()
 		return false
 	var input: Vector2 = Input.get_vector("left", "right", "up", "down")
-	var is_moving: bool = input.length() > 0.1
-	if is_moving:
-		obj.change_direction(BaseCharacter.direction_from_input(input))
-		obj.set_sprinting(Input.is_action_pressed("sprint"))
-		var speed: float = obj.get_move_speed()
-		obj.velocity.x = speed * input.x
-		obj.velocity.z = speed * input.y
-		if obj.is_on_floor():
-			change_state(fsm.states.run)
-		return true
-	else:
+	if input.length() <= 0.1:
 		obj.stop_horizontal()
-	return false
+		return false
+	obj.face_input(input)
+	var speed: float = obj.get_move_speed()
+	obj.velocity.x = speed * input.x
+	obj.velocity.z = speed * input.y
+	if obj.is_on_floor():
+		change_state(_ground_move_state())
+	return true
+
+## Walk hoặc Sprint. Đang Sprint thì ở lại (Sprint tự thoát khi cạn hoặc thả phím).
+func _ground_move_state() -> FSMState:
+	var sprint = fsm.states.get("sprint")
+	if sprint == null:
+		return fsm.states.walk
+	if fsm.current_state == sprint:
+		return sprint if Input.is_action_pressed("sprint") else fsm.states.walk
+	return sprint if sprint.can_enter() else fsm.states.walk
 
 ## Control dash
 ## Can only dash when cooldown <= 0 and đủ thể lực
+## Bấm dash: kiểm tra hồi chiêu và thể lực. Thể lực bị trừ khi Dash thật sự bắt đầu.
 func control_dash() -> bool:
 	if not obj.controls_enabled:
 		obj.velocity.x = 0.0
@@ -47,9 +54,10 @@ func control_dash() -> bool:
 		return false
 	if not Input.is_action_just_pressed("dash") or obj.is_movement_locked():
 		return false
-	if obj.dash.can_dash():
-		change_state(fsm.states.dash)
-		return true
-	if not obj.dash.has_stamina():
-		obj.dash.notify_denied()
-	return false
+	if obj.stamina and not obj.stamina.has(obj.dash.stamina_cost):
+		obj.stamina.notify_denied()
+		return false
+	if not obj.dash.can_dash():
+		return false
+	change_state(fsm.states.dash)
+	return true

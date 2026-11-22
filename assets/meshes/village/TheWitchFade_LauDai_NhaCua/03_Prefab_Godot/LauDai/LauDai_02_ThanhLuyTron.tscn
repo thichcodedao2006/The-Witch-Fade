@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://e5q2bf0q8orw"]
+
+[ext_resource type="PackedScene" uid="uid://cbi3xewe8mrt3" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/01_CastleKit_DoiMau/GLB/TWF_Castle_Corner_2.glb" id="1_r"]
+[ext_resource type="PackedScene" uid="uid://8vn311g6swhh" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/01_CastleKit_DoiMau/GLB/TWF_Castle_Gate_2_Open.glb" id="2_r"]
+[ext_resource type="PackedScene" uid="uid://cv78pqjfimnkv" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/01_CastleKit_DoiMau/GLB/TWF_Castle_Wall_Double.glb" id="3_r"]
+[ext_resource type="PackedScene" uid="uid://8i5pt6lj1g2k" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/01_CastleKit_DoiMau/GLB/TWF_Castle_Tower_2.glb" id="4_r"]
+[ext_resource type="PackedScene" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/03_Prefab_Godot/Nha/Nha_02_NhaHaiTang.tscn" id="5_r"]
+[ext_resource type="PackedScene" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/03_Prefab_Godot/Nha/Nha_04_ThapCanhLang.tscn" id="6_r"]
+[ext_resource type="PackedScene" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/03_Prefab_Godot/Nha/Nha_03_NhaGachDai.tscn" id="7_r"]
+[ext_resource type="PackedScene" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/03_Prefab_Godot/Nha/Nha_05_NhaGocCho.tscn" id="8_r"]
+[ext_resource type="PackedScene" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/03_Prefab_Godot/Nha/Nha_01_NhaDanNho.tscn" id="9_r"]
+[ext_resource type="PackedScene" uid="uid://ggb0c4i2qstw" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/Prop_Crate.gltf" id="10_r"]
+[ext_resource type="PackedScene" uid="uid://b4wkmw87ec8m6" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/Prop_Wagon.gltf" id="11_r"]
+[ext_resource type="PackedScene" uid="uid://deus1vvyrcpa8" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/Prop_WoodenFence_Single.gltf" id="12_r"]
+
+[node name="LauDai_02_ThanhLuyTron" type="Node3D" unique_id=255772697]
+editor_description = "Thành luỹ tháp tròn ~55×90 m: cổng mở phía nam, cụm 3 tháp chính + 7 nhà trong sân"
+
+[node name="Corner_2_01" parent="." unique_id=484390831 instance=ExtResource("1_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.42, 0, 41.89)
+
+[node name="Corner_2_02" parent="." unique_id=210428512 instance=ExtResource("1_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -24.39, 0, 41.92)
+
+[node name="Corner_2_03" parent="." unique_id=1706923449 instance=ExtResource("1_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -24.42, 0, -41.89)
+
+[node name="Corner_2_04" parent="." unique_id=987048630 instance=ExtResource("1_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 24.39, 0, -41.92)
+
+[node name="Gate_2_Open_01" parent="." unique_id=1963693213 instance=ExtResource("2_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.221986, 0, 44.88)
+
+[node name="Wall_Double_01" parent="." unique_id=118785149 instance=ExtResource("3_r")]
+transform = Transform3D(0, 0, 0.972302, 0, 1, 0, -1, 0, 0, -0.131986, 0, -45)
+
+[node name="Wall_Double_02" parent="." unique_id=2032982613 instance=ExtResource("3_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.063, 27.5, 0, -16.4842)
+
+[node name="Tower_2_01" parent="." unique_id=2116005648 instance=ExtResource("4_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 0, -0.101986)
+
+[node name="Wall_Double_03" parent="." unique_id=904589408 instance=ExtResource("3_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.063, 27.5, 0, 16.2203)
+
+[node name="Wall_Double_04" parent="." unique_id=1976784513 instance=ExtResource("3_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.063, -27.5, 0, -16.2803)
+
+[node name="Tower_2_02" parent="." unique_id=1809147109 instance=ExtResource("4_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.5, 0, 0.101986)
+
+[node name="Wall_Double_05" parent="." unique_id=1324185553 instance=ExtResource("3_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.063, -27.5, 0, 16.4242)
+
+[node name="Tower_2_03" parent="." unique_id=167957752 instance=ExtResource("4_r")]
+transform = Transform3D(1.5, 0, 0, 0, 1.3, 0, 0, 0, 1.5, 0, 0, -32)
+
+[node name="Tower_2_04" parent="." unique_id=753037055 instance=ExtResource("4_r")]
+transform = Transform3D(0.9, 0, 0, 0, 0.8, 0, 0, 0, 0.9, -9, 0, -30)
+
+[node name="Tower_2_05" parent="." unique_id=1166681653 instance=ExtResource("4_r")]
+transform = Transform3D(0.9, 0, 0, 0, 0.8, 0, 0, 0, 0.9, 9, 0, -30)
+
+[node name="Nha_02_NhaHaiTang_01" parent="." unique_id=826857388 instance=ExtResource("5_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13, 0, -16)
+
+[node name="Nha_04_ThapCanhLang_01" parent="." unique_id=2019235656 instance=ExtResource("6_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 15, 0, -18)
+
+[node name="Nha_03_NhaGachDai_01" parent="." unique_id=2117709731 instance=ExtResource("7_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -16, 0, 10)
+
+[node name="Nha_05_NhaGocCho_01" parent="." unique_id=1679626663 instance=ExtResource("8_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 14, 0, 4)
+
+[node name="Nha_05_NhaGocCho_02" parent="." unique_id=1132241065 instance=ExtResource("8_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 14, 0, 14)
+
+[node name="Nha_01_NhaDanNho_01" parent="." unique_id=1335300750 instance=ExtResource("9_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15, 0, 30)
+
+[node name="Nha_01_NhaDanNho_02" parent="." unique_id=319490480 instance=ExtResource("9_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 15, 0, 30)
+
+[node name="Prop_Crate_01" parent="." unique_id=1852624773 instance=ExtResource("10_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 38)
+
+[node name="Prop_Crate_02" parent="." unique_id=668503313 instance=ExtResource("10_r")]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 5.1, 0, 38.5)
+
+[node name="Prop_Wagon_01" parent="." unique_id=893475561 instance=ExtResource("11_r")]
+transform = Transform3D(0.906308, 0, -0.422618, 0, 1, 0, 0.422618, 0, 0.906308, -5, 0, 36)
+
+[node name="Prop_WoodenFence_Single_01" parent="." unique_id=485118116 instance=ExtResource("12_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -20, 0, 22)
+
+[node name="Prop_WoodenFence_Single_02" parent="." unique_id=535193989 instance=ExtResource("12_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -20, 0, 24.1)

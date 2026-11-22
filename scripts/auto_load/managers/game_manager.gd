@@ -92,3 +92,13 @@ func _fade_to(alpha: float) -> void:
 	var tween := create_tween()
 	tween.tween_property(_fade_rect, "modulate:a", alpha, FADE_TIME)
 	await tween.finished
+	
+# ---------- Debug ----------
+func _unhandled_key_input(e: InputEvent) -> void:
+	if not (e is InputEventKey and e.pressed):
+		return
+	match (e as InputEventKey).keycode:
+		KEY_F1: WorldState.set_flag("moc.gate.reached", true)        # tới cổng → quest tự nhận
+		KEY_F2: WorldState.add_counter("moc.gate.killed")            # giả lập 1 con Ong chết
+		KEY_F3: WorldState.set_flag("moc.gate.cleared", true)        # giả lập dọn sạch nhóm
+		KEY_F4: QuestManager.set_objective_flag(&"mq_moc_01", 1)     # giả lập nói chuyện xong

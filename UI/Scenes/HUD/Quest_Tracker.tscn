@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cygwd84et47t0"]
 
-[ext_resource type="Script" uid="uid://blad5ehh18nk4" path="res://UI/Scripts/quest_tracker.gd" id="1_4fbpm"]
+[ext_resource type="Script" uid="uid://blad5ehh18nk4" path="res://ui/scripts/quest_tracker.gd" id="1_4fbpm"]
 [ext_resource type="Texture2D" uid="uid://x1dc2r7436jg" path="res://assets/ui/02_Quest/05_TheoDoiHUD/Quest_Tracker_Panel.png" id="2_gsedj"]
 [ext_resource type="Texture2D" uid="uid://blgwb30n2h6mv" path="res://assets/ui/02_Quest/05_TheoDoiHUD/Quest_Icon_Scroll.png" id="3_y42rn"]
 

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="NPCData" format=3 uid="uid://bkqyfthvqa68h"]
+
+[ext_resource type="Script" uid="uid://cjapja56xd75c" path="res://scripts/dialog/data/npc_dialog.gd" id="1_q36s2"]
+[ext_resource type="Script" uid="uid://cxvugdvgnuagx" path="res://scripts/npc/data/npc_data.gd" id="2_vtrr4"]
+
+[resource]
+script = ExtResource("2_vtrr4")
+npc_id = &"companion"
+display_name = "Thực thể"
+metadata/_custom_type_script = "uid://cxvugdvgnuagx"

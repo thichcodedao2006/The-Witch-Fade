@@ -59,3 +59,5 @@ class Anim:
 	const DASH := "dash"
 	const JUMP := "jump"
 	const FALL := "fall"
+	const WALK := "walk"
+	const SPRINT := "sprint"

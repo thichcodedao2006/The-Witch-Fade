@@ -4,7 +4,7 @@
 
 [sub_resource type="Animation" id="Animation_attack_staff_down"]
 resource_name = "attack_staff_down"
-length = 0.4286
+length = 0.4
 step = 0.0714
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -57,7 +57,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_attack_staff_down_left"]
 resource_name = "attack_staff_down_left"
-length = 0.4286
+length = 0.4
 step = 0.0714
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -110,7 +110,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_attack_staff_down_right"]
 resource_name = "attack_staff_down_right"
-length = 0.4286
+length = 0.4
 step = 0.0714
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -163,7 +163,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_attack_staff_left"]
 resource_name = "attack_staff_left"
-length = 0.4286
+length = 0.4
 step = 0.0714
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -216,7 +216,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_attack_staff_right"]
 resource_name = "attack_staff_right"
-length = 0.4286
+length = 0.4
 step = 0.0714
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -269,7 +269,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_attack_staff_up"]
 resource_name = "attack_staff_up"
-length = 0.4286
+length = 0.4
 step = 0.0714
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -322,7 +322,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_attack_staff_up_left"]
 resource_name = "attack_staff_up_left"
-length = 0.4286
+length = 0.4
 step = 0.0714
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -375,7 +375,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_attack_staff_up_right"]
 resource_name = "attack_staff_up_right"
-length = 0.4286
+length = 0.4
 step = 0.0714
 tracks/0/type = "value"
 tracks/0/imported = false

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dndis300o0rwu"]
+
+[ext_resource type="Script" uid="uid://bo2po3pv1nn58" path="res://scripts/area/quest_zone.gd" id="1_f4j1v"]
+
+[node name="QuestZone" type="Area3D" unique_id=1052894860]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_f4j1v")

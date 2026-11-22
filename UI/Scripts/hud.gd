@@ -3,14 +3,14 @@
 extends CanvasLayer
 class_name TWFHud
 
-const DMG := preload("res://UI/Scenes/HUD/Damage_Number.tscn")
-const ENEMY_BAR := preload("res://UI/Scenes/HUD/Enemy_Health_Bar.tscn")
+const DMG := preload("res://ui/scenes/hud/Damage_Number.tscn")
+const ENEMY_BAR := preload("res://ui/scenes/hud/Enemy_Health_Bar.tscn")
+
 @onready var player: TWFPlayerFrame = $Root/PlayerFrame
 @onready var minimap: TWFMinimap = $Root/Minimap
 @onready var tracker: TWFQuestTracker = $Root/QuestTracker
 @onready var toasts: TWFToastStack = $Root/ToastStack
 @onready var skills: TWFSkillBar = $Root/SkillBar
-@onready var pact_gold: TWFPactGold = $Root/PactGold
 @onready var area_banner: TWFBanner = $Root/AreaBanner
 @onready var quest_banner: TWFBanner = $Root/QuestBanner
 @onready var boss: TWFBossBar = $Root/BossBar
@@ -24,35 +24,18 @@ const ENEMY_BAR := preload("res://UI/Scenes/HUD/Enemy_Health_Bar.tscn")
 ## (Trong editor giữ cố định 1080×920.)
 @export var fit_viewport := true
 
+
 func _ready() -> void:
-	if not Engine.is_editor_hint():
-		_bind_player.call_deferred()
 	if not fit_viewport: return
 	_fit()
 	if not Engine.is_editor_hint():
 		get_viewport().size_changed.connect(_fit)
-
-## Tự tìm Player và nối thanh Thể lực với DashComponent.
-func _bind_player() -> void:
-	await get_tree().process_frame
-	var p := get_tree().get_first_node_in_group(Constants.Groups.PLAYER) as PlayerCharacter
-	if p == null or p.dash == null: return
-	bind_dash(p.dash)
-
-var _dash: DashComponent
-
+		
+		
 ## Gọi lại khi Player được tạo mới (chuyển khu, hồi sinh).
-func bind_dash(dash: DashComponent) -> void:
-	if is_instance_valid(_dash):
-		_dash.stamina_changed.disconnect(_on_stamina_changed)
-		_dash.dash_denied.disconnect(player.flash_stamina_denied)
-	_dash = dash
-	dash.stamina_changed.connect(_on_stamina_changed)
-	dash.dash_denied.connect(player.flash_stamina_denied)
-	set_stamina(dash.stamina, dash.max_stamina, dash.stamina_cost)
+func bind_skills(caster: SkillCaster) -> void:
+	skills.bind(caster)
 
-func _on_stamina_changed(cur: float, max_value: float) -> void:
-	set_stamina(cur, max_value, _dash.stamina_cost if _dash else 0.0)
 
 ## Thu phóng đồng đều để toàn bộ HUD nằm gọn trong khung hiển thị (cả trong editor)
 func _fit() -> void:
@@ -63,14 +46,18 @@ func set_hp(cur: float, max_value: float) -> void:
 	player.set_hp(cur, max_value)
 	vignette.visible = cur <= max_value * 0.3
 func set_mana(cur: float, max_value: float) -> void: player.set_mana(cur, max_value)
-func set_stamina(cur: float, max_value: float, dash_cost := 0.0) -> void: player.set_stamina(cur, max_value, dash_cost)
-func set_xp(percent: float) -> void: player.set_xp(percent)
+func set_stamina(cur: float, max_value: float) -> void: player.set_stamina(cur, max_value)
+func set_stamina_threshold(value: float) -> void: player.set_stamina_threshold(value)
+func flash_stamina_denied() -> void: player.flash_stamina_denied()
+func set_xp(current: int, needed: int) -> void: player.set_xp(current, needed)
 func set_level(lv: int) -> void: player.set_level(lv)
+func show_level_up(lv: int, points: int) -> void:
+	show_quest_banner("done", "Lên cấp %d" % lv, "+%d điểm kỹ năng" % points if points > 0 else "")
 func add_status(kind: String, seconds: float) -> void: player.add_status(kind, seconds)
 
-# ---- Giao kèo / tiền ----
-func set_pact(cur: int, required: int) -> void: pact_gold.set_pact(cur, required)
-func set_gold(amount: int) -> void: pact_gold.set_gold(amount)
+## ---- Giao kèo / tiền ----
+#func set_pact(cur: int, required: int) -> void: pact_gold.set_pact(cur, required)
+#func set_gold(amount: int) -> void: pact_gold.set_gold(amount)
 
 # ---- Thông báo ----
 func toast(icon: Texture2D, text: String, sub_text := "", kind := "normal", lifetime := 3.5) -> void:

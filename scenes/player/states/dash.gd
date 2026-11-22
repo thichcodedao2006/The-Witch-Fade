@@ -1,6 +1,8 @@
 extends PlayerState
 
 func _enter() -> void:
+	if obj.stamina:
+		obj.stamina.spend(obj.dash.stamina_cost)
 	# Có giữ hướng thì quay mặt theo hướng dash; đứng yên thì giữ hướng đang nhìn.
 	var input := Input.get_vector("left", "right", "up", "down")
 	if input.length() > 0.1:

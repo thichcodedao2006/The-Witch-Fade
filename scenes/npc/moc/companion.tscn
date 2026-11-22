@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://dcyql2djk0qf1"]
+
+[ext_resource type="PackedScene" uid="uid://b3r8bwpvfeod3" path="res://scenes/npc/npc_base.tscn" id="1_6cx4f"]
+[ext_resource type="AnimationLibrary" uid="uid://krg0gtanwrkq" path="res://assets/characters/owl/animations/owl_animations.tres" id="2_alapq"]
+[ext_resource type="Script" uid="uid://cgoueyvd42d5h" path="res://scenes/npc/moc/companion.gd" id="2_h042w"]
+[ext_resource type="Resource" uid="uid://bkqyfthvqa68h" path="res://resources/npc/moc/companion.tres" id="3_45o0c"]
+[ext_resource type="Texture2D" uid="uid://cpb2rg8gmnnbr" path="res://assets/characters/owl/spritesheets/owl_spritesheet.png" id="3_h042w"]
+[ext_resource type="Script" uid="uid://doi7k3e63ciye" path="res://scenes/npc/states/companion_idle.gd" id="5_dhsyt"]
+[ext_resource type="Script" uid="uid://b7g8a03j5ua0p" path="res://scenes/npc/states/companion_follow.gd" id="6_45o0c"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ql73s"]
+radius = 0.28808594
+height = 0.88420105
+
+[node name="Companion" unique_id=667874076 node_paths=PackedStringArray("screen_notifier") instance=ExtResource("1_6cx4f")]
+script = ExtResource("2_h042w")
+anchor_name = "CompanionAnchor"
+screen_notifier = NodePath("VisibleOnScreenNotifier3D")
+offscreen_grace = 0.4
+hard_teleport_distance = 25.0
+appear_effect = null
+smoothing = 3.0
+max_speed = 14.0
+bob_height = 0.12
+bob_speed = 2.5
+hover_height = 0.0
+height_follow = 4.0
+data = ExtResource("3_45o0c")
+anim_walk = "move"
+anim_run = "move"
+use_8_directions = true
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=692653151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46675873, 0)
+shape = SubResource("CapsuleShape3D_ql73s")
+
+[node name="Interactable" parent="Direction" parent_id_path=PackedInt32Array(1502360629) index="0" unique_id=827355837]
+collision_layer = 0
+collision_mask = 0
+monitorable = false
+
+[node name="AnimationPlayer" parent="." index="2" unique_id=1921030827]
+libraries/ = ExtResource("2_alapq")
+
+[node name="Sprite3D" parent="." index="3" unique_id=680664117]
+offset = Vector2(0, 24)
+pixel_size = 0.03125
+billboard = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_h042w")
+hframes = 6
+vframes = 16
+frame = 48
+
+[node name="Idle" parent="States" parent_id_path=PackedInt32Array(669733460) index="0" unique_id=1153791787]
+script = ExtResource("5_dhsyt")
+leave_distance = 0.8
+
+[node name="Follow" parent="States" parent_id_path=PackedInt32Array(669733460) index="5" unique_id=193040080]
+script = ExtResource("6_45o0c")
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="." index="6" unique_id=431658161]

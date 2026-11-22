@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ci1yhi11uguws"]
+
+[ext_resource type="Script" uid="uid://blyyesq6feu50" path="res://scenes/area/enemy_group.gd" id="1_v7fdu"]
+
+[node name="EnemyGroup" type="Node3D" unique_id=1229692781]
+script = ExtResource("1_v7fdu")

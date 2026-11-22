@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bhva67axwum2w"]
 
-[ext_resource type="Script" uid="uid://bcbeie8j3fsr5" path="res://UI/Scripts/banner.gd" id="1_4utpm"]
-[ext_resource type="Texture2D" uid="uid://d1mbfudrha6dt" path="res://assets/ui/02_Quest/06_ThongBao/Quest_Banner_NhiemVuMoi.png" id="2_vnrf6"]
-[ext_resource type="Texture2D" uid="uid://dior2hov3xs7u" path="res://assets/ui/02_Quest/06_ThongBao/Quest_Banner_CapNhat.png" id="3_4ag2l"]
-[ext_resource type="Texture2D" uid="uid://bkegit12u7fx5" path="res://assets/ui/02_Quest/06_ThongBao/Quest_Banner_HoanThanh.png" id="4_ydr7y"]
-[ext_resource type="Texture2D" uid="uid://eliw1qy03kqo" path="res://assets/ui/02_Quest/06_ThongBao/Quest_Banner_DaGhiNhanTruoc.png" id="5_ljj2w"]
+[ext_resource type="Script" uid="uid://bcbeie8j3fsr5" path="res://ui/scripts/banner.gd" id="1_i4f7k"]
+[ext_resource type="Texture2D" uid="uid://d1mbfudrha6dt" path="res://assets/ui/02_Quest/06_ThongBao/Quest_Banner_NhiemVuMoi.png" id="2_cwr3h"]
+[ext_resource type="Texture2D" uid="uid://dior2hov3xs7u" path="res://assets/ui/02_Quest/06_ThongBao/Quest_Banner_CapNhat.png" id="3_nsk3v"]
+[ext_resource type="Texture2D" uid="uid://bkegit12u7fx5" path="res://assets/ui/02_Quest/06_ThongBao/Quest_Banner_HoanThanh.png" id="4_14kii"]
+[ext_resource type="Texture2D" uid="uid://eliw1qy03kqo" path="res://assets/ui/02_Quest/06_ThongBao/Quest_Banner_DaGhiNhanTruoc.png" id="5_dj38f"]
 
 [node name="QuestBanner" type="Control" unique_id=1129947283]
 layout_mode = 3
@@ -12,12 +12,12 @@ anchors_preset = 0
 offset_right = 479.0
 offset_bottom = 86.0
 mouse_filter = 2
-script = ExtResource("1_4utpm")
+script = ExtResource("1_i4f7k")
 hold_time = 3.0
-tex_new = ExtResource("2_vnrf6")
-tex_update = ExtResource("3_4ag2l")
-tex_done = ExtResource("4_ydr7y")
-tex_pre = ExtResource("5_ljj2w")
+tex_new = ExtResource("2_cwr3h")
+tex_update = ExtResource("3_nsk3v")
+tex_done = ExtResource("4_14kii")
+tex_pre = ExtResource("5_dj38f")
 
 [node name="Bg" type="TextureRect" parent="." unique_id=1699990235]
 layout_mode = 0
@@ -25,7 +25,7 @@ offset_right = 479.0
 offset_bottom = 86.0
 scale = Vector2(0.988999, 1.1646719)
 mouse_filter = 2
-texture = ExtResource("2_vnrf6")
+texture = ExtResource("2_cwr3h")
 
 [node name="Kind" type="Label" parent="." unique_id=680534037]
 layout_mode = 0

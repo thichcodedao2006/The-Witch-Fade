@@ -37,6 +37,8 @@ enum CastMode { AIM_RELEASE, INSTANT }
 @export var cast_mode: CastMode = CastMode.AIM_RELEASE
 @export var cast_lock := 0.0
 @export var cast_point: StringName = &"CastPoint"
+## Animation lúc thi triển (tên gốc, không kèm hướng). Để trống: vừa đi vừa bắn như cũ.
+@export var cast_anim: StringName = &"attack_staff"
 ## Scene SkillInstance của skill này (dùng khi gắn skill theo id, vd. từ cây kỹ năng).
 ## Scene đó chỉ lưu skill_id (chuỗi) nên không bị vòng tham chiếu.
 @export var scene: PackedScene

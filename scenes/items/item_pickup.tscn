@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://uudo3ce4esvq"]
+
+[ext_resource type="Script" uid="uid://dx7sbvgx1smgu" path="res://scenes/items/item_pickup.gd" id="1_nc1ct"]
+[ext_resource type="Script" uid="uid://xs2yagvwkapl" path="res://scripts/area/interactable.gd" id="2_24vly"]
+
+[node name="ItemPickup" type="Node3D" unique_id=430400903 node_paths=PackedStringArray("interactable")]
+script = ExtResource("1_nc1ct")
+interactable = NodePath("Interactable")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=260924536]
+
+[node name="Interactable" type="Area3D" parent="." unique_id=1355426166]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("2_24vly")
+prompt_text = "Nhặt"
+metadata/_custom_type_script = "uid://xs2yagvwkapl"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable" unique_id=372273618]
