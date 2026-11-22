@@ -1,0 +1,178 @@
+{
+ "frame_size": 320,
+ "hframes": 16,
+ "vframes": 38,
+ "direction_order": [
+  "down",
+  "down_right",
+  "right",
+  "up_right",
+  "up",
+  "up_left",
+  "left",
+  "down_left"
+ ],
+ "note": "frame index = start[direction] + k",
+ "animations": {
+  "idle": {
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "size": 320,
+   "start": {
+    "down": 0,
+    "down_right": 6,
+    "right": 16,
+    "up_right": 22,
+    "up": 32,
+    "up_left": 38,
+    "left": 48,
+    "down_left": 54
+   }
+  },
+  "walk": {
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "size": 320,
+   "start": {
+    "down": 64,
+    "down_right": 72,
+    "right": 80,
+    "up_right": 88,
+    "up": 96,
+    "up_left": 104,
+    "left": 112,
+    "down_left": 120
+   }
+  },
+  "charge_windup": {
+   "frames": 6,
+   "fps": 10,
+   "loop": false,
+   "size": 320,
+   "start": {
+    "down": 128,
+    "down_right": 134,
+    "right": 144,
+    "up_right": 150,
+    "up": 160,
+    "up_left": 166,
+    "left": 176,
+    "down_left": 182
+   }
+  },
+  "charge": {
+   "frames": 6,
+   "fps": 14,
+   "loop": true,
+   "size": 320,
+   "start": {
+    "down": 192,
+    "down_right": 198,
+    "right": 208,
+    "up_right": 214,
+    "up": 224,
+    "up_left": 230,
+    "left": 240,
+    "down_left": 246
+   }
+  },
+  "antler_swipe": {
+   "frames": 6,
+   "fps": 14,
+   "loop": false,
+   "size": 320,
+   "start": {
+    "down": 256,
+    "down_right": 262,
+    "right": 272,
+    "up_right": 278,
+    "up": 288,
+    "up_left": 294,
+    "left": 304,
+    "down_left": 310
+   }
+  },
+  "root_summon": {
+   "frames": 8,
+   "fps": 10,
+   "loop": false,
+   "size": 320,
+   "start": {
+    "down": 320,
+    "down_right": 328,
+    "right": 336,
+    "up_right": 344,
+    "up": 352,
+    "up_left": 360,
+    "left": 368,
+    "down_left": 376
+   }
+  },
+  "shockwave": {
+   "frames": 8,
+   "fps": 10,
+   "loop": false,
+   "size": 320,
+   "start": {
+    "down": 384,
+    "down_right": 392,
+    "right": 400,
+    "up_right": 408,
+    "up": 416,
+    "up_left": 424,
+    "left": 432,
+    "down_left": 440
+   }
+  },
+  "enrage": {
+   "frames": 8,
+   "fps": 10,
+   "loop": false,
+   "size": 320,
+   "start": {
+    "down": 448,
+    "down_right": 456,
+    "right": 464,
+    "up_right": 472,
+    "up": 480,
+    "up_left": 488,
+    "left": 496,
+    "down_left": 504
+   }
+  },
+  "hurt": {
+   "frames": 3,
+   "fps": 12,
+   "loop": false,
+   "size": 320,
+   "start": {
+    "down": 512,
+    "down_right": 515,
+    "right": 518,
+    "up_right": 521,
+    "up": 524,
+    "up_left": 528,
+    "left": 531,
+    "down_left": 534
+   }
+  },
+  "death": {
+   "frames": 8,
+   "fps": 8,
+   "loop": false,
+   "size": 320,
+   "start": {
+    "down": 544,
+    "down_right": 552,
+    "right": 560,
+    "up_right": 568,
+    "up": 576,
+    "up_left": 584,
+    "left": 592,
+    "down_left": 600
+   }
+  }
+ }
+}

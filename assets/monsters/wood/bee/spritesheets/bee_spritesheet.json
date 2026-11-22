@@ -1,0 +1,146 @@
+{
+ "frame_size": 128,
+ "hframes": 8,
+ "vframes": 56,
+ "direction_order": [
+  "down",
+  "down_right",
+  "right",
+  "up_right",
+  "up",
+  "up_left",
+  "left",
+  "down_left"
+ ],
+ "note": "frame index = start[direction] + k",
+ "animations": {
+  "idle": {
+   "frames": 4,
+   "fps": 12,
+   "loop": true,
+   "size": 128,
+   "start": {
+    "down": 0,
+    "down_right": 4,
+    "right": 8,
+    "up_right": 12,
+    "up": 16,
+    "up_left": 20,
+    "left": 24,
+    "down_left": 28
+   }
+  },
+  "move": {
+   "frames": 6,
+   "fps": 14,
+   "loop": true,
+   "size": 128,
+   "start": {
+    "down": 32,
+    "down_right": 40,
+    "right": 48,
+    "up_right": 56,
+    "up": 64,
+    "up_left": 72,
+    "left": 80,
+    "down_left": 88
+   }
+  },
+  "fly_high": {
+   "frames": 6,
+   "fps": 14,
+   "loop": true,
+   "size": 128,
+   "start": {
+    "down": 96,
+    "down_right": 104,
+    "right": 112,
+    "up_right": 120,
+    "up": 128,
+    "up_left": 136,
+    "left": 144,
+    "down_left": 152
+   }
+  },
+  "strafe": {
+   "frames": 8,
+   "fps": 12,
+   "loop": true,
+   "size": 128,
+   "start": {
+    "down": 160,
+    "down_right": 168,
+    "right": 176,
+    "up_right": 184,
+    "up": 192,
+    "up_left": 200,
+    "left": 208,
+    "down_left": 216
+   }
+  },
+  "dive": {
+   "frames": 8,
+   "fps": 14,
+   "loop": false,
+   "size": 128,
+   "start": {
+    "down": 224,
+    "down_right": 232,
+    "right": 240,
+    "up_right": 248,
+    "up": 256,
+    "up_left": 264,
+    "left": 272,
+    "down_left": 280
+   }
+  },
+  "sting": {
+   "frames": 6,
+   "fps": 14,
+   "loop": false,
+   "size": 128,
+   "start": {
+    "down": 288,
+    "down_right": 296,
+    "right": 304,
+    "up_right": 312,
+    "up": 320,
+    "up_left": 328,
+    "left": 336,
+    "down_left": 344
+   }
+  },
+  "hurt": {
+   "frames": 3,
+   "fps": 12,
+   "loop": false,
+   "size": 128,
+   "start": {
+    "down": 352,
+    "down_right": 355,
+    "right": 360,
+    "up_right": 363,
+    "up": 368,
+    "up_left": 371,
+    "left": 376,
+    "down_left": 379
+   }
+  },
+  "death": {
+   "frames": 6,
+   "fps": 10,
+   "loop": false,
+   "size": 128,
+   "start": {
+    "down": 384,
+    "down_right": 392,
+    "right": 400,
+    "up_right": 408,
+    "up": 416,
+    "up_left": 424,
+    "left": 432,
+    "down_left": 440
+   }
+  }
+ }
+}
