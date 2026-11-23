@@ -26,6 +26,19 @@ uniform float min_opacity : hint_range(0.0, 1.0) = 0.0;
 uniform float ground_margin = 0.25;
 // Vật cản phải gần camera hơn nhân vật ít nhất khoảng này (mét).
 uniform float depth_margin = 0.3;
+group_uniforms Gio_La;
+// Độ mạnh đung đưa tán lá theo gió. 0 = đứng yên (mặc định cho thân cây, đá, nhà).
+uniform float wind_strength : hint_range(0.0, 0.5, 0.01) = 0.0;
+// Tốc độ gió thổi qua tán cây.
+uniform float wind_speed : hint_range(0.0, 5.0, 0.1) = 1.6;
+// Độ cao bắt đầu chịu ảnh hưởng gió (mét theo local Y, giữ gốc/thân dưới đứng yên).
+uniform float wind_height_start : hint_range(0.0, 5.0, 0.1) = 1.2;
+// Khoảng cao để chuyển dần từ đứng yên -> đung đưa tối đa.
+uniform float wind_height_scale : hint_range(0.2, 8.0, 0.1) = 2.5;
+// Độ rung lăn tăn từng chùm lá (tần số cao theo đỉnh cục bộ).
+uniform float leaf_flutter_strength : hint_range(0.0, 0.25, 0.005) = 0.04;
+uniform float leaf_flutter_speed : hint_range(0.0, 10.0, 0.2) = 4.2;
+uniform vec2 wind_direction = vec2(1.0, 0.35);
 group_uniforms;
 
 global uniform vec2 player_screen_uv;
@@ -45,6 +58,31 @@ float bayer4(vec2 p) {
 
 void vertex() {
 	UV = UV * uv1_scale.xy + uv1_offset.xy;
+
+	if (wind_strength > 0.0) {
+		vec3 world_origin = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+		// Neo phần thấp gần gốc/thân, chỉ cho tán lá phía trên đung đưa
+		float height_mask = clamp((VERTEX.y - wind_height_start) / max(wind_height_scale, 0.001), 0.0, 1.0);
+		height_mask = height_mask * height_mask;
+
+		// Pha gió khác nhau cho từng ô cây trong GridMap dựa vào tọa độ thế giới
+		vec2 wind_dir = length(wind_direction) > 0.001 ? normalize(wind_direction) : vec2(1.0, 0.0);
+		float tree_phase = dot(world_origin.xz, vec2(0.37, 0.61));
+		float gust = sin(TIME * wind_speed + tree_phase) * 0.65
+				+ sin(TIME * wind_speed * 1.9 + tree_phase * 1.7) * 0.35;
+
+		// Đung đưa chính của tán cây theo hướng gió
+		vec2 sway_xz = wind_dir * (gust * wind_strength * height_mask);
+		VERTEX.xz += sway_xz;
+		VERTEX.y -= length(sway_xz) * 0.15;
+
+		// Rung lăn tăn từng cụm lá (dùng tọa độ đỉnh cục bộ để các chùm lá lệch pha nhau)
+		if (leaf_flutter_strength > 0.0) {
+			float leaf_phase = dot(VERTEX, vec3(3.1, 2.3, 4.7)) + tree_phase;
+			float flutter = sin(TIME * leaf_flutter_speed + leaf_phase);
+			VERTEX += NORMAL * (flutter * leaf_flutter_strength * height_mask);
+		}
+	}
 }
 
 void fragment() {
