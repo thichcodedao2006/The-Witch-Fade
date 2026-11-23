@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode blend_mix, depth_draw_never, cull_disabled, shadows_disabled, unshaded;
+render_mode blend_mix, depth_draw_never, cull_front, depth_test_disabled, shadows_disabled, unshaded;
 
 // ====================================================================
 // Cloud Shadow Overlay — Semi-transparent plane hovering just above ground.
@@ -21,11 +21,15 @@ group_uniforms Motion;
 uniform float drift_speed : hint_range(0.0, 4.0) = 0.9;
 uniform vec2 wind_direction = vec2(1.0, 0.35);
 
-varying vec2 world_xz;
+group_uniforms Volume;
+// Nửa kích thước của BoxMesh (ví dụ BoxMesh 160x80x160 -> half_extents = 80, 40, 80).
+uniform vec3 box_half_extents = vec3(80.0, 40.0, 80.0);
+// Khoảng mờ dần ở mép ngoài vùng chiếu bóng mây (mét).
+uniform float edge_fade : hint_range(0.0, 30.0) = 12.0;
+
+uniform sampler2D depth_texture : hint_depth_texture, filter_nearest, repeat_disable;
 
 void vertex() {
-	vec4 world_pos = MODEL_MATRIX * vec4(VERTEX, 1.0);
-	world_xz = world_pos.xz;
 }
 
 // Robust 2D Hash without sine (David Hoskins hash — 100% stable across all GPUs)
@@ -92,15 +96,35 @@ float get_cloud(vec2 pos) {
 }
 
 void fragment() {
+	float depth = texture(depth_texture, SCREEN_UV).r;
+	// Bỏ qua bầu trời (far plane trong GL Compatibility = 1.0)
+	if (depth >= 0.9999) {
+		discard;
+	}
+
+	// Tái tạo tọa độ thế giới của bề mặt địa hình (NDC z trong OpenGL/GL Compatibility là [-1, 1])
+	vec3 ndc = vec3(SCREEN_UV * 2.0 - 1.0, depth * 2.0 - 1.0);
+	vec4 view_pos = INV_PROJECTION_MATRIX * vec4(ndc, 1.0);
+	view_pos.xyz /= view_pos.w;
+	vec3 world_pos = (INV_VIEW_MATRIX * vec4(view_pos.xyz, 1.0)).xyz;
+
+	// Chỉ chiếu trong phạm vi BoxMesh xung quanh node
+	vec3 rel = abs(world_pos - NODE_POSITION_WORLD);
+	if (any(greaterThan(rel, box_half_extents))) {
+		discard;
+	}
+
 	vec2 wind = normalize(wind_direction);
-	vec2 sample_pos = world_xz - wind * (TIME * drift_speed);
+	vec2 sample_pos = world_pos.xz - wind * (TIME * drift_speed);
 
 	float cloud = get_cloud(sample_pos);
-
 	if (cloud < 0.01) {
 		discard;
 	}
 
+	float fade_x = 1.0 - smoothstep(max(box_half_extents.x - edge_fade, 0.0), box_half_extents.x, rel.x);
+	float fade_z = 1.0 - smoothstep(max(box_half_extents.z - edge_fade, 0.0), box_half_extents.z, rel.z);
+
 	ALBEDO = shadow_color.rgb;
-	ALPHA = cloud * shadow_color.a;
+	ALPHA = cloud * shadow_color.a * fade_x * fade_z;
 }
