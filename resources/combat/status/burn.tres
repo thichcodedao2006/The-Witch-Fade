@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bitjutbw28a0t" path="res://resources/combat/state_modifier.gd" id="1_0qtct"]
 [ext_resource type="Script" uid="uid://gprm48dq260n" path="res://resources/combat/status_data.gd" id="2_qros3"]
-[ext_resource type="SpriteFrames" uid="uid://bnftedylhuvy6" path="res://assets/vfx/hoa/HOA-00/HOA-00.tres" id="3_qros3"]
+[ext_resource type="SpriteFrames" uid="uid://ckyswr5xhuxyc" path="res://assets/vfx/hoa/HOA-00/HOA-00_frames.tres" id="3_qros3"]
 
 [sub_resource type="Resource" id="Resource_3if0x"]
 script = ExtResource("1_0qtct")
@@ -24,6 +24,6 @@ modifiers = Array[ExtResource("1_0qtct")]([SubResource("Resource_3if0x")])
 damage_per_second = 6.0
 vfx_frames = ExtResource("3_qros3")
 vfx_animation = &"burn"
-vfx_pixel_size = 0.03
+vfx_pixel_size = 0.06
 vfx_anchor = 1
 metadata/_custom_type_script = "uid://gprm48dq260n"

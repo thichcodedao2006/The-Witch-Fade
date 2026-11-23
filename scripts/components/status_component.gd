@@ -247,11 +247,12 @@ func _has_any(a: Array[StringName], b: Array[StringName]) -> bool:
 ## Đầu lấy từ HeadPoint của mục tiêu; không có thì mặc định 1,5 m.
 func _vfx_position(data: StatusData) -> Vector3:
 	var head := owner.get_node_or_null("HeadPoint") as Node3D
+	var center := owner.get_node_or_null("CenterPoint") as Node3D
 	var head_y := head.position.y if head else 1.5
 	var y := 0.0
 	match data.vfx_anchor:
 		StatusData.VfxAnchor.HEAD:
 			y = head_y
 		StatusData.VfxAnchor.CENTER:
-			y = head_y * 0.5
+			y = center.position.y if center else head_y * 0.5
 	return Vector3.UP * (y + data.vfx_height)

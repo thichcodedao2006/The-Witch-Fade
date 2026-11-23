@@ -103,10 +103,18 @@ func execute_slot(index: int, dir: Vector3, target: Vector3) -> bool:
 	return _try_execute(equipped[index], _make_aim(dir, target))
 
 ## Cho AI hoặc code khác thi triển một skill bất kỳ (không cần gắn vào ô).
+## Dùng thẳng data truyền vào, không tra SkillDB: đòn của quái nằm ngoài thư viện skill người chơi.
 func cast_skill(data: SkillData, dir: Vector3, target: Vector3) -> bool:
-	var inst := _find_instance(data.id)
+	if data == null:
+		return false
+	var inst: SkillInstance = _others.get(data.id)
 	if inst == null:
-		inst = _create_from_id(data.id)
+		inst = _find_instance(data.id)
+	if inst == null:
+		if data.scene == null:
+			push_warning("SkillCaster: skill '%s' chưa gán scene" % data.id)
+			return false
+		inst = _create_from_scene(data.scene, data)
 		if inst == null:
 			return false
 		_others[data.id] = inst
@@ -307,15 +315,15 @@ func _try_execute(inst: SkillInstance, aim: Aim) -> bool:
 
 # =================== Nội bộ ===================
 
-func _create_from_scene(scene: PackedScene) -> SkillInstance:
+func _create_from_scene(scene: PackedScene, p_data: SkillData = null) -> SkillInstance:
 	if scene == null:
 		return null
 	var inst := scene.instantiate() as SkillInstance
 	if inst == null:
 		push_warning("SkillCaster: gốc scene không phải SkillInstance")
 		return null
-	inst.setup(_character)
-	add_child(inst)                              # _ready() của inst nạp data từ SkillDB
+	inst.setup(_character, p_data)
+	add_child(inst)                              # _ready() của inst nạp data từ SkillDB nếu chưa có
 	return inst
 
 func _create_from_id(id: StringName) -> SkillInstance:

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cedkarbo7h0iw"]
+
+[ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="1_ophc8"]
+[ext_resource type="Script" uid="uid://dq0wwyf7jirk4" path="res://scenes/skills/enemy/moc/instances/melee_hit.gd" id="1_sgwpp"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ql73s"]
+
+[node name="MeleeHit" type="Node3D" unique_id=902837823]
+script = ExtResource("1_sgwpp")
+
+[node name="HitArea3D" type="Area3D" parent="." unique_id=420031021]
+script = ExtResource("1_ophc8")
+metadata/_custom_type_script = "uid://bvv36o7f0oebf"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitArea3D" unique_id=893422156]
+shape = SubResource("SphereShape3D_ql73s")

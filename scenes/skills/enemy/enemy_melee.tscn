@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://con656yqee1jv"]
-
-[ext_resource type="Script" uid="uid://d14w3q3vy8sgs" path="res://scenes/skills/enemy/enemy_melee.gd" id="1_nx0r0"]
-
-[node name="EnemyMelee" type="Node3D" unique_id=1211905510]
-script = ExtResource("1_nx0r0")

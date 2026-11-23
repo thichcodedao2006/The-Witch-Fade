@@ -107,3 +107,5 @@ script = ExtResource("15_kjku4")
 script = ExtResource("16_5bgl3")
 
 [node name="HeadPoint" type="Marker3D" parent="." unique_id=1151875831]
+
+[node name="CenterPoint" type="Marker3D" parent="." unique_id=1096127826]

@@ -22,13 +22,18 @@ func take_hit(result: DamageResult) -> void:
 	if fsm.states.has("hurt"):
 		change_state(fsm.states.hurt)
 
-func move_to_point(point: Vector3, arrive_distance := 0.3) -> bool:
+## Di chuyển và tự chọn animation: đang di chuyển thì move_anim, đứng yên thì still_anim.
+## Để trống thì dùng anim_run / anim_idle của quái.
+func move_to_point(point: Vector3, arrive_distance := 0.3,
+		move_anim := "", still_anim := "") -> bool:
 	var e := enemy()
 	var arrived := e.move_to_point(point, arrive_distance)
-	if arrived or e.velocity.length() < 0.01:
-		e.play_anim(e.anim_idle)
+	# Chỉ xét vận tốc ngang: quái bay luôn có velocity.y do giữ độ cao
+	var moving := Vector2(e.velocity.x, e.velocity.z).length() > 0.1
+	if arrived or not moving:
+		e.play_anim(still_anim if still_anim != "" else e.anim_idle)
 	else:
-		e.play_anim(e.anim_run)
+		e.play_anim(move_anim if move_anim != "" else e.anim_run)
 	return arrived
 
 func face(dir: Vector3) -> void:

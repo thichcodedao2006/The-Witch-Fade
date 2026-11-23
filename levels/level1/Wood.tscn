@@ -11,6 +11,8 @@
 [ext_resource type="MeshLibrary" uid="uid://cgxyy4vn4fiod" path="res://assets/meshes/drought_world_v2.meshlib" id="15_hyica"]
 [ext_resource type="PackedScene" uid="uid://caekppkxeoiay" path="res://scenes/objects/waterfall/waterfall.tscn" id="18_6252v"]
 [ext_resource type="PackedScene" uid="uid://e5q2bf0q8orw" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/03_Prefab_Godot/LauDai/LauDai_02_ThanhLuyTron.tscn" id="18_fcgcq"]
+[ext_resource type="Script" uid="uid://blyyesq6feu50" path="res://scenes/area/enemy_group.gd" id="20_3ewpd"]
+[ext_resource type="PackedScene" uid="uid://cedbvsmuoo4ug" path="res://scenes/enemy/moc/bee.tscn" id="21_f566a"]
 [ext_resource type="PackedScene" uid="uid://b4lo0kcb1anae" path="res://scenes/camera/camera_rig.tscn" id="camera_rig"]
 [ext_resource type="Script" uid="uid://cjhtswoirq1y1" path="res://scenes/effects/cloud_shadow_overlay.gd" id="cloud_shadow_overlay_script"]
 [ext_resource type="Shader" uid="uid://bocttgdbtfvv0" path="res://assets/shaders/cloud_shadow_overlay.gdshader" id="cloud_shadow_overlay_shader"]
@@ -20,7 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://bp16ordsno5cg" path="res://scenes/objects/sea_water.tscn" id="sea_water"]
 [ext_resource type="MeshLibrary" uid="uid://7k15rlvgmuvx" path="res://assets/meshes/village_floor_library.meshlib" id="village_lib"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_6252v"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f566a"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_ofqvb")
@@ -94,7 +96,7 @@ size = Vector3(120, 50, 71.782036)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 325.5197, 1.7423928, 49.451065)
 
 [node name="Sprite3D" parent="Player" index="0" unique_id=604982565]
-material_override = SubResource("ShaderMaterial_6252v")
+material_override = SubResource("ShaderMaterial_f566a")
 
 [node name="Companion" parent="." unique_id=667874076 instance=ExtResource("4_6252v")]
 
@@ -304,5 +306,42 @@ transform = Transform3D(-4.371139e-08, 0, -0.8, 0, 1, 0, 1, 0, -3.4969112e-08, 2
 
 [node name="Waterfall" parent="." unique_id=293804506 instance=ExtResource("18_6252v")]
 transform = Transform3D(2.5, 0, 0, 0, 1.5, 0, 0, 0, 2.5, 307.2184, -1.8835449, 28.031265)
+
+[node name="EnemyGroup" type="Node3D" parent="." unique_id=49207320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 341.70752, 1.4881215, 99.354034)
+script = ExtResource("20_3ewpd")
+shared_aggro = true
+shared_home = true
+metadata/_custom_type_script = "uid://blyyesq6feu50"
+
+[node name="Bee" parent="EnemyGroup" unique_id=614724691 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0924988, 0.88624144, 0.49691772)
+
+[node name="Bee2" parent="EnemyGroup" unique_id=1818878098 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.96521, 0.88624144, 0.49691772)
+
+[node name="Bee3" parent="EnemyGroup" unique_id=1506067665 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0924988, 0.88624144, 3.5468674)
+
+[node name="Bee4" parent="EnemyGroup" unique_id=661151521 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.240204, 0.88624144, 0.49691772)
+
+[node name="Bee5" parent="EnemyGroup" unique_id=743763594 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.117462, 0.88624144, 2.570816)
+
+[node name="Bee6" parent="EnemyGroup" unique_id=43569277 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.240204, 0.88624144, 7.2655487)
+
+[node name="Bee7" parent="EnemyGroup" unique_id=235919024 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.194275, 0.88624144, 6.1723175)
+
+[node name="Bee8" parent="EnemyGroup" unique_id=1324369293 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.682831, 0.88624144, 6.8835144)
+
+[node name="Bee9" parent="EnemyGroup" unique_id=1072804084 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4183655, 0.88624144, 18.395622)
+
+[node name="Bee10" parent="EnemyGroup" unique_id=472033786 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.76825, 0.88624144, 18.395622)
 
 [editable path="Player"]
