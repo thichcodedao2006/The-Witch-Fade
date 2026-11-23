@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://f70y53rbs1si"]
 
+[ext_resource type="PackedScene" uid="uid://c5dpljs8k6ydc" path="res://scenes/camera/game_camera.tscn" id="1_disul"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_4hgso"]
 [ext_resource type="Shader" uid="uid://d3jxdmqjmfl5q" path="res://assets/shaders/enemy/hit_flash.gdshader" id="2_ofqvb"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_ejn1j"]
 [ext_resource type="Texture2D" uid="uid://cwkkl08airpta" path="res://assets/foxy/fox_hat/foxy_hat_sprite_sheet.png" id="3_f8gpv"]
 [ext_resource type="PackedScene" uid="uid://dcyql2djk0qf1" path="res://scenes/npc/moc/companion.tscn" id="4_6252v"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="4_xghvy"]
 [ext_resource type="Shader" uid="uid://cgnb5ur7cswd1" path="res://assets/shaders/stylized_sky.gdshader" id="5_tdyr3"]
 [ext_resource type="MeshLibrary" uid="uid://csm6ioxlcrpy0" path="res://assets/meshes/map_object_library.meshlib" id="7_2a27j"]
 [ext_resource type="PackedScene" uid="uid://c6nb42rm6fdem" path="res://scripts/area/see_through_zone.tscn" id="10_5mxnq"]
@@ -13,12 +17,19 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/falling_leaves.tscn" id="17_84jg4"]
 [ext_resource type="PackedScene" uid="uid://caekppkxeoiay" path="res://scenes/objects/waterfall/waterfall.tscn" id="18_6252v"]
 [ext_resource type="PackedScene" uid="uid://e5q2bf0q8orw" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/03_Prefab_Godot/LauDai/LauDai_02_ThanhLuyTron.tscn" id="18_fcgcq"]
+[ext_resource type="Script" uid="uid://blyyesq6feu50" path="res://scenes/area/enemy_group.gd" id="20_3ewpd"]
+[ext_resource type="Script" uid="uid://bo2po3pv1nn58" path="res://scripts/area/quest_zone.gd" id="21_84jg4"]
+[ext_resource type="PackedScene" uid="uid://cedbvsmuoo4ug" path="res://scenes/enemy/moc/bee.tscn" id="21_f566a"]
+[ext_resource type="Script" uid="uid://5u6jrp3qagk1" path="res://scripts/cutscene/cutscene.gd" id="22_disul"]
+[ext_resource type="Script" uid="uid://btodji0dpnxod" path="res://scripts/cutscene/steps/camera_focus_step.gd" id="23_h5udd"]
+[ext_resource type="Script" uid="uid://6vo2gy3oogqs" path="res://scripts/cutscene/steps/wait_step.gd" id="24_v3njd"]
+[ext_resource type="Script" uid="uid://clve025c41h1i" path="res://scripts/cutscene/steps/dialog_step.gd" id="25_4hgso"]
+[ext_resource type="PackedScene" uid="uid://cbfd75femgs6y" path="res://scenes/npc/moc/village_chief.tscn" id="30_ejn1j"]
 [ext_resource type="Shader" uid="uid://co7ngb3k63qs" path="res://assets/shaders/world/falling_leaves.gdshader" id="18_lft7l"]
 [ext_resource type="Texture2D" uid="uid://b044bbh8t3sm4" path="res://assets/nature_pack/Leaves.png" id="19_ktwwm"]
 [ext_resource type="PackedScene" path="res://scenes/objects/stone_arch_bridge.tscn" id="23_ktwwm"]
 [ext_resource type="PackedScene" uid="uid://dy47eo5ach0kq" path="res://scenes/village/village_fence_east.tscn" id="25_t3vcw"]
 [ext_resource type="PackedScene" uid="uid://crksn7477ic8e" path="res://scenes/village/village_fence_west.tscn" id="26_disul"]
-[ext_resource type="PackedScene" uid="uid://b4lo0kcb1anae" path="res://scenes/camera/camera_rig.tscn" id="camera_rig"]
 [ext_resource type="Script" uid="uid://cjhtswoirq1y1" path="res://scenes/effects/cloud_shadow_overlay.gd" id="cloud_shadow_overlay_script"]
 [ext_resource type="Shader" uid="uid://bocttgdbtfvv0" path="res://assets/shaders/cloud_shadow_overlay.gdshader" id="cloud_shadow_overlay_shader"]
 [ext_resource type="MeshLibrary" uid="uid://bq00wumq6dk4w" path="res://assets/meshes/foliage_library.meshlib" id="foliage_lib"]
@@ -27,6 +38,13 @@
 [ext_resource type="PackedScene" uid="uid://bp16ordsno5cg" path="res://scenes/objects/sea_water.tscn" id="sea_water"]
 [ext_resource type="MeshLibrary" uid="uid://7k15rlvgmuvx" path="res://assets/meshes/village_floor_library.meshlib" id="village_lib"]
 
+[sub_resource type="Resource" id="Resource_1o1v2"]
+script = ExtResource("3_ejn1j")
+
+[sub_resource type="Resource" id="Resource_v0s4m"]
+script = ExtResource("4_xghvy")
+fov = 25.0
+metadata/_custom_type_script = "uid://b8hhnqsugykly"
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h5udd"]
 resource_local_to_scene = true
 render_priority = 0
@@ -97,6 +115,8 @@ size = Vector3(357.25, 66.41646, 48.972717)
 [sub_resource type="BoxShape3D" id="BoxShape3D_v0s4m"]
 size = Vector3(120, 50, 71.782036)
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_ql73s"]
+radius = 26.92905
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_v3njd"]
 resource_local_to_scene = true
 render_priority = 0
@@ -226,16 +246,34 @@ anim_offset_max = 1.0
 
 [node name="Stage" type="Node3D" unique_id=1819913609]
 
+[node name="GameCamera" parent="." unique_id=2093508524 instance=ExtResource("1_disul")]
+
+[node name="Camera3D" parent="GameCamera" index="0" unique_id=1903249163]
+physics_interpolation_mode = 1
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 345.364, 26.942936, 66.97313)
+
+[node name="PlayerPCamera" parent="GameCamera" index="1" unique_id=2041947689 node_paths=PackedStringArray("follow_target")]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 345.364, 26.942936, 66.97313)
+follow_target = NodePath("../../Player")
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
+
+[node name="PhantomCamera" type="Node3D" parent="." unique_id=1826252497]
+
+[node name="VillageCamera" type="Node3D" parent="PhantomCamera" unique_id=1403919183]
+transform = Transform3D(0.81546885, 0.2894005, -0.50125635, 0, 0.8660254, 0.5, 0.578801, -0.40773442, 0.70621675, 347.72208, 15.9508, 134.77127)
+script = ExtResource("2_4hgso")
+tween_resource = SubResource("Resource_1o1v2")
+camera_3d_resource = SubResource("Resource_v0s4m")
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
 [node name="Player" parent="." unique_id=1928380781 instance=ExtResource("player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 325.5197, 1.7423928, 49.451065)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 345.364, 5.732938, 30.233124)
 
 [node name="Sprite3D" parent="Player" index="0" unique_id=604982565]
 material_override = SubResource("ShaderMaterial_h5udd")
 
 [node name="Companion" parent="." unique_id=667874076 instance=ExtResource("4_6252v")]
-
-[node name="CameraRig" parent="." unique_id=613861027 node_paths=PackedStringArray("target") instance=ExtResource("camera_rig")]
-target = NodePath("../Player")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=542862913 groups=["sun"]]
 transform = Transform3D(0.81915206, 0.46984634, -0.3289899, 0, 0.5735764, 0.819152, 0.57357645, -0.6710101, 0.46984625, 0, 11, 0)
@@ -462,6 +500,97 @@ transform = Transform3D(-0.01716111, 0, -1.599908, 0, 1.6, 0, 1.599908, 0, -0.01
 [node name="Waterfall" parent="." unique_id=293804506 instance=ExtResource("18_6252v")]
 transform = Transform3D(2.5, 0, 0, 0, 1.5, 0, 0, 0, 2.5, 307.2184, -1.8835449, 28.031265)
 
+[node name="VillageSwarm" type="Node3D" parent="." unique_id=49207320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 363.60028, 1.4881215, 114.04704)
+script = ExtResource("20_3ewpd")
+progress_counter = "moc.village.killed"
+cleared_flag = "moc.village.cleared"
+shared_aggro = true
+shared_home = true
+metadata/_custom_type_script = "uid://blyyesq6feu50"
+
+[node name="Bee5" parent="VillageSwarm" unique_id=743763594 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.117462, 0.88624144, 2.570816)
+
+[node name="Bee6" parent="VillageSwarm" unique_id=43569277 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.240204, 0.88624144, 7.2655487)
+
+[node name="Bee7" parent="VillageSwarm" unique_id=235919024 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.194275, 0.88624144, 6.1723175)
+
+[node name="Bee8" parent="VillageSwarm" unique_id=1324369293 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20632935, 0.88624144, 6.8835144)
+
+[node name="Bee9" parent="VillageSwarm" unique_id=1072804084 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0013123, 0.88624144, 2.4691925)
+
+[node name="Bee10" parent="VillageSwarm" unique_id=472033786 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.615448, 0.88624144, 3.0671387)
+
+[node name="VillageGate" type="Node3D" parent="." unique_id=455350226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 347.93515, 1.488, 121.60333)
+script = ExtResource("20_3ewpd")
+progress_counter = "moc.gate.killed"
+cleared_flag = "moc.gate.cleared"
+shared_aggro = true
+shared_home = true
+metadata/_custom_type_script = "uid://blyyesq6feu50"
+
+[node name="Bee" parent="VillageGate" unique_id=614724691 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8009949, 0.8863629, 2.6455154)
+
+[node name="Bee2" parent="VillageGate" unique_id=1818878098 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.256714, 0.8863629, 2.6455154)
+
+[node name="Bee3" parent="VillageGate" unique_id=1506067665 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8009949, 0.8863629, 5.695465)
+
+[node name="Bee4" parent="VillageGate" unique_id=661151521 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5317078, 0.8863629, 2.6455154)
+
+[node name="VillageCutScene" type="Node3D" parent="." unique_id=1221037814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 346.47482, 0, 104.84611)
+
+[node name="QuestZone" type="Area3D" parent="VillageCutScene" unique_id=1013785206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.531158, 0, 15.56794)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("21_84jg4")
+flag = "moc.village.siege_seen"
+metadata/_custom_type_script = "uid://bo2po3pv1nn58"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VillageCutScene/QuestZone" unique_id=28149796]
+shape = SubResource("SphereShape3D_ql73s")
+
+[node name="VillageCenter" type="Marker3D" parent="VillageCutScene" unique_id=806119017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.770813, 0, 14.9635315)
+
+[node name="CutScene" type="Node3D" parent="VillageCutScene" unique_id=1267945922]
+script = ExtResource("22_disul")
+trigger_flag = "moc.village.siege_seen"
+
+[node name="FocusVillage" type="Node3D" parent="VillageCutScene/CutScene" unique_id=2127338722 node_paths=PackedStringArray("pcam")]
+script = ExtResource("23_h5udd")
+pcam = NodePath("../../../PhantomCamera/VillageCamera")
+
+[node name="Watch" type="Node3D" parent="VillageCutScene/CutScene" unique_id=376336563]
+script = ExtResource("24_v3njd")
+duration = 2.0
+
+[node name="BackToPlayer" type="Node3D" parent="VillageCutScene/CutScene" unique_id=296795907]
+script = ExtResource("23_h5udd")
+
+[node name="Dialog" type="Node3D" parent="VillageCutScene/CutScene" unique_id=71203900]
+script = ExtResource("25_4hgso")
+timeline = "save_village"
+
+[node name="HUD" parent="." unique_id=238904527 instance=ExtResource("13_f8gpv")]
+
+[node name="VillageChief" parent="." unique_id=1694575655 instance=ExtResource("30_ejn1j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 363.1924, 1.6057158, 105.03154)
+
+[editable path="GameCamera"]
 [node name="VillageFenceEast" parent="." unique_id=427208324 instance=ExtResource("25_t3vcw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 349.94852, 0.9953613, 125.31445)
 

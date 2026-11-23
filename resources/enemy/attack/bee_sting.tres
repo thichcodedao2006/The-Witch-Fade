@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://241osspsgcgr"]
+
+[ext_resource type="PackedScene" uid="uid://con656yqee1jv" path="res://scenes/skills/enemy/moc/skills/melee_skill.tscn" id="1_btnfl"]
+[ext_resource type="Script" uid="uid://b2jqmk6qhx35o" path="res://scripts/skills/data/skill_data.gd" id="1_cofh6"]
+
+[resource]
+script = ExtResource("1_cofh6")
+id = &"ENM-BEE-STING"
+display_name = "Ong đốt"
+element = 2
+power = Array[float]([8.0, 8.0])
+cooldown = Array[float]([1.2, 1.2])
+knockback = Array[float]([4.0, 4.0])
+area_shape = 1
+area_size = Array[Vector2]([Vector2(0.6, 0), Vector2(0.6, 0)])
+scene = ExtResource("1_btnfl")
+metadata/_custom_type_script = "uid://b2jqmk6qhx35o"

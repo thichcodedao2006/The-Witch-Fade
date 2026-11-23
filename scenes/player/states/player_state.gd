@@ -35,14 +35,17 @@ func control_moving() -> bool:
 		change_state(_ground_move_state())
 	return true
 
-## Walk hoặc Sprint. Đang Sprint thì ở lại (Sprint tự thoát khi cạn hoặc thả phím).
 func _ground_move_state() -> FSMState:
 	var sprint = fsm.states.get("sprint")
 	if sprint == null:
 		return fsm.states.walk
 	if fsm.current_state == sprint:
-		return sprint if Input.is_action_pressed("sprint") else fsm.states.walk
-	return sprint if sprint.can_enter() else fsm.states.walk
+		if Input.is_action_pressed("sprint") and not sprint.exhausted:
+			return sprint
+		return fsm.states.walk
+	if sprint.can_enter():
+		return sprint
+	return fsm.states.walk
 
 ## Control dash
 ## Can only dash when cooldown <= 0 and đủ thể lực

@@ -4,8 +4,8 @@
 [ext_resource type="Shader" uid="uid://d3jxdmqjmfl5q" path="res://assets/shaders/enemy/hit_flash.gdshader" id="2_5ctl1"]
 [ext_resource type="Script" uid="uid://cji5r0aeku21u" path="res://scenes/enemy/moc/crab.gd" id="2_fhslx"]
 [ext_resource type="Resource" uid="uid://bnhdcxm0m7vl1" path="res://resources/enemy/moc/crab.tres" id="3_uxmbo"]
-[ext_resource type="Texture2D" uid="uid://dsn80h3kc0ccy" path="res://assets/monsters/crab/crab_sprite_sheet.png" id="4_fhslx"]
-[ext_resource type="AnimationLibrary" uid="uid://dml40swgv3gyb" path="res://assets/monsters/crab/crab_anims.tres" id="5_eyfd0"]
+[ext_resource type="Texture2D" uid="uid://dsn80h3kc0ccy" path="res://assets/monsters/vng/crab/crab_sprite_sheet.png" id="4_fhslx"]
+[ext_resource type="AnimationLibrary" uid="uid://dml40swgv3gyb" path="res://assets/monsters/vng/crab/crab_anims.tres" id="5_eyfd0"]
 [ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="5_h6o2l"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uxmbo"]

@@ -2,7 +2,7 @@
 extends EnemyState
 
 ## Khựng sau khi trúng đòn có lực: trượt chậm dần theo ma sát.
-## Bị hất lên thì giữ Hurt cho tới khi chạm đất.
+## Bị hất lên thì giữ Hurt cho tới khi chạm đất (quái bay không bị hất lên, thoát sau duration).
 
 @export var duration := 0.25
 ## Ma sát làm chậm vận tốc ngang (m/s²).
@@ -23,7 +23,7 @@ func _update(delta: float) -> void:
 	e.velocity.z = h.y
 
 	_time -= delta
-	var airborne := not e.is_on_floor() or e.velocity.y > 0.0
+	var airborne := e.is_airborne()
 	if _time > 0.0 or airborne:
 		return
 	if e.is_hostile and e.has_valid_target():

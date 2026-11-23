@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://cedbvsmuoo4ug"]
+
+[ext_resource type="PackedScene" uid="uid://d36vt1p0tdpbg" path="res://scenes/enemy/enemy_base.tscn" id="1_8nvtb"]
+[ext_resource type="Shader" uid="uid://d3jxdmqjmfl5q" path="res://assets/shaders/enemy/hit_flash.gdshader" id="2_jvjrm"]
+[ext_resource type="Script" uid="uid://dtqkgyuqllfk4" path="res://scenes/enemy/moc/bee.gd" id="2_xla2x"]
+[ext_resource type="Resource" uid="uid://ccukuxxbk4aj4" path="res://resources/enemy/moc/bee.tres" id="3_bchhe"]
+[ext_resource type="Texture2D" uid="uid://qouyom2dmptu" path="res://assets/monsters/moc/bee/spritesheets/bee_spritesheet.png" id="3_x658u"]
+[ext_resource type="AnimationLibrary" uid="uid://biuno53o6xvak" path="res://assets/monsters/moc/bee/animations/bee_animations.tres" id="4_xla2x"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bchhe"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_jvjrm")
+shader_parameter/sprite_texture = ExtResource("3_x658u")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ojqbs"]
+height = 2.2624512
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_84jg4"]
+radius = 7.9514356
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ho6qo"]
+radius = 0.71435547
+height = 2.3050537
+
+[node name="Bee" unique_id=614724691 instance=ExtResource("1_8nvtb")]
+script = ExtResource("2_xla2x")
+hover_height = 0.2
+height_follow = 6.0
+ground_probe = 6.0
+ground_mask = 1
+acceleration = 14.0
+separation_radius = 1.2
+separation_strength = 0.8
+data = ExtResource("3_bchhe")
+anim_run = "move"
+anim_chase = "strafe"
+anim_chase_still = "strafe"
+anim_attack = "sting"
+anim_die = "death"
+gravity = 0.0
+use_8_directions = true
+
+[node name="Sprite3D" parent="." index="0" unique_id=144102049]
+material_override = SubResource("ShaderMaterial_bchhe")
+offset = Vector2(0, 42)
+pixel_size = 0.03125
+texture = ExtResource("3_x658u")
+hframes = 8
+vframes = 56
+frame = 50
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=1326072137]
+libraries/ = ExtResource("4_xla2x")
+
+[node name="CollisionShape3D" parent="." index="2" unique_id=341062815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09047687, 1.164988, 0)
+shape = SubResource("CapsuleShape3D_ojqbs")
+
+[node name="CollisionShape3D" parent="Direction/DetectPlayerArea3D" parent_id_path=PackedInt32Array(791235397) index="0" unique_id=1809624183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1797969, 0)
+shape = SubResource("SphereShape3D_84jg4")
+
+[node name="CollisionShape3D" parent="Direction/HurtArea3D" parent_id_path=PackedInt32Array(687628246) index="0" unique_id=1376170875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10957289, 1.2223601, 0)
+shape = SubResource("CapsuleShape3D_ho6qo")
+
+[node name="HitFlash" parent="." index="8" unique_id=191334340]
+duration = 0.5
+
+[node name="HeadPoint" parent="." index="10" unique_id=1151875831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1762013, 0.009097397)
+
+[node name="CenterPoint" parent="." index="11" unique_id=1096127826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.91736484, 0)

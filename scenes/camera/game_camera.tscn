@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://c5dpljs8k6ydc"]
+
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="1_eue87"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_tnmm1"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_sfpkf"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="4_yktk8"]
+[ext_resource type="Script" uid="uid://ccmiitq0sdh7j" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_noise_emitter_3d.gd" id="5_jhgb0"]
+
+[sub_resource type="Resource" id="Resource_ovgjj"]
+script = ExtResource("3_sfpkf")
+duration = 1.2
+transition = 1
+
+[sub_resource type="Resource" id="Resource_ql73s"]
+script = ExtResource("4_yktk8")
+fov = 25.0
+metadata/_custom_type_script = "uid://b8hhnqsugykly"
+
+[node name="GameCamera" type="Node3D" unique_id=2093508524]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1903249163]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0)
+top_level = true
+current = true
+fov = 25.0
+
+[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=427660388]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("1_eue87")
+metadata/_custom_type_script = "uid://bd046eokvcnu2"
+
+[node name="PlayerPCamera" type="Node3D" parent="." unique_id=2041947689]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0)
+top_level = true
+script = ExtResource("2_tnmm1")
+priority = 10
+follow_mode = 2
+tween_resource = SubResource("Resource_ovgjj")
+camera_3d_resource = SubResource("Resource_ql73s")
+follow_offset = Vector3(0, 21.21, 36.74)
+follow_damping = true
+noise_emitter_layer = 1
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="CameraShaker" type="Node" parent="." unique_id=545003147]
+
+[node name="NoiseEmitter" type="Node3D" parent="CameraShaker" unique_id=649163290]
+script = ExtResource("5_jhgb0")
+metadata/_custom_type_script = "uid://ccmiitq0sdh7j"

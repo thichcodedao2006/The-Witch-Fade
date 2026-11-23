@@ -17,6 +17,8 @@ extends BaseCharacter
 ##   └── States                 Idle, Patrol, Chase, Attack, Hurt, Return_Home, Dead
 
 signal phase_changed(phase: int)
+## Vừa có mục tiêu do TỰ phát hiện hoặc bị đánh. EnemyGroup nghe để báo động cả đàn.
+signal alerted(new_target: Node3D)
 
 @export_group("Thông tin quái")
 @export var data: EnemyData
@@ -28,7 +30,13 @@ signal phase_changed(phase: int)
 ## Mặc định theo Constants.Anim. Chỉ đổi khi loài này đặt tên khác.
 ## Để trống nếu loài này không có: quái giữ nguyên animation đang chạy.
 @export var anim_idle: String = Constants.Anim.IDLE
+## Di chuyển thường: đi tuần (Patrol), về nhà (ReturnHome).
 @export var anim_run: String = Constants.Anim.RUN
+## Di chuyển khi đuổi theo mục tiêu (Chase).
+@export var anim_chase: String = Constants.Anim.RUN
+## Đang đuổi nhưng đã đứng sát mục tiêu. Quái bay vờn quanh thì đặt giống anim_chase.
+@export var anim_chase_still: String = Constants.Anim.IDLE
+## Dùng khi EnemyAttack không ghi animation riêng.
 @export var anim_attack: String = Constants.Anim.ATTACK
 @export var anim_hurt: String = Constants.Anim.HURT
 @export var anim_die: String = Constants.Anim.DEAD
@@ -156,6 +164,9 @@ func _on_body_entered(body: Node3D) -> void:
 	if not body.is_in_group(Constants.Groups.PLAYER):
 		return
 	found_player = body
+	if is_hostile and not is_targeting_player():
+		target = body                       # bỏ dân làng, quay sang người chơi
+		alerted.emit(body)
 	_on_player_in_sight(body.global_position)
 
 func _on_body_exited(body: Node3D) -> void:
@@ -180,8 +191,11 @@ func _on_hit_received(result: DamageResult, _dealt: float) -> void:
 		hit_flash.flash()
 	var attacker := result.packet.source as Node3D
 	if attacker and attacker.is_in_group(Constants.Groups.PLAYER):
+		var is_new := not is_targeting_player()
 		target = attacker
 		is_hostile = true                       # quái trung tính nổi giận
+		if is_new:
+			alerted.emit(attacker)
 	if fsm and fsm.current_state:
 		fsm.current_state.take_hit(result)      # state quyết định có bị đẩy lùi không
 
@@ -207,11 +221,38 @@ func is_too_far_from_home() -> bool:
 func is_rooted() -> bool:
 	return status != null and status.is_rooted()
 
+## Bị báo động từ bên ngoài (đồng loại trong đàn). KHÔNG phát lại alerted để không lan vòng tròn.
+## Đang về nhà (ReturnHome) thì không nghe: tránh bị kéo qua lại ở mép leash.
+func alert(new_target: Node3D) -> void:
+	if (health and health.is_dead) or is_targeting_player():   
+		return
+	if fsm and fsm.current_state == fsm.states.get("returnhome"):
+		return
+	target = new_target
+	is_hostile = true
+
+## Đang lơ lửng vì bị hất lên (state Hurt chờ chạm đất mới thoát). Quái bay ghi đè trả false.
+func is_airborne() -> bool:
+	return not is_on_floor() or velocity.y > 0.0
+
 ## Về tới nhà: bỏ mục tiêu, quái trung tính bình tĩnh lại. Không hồi máu.
 func reset_at_home() -> void:
 	target = null
 	is_hostile = data.aggression == EnemyData.Aggression.AGGRESSIVE
 
+func is_targeting_player() -> bool:
+	return has_valid_target() and target.is_in_group(Constants.Groups.PLAYER)
+
+## Đuổi một NPC cho có (EnemyGroup gọi). Không phát alerted: đuổi dân không báo động cả đàn.
+## Đã có mục tiêu, đang về nhà, hoặc NPC ở quá xa thì bỏ qua.
+func harass(npc: Node3D) -> void:
+	if (health and health.is_dead) or has_valid_target() or not is_instance_valid(npc):
+		return
+	if fsm and fsm.current_state == fsm.states.get("returnhome"):
+		return
+	if data and flat_distance(npc.global_position) > data.lose_range:
+		return
+	target = npc
 # =================== Phase ===================
 
 func _check_phase(current: float, max_value: float) -> void:

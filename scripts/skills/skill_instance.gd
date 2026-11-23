@@ -14,14 +14,19 @@ extends Node
 var data: SkillData
 var caster: BaseCharacter
 
-func setup(p_caster: BaseCharacter) -> void:
+## p_data: truyền thẳng SkillData (đòn của quái, không nằm trong SkillDB).
+## Để trống: _ready() nạp từ SkillDB theo skill_id như cũ.
+func setup(p_caster: BaseCharacter, p_data: SkillData = null) -> void:
 	caster = p_caster
+	if p_data:
+		data = p_data
 
 func _ready() -> void:
-	data = SkillDB.get_skill(skill_id)
+	if data == null:
+		data = SkillDB.get_skill(skill_id)
 	if data == null:
 		push_warning("%s: không tìm thấy skill '%s' trong SkillDB" % [name, skill_id])
-
+	
 func get_skill_data() -> SkillData:
 	return data
 

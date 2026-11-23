@@ -1,4 +1,3 @@
-# res://enemies/core/states/chase.gd
 extends EnemyState
 
 ## Đuổi theo mục tiêu.
@@ -14,8 +13,7 @@ func _enter() -> void:
 	# Quái hung hăng vào Chase do thấy người chơi: lấy người đó làm mục tiêu
 	if not e.has_valid_target() and e.found_player:
 		e.target = e.found_player
-	if e.anim_run != "":
-		obj.change_animation(e.anim_run)
+	e.play_anim(e.anim_chase)
 
 func _update(_delta: float) -> void:
 	var e := enemy()
@@ -27,7 +25,7 @@ func _update(_delta: float) -> void:
 		change_state(fsm.states.attack)
 		return
 
-	move_to_point(e.target.global_position, STOP_DISTANCE)
+	move_to_point(e.target.global_position, STOP_DISTANCE, e.anim_chase, e.anim_chase_still)
 
 func _should_give_up(e: EnemyCharacter) -> bool:
 	if not e.has_valid_target():

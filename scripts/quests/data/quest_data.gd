@@ -32,6 +32,7 @@ enum Type { MAIN, SIDE }
 
 @export_group("Phần thưởng")
 @export var reward_gold := 0
+@export var reward_xp := 0
 @export var reward_items: Dictionary[StringName, int] = {}
 ## Cờ bật khi hoàn thành, ngoài cờ "quest.<id>.done" mà QuestManager tự bật.
 @export var reward_flags: Array[String] = []

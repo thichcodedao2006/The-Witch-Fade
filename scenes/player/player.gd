@@ -18,8 +18,6 @@ var _invulnerable_until := 0.0
 var _invulnerable_running := false
 var controls_enabled := true
 var _diag_left_at := -1.0
-## Cạn thể lực khi sprint: phải thả phím sprint rồi bấm lại mới được sprint tiếp.
-var sprint_exhausted := false
 
 func _ready() -> void:
 	fsm = FSM.new(self, $States, $States/Idle, true)
@@ -134,7 +132,3 @@ func face_input(input: Vector2) -> void:
 			return
 	_diag_left_at = -1.0
 	change_direction(dir)
-
-func _input(event: InputEvent) -> void:
-	if event.is_action_released("sprint"):
-		sprint_exhausted = false
