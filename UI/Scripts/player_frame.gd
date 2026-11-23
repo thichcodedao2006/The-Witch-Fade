@@ -22,6 +22,7 @@ const ST_DENIED := Color(1.6, 0.45, 0.4, 1)       # bị từ chối: nháy đ�
 @onready var xp_label: Label = $Bars/XPLabel
 @onready var level_label: Label = $Portrait/LevelBadge/Label
 @onready var status_box: HBoxContainer = $Bars/Status
+@onready var gold_label: Label = $Gold/Row/Amount
 
 var _st_tw: Tween
 var _st_threshold := 0.0
@@ -45,6 +46,15 @@ func set_stamina(cur: float, max_value: float) -> void:
 	_st_cur = cur
 	st_bar.set_value(cur, max_value)
 	_update_stamina_tint()
+	
+func set_gold(amount: int) -> void:
+	# định dạng 1.240 kiểu Việt Nam
+	var s := str(amount)
+	var out := ""
+	while s.length() > 3:
+		out = "." + s.right(3) + out
+		s = s.left(s.length() - 3)
+	gold_label.text = s + out
 
 func flash_stamina_denied() -> void:
 	if _st_tw: _st_tw.kill()

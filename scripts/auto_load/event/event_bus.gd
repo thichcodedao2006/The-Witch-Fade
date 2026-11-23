@@ -35,3 +35,7 @@ signal quest_tracked_changed(quest: QuestData)   # null = không theo dõi gì
 # --- Exp ---
 ## Cộng XP cho Player. source: kẻ địch bị hạ, QuestData…
 signal xp_granted(amount: int, source: Object)
+
+# --- Cutscene ---
+signal cutscene_started(cutscene: Node)
+signal cutscene_ended(cutscene: Node)

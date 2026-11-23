@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c1x4piy7lfeb3"]
 
+[ext_resource type="Script" uid="uid://o1xlfk03vkky" path="res://ui/scripts/pact_gold.gd" id="1_wjwtj"]
 [ext_resource type="Texture2D" uid="uid://b6wvvxcsfdoy" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Pact_Sigil_Base.png" id="2_2bbvq"]
 [ext_resource type="Texture2D" uid="uid://brtps3o440s2j" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Pact_Ring_Fill.png" id="4_h83mj"]
 [ext_resource type="Texture2D" uid="uid://f2d8xq13yuua" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Pact_Counter_Pill.png" id="5_kngqy"]
@@ -10,6 +11,7 @@ anchors_preset = 0
 offset_right = 216.0
 offset_bottom = 90.0
 mouse_filter = 2
+script = ExtResource("1_wjwtj")
 
 [node name="Pact" type="Control" parent="." unique_id=1782102865]
 anchors_preset = 0

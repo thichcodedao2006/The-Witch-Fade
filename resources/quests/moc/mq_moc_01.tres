@@ -7,11 +7,18 @@
 [sub_resource type="Resource" id="Resource_duw2u"]
 script = ExtResource("2_3gt2h")
 flag = "moc.gate.killed"
-required_count = 6
+required_count = 4
 description = "Đánh bại bầy Ong vây cổng làng"
 metadata/_custom_type_script = "uid://bjjm27e3cg61e"
 
 [sub_resource type="Resource" id="Resource_piymw"]
+script = ExtResource("2_3gt2h")
+flag = "moc.village.killed"
+required_count = 6
+description = "Giải cứu dân làng khỏi bầy Ong"
+metadata/_custom_type_script = "uid://bjjm27e3cg61e"
+
+[sub_resource type="Resource" id="Resource_4hgso"]
 script = ExtResource("2_3gt2h")
 description = "Nói chuyện với Trưởng làng"
 metadata/_custom_type_script = "uid://bjjm27e3cg61e"
@@ -21,9 +28,9 @@ script = ExtResource("2_piymw")
 id = &"mq_moc_01"
 title = "Giải vây Làng Giao Thương"
 summary = "Bầy Ong rừng đang bao vây lối vào Làng Giao Thương. Dọn sạch chúng và gặp Trưởng làng để hỏi về tình hình."
-objectives = Array[ExtResource("1_duw2u")]([SubResource("Resource_duw2u"), SubResource("Resource_piymw")])
-auto_start = true
+objectives = Array[ExtResource("1_duw2u")]([SubResource("Resource_duw2u"), SubResource("Resource_piymw"), SubResource("Resource_4hgso")])
 auto_complete = true
 reward_gold = 50
+reward_xp = 150
 reward_flags = Array[String](["moc.village.unlocked"])
 metadata/_custom_type_script = "uid://boc5lo5v53qj5"

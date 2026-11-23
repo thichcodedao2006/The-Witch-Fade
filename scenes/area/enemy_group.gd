@@ -17,7 +17,14 @@ extends Node3D
 ## cùng giới hạn leash, cùng quay về một chỗ. Bán kính lấy từ EnemyData.wander_radius.
 @export var shared_home := false
 
+@export_group("Quấy phá")
+## Dân làng mà đàn này đuổi khi chưa thấy người chơi. Kéo các NPC vào. Trống = tắt.
+@export var harass_targets: Array[Node3D] = []
+## Bao lâu chia mục tiêu một lần (giây).
+@export var harass_interval := 1.5	
+
 var _alive: Array[Node] = []
+var _harass_timer := 0.0
 
 func _ready() -> void:
 	if cleared_flag != "" and WorldState.is_set(cleared_flag):
@@ -34,6 +41,20 @@ func _ready() -> void:
 	EventBus.entity_died.connect(_on_entity_died)
 	if _alive.is_empty():
 		_clear()
+		
+func _physics_process(delta: float) -> void:
+	if harass_targets.is_empty() or _alive.is_empty():
+		return
+	_harass_timer -= delta
+	if _harass_timer > 0.0:
+		return
+	_harass_timer = harass_interval
+	var pool := harass_targets.filter(func(t): return is_instance_valid(t))
+	if pool.is_empty():
+		return
+	for n in _alive:
+		if is_instance_valid(n):
+			(n as EnemyCharacter).harass(pool.pick_random())
 
 func _on_entity_died(entity: Node, _killer: Node) -> void:
 	if not _alive.has(entity):

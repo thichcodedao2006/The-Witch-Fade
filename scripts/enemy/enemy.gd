@@ -164,7 +164,8 @@ func _on_body_entered(body: Node3D) -> void:
 	if not body.is_in_group(Constants.Groups.PLAYER):
 		return
 	found_player = body
-	if is_hostile and not has_valid_target():
+	if is_hostile and not is_targeting_player():
+		target = body                       # bỏ dân làng, quay sang người chơi
 		alerted.emit(body)
 	_on_player_in_sight(body.global_position)
 
@@ -190,7 +191,7 @@ func _on_hit_received(result: DamageResult, _dealt: float) -> void:
 		hit_flash.flash()
 	var attacker := result.packet.source as Node3D
 	if attacker and attacker.is_in_group(Constants.Groups.PLAYER):
-		var is_new := not has_valid_target()
+		var is_new := not is_targeting_player()
 		target = attacker
 		is_hostile = true                       # quái trung tính nổi giận
 		if is_new:
@@ -223,7 +224,7 @@ func is_rooted() -> bool:
 ## Bị báo động từ bên ngoài (đồng loại trong đàn). KHÔNG phát lại alerted để không lan vòng tròn.
 ## Đang về nhà (ReturnHome) thì không nghe: tránh bị kéo qua lại ở mép leash.
 func alert(new_target: Node3D) -> void:
-	if (health and health.is_dead) or has_valid_target():
+	if (health and health.is_dead) or is_targeting_player():   
 		return
 	if fsm and fsm.current_state == fsm.states.get("returnhome"):
 		return
@@ -239,6 +240,19 @@ func reset_at_home() -> void:
 	target = null
 	is_hostile = data.aggression == EnemyData.Aggression.AGGRESSIVE
 
+func is_targeting_player() -> bool:
+	return has_valid_target() and target.is_in_group(Constants.Groups.PLAYER)
+
+## Đuổi một NPC cho có (EnemyGroup gọi). Không phát alerted: đuổi dân không báo động cả đàn.
+## Đã có mục tiêu, đang về nhà, hoặc NPC ở quá xa thì bỏ qua.
+func harass(npc: Node3D) -> void:
+	if (health and health.is_dead) or has_valid_target() or not is_instance_valid(npc):
+		return
+	if fsm and fsm.current_state == fsm.states.get("returnhome"):
+		return
+	if data and flat_distance(npc.global_position) > data.lose_range:
+		return
+	target = npc
 # =================== Phase ===================
 
 func _check_phase(current: float, max_value: float) -> void:

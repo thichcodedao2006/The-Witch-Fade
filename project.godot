@@ -34,15 +34,21 @@ DialogManager="*uid://bt60q45kx0lun"
 ItemDB="*uid://dxkg5tbyml0u8"
 QuestDB="*uid://dda5lx0jouuks"
 QuestManager="*uid://5k3g1i3fxbu3"
+CutsceneDirector="*uid://ghm0o1aeftl1"
 
 [dialogic]
 
 directories/dch_directory={
-"Test": "res://dialog/characters/Test.dch"
+"Test": "res://dialog/characters/Test.dch",
+"witch": "res://dialog/characters/witch.dch"
 }
 directories/dtl_directory={
 "chief_idle": "res://dialog/timelines/chief_idle.dtl",
-"chief_intro": "res://dialog/timelines/chief_intro.dtl"
+"chief_intro": "res://dialog/timelines/chief_intro.dtl",
+"save_village": "res://dialog/timelines/save_village.dtl",
+"trade_chief_idle": "res://dialog/timelines/trade_chief_idle.dtl",
+"trade_chief_report": "res://dialog/timelines/trade_chief_report.dtl",
+"trade_chief_siege": "res://dialog/timelines/trade_chief_siege.dtl"
 }
 layout/style_directory={
 "": "res://dialog/styles/premade_style.tres",

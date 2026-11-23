@@ -19,6 +19,7 @@ const ENEMY_BAR := preload("res://ui/scenes/hud/Enemy_Health_Bar.tscn")
 @onready var whisper_label: Label = $Root/Whisper/Text
 @onready var vignette: TextureRect = $Root/LowHPVignette
 @onready var world_layer: Control = $Root/WorldLayer
+@onready var pact_gold: TWFPactGold = $Root/PactGold
 ## Khi chạy game: khung Root phủ kín cửa sổ và thu phóng đồng đều sao cho vùng thiết kế
 ## luôn tối thiểu 1080×920 → tỉ lệ giữa các thành phần giữ nguyên, không bị ép chồng nhau.
 ## (Trong editor giữ cố định 1080×920.)
@@ -56,8 +57,8 @@ func show_level_up(lv: int, points: int) -> void:
 func add_status(kind: String, seconds: float) -> void: player.add_status(kind, seconds)
 
 ## ---- Giao kèo / tiền ----
-#func set_pact(cur: int, required: int) -> void: pact_gold.set_pact(cur, required)
-#func set_gold(amount: int) -> void: pact_gold.set_gold(amount)
+func set_pact(cur: int, required: int) -> void: pact_gold.set_pact(cur, required)
+func set_gold(amount: int) -> void: player.set_gold(amount)
 
 # ---- Thông báo ----
 func toast(icon: Texture2D, text: String, sub_text := "", kind := "normal", lifetime := 3.5) -> void:
