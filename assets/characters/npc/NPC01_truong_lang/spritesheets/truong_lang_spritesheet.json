@@ -1,0 +1,227 @@
+{
+ "code": "NPC01",
+ "folder": "NPC01_truong_lang",
+ "frame_size": 128,
+ "hframes": 8,
+ "vframes": 96,
+ "direction_order": [
+  "down",
+  "down_right",
+  "right",
+  "up_right",
+  "up",
+  "up_left",
+  "left",
+  "down_left"
+ ],
+ "ground_y": 106,
+ "name": "Trưởng làng Giao Thương",
+ "age": "~60",
+ "height_px": 50,
+ "animations": {
+  "idle": {
+   "frames": 6,
+   "fps": 4,
+   "loop": true,
+   "size": 128,
+   "first_row": 0,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "walk": {
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "size": 128,
+   "first_row": 8,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "talk": {
+   "frames": 6,
+   "fps": 7,
+   "loop": true,
+   "size": 128,
+   "first_row": 16,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "write_ledger": {
+   "frames": 6,
+   "fps": 6,
+   "loop": true,
+   "size": 128,
+   "first_row": 24,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "count_coins": {
+   "frames": 6,
+   "fps": 6,
+   "loop": true,
+   "size": 128,
+   "first_row": 32,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "point": {
+   "frames": 6,
+   "fps": 7,
+   "loop": false,
+   "size": 128,
+   "first_row": 40,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "listen": {
+   "frames": 6,
+   "fps": 5,
+   "loop": true,
+   "size": 128,
+   "first_row": 48,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "sit": {
+   "frames": 6,
+   "fps": 4,
+   "loop": true,
+   "size": 128,
+   "first_row": 56,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "drink": {
+   "frames": 6,
+   "fps": 6,
+   "loop": true,
+   "size": 128,
+   "first_row": 64,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "scared": {
+   "frames": 4,
+   "fps": 10,
+   "loop": true,
+   "size": 128,
+   "first_row": 72,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "flee": {
+   "frames": 8,
+   "fps": 11,
+   "loop": true,
+   "size": 128,
+   "first_row": 80,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "cower": {
+   "frames": 4,
+   "fps": 8,
+   "loop": true,
+   "size": 128,
+   "first_row": 88,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  }
+ }
+}
