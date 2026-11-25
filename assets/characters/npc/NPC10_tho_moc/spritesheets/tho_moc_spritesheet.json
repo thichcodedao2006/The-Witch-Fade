@@ -1,0 +1,244 @@
+{
+ "code": "NPC10",
+ "folder": "NPC10_tho_moc",
+ "frame_size": 128,
+ "hframes": 8,
+ "vframes": 104,
+ "direction_order": [
+  "down",
+  "down_right",
+  "right",
+  "up_right",
+  "up",
+  "up_left",
+  "left",
+  "down_left"
+ ],
+ "ground_y": 106,
+ "name": "Thợ mộc",
+ "age": "~24",
+ "height_px": 60,
+ "animations": {
+  "idle": {
+   "frames": 6,
+   "fps": 4,
+   "loop": true,
+   "size": 128,
+   "first_row": 0,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "walk": {
+   "frames": 8,
+   "fps": 9,
+   "loop": true,
+   "size": 128,
+   "first_row": 8,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "talk": {
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "size": 128,
+   "first_row": 16,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "hammer": {
+   "frames": 6,
+   "fps": 10,
+   "loop": true,
+   "size": 128,
+   "first_row": 24,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "saw": {
+   "frames": 6,
+   "fps": 9,
+   "loop": true,
+   "size": 128,
+   "first_row": 32,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "chop_wood": {
+   "frames": 6,
+   "fps": 9,
+   "loop": true,
+   "size": 128,
+   "first_row": 40,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "carry_box": {
+   "frames": 8,
+   "fps": 9,
+   "loop": true,
+   "size": 128,
+   "first_row": 48,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "pick_up": {
+   "frames": 8,
+   "fps": 8,
+   "loop": false,
+   "size": 128,
+   "first_row": 56,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "stretch": {
+   "frames": 8,
+   "fps": 6,
+   "loop": false,
+   "size": 128,
+   "first_row": 64,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "drink": {
+   "frames": 6,
+   "fps": 6,
+   "loop": true,
+   "size": 128,
+   "first_row": 72,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "scared": {
+   "frames": 4,
+   "fps": 10,
+   "loop": true,
+   "size": 128,
+   "first_row": 80,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "flee": {
+   "frames": 8,
+   "fps": 12,
+   "loop": true,
+   "size": 128,
+   "first_row": 88,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "cower": {
+   "frames": 4,
+   "fps": 8,
+   "loop": true,
+   "size": 128,
+   "first_row": 96,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  }
+ }
+}

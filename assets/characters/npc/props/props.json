@@ -1,0 +1,32 @@
+{
+ "xe_hang_do": {
+  "frame": [
+   192,
+   128
+  ],
+  "hframes": 8,
+  "vframes": 1,
+  "ground_y": 100,
+  "offset": [
+   0,
+   36
+  ],
+  "note": "cot = huong (down, down_right, ... down_left), anh tinh"
+ },
+ "noi_sap": {
+  "frame": [
+   128,
+   128
+  ],
+  "hframes": 6,
+  "vframes": 8,
+  "ground_y": 106,
+  "offset": [
+   0,
+   42
+  ],
+  "fps": 8,
+  "loop": true,
+  "note": "hang = huong, cot = frame lua chay + hoi sap"
+ }
+}
