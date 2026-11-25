@@ -10,26 +10,26 @@
 [ext_resource type="Shader" uid="uid://cgnb5ur7cswd1" path="res://assets/shaders/stylized_sky.gdshader" id="5_tdyr3"]
 [ext_resource type="MeshLibrary" uid="uid://csm6ioxlcrpy0" path="res://assets/meshes/map_object_library.meshlib" id="7_2a27j"]
 [ext_resource type="PackedScene" uid="uid://c6nb42rm6fdem" path="res://scripts/area/see_through_zone.tscn" id="10_5mxnq"]
-[ext_resource type="PackedScene" uid="uid://b2ypl1xulcnr0" path="res://UI/Scenes/HUD/HUD.tscn" id="13_f8gpv"]
+[ext_resource type="PackedScene" uid="uid://b2ypl1xulcnr0" path="res://ui/scenes/hud/HUD.tscn" id="13_f8gpv"]
 [ext_resource type="MeshLibrary" uid="uid://d2rox15qvxcc8" path="res://assets/meshes/HeMoc_DiaHinh_v2/HeMoc_DiaHinh_v2.meshlib" id="15_fcgcq"]
 [ext_resource type="MeshLibrary" uid="uid://cgxyy4vn4fiod" path="res://assets/meshes/drought_world_v2.meshlib" id="15_hyica"]
 [ext_resource type="MeshLibrary" uid="uid://b16njckmxx8jq" path="res://assets/meshes/leaf_pile_library.meshlib" id="16_lft7l"]
 [ext_resource type="PackedScene" path="res://scenes/objects/falling_leaves.tscn" id="17_84jg4"]
 [ext_resource type="PackedScene" uid="uid://caekppkxeoiay" path="res://scenes/objects/waterfall/waterfall.tscn" id="18_6252v"]
 [ext_resource type="PackedScene" uid="uid://e5q2bf0q8orw" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/03_Prefab_Godot/LauDai/LauDai_02_ThanhLuyTron.tscn" id="18_fcgcq"]
+[ext_resource type="Shader" uid="uid://co7ngb3k63qs" path="res://assets/shaders/world/falling_leaves.gdshader" id="18_lft7l"]
+[ext_resource type="Texture2D" uid="uid://b044bbh8t3sm4" path="res://assets/nature_pack/Leaves.png" id="19_ktwwm"]
 [ext_resource type="Script" uid="uid://blyyesq6feu50" path="res://scenes/area/enemy_group.gd" id="20_3ewpd"]
 [ext_resource type="Script" uid="uid://bo2po3pv1nn58" path="res://scripts/area/quest_zone.gd" id="21_84jg4"]
 [ext_resource type="PackedScene" uid="uid://cedbvsmuoo4ug" path="res://scenes/enemy/moc/bee.tscn" id="21_f566a"]
 [ext_resource type="Script" uid="uid://5u6jrp3qagk1" path="res://scripts/cutscene/cutscene.gd" id="22_disul"]
 [ext_resource type="Script" uid="uid://btodji0dpnxod" path="res://scripts/cutscene/steps/camera_focus_step.gd" id="23_h5udd"]
+[ext_resource type="PackedScene" path="res://scenes/objects/stone_arch_bridge.tscn" id="23_ktwwm"]
 [ext_resource type="Script" uid="uid://6vo2gy3oogqs" path="res://scripts/cutscene/steps/wait_step.gd" id="24_v3njd"]
 [ext_resource type="Script" uid="uid://clve025c41h1i" path="res://scripts/cutscene/steps/dialog_step.gd" id="25_4hgso"]
-[ext_resource type="PackedScene" uid="uid://cbfd75femgs6y" path="res://scenes/npc/moc/village_chief.tscn" id="30_ejn1j"]
-[ext_resource type="Shader" uid="uid://co7ngb3k63qs" path="res://assets/shaders/world/falling_leaves.gdshader" id="18_lft7l"]
-[ext_resource type="Texture2D" uid="uid://b044bbh8t3sm4" path="res://assets/nature_pack/Leaves.png" id="19_ktwwm"]
-[ext_resource type="PackedScene" path="res://scenes/objects/stone_arch_bridge.tscn" id="23_ktwwm"]
 [ext_resource type="PackedScene" uid="uid://dy47eo5ach0kq" path="res://scenes/village/village_fence_east.tscn" id="25_t3vcw"]
 [ext_resource type="PackedScene" uid="uid://crksn7477ic8e" path="res://scenes/village/village_fence_west.tscn" id="26_disul"]
+[ext_resource type="PackedScene" uid="uid://cbfd75femgs6y" path="res://scenes/npc/moc/village_chief.tscn" id="30_ejn1j"]
 [ext_resource type="Script" uid="uid://cjhtswoirq1y1" path="res://scenes/effects/cloud_shadow_overlay.gd" id="cloud_shadow_overlay_script"]
 [ext_resource type="Shader" uid="uid://bocttgdbtfvv0" path="res://assets/shaders/cloud_shadow_overlay.gdshader" id="cloud_shadow_overlay_shader"]
 [ext_resource type="MeshLibrary" uid="uid://bq00wumq6dk4w" path="res://assets/meshes/foliage_library.meshlib" id="foliage_lib"]
@@ -43,9 +43,10 @@ script = ExtResource("3_ejn1j")
 
 [sub_resource type="Resource" id="Resource_v0s4m"]
 script = ExtResource("4_xghvy")
-fov = 25.0
+fov = 50.0
 metadata/_custom_type_script = "uid://b8hhnqsugykly"
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_h5udd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d5bxl"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_ofqvb")
@@ -115,9 +116,7 @@ size = Vector3(357.25, 66.41646, 48.972717)
 [sub_resource type="BoxShape3D" id="BoxShape3D_v0s4m"]
 size = Vector3(120, 50, 71.782036)
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_ql73s"]
-radius = 26.92905
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_v3njd"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_250mm"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -146,7 +145,7 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_leaf_life"]
 gradient = SubResource("Gradient_leaf_life")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4hgso"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ulml1"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -164,7 +163,7 @@ scale_max = 1.25
 color_ramp = SubResource("GradientTexture1D_leaf_life")
 anim_offset_max = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ejn1j"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rap0u"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -186,7 +185,7 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xghvy"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7pc5l"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -204,7 +203,7 @@ scale_max = 1.25
 color_ramp = SubResource("GradientTexture1D_leaf_life")
 anim_offset_max = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_1o1v2"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8cxpy"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -226,7 +225,7 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8m84w"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1fwc4"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -243,6 +242,9 @@ scale_min = 0.75
 scale_max = 1.25
 color_ramp = SubResource("GradientTexture1D_leaf_life")
 anim_offset_max = 1.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ql73s"]
+radius = 49.989944
 
 [node name="Stage" type="Node3D" unique_id=1819913609]
 
@@ -261,7 +263,7 @@ align_position_with_view = Callable()
 [node name="PhantomCamera" type="Node3D" parent="." unique_id=1826252497]
 
 [node name="VillageCamera" type="Node3D" parent="PhantomCamera" unique_id=1403919183]
-transform = Transform3D(0.81546885, 0.2894005, -0.50125635, 0, 0.8660254, 0.5, 0.578801, -0.40773442, 0.70621675, 347.72208, 15.9508, 134.77127)
+transform = Transform3D(0.81546885, 0.2894005, -0.50125635, 0, 0.8660254, 0.5, 0.578801, -0.40773442, 0.70621675, 344.6968, 20.678127, 158.90526)
 script = ExtResource("2_4hgso")
 tween_resource = SubResource("Resource_1o1v2")
 camera_3d_resource = SubResource("Resource_v0s4m")
@@ -271,7 +273,7 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 345.364, 5.732938, 30.233124)
 
 [node name="Sprite3D" parent="Player" index="0" unique_id=604982565]
-material_override = SubResource("ShaderMaterial_h5udd")
+material_override = SubResource("ShaderMaterial_d5bxl")
 
 [node name="Companion" parent="." unique_id=667874076 instance=ExtResource("4_6252v")]
 
@@ -472,22 +474,22 @@ shape = SubResource("BoxShape3D_v0s4m")
 
 [node name="FallingLeaves" parent="." unique_id=224373069 instance=ExtResource("17_84jg4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 240.13065, 14.790894, 48.789673)
-material_override = SubResource("ShaderMaterial_v3njd")
+material_override = SubResource("ShaderMaterial_250mm")
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_4hgso")
+process_material = SubResource("ParticleProcessMaterial_ulml1")
 
 [node name="FallingLeaves3" parent="." unique_id=1538924119 instance=ExtResource("17_84jg4")]
 transform = Transform3D(4.5, 0, 0, 0, 1.5, 0, 0, 0, 3, 96.16794, 33.184937, 52.37142)
-material_override = SubResource("ShaderMaterial_ejn1j")
+material_override = SubResource("ShaderMaterial_rap0u")
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_xghvy")
+process_material = SubResource("ParticleProcessMaterial_7pc5l")
 
 [node name="FallingLeaves2" parent="." unique_id=311733118 instance=ExtResource("17_84jg4")]
 transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 353.9499, 14.791, 98.17208)
-material_override = SubResource("ShaderMaterial_1o1v2")
+material_override = SubResource("ShaderMaterial_8cxpy")
 lifetime = 20.0
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_8m84w")
+process_material = SubResource("ParticleProcessMaterial_1fwc4")
 
 [node name="HUD" parent="." unique_id=238904527 instance=ExtResource("13_f8gpv")]
 
@@ -528,7 +530,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0013123, 0.88624144, 2.4691
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.615448, 0.88624144, 3.0671387)
 
 [node name="VillageGate" type="Node3D" parent="." unique_id=455350226]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 347.93515, 1.488, 121.60333)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 347.93515, 1.488, 143.31468)
 script = ExtResource("20_3ewpd")
 progress_counter = "moc.gate.killed"
 cleared_flag = "moc.gate.cleared"
@@ -552,7 +554,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5317078, 0.8863629, 2.64551
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 346.47482, 0, 104.84611)
 
 [node name="QuestZone" type="Area3D" parent="VillageCutScene" unique_id=1013785206]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.531158, 0, 15.56794)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.531158, 0, 4.7788467)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
@@ -585,16 +587,14 @@ script = ExtResource("23_h5udd")
 script = ExtResource("25_4hgso")
 timeline = "save_village"
 
-[node name="HUD" parent="." unique_id=238904527 instance=ExtResource("13_f8gpv")]
-
 [node name="VillageChief" parent="." unique_id=1694575655 instance=ExtResource("30_ejn1j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 363.1924, 1.6057158, 105.03154)
 
-[editable path="GameCamera"]
 [node name="VillageFenceEast" parent="." unique_id=427208324 instance=ExtResource("25_t3vcw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 349.94852, 0.9953613, 125.31445)
 
 [node name="VillageFenceWest" parent="." unique_id=2088667051 instance=ExtResource("26_disul")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 195.28848, 0, 164.80614)
 
+[editable path="GameCamera"]
 [editable path="Player"]
