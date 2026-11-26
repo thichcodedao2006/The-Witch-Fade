@@ -7,14 +7,14 @@
 [sub_resource type="Resource" id="Resource_duw2u"]
 script = ExtResource("2_3gt2h")
 flag = "moc.gate.killed"
-required_count = 4
+required_count = 6
 description = "Đánh bại bầy Ong vây cổng làng"
 metadata/_custom_type_script = "uid://bjjm27e3cg61e"
 
 [sub_resource type="Resource" id="Resource_piymw"]
 script = ExtResource("2_3gt2h")
 flag = "moc.village.killed"
-required_count = 6
+required_count = 10
 description = "Giải cứu dân làng khỏi bầy Ong"
 metadata/_custom_type_script = "uid://bjjm27e3cg61e"
 

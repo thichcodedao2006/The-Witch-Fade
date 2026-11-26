@@ -8,8 +8,11 @@
 [ext_resource type="Script" uid="uid://ddvhh8708bjk4" path="res://scenes/npc/states/flee.gd" id="6_qhhuu"]
 [ext_resource type="Script" uid="uid://cy3m5nqhqhkw2" path="res://scenes/npc/states/return_home.gd" id="7_vgg7b"]
 [ext_resource type="Script" uid="uid://otvtetic7u4u" path="res://scenes/npc/states/follow.gd" id="8_aemu6"]
+[ext_resource type="Script" uid="uid://b7b6numrqnrn3" path="res://scenes/npc/states/leave.gd" id="9_hahxb"]
+[ext_resource type="Script" uid="uid://fntrvxnrw0cw" path="res://scenes/npc/states/scared.gd" id="10_pimgl"]
 
 [node name="NpcBase" type="CharacterBody3D" unique_id=667874076]
+collision_layer = 128
 script = ExtResource("1_k4ym8")
 metadata/_custom_type_script = "uid://ctx2pkm1jyxau"
 
@@ -17,8 +20,12 @@ metadata/_custom_type_script = "uid://ctx2pkm1jyxau"
 
 [node name="Direction" type="Node3D" parent="." unique_id=1502360629]
 
-[node name="Interactable" type="Area3D" parent="Direction" unique_id=827355837]
+[node name="Interactable" type="Area3D" parent="Direction" unique_id=827355837 node_paths=PackedStringArray("prompt_marker")]
+collision_layer = 64
+collision_mask = 0
 script = ExtResource("2_lnc5x")
+prompt_text = "Nói chuyện"
+prompt_marker = NodePath("../../PromptPoint")
 metadata/_custom_type_script = "uid://xs2yagvwkapl"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/Interactable" unique_id=559674431]
@@ -30,6 +37,12 @@ metadata/_custom_type_script = "uid://xs2yagvwkapl"
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1921030827]
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=680664117]
+offset = Vector2(0, 42)
+pixel_size = 0.03125
+billboard = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
 
 [node name="PromptPoint" type="Marker3D" parent="." unique_id=1157142945]
 
@@ -52,3 +65,9 @@ script = ExtResource("7_vgg7b")
 
 [node name="Follow" type="Node" parent="States" unique_id=193040080]
 script = ExtResource("8_aemu6")
+
+[node name="Leave" type="Node" parent="States" unique_id=1242924613]
+script = ExtResource("9_hahxb")
+
+[node name="Scared" type="Node" parent="States" unique_id=1219446423]
+script = ExtResource("10_pimgl")

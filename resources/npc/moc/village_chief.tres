@@ -25,7 +25,7 @@ metadata/_custom_type_script = "uid://cjapja56xd75c"
 
 [resource]
 script = ExtResource("1_h8b87")
-npc_id = &"trade_chief"
+npc_id = &"village_chief"
 display_name = "Trưởng làng Giao Thương"
 dialogs = Array[ExtResource("1_lw8m5")]([SubResource("Resource_ejn1j"), SubResource("Resource_xghvy"), SubResource("Resource_1o1v2")])
 metadata/_custom_type_script = "uid://cxvugdvgnuagx"

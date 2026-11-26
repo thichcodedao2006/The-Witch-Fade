@@ -39,12 +39,17 @@ CutsceneDirector="*uid://ghm0o1aeftl1"
 [dialogic]
 
 directories/dch_directory={
-"Test": "res://dialog/characters/Test.dch",
+"trade_chief": "res://dialog/characters/trade_chief.dch",
+"trade_sidekick_01": "res://dialog/characters/trade_sidekick_01.dch",
+"trade_sidekick_02": "res://dialog/characters/trade_sidekick_02.dch",
+"village_chief": "res://dialog/characters/village_chief.dch",
 "witch": "res://dialog/characters/witch.dch"
 }
 directories/dtl_directory={
+"caravan_help": "res://dialog/timelines/caravan_help.dtl",
 "chief_idle": "res://dialog/timelines/chief_idle.dtl",
 "chief_intro": "res://dialog/timelines/chief_intro.dtl",
+"merchant_thanks": "res://dialog/timelines/merchant_thanks.dtl",
 "save_village": "res://dialog/timelines/save_village.dtl",
 "trade_chief_idle": "res://dialog/timelines/trade_chief_idle.dtl",
 "trade_chief_report": "res://dialog/timelines/trade_chief_report.dtl",
@@ -196,22 +201,6 @@ world_dim={
 "type": "float",
 "value": 0.0
 }
-player_screen_uv={
-"type": "vec2",
-"value": Vector2(0.5, 0.5)
-}
-player_view_dist={
-"type": "float",
-"value": 0.0
-}
-player_feet_y={
-"type": "float",
-"value": 0.0
-}
-see_through_strength={
-"type": "float",
-"value": 0.0
-}
 player_world_pos={
 "type": "vec3",
 "value": Vector3(0, 0, 0)
@@ -219,4 +208,20 @@ player_world_pos={
 player_trail_pos={
 "type": "vec3",
 "value": Vector3(0, 0, 0)
+}
+fade_zone_0={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+fade_zone_1={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+fade_zone_2={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+fade_zone_3={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
 }

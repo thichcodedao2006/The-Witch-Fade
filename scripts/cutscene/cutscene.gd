@@ -4,9 +4,16 @@ extends Node
 ## Một cảnh trong map. Khi cờ trigger_flag bật thì nhờ CutsceneDirector chiếu.
 ## Các bước là node con (CutsceneStep), chạy từ trên xuống, bước trước xong mới tới bước sau.
 
+enum WorldMode {
+	IGNORE_PLAYER,  ## Quái vẫn hoạt động (đánh NPC…) nhưng bỏ qua người chơi; người chơi không mất máu.
+	FREEZE,         ## Quái và đạn đứng hình hoàn toàn.
+	NONE,           ## Không can thiệp.
+}
+
 @export var trigger_flag := ""
 ## Chỉ chiếu một lần, kể cả sau khi load lại checkpoint đã qua cảnh này.
 @export var once := true
+@export var world_mode := WorldMode.IGNORE_PLAYER
 
 var _seen_flag := ""
 

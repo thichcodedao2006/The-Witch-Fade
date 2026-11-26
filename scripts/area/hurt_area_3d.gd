@@ -22,6 +22,8 @@ func _ready() -> void:
 		push_warning("%s: không tìm thấy HealthComponent trên %s" % [name, owner.name])
 
 func receive_hit(packet: DamagePacket) -> void:
+	if owner and owner.is_in_group(Constants.Groups.PLAYER) and CutsceneDirector.is_player_protected():
+		return
 	if health == null or health.is_dead:
 		return
 	var before := health.current

@@ -45,6 +45,6 @@ func can_see_player() -> bool:
 	var e := enemy()
 	if not e.is_hostile:
 		return false
-	if not e.has_valid_target():
+	if not e.has_valid_target() and e.can_target_player():
 		e.target = e.found_player
 	return e.has_valid_target()
