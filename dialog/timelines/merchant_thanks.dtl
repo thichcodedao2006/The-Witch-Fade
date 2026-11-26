@@ -1,0 +1,4 @@
+trade_chief: Cảm ơn cậu đã giúp chúng tôi thoát khỏi bầy Ong rừng.
+trade_chief: Nhưng phía trước là Làng Giao Thương đang bị lũ Ong bao vây, cậu nên cẩn thận.
+trade_chief: Chúng tôi phải đi tiếp đây. Hẹn gặp lại!
+[signal arg="quest:objective:sq_moc_01:1"]

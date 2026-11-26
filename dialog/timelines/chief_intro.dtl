@@ -1,14 +1,14 @@
 # Trưởng làng — lần đầu gặp. Giao NV chính 1: Giải phóng làng giao thương.
 
-Test: Cháu không phải người làng này. Từ rìa rừng tới à?
-Test: Ta là trưởng Làng Đông. Mấy hôm nay làng Tây bị quái vây, người giao thương không dám đi qua.
-Test: Nếu cháu dọn được đám quái trên đường tới làng Tây, cả hai làng đều mang ơn cháu.
+village_chief: Cháu không phải người làng này. Từ rìa rừng tới à?
+village_chief: Ta là trưởng Làng Đông. Mấy hôm nay làng Tây bị quái vây, người giao thương không dám đi qua.
+village_chief: Nếu cháu dọn được đám quái trên đường tới làng Tây, cả hai làng đều mang ơn cháu.
 
 - Cháu sẽ giúp.
-	Test: Tốt lắm! Cứ đi theo lòng suối khô về phía tây là tới.
-	Test: Đám Thảo Mộc biến dị hay kéo rễ trói người. Thấy chúng giật rễ thì né ngay.
+	village_chief: Tốt lắm! Cứ đi theo lòng suối khô về phía tây là tới.
+	village_chief: Đám Thảo Mộc biến dị hay kéo rễ trói người. Thấy chúng giật rễ thì né ngay.
 	[signal arg="flag:quest_free_west_village_active"]
 - Để cháu suy nghĩ đã.
-	Test: Ừ, cháu cứ chuẩn bị cho kỹ. Lúc nào sẵn sàng thì quay lại gặp ta.
+	village_chief: Ừ, cháu cứ chuẩn bị cho kỹ. Lúc nào sẵn sàng thì quay lại gặp ta.
 
 [signal arg="flag:met_chief"]

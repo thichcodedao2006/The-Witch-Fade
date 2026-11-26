@@ -14,6 +14,9 @@ func _enter() -> void:
 func _update(delta: float) -> void:
 	var n := npc()
 	n.stop_moving()
+	if n.is_scared() and fsm.states.has("scared"):
+		change_state(fsm.states.scared)
+		return
 	if check_flee():
 		return
 	if n.is_following():

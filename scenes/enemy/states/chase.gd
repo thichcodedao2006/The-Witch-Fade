@@ -11,7 +11,7 @@ const STOP_DISTANCE := 1.0
 func _enter() -> void:
 	var e := enemy()
 	# Quái hung hăng vào Chase do thấy người chơi: lấy người đó làm mục tiêu
-	if not e.has_valid_target() and e.found_player:
+	if not e.has_valid_target() and e.found_player and e.can_target_player():
 		e.target = e.found_player
 	e.play_anim(e.anim_chase)
 

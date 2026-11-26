@@ -1,7 +1,9 @@
 // res://assets/shaders/world/see_through_env.gdshader
-// Material cho vật cản (cây, nhà, đá, tường): khoét lỗ quanh nhân vật khi vật cản che nhân vật.
-// Độ mạnh lỗ (see_through_strength) do see_through_target.gd tính bằng tia từ camera:
-// chỉ mở khi nhân vật thật sự bị che, mở / khép dần.
+// Material cho vật cản (cây, nhà): làm mờ cả vật khi nó che người chơi.
+// Hai nguồn, lấy giá trị lớn hơn:
+//  1. Tự mờ (auto_fade): chiếu tán vật và người chơi xuống đất theo hướng camera,
+//     chồng nhau ⇒ vật đang che. Số đo tán của từng cây do tools/fit_tree_fade_bounds.gd ghi.
+//  2. SeeThroughZone: SeeThroughTarget gửi tối đa 4 vùng qua fade_zone_0..3 (dùng cho nhà).
 shader_type spatial;
 render_mode cull_disabled;
 
@@ -15,17 +17,32 @@ uniform float alpha_scissor : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 uv1_scale = vec3(1.0);
 uniform vec3 uv1_offset = vec3(0.0);
 
-group_uniforms Khoet_lo;
-// Bán kính lỗ, tính theo chiều cao màn hình (0.15 = 15%).
-uniform float cutout_radius : hint_range(0.0, 0.5) = 0.2;
-// Độ rộng mép lỗ có hạt lăn tăn (cùng đơn vị với bán kính).
-uniform float cutout_softness : hint_range(0.0, 0.2) = 0.06;
-// Độ đậm còn lại ở tâm lỗ: 0 = khoét hẳn, 0.3 = mờ còn 30%.
-uniform float min_opacity : hint_range(0.0, 1.0) = 0.0;
-// Chỉ khoét phần cao hơn chân nhân vật khoảng này (mét), để không khoét mặt đất.
-uniform float ground_margin = 0.25;
-// Vật cản phải gần camera hơn nhân vật ít nhất khoảng này (mét).
-uniform float depth_margin = 0.3;
+group_uniforms Lam_mo;
+// Độ đậm còn lại khi mờ hẳn: 0 = biến mất, 0.35 = còn 35%.
+uniform float fade_opacity : hint_range(0.0, 1.0) = 0.35;
+// Bóng của vật đang mờ cũng bị dither theo. Tắt = bóng giữ nguyên (tự nhiên hơn).
+uniform bool fade_shadow = false;
+
+group_uniforms Tu_mo;
+// Tự mờ khi vật che người chơi trên màn hình. Tắt cho vật không bao giờ được mờ.
+uniform bool auto_fade = true;
+// Phần "dày" của vật (tán lá), tính từ gốc instance: mét ở tỉ lệ 1, nhân theo scale cao của ô.
+uniform float occluder_bottom : hint_range(-2.0, 20.0, 0.05) = 1.0;
+uniform float occluder_top : hint_range(0.0, 20.0, 0.05) = 3.0;
+// Bán kính phần dày (mét ở tỉ lệ 1, nhân theo scale ngang).
+uniform float occluder_radius : hint_range(0.1, 10.0, 0.05) = 1.2;
+// Tâm tán lá theo local XZ của mesh (tán có thể lệch khỏi gốc, vd. TwistedTree).
+uniform vec2 occluder_center = vec2(0.0);
+// Mờ mọi vật đứng giữa người chơi và camera trong dải ngang của người chơi,
+// không cần tán chạm tới người chơi. Mờ dư hơn nhưng không bao giờ sót (hàng cây dài).
+uniform bool fade_corridor = false;
+// Chiều cao người chơi tính từ chân (mét).
+uniform float player_height : hint_range(0.5, 3.0, 0.05) = 1.6;
+// 1 / tan(góc nghiêng camera) = camera_offset.z / camera_offset.y. Offset (0, 30, 30) = 1.
+uniform float view_slope : hint_range(0.2, 3.0, 0.01) = 1.0;
+// Tô đỏ vật đang mờ để kiểm tra. Tắt khi xong.
+uniform bool debug_fade = false;
+
 group_uniforms Gio_La;
 // Độ mạnh đung đưa tán lá theo gió. 0 = đứng yên (mặc định cho thân cây, đá, nhà).
 uniform float wind_strength : hint_range(0.0, 0.5, 0.01) = 0.0;
@@ -41,12 +58,47 @@ uniform float leaf_flutter_speed : hint_range(0.0, 10.0, 0.2) = 4.2;
 uniform vec2 wind_direction = vec2(1.0, 0.35);
 group_uniforms;
 
-global uniform vec2 player_screen_uv;
-global uniform float player_view_dist;
-global uniform float player_feet_y;
-global uniform float see_through_strength;
+// CHÂN người chơi, do SeeThroughTarget gửi mỗi frame.
+global uniform vec3 player_world_pos;
+// vec4(tâm x, tâm z, bán kính, độ mờ) do SeeThroughTarget gửi
+global uniform vec4 fade_zone_0;
+global uniform vec4 fade_zone_1;
+global uniform vec4 fade_zone_2;
+global uniform vec4 fade_zone_3;
 
-// Ma trận Bayer 4x4 cho mép lỗ kiểu pixel art
+varying float v_fade;
+
+float zone_fade(vec3 origin, vec4 z) {
+	return distance(origin.xz, z.xy) <= z.z ? z.w : 0.0;
+}
+
+// Chiếu xuống đất theo hướng nhìn: điểm cao y hiện trên màn hình đúng chỗ điểm đất lùi về -Z
+// một đoạn y * view_slope. Sau phép chiếu, tán vật và người chơi đều là đoạn thẳng dọc trục Z.
+float auto_fade_amount(mat4 m) {
+	float sxz = length(m[0].xyz);   // scale ngang của instance
+	float sy = length(m[1].xyz);    // scale cao của instance
+	// Tâm tán ở cao độ gốc, đã tính xoay + scale của ô GridMap.
+	vec3 c = (m * vec4(occluder_center.x, 0.0, occluder_center.y, 1.0)).xyz;
+	vec3 p = player_world_pos;
+
+	float c_near = c.z - (c.y + occluder_bottom * sy) * view_slope;
+	float c_far  = c.z - (c.y + occluder_top * sy) * view_slope;
+	float p_near = p.z - p.y * view_slope;
+	float p_far  = p.z - (p.y + player_height) * view_slope;
+
+	float gap_z = fade_corridor
+		? max(0.0, p_far - c_near)                           // chỉ loại vật nằm hẳn phía trên đầu
+		: max(0.0, max(c_far - p_near, p_far - c_near));
+	float dist = length(vec2(c.x - p.x, gap_z));
+	float r = occluder_radius * sxz;
+	float cover = 1.0 - smoothstep(r * 0.7, r, dist);
+
+	// Chỉ mờ vật đứng TRƯỚC người chơi (gần camera hơn). Cho lùi sau tối đa r vì tán lá rộng.
+	float in_front = smoothstep(-r, 0.0, c.z - p.z);
+	return cover * in_front;
+}
+
+// Ma trận Bayer 4x4 cho dither kiểu pixel art
 float bayer4(vec2 p) {
 	int x = int(mod(p.x, 4.0));
 	int y = int(mod(p.y, 4.0));
@@ -57,6 +109,18 @@ float bayer4(vec2 p) {
 }
 
 void vertex() {
+	// Gốc instance (với GridMap = tâm ô) → cả vật mờ đồng đều
+	vec3 origin = MODEL_MATRIX[3].xyz;
+	v_fade = max(max(zone_fade(origin, fade_zone_0), zone_fade(origin, fade_zone_1)),
+	             max(zone_fade(origin, fade_zone_2), zone_fade(origin, fade_zone_3)));
+	if (auto_fade) {
+		v_fade = max(v_fade, auto_fade_amount(MODEL_MATRIX));
+	}
+	// Bóng mặt trời dùng phép chiếu trực giao, còn camera game là phối cảnh (fov 25),
+	// nên ma trận trực giao ⇒ đang vẽ bóng. Đổi camera sang Orthogonal thì bỏ đoạn này.
+	if (!fade_shadow && PROJECTION_MATRIX[3][3] > 0.5) {
+		v_fade = 0.0;
+	}
 	UV = UV * uv1_scale.xy + uv1_offset.xy;
 
 	if (wind_strength > 0.0) {
@@ -94,25 +158,9 @@ void fragment() {
 		discard;
 	}
 
-	if (see_through_strength > 0.0 && player_view_dist > 0.0) {
-		// Khoảng cách tới nhân vật trên màn hình, đã bù tỉ lệ khung hình để lỗ tròn
-		vec2 d = SCREEN_UV - player_screen_uv;
-		d.x *= VIEWPORT_SIZE.x / VIEWPORT_SIZE.y;
-		float screen_dist = length(d);
-
-		vec3 world_pos = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
-		bool in_front = -VERTEX.z < player_view_dist - depth_margin;
-		bool above_ground = world_pos.y > player_feet_y + ground_margin;
-
-		if (in_front && above_ground) {
-			float radius = cutout_radius * see_through_strength;
-			// 0 ở tâm lỗ → 1 ở ngoài mép
-			float t = smoothstep(radius - cutout_softness, radius, screen_dist);
-			float opacity = mix(min_opacity, 1.0, t);
-			if (bayer4(FRAGCOORD.xy) > opacity) {
-				discard;
-			}
-		}
+	// Vật đang che người chơi → mờ cả vật (dither)
+	if (v_fade > 0.0 && bayer4(FRAGCOORD.xy) > mix(1.0, fade_opacity, v_fade)) {
+		discard;
 	}
 
 	// Vẽ hai mặt: mặt sau lật pháp tuyến để ánh sáng đúng
@@ -120,4 +168,7 @@ void fragment() {
 		NORMAL = -NORMAL;
 	}
 	ALBEDO = tex.rgb;
+	if (debug_fade) {
+		ALBEDO = mix(ALBEDO, vec3(1.0, 0.0, 0.0), v_fade * 0.7);
+	}
 }

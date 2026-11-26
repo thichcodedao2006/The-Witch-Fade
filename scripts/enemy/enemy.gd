@@ -40,6 +40,8 @@ signal alerted(new_target: Node3D)
 @export var anim_attack: String = Constants.Anim.ATTACK
 @export var anim_hurt: String = Constants.Anim.HURT
 @export var anim_die: String = Constants.Anim.DEAD
+## Lúc cutscene giữ thế giới: vẫn chạy animation đứng yên (Ong vỗ cánh), AI thì dừng.
+@export var animate_when_held := true
 
 @onready var skill_caster: SkillCaster = get_node_or_null("SkillCaster")
 @onready var hit_flash: HitFlash = get_node_or_null("HitFlash")
@@ -54,6 +56,7 @@ var detect_player_area: Area3D
 var hurt_area: HurtArea3D
 var found_player: Node3D = null
 var _freeze_until := 0.0
+var _held := false
 
 func _ready() -> void:
 	add_to_group(Constants.Groups.ENEMY)
@@ -66,6 +69,8 @@ func _ready() -> void:
 	super._ready()
 	if health:
 		health.health_changed.connect(_check_phase)
+	CutsceneDirector.join_world_hold(self)
+	CutsceneDirector.player_protection_changed.connect(_on_player_protection_changed)
 
 # =================== Khởi tạo ===================
 
@@ -164,7 +169,7 @@ func _on_body_entered(body: Node3D) -> void:
 	if not body.is_in_group(Constants.Groups.PLAYER):
 		return
 	found_player = body
-	if is_hostile and not is_targeting_player():
+	if is_hostile and can_target_player() and not is_targeting_player():
 		target = body                       # bỏ dân làng, quay sang người chơi
 		alerted.emit(body)
 	_on_player_in_sight(body.global_position)
@@ -204,6 +209,20 @@ func is_stagger_immune() -> bool:
 
 # =================== Mục tiêu và vị trí ===================
 
+## Có được nhắm người chơi không (cutscene đang bảo vệ người chơi thì không).
+func can_target_player() -> bool:
+	return not CutsceneDirector.is_player_protected()
+
+func _on_player_protection_changed(on: bool) -> void:
+	if health and health.is_dead:
+		return
+	if on:
+		if is_targeting_player():
+			target = null                      # bỏ người chơi; EnemyGroup sẽ cho đi quấy NPC lại
+	elif found_player and is_hostile and not is_targeting_player():
+		target = found_player                  # hết cutscene mà người chơi đang trong tầm → lao vào ngay
+		alerted.emit(found_player)
+
 func has_valid_target() -> bool:
 	return target != null and is_instance_valid(target)
 
@@ -224,6 +243,8 @@ func is_rooted() -> bool:
 ## Bị báo động từ bên ngoài (đồng loại trong đàn). KHÔNG phát lại alerted để không lan vòng tròn.
 ## Đang về nhà (ReturnHome) thì không nghe: tránh bị kéo qua lại ở mép leash.
 func alert(new_target: Node3D) -> void:
+	if not can_target_player() and new_target and new_target.is_in_group(Constants.Groups.PLAYER):
+		return
 	if (health and health.is_dead) or is_targeting_player():   
 		return
 	if fsm and fsm.current_state == fsm.states.get("returnhome"):
@@ -301,6 +322,15 @@ func _on_died() -> void:
 		fsm.change_state(fsm.states.dead)
 
 # =================== Hiệu ứng ===================
+
+func set_held(on: bool) -> void:
+	_held = on
+	if on:
+		stop_moving()
+		process_mode = Node.PROCESS_MODE_DISABLED
+	elif _freeze_until <= Time.get_ticks_msec() / 1000.0:
+		process_mode = Node.PROCESS_MODE_INHERIT
+
 ## Đóng băng quái trong seconds giây thật: dừng mọi xử lý (di chuyển, FSM, animation, hiệu ứng).
 ## Gọi chồng nhau thì giữ tới mốc muộn nhất.
 func freeze(seconds: float) -> void:
@@ -314,4 +344,5 @@ func freeze(seconds: float) -> void:
 		await get_tree().create_timer(0.05, true, false, true).timeout
 		if not is_instance_valid(self):
 			return
-	process_mode = Node.PROCESS_MODE_INHERIT
+	if not _held:                                # cutscene đang giữ thì để set_held(false) nhả
+		process_mode = Node.PROCESS_MODE_INHERIT

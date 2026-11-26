@@ -10,12 +10,12 @@ assets/characters/npc/
 ├── portrait_order.json            thứ tự biểu cảm trong sheet chân dung
 ├── props/                         đạo cụ môi trường đi kèm (xe hàng đổ, nồi sáp)
 └── NPCxx_<ten>/
-    ├── spritesheets/   <ten>_spritesheet.png   (MỘT sheet chung chứa toàn bộ anim, 8 hướng)
-    │                   <ten>_spritesheet.json  (mã, tên, tuổi, chiều cao, bố cục anim: first_row, frames, fps, loop)
-    ├── animations/     <ten>_animations.tres   (AnimationLibrary cho AnimationPlayer)
-    └── dialog_portraits/
-                        <ten>_<bieu_cam>.png    (11 biểu cảm, 128×128, giống phù thủy)
-                        <ten>_portraits_sheet.png (11 biểu cảm ghép ngang, 1408×128)
+	├── spritesheets/   <ten>_spritesheet.png   (MỘT sheet chung chứa toàn bộ anim, 8 hướng)
+	│                   <ten>_spritesheet.json  (mã, tên, tuổi, chiều cao, bố cục anim: first_row, frames, fps, loop)
+	├── animations/     <ten>_animations.tres   (AnimationLibrary cho AnimationPlayer)
+	└── dialog_portraits/
+						<ten>_<bieu_cam>.png    (11 biểu cảm, 128×128, giống phù thủy)
+						<ten>_portraits_sheet.png (11 biểu cảm ghép ngang, 1408×128)
 ```
 
 ## 2. Danh sách NPC
@@ -332,4 +332,3 @@ Sprite3D cho đạo cụ: `pixel_size` 0.03125, `offset` = **(0, 36)** cho xe, *
 - Các NPC không dùng màu xanh lá tươi (dành cho VFX hệ Mộc). Người giữ vườn là NPC có nhiều màu xanh nhất nhưng vẫn là xanh xám rêu.
 
 Bản xem trước (đủ 8 hướng, mọi anim, chân dung): https://claude.ai/artifact/X8rzomwmwPSGU3bYcoEA7v
-
