@@ -1,7 +1,7 @@
-[gd_resource type="ArrayMesh" format=4]
+[gd_resource type="ArrayMesh" format=4 uid="uid://d1ewm3vid5yya"]
 
-[ext_resource type="Shader" path="res://assets/shaders/world/hive_wall_see_through.gdshader" id="1_4tq5g"]
-[ext_resource type="Texture2D" path="res://assets/meshes/beehive/tex_hive_comb.png" id="2_yaduu"]
+[ext_resource type="Shader" uid="uid://c4f6mram4qevi" path="res://assets/shaders/world/hive_wall_see_through.gdshader" id="1_4tq5g"]
+[ext_resource type="Texture2D" uid="uid://t5i4yc5a8dl7" path="res://assets/meshes/beehive/tex_hive_comb.png" id="2_yaduu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_si6bk"]
 render_priority = 0

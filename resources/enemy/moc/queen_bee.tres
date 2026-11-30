@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://bjkhtket7tus8"]
+
+[ext_resource type="Script" uid="uid://dbdhpf6wia4xe" path="res://scripts/enemy/data/enemy_attack.gd" id="1_gbksy"]
+[ext_resource type="Script" uid="uid://chvgrbydp4o5k" path="res://scripts/enemy/data/enemy_phase.gd" id="2_cwll4"]
+[ext_resource type="Script" uid="uid://bf8c01vytth2w" path="res://scripts/enemy/data/enemy_data.gd" id="3_jbb5h"]
+
+[sub_resource type="Resource" id="Resource_eyp4u"]
+script = ExtResource("2_cwll4")
+move_speed_multiplier = 1.25
+metadata/_custom_type_script = "uid://chvgrbydp4o5k"
+
+[resource]
+script = ExtResource("3_jbb5h")
+id = &"queen_bee"
+display_name = "Ong Chúa"
+element = 2
+max_health = 600.0
+defense = 5.0
+move_speed = 5.0
+lose_range = 35.0
+leash_range = 40.0
+phases = Array[ExtResource("2_cwll4")]([SubResource("Resource_eyp4u")])
+stagger_immune = true
+xp = 60
+defeat_flag = "moc.miniboss.defeated"
+is_boss = true
+is_flying = true
+metadata/_custom_type_script = "uid://bf8c01vytth2w"

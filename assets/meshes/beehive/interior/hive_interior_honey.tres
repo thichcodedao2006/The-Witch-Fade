@@ -1,6 +1,6 @@
-[gd_resource type="ArrayMesh" format=4]
+[gd_resource type="ArrayMesh" format=4 uid="uid://4qo4eo7xxxns"]
 
-[ext_resource type="Shader" path="res://assets/shaders/world/hive_liquid_pool.gdshader" id="1_0a3gk"]
+[ext_resource type="Shader" uid="uid://d0e0p2o8t2mj0" path="res://assets/shaders/world/hive_liquid_pool.gdshader" id="1_0a3gk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7c8t8"]
 render_priority = 0
@@ -10,7 +10,7 @@ shader_parameter/color_edge = Color(0.96, 0.62, 0.1, 1)
 shader_parameter/color_bubble = Color(1, 0.88, 0.42, 1)
 shader_parameter/ripple_speed = 0.34
 shader_parameter/emission_strength = 0.22
-shader_parameter/roughness_val = null
+shader_parameter/roughness_val = 0.14
 shader_parameter/bubble_density = 0.36
 
 [resource]

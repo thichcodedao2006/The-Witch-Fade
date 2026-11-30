@@ -1,6 +1,6 @@
-[gd_resource type="ArrayMesh" format=4]
+[gd_resource type="ArrayMesh" format=4 uid="uid://bgvl7q2dwsvp4"]
 
-[ext_resource type="Shader" path="res://assets/shaders/world/hive_liquid_flow.gdshader" id="1_dv287"]
+[ext_resource type="Shader" uid="uid://cue7262ue7ofs" path="res://assets/shaders/world/hive_liquid_flow.gdshader" id="1_dv287"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_66edk"]
 render_priority = 0
@@ -11,8 +11,8 @@ shader_parameter/color_deep = Color(0.48, 0.2, 0.02, 1)
 shader_parameter/color_foam = Color(1, 0.88, 0.46, 1)
 shader_parameter/flow_speed = 0.36
 shader_parameter/emission_strength = 0.24
-shader_parameter/wave_height = null
-shader_parameter/roughness_val = null
+shader_parameter/wave_height = 0.04
+shader_parameter/roughness_val = 0.18
 
 [resource]
 _surfaces = [{
