@@ -8,6 +8,8 @@
 [ext_resource type="ArrayMesh" path="res://assets/meshes/beehive/beehive_mound_wax.tres" id="6_x81ay"]
 [ext_resource type="Script" path="res://scripts/area/see_through_zone.gd" id="7_yrjf4"]
 [ext_resource type="Script" path="res://scripts/area/area_transition_zone.gd" id="8_3fpqr"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="9_pcam3d"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="10_pcamtween"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_8xwj1"]
 height = 20.5
@@ -27,7 +29,13 @@ size = Vector3(4.2, 4.2, 1.4)
 size = Vector3(40, 8, 32)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qfiwx"]
-size = Vector3(2.9, 3.1, 2.8)
+size = Vector3(3.0, 3.1, 2.4)
+
+[sub_resource type="Resource" id="Resource_entcam"]
+script = ExtResource("10_pcamtween")
+duration = 1.05
+transition = 7
+metadata/_custom_type_script = "uid://8umksf8e80fw"
 
 [node name="BeehiveMound" type="Node3D" unique_id=421132226]
 
@@ -100,16 +108,42 @@ fade_radius = 6.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -28)
 shape = SubResource("BoxShape3D_htmqm")
 
-[node name="EntranceTransition" type="Area3D" parent="." unique_id=739917360]
+[node name="EntranceTransition" type="Area3D" parent="." unique_id=739917360 node_paths=PackedStringArray("focus_camera", "walk_target", "disable_collider_on_walk")]
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("8_3fpqr")
+target_scene_path = "res://levels/level1/beehive_interior.tscn"
 target_spawn_id = "FromExterior"
+play_transition_cutscene = true
+focus_camera = NodePath("../EntranceCam")
+walk_target = NodePath("../WalkInTarget")
+walk_speed_scale = 0.65
+walk_duration = 1.25
+fade_delay = 0.42
+fade_out_time = 0.55
+fade_in_time = 0.55
+disable_collider_on_walk = NodePath("../Collisions/TunnelBackCollider")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="EntranceTransition" unique_id=1209554677]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 15.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 17.1)
 shape = SubResource("BoxShape3D_qfiwx")
 
+[node name="WalkInTarget" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 13.5)
+
+[node name="EntranceCam" type="Node3D" parent="." node_paths=PackedStringArray("follow_target")]
+transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 1.2, 11.75, 36.0)
+top_level = true
+script = ExtResource("9_pcam3d")
+follow_mode = 2
+follow_target = NodePath("../Visuals/CaveGlowLight")
+tween_resource = SubResource("Resource_entcam")
+follow_offset = Vector3(1.2, 10.2, 20.0)
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
 [node name="ExitSpawnPoint" type="Marker3D" parent="." unique_id=1816693851]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 21.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 19.8)
+
+[node name="WalkTarget" type="Marker3D" parent="ExitSpawnPoint"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.3)

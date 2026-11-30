@@ -1,23 +1,19 @@
 @tool
 extends EditorScript
 ## ==============================================================================
-## Dựng Scene hang bên trong Tổ Ong v4 ("Đại Tổ Ong Tường Cao 13.5m + Đại Sảnh Ong Chúa 3 Bậc Hoàng Gia")
+## Dựng Scene hang bên trong Tổ Ong v5 ("Hang Tuyến Tính Chữ S + Tường Mỏng Tối Ưu + Đại Sảnh Ong Chúa")
 ##   res://levels/level1/beehive_interior.tscn
 ##
-## Nâng cấp chính v4:
-##   1. Nâng toàn bộ tường bao & vách ngăn cao gấp ~2x (~13.5m–16m) + mở rộng viền đất
-##      ngoài rộng rãi để góc camera gameplay KHÔNG BAO GIỜ thấy mép tường bên ngoài.
-##   2. Ốp 6 hàng ô lục giác 3D hướng ngang (0.85m -> ~9.5m) rồi chuyển tự nhiên sang
-##      vòm đất sét-sáp sẫm & rễ cây đại thụ ở phần trên (9.5m -> 13.5m+).
-##   3. Bỏ hoàn toàn `DoorwayArches` nhân tạo — các lối thông phòng nối liền mạch tự nhiên
-##      bằng vách đất & ô lục giác 3D uốn lượn.
-##   4. Mở rộng Phòng 4 (Đại Sảnh Ong Chúa) lên ~63m × 52m với 3 cao độ hoàng gia:
-##      - Lòng đấu trường trung tâm (y = 0.0m, rộng thoáng đánh Boss)
-##      - 2 hành lang thềm bậc ôm cánh Tây/Đông (y = +1.5m)
-##      - Bệ Ngai Ong Chúa đồ sộ phía Bắc (y = +3.6m, rộng ~29m, vách trước ốp ô lục giác
-##        hoàng gia & 2 thác mật đổ xuống sàn đấu trường, nối 2 dốc sáp thoải 2 bên để đi lên tận Ngai).
-##   5. Shader `hive_wall_see_through.gdshader` mở rộng (bán kính 9.5m, mờ sâu 8%) + collider
-##      Marching Squares mượt tuyệt đối, 0 kẹt tường.
+## Nâng cấp chính v5:
+##   1. Bố cục TUYẾN TÍNH hình chữ S 4 phòng (KHÔNG còn phân nhánh / đi vòng lặp):
+##      - Phòng 1 (Tiền Sảnh Cửa Hang, y=7.0) -> ngoặt Tây xuống Phòng 2 (Kho Mật Tây, y=4.5)
+##      - -> băng sang Đông xuống Phòng 3 (Phòng Ấu Trùng Đông, y=2.0)
+##      - -> ngoặt vào trục giữa tiến thẳng theo 1 LỐI DUY NHẤT lên Phòng 4 (Đại Sảnh Ong Chúa, y=0.0 -> 1.5 -> 3.6).
+##   2. Tối ưu tài nguyên mạnh: bỏ vỏ tường dày ~25-35m, thu gọn thành dải tường bao ~6.8m ôm sát
+##      vách hang (giảm ~65-75% tam giác tường & thu hẹp lưới lấy mẫu) trong khi vẫn giữ tường cao 13.5m+,
+##      6 tầng ô lục giác 3D, thác mật, rễ cổ thụ và Đại Sảnh Ong Chúa 3 bậc hoàng gia.
+##   3. Tích hợp sẵn QueenBee, QueenIntroCam, 1 QuestIntroZone duy nhất ở cửa Phòng 4,
+##      QueenIntroCutScene, cùng SpawnPoints/FromExterior/WalkTarget và ExitTransition + ExitCaveCam.
 ## ==============================================================================
 
 const OUT_DIR := "res://assets/meshes/beehive/interior"
@@ -35,23 +31,31 @@ const PLAYER_SCENE_PATH := "res://scenes/player/player.tscn"
 const CAMERA_SCENE_PATH := "res://scenes/camera/game_camera.tscn"
 const HUD_SCENE_PATH := "res://UI/Scenes/HUD/HUD.tscn"
 const BEE_SCENE_PATH := "res://scenes/enemy/moc/bee.tscn"
+const QUEEN_BEE_SCENE_PATH := "res://scenes/enemy/moc/queen_bee.tscn"
+const QUEST_ZONE_SCENE_PATH := "res://scripts/area/quest_zone.tscn"
 const ENEMY_GROUP_SCRIPT := "res://scenes/area/enemy_group.gd"
 const TRANSITION_ZONE_SCRIPT := "res://scripts/area/area_transition_zone.gd"
+const CUTSCENE_SCRIPT := "res://scripts/cutscene/cutscene.gd"
+const CAMERA_FOCUS_STEP_SCRIPT := "res://scripts/cutscene/steps/camera_focus_step.gd"
+const BOSS_INTRO_STEP_SCRIPT := "res://scripts/cutscene/steps/boss_intro_step.gd"
 const WOOD_SCENE_PATH := "res://levels/level1/Wood.tscn"
 
-# Lưới rộng (bao gồm viền đất cao bao ngoài +24m để camera gameplay không bao giờ thấy mép ngoài!)
-const GRID_X_MIN := -76.0
-const GRID_X_MAX := 76.0
-const GRID_Z_MIN := -98.0
-const GRID_Z_MAX := 82.0
+# Lưới gọn ôm sát hang chữ S + dải tường mỏng ~6.8m (giảm mạnh số ô & tam giác!)
+const GRID_X_MIN := -48.0
+const GRID_X_MAX := 50.0
+const GRID_Z_MIN := -90.0
+const GRID_Z_MAX := 76.0
 const STEP := 1.25
 
-const Y_T3 := 7.0       # Phòng 1 (Tiền sảnh Cao)
-const Y_T2 := 3.5       # Phòng 2 & Phòng 3 (Kho Mật Tây & Phòng Ấu Trùng Đông)
+const Y_T3 := 7.0       # Phòng 1 (Tiền sảnh Cửa hang)
+const Y_R2 := 4.5       # Phòng 2 (Kho Mật Tây)
+const Y_R3 := 2.0       # Phòng 3 (Phòng Ấu Trùng Đông)
 const Y_T1 := 0.0       # Phòng 4 Lòng Đấu Trường Trung Tâm
 const Y_SIDE := 1.5     # Phòng 4 Thềm Bậc Cánh Tây & Đông
 const Y_THRONE := 3.6   # Phòng 4 Bệ Đài Ngai Ong Chúa Phía Bắc
+const R4_Z_SHIFT := -6.0 # Dịch Phòng 4 lên Bắc -6m để đường chữ S rộng thoáng
 const WALL_HEIGHT := 13.5
+const WALL_OUTER_BAND := 6.8 # Độ dày tối ưu của dải tường bao quanh hang (~6.8m)
 
 
 func _run() -> void:
@@ -66,15 +70,13 @@ static func run_build() -> void:
 	assert(clay_tex != null and comb_tex != null, "Thiếu tex_hive_clay.png hoặc tex_hive_comb.png")
 	var floor_tex := _load_or_generate_floor_texture(FLOOR_TEX_PATH)
 
-	# 1. Lấy mẫu SDF 4 phòng + đường hầm nối liền tự nhiên + cao độ 3 tầng + 3 bậc Phòng Ong Chúa
+	# 1. Lấy mẫu SDF 4 phòng tuyến tính chữ S + cao độ dốc đều 4 tầng + 3 bậc Phòng Ong Chúa
 	var nx := int(round((GRID_X_MAX - GRID_X_MIN) / STEP))
 	var nz := int(round((GRID_Z_MAX - GRID_Z_MIN) / STEP))
 
 	var walk_sdf: Array[float] = []
-	var hull_sdf: Array[float] = []
 	var walk_h: Array[float] = []
 	walk_sdf.resize((nx + 1) * (nz + 1))
-	hull_sdf.resize((nx + 1) * (nz + 1))
 	walk_h.resize((nx + 1) * (nz + 1))
 
 	for iz in range(nz + 1):
@@ -83,18 +85,18 @@ static func run_build() -> void:
 			var x := GRID_X_MIN + float(ix) * STEP
 			var idx := iz * (nx + 1) + ix
 			walk_sdf[idx] = _eval_walk_sdf(x, z)
-			hull_sdf[idx] = _eval_outer_hull_sdf(x, z)
 			walk_h[idx] = _eval_walk_height(x, z)
 
 	# 2. Trích các vòng biên tường mượt (Marching Squares + Laplacian smoothing)
 	var wall_loops := _extract_smooth_wall_loops(nx, nz, walk_sdf, -0.08)
 	var col_loops := _extract_smooth_wall_loops(nx, nz, walk_sdf, -0.35)
 
-	# 3. Dựng & lưu các mesh chính (KHÔNG còn DoorwayArches!)
-	var terrain_res := _build_floor_and_tall_walls(nx, nz, walk_sdf, hull_sdf, walk_h, floor_tex, clay_tex)
+	# 3. Dựng & lưu các mesh chính (tường bao mỏng tối ưu ~6.8m!)
+	var terrain_res := _build_floor_and_tall_walls(nx, nz, walk_sdf, walk_h, floor_tex, clay_tex)
 	var floor_mesh := _save_mesh(terrain_res.floor_mesh, OUT_DIR + "/hive_interior_floor.tres")
 	var walls_mesh := _save_mesh(terrain_res.walls_mesh, OUT_DIR + "/hive_interior_walls.tres")
 	var floor_col_faces: PackedVector3Array = terrain_res.floor_col_faces
+	var wall_tri_count: int = int(terrain_res.wall_tri_count)
 
 	var hex_wall_res := _build_horizontal_hex_wall_lining(wall_loops, comb_tex)
 	var wall_hex_mesh := _save_mesh(hex_wall_res.hex_mesh, OUT_DIR + "/hive_interior_comb.tres")
@@ -148,20 +150,27 @@ static func run_build() -> void:
 	var cam_packed := load(CAMERA_SCENE_PATH) as PackedScene
 	var hud_packed := load(HUD_SCENE_PATH) as PackedScene
 	var bee_packed := load(BEE_SCENE_PATH) as PackedScene
-	assert(player_packed != null and cam_packed != null and hud_packed != null and bee_packed != null, "Thiếu scene Player/Camera/HUD/Bee")
+	var queen_packed := load(QUEEN_BEE_SCENE_PATH) as PackedScene
+	var quest_zone_packed := load(QUEST_ZONE_SCENE_PATH) as PackedScene
+	assert(
+		player_packed != null and cam_packed != null and hud_packed != null \
+		and bee_packed != null and queen_packed != null and quest_zone_packed != null,
+		"Thiếu scene Player/Camera/HUD/Bee/QueenBee/QuestZone"
+	)
 
 	var game_cam := cam_packed.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	game_cam.name = "GameCamera"
 	_add(root, game_cam, root)
 	root.set_editable_instance(game_cam, true)
 
-	var spawn_pos := Vector3(0.0, Y_T3 + 0.2, 50.5)
+	var default_spawn_pos := Vector3(0.0, Y_T3 + 0.2, 52.2)
+	var arrival_spawn_pos := Vector3(0.0, Y_T3 + 0.2, 58.0)
 	var player := player_packed.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE) as Node3D
 	player.name = "Player"
-	player.position = spawn_pos
+	player.position = default_spawn_pos
 	_add(root, player, root)
 
-	var init_cam_pos := spawn_pos + Vector3(0.0, 21.21, 36.74)
+	var init_cam_pos := default_spawn_pos + Vector3(0.0, 21.21, 36.74)
 	var cam3d := game_cam.get_node_or_null("Camera3D") as Node3D
 	if cam3d != null:
 		cam3d.position = init_cam_pos
@@ -174,7 +183,7 @@ static func run_build() -> void:
 	hud.name = "HUD"
 	_add(root, hud, root)
 
-	# --- C. Môi trường 3D (không còn DoorwayArches!) ---
+	# --- C. Môi trường 3D ---
 	var env_group := Node3D.new()
 	env_group.name = "Environment"
 	_add(root, env_group, root)
@@ -201,25 +210,23 @@ static func run_build() -> void:
 	_add_mesh_node(env_group, root, "WallBroodCocoonsCream", wall_cocoons_cream, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
 	_add_mesh_node(env_group, root, "WallBroodCocoonsRoyal", wall_cocoons_royal, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
 
-	# --- D. Đúng 8 đèn OmniLight3D chiến lược (tự nhiên ở Phòng 1-3, tím trầm vương giả ở Phòng 4) ---
+	# --- D. Đúng 8 đèn OmniLight3D chiến lược dọc tuyến đường chữ S ---
 	var lights := Node3D.new()
 	lights.name = "Lights"
 	_add(root, lights, root)
 
-	# Phòng 1 (Tiền sảnh Cao)
-	_add_omni(lights, root, "Room1VestibuleLight", Vector3(0.0, Y_T3 + 7.2, 48.0), Color(1.00, 0.74, 0.34), 3.4, 38.0, 1.05)
-	# Phòng 2 (Kho Mật Tây)
-	_add_omni(lights, root, "Room2WestHoneyLight", Vector3(-30.0, Y_T2 + 7.4, 11.5), Color(1.00, 0.68, 0.22), 3.8, 42.0, 1.02)
-	# Hành lang nối ngang Phòng 2 <-> Phòng 3
-	_add_omni(lights, root, "MidPassageLight", Vector3(0.0, Y_T2 + 6.5, 11.0), Color(0.98, 0.72, 0.32), 2.6, 30.0, 1.12)
-	# Phòng 3 (Phòng Ấu Trùng Đông)
-	_add_omni(lights, root, "Room3EastBroodLight", Vector3(30.0, Y_T2 + 7.4, 11.5), Color(1.00, 0.80, 0.42), 3.6, 42.0, 1.02)
-	# 2 hành lang xuống Phòng 4
-	_add_omni(lights, root, "WestDescentLight", Vector3(-23.0, 6.2, -12.0), Color(0.95, 0.64, 0.32), 2.5, 28.0, 1.15)
-	_add_omni(lights, root, "EastDescentLight", Vector3(23.0, 6.2, -12.0), Color(0.86, 0.56, 0.74), 2.5, 28.0, 1.15)
+	# Phòng 1 (Tiền sảnh Cao) & hành lang ngoặt Tây xuống Phòng 2
+	_add_omni(lights, root, "Room1VestibuleLight", Vector3(0.0, Y_T3 + 7.2, 51.0), Color(1.00, 0.74, 0.34), 3.4, 38.0, 1.05)
+	_add_omni(lights, root, "Corridor12Light", Vector3(-23.5, 11.8, 40.5), Color(0.98, 0.70, 0.30), 2.5, 28.0, 1.12)
+	# Phòng 2 (Kho Mật Tây) & hành lang băng ngang sang Phòng 3
+	_add_omni(lights, root, "Room2WestHoneyLight", Vector3(-24.0, Y_R2 + 7.4, 20.5), Color(1.00, 0.68, 0.22), 3.8, 42.0, 1.02)
+	_add_omni(lights, root, "MidPassageLight", Vector3(4.0, 9.75, 13.5), Color(0.98, 0.72, 0.32), 2.6, 32.0, 1.12)
+	# Phòng 3 (Phòng Ấu Trùng Đông) & 1 lối duy nhất dẫn vào Đại Sảnh Ong Chúa
+	_add_omni(lights, root, "Room3EastBroodLight", Vector3(26.0, Y_R3 + 7.4, 4.5), Color(1.00, 0.80, 0.42), 3.6, 42.0, 1.02)
+	_add_omni(lights, root, "RoyalApproachLight", Vector3(6.5, 7.2, -16.0), Color(0.86, 0.56, 0.74), 2.7, 30.0, 1.12)
 	# Phòng 4 (Đại Sảnh Ong Chúa rộng 63m × 52m + Bệ Ngai cao +3.6m): Tím trầm + hổ phách tối
-	_add_omni(lights, root, "Room4BossArenaLight", Vector3(0.0, Y_T1 + 9.2, -37.5), Color(0.76, 0.52, 0.88), 3.6, 52.0, 1.00)
-	_add_omni(lights, root, "Room4RoyalDaisLight", Vector3(0.0, Y_THRONE + 7.2, -61.5), Color(0.88, 0.46, 0.98), 4.0, 44.0, 1.00)
+	_add_omni(lights, root, "Room4BossArenaLight", Vector3(0.0, Y_T1 + 9.2, -37.5 + R4_Z_SHIFT), Color(0.76, 0.52, 0.88), 3.6, 52.0, 1.00)
+	_add_omni(lights, root, "Room4RoyalDaisLight", Vector3(0.0, Y_THRONE + 7.2, -61.5 + R4_Z_SHIFT), Color(0.88, 0.46, 0.98), 4.0, 44.0, 1.00)
 
 	# --- E. Collisions mượt tuyệt đối ---
 	var col_body := StaticBody3D.new()
@@ -238,22 +245,24 @@ static func run_build() -> void:
 
 	var south_stop := BoxShape3D.new()
 	south_stop.size = Vector3(10.0, 8.0, 1.4)
-	_add_collider(col_body, root, "SouthExitStopCollider", south_stop, Vector3(0.0, Y_T3 + 3.5, 61.6))
+	var south_stop_col := _add_collider(col_body, root, "SouthExitStopCollider", south_stop, Vector3(0.0, Y_T3 + 3.5, 64.2))
 
-	# --- F. SpawnPoints ---
+	# --- F. SpawnPoints (kèm WalkTarget để Player bước tiếp vào Tiền sảnh lúc fade sáng!) ---
 	var spawns := Node3D.new()
 	spawns.name = "SpawnPoints"
 	_add(root, spawns, root)
-	_add_marker(spawns, root, "FromExterior", spawn_pos)
-	_add_marker(spawns, root, "Default", spawn_pos)
+	var from_ext := _add_marker(spawns, root, "FromExterior", arrival_spawn_pos)
+	_add_marker(from_ext, root, "WalkTarget", default_spawn_pos - arrival_spawn_pos)
+	_add_marker(spawns, root, "Default", default_spawn_pos)
 
-	# --- G. Portals ---
+	# --- G. Portals (ExitTransition có cutscene bước ra + ExitCaveCam) ---
 	var portals := Node3D.new()
 	portals.name = "Portals"
 	_add(root, portals, root)
 
 	var exit_zone := Area3D.new()
 	exit_zone.name = "ExitTransition"
+	exit_zone.position = Vector3(0.0, Y_T3, 61.2)
 	exit_zone.collision_layer = 0
 	exit_zone.collision_mask = 2
 	exit_zone.monitoring = true
@@ -262,46 +271,129 @@ static func run_build() -> void:
 	exit_zone.set(&"target_scene_path", WOOD_SCENE_PATH)
 	exit_zone.set(&"target_spawn_id", "FromBeehive")
 	exit_zone.set(&"trigger_cooldown", 1.0)
+	exit_zone.set(&"play_transition_cutscene", true)
+	exit_zone.set(&"walk_speed_scale", 0.72)
+	exit_zone.set(&"walk_duration", 0.9)
+	exit_zone.set(&"fade_delay", 0.25)
+	exit_zone.set(&"fade_out_time", 0.45)
+	exit_zone.set(&"fade_in_time", 0.50)
 	_add(portals, exit_zone, root)
 
 	var exit_box := BoxShape3D.new()
-	exit_box.size = Vector3(5.6, 3.6, 2.8)
-	_add_collider(exit_zone, root, "CollisionShape3D", exit_box, Vector3(0.0, Y_T3 + 1.8, 59.0))
+	exit_box.size = Vector3(5.6, 3.6, 2.4)
+	_add_collider(exit_zone, root, "CollisionShape3D", exit_box, Vector3(0.0, 1.8, 0.0))
+
+	var exit_walk_target := _add_marker(exit_zone, root, "ExitWalkTarget", Vector3(0.0, 0.2, 2.8))
+
+	var exit_cam := PhantomCamera3D.new()
+	exit_cam.name = "ExitCaveCam"
+	exit_cam.top_level = true
+	exit_cam.rotation_degrees = Vector3(-26.0, 0.0, 0.0)
+	exit_cam.position = exit_zone.position + Vector3(0.0, 11.5, 20.5)
+	exit_cam.follow_mode = PhantomCamera3D.FollowMode.SIMPLE
+	exit_cam.follow_offset = Vector3(0.0, 11.5, 20.5)
+	var exit_tween := PhantomCameraTween.new()
+	exit_tween.duration = 0.85
+	exit_tween.transition = PhantomCameraTween.TransitionType.CUBIC
+	exit_cam.tween_resource = exit_tween
+	_add(game_cam, exit_cam, root)
+	exit_cam.follow_target = exit_zone
+
+	exit_zone.set(&"focus_camera", exit_cam)
+	exit_zone.set(&"walk_target", exit_walk_target)
+	exit_zone.set(&"disable_collider_on_walk", south_stop_col)
 
 	# --- H. GameplayMarkers (QueenBossSpawn đặt ngay trên Bệ Đài Ngai Ong Chúa cao +3.6m!) ---
 	var markers := Node3D.new()
 	markers.name = "GameplayMarkers"
 	_add(root, markers, root)
 
-	_add_marker(markers, root, "QueenBossSpawn", Vector3(0.0, Y_THRONE + 0.5, -61.5))
-	_add_marker(markers, root, "BossArenaCenter", Vector3(0.0, Y_T1 + 0.5, -39.5))
-	_add_marker(markers, root, "LootSpotWest", Vector3(-36.5, Y_T2 + 0.5, 11.0))
-	_add_marker(markers, root, "LootSpotEast", Vector3(36.5, Y_T2 + 0.5, 11.0))
+	var queen_spawn_pos := Vector3(0.0, Y_THRONE + 0.5, -61.5 + R4_Z_SHIFT)
+	var arena_center_pos := Vector3(0.0, Y_T1 + 0.5, -39.5 + R4_Z_SHIFT)
+	_add_marker(markers, root, "QueenBossSpawn", queen_spawn_pos)
+	var arena_center_marker := _add_marker(markers, root, "BossArenaCenter", arena_center_pos)
+	_add_marker(markers, root, "LootSpotWest", Vector3(-31.0, Y_R2 + 0.5, 20.5))
+	_add_marker(markers, root, "LootSpotEast", Vector3(33.0, Y_R3 + 0.5, 4.5))
 
-	# --- I. 4 nhóm Ong (11 con) rải đều 4 phòng ---
+	# --- I. 4 nhóm Ong (11 con) dọc tuyến đường chữ S + Mini-boss QueenBee ---
 	var enemies := Node3D.new()
 	enemies.name = "Enemies"
 	_add(root, enemies, root)
 	var eg_script := load(ENEMY_GROUP_SCRIPT)
 
-	var g1 := _add_enemy_group(enemies, root, eg_script, "Room1VestibuleScouts", Vector3(0.0, Y_T3, 43.0), "moc.hive.room1_scouts_cleared")
-	_add_bee(g1, root, bee_packed, "ScoutBee1", Vector3(-4.5, 0.9, 1.0))
-	_add_bee(g1, root, bee_packed, "ScoutBee2", Vector3(4.5, 0.9, -0.8))
+	var g1 := _add_enemy_group(enemies, root, eg_script, "Room1VestibuleScouts", Vector3(0.0, Y_T3, 46.2), "moc.hive.room1_scouts_cleared")
+	_add_bee(g1, root, bee_packed, "ScoutBee1", Vector3(-4.2, 0.9, 0.8))
+	_add_bee(g1, root, bee_packed, "ScoutBee2", Vector3(4.2, 0.9, -0.6))
 
-	var g2 := _add_enemy_group(enemies, root, eg_script, "Room2WestHoneyGuards", Vector3(-30.0, Y_T2, 11.5), "moc.hive.room2_honey_cleared")
-	_add_bee(g2, root, bee_packed, "HoneyGuard1", Vector3(-3.0, 0.9, 2.8))
-	_add_bee(g2, root, bee_packed, "HoneyGuard2", Vector3(3.2, 0.9, 0.5))
-	_add_bee(g2, root, bee_packed, "HoneyGuard3", Vector3(-0.8, 0.9, -3.5))
+	var g2 := _add_enemy_group(enemies, root, eg_script, "Room2WestHoneyGuards", Vector3(-24.0, Y_R2, 20.5), "moc.hive.room2_honey_cleared")
+	_add_bee(g2, root, bee_packed, "HoneyGuard1", Vector3(-2.8, 0.9, 2.6))
+	_add_bee(g2, root, bee_packed, "HoneyGuard2", Vector3(3.0, 0.9, 0.5))
+	_add_bee(g2, root, bee_packed, "HoneyGuard3", Vector3(-0.6, 0.9, -3.2))
 
-	var g3 := _add_enemy_group(enemies, root, eg_script, "Room3EastBroodSwarm", Vector3(30.0, Y_T2, 11.5), "moc.hive.room3_brood_cleared")
-	_add_bee(g3, root, bee_packed, "BroodBee1", Vector3(-2.8, 0.9, 2.6))
-	_add_bee(g3, root, bee_packed, "BroodBee2", Vector3(3.0, 0.9, -0.6))
-	_add_bee(g3, root, bee_packed, "BroodBee3", Vector3(-0.5, 0.9, -3.4))
+	var g3 := _add_enemy_group(enemies, root, eg_script, "Room3EastBroodSwarm", Vector3(26.0, Y_R3, 4.5), "moc.hive.room3_brood_cleared")
+	_add_bee(g3, root, bee_packed, "BroodBee1", Vector3(-2.6, 0.9, 2.4))
+	_add_bee(g3, root, bee_packed, "BroodBee2", Vector3(2.8, 0.9, -0.6))
+	_add_bee(g3, root, bee_packed, "BroodBee3", Vector3(-0.5, 0.9, -3.0))
 
-	var g4 := _add_enemy_group(enemies, root, eg_script, "Room4SanctumVanguard", Vector3(0.0, Y_T1, -31.0), "moc.hive.room4_vanguard_cleared")
+	var g4 := _add_enemy_group(enemies, root, eg_script, "Room4SanctumVanguard", Vector3(0.0, Y_T1, -31.0 + R4_Z_SHIFT), "moc.hive.room4_vanguard_cleared")
 	_add_bee(g4, root, bee_packed, "VanguardBee1", Vector3(-7.0, 0.9, 1.5))
 	_add_bee(g4, root, bee_packed, "VanguardBee2", Vector3(7.0, 0.9, 1.5))
 	_add_bee(g4, root, bee_packed, "VanguardBee3", Vector3(0.0, 0.9, -3.5))
+
+	var queen_bee := queen_packed.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE) as Node3D
+	queen_bee.name = "QueenBee"
+	queen_bee.position = queen_spawn_pos
+	queen_bee.set(&"wait_for_intro", true)
+	queen_bee.set(&"intro_done_flag", "moc.hive.queen_intro")
+	_add(enemies, queen_bee, root)
+
+	# --- J. Camera Intro Boss + 1 QuestIntroZone duy nhất ở cửa Phòng 4 + QueenIntroCutScene ---
+	var queen_cam := PhantomCamera3D.new()
+	queen_cam.name = "QueenIntroCam"
+	queen_cam.top_level = true
+	queen_cam.rotation_degrees = Vector3(-25.0, 0.0, 0.0)
+	queen_cam.position = queen_spawn_pos + Vector3(0.0, 9.0, 17.0)
+	queen_cam.follow_mode = PhantomCamera3D.FollowMode.SIMPLE
+	queen_cam.follow_offset = Vector3(0.0, 9.0, 17.0)
+	var queen_tween := PhantomCameraTween.new()
+	queen_tween.duration = 1.0
+	queen_tween.transition = PhantomCameraTween.TransitionType.CUBIC
+	queen_cam.tween_resource = queen_tween
+	_add(game_cam, queen_cam, root)
+	queen_cam.follow_target = queen_bee
+
+	var intro_zone := quest_zone_packed.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE) as Node3D
+	intro_zone.name = "QuestIntroZone"
+	intro_zone.position = Vector3(0.0, Y_T1, -28.0)
+	intro_zone.set(&"flag", "moc.hive.queen_intro")
+	_add(root, intro_zone, root)
+	var intro_box := BoxShape3D.new()
+	intro_box.size = Vector3(13.0, 6.0, 3.2)
+	_add_collider(intro_zone, root, "CollisionShape3D", intro_box, Vector3(0.0, 3.15, 0.0))
+
+	var intro_cutscene := Node.new()
+	intro_cutscene.name = "QueenIntroCutScene"
+	intro_cutscene.set_script(load(CUTSCENE_SCRIPT))
+	intro_cutscene.set(&"trigger_flag", "moc.hive.queen_intro")
+	_add(root, intro_cutscene, root)
+
+	var step_focus := Node.new()
+	step_focus.name = "FocusQueen"
+	step_focus.set_script(load(CAMERA_FOCUS_STEP_SCRIPT))
+	_add(intro_cutscene, step_focus, root)
+	step_focus.set(&"pcam", queen_cam)
+
+	var step_reveal := Node.new()
+	step_reveal.name = "QueenRevealDescend"
+	step_reveal.set_script(load(BOSS_INTRO_STEP_SCRIPT))
+	_add(intro_cutscene, step_reveal, root)
+	step_reveal.set(&"boss", queen_bee)
+	step_reveal.set(&"landing_point", arena_center_marker)
+
+	var step_return := Node.new()
+	step_return.name = "ReturnToPlayer"
+	step_return.set_script(load(CAMERA_FOCUS_STEP_SCRIPT))
+	_add(intro_cutscene, step_return, root)
 
 	# 5. Lưu Scene & bảo vệ sạch override thừa
 	var packed := PackedScene.new()
@@ -311,120 +403,120 @@ static func run_build() -> void:
 	assert(save_err == OK, "Lưu scene thất bại: %d" % save_err)
 	_strip_noise_emitter_override(SCENE_PATH)
 
-	print("BeehiveInterior v4: dựng thành công %s | floor_tris=%d wall_hex_cells=%d wall_col_tris=%d" % [
-		SCENE_PATH, floor_col_faces.size() / 3, hex_wall_res.cell_count, wall_col_faces.size() / 3
+	print("BeehiveInterior v5 (Linear S-Curve + Slim Walls): %s | floor_tris=%d wall_tris=%d wall_hex_cells=%d wall_col_tris=%d" % [
+		SCENE_PATH, floor_col_faces.size() / 3, wall_tri_count, hex_wall_res.cell_count, wall_col_faces.size() / 3
 	])
 	root.free()
 
 
 # ==============================================================================
-# 1. TOÁN HỌC 4 PHÒNG VÁCH NGĂN DÀY + PHÒNG ONG CHÚA MỞ RỘNG (~63m × 52m) 3 BẬC
+# 1. TOÁN HỌC 4 PHÒNG TUYẾN TÍNH CHỮ S + 1 LỐI DUY NHẤT VÀO PHÒNG ONG CHÚA 3 BẬC
 # ==============================================================================
 
 static func _eval_walk_sdf(x: float, z: float) -> float:
-	# Phòng 1 (Tiền Sảnh Cửa Hang, y=7.0)
-	var d_r1 := _sd_ellipse(x, z, 0.0, 48.0, 15.0, 10.2)
-	var d_gate := _sd_capsule(x, z, 0.0, 54.0, 0.0, 60.8, 4.2)
+	# Phòng 1 (Tiền Sảnh Cửa Hang, y=7.0) + hành lang miệng hang phía Nam
+	var d_r1 := _sd_ellipse(x, z, 0.0, 52.0, 13.5, 9.5)
+	var d_gate := _sd_capsule(x, z, 0.0, 57.0, 0.0, 64.2, 3.8)
 	var d_room1 := _smin(d_r1, d_gate, 2.2)
 
-	# 2 Đường hầm dốc tự nhiên nối Phòng 1 -> Phòng 2 & Phòng 3 (nối đất liền mạch!)
+	# Hành lang 1 -> 2: ngoặt sang Tây đi xuống Phòng 2 (y=7.0 -> 4.5)
 	var d_t12 := _smin(
-		_sd_capsule(x, z, -12.5, 45.0, -28.0, 36.5, 3.8),
-		_sd_capsule(x, z, -28.0, 36.5, -30.0, 22.5, 3.8),
-		2.4
-	)
-	var d_t13 := _smin(
-		_sd_capsule(x, z, 12.5, 45.0, 28.0, 36.5, 3.8),
-		_sd_capsule(x, z, 28.0, 36.5, 30.0, 22.5, 3.8),
+		_sd_capsule(x, z, -11.0, 49.5, -25.0, 42.5, 3.8),
+		_sd_capsule(x, z, -25.0, 42.5, -26.0, 30.5, 3.8),
 		2.4
 	)
 
-	# Phòng 2 (Kho Mật Tây, y=3.5) & Phòng 3 (Phòng Ấu Trùng Đông, y=3.5) + hành lang nối ngang
-	var d_room2 := _sd_ellipse(x, z, -30.0, 11.0, 15.2, 13.5)
-	var d_room3 := _sd_ellipse(x, z, 30.0, 11.0, 15.2, 13.5)
-	var d_cross := _sd_capsule(x, z, -17.0, 11.0, 17.0, 11.0, 3.7)
+	# Phòng 2 (Kho Mật Tây, y=4.5)
+	var d_room2 := _sd_ellipse(x, z, -24.0, 20.5, 14.0, 11.5)
 
-	# 2 Đường hầm dốc tự nhiên nối Phòng 2 & 3 -> Phòng 4 mở rộng
-	var d_t24 := _smin(
-		_sd_capsule(x, z, -26.0, -1.0, -26.5, -12.5, 3.9),
-		_sd_capsule(x, z, -26.5, -12.5, -20.0, -24.5, 3.9),
+	# Hành lang 2 -> 3: băng chéo sang Đông xuống Phòng 3 (y=4.5 -> 2.0)
+	var d_t23 := _smin(
+		_sd_capsule(x, z, -12.0, 16.5, 4.0, 13.5, 3.8),
+		_sd_capsule(x, z, 4.0, 13.5, 18.0, 10.0, 3.8),
+		2.4
+	)
+
+	# Phòng 3 (Phòng Ấu Trùng Đông, y=2.0)
+	var d_room3 := _sd_ellipse(x, z, 26.0, 4.5, 14.0, 11.5)
+
+	# Hành lang 3 -> 4: LỐI VÀO DUY NHẤT ngoặt từ Phòng 3 về trục giữa x=0 tiến thẳng vào Phòng Ong Chúa (y=2.0 -> 0.0)
+	var d_t34_ab := _smin(
+		_sd_capsule(x, z, 21.0, -5.0, 8.0, -14.5, 3.9),
+		_sd_capsule(x, z, 8.0, -14.5, 0.0, -23.5, 4.0),
 		2.4
 	)
 	var d_t34 := _smin(
-		_sd_capsule(x, z, 26.0, -1.0, 26.5, -12.5, 3.9),
-		_sd_capsule(x, z, 26.5, -12.5, 20.0, -24.5, 3.9),
+		d_t34_ab,
+		_sd_capsule(x, z, 0.0, -23.5, 0.0, -30.5, 4.2),
 		2.4
 	)
 
 	# Phòng 4 (Đại Sảnh Ong Chúa MỞ RỘNG ~63m × 52m + Hốc Ngai Bắc đồ sộ!)
-	var d_boss := _sd_ellipse(x, z, 0.0, -45.5, 31.5, 25.5)
-	var d_throne_niche := _sd_ellipse(x, z, 0.0, -68.0, 13.5, 6.0)
+	var d_boss := _sd_ellipse(x, z, 0.0, -45.5 + R4_Z_SHIFT, 31.5, 25.5)
+	var d_throne_niche := _sd_ellipse(x, z, 0.0, -68.0 + R4_Z_SHIFT, 13.5, 6.0)
 	var d_room4 := _smin(d_boss, d_throne_niche, 3.0)
 
-	var d := _smin(d_room1, minf(d_t12, d_t13), 2.2)
-	d = _smin(d, minf(d_room2, d_room3), 2.2)
-	d = _smin(d, d_cross, 2.2)
-	d = _smin(d, minf(d_t24, d_t34), 2.4)
+	var d := _smin(d_room1, d_t12, 2.2)
+	d = _smin(d, d_room2, 2.2)
+	d = _smin(d, d_t23, 2.2)
+	d = _smin(d, d_room3, 2.2)
+	d = _smin(d, d_t34, 2.4)
 	d = _smin(d, d_room4, 2.6)
 
 	var wob := (_fbm2(x * 0.075 + 2.3, z * 0.075 - 1.9) - 0.5) * 0.95
 	return d + wob
 
 
-## Vỏ đất ngoài mở rộng RẤT RỘNG (+22m quanh các phòng) để góc nhìn trong game không thấy mép ngoài!
-static func _eval_outer_hull_sdf(x: float, z: float) -> float:
-	var h_north := _sd_ellipse(x, z, 0.0, -46.0, 48.0, 40.0)
-	var h_mid := _sd_ellipse(x, z, 0.0, 11.0, 62.0, 32.0)
-	var h_south := _sd_ellipse(x, z, 0.0, 46.0, 44.0, 28.0)
-	var h := _smin(h_north, h_mid, 8.0)
-	h = _smin(h, h_south, 8.0)
-	return h
-
-
-## Cao độ đi bộ liên tục toàn hang (3 tầng chính + 3 cao độ hoàng gia bên trong Phòng 4!)
+## Cao độ đi bộ liên tục toàn hang (4 tầng dốc đều 7.0 -> 4.5 -> 2.0 -> 0.0 + 3 cao độ hoàng gia Phòng 4!)
 static func _eval_walk_height(x: float, z: float) -> float:
 	var sum_w := 0.0
 	var sum_h := 0.0
 
 	# 1. Phòng 1 (y = 7.0)
-	var d1 := minf(_sd_ellipse(x, z, 0.0, 48.0, 15.0, 10.2), _sd_capsule(x, z, 0.0, 54.0, 0.0, 60.8, 4.2))
+	var d1 := minf(_sd_ellipse(x, z, 0.0, 52.0, 13.5, 9.5), _sd_capsule(x, z, 0.0, 57.0, 0.0, 64.2, 3.8))
 	var w1 := _region_weight(d1)
 	sum_w += w1; sum_h += w1 * Y_T3
 
-	# 2. Dốc 1->2 Tây & 1->3 Đông
-	var r12 := _polyline_ramp_eval(x, z, Vector2(-12.5, 45.0), Vector2(-28.0, 36.5), Vector2(-30.0, 22.5), 3.8, Y_T3, Y_T2)
+	# 2. Dốc 1 -> 2 (Tây, 7.0 -> 4.5)
+	var r12 := _polyline_ramp_eval(x, z, Vector2(-11.0, 49.5), Vector2(-25.0, 42.5), Vector2(-26.0, 30.5), 3.8, Y_T3, Y_R2)
 	var w12 := _region_weight(r12.x)
 	sum_w += w12; sum_h += w12 * r12.y
 
-	var r13 := _polyline_ramp_eval(x, z, Vector2(12.5, 45.0), Vector2(28.0, 36.5), Vector2(30.0, 22.5), 3.8, Y_T3, Y_T2)
-	var w13 := _region_weight(r13.x)
-	sum_w += w13; sum_h += w13 * r13.y
+	# 3. Phòng 2 Kho Mật Tây (y = 4.5)
+	var d2 := _sd_ellipse(x, z, -24.0, 20.5, 14.0, 11.5)
+	var w2 := _region_weight(d2)
+	sum_w += w2; sum_h += w2 * Y_R2
 
-	# 3. Phòng 2 + Hành lang ngang + Phòng 3 (y = 3.5)
-	var d23 := minf(
-		minf(_sd_ellipse(x, z, -30.0, 11.0, 15.2, 13.5), _sd_ellipse(x, z, 30.0, 11.0, 15.2, 13.5)),
-		_sd_capsule(x, z, -17.0, 11.0, 17.0, 11.0, 3.7)
-	)
-	var w23 := _region_weight(d23)
-	sum_w += w23; sum_h += w23 * Y_T2
+	# 4. Dốc 2 -> 3 (Ngang sang Đông, 4.5 -> 2.0)
+	var r23 := _polyline_ramp_eval(x, z, Vector2(-12.0, 16.5), Vector2(4.0, 13.5), Vector2(18.0, 10.0), 3.8, Y_R2, Y_R3)
+	var w23 := _region_weight(r23.x)
+	sum_w += w23; sum_h += w23 * r23.y
 
-	# 4. Dốc 2->4 Tây & 3->4 Đông (đi từ y=3.5 xuống thẳng độ cao Phòng 4 tại cửa vào ~0.7m -> 0.0m)
-	var r24 := _polyline_ramp_eval(x, z, Vector2(-26.0, -1.0), Vector2(-26.5, -12.5), Vector2(-20.0, -24.5), 3.9, Y_T2, Y_T1)
-	var w24 := _region_weight(r24.x)
-	sum_w += w24; sum_h += w24 * r24.y
+	# 5. Phòng 3 Phòng Ấu Trùng Đông (y = 2.0)
+	var d3 := _sd_ellipse(x, z, 26.0, 4.5, 14.0, 11.5)
+	var w3 := _region_weight(d3)
+	sum_w += w3; sum_h += w3 * Y_R3
 
-	var r34 := _polyline_ramp_eval(x, z, Vector2(26.0, -1.0), Vector2(26.5, -12.5), Vector2(20.0, -24.5), 3.9, Y_T2, Y_T1)
+	# 6. Dốc 3 -> 4 (Lối duy nhất vào giữa Phòng 4, 2.0 -> 0.0) + cổ lối thẳng phẳng y=0.0
+	var r34 := _polyline_ramp_eval(x, z, Vector2(21.0, -5.0), Vector2(8.0, -14.5), Vector2(0.0, -24.5), 4.0, Y_R3, Y_T1)
 	var w34 := _region_weight(r34.x)
 	sum_w += w34; sum_h += w34 * r34.y
 
-	# 5. Phòng 4 Đại Sảnh Ong Chúa (phân 3 cao độ hoàng gia: 0.0m -> 1.5m -> 3.6m!)
-	var d4 := minf(_sd_ellipse(x, z, 0.0, -45.5, 31.5, 25.5), _sd_ellipse(x, z, 0.0, -68.0, 13.5, 6.0))
+	var d_neck := _sd_capsule(x, z, 0.0, -23.5, 0.0, -30.5, 4.2)
+	var w_neck := _region_weight(d_neck)
+	sum_w += w_neck; sum_h += w_neck * Y_T1
+
+	# 7. Phòng 4 Đại Sảnh Ong Chúa (phân 3 cao độ hoàng gia: 0.0m -> 1.5m -> 3.6m!)
+	var d4 := minf(
+		_sd_ellipse(x, z, 0.0, -45.5 + R4_Z_SHIFT, 31.5, 25.5),
+		_sd_ellipse(x, z, 0.0, -68.0 + R4_Z_SHIFT, 13.5, 6.0)
+	)
 	var w4 := _region_weight(d4)
 	var h4 := _eval_room4_tiered_height(x, z)
 	sum_w += w4; sum_h += w4 * h4
 
 	if sum_w <= 0.00001:
-		return Y_T2
+		return Y_R2
 	return sum_h / sum_w
 
 
@@ -434,22 +526,20 @@ static func _eval_walk_height(x: float, z: float) -> float:
 ##   - Bệ Đài Ngai Ong Chúa phía Bắc (y = +3.6m): cao rõ rệt +3.6m, nối với 2 thềm cánh bằng 2 dốc cong thoải!
 static func _eval_room4_tiered_height(x: float, z: float) -> float:
 	var ax := absf(x)
+	var zr := z - R4_Z_SHIFT
 
-	# 1) Thềm bậc cánh Tây & Đông (y = +1.5m) ôm 2 bên rìa phòng (|x| > 18.5, z ∈ [-56, -28])
-	#    Mép trong chuyển dốc mượt trong 4.2m (từ |x|=16.5 -> 20.7 => độ dốc ~19° cực mượt đi lên xuống tự do!)
+	# 1) Thềm bậc cánh Tây & Đông (y = +1.5m) ôm 2 bên rìa phòng (|x| > 18.5, zr ∈ [-56, -28])
 	var side_x := smoothstep(16.2, 20.8, ax)
-	var side_z := smoothstep(-24.5, -31.5, -z) * smoothstep(-60.0, -52.5, z) # z ∈ [-56, -28]
-	# Cửa vào từ hầm ở (-20, -24.5) giữ thấp y=0 để khớp trơn với dốc từ Phòng 2/3!
+	var side_z := smoothstep(-24.5, -31.5, -zr) * smoothstep(-60.0, -52.5, zr)
 	var side_h := side_x * side_z * Y_SIDE
 
-	# 2) Bệ Đài Ngai Ong Chúa phía Bắc (y = +3.6m, x ∈ [-14, +14], z ∈ [-74, -55.5])
-	#    Mặt trước bệ (|x| < 11.5) vát dốc gắt tạo vách bậc đài uy nghi rõ rệt (+3.6m nổi bật hẳn lên!)
-	var dais_ell := _sd_ellipse(x, z, 0.0, -64.5, 14.5, 9.2)
-	var dais_front_mask := 1.0 - smoothstep(-0.8, 2.2, dais_ell) # vách trước dốc đứng rõ ràng ~52°!
+	# 2) Bệ Đài Ngai Ong Chúa phía Bắc (y = +3.6m, x ∈ [-14, +14], zr ∈ [-74, -55.5])
+	var dais_ell := _sd_ellipse(x, zr, 0.0, -64.5, 14.5, 9.2)
+	var dais_front_mask := 1.0 - smoothstep(-0.8, 2.2, dais_ell)
 
-	# 3) 2 Dốc Sáp Cong Hoàng Gia 2 Bên Cánh nối Thềm Bậc (y=+1.5m ở (±22.5, -48.5)) lên Bệ Ngai (y=+3.6m ở (±12.5, -60.5))!
+	# 3) 2 Dốc Sáp Cong Hoàng Gia 2 Bên Cánh nối Thềm Bậc lên Bệ Ngai
 	var r_wing := _polyline_ramp_eval(
-		ax, z,
+		ax, zr,
 		Vector2(23.0, -45.5),
 		Vector2(21.5, -55.5),
 		Vector2(12.2, -61.8),
@@ -459,9 +549,9 @@ static func _eval_room4_tiered_height(x: float, z: float) -> float:
 	)
 	var wing_mask := 1.0 - smoothstep(-0.6, 2.2, r_wing.x)
 
-	# 4) 2 Dốc Thoải Vào Thềm Bậc từ Lòng Đấu Trường (y=0.0m ở (±14.5, -35.0) lên Thềm y=+1.5m ở (±22.5, -43.5))
+	# 4) 2 Dốc Thoải Vào Thềm Bậc từ Lòng Đấu Trường
 	var r_low := _polyline_ramp_eval(
-		ax, z,
+		ax, zr,
 		Vector2(13.5, -34.0),
 		Vector2(18.5, -39.0),
 		Vector2(23.0, -44.5),
@@ -471,7 +561,6 @@ static func _eval_room4_tiered_height(x: float, z: float) -> float:
 	)
 	var low_mask := 1.0 - smoothstep(-0.6, 2.0, r_low.x)
 
-	# Tổng hợp mượt không bao giờ gây bậc gãy trên 2 nhánh dốc lên Ngai!
 	var h := side_h
 	h = maxf(h, low_mask * r_low.y)
 	h = lerpf(h, r_wing.y, wing_mask)
@@ -480,22 +569,22 @@ static func _eval_room4_tiered_height(x: float, z: float) -> float:
 
 
 static func _classify_room(x: float, z: float) -> int:
-	if z > 32.0:
-		return 1
-	if z < -14.0:
+	if z < -22.5:
 		return 4
-	if x < 0.0:
+	if z > 36.5:
+		return 1
+	if x < 4.0:
 		return 2
 	return 3
 
 
 # ==============================================================================
-# 2. SÀN 4 PHÒNG (GỒM 3 BẬC PHÒNG ONG CHÚA) + TƯỜNG & VÁCH NGĂN CAO 13.5m–16m
+# 2. SÀN 4 PHÒNG + TƯỜNG CAO 13.5m–16.5m VỚI VIỀN MỎNG TỐI ƯU (~6.8m)
 # ==============================================================================
 
 static func _build_floor_and_tall_walls(
 	nx: int, nz: int,
-	walk_sdf: Array[float], hull_sdf: Array[float], walk_h: Array[float],
+	walk_sdf: Array[float], walk_h: Array[float],
 	floor_tex: Texture2D, clay_tex: Texture2D
 ) -> Dictionary:
 	var st_floor := SurfaceTool.new()
@@ -505,6 +594,7 @@ static func _build_floor_and_tall_walls(
 	st_walls.begin(Mesh.PRIMITIVE_TRIANGLES)
 
 	var floor_col_faces := PackedVector3Array()
+	var wall_tri_count := 0
 
 	var v_pos: Array[Vector3] = []
 	var v_col: Array[Color] = []
@@ -519,7 +609,6 @@ static func _build_floor_and_tall_walls(
 			var x := GRID_X_MIN + float(ix) * STEP
 			var idx := iz * (nx + 1) + ix
 			var ws := walk_sdf[idx]
-			var hs := hull_sdf[idx]
 			var wh := walk_h[idx]
 			var nval := _fbm2(x * 0.12, z * 0.12)
 			var room_id := _classify_room(x, z)
@@ -534,33 +623,27 @@ static func _build_floor_and_tall_walls(
 				elif room_id == 3:
 					tint = Color(1.02, 0.88, 0.66)
 				elif room_id == 4:
-					# Tách sắc rõ giữa 3 bậc cao độ trong Phòng Ong Chúa!
 					if wh > 2.6:
-						# Bệ Đài Ngai Ong Chúa (+3.6m): Sáp tím-vàng vương giả sáng nổi bật!
 						tint = Color(0.90, 0.66, 0.94).lerp(Color(1.00, 0.80, 0.56), nval * 0.35)
 					elif wh > 0.75:
-						# 2 Hành lang thềm bậc (+1.5m): Nâu tím ấm trung gian
 						tint = Color(0.76, 0.58, 0.72)
 					else:
-						# Lòng đấu trường (0.0m): Trầm sâu rõ nền chiến đấu
 						tint = Color(0.64, 0.48, 0.58).lerp(Color(0.74, 0.56, 0.48), nval * 0.35)
 
 				var ao := 1.0 - smoothstep(-2.0, 0.28, ws) * 0.32
 				var vvar := 0.92 + nval * 0.16
 				v_col[idx] = Color(tint.r * ao * vvar, tint.g * ao * vvar, tint.b * ao * vvar)
 			else:
-				# TƯỜNG & VÁCH NGĂN CAO GẤP ĐÔI (~13.5m – 16.5m) + VIỀN ĐẤT BAO NGOÀI RỘNG RÃI!
+				# TƯỜNG CAO 13.5m–16.5m NHƯNG VIỀN NGOÀI GỌN ~6.8m ÔM SÁT VÁCH HANG (TỐI ƯU LƯỚI!)
 				v_is_floor[idx] = false
 				var rise_t := clampf((ws - 0.28) / 1.85, 0.0, 1.0)
-				# Đỉnh vách đạt tối thiểu 16.5m (với Phòng 4) và wh + 13.5m (với Phòng 1/2/3)
 				var target_top := maxf(wh + WALL_HEIGHT, 16.5) + (nval - 0.5) * 1.4
-				# Chỉ hạ thấp ở rất xa ngoài biên lưới (hs > 8.0) để camera gameplay KHÔNG BAO GIỜ thấy mép ngoài!
-				var outer_fade := smoothstep(7.5, 16.0, hs)
-				var wy := lerpf(wh, target_top, _smoothstep_val(rise_t)) - outer_fade * 10.0
+				# Giữ đỉnh vách dày chắc từ ws=2.1..4.9m rồi vát tối gọn vào nền hang ở 4.9..6.8m
+				var outer_fade := smoothstep(4.9, WALL_OUTER_BAND, ws)
+				var wy := lerpf(wh, target_top, _smoothstep_val(rise_t)) - outer_fade * 6.5
 				v_pos[idx] = Vector3(x, wy, z)
 
-				# Càng lên đỉnh vách càng sẫm tự nhiên kiểu vòm hang dưới lòng đất
-				var upper_dark := lerpf(0.86, 0.56, smoothstep(0.45, 1.0, rise_t)) * (1.0 - outer_fade * 0.85)
+				var upper_dark := lerpf(0.86, 0.54, smoothstep(0.45, 1.0, rise_t)) * (1.0 - outer_fade * 0.92)
 				var wcol := Color(upper_dark * 0.82, upper_dark * 0.56, upper_dark * 0.34)
 				if room_id == 4:
 					wcol = Color(upper_dark * 0.52, upper_dark * 0.34, upper_dark * 0.48)
@@ -573,8 +656,9 @@ static func _build_floor_and_tall_walls(
 			var i01 := i00 + (nx + 1)
 			var i11 := i01 + 1
 
-			var min_hs := minf(minf(hull_sdf[i00], hull_sdf[i10]), minf(hull_sdf[i01], hull_sdf[i11]))
-			if min_hs > 15.5:
+			# Chỉ dựng hình trong dải tường mỏng WALL_OUTER_BAND quanh các phòng & hành lang!
+			var min_ws := minf(minf(walk_sdf[i00], walk_sdf[i10]), minf(walk_sdf[i01], walk_sdf[i11]))
+			if min_ws > WALL_OUTER_BAND:
 				continue
 
 			var p00 := v_pos[i00]; var p10 := v_pos[i10]
@@ -599,6 +683,7 @@ static func _build_floor_and_tall_walls(
 				var wuv11 := Vector2(p11.x * 0.11, p11.z * 0.11)
 				_emit_tri_facing(st_walls, p00, p10, p11, c00, c10, c11, wuv00, wuv10, wuv11, Vector3.UP)
 				_emit_tri_facing(st_walls, p00, p11, p01, c00, c11, c01, wuv00, wuv11, wuv01, Vector3.UP)
+				wall_tri_count += 2
 
 	st_floor.generate_normals()
 	var floor_mesh := st_floor.commit()
@@ -612,6 +697,7 @@ static func _build_floor_and_tall_walls(
 		"floor_mesh": floor_mesh,
 		"walls_mesh": walls_mesh,
 		"floor_col_faces": floor_col_faces,
+		"wall_tri_count": wall_tri_count,
 	}
 
 
@@ -671,7 +757,7 @@ static func _build_horizontal_hex_wall_lining(wall_loops: Array, comb_tex: Textu
 					n2 = -n2
 
 				# Chừa khe gọn ở cổng thoát phía Nam
-				if p2.y > 59.5 and absf(p2.x) < 4.5:
+				if p2.y > 63.0 and absf(p2.x) < 4.5:
 					continue
 
 				var base_y := _eval_walk_height(p2.x, p2.y)
@@ -683,7 +769,7 @@ static func _build_horizontal_hex_wall_lining(wall_loops: Array, comb_tex: Textu
 					continue
 
 				# Ngai Ong Chúa chạm khắc đồ sộ vào tường Bắc sau Bệ Đài (+3.6m)
-				var is_royal_throne := (room_id == 4 and absf(p2.x) < 12.0 and p2.y < -66.0)
+				var is_royal_throne := (room_id == 4 and absf(p2.x) < 12.0 and p2.y < (-66.0 + R4_Z_SHIFT))
 
 				var wax_col := Color(0.98, 0.72, 0.30)
 				if room_id == 2:
@@ -741,7 +827,7 @@ static func _build_horizontal_hex_wall_lining(wall_loops: Array, comb_tex: Textu
 			var rz_d := 9.8 + row_push
 			var dx := cos(ang) * rx_d
 			var dz := sin(ang) * rz_d
-			var pos := Vector3(dx, y_d, -64.5 + dz)
+			var pos := Vector3(dx, y_d, -64.5 + R4_Z_SHIFT + dz)
 			var front3 := Vector3(dx / rx_d, 0.0, dz / rz_d).normalized()
 			var up3 := Vector3.UP
 			var right3 := up3.cross(front3).normalized()
@@ -875,22 +961,22 @@ static func _build_tall_wall_roots(clay_tex: Texture2D) -> ArrayMesh:
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 
 	var curves := [
-		# Phòng 1
-		[Vector3(-12.2, Y_T3 + 14.0, 41.2), Vector3(-11.2, Y_T3 + 7.5, 39.6), Vector3(-10.4, Y_T3 - 0.2, 38.4)],
-		[Vector3(12.2, Y_T3 + 14.0, 41.2), Vector3(11.2, Y_T3 + 7.5, 39.6), Vector3(10.4, Y_T3 - 0.2, 38.4)],
+		# Phòng 1 (bám vách Đông-Bắc & Đông-Nam, chừa thoáng lối ngoặt Tây sang Phòng 2)
+		[Vector3(12.2, Y_T3 + 14.0, 46.8), Vector3(11.2, Y_T3 + 7.5, 47.4), Vector3(10.2, Y_T3 - 0.2, 48.0)],
+		[Vector3(11.8, Y_T3 + 14.0, 56.4), Vector3(10.8, Y_T3 + 7.5, 55.6), Vector3(9.8, Y_T3 - 0.2, 54.8)],
 		# Phòng 2 (Kho Mật Tây)
-		[Vector3(-44.5, Y_T2 + 14.2, 15.5), Vector3(-43.0, Y_T2 + 7.2, 14.2), Vector3(-42.0, Y_T2 - 0.2, 12.8)],
-		[Vector3(-36.5, Y_T2 + 13.8, -1.8), Vector3(-35.2, Y_T2 + 6.8, -0.6), Vector3(-34.2, Y_T2 - 0.2, 0.8)],
+		[Vector3(-37.8, Y_R2 + 14.2, 24.8), Vector3(-36.4, Y_R2 + 7.2, 23.8), Vector3(-35.4, Y_R2 - 0.2, 22.8)],
+		[Vector3(-32.2, Y_R2 + 13.8, 11.2), Vector3(-31.2, Y_R2 + 6.8, 12.2), Vector3(-30.2, Y_R2 - 0.2, 13.4)],
 		# Phòng 3 (Phòng Ấu Trùng Đông)
-		[Vector3(44.5, Y_T2 + 14.2, 15.5), Vector3(43.0, Y_T2 + 7.2, 14.2), Vector3(42.0, Y_T2 - 0.2, 12.8)],
-		[Vector3(36.5, Y_T2 + 13.8, -1.8), Vector3(35.2, Y_T2 + 6.8, -0.6), Vector3(34.2, Y_T2 - 0.2, 0.8)],
+		[Vector3(39.6, Y_R3 + 14.2, 8.2), Vector3(38.2, Y_R3 + 7.2, 7.2), Vector3(37.2, Y_R3 - 0.2, 6.2)],
+		[Vector3(34.5, Y_R3 + 13.8, -4.8), Vector3(33.4, Y_R3 + 6.8, -3.6), Vector3(32.4, Y_R3 - 0.2, -2.4)],
 		# Phòng 4 (Rễ cổ thụ khổng lồ đổ từ vòm 16m ôm lấy Bệ Ngai Ong Chúa & 2 cánh thềm bậc!)
-		[Vector3(-12.5, 16.5, -70.5), Vector3(-11.5, 9.8, -68.5), Vector3(-10.8, Y_THRONE - 0.2, -66.5)],
-		[Vector3(12.5, 16.5, -70.5), Vector3(11.5, 9.8, -68.5), Vector3(10.8, Y_THRONE - 0.2, -66.5)],
-		[Vector3(-30.5, 16.2, -46.5), Vector3(-29.2, 8.8, -45.5), Vector3(-28.4, Y_SIDE - 0.2, -44.2)],
-		[Vector3(30.5, 16.2, -46.5), Vector3(29.2, 8.8, -45.5), Vector3(28.4, Y_SIDE - 0.2, -44.2)],
-		[Vector3(-26.0, 16.0, -59.0), Vector3(-24.8, 8.5, -57.5), Vector3(-23.8, Y_SIDE - 0.2, -56.0)],
-		[Vector3(26.0, 16.0, -59.0), Vector3(24.8, 8.5, -57.5), Vector3(23.8, Y_SIDE - 0.2, -56.0)],
+		[Vector3(-12.5, 16.5, -70.5 + R4_Z_SHIFT), Vector3(-11.5, 9.8, -68.5 + R4_Z_SHIFT), Vector3(-10.8, Y_THRONE - 0.2, -66.5 + R4_Z_SHIFT)],
+		[Vector3(12.5, 16.5, -70.5 + R4_Z_SHIFT), Vector3(11.5, 9.8, -68.5 + R4_Z_SHIFT), Vector3(10.8, Y_THRONE - 0.2, -66.5 + R4_Z_SHIFT)],
+		[Vector3(-30.5, 16.2, -46.5 + R4_Z_SHIFT), Vector3(-29.2, 8.8, -45.5 + R4_Z_SHIFT), Vector3(-28.4, Y_SIDE - 0.2, -44.2 + R4_Z_SHIFT)],
+		[Vector3(30.5, 16.2, -46.5 + R4_Z_SHIFT), Vector3(29.2, 8.8, -45.5 + R4_Z_SHIFT), Vector3(28.4, Y_SIDE - 0.2, -44.2 + R4_Z_SHIFT)],
+		[Vector3(-26.0, 16.0, -59.0 + R4_Z_SHIFT), Vector3(-24.8, 8.5, -57.5 + R4_Z_SHIFT), Vector3(-23.8, Y_SIDE - 0.2, -56.0 + R4_Z_SHIFT)],
+		[Vector3(26.0, 16.0, -59.0 + R4_Z_SHIFT), Vector3(24.8, 8.5, -57.5 + R4_Z_SHIFT), Vector3(23.8, Y_SIDE - 0.2, -56.0 + R4_Z_SHIFT)],
 	]
 	for rc in curves:
 		_emit_root_tube(st, rc, 0.82, 0.38)
@@ -949,16 +1035,16 @@ static func _build_honey_pools() -> ArrayMesh:
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 
 	# Phòng 1
-	_emit_puddle(st, Vector3(-4.2, Y_T3 + 0.06, 39.8), 2.6, 1.8, 16)
-	_emit_puddle(st, Vector3(4.5, Y_T3 + 0.06, 39.8), 2.4, 1.7, 16)
+	_emit_puddle(st, Vector3(-4.0, Y_T3 + 0.06, 44.2), 2.5, 1.7, 16)
+	_emit_puddle(st, Vector3(4.2, Y_T3 + 0.06, 44.2), 2.3, 1.6, 16)
 	# Phòng 2 (Kho Mật Tây)
-	_emit_puddle(st, Vector3(-39.5, Y_T2 + 0.06, 12.5), 4.6, 5.8, 18)
-	_emit_puddle(st, Vector3(-32.5, Y_T2 + 0.06, 2.2), 4.0, 2.6, 16)
+	_emit_puddle(st, Vector3(-33.0, Y_R2 + 0.06, 21.5), 4.2, 5.2, 18)
+	_emit_puddle(st, Vector3(-25.5, Y_R2 + 0.06, 12.0), 3.8, 2.4, 16)
 	# Phòng 3 (Phòng Ấu Trùng Đông)
-	_emit_puddle(st, Vector3(40.5, Y_T2 + 0.06, 11.5), 3.0, 3.6, 16)
+	_emit_puddle(st, Vector3(35.5, Y_R3 + 0.06, 4.5), 2.8, 3.4, 16)
 	# Phòng 4: 2 hồ mật hoàng gia ở CHÂN BỆ NGAI ONG CHÚA (y = 0.0m, đón 2 thác mật từ Bệ Ngai +3.6m!)
-	_emit_puddle(st, Vector3(-9.5, Y_T1 + 0.06, -53.2), 4.4, 3.2, 18)
-	_emit_puddle(st, Vector3(9.5, Y_T1 + 0.06, -53.2), 4.4, 3.2, 18)
+	_emit_puddle(st, Vector3(-9.5, Y_T1 + 0.06, -53.2 + R4_Z_SHIFT), 4.4, 3.2, 18)
+	_emit_puddle(st, Vector3(9.5, Y_T1 + 0.06, -53.2 + R4_Z_SHIFT), 4.4, 3.2, 18)
 
 	st.generate_normals()
 	var mesh := st.commit()
@@ -979,18 +1065,18 @@ static func _build_honey_falls() -> ArrayMesh:
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 
 	# Phòng 1 tường Bắc
-	_emit_waterfall_ribbon(st, Vector3(-4.2, Y_T3 + 5.8, 38.0), Vector3(-4.2, Y_T3 + 0.04, 39.5), 1.5)
+	_emit_waterfall_ribbon(st, Vector3(-4.0, Y_T3 + 5.8, 42.3), Vector3(-4.0, Y_T3 + 0.04, 43.9), 1.5)
 	# Phòng 2 (Kho Mật Tây): 3 thác mật chảy từ ô tường cao xuống Hồ Mật
-	_emit_waterfall_ribbon(st, Vector3(-44.6, Y_T2 + 6.8, 15.2), Vector3(-41.8, Y_T2 + 0.04, 14.8), 2.1)
-	_emit_waterfall_ribbon(st, Vector3(-44.4, Y_T2 + 6.2, 8.8), Vector3(-41.6, Y_T2 + 0.04, 9.2), 1.8)
-	_emit_waterfall_ribbon(st, Vector3(-33.5, Y_T2 + 6.4, -0.8), Vector3(-32.8, Y_T2 + 0.04, 1.4), 1.7)
+	_emit_waterfall_ribbon(st, Vector3(-37.8, Y_R2 + 6.8, 23.8), Vector3(-35.0, Y_R2 + 0.04, 23.4), 2.1)
+	_emit_waterfall_ribbon(st, Vector3(-37.6, Y_R2 + 6.2, 17.8), Vector3(-34.8, Y_R2 + 0.04, 18.2), 1.8)
+	_emit_waterfall_ribbon(st, Vector3(-26.2, Y_R2 + 6.4, 9.2), Vector3(-25.6, Y_R2 + 0.04, 11.4), 1.7)
 	# Phòng 3
-	_emit_waterfall_ribbon(st, Vector3(44.4, Y_T2 + 5.8, 11.5), Vector3(41.8, Y_T2 + 0.04, 11.5), 1.5)
+	_emit_waterfall_ribbon(st, Vector3(39.8, Y_R3 + 5.8, 4.5), Vector3(37.2, Y_R3 + 0.04, 4.5), 1.5)
 	# Phòng 4: 2 Thác mật hoàng gia chảy từ tường sau xuống Bệ Ngai (+3.6m) rồi đổ tiếp xuống Hồ Mật Đấu Trường (0.0m)!
-	_emit_waterfall_ribbon(st, Vector3(-9.5, Y_THRONE + 0.06, -56.4), Vector3(-9.5, Y_T1 + 0.04, -53.6), 2.4)
-	_emit_waterfall_ribbon(st, Vector3(9.5, Y_THRONE + 0.06, -56.4), Vector3(9.5, Y_T1 + 0.04, -53.6), 2.4)
-	_emit_waterfall_ribbon(st, Vector3(-11.2, Y_THRONE + 7.2, -71.0), Vector3(-10.5, Y_THRONE + 0.04, -68.2), 2.0)
-	_emit_waterfall_ribbon(st, Vector3(11.2, Y_THRONE + 7.2, -71.0), Vector3(10.5, Y_THRONE + 0.04, -68.2), 2.0)
+	_emit_waterfall_ribbon(st, Vector3(-9.5, Y_THRONE + 0.06, -56.4 + R4_Z_SHIFT), Vector3(-9.5, Y_T1 + 0.04, -53.6 + R4_Z_SHIFT), 2.4)
+	_emit_waterfall_ribbon(st, Vector3(9.5, Y_THRONE + 0.06, -56.4 + R4_Z_SHIFT), Vector3(9.5, Y_T1 + 0.04, -53.6 + R4_Z_SHIFT), 2.4)
+	_emit_waterfall_ribbon(st, Vector3(-11.2, Y_THRONE + 7.2, -71.0 + R4_Z_SHIFT), Vector3(-10.5, Y_THRONE + 0.04, -68.2 + R4_Z_SHIFT), 2.0)
+	_emit_waterfall_ribbon(st, Vector3(11.2, Y_THRONE + 7.2, -71.0 + R4_Z_SHIFT), Vector3(10.5, Y_THRONE + 0.04, -68.2 + R4_Z_SHIFT), 2.0)
 
 	st.generate_normals()
 	var mesh := st.commit()

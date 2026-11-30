@@ -11,12 +11,10 @@
 script = ExtResource("1_gbksy")
 skill = ExtResource("4_dash")
 anim = "dash"
-min_range = 0.0
 max_range = 13.0
 weight = 1.4
 windup = 0.0
 recover = 0.8
-min_phase = 0
 metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
 
 [sub_resource type="Resource" id="Resource_atk_spit"]
@@ -28,24 +26,20 @@ max_range = 16.0
 weight = 1.5
 windup = 0.0
 recover = 0.7
-min_phase = 0
 metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
 
 [sub_resource type="Resource" id="Resource_atk_summon"]
 script = ExtResource("1_gbksy")
 skill = ExtResource("6_summon")
 anim = "summon"
-min_range = 0.0
 max_range = 22.0
 weight = 1.1
 windup = 0.0
 recover = 0.9
-min_phase = 0
 metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
 
 [sub_resource type="Resource" id="Resource_eyp4u"]
 script = ExtResource("2_cwll4")
-below_health_ratio = 0.5
 move_speed_multiplier = 1.25
 metadata/_custom_type_script = "uid://chvgrbydp4o5k"
 
