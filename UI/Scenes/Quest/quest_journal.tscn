@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://2ok5emn8pnt1"]
 
-[ext_resource type="Theme" uid="uid://cn2xph4q8xklx" path="res://ui/theme/TWF_Theme.tres" id="1_s3w4c"]
-[ext_resource type="Script" uid="uid://bhfcs1hwtn2uh" path="res://ui/scripts/quest_journal.gd" id="2_8e7lr"]
-[ext_resource type="Texture2D" uid="uid://bkmy5xdcmrsxo" path="res://assets/ui/02_Quest/01_KhungSo/Quest_Book_Background.png" id="3_mvghk"]
-[ext_resource type="Texture2D" uid="uid://bd06ggcudmt63" path="res://assets/ui/02_Quest/01_KhungSo/Quest_TabBar.png" id="4_lftvr"]
-[ext_resource type="Texture2D" uid="uid://mcq1bnalyybl" path="res://assets/ui/02_Quest/01_KhungSo/Quest_Keycap_Small.png" id="5_sa2h0"]
-[ext_resource type="Texture2D" uid="uid://bnge2ay3qm06l" path="res://assets/ui/02_Quest/02_DanhSach/Quest_Filter_Track.png" id="6_cp1qp"]
-[ext_resource type="Texture2D" uid="uid://y4y0n0tiogtp" path="res://assets/ui/02_Quest/03_ChiTiet/Quest_Detail_Panel.png" id="7_7u2er"]
-[ext_resource type="Texture2D" uid="uid://hoibcvb4vmek" path="res://assets/ui/03_Icons/PNG_72px/Icon_NPC.png" id="8_k3ov6"]
-[ext_resource type="Texture2D" uid="uid://bbibfytsre65" path="res://assets/ui/03_Icons/PNG_72px/Icon_DanhDau.png" id="9_gh33j"]
+[ext_resource type="Theme" uid="uid://cn2xph4q8xklx" path="res://ui/theme/TWF_Theme.tres" id="1_at3fb"]
+[ext_resource type="Script" uid="uid://bhfcs1hwtn2uh" path="res://ui/scripts/quest_journal.gd" id="2_fdur2"]
+[ext_resource type="Texture2D" uid="uid://bkmy5xdcmrsxo" path="res://assets/ui/02_Quest/01_KhungSo/Quest_Book_Background.png" id="3_gh1w7"]
+[ext_resource type="Texture2D" uid="uid://bd06ggcudmt63" path="res://assets/ui/02_Quest/01_KhungSo/Quest_TabBar.png" id="4_jpthq"]
+[ext_resource type="Texture2D" uid="uid://mcq1bnalyybl" path="res://assets/ui/02_Quest/01_KhungSo/Quest_Keycap_Small.png" id="5_owjoi"]
+[ext_resource type="Texture2D" uid="uid://bnge2ay3qm06l" path="res://assets/ui/02_Quest/02_DanhSach/Quest_Filter_Track.png" id="6_70wnd"]
+[ext_resource type="Texture2D" uid="uid://y4y0n0tiogtp" path="res://assets/ui/02_Quest/03_ChiTiet/Quest_Detail_Panel.png" id="7_dev23"]
+[ext_resource type="Texture2D" uid="uid://hoibcvb4vmek" path="res://assets/ui/03_Icons/PNG_72px/Icon_NPC.png" id="8_hldyx"]
+[ext_resource type="Texture2D" uid="uid://bbibfytsre65" path="res://assets/ui/03_Icons/PNG_72px/Icon_DanhDau.png" id="9_kxy05"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_kfdrn"]
 
@@ -19,34 +19,34 @@ content_margin_left = 29.0
 content_margin_top = 21.5
 content_margin_right = 29.0
 content_margin_bottom = 21.5
-texture = ExtResource("7_7u2er")
+texture = ExtResource("7_dev23")
 texture_margin_left = 14.5
 texture_margin_top = 14.5
 texture_margin_right = 14.5
 texture_margin_bottom = 14.5
 
 [node name="QuestJournal" type="Control" unique_id=1606478344]
+texture_filter = 4
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1635.5557
 offset_bottom = 920.00006
 scale = Vector2(0.29347825, 0.29347825)
-texture_filter = 4
-theme = ExtResource("1_s3w4c")
-script = ExtResource("2_8e7lr")
+theme = ExtResource("1_at3fb")
+script = ExtResource("2_fdur2")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1769347025]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-texture = ExtResource("3_mvghk")
+texture = ExtResource("3_gh1w7")
 expand_mode = 1
 
 [node name="TabBar" type="TextureRect" parent="." unique_id=1278916375]
 layout_mode = 0
 anchor_right = 1.0
 offset_bottom = 56.0
-texture = ExtResource("4_lftvr")
+texture = ExtResource("4_jpthq")
 expand_mode = 1
 
 [node name="Tabs" type="HBoxContainer" parent="TabBar" unique_id=244863573]
@@ -63,7 +63,7 @@ custom_minimum_size = Vector2(25, 30)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
-texture = ExtResource("5_sa2h0")
+texture = ExtResource("5_owjoi")
 
 [node name="Label" type="Label" parent="TabBar/Tabs/KeyQ" unique_id=164360521]
 layout_mode = 0
@@ -135,7 +135,7 @@ custom_minimum_size = Vector2(25, 30)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
-texture = ExtResource("5_sa2h0")
+texture = ExtResource("5_owjoi")
 
 [node name="Label" type="Label" parent="TabBar/Tabs/KeyE" unique_id=1831386917]
 layout_mode = 0
@@ -175,7 +175,7 @@ layout_mode = 0
 offset_right = 351.0
 offset_bottom = 40.0
 mouse_filter = 2
-texture = ExtResource("6_cp1qp")
+texture = ExtResource("6_70wnd")
 
 [node name="Buttons" type="HBoxContainer" parent="Left/Filter" unique_id=258208367]
 layout_mode = 0
@@ -290,7 +290,7 @@ custom_minimum_size = Vector2(12.5, 12.5)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
-texture = ExtResource("8_k3ov6")
+texture = ExtResource("8_hldyx")
 expand_mode = 1
 stretch_mode = 5
 
@@ -310,7 +310,7 @@ custom_minimum_size = Vector2(12.5, 12.5)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
-texture = ExtResource("9_gh33j")
+texture = ExtResource("9_kxy05")
 expand_mode = 1
 stretch_mode = 5
 
@@ -374,7 +374,7 @@ theme_type_variation = &"PrimaryButton"
 theme_override_colors/icon_normal_color = Color(0.92156863, 0.7607843, 0.47843137, 1)
 theme_override_colors/icon_hover_color = Color(0.9607843, 0.8627451, 0.6509804, 1)
 text = "Đánh dấu trên bản đồ"
-icon = ExtResource("9_gh33j")
+icon = ExtResource("9_kxy05")
 
 [node name="Docs" type="Button" parent="Detail/Box/Buttons" unique_id=1662474307]
 custom_minimum_size = Vector2(198, 44)

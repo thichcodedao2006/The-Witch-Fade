@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bxogm0hnaofn7"
-path="res://.godot/imported/so_sanh_cach_cam_truong.png-222841b7c45cfc32293cfa67e86a132c.ctex"
+path="res://.godot/imported/so_sanh_cach_cam_truong.png-c01a5487802c051c58e4a4aec04aebe9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Claude outputs/so_sanh_cach_cam_truong.png"
-dest_files=["res://.godot/imported/so_sanh_cach_cam_truong.png-222841b7c45cfc32293cfa67e86a132c.ctex"]
+source_file="res://claude_outputs/so_sanh_cach_cam_truong.png"
+dest_files=["res://.godot/imported/so_sanh_cach_cam_truong.png-c01a5487802c051c58e4a4aec04aebe9.ctex"]
 
 [params]
 

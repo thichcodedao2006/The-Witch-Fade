@@ -43,6 +43,9 @@ billboard = 1
 shaded = true
 alpha_cut = 1
 texture_filter = 0
+hframes = 8
+vframes = 96
+frame = 384
 
 [node name="PromptPoint" type="Marker3D" parent="." unique_id=1157142945]
 

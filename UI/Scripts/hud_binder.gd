@@ -79,8 +79,8 @@ func _on_damage_dealt(target: Node, result: DamageResult) -> void:
 		ElementChart.Relation.COUNTERED: kind = "bi_tru"
 	hud.spawn_damage(node.global_position + Vector3.UP, int(roundi(result.amount)), kind)
 
-func _on_prompt_shown(anchor: Node3D, text: String) -> void:
-	hud.prompt.show_for(anchor, text, "")
+func _on_prompt_shown(anchor: Node3D, text: String, name_text: String) -> void:
+	hud.prompt.show_for(anchor, text, name_text)
 
 func _on_prompt_hidden() -> void:
 	hud.prompt.hide()

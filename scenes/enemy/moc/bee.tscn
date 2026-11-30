@@ -29,9 +29,14 @@ height = 2.3050537
 script = ExtResource("2_xla2x")
 hover_height = 0.2
 height_follow = 6.0
-ground_probe = 6.0
-ground_mask = 1
+max_vertical_speed = 8.0
+level_height = 2.0
+max_climb_levels = 1
+climb_hold = 0.6
+climb_on_patrol = false
+match_target_height_range = 6.0
 acceleration = 14.0
+stuck_time_limit = 0.8
 separation_radius = 1.2
 separation_strength = 0.8
 data = ExtResource("3_bchhe")
@@ -58,6 +63,14 @@ libraries/ = ExtResource("4_xla2x")
 [node name="CollisionShape3D" parent="." index="2" unique_id=341062815]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09047687, 1.164988, 0)
 shape = SubResource("CapsuleShape3D_ojqbs")
+
+[node name="FrontRayCast3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590) index="0" unique_id=981152585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.2)
+target_position = Vector3(0, 0, 1.6)
+
+[node name="DownRayCast3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590) index="1" unique_id=659594651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+target_position = Vector3(0, -6, 0)
 
 [node name="CollisionShape3D" parent="Direction/DetectPlayerArea3D" parent_id_path=PackedInt32Array(791235397) index="0" unique_id=1809624183]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1797969, 0)

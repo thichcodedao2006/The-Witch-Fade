@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cygwd84et47t0" path="res://ui/scenes/hud/Quest_Tracker.tscn" id="6_c47mu"]
 [ext_resource type="PackedScene" uid="uid://b6gc8ka0kb7sg" path="res://ui/scenes/hud/Area_Banner.tscn" id="7_348h4"]
 [ext_resource type="PackedScene" uid="uid://bhva67axwum2w" path="res://ui/scenes/hud/QuestBanner.tscn" id="8_a0bi2"]
-[ext_resource type="PackedScene" path="res://UI/Scenes/HUD/Boss_Bar.tscn" id="9_xiqk4"]
+[ext_resource type="PackedScene" path="res://ui/scenes/hud/Boss_Bar.tscn" id="9_pf6pt"]
 [ext_resource type="PackedScene" uid="uid://48o5ux8rosuq" path="res://ui/scenes/hud/Skill_Bar.tscn" id="10_tjx0j"]
 [ext_resource type="PackedScene" uid="uid://c1x4piy7lfeb3" path="res://ui/scenes/hud/Pact_Gold.tscn" id="12_i4me4"]
 [ext_resource type="Script" uid="uid://d4mn7qt5si4h1" path="res://ui/scripts/toast_stack.gd" id="13_hpflq"]
@@ -110,17 +110,8 @@ offset_bottom = 276.81482
 grow_horizontal = 2
 scale = Vector2(1.2587264, 1.2330303)
 
-[node name="BossBar" parent="Root" unique_id=233694083 instance=ExtResource("9_xiqk4")]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -408.88885
-offset_top = 190.81482
-offset_right = 106.111145
-offset_bottom = 261.81482
-grow_horizontal = 2
-scale = Vector2(1.4707446, 1.4707446)
+[node name="BossBar" parent="Root" unique_id=233694083 instance=ExtResource("9_pf6pt")]
+layout_mode = 0
 
 [node name="SkillBar" parent="Root" unique_id=1695736338 instance=ExtResource("10_tjx0j")]
 layout_mode = 1

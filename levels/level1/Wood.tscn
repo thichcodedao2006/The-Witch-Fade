@@ -33,6 +33,10 @@
 [ext_resource type="PackedScene" uid="uid://dd024h3grqe1v" path="res://scenes/npc/moc/trade_chief.tscn" id="32_8cxpy"]
 [ext_resource type="PackedScene" uid="uid://1yj8j227mfgt" path="res://scenes/npc/moc/trade_side_kick_01.tscn" id="33_1fwc4"]
 [ext_resource type="PackedScene" uid="uid://bixbskogyg8be" path="res://scenes/npc/moc/trade_side_kick_02.tscn" id="34_03cev"]
+[ext_resource type="PackedScene" uid="uid://npys2uaes0eg" path="res://scenes/npc/moc/female_npc.tscn" id="35_is43d"]
+[ext_resource type="PackedScene" uid="uid://ffl17a8g8vfy" path="res://scenes/npc/moc/female_npc_2.tscn" id="36_qgl7e"]
+[ext_resource type="PackedScene" uid="uid://bcp1i1utcb8d6" path="res://scenes/npc/moc/male_npc.tscn" id="37_3m0ay"]
+[ext_resource type="PackedScene" uid="uid://ddg81w66egdsj" path="res://scenes/npc/moc/male_npc_2.tscn" id="38_ftk7w"]
 [ext_resource type="Script" uid="uid://ddxuimpi4ncv1" path="res://scripts/cutscene/steps/wait_dialog_step.gd" id="41_fv1l6"]
 [ext_resource type="Script" uid="uid://dkfv85ry7au16" path="res://scripts/cutscene/steps/npc_leave_step.gd" id="42_is43d"]
 [ext_resource type="Script" uid="uid://cjhtswoirq1y1" path="res://scenes/effects/cloud_shadow_overlay.gd" id="cloud_shadow_overlay_script"]
@@ -51,7 +55,7 @@ shader_parameter/curve = 1.5
 shader_parameter/blur_radius = 2.0
 shader_parameter/game_resolution = Vector2(480, 270)
 shader_parameter/pixel_snap = true
-shader_parameter/haze_color = Color(0.78, 0.86, 0.95, 1)
+shader_parameter/haze_color = Color(0.740041, 0.8712219, 0.95520395, 1)
 shader_parameter/haze_amount = 0.25
 shader_parameter/desaturate = 0.2
 shader_parameter/debug_mask = false
@@ -64,7 +68,7 @@ script = ExtResource("4_xghvy")
 fov = 50.0
 metadata/_custom_type_script = "uid://b8hhnqsugykly"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_7pc5l"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_is43d"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_ofqvb")
@@ -128,7 +132,7 @@ shader_parameter/wind_direction = Vector2(1, 0.35)
 shader_parameter/box_half_extents = Vector3(80, 40, 80)
 shader_parameter/edge_fade = 12.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_8cxpy"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qgl7e"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -157,7 +161,7 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_leaf_life"]
 gradient = SubResource("Gradient_leaf_life")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1fwc4"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3m0ay"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -175,7 +179,7 @@ scale_max = 1.25
 color_ramp = SubResource("GradientTexture1D_leaf_life")
 anim_offset_max = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_03cev"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ftk7w"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -197,7 +201,7 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fv1l6"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_drlgr"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -215,7 +219,7 @@ scale_max = 1.25
 color_ramp = SubResource("GradientTexture1D_leaf_life")
 anim_offset_max = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_is43d"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ah5yy"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -237,7 +241,7 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qgl7e"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_oxso8"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -299,7 +303,7 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 341.54074, 5.732938, 28.678566)
 
 [node name="Sprite3D" parent="Player" index="0" unique_id=604982565]
-material_override = SubResource("ShaderMaterial_7pc5l")
+material_override = SubResource("ShaderMaterial_is43d")
 
 [node name="Companion" parent="." unique_id=667874076 instance=ExtResource("4_6252v")]
 collision_layer = 1
@@ -476,22 +480,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 346, 3, 197)
 
 [node name="FallingLeaves" parent="Leaves" unique_id=224373069 instance=ExtResource("17_84jg4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 240.13065, 14.790894, 48.789673)
-material_override = SubResource("ShaderMaterial_8cxpy")
+material_override = SubResource("ShaderMaterial_qgl7e")
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_1fwc4")
+process_material = SubResource("ParticleProcessMaterial_3m0ay")
 
 [node name="FallingLeaves3" parent="Leaves" unique_id=1538924119 instance=ExtResource("17_84jg4")]
 transform = Transform3D(4.5, 0, 0, 0, 1.5, 0, 0, 0, 3, 96.16794, 33.184937, 52.37142)
-material_override = SubResource("ShaderMaterial_03cev")
+material_override = SubResource("ShaderMaterial_ftk7w")
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_fv1l6")
+process_material = SubResource("ParticleProcessMaterial_drlgr")
 
 [node name="FallingLeaves2" parent="Leaves" unique_id=311733118 instance=ExtResource("17_84jg4")]
 transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 353.9499, 14.791, 98.17208)
-material_override = SubResource("ShaderMaterial_is43d")
+material_override = SubResource("ShaderMaterial_ah5yy")
 lifetime = 20.0
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_qgl7e")
+process_material = SubResource("ParticleProcessMaterial_oxso8")
 
 [node name="HUD" parent="." unique_id=238904527 instance=ExtResource("13_f8gpv")]
 
@@ -534,7 +538,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 103.5325, 7.800193, -2.545486
 [node name="NPCs" type="Node3D" parent="." unique_id=1763810701]
 
 [node name="VillageChief" parent="NPCs" unique_id=1694575655 instance=ExtResource("30_ejn1j")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 363.1924, 1.6057158, 105.03154)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 363.1924, 1.1917512, 105.03154)
 
 [node name="TradeChief" parent="NPCs" unique_id=858075054 instance=ExtResource("32_8cxpy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 321.96725, 1.3964481, 51.074352)
@@ -553,6 +557,30 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 323.69223, 1.1137381, 49.3588
 despawn_flag = "moc.caravan.left"
 scared_until_flag = "moc.ambush.cleared"
 anim_scared = "cower"
+
+[node name="FemaleNPC" parent="NPCs" unique_id=1912024162 instance=ExtResource("35_is43d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 376.14264, 1.3433547, 94.56459)
+
+[node name="FemaleNPC4" parent="NPCs" unique_id=1604953354 instance=ExtResource("35_is43d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 376.14264, 1.3433547, 123.27649)
+
+[node name="FemaleNPC2" parent="NPCs" unique_id=76867586 instance=ExtResource("36_qgl7e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 363.02472, 1.3433547, 98.308716)
+
+[node name="FemaleNPC3" parent="NPCs" unique_id=858456768 instance=ExtResource("36_qgl7e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 384.35092, 1.3433547, 115.76141)
+
+[node name="MaleNPC" parent="NPCs" unique_id=15383923 instance=ExtResource("37_3m0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 348.4379, 1.3433547, 108.155396)
+
+[node name="MaleNPC2" parent="NPCs" unique_id=1400204302 instance=ExtResource("38_ftk7w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 344.0741, 1.3433547, 95.29549)
+
+[node name="MaleNPC3" parent="NPCs" unique_id=877419775 instance=ExtResource("38_ftk7w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 344.0741, 1.3433547, 128.49185)
+
+[node name="MaleNPC4" parent="NPCs" unique_id=1114232385 instance=ExtResource("38_ftk7w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 344.0741, 1.3433547, 114.09392)
 
 [node name="MQ_MOC_01" type="Node3D" parent="." unique_id=1325717195]
 
@@ -683,7 +711,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5000305, 0, 4.3780556)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0880432, 0, 4.3780556)
 
 [node name="ExitPoint" type="Marker3D" parent="SQ_MOC_01" unique_id=1680751014]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 336.14966, 2.1652923, 72.09731)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 336.14966, 2.1652923, 59.676453)
 
 [node name="QuestZone" type="Area3D" parent="SQ_MOC_01" unique_id=511843021]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 322.1837, 0.7980442, 49.33881)

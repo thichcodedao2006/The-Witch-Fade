@@ -74,8 +74,8 @@ hud.show_quest_banner("new", "Lá thư không người nhận", "Nhận từ: Ng
 hud.whisper("Thêm một linh hồn nữa thôi…")
 
 hud.tracker.set_quest("Nhiệm vụ chính", "Dấu vết của Tòa dị giáo", [
-    {"text": "Tìm trang nhật ký bị đốt", "progress": "2 / 3"},
-    {"text": "Gặp người gác đền", "done": true, "pre": true}])
+	{"text": "Tìm trang nhật ký bị đốt", "progress": "2 / 3"},
+	{"text": "Gặp người gác đền", "done": true, "pre": true}])
 
 hud.prompt.show_for(npc_node3d, "Nói chuyện", "Bà lão bán thuốc")   # bám theo NPC 3D
 hud.prompt.hide()

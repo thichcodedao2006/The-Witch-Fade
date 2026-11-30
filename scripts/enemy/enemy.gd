@@ -16,6 +16,11 @@ extends BaseCharacter
 ##   ├── HitFlash               chớp trắng khi trúng đòn
 ##   └── States                 Idle, Patrol, Chase, Attack, Hurt, Return_Home, Dead
 
+## Bị báo động / bị bắn từ xa: bỏ qua lose_range cho tới khi vào tầm hoặc hết giờ.
+const PURSUE_GRACE := 6.0
+var _pursue_until := 0.0
+var _leash_bonus := 0.0
+
 signal phase_changed(phase: int)
 ## Vừa có mục tiêu do TỰ phát hiện hoặc bị đánh. EnemyGroup nghe để báo động cả đàn.
 signal alerted(new_target: Node3D)
@@ -198,6 +203,7 @@ func _on_hit_received(result: DamageResult, _dealt: float) -> void:
 	if attacker and attacker.is_in_group(Constants.Groups.PLAYER):
 		var is_new := not is_targeting_player()
 		target = attacker
+		_begin_pursuit(attacker)
 		is_hostile = true                       # quái trung tính nổi giận
 		if is_new:
 			alerted.emit(attacker)
@@ -208,6 +214,22 @@ func is_stagger_immune() -> bool:
 	return data != null and (data.stagger_immune or data.is_boss)
 
 # =================== Mục tiêu và vị trí ===================
+
+## Bắt đầu lao tới mục tiêu ở xa: nới leash đủ để tới được chỗ mục tiêu.
+func _begin_pursuit(t: Node3D) -> void:
+	_pursue_until = Time.get_ticks_msec() / 1000.0 + PURSUE_GRACE
+	var d := t.global_position - home_position
+	d.y = 0.0
+	_leash_bonus = maxf(_leash_bonus, d.length())
+
+## Mục tiêu đã chạy khỏi lose_range chưa. Đang lao tới thì chưa tính, vào tầm một lần là hết ân hạn.
+func has_lost_target() -> bool:
+	if data == null:
+		return false
+	if distance_to_target() <= data.lose_range:
+		_pursue_until = 0.0
+		return false
+	return Time.get_ticks_msec() / 1000.0 > _pursue_until
 
 ## Có được nhắm người chơi không (cutscene đang bảo vệ người chơi thì không).
 func can_target_player() -> bool:
@@ -235,7 +257,7 @@ func distance_to_target() -> float:
 	return flat_distance(target.global_position) if has_valid_target() else INF
 
 func is_too_far_from_home() -> bool:
-	return data != null and flat_distance(home_position) > data.leash_range
+	return data != null and flat_distance(home_position) > data.leash_range + _leash_bonus
 
 func is_rooted() -> bool:
 	return status != null and status.is_rooted()
@@ -251,6 +273,7 @@ func alert(new_target: Node3D) -> void:
 		return
 	target = new_target
 	is_hostile = true
+	_begin_pursuit(new_target)
 
 ## Đang lơ lửng vì bị hất lên (state Hurt chờ chạm đất mới thoát). Quái bay ghi đè trả false.
 func is_airborne() -> bool:
@@ -260,6 +283,8 @@ func is_airborne() -> bool:
 func reset_at_home() -> void:
 	target = null
 	is_hostile = data.aggression == EnemyData.Aggression.AGGRESSIVE
+	_pursue_until = 0.0
+	_leash_bonus = 0.0
 
 func is_targeting_player() -> bool:
 	return has_valid_target() and target.is_in_group(Constants.Groups.PLAYER)

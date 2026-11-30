@@ -19,7 +19,7 @@ signal area_change_started(area_path: String)
 signal area_change_finished(area_path: String)
 
 # --- Interaction ---
-signal interact_prompt_shown(anchor: Node3D, text: String)
+signal interact_prompt_shown(anchor: Node3D, text: String, name_text: String)
 signal interact_prompt_hidden
 
 # --- Inventory ---
