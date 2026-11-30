@@ -16,6 +16,10 @@ signal dialog_ended(timeline: String)
 var current := ""
 
 func _ready() -> void:
+	# Nạp lại danh sách .dch / .dtl trong bộ nhớ (không ghi đè project.godot)
+	# để mọi nhân vật & timeline mới tạo hoạt động ngay lần chạy đầu tiên.
+	DialogicResourceUtil.update_directory("dch")
+	DialogicResourceUtil.update_directory("dtl")
 	Dialogic.timeline_ended.connect(_on_timeline_ended)
 	Dialogic.signal_event.connect(_on_signal_event)
 
