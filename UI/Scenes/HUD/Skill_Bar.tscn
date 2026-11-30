@@ -1,132 +1,72 @@
 [gd_scene format=3 uid="uid://48o5ux8rosuq"]
 
-[ext_resource type="Script" uid="uid://dw8xr77qmsw7g" path="res://ui/scripts/skill_bar.gd" id="1_r6vbh"]
-[ext_resource type="Texture2D" uid="uid://bjywstsai8rpm" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_SkillBar_Plate.png" id="2_n30x1"]
-[ext_resource type="Texture2D" uid="uid://cslljh2kkcljh" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Element_Moc.png" id="3_jsjjf"]
-[ext_resource type="PackedScene" uid="uid://dr6hastbtdpjt" path="res://ui/scenes/hud/SkillSlot.tscn" id="4_a5r5n"]
-[ext_resource type="Texture2D" uid="uid://js328hieub1u" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Slot_Basic.png" id="5_35v0l"]
-[ext_resource type="Texture2D" uid="uid://cc81d1yvgvp3f" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Icon_Skill_DanhThuong.png" id="6_3hpea"]
-[ext_resource type="Texture2D" uid="uid://c0cyi7daorwtl" path="res://assets/ui/03_Icons/PNG_72px/Icon_ChuotTrai.png" id="7_wxk0j"]
-[ext_resource type="Texture2D" uid="uid://b173mtp0hvbar" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Icon_Skill_BaiGai.png" id="8_wn75h"]
-[ext_resource type="Texture2D" uid="uid://rp5113hs4x5" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Icon_Skill_GiapVoCay.png" id="9_7676a"]
-[ext_resource type="PackedScene" uid="uid://cvqpsc75l06vd" path="res://ui/scenes/hud/Ult_Slot.tscn" id="10_c6u0v"]
+[ext_resource type="Script" path="res://UI/Scripts/skill_bar.gd" id="1_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SB_Plate.png" id="2_x"]
+[ext_resource type="PackedScene" path="res://UI/Scenes/HUD/Element_Orb.tscn" id="3_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SB_Key_LMB.png" id="4_x"]
+[ext_resource type="PackedScene" path="res://UI/Scenes/HUD/SkillSlot.tscn" id="5_x"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pp1pn"]
-content_margin_left = 18.0
-content_margin_top = 18.0
-content_margin_right = 18.0
-content_margin_bottom = 11.0
-texture = ExtResource("2_n30x1")
-texture_margin_left = 14.5
-texture_margin_top = 14.5
-texture_margin_right = 14.5
-texture_margin_bottom = 14.5
-
-[node name="SkillBar" type="Control" unique_id=1695736338]
+[node name="SkillBar" type="Control"]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 480.0
-offset_bottom = 111.5
+offset_right = 710.0
+offset_bottom = 182.0
 mouse_filter = 2
-script = ExtResource("1_r6vbh")
+script = ExtResource("1_x")
 
-[node name="Plate" type="PanelContainer" parent="." unique_id=1248613928]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(1.0080233, 1.0400002)
+[node name="Plate" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 9.0
+offset_right = 708.0
+offset_bottom = 159.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_pp1pn")
+texture = ExtResource("2_x")
 
-[node name="Row" type="HBoxContainer" parent="Plate" unique_id=292658879]
-layout_mode = 2
+[node name="Orb" parent="." instance=ExtResource("3_x")]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 0.0
+offset_right = 178.0
+offset_bottom = 172.0
+
+[node name="KeyLMB" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 122.0
+offset_right = 60.0
+offset_bottom = 182.0
 mouse_filter = 2
-theme_override_constants/separation = 9
-alignment = 1
+texture = ExtResource("4_x")
 
-[node name="Element" type="VBoxContainer" parent="Plate/Row" unique_id=1009513259]
-layout_mode = 2
-size_flags_vertical = 4
-offset_transform_enabled = true
-mouse_filter = 2
-theme_override_constants/separation = 1
+[node name="Slot1" parent="." instance=ExtResource("5_x")]
+layout_mode = 0
+offset_left = 182.0
+offset_top = 21.0
+offset_right = 306.0
+offset_bottom = 145.0
+key_text = "1"
 
-[node name="Icon" type="TextureRect" parent="Plate/Row/Element" unique_id=149211085]
-custom_minimum_size = Vector2(34, 34)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("3_jsjjf")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="Plate/Row/Element" unique_id=1178995009]
-layout_mode = 2
-theme_type_variation = &"ValueLabel"
-theme_override_colors/font_color = Color(0.5568628, 0.7921569, 0.23529412, 1)
-theme_override_font_sizes/font_size = 13
-text = "Mộc"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Pad" type="Control" parent="Plate/Row/Element" unique_id=1097677033]
-custom_minimum_size = Vector2(0, 8.5)
-layout_mode = 2
-
-[node name="Basic" parent="Plate/Row" unique_id=381780943 instance=ExtResource("4_a5r5n")]
-layout_mode = 2
-size_flags_vertical = 4
-frame_ready = ExtResource("5_35v0l")
-icon_ready = ExtResource("6_3hpea")
-key_text = ""
-key_icon = ExtResource("7_wxk0j")
-
-[node name="Sep1" type="ColorRect" parent="Plate/Row" unique_id=2099019433]
-custom_minimum_size = Vector2(1, 45)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-color = Color(0.29411766, 0.2, 0.14117648, 0)
-
-[node name="Skill1" parent="Plate/Row" unique_id=1325213371 instance=ExtResource("4_a5r5n")]
-layout_mode = 2
-size_flags_vertical = 8
-cost_text = "15"
-
-[node name="Skill2" parent="Plate/Row" unique_id=2018213803 instance=ExtResource("4_a5r5n")]
-layout_mode = 2
-size_flags_vertical = 8
-icon_ready = ExtResource("8_wn75h")
+[node name="Slot2" parent="." instance=ExtResource("5_x")]
+layout_mode = 0
+offset_left = 310.0
+offset_top = 21.0
+offset_right = 434.0
+offset_bottom = 145.0
 key_text = "2"
-cost_text = "20"
 
-[node name="Skill3" parent="Plate/Row" unique_id=531749508 instance=ExtResource("4_a5r5n")]
-layout_mode = 2
-size_flags_vertical = 8
-icon_ready = ExtResource("9_7676a")
+[node name="Slot3" parent="." instance=ExtResource("5_x")]
+layout_mode = 0
+offset_left = 438.0
+offset_top = 21.0
+offset_right = 562.0
+offset_bottom = 145.0
 key_text = "3"
-cost_text = "25"
 
-[node name="Sep2" type="ColorRect" parent="Plate/Row" unique_id=690925466]
-custom_minimum_size = Vector2(1, 45)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-color = Color(0.29411766, 0.2, 0.14117648, 0)
-
-[node name="Ult" parent="Plate/Row" unique_id=78419204 instance=ExtResource("10_c6u0v")]
-layout_mode = 2
-size_flags_vertical = 8
-start_charge = 0.0
-
-[node name="Dash" type="VBoxContainer" parent="Plate/Row" unique_id=245772552]
-layout_mode = 2
-size_flags_vertical = 8
-mouse_filter = 2
-theme_override_constants/separation = 2
-
-[node name="Pad" type="Control" parent="Plate/Row/Dash" unique_id=1809806269]
-custom_minimum_size = Vector2(0, 12)
-layout_mode = 2
+[node name="Slot4" parent="." instance=ExtResource("5_x")]
+layout_mode = 0
+offset_left = 566.0
+offset_top = 21.0
+offset_right = 690.0
+offset_bottom = 145.0
+key_text = "4"

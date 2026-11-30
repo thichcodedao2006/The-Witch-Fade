@@ -1,4 +1,4 @@
-## Một thông báo vật phẩm (góc phải dưới). kind: "normal" | "pact" | "green"
+## Một thông báo vật phẩm (góc phải dưới). kind: "normal" | "pact" (viền máu) | "green"
 extends PanelContainer
 class_name TWFToast
 
@@ -14,9 +14,11 @@ func setup(icon_tex: Texture2D, text: String, sub_text := "", kind := "normal") 
 	title.text = text
 	sub.text = sub_text
 	sub.visible = sub_text != ""
-	if kind == "pact":
+	if kind == "pact" and style_pact:
 		add_theme_stylebox_override("panel", style_pact)
-		title.add_theme_color_override("font_color", Color("#F0A6BF"))
+		title.add_theme_color_override("font_color", Color("#E89A86"))
+	elif kind == "green":
+		title.add_theme_color_override("font_color", Color("#A9C98A"))
 	modulate.a = 0.0
 	var tw := create_tween()
 	tw.tween_property(self, "modulate:a", 1.0, 0.2)

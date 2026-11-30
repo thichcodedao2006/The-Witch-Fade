@@ -1,80 +1,103 @@
 [gd_scene format=3 uid="uid://3rj3mgfkrlfv"]
 
-[ext_resource type="Script" uid="uid://bxkuy7b6cd1se" path="res://ui/scripts/tracker_row.gd" id="1_xmuf3"]
-[ext_resource type="Texture2D" uid="uid://51qr3u3che6" path="res://assets/ui/02_Quest/05_TheoDoiHUD/Quest_Tracker_Highlight.png" id="2_pfiqd"]
-[ext_resource type="Texture2D" uid="uid://im5d1e8h1iqi" path="res://assets/ui/02_Quest/05_TheoDoiHUD/Quest_Tracker_Bullet.png" id="3_0rwmf"]
-[ext_resource type="Texture2D" uid="uid://cd1w5qcrx12ar" path="res://assets/ui/02_Quest/03_ChiTiet/Quest_Tag_DaGhiNhanTruoc.png" id="4_8buii"]
+[ext_resource type="Script" path="res://UI/Scripts/tracker_row.gd" id="1_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/04_TheoDoiNhiemVu/QT_Row_Highlight.png" id="2_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/04_TheoDoiNhiemVu/QT_Bullet.png" id="3_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/04_TheoDoiNhiemVu/QT_Check.png" id="4_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/04_TheoDoiNhiemVu/QT_Tag_Pre.png" id="5_x"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d6ywd"]
-content_margin_left = 7.0
-content_margin_top = 1.0
-content_margin_right = 7.0
-content_margin_bottom = 1.0
-texture = ExtResource("4_8buii")
-texture_margin_left = 8.5
-texture_margin_top = 8.5
-texture_margin_right = 8.5
-texture_margin_bottom = 8.5
-
-[node name="TrackerRow" type="Control" unique_id=1711314847]
-custom_minimum_size = Vector2(241, 21.5)
+[node name="TrackerRow" type="Control"]
 layout_mode = 3
 anchors_preset = 0
+offset_right = 426.0
+offset_bottom = 46.0
 mouse_filter = 2
-script = ExtResource("1_xmuf3")
+script = ExtResource("1_x")
+custom_minimum_size = Vector2(426.0, 46.0)
 
-[node name="Highlight" type="NinePatchRect" parent="." unique_id=1337971090]
-visible = false
+[node name="Highlight" type="TextureRect" parent="."]
 layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -3.5
-offset_right = 3.5
-texture = ExtResource("2_pfiqd")
-patch_margin_left = 5
-patch_margin_top = 5
-patch_margin_right = 5
-patch_margin_bottom = 5
-
-[node name="Row" type="HBoxContainer" parent="." unique_id=99225732]
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-theme_override_constants/separation = 6
-
-[node name="Bullet" type="TextureRect" parent="Row" unique_id=687868623]
-custom_minimum_size = Vector2(12, 12)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-texture = ExtResource("3_0rwmf")
+offset_left = 0.0
+offset_top = 3.0
+offset_right = 424.0
+offset_bottom = 43.0
 expand_mode = 1
-stretch_mode = 5
+stretch_mode = 0
+mouse_filter = 2
+texture = ExtResource("2_x")
+visible = false
 
-[node name="Text" type="Label" parent="Row" unique_id=1189509893]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 16
+[node name="Bullet" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 14.0
+offset_right = 31.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("3_x")
+
+[node name="Check" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 12.0
+offset_right = 34.0
+offset_bottom = 34.0
+mouse_filter = 2
+texture = ExtResource("4_x")
+visible = false
+
+[node name="Text" type="Label" parent="."]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 0.0
+offset_right = 324.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_type_variation = &"TrackerText"
 text = "Mục tiêu"
 vertical_alignment = 1
+text_overrun_behavior = 3
 
-[node name="Tag" type="PanelContainer" parent="Row" unique_id=862409376]
+[node name="Strike" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 24.0
+offset_right = 52.0
+offset_bottom = 26.0
+mouse_filter = 2
+color = Color(0.4157, 0.3373, 0.2588, 1.0000)
 visible = false
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_styles/panel = SubResource("StyleBoxTexture_d6ywd")
 
-[node name="Label" type="Label" parent="Row/Tag" unique_id=283752112]
-layout_mode = 2
-theme_type_variation = &"ValueLabel"
-theme_override_colors/font_color = Color(0.6627451, 0.83137256, 0.41568628, 1)
-theme_override_constants/outline_size = 0
-theme_override_font_sizes/font_size = 12
-text = "Đã ghi nhận trước"
+[node name="Progress" type="Label" parent="."]
+layout_mode = 0
+offset_left = 326.0
+offset_top = 0.0
+offset_right = 414.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_type_variation = &"TrackerTextBold"
+text = ""
+horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Progress" type="Label" parent="Row" unique_id=1123551771]
-layout_mode = 2
-theme_type_variation = &"ValueLabel"
+[node name="Tag" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 282.0
+offset_top = 10.0
+offset_right = 414.0
+offset_bottom = 36.0
+mouse_filter = 2
+texture = ExtResource("5_x")
+visible = false
+
+[node name="Label" type="Label" parent="Tag"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 132.0
+offset_bottom = 26.0
+mouse_filter = 2
+theme_type_variation = &"TagLabel"
+text = "Đã ghi nhận trước"
+horizontal_alignment = 1
 vertical_alignment = 1

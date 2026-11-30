@@ -1,108 +1,123 @@
 [gd_scene format=3 uid="uid://dr6hastbtdpjt"]
 
-[ext_resource type="Script" uid="uid://dn7kqt63a1572" path="res://ui/scripts/skill_slot.gd" id="1_vj5rr"]
-[ext_resource type="Texture2D" uid="uid://c6g0ctr5m4pgp" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Slot_Skill_Ready.png" id="2_5s2c0"]
-[ext_resource type="Texture2D" uid="uid://dd6y8puikeajy" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Slot_Skill_Active.png" id="3_1cxio"]
-[ext_resource type="Texture2D" uid="uid://dws6k7ic7lcfm" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Slot_Skill_NoMana.png" id="4_aqxff"]
-[ext_resource type="Texture2D" uid="uid://vp4olg0fuhjq" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Icon_Skill_RoiTroi.png" id="5_a48oq"]
-[ext_resource type="Texture2D" uid="uid://cloigvw7sue04" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Slot_Cooldown_Overlay.png" id="6_3q7x0"]
-[ext_resource type="Texture2D" uid="uid://ddcopak7od8hv" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_KeyBadge.png" id="7_un6l8"]
+[ext_resource type="Script" path="res://UI/Scripts/skill_slot.gd" id="1_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SS_Frame.png" id="2_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SS_Grime.png" id="3_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SS_NoMana.png" id="4_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SS_Cooldown.png" id="5_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SS_Active.png" id="6_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SS_KeyTab.png" id="7_x"]
 
-[node name="SkillSlot" type="Control" unique_id=381780943]
-custom_minimum_size = Vector2(56, 85)
+[node name="SkillSlot" type="Control"]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 56.0
-offset_bottom = 85.0
+offset_right = 124.0
+offset_bottom = 124.0
 mouse_filter = 2
-script = ExtResource("1_vj5rr")
-frame_ready = ExtResource("2_5s2c0")
-frame_active = ExtResource("3_1cxio")
-frame_nomana = ExtResource("4_aqxff")
-icon_ready = ExtResource("5_a48oq")
+script = ExtResource("1_x")
+custom_minimum_size = Vector2(124.0, 124.0)
 
-[node name="Frame" type="TextureRect" parent="." unique_id=119960492]
+[node name="Frame" type="TextureRect" parent="."]
 layout_mode = 0
-offset_right = 56.0
-offset_bottom = 56.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 124.0
+offset_bottom = 124.0
 mouse_filter = 2
-texture = ExtResource("2_5s2c0")
+texture = ExtResource("2_x")
 
-[node name="Icon" type="TextureRect" parent="." unique_id=1771961124]
-custom_minimum_size = Vector2(32.5, 32.5)
+[node name="Icon" type="TextureRect" parent="."]
 layout_mode = 0
-offset_left = 11.5
-offset_top = 11.5
-offset_right = 44.0
-offset_bottom = 44.0
+offset_left = 26.0
+offset_top = 30.0
+offset_right = 98.0
+offset_bottom = 102.0
 mouse_filter = 2
-texture = ExtResource("5_a48oq")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Cooldown" type="TextureProgressBar" parent="." unique_id=1266410474]
-visible = false
+[node name="Grime" type="TextureRect" parent="."]
 layout_mode = 0
-offset_left = 2.0
-offset_top = 2.0
-offset_right = 2.0
-offset_bottom = 2.0
+offset_left = 18.0
+offset_top = 22.0
+offset_right = 106.0
+offset_bottom = 110.0
 mouse_filter = 2
-fill_mode = 5
-texture_progress = ExtResource("6_3q7x0")
+texture = ExtResource("3_x")
 
-[node name="CooldownLabel" type="Label" parent="." unique_id=1032737551]
-visible = false
+[node name="NoMana" type="TextureRect" parent="."]
 layout_mode = 0
-offset_right = 56.0
-offset_bottom = 56.0
-theme_type_variation = &"ValueLabel"
-theme_override_font_sizes/font_size = 20
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 124.0
+offset_bottom = 124.0
+mouse_filter = 2
+texture = ExtResource("4_x")
+visible = false
+
+[node name="Cooldown" type="TextureProgressBar" parent="."]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 22.0
+offset_right = 106.0
+offset_bottom = 110.0
+mouse_filter = 2
+value = 0.0
+texture_progress = ExtResource("5_x")
+fill_mode = 4
+visible = false
+
+[node name="CooldownLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 22.0
+offset_right = 106.0
+offset_bottom = 110.0
+mouse_filter = 2
+theme_type_variation = &"CooldownLabel"
+text = ""
 horizontal_alignment = 1
 vertical_alignment = 1
+visible = false
 
-[node name="Key" type="TextureRect" parent="." unique_id=1996460740]
+[node name="Active" type="TextureRect" parent="."]
 layout_mode = 0
-offset_left = -5.5
-offset_top = -7.0
-offset_right = 14.5
-offset_bottom = 11.0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 132.0
+offset_bottom = 132.0
 mouse_filter = 2
-texture = ExtResource("7_un6l8")
+texture = ExtResource("6_x")
+visible = false
 
-[node name="Label" type="Label" parent="Key" unique_id=2030870607]
+[node name="Key" type="TextureRect" parent="."]
 layout_mode = 0
-offset_left = 0.5
-offset_top = -1.0
-offset_right = 20.5
-offset_bottom = 22.0
-theme_type_variation = &"ValueLabel"
-theme_override_font_sizes/font_size = 13
+offset_left = 90.0
+offset_top = -2.0
+offset_right = 128.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("7_x")
+
+[node name="Label" type="Label" parent="Key"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 34.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme_type_variation = &"KeyTabLabel"
 text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Icon" type="TextureRect" parent="Key" unique_id=1354365238]
-visible = false
-custom_minimum_size = Vector2(13, 13)
+[node name="Cost" type="Label" parent="."]
 layout_mode = 0
-offset_left = 3.5
-offset_top = 2.5
-offset_right = 16.5
-offset_bottom = 15.5
+offset_left = 18.0
+offset_top = 92.0
+offset_right = 78.0
+offset_bottom = 116.0
 mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Cost" type="Label" parent="." unique_id=802187998]
-layout_mode = 0
-offset_left = -11.0
-offset_top = 54.0
-offset_right = 45.0
-offset_bottom = 77.0
-scale = Vector2(1.4399993, 1.3999994)
-theme_type_variation = &"ValueLabel"
-theme_override_colors/font_color = Color(0.6627451, 0.78431374, 0.9490196, 1)
-theme_override_font_sizes/font_size = 12
-horizontal_alignment = 1
+theme_type_variation = &"CostLabel"
+text = ""
 vertical_alignment = 1

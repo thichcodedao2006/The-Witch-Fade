@@ -13,12 +13,15 @@ func show_for(t: Node3D, action_text: String, name_text: String, key_text := "E"
 	key.text = key_text
 	action.text = action_text
 	target_name.text = name_text
+	target_name.visible = name_text != ""
 	visible = true
 
 func _process(_d: float) -> void:
-	if not visible or target == null: return
+	if not visible or target == null or not is_instance_valid(target): return
 	var cam := get_viewport().get_camera_3d()
 	if cam == null: return
 	var p := target.global_position + world_offset
 	if cam.is_position_behind(p): return
-	position = cam.unproject_position(p) - Vector2(size.x * 0.5, size.y)
+	# unproject trả về pixel viewport; đổi sang toạ độ khung thiết kế của Root.
+	var local := TWFUI.screen_to_local(get_parent() as CanvasItem, cam.unproject_position(p))
+	position = local - Vector2(size.x * 0.5, size.y)

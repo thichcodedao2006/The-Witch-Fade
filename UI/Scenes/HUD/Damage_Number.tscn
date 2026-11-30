@@ -1,16 +1,23 @@
 [gd_scene format=3 uid="uid://bjne1fdq6o2pg"]
 
-[ext_resource type="FontFile" uid="uid://cuwopoqltxfg3" path="res://assets/ui/04_Fonts/AlegreyaSans-Bold.ttf" id="1_wgg02"]
-[ext_resource type="Script" uid="uid://dfvsqewsohubf" path="res://ui/scripts/damage_number.gd" id="2_gcqpf"]
+[ext_resource type="FontFile" path="res://assets/ui/04_Fonts/Texturina.ttf" id="1_x"]
+[ext_resource type="Script" path="res://UI/Scripts/damage_number.gd" id="4_x"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_mk713"]
-font = ExtResource("1_wgg02")
-font_size = 22
-font_color = Color(0.9490196, 0.9019608, 0.78431374, 1)
-outline_size = 5
-outline_color = Color(0.043137256, 0.03529412, 0.02745098, 1)
+[sub_resource type="FontVariation" id="FontVariation_2"]
+base_font = ExtResource("1_x")
+variation_opentype = {
+2003265652: 800
+}
 
-[node name="DamageNumber" type="Label" unique_id=190139087]
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = SubResource("FontVariation_2")
+font_size = 30
+font_color = Color(0.9490, 0.9020, 0.7843, 1.0000)
+outline_size = 7
+outline_color = Color(0.0431, 0.0353, 0.0275, 1.0000)
+
+[node name="DamageNumber" type="Label"]
 text = "−48"
-label_settings = SubResource("LabelSettings_mk713")
-script = ExtResource("2_gcqpf")
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+script = ExtResource("4_x")

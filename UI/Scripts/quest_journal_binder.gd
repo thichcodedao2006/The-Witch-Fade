@@ -31,18 +31,22 @@ func _build_data() -> Array:
 		if not QuestManager.is_shown(quest) or (not active and not done):
 			continue
 		var state_text := "Đang làm"
+		var state := "active"
 		if done:
-			state_text = "Đã hoàn thành"
+			state_text = "Đã xong"
+			state = "done"
 		elif QuestManager.is_ready(quest.id):
 			state_text = "Chờ báo cáo"
+			state = "ready"
 		out.append({
 			"id": String(quest.id),
 			"name": quest.title,
 			"type": "main" if quest.type == QuestData.Type.MAIN else "side",
-			"state": "done" if done else "active",
+			"state": state,
 			"state_text": state_text,
-			"giver": "",            # TODO: thêm @export giver_name vào QuestData nếu muốn
-			"location": "",         # TODO: thêm @export location vào QuestData nếu muốn
+			# QuestData chưa có 2 trường này: thêm @export giver_name / location vào QuestData là tự hiện.
+			"giver": str(quest.get("giver_name")) if quest.get("giver_name") != null else "",
+			"location": str(quest.get("location")) if quest.get("location") != null else "",
 			"journal": quest.summary,
 			"tracked": quest == tracked,
 			"objectives": _objectives(quest, done),
@@ -63,7 +67,7 @@ func _objectives(quest: QuestData, done: bool) -> Array:
 	for i in indices:
 		var obj: QuestObjective = quest.objectives[i]
 		# Quest đã trả: không đọc tiến độ — CollectObjective đã bị trừ đồ nên sẽ ra 0/3.
-		var ok := done or obj.is_complete(quest.id, i)
+		var ok: bool = done or obj.is_complete(quest.id, i)
 		var progress := ""
 		if obj.shows_counter() and not done:
 			progress = "%d/%d" % [obj.get_progress(quest.id, i), obj.get_required()]

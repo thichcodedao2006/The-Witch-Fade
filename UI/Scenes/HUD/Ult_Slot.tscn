@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cvqpsc75l06vd"]
 
-[ext_resource type="Script" uid="uid://dq0ecuqo0mjc5" path="res://ui/scripts/ult_slot.gd" id="1_4lrsl"]
+[ext_resource type="Script" uid="uid://dq0ecuqo0mjc5" path="res://UI/Scripts/ult_slot.gd" id="1_4lrsl"]
 [ext_resource type="Texture2D" uid="uid://b7st2c6yuuc8g" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Slot_Ult_Charging.png" id="2_hyqvl"]
 [ext_resource type="Texture2D" uid="uid://bd4c241adu3bm" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Slot_Ult_Full.png" id="3_2uy6e"]
 [ext_resource type="Texture2D" uid="uid://cxpmqnd3rdbpt" path="res://assets/ui/01_HUD/04_ThanhKyNang/HUD_Ult_ChargeRing.png" id="4_hm3o0"]
