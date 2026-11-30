@@ -29,8 +29,16 @@ func start(timeline: String) -> void:
 	_set_player_controls(false)
 	EventBus.interact_prompt_hidden.emit()
 	dialog_started.emit(timeline)
-	var layout: Node = Dialogic.start(timeline)
+	var layout: Node = Dialogic.start(_resolve_timeline(timeline))
 	_raise_layout(layout)
+
+func _resolve_timeline(timeline: String) -> String:
+	if "://" in timeline:
+		return timeline
+	var direct_path := "res://dialog/timelines/%s.dtl" % timeline
+	if ResourceLoader.exists(direct_path):
+		return direct_path
+	return timeline
 
 func _on_timeline_ended() -> void:
 	var finished := current

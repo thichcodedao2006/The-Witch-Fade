@@ -52,6 +52,10 @@ directories/dtl_directory={
 "merchant_thanks": "res://dialog/timelines/merchant_thanks.dtl",
 "save_village": "res://dialog/timelines/save_village.dtl",
 "trade_chief_idle": "res://dialog/timelines/trade_chief_idle.dtl",
+"trade_chief_moc02_offer": "res://dialog/timelines/trade_chief_moc02_offer.dtl",
+"trade_chief_moc02_progress": "res://dialog/timelines/trade_chief_moc02_progress.dtl",
+"trade_chief_moc02_report": "res://dialog/timelines/trade_chief_moc02_report.dtl",
+"trade_chief_moc03_idle": "res://dialog/timelines/trade_chief_moc03_idle.dtl",
 "trade_chief_report": "res://dialog/timelines/trade_chief_report.dtl",
 "trade_chief_siege": "res://dialog/timelines/trade_chief_siege.dtl"
 }

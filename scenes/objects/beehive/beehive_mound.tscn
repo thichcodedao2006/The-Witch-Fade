@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://scripts/area/area_transition_zone.gd" id="8_3fpqr"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="9_pcam3d"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="10_pcamtween"]
+[ext_resource type="Script" uid="uid://bo2po3pv1nn58" path="res://scripts/area/quest_zone.gd" id="11_qzone"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_8xwj1"]
 height = 20.5
@@ -36,6 +37,9 @@ script = ExtResource("10_pcamtween")
 duration = 1.05
 transition = 7
 metadata/_custom_type_script = "uid://8umksf8e80fw"
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hivefound"]
+radius = 12.0
 
 [node name="BeehiveMound" type="Node3D" unique_id=421132226]
 
@@ -115,6 +119,7 @@ monitorable = false
 script = ExtResource("8_3fpqr")
 target_scene_path = "res://levels/level1/beehive_interior.tscn"
 target_spawn_id = "FromExterior"
+required_flag = "moc.hive.unlocked"
 play_transition_cutscene = true
 focus_camera = NodePath("../EntranceCam")
 walk_target = NodePath("../WalkInTarget")
@@ -147,3 +152,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 19.8)
 
 [node name="WalkTarget" type="Marker3D" parent="ExitSpawnPoint"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.3)
+
+[node name="HiveFoundZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 22.5)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("11_qzone")
+flag = "moc.hive.found"
+metadata/_custom_type_script = "uid://bo2po3pv1nn58"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HiveFoundZone"]
+shape = SubResource("SphereShape3D_hivefound")
