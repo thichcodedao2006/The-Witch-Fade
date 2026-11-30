@@ -1,0 +1,88 @@
+class_name QueenVenomPuddle
+extends SkillEntity
+
+## Vũng độc của QBEE-02 (Phóng độc):
+## 1. Khi vừa rơi: nổ VFX splash và gây sát thương tức thời 1 lần (power 16 + áp poison.tres).
+## 2. Chuyển sang puddle_start → puddle_loop (~2.5 s): ai đứng trong vùng bị làm mới poison.tres
+##    trực tiếp qua StatusComponent (gây DoT + chậm 20%, không cấp i-frame miễn phí cho Player).
+## 3. Hết giờ: chạy puddle_end rồi tự xóa.
+
+@export var poison_status: StatusData
+@export var vfx_frames: SpriteFrames
+@export var puddle_duration := 2.5
+@export var poison_refresh_interval := 0.5
+@export var splash_pixel_size := 0.03125
+
+@export_group("Node trong scene")
+@export var hit_area: HitArea3D
+@export var sprite: AnimatedSprite3D
+
+func _ready() -> void:
+	assert(hit_area != null, "QueenVenomPuddle: chưa gán hit_area")
+	assert(sprite != null, "QueenVenomPuddle: chưa gán sprite")
+
+	var statuses: Array[StatusData] = []
+	if poison_status:
+		statuses.append(poison_status)
+	setup_hit_area(hit_area, data.get_power(level), statuses)
+	fit_hit_area(hit_area)
+
+	_spawn_splash()
+	if sprite.sprite_frames and sprite.sprite_frames.has_animation(&"puddle_start"):
+		sprite.play(&"puddle_start")
+
+	# Chờ 2 frame vật lý để Area3D cập nhật overlap rồi mới nổ sát thương va chạm 1 lần
+	await wait_physics(2)
+	if not is_inside_tree():
+		return
+	hit_area.hit_once()
+
+	if sprite.animation == &"puddle_start" and sprite.is_playing():
+		await sprite.animation_finished
+	if not is_inside_tree():
+		return
+
+	if sprite.sprite_frames and sprite.sprite_frames.has_animation(&"puddle_loop"):
+		sprite.play(&"puddle_loop")
+
+	var elapsed := 0.0
+	var next_tick := 0.0
+	while elapsed < puddle_duration:
+		if elapsed >= next_tick:
+			_apply_puddle_poison()
+			next_tick += poison_refresh_interval
+		await get_tree().physics_frame
+		if not is_inside_tree():
+			return
+		elapsed += get_physics_process_delta_time()
+
+	hit_area.set_deferred("monitoring", false)
+	if sprite.sprite_frames and sprite.sprite_frames.has_animation(&"puddle_end"):
+		sprite.play(&"puddle_end")
+		await sprite.animation_finished
+	queue_free()
+
+func _spawn_splash() -> void:
+	if vfx_frames == null:
+		return
+	var s := Vfx.spawn_once(get_parent(), vfx_frames, &"splash", global_position,
+		splash_pixel_size, Vector2(0, 10), true)
+	s.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
+	s.sorting_offset = 1.0
+
+func _apply_puddle_poison() -> void:
+	if poison_status == null or hit_area == null:
+		return
+	for area in hit_area.get_overlapping_areas():
+		var hurt := area as HurtArea3D
+		if hurt == null or hurt.status == null or hurt.health == null or hurt.health.is_dead:
+			continue
+		if is_instance_valid(caster) and hurt.owner == caster:
+			continue
+		if hurt.owner and hurt.owner.is_in_group(Constants.Groups.PLAYER) \
+				and CutsceneDirector.is_player_protected():
+			continue
+		if hurt.status.resists(poison_status.id):
+			continue
+		var src: Node = caster if is_instance_valid(caster) else null
+		hurt.status.apply(poison_status, src)

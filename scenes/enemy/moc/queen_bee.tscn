@@ -9,6 +9,7 @@
 [ext_resource type="AnimationLibrary" uid="uid://cd3fyaxyr5c3b" path="res://assets/monsters/moc/queen_bee/animations/queen_bee_phase2_animations.tres" id="7_mn83e"]
 [ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="8_kkvd7"]
 [ext_resource type="SpriteFrames" path="res://assets/monsters/moc/queen_bee/vfx/QBEE-04/QBEE-04_frames.tres" id="9_r1ak5"]
+[ext_resource type="Script" path="res://scenes/enemy/states/queen_attack.gd" id="10_qatk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y17oe"]
 resource_local_to_scene = true
@@ -19,6 +20,7 @@ shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_amount = 0.0
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5e5sx"]
+radius = 0.85
 height = 3.2
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_dlaii"]
@@ -31,6 +33,10 @@ height = 3.6
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_htemk"]
 radius = 1.0
 height = 3.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dash"]
+radius = 1.25
+height = 3.2
 
 [node name="QueenBee" unique_id=614724691 node_paths=PackedStringArray("aura_back", "aura_front", "enrage_burst") instance=ExtResource("1_gldu3")]
 script = ExtResource("2_ecdpc")
@@ -104,8 +110,25 @@ knockback_force = 8.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("CapsuleShape3D_htemk")
 
+[node name="DashHitArea3D" type="Area3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590) index="6"]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("8_kkvd7")
+power = 24.0
+element = 2
+knockback_force = 10.0
+auto_hit_on_enter = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/DashHitArea3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0.35)
+shape = SubResource("CapsuleShape3D_dash")
+
 [node name="HitFlash" parent="." index="8" unique_id=191334340]
 duration = 0.5
+
+[node name="Attack" parent="States" parent_id_path=PackedInt32Array(761140750) index="4" unique_id=1617929442]
+script = ExtResource("10_qatk")
 
 [node name="HeadPoint" parent="." index="10" unique_id=1151875831]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
@@ -131,7 +154,6 @@ animation = &"aura_back"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28, 0.25)
 
 [node name="AuraFront" type="AnimatedSprite3D" parent="VfxFront" index="0" unique_id=1266733030]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4)
 visible = false
 sorting_offset = 1.0
 offset = Vector2(0, 12)

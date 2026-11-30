@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/skills/enemy/moc/instances/queen_venom_puddle.gd" id="1_puddle"]
+[ext_resource type="Resource" path="res://resources/combat/status/poison.tres" id="2_poison"]
+[ext_resource type="SpriteFrames" path="res://assets/monsters/moc/queen_bee/vfx/QBEE-02/QBEE-02_frames.tres" id="3_frames"]
+[ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="4_hit"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_puddle"]
+height = 1.6
+radius = 1.9
+
+[node name="QueenVenomPuddle" type="Node3D" node_paths=PackedStringArray("hit_area", "sprite")]
+script = ExtResource("1_puddle")
+poison_status = ExtResource("2_poison")
+vfx_frames = ExtResource("3_frames")
+puddle_duration = 2.5
+poison_refresh_interval = 0.5
+splash_pixel_size = 0.03125
+hit_area = NodePath("HitArea3D")
+sprite = NodePath("Sprite")
+
+[node name="HitArea3D" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("4_hit")
+element = 2
+auto_hit_on_enter = false
+metadata/_custom_type_script = "uid://bvv36o7f0oebf"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitArea3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("CylinderShape3D_puddle")
+
+[node name="Sprite" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+sorting_offset = -0.2
+offset = Vector2(0, 2)
+pixel_size = 0.042
+billboard = 1
+texture_filter = 0
+sprite_frames = ExtResource("3_frames")
+animation = &"puddle_start"

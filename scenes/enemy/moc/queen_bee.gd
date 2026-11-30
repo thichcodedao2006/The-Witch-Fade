@@ -3,10 +3,10 @@ extends FlyingEnemy
 
 ## Mini-boss Ong chúa (Mộc Thành):
 ## - Xử lý chuyển Phase 2 cục bộ (AnimationLibrary phase1/phase2 + đồng bộ hit_flash shader).
-## - Bật VFX Cuồng nộ (QBEE-04: burst + aura_back/aura_front) khi sang Phase 2, ẩn khi chết.
-## - Tắt sát thương chạm thân (Direction/HitArea3D) lúc chờ intro và khi chết.
-## - Hỗ trợ cutscene mở màn: quay về người chơi → gầm/gọi + rung camera → bay xuống sân → vào trận.
-## - Phát EventBus.boss_fight_started / boss_fight_ended để HUD tự điều khiển Boss_Bar.
+## - Bật VFX Cuồng nộ (QBEE-04: burst + aura_back/aura_front) + nhịp gầm enrage khi sang Phase 2.
+## - Điều phối di chuyển lướt cho QBEE-01 (Lao chích), quản lý đàn ong triệu hồi QBEE-03
+##   (ngưỡng máu < 85%, tối đa 3 con trên sân, tự chết theo khi Ong chúa bị hạ).
+## - Hỗ trợ cutscene mở màn và phát EventBus.boss_fight_started / boss_fight_ended cho Boss_Bar.
 
 @export_group("Giai đoạn (Phase)")
 ## Tên AnimationLibrary ứng với từng phase (phase 0 = phần tử 0, phase 1 = phần tử 1…).
@@ -15,8 +15,22 @@ extends FlyingEnemy
 @export var aura_back: AnimatedSprite3D
 @export var aura_front: AnimatedSprite3D
 @export var enrage_burst: AnimatedSprite3D
-@export var phase2_shake_strength := 0.3
-@export var phase2_shake_duration := 0.35
+@export var phase2_shake_strength := 0.35
+@export var phase2_shake_duration := 0.4
+
+@export_group("Triệu hồi (QBEE-03)")
+## Số ong rừng triệu hồi sống đồng thời tối đa trên sân.
+@export var summon_max_alive := 3
+## Chỉ mở khóa triệu hồi khi máu Ong chúa giảm xuống dưới tỉ lệ này (0.85 = 85%).
+@export_range(0.0, 1.0) var summon_below_health_ratio := 0.85
+
+@export_group("Nhịp hồi chiêu Phase 1")
+## Khoảng nghỉ thêm (giây) ở Phase 1 so với cooldown gốc trong SkillData (vốn đặt cho Phase 2).
+@export var phase1_extra_cooldowns: Dictionary = {
+	&"QBEE-01": 1.5,
+	&"QBEE-02": 1.5,
+	&"QBEE-03": 5.0,
+}
 
 @export_group("Mở màn (Boss Intro)")
 ## Bật trên instance đặt trong phòng boss có Cutscene. Tắt khi test độc lập ngoài map.
@@ -36,6 +50,10 @@ extends FlyingEnemy
 @export var intro_shake_duration := 0.45
 
 @onready var contact_hit_area: HitArea3D = get_node_or_null("Direction/HitArea3D") as HitArea3D
+@onready var dash_hit_area: HitArea3D = get_node_or_null("Direction/DashHitArea3D") as HitArea3D
+
+## SkillInstance của Ong chúa đang thực thi (nếu có); QueenAttack theo dõi và _on_died() hủy sạch.
+var active_boss_skill: Node = null
 
 var _boss_fight_active := false
 var _intro_playing := false
@@ -43,9 +61,15 @@ var _intro_flying := false
 var _intro_target := Vector3.ZERO
 var _engage_on_unprotect := false
 
+var _forced_move_active := false
+var _forced_velocity_xz := Vector2.ZERO
+var _enrage_pending := false
+var _summoned_bees: Array[EnemyCharacter] = []
+var _phase1_extra_cd: Dictionary = {}
+
 func _ready() -> void:
 	if data and data.defeat_flag != "" and WorldState.is_set(data.defeat_flag):
-		_set_contact_hit_enabled(false)
+		set_contact_hit_enabled(false)
 		set_physics_process(false)
 		queue_free()
 		return
@@ -60,11 +84,16 @@ func _ready() -> void:
 	if wait_for_intro:
 		is_hostile = false
 		disable_check_player_in_sight()
-		_set_contact_hit_enabled(false)
+		set_contact_hit_enabled(false)
 
 	_sync_phase_visual()
 
+func _physics_process(delta: float) -> void:
+	_tick_phase1_extra_cooldowns(delta)
+	super._physics_process(delta)
+
 func _exit_tree() -> void:
+	cancel_active_skill()
 	_end_boss_fight()
 
 # =================== Animation đa Phase (cục bộ) ===================
@@ -102,8 +131,21 @@ func _current_phase_library() -> StringName:
 func _on_phase_changed(new_phase: int) -> void:
 	_sync_phase_visual()
 	if new_phase >= 1:
+		_phase1_extra_cd.clear()
 		_activate_enrage_vfx()
 		_shake_camera(phase2_shake_strength, phase2_shake_duration)
+		_enrage_pending = true
+		if active_boss_skill == null and fsm and fsm.states.has("attack") \
+				and fsm.current_state != fsm.states.get("dead") \
+				and fsm.current_state != fsm.states.get("attack"):
+			fsm.change_state(fsm.states.attack)
+
+## Lấy và xóa cờ chờ nhịp gầm chuyển Phase 2 (QueenAttack gọi).
+func consume_enrage_pending() -> bool:
+	if not _enrage_pending:
+		return false
+	_enrage_pending = false
+	return true
 
 ## Ép AnimationPlayer phát đúng library của phase hiện tại và đồng bộ sprite_texture
 ## cho hit_flash.gdshader ngay lập tức.
@@ -131,6 +173,125 @@ func _sync_hit_flash_texture() -> void:
 	var mat := sprite.material_override as ShaderMaterial
 	if mat and sprite.texture:
 		mat.set_shader_parameter("sprite_texture", sprite.texture)
+
+# =================== Điều phối Skill, Di chuyển lướt & Triệu hồi ===================
+
+## Lọc bỏ QBEE-03 khi chưa đủ ngưỡng máu (< 85%) hoặc đàn ong triệu hồi đã đủ tối đa,
+## và tôn trọng khoảng nghỉ thêm của Phase 1.
+func pick_attack() -> EnemyAttack:
+	if skill_caster == null or data == null or not has_valid_target():
+		return null
+	if _enrage_pending:
+		return null
+	var dist := distance_to_target()
+	var pool: Array[EnemyAttack] = []
+	var total := 0.0
+	for a in data.attacks:
+		if a == null or a.skill == null:
+			continue
+		if a.min_phase > phase or dist < a.min_range or dist > a.max_range:
+			continue
+		if a.skill.id == &"QBEE-03" and not can_summon_bees():
+			continue
+		if skill_caster.get_cooldown_left(a.skill) > 0.0:
+			continue
+		if phase == 0 and _phase1_extra_cd.get(a.skill.id, 0.0) > 0.0:
+			continue
+		pool.append(a)
+		total += a.weight
+	if pool.is_empty():
+		return null
+	var roll := randf() * total
+	for a in pool:
+		roll -= a.weight
+		if roll <= 0.0:
+			return a
+	return pool.back()
+
+func get_attack_by_skill_id(skill_id: StringName) -> EnemyAttack:
+	if data == null:
+		return null
+	for a in data.attacks:
+		if a and a.skill and a.skill.id == skill_id:
+			return a
+	return null
+
+## Ghi nhận thêm thời gian nghỉ của Phase 1 ngay sau khi tung chiêu.
+func record_skill_used(skill_id: StringName) -> void:
+	if phase > 0:
+		return
+	var extra: float = float(phase1_extra_cooldowns.get(skill_id, 0.0))
+	if extra > 0.0 and skill_caster:
+		var a := get_attack_by_skill_id(skill_id)
+		var base_cd := a.skill.get_cooldown(a.skill.min_level) if (a and a.skill) else 0.0
+		_phase1_extra_cd[skill_id] = base_cd + extra
+
+func _tick_phase1_extra_cooldowns(delta: float) -> void:
+	if _phase1_extra_cd.is_empty():
+		return
+	for id in _phase1_extra_cd.keys():
+		_phase1_extra_cd[id] -= delta
+		if _phase1_extra_cd[id] <= 0.0:
+			_phase1_extra_cd.erase(id)
+
+func set_forced_move(vel_xz: Vector2) -> void:
+	_forced_move_active = true
+	_forced_velocity_xz = vel_xz
+
+func clear_forced_move() -> void:
+	_forced_move_active = false
+	_forced_velocity_xz = Vector2.ZERO
+	stop_horizontal()
+	_braking = true
+
+func is_forced_moving() -> bool:
+	return _forced_move_active
+
+func cancel_active_skill() -> void:
+	if active_boss_skill and is_instance_valid(active_boss_skill) \
+			and active_boss_skill.has_method("cancel"):
+		active_boss_skill.cancel()
+	active_boss_skill = null
+	clear_forced_move()
+
+func set_contact_hit_enabled(enabled: bool) -> void:
+	if contact_hit_area:
+		contact_hit_area.set_deferred("monitoring", enabled)
+
+func get_alive_summon_count() -> int:
+	_prune_summons()
+	return _summoned_bees.size()
+
+func get_remaining_summon_slots() -> int:
+	return maxi(summon_max_alive - get_alive_summon_count(), 0)
+
+func can_summon_bees() -> bool:
+	if health == null or health.max_health <= 0.0:
+		return false
+	if health.current / health.max_health > summon_below_health_ratio:
+		return false
+	return get_alive_summon_count() < summon_max_alive
+
+func register_summon(bee: EnemyCharacter) -> void:
+	if bee == null or not is_instance_valid(bee):
+		return
+	_prune_summons()
+	_summoned_bees.append(bee)
+	if has_valid_target():
+		bee.alert(target)
+
+func _prune_summons() -> void:
+	for i in range(_summoned_bees.size() - 1, -1, -1):
+		var b := _summoned_bees[i]
+		if not is_instance_valid(b) or (b.health and b.health.is_dead):
+			_summoned_bees.remove_at(i)
+
+func _kill_all_summons() -> void:
+	_prune_summons()
+	for bee in _summoned_bees:
+		if is_instance_valid(bee) and bee.health and not bee.health.is_dead:
+			bee.health.take_damage(bee.health.max_health * 10.0, self)
+	_summoned_bees.clear()
 
 # =================== VFX Cuồng nộ (QBEE-04) ===================
 
@@ -192,7 +353,7 @@ func play_intro(landing_point: Node3D = null) -> void:
 	if health and health.is_dead:
 		return
 	_intro_playing = true
-	_set_contact_hit_enabled(false)
+	set_contact_hit_enabled(false)
 	stop_horizontal()
 
 	_face_player()
@@ -242,7 +403,7 @@ func start_boss_fight() -> void:
 	if CutsceneDirector.is_player_protected():
 		_engage_on_unprotect = true
 	else:
-		_set_contact_hit_enabled(true)
+		set_contact_hit_enabled(true)
 		_engage_player_now()
 
 func _update_movement(delta: float) -> void:
@@ -259,13 +420,17 @@ func _update_movement(delta: float) -> void:
 			velocity.x = dir.x * intro_fly_speed
 			velocity.z = dir.z * intro_fly_speed
 			face_direction(dir)
+	elif _forced_move_active and not (health and health.is_dead):
+		_braking = false
+		velocity.x = _forced_velocity_xz.x
+		velocity.z = _forced_velocity_xz.y
 	super._update_movement(delta)
 
 func _on_player_protection_changed(on: bool) -> void:
 	super._on_player_protection_changed(on)
 	if not on and _engage_on_unprotect and not (health and health.is_dead):
 		_engage_on_unprotect = false
-		_set_contact_hit_enabled(true)
+		set_contact_hit_enabled(true)
 		_engage_player_now()
 
 func _on_alerted(new_target: Node3D) -> void:
@@ -273,10 +438,11 @@ func _on_alerted(new_target: Node3D) -> void:
 		if not _intro_playing:
 			wait_for_intro = false
 			enable_check_player_in_sight()
-			_set_contact_hit_enabled(true)
+			set_contact_hit_enabled(true)
 		_begin_boss_fight()
 
 func reset_at_home() -> void:
+	cancel_active_skill()
 	super.reset_at_home()
 	_end_boss_fight()
 
@@ -284,8 +450,11 @@ func _on_died() -> void:
 	_intro_flying = false
 	_intro_playing = false
 	_engage_on_unprotect = false
-	_set_contact_hit_enabled(false)
+	_enrage_pending = false
+	cancel_active_skill()
+	set_contact_hit_enabled(false)
 	_stop_enrage_vfx()
+	_kill_all_summons()
 	_end_boss_fight()
 	super._on_died()
 
@@ -319,10 +488,6 @@ func _face_player() -> void:
 			face_direction(to.normalized())
 			return
 	change_direction("down")
-
-func _set_contact_hit_enabled(enabled: bool) -> void:
-	if contact_hit_area:
-		contact_hit_area.set_deferred("monitoring", enabled)
 
 func _shake_camera(strength: float, duration: float) -> void:
 	if strength > 0.0 and duration > 0.0:

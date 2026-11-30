@@ -309,13 +309,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -3.5)
 [node name="QueenBee" parent="Enemies" unique_id=1008417009 instance=ExtResource("16_7w1u4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1, -61.5)
 wait_for_intro = true
-intro_done_flag = "moc.hive.queen.intro"
+intro_done_flag = "moc.hive.queen_intro"
 
 [node name="QuestIntroZone" parent="." unique_id=1052894860 instance=ExtResource("17_vses5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.72493, 0, -25.267517)
 flag = "moc.hive.queen_intro"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="QuestIntroZone" unique_id=1830093703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1513672, 0)
+shape = SubResource("BoxShape3D_htemk")
+
+[node name="QuestIntroZoneWest" parent="." instance=ExtResource("17_vses5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.72493, 0, -25.267517)
+flag = "moc.hive.queen_intro"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="QuestIntroZoneWest"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1513672, 0)
 shape = SubResource("BoxShape3D_htemk")
 
