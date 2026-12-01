@@ -2,7 +2,7 @@
 extends VBoxContainer
 class_name TWFToastStack
 
-const TOAST := preload("res://UI/Scenes/HUD/Toast.tscn")
+const TOAST := preload("res://ui/scenes/hud//Toast.tscn")
 @export var max_items := 4
 
 func push(icon_tex: Texture2D, text: String, sub_text := "", kind := "normal", lifetime := 3.5) -> TWFToast:

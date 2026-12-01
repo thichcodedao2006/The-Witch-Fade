@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://2ok5emn8pnt1"]
 
-[ext_resource type="Script" path="res://UI/Scripts/quest_journal.gd" id="1_x"]
-[ext_resource type="Theme" path="res://UI/Theme/TWF_Theme.tres" id="2_x"]
-[ext_resource type="PackedScene" path="res://UI/Scenes/Book/Book_Frame.tscn" id="3_x"]
+[ext_resource type="Script" path="res://ui/scripts/quest_journal.gd" id="1_x"]
+[ext_resource type="Theme" path="res://ui/theme/TWF_Theme.tres" id="2_x"]
+[ext_resource type="PackedScene" path="res://ui/scenes/Book/Book_Frame.tscn" id="3_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Ink_Rule.png" id="4_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_02_SoNhiemVu/QJ_Icon_Giver.png" id="5_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_02_SoNhiemVu/QJ_Icon_Location.png" id="6_x"]

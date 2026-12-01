@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bjne1fdq6o2pg"]
 
 [ext_resource type="FontFile" path="res://assets/ui/04_Fonts/Texturina.ttf" id="1_x"]
-[ext_resource type="Script" path="res://UI/Scripts/damage_number.gd" id="4_x"]
+[ext_resource type="Script" path="res://ui/scripts/damage_number.gd" id="4_x"]
 
 [sub_resource type="FontVariation" id="FontVariation_2"]
 base_font = ExtResource("1_x")

@@ -6,10 +6,6 @@ func _enter() -> void:
 func _update(_delta: float) -> void:
 	control_moving()
 
-	if can_double_jump() and control_jump():
-		obj.restart_animation()
-		return
-
 	if can_wall_cling():
 		change_state(fsm.states.wallcling)
 		return

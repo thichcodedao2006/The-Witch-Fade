@@ -29,7 +29,7 @@ const SHADER_BIO_PATH := "res://assets/shaders/world/hive_bio_glow.gdshader"
 
 const PLAYER_SCENE_PATH := "res://scenes/player/player.tscn"
 const CAMERA_SCENE_PATH := "res://scenes/camera/game_camera.tscn"
-const HUD_SCENE_PATH := "res://UI/Scenes/HUD/HUD.tscn"
+const HUD_SCENE_PATH := "res://ui/scenes/HUD.tscn"
 const BEE_SCENE_PATH := "res://scenes/enemy/moc/bee.tscn"
 const QUEEN_BEE_SCENE_PATH := "res://scenes/enemy/moc/queen_bee.tscn"
 const QUEST_ZONE_SCENE_PATH := "res://scripts/area/quest_zone.tscn"

@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c5dpljs8k6ydc" path="res://scenes/camera/game_camera.tscn" id="1_iqyjr"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_5710e"]
 [ext_resource type="PackedScene" uid="uid://bdxjduova28d8" path="res://scenes/player/player.tscn" id="2_i5p55"]
-[ext_resource type="PackedScene" uid="uid://b2ypl1xulcnr0" path="res://UI/Scenes/HUD/HUD.tscn" id="3_8yutu"]
+[ext_resource type="PackedScene" uid="uid://b2ypl1xulcnr0" path="res://ui/scenes/hud/HUD.tscn" id="3_8yutu"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_sbnk6"]
 [ext_resource type="ArrayMesh" uid="uid://5bbtsv31wusw" path="res://assets/meshes/beehive/interior/hive_interior_floor.tres" id="4_t1f3b"]
 [ext_resource type="ArrayMesh" uid="uid://clnuv6cxnt55i" path="res://assets/meshes/beehive/interior/hive_interior_walls.tres" id="5_w8gr2"]

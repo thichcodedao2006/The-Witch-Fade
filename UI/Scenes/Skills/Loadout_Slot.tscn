@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://UI/Scripts/loadout_slot.gd" id="1_x"]
+[ext_resource type="Script" path="res://ui/scripts/loadout_slot.gd" id="1_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_04_KyNang/04_ThanhKyNang/Loadout_Slot.png" id="2_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_04_KyNang/04_ThanhKyNang/Loadout_Slot_Mask.png" id="3_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_04_KyNang/04_ThanhKyNang/Loadout_Slot_Drop.png" id="4_x"]

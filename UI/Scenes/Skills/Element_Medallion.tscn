@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://UI/Scripts/element_medallion.gd" id="1_x"]
-[ext_resource type="PackedScene" path="res://UI/Scenes/Skills/Unlock_VFX_Element.tscn" id="2_x"]
+[ext_resource type="Script" path="res://ui/scripts/element_medallion.gd" id="1_x"]
+[ext_resource type="PackedScene" path="res://ui/scenes/Skills/Unlock_VFX_Element.tscn" id="2_x"]
 
 [node name="ElementMedallion" type="Control"]
 layout_mode = 3

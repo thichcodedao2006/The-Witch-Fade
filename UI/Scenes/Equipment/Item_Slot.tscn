@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://UI/Scripts/item_slot.gd" id="1_x"]
+[ext_resource type="Script" path="res://ui/scripts/item_slot.gd" id="1_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/01_KhungVatPham/Item_Well.png" id="2_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/01_KhungVatPham/Item_Frame_Empty.png" id="3_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/01_KhungVatPham/Item_Hover.png" id="4_x"]

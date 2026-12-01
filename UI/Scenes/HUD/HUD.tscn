@@ -1,20 +1,20 @@
 [gd_scene format=3 uid="uid://b2ypl1xulcnr0"]
 
-[ext_resource type="Script" uid="uid://hw1c56egw07t" path="res://UI/Scripts/hud.gd" id="1_x"]
-[ext_resource type="Theme" uid="uid://cn2xph4q8xklx" path="res://UI/Theme/TWF_Theme.tres" id="2_x"]
+[ext_resource type="Script" uid="uid://hw1c56egw07t" path="res://ui/scripts/hud.gd" id="1_x"]
+[ext_resource type="Theme" uid="uid://cn2xph4q8xklx" path="res://ui/theme/TWF_Theme.tres" id="2_x"]
 [ext_resource type="Texture2D" uid="uid://5yq61yxk8ulc" path="res://assets/ui/01_HUD/10_HieuUngManHinh/HUD_Vignette_LowHP.png" id="3_x"]
-[ext_resource type="PackedScene" uid="uid://cygwd84et47t0" path="res://UI/Scenes/HUD/Quest_Tracker.tscn" id="4_x"]
-[ext_resource type="PackedScene" uid="uid://b1ebrknvwy4s0" path="res://UI/Scenes/HUD/Player_Frame.tscn" id="5_x"]
-[ext_resource type="PackedScene" uid="uid://b881qedakc2r4" path="res://UI/Scenes/HUD/Minimap.tscn" id="6_x"]
-[ext_resource type="PackedScene" uid="uid://b6gc8ka0kb7sg" path="res://UI/Scenes/HUD/Area_Banner.tscn" id="7_x"]
-[ext_resource type="PackedScene" uid="uid://bhva67axwum2w" path="res://UI/Scenes/HUD/QuestBanner.tscn" id="8_x"]
-[ext_resource type="PackedScene" path="res://UI/Scenes/HUD/Boss_Bar.tscn" id="9_x"]
-[ext_resource type="PackedScene" uid="uid://48o5ux8rosuq" path="res://UI/Scenes/HUD/Skill_Bar.tscn" id="10_x"]
+[ext_resource type="PackedScene" uid="uid://cygwd84et47t0" path="res://ui/scenes/hud/Quest_Tracker.tscn" id="4_x"]
+[ext_resource type="PackedScene" uid="uid://b1ebrknvwy4s0" path="res://ui/scenes/hud/Player_Frame.tscn" id="5_x"]
+[ext_resource type="PackedScene" uid="uid://b881qedakc2r4" path="res://ui/scenes/hud/Minimap.tscn" id="6_x"]
+[ext_resource type="PackedScene" uid="uid://b6gc8ka0kb7sg" path="res://ui/scenes/hud/Area_Banner.tscn" id="7_x"]
+[ext_resource type="PackedScene" uid="uid://bhva67axwum2w" path="res://ui/scenes/hud/QuestBanner.tscn" id="8_x"]
+[ext_resource type="PackedScene" path="res://ui/scenes/hud/Boss_Bar.tscn" id="9_x"]
+[ext_resource type="PackedScene" uid="uid://48o5ux8rosuq" path="res://ui/scenes/hud/Skill_Bar.tscn" id="10_x"]
 [ext_resource type="Texture2D" uid="uid://cqsy1tlm1hclr" path="res://assets/ui/Man_01_HUD/05_ThongBao/WH_Sigil.png" id="11_x"]
-[ext_resource type="Script" uid="uid://d4mn7qt5si4h1" path="res://UI/Scripts/toast_stack.gd" id="12_x"]
-[ext_resource type="PackedScene" uid="uid://83r3wpl6jkqs" path="res://UI/Scenes/HUD/Interact_Prompt.tscn" id="13_x"]
-[ext_resource type="PackedScene" path="res://UI/Scenes/Book/WitchBook.tscn" id="14_x"]
-[ext_resource type="Script" uid="uid://dqo648jmajrrv" path="res://UI/Scripts/hud_binder.gd" id="15_x"]
+[ext_resource type="Script" uid="uid://d4mn7qt5si4h1" path="res://ui/scripts/toast_stack.gd" id="12_x"]
+[ext_resource type="PackedScene" uid="uid://83r3wpl6jkqs" path="res://ui/scenes/hud/Interact_Prompt.tscn" id="13_x"]
+[ext_resource type="PackedScene" path="res://ui/scenes/Book/WitchBook.tscn" id="14_x"]
+[ext_resource type="Script" uid="uid://dqo648jmajrrv" path="res://ui/scripts/hud_binder.gd" id="15_x"]
 
 [node name="HUD" type="CanvasLayer" unique_id=2012168031]
 script = ExtResource("1_x")
@@ -51,29 +51,35 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="QuestTracker" parent="Root" unique_id=335612420 instance=ExtResource("4_x")]
-layout_mode = 0
-offset_left = 18.0
-offset_top = 320.0
-offset_right = 488.0
-offset_bottom = 678.0
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 40.0
+offset_top = -179.0
+offset_right = 510.0
+offset_bottom = 179.0
+grow_vertical = 2
+scale = Vector2(0.7, 0.7)
 
 [node name="PlayerFrame" parent="Root" unique_id=688292762 instance=ExtResource("5_x")]
-layout_mode = 0
-offset_left = 14.0
-offset_top = 14.0
-offset_right = 694.0
-offset_bottom = 284.0
+layout_mode = 1
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 710.0
+offset_bottom = 300.0
 
 [node name="Minimap" parent="Root" unique_id=1606787884 instance=ExtResource("6_x")]
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -320.0
-offset_top = 22.0
-offset_right = -20.0
-offset_bottom = 396.0
+offset_left = -270.0
+offset_top = 50.0
+offset_right = 30.0
+offset_bottom = 424.0
 grow_horizontal = 0
+scale = Vector2(0.7, 0.7)
 
 [node name="AreaBanner" parent="Root" unique_id=262632399 instance=ExtResource("7_x")]
 layout_mode = 1
@@ -113,17 +119,18 @@ grow_vertical = 0
 
 [node name="SkillBar" parent="Root" unique_id=1989387303 instance=ExtResource("10_x")]
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -360.0
-offset_top = -179.0
-offset_right = 350.0
-offset_bottom = 3.0
+offset_left = -210.0
+offset_top = -130.0
+offset_right = 500.0
+offset_bottom = 52.0
 grow_horizontal = 2
 grow_vertical = 0
+scale = Vector2(0.6, 0.6)
 
 [node name="Whisper" type="VBoxContainer" parent="Root" unique_id=2028359991]
 visible = false

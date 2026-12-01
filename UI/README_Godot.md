@@ -10,14 +10,14 @@ UI/
 ├── Theme/TWF_Theme.tres         theme chung: font Texturina (nội dung) + Grenze Gotisch (tiêu đề), nút, tab, checkbox, thanh cuộn
 ├── Scripts/                     script (class_name TWF…) + binder nối gameplay
 └── Scenes/
-    ├── HUD/        HUD.tscn ★ (CanvasLayer, đã có trong levels/level1/Wood.tscn)
-    │               Player_Frame, Minimap, Skill_Bar, SkillSlot, Element_Orb, Quest_Tracker, Tracker_Row,
-    │               Area_Banner, QuestBanner, Toast, Interact_Prompt, Boss_Bar, Enemy_Health_Bar, Damage_Number
-    ├── Book/       WitchBook.tscn ★ (gắn sẵn trong HUD.tscn) · Book_Frame.tscn (bìa + tab + gợi ý phím, dùng chung)
-    ├── Quest/      QuestJournal.tscn (trang Nhiệm vụ) · Quest_List_Item · Objective_Row · Reward_Chip
-    ├── Equipment/  Equipment.tscn (trang Túi đồ) · Item_Slot · Stat_Row · Item_Tooltip
-    └── Skills/     SkillTree.tscn (trang Kỹ năng) · Skill_Node · Element_Medallion · Loadout_Slot ·
-                    Skill_Tooltip · Unlock_VFX_Skill · Unlock_VFX_Element
+	├── HUD/        HUD.tscn ★ (CanvasLayer, đã có trong levels/level1/Wood.tscn)
+	│               Player_Frame, Minimap, Skill_Bar, SkillSlot, Element_Orb, Quest_Tracker, Tracker_Row,
+	│               Area_Banner, QuestBanner, Toast, Interact_Prompt, Boss_Bar, Enemy_Health_Bar, Damage_Number
+	├── Book/       WitchBook.tscn ★ (gắn sẵn trong HUD.tscn) · Book_Frame.tscn (bìa + tab + gợi ý phím, dùng chung)
+	├── Quest/      QuestJournal.tscn (trang Nhiệm vụ) · Quest_List_Item · Objective_Row · Reward_Chip
+	├── Equipment/  Equipment.tscn (trang Túi đồ) · Item_Slot · Stat_Row · Item_Tooltip
+	└── Skills/     SkillTree.tscn (trang Kỹ năng) · Skill_Node · Element_Medallion · Loadout_Slot ·
+					Skill_Tooltip · Unlock_VFX_Skill · Unlock_VFX_Element
 
 assets/ui/
 ├── Man_00_SoPhuThuy_Chung/   khung sách, tab, phím, nút gỗ, thanh cuộn, tooltip, checkbox, bộ lọc

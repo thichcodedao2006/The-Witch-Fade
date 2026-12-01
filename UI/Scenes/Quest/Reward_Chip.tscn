@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://duot4ln0e6vx1"]
 
 [ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Paper_Chip.png" id="1_x"]
-[ext_resource type="Script" path="res://UI/Scripts/reward_chip.gd" id="3_x"]
+[ext_resource type="Script" path="res://ui/scripts/reward_chip.gd" id="3_x"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
 texture = ExtResource("1_x")

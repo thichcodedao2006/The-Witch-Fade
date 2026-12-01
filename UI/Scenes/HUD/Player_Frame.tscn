@@ -1,23 +1,23 @@
 [gd_scene format=3 uid="uid://b1ebrknvwy4s0"]
 
-[ext_resource type="Script" path="res://UI/Scripts/player_frame.gd" id="1_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Gold_Tag.png" id="2_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Base.png" id="3_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_XPRing_Fill.png" id="4_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Portrait_Mask.png" id="5_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Portrait_BG.png" id="6_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Portrait_Witch.png" id="7_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Ring_Over.png" id="8_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Level_Shield.png" id="9_x"]
-[ext_resource type="Script" path="res://UI/Scripts/twf_bar.gd" id="10_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Bar_Lag.png" id="11_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Bar_HP_Fill.png" id="12_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Bar_HP_Ticks.png" id="13_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Bar_MP_Fill.png" id="14_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Bar_MP_Ticks.png" id="15_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Bar_ST_Fill.png" id="16_x"]
+[ext_resource type="Script" uid="uid://0bi3a5yyq2m2" path="res://ui/scripts/player_frame.gd" id="1_x"]
+[ext_resource type="Texture2D" uid="uid://64tww8abi5ph" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Gold_Tag.png" id="2_x"]
+[ext_resource type="Texture2D" uid="uid://cfmrxmoyu7tyw" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Base.png" id="3_x"]
+[ext_resource type="Texture2D" uid="uid://jlopfmqtv2mg" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_XPRing_Fill.png" id="4_x"]
+[ext_resource type="Texture2D" uid="uid://b2tikhd7qj7f3" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Portrait_Mask.png" id="5_x"]
+[ext_resource type="Texture2D" uid="uid://cle37niovobyf" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Portrait_BG.png" id="6_x"]
+[ext_resource type="Texture2D" uid="uid://b4x1rhyh1bgyd" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Portrait_Witch.png" id="7_x"]
+[ext_resource type="Texture2D" uid="uid://27llx6l7np0p" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Ring_Over.png" id="8_x"]
+[ext_resource type="Texture2D" uid="uid://48ni854t2iis" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Level_Shield.png" id="9_x"]
+[ext_resource type="Script" uid="uid://dmuk0n1453hw4" path="res://ui/scripts/twf_bar.gd" id="10_x"]
+[ext_resource type="Texture2D" uid="uid://e8th85r5i55x" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Bar_Lag.png" id="11_x"]
+[ext_resource type="Texture2D" uid="uid://lqr2w11xila6" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Bar_HP_Fill.png" id="12_x"]
+[ext_resource type="Texture2D" uid="uid://b5l24vbdj6e5o" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Bar_HP_Ticks.png" id="13_x"]
+[ext_resource type="Texture2D" uid="uid://cg7guw4ct24cp" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Bar_MP_Fill.png" id="14_x"]
+[ext_resource type="Texture2D" uid="uid://b6ht780qqw4sq" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Bar_MP_Ticks.png" id="15_x"]
+[ext_resource type="Texture2D" uid="uid://c3hrv60w6a4bq" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Bar_ST_Fill.png" id="16_x"]
 
-[node name="PlayerFrame" type="Control"]
+[node name="PlayerFrame" type="Control" unique_id=1124877560]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 680.0
@@ -25,7 +25,7 @@ offset_bottom = 270.0
 mouse_filter = 2
 script = ExtResource("1_x")
 
-[node name="GoldTag" type="TextureRect" parent="."]
+[node name="GoldTag" type="TextureRect" parent="." unique_id=588522990]
 layout_mode = 0
 offset_left = 218.0
 offset_top = 198.0
@@ -34,39 +34,36 @@ offset_bottom = 248.0
 mouse_filter = 2
 texture = ExtResource("2_x")
 
-[node name="Amount" type="Label" parent="GoldTag"]
+[node name="Amount" type="Label" parent="GoldTag" unique_id=515549627]
 layout_mode = 0
 offset_left = 54.0
 offset_top = 4.0
 offset_right = 156.0
 offset_bottom = 40.0
-mouse_filter = 2
 theme_type_variation = &"GoldLabel"
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Base" type="TextureRect" parent="."]
+[node name="Base" type="TextureRect" parent="." unique_id=407143248]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 680.0
 offset_bottom = 270.0
 mouse_filter = 2
 texture = ExtResource("3_x")
 
-[node name="XPRing" type="TextureProgressBar" parent="."]
+[node name="XPRing" type="TextureProgressBar" parent="." unique_id=1673533643]
 layout_mode = 0
 offset_left = 16.0
 offset_top = 26.0
 offset_right = 200.0
 offset_bottom = 210.0
 mouse_filter = 2
-value = 0.0
-texture_progress = ExtResource("4_x")
 fill_mode = 4
+texture_progress = ExtResource("4_x")
 
-[node name="Portrait" type="TextureRect" parent="."]
+[node name="Portrait" type="TextureRect" parent="." unique_id=1238001583]
+clip_children = 1
 layout_mode = 0
 offset_left = 44.0
 offset_top = 54.0
@@ -74,80 +71,82 @@ offset_right = 172.0
 offset_bottom = 182.0
 mouse_filter = 2
 texture = ExtResource("5_x")
-clip_children = 1
 
-[node name="BG" type="TextureRect" parent="Portrait"]
+[node name="BG" type="TextureRect" parent="Portrait" unique_id=310742216]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 128.0
 offset_bottom = 128.0
 mouse_filter = 2
 texture = ExtResource("6_x")
 
-[node name="Image" type="TextureRect" parent="Portrait"]
+[node name="Image" type="TextureRect" parent="Portrait" unique_id=996737527]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 128.0
 offset_bottom = 128.0
-expand_mode = 1
-stretch_mode = 0
 mouse_filter = 2
 texture = ExtResource("7_x")
+expand_mode = 1
 
-[node name="RingOver" type="TextureRect" parent="."]
+[node name="RingOver" type="TextureRect" parent="." unique_id=84807158]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 680.0
 offset_bottom = 270.0
 mouse_filter = 2
 texture = ExtResource("8_x")
 
-[node name="LevelShield" type="TextureRect" parent="."]
+[node name="LevelShield" type="TextureRect" parent="." unique_id=2065515583]
 layout_mode = 0
 offset_left = 70.0
 offset_top = 176.0
 offset_right = 146.0
-offset_bottom = 234.0
+offset_bottom = 254.0
 mouse_filter = 2
 texture = ExtResource("9_x")
 
-[node name="Cap" type="Label" parent="LevelShield"]
-layout_mode = 0
-offset_left = 6.0
-offset_top = 8.0
-offset_right = 70.0
-offset_bottom = 26.0
-mouse_filter = 2
+[node name="Cap" type="Label" parent="LevelShield" unique_id=688397436]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -24.0
+offset_right = 32.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_type_variation = &"LevelSmall"
 text = "Cấp"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Level" type="Label" parent="LevelShield"]
-layout_mode = 0
-offset_left = 6.0
-offset_top = 22.0
-offset_right = 70.0
-offset_bottom = 48.0
-mouse_filter = 2
+[node name="Level" type="Label" parent="LevelShield" unique_id=1093808389]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -9.0
+offset_right = 32.0
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_type_variation = &"LevelNumber"
 text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Bars" type="Control" parent="."]
-layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
+[node name="Bars" type="Control" parent="." unique_id=749816001]
+anchors_preset = 0
 offset_right = 680.0
 offset_bottom = 270.0
 mouse_filter = 2
 
-[node name="HP" type="Control" parent="Bars"]
-layout_mode = 0
+[node name="HP" type="Control" parent="Bars" unique_id=877055297]
+anchors_preset = 0
 offset_left = 258.0
 offset_top = 72.0
 offset_right = 606.0
@@ -155,50 +154,43 @@ offset_bottom = 96.0
 mouse_filter = 2
 script = ExtResource("10_x")
 
-[node name="Lag" type="TextureProgressBar" parent="Bars/HP"]
+[node name="Lag" type="TextureProgressBar" parent="Bars/HP" unique_id=209430975]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 348.0
 offset_bottom = 24.0
 mouse_filter = 2
 value = 100.0
-texture_progress = ExtResource("11_x")
 nine_patch_stretch = true
+texture_progress = ExtResource("11_x")
 
-[node name="Fill" type="TextureProgressBar" parent="Bars/HP"]
+[node name="Fill" type="TextureProgressBar" parent="Bars/HP" unique_id=752604421]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 348.0
 offset_bottom = 24.0
 mouse_filter = 2
 value = 100.0
 texture_progress = ExtResource("12_x")
 
-[node name="Ticks" type="TextureRect" parent="Bars/HP"]
+[node name="Ticks" type="TextureRect" parent="Bars/HP" unique_id=803066788]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 348.0
 offset_bottom = 24.0
 mouse_filter = 2
 texture = ExtResource("13_x")
 
-[node name="HPLabel" type="Label" parent="Bars"]
+[node name="HPLabel" type="Label" parent="Bars" unique_id=171539424]
 layout_mode = 0
 offset_left = 404.0
 offset_top = 69.0
 offset_right = 600.0
 offset_bottom = 99.0
-mouse_filter = 2
 theme_type_variation = &"HudValue"
 text = "100 / 100"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Mana" type="Control" parent="Bars"]
-layout_mode = 0
+[node name="Mana" type="Control" parent="Bars" unique_id=408803487]
+anchors_preset = 0
 offset_left = 258.0
 offset_top = 117.0
 offset_right = 606.0
@@ -206,39 +198,34 @@ offset_bottom = 135.0
 mouse_filter = 2
 script = ExtResource("10_x")
 
-[node name="Fill" type="TextureProgressBar" parent="Bars/Mana"]
+[node name="Fill" type="TextureProgressBar" parent="Bars/Mana" unique_id=1057368655]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 348.0
 offset_bottom = 18.0
 mouse_filter = 2
 value = 100.0
 texture_progress = ExtResource("14_x")
 
-[node name="Ticks" type="TextureRect" parent="Bars/Mana"]
+[node name="Ticks" type="TextureRect" parent="Bars/Mana" unique_id=395092047]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 348.0
 offset_bottom = 18.0
 mouse_filter = 2
 texture = ExtResource("15_x")
 
-[node name="ManaLabel" type="Label" parent="Bars"]
+[node name="ManaLabel" type="Label" parent="Bars" unique_id=263208687]
 layout_mode = 0
 offset_left = 404.0
 offset_top = 111.0
 offset_right = 600.0
 offset_bottom = 141.0
-mouse_filter = 2
 theme_type_variation = &"HudValue"
 text = "100 / 100"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Stamina" type="Control" parent="Bars"]
-layout_mode = 0
+[node name="Stamina" type="Control" parent="Bars" unique_id=1617381953]
+anchors_preset = 0
 offset_left = 258.0
 offset_top = 157.0
 offset_right = 606.0
@@ -246,29 +233,26 @@ offset_bottom = 171.0
 mouse_filter = 2
 script = ExtResource("10_x")
 
-[node name="Fill" type="TextureProgressBar" parent="Bars/Stamina"]
+[node name="Fill" type="TextureProgressBar" parent="Bars/Stamina" unique_id=1930457838]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 348.0
 offset_bottom = 14.0
 mouse_filter = 2
 value = 100.0
 texture_progress = ExtResource("16_x")
 
-[node name="StaminaLabel" type="Label" parent="Bars"]
+[node name="StaminaLabel" type="Label" parent="Bars" unique_id=681380377]
 layout_mode = 0
 offset_left = 404.0
 offset_top = 149.0
 offset_right = 600.0
 offset_bottom = 179.0
-mouse_filter = 2
 theme_type_variation = &"HudValue"
 text = "100 / 100"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Status" type="HBoxContainer" parent="."]
+[node name="Status" type="HBoxContainer" parent="." unique_id=1097669512]
 layout_mode = 0
 offset_left = 398.0
 offset_top = 210.0
