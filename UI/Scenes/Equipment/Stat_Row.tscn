@@ -1,0 +1,155 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://UI/Scripts/stat_row.gd" id="1_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Arrow_Up.png" id="2_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Arrow_Down.png" id="3_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Bar_Track.png" id="4_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Fill_hp.png" id="5_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Preview_Up.png" id="6_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Preview_Down.png" id="7_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Bar_Ticks.png" id="8_x"]
+
+[node name="StatRow" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 305.0
+offset_bottom = 40.0
+mouse_filter = 2
+script = ExtResource("1_x")
+custom_minimum_size = Vector2(305.0, 40.0)
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 3.0
+offset_right = 22.0
+offset_bottom = 25.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="."]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 0.0
+offset_right = 220.0
+offset_bottom = 26.0
+mouse_filter = 2
+theme_type_variation = &"InkLabel"
+text = "Chỉ số"
+vertical_alignment = 1
+
+[node name="Value" type="Label" parent="."]
+layout_mode = 1
+offset_left = -130.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 26.0
+mouse_filter = 2
+theme_type_variation = &"InkBodyBold"
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+theme_override_font_sizes/font_size = 21
+
+[node name="Delta" type="Label" parent="."]
+layout_mode = 1
+offset_left = -70.0
+offset_top = 0.0
+offset_right = -18.0
+offset_bottom = 26.0
+mouse_filter = 2
+theme_type_variation = &"InkBodyBold"
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+visible = false
+
+[node name="ArrowUp" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -16.0
+offset_top = 7.0
+offset_right = 0.0
+offset_bottom = 19.0
+mouse_filter = 2
+texture = ExtResource("2_x")
+visible = false
+
+[node name="ArrowDown" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -16.0
+offset_top = 7.0
+offset_right = 0.0
+offset_bottom = 19.0
+mouse_filter = 2
+texture = ExtResource("3_x")
+visible = false
+
+[node name="Track" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 28.0
+offset_right = 305.0
+offset_bottom = 40.0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+texture = ExtResource("4_x")
+
+[node name="Fill" type="TextureProgressBar" parent="."]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 29.0
+offset_right = 304.0
+offset_bottom = 39.0
+mouse_filter = 2
+value = 0.0
+texture_progress = ExtResource("5_x")
+nine_patch_stretch = true
+
+[node name="PreviewUp" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 29.0
+offset_right = 31.0
+offset_bottom = 39.0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+texture = ExtResource("6_x")
+visible = false
+
+[node name="PreviewDown" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 29.0
+offset_right = 31.0
+offset_bottom = 39.0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+texture = ExtResource("7_x")
+visible = false
+
+[node name="Ticks" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 29.0
+offset_right = 304.0
+offset_bottom = 39.0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+texture = ExtResource("8_x")

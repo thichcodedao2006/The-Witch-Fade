@@ -1,0 +1,176 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://UI/Scripts/skill_tooltip.gd" id="1_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Tooltip_Panel.png" id="2_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_04_KyNang/01_NutCay/Node_Mask_Skill.png" id="3_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_04_KyNang/01_NutCay/Node_Skill_Owned.png" id="4_x"]
+
+[node name="SkillTooltip" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 460.0
+offset_bottom = 560.0
+mouse_filter = 2
+script = ExtResource("1_x")
+visible = false
+
+[node name="Panel" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 468.0
+offset_bottom = 568.0
+mouse_filter = 2
+texture = ExtResource("2_x")
+patch_margin_left = 38
+patch_margin_top = 38
+patch_margin_right = 38
+patch_margin_bottom = 38
+
+[node name="Header" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 450.0
+offset_bottom = 74.0
+mouse_filter = 2
+color = Color(0.1137, 0.2275, 0.1882, 0.9500)
+
+[node name="Name" type="Label" parent="Header"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 0.0
+offset_right = 316.0
+offset_bottom = 64.0
+mouse_filter = 2
+theme_type_variation = &"TooltipName"
+text = "Kỹ năng"
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Code" type="Label" parent="Header"]
+layout_mode = 0
+offset_left = 290.0
+offset_top = 0.0
+offset_right = 424.0
+offset_bottom = 64.0
+mouse_filter = 2
+theme_type_variation = &"TooltipCode"
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="IconClip" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 90.0
+offset_right = 106.0
+offset_bottom = 174.0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+texture = ExtResource("3_x")
+clip_children = 1
+
+[node name="Icon" type="TextureRect" parent="IconClip"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 84.0
+offset_bottom = 84.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="IconFrame" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 82.0
+offset_right = 114.0
+offset_bottom = 182.0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+texture = ExtResource("4_x")
+
+[node name="TypeLine" type="Label" parent="."]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 94.0
+offset_right = 444.0
+offset_bottom = 124.0
+mouse_filter = 2
+theme_type_variation = &"InkBodyBold"
+text = ""
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.1412, 0.2863, 0.1059, 1.0000)
+theme_override_font_sizes/font_size = 21
+
+[node name="LevelLine" type="Label" parent="."]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 122.0
+offset_right = 444.0
+offset_bottom = 150.0
+mouse_filter = 2
+theme_type_variation = &"InkLabel"
+text = ""
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 19
+
+[node name="StatusLine" type="Label" parent="."]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 148.0
+offset_right = 444.0
+offset_bottom = 176.0
+mouse_filter = 2
+theme_type_variation = &"InkBodyBold"
+text = ""
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 19
+
+[node name="Body" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 196.0
+offset_right = 436.0
+offset_bottom = 506.0
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Rows" type="GridContainer" parent="Body"]
+layout_mode = 2
+mouse_filter = 2
+columns = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 2
+
+[node name="Lv2" type="Label" parent="Body"]
+layout_mode = 2
+custom_minimum_size = Vector2(412.0, 0.0)
+theme_type_variation = &"InkBodyBold"
+theme_override_colors/font_color = Color(0.1412, 0.2863, 0.1059, 1.0000)
+autowrap_mode = 3
+text = ""
+
+[node name="Desc" type="Label" parent="Body"]
+layout_mode = 2
+custom_minimum_size = Vector2(412.0, 0.0)
+theme_type_variation = &"InkItalic"
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+text = ""
+
+[node name="Footer" type="Label" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 514.0
+offset_right = 450.0
+offset_bottom = 548.0
+mouse_filter = 2
+theme_type_variation = &"InkSmall"
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 16

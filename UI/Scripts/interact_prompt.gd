@@ -14,6 +14,7 @@ func show_for(t: Node3D, action_text: String, name_text: String, key_text := "E"
 	key.text = key_text
 	action.text = action_text
 	target_name.text = name_text
+	target_name.visible = name_text != ""
 	visible = true
 
 func _process(_d: float) -> void:

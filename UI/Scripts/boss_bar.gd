@@ -2,7 +2,7 @@
 extends Control
 class_name TWFBossBar
 
-const MARKER := preload("res://assets/ui/01_HUD/09_Boss/HUD_Boss_Phase_Marker.png")
+const MARKER := preload("res://assets/ui/Man_01_HUD/06_KeDich_Boss/BB_Phase.png")
 @onready var name_label: Label = $Name
 @onready var hp: TWFBar = $HP
 @onready var armor: TextureProgressBar = $Armor/Fill
@@ -15,7 +15,8 @@ func show_boss(boss_name: String, phases: Array = []) -> void:
 	for p in phases:
 		var m := TextureRect.new()
 		m.texture = MARKER
-		m.position = Vector2(markers.size.x * p / 100.0, -4)
+		m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		m.position = Vector2(markers.size.x * p / 100.0 - MARKER.get_width() * 0.5, -6)
 		markers.add_child(m)
 	visible = true
 

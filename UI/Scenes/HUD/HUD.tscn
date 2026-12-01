@@ -1,44 +1,47 @@
 [gd_scene format=3 uid="uid://b2ypl1xulcnr0"]
 
-[ext_resource type="Script" uid="uid://hw1c56egw07t" path="res://ui/scripts/hud.gd" id="1_dhege"]
-[ext_resource type="Theme" uid="uid://cn2xph4q8xklx" path="res://ui/theme/TWF_Theme.tres" id="2_rvxp8"]
-[ext_resource type="Texture2D" uid="uid://5yq61yxk8ulc" path="res://assets/ui/01_HUD/10_HieuUngManHinh/HUD_Vignette_LowHP.png" id="3_wwbh3"]
-[ext_resource type="PackedScene" uid="uid://b1ebrknvwy4s0" path="res://ui/scenes/hud/Player_Frame.tscn" id="4_dk5cu"]
-[ext_resource type="PackedScene" uid="uid://b881qedakc2r4" path="res://ui/scenes/hud/Minimap.tscn" id="5_pf6pt"]
-[ext_resource type="PackedScene" uid="uid://cygwd84et47t0" path="res://ui/scenes/hud/Quest_Tracker.tscn" id="6_c47mu"]
-[ext_resource type="PackedScene" uid="uid://b6gc8ka0kb7sg" path="res://ui/scenes/hud/Area_Banner.tscn" id="7_348h4"]
-[ext_resource type="PackedScene" uid="uid://bhva67axwum2w" path="res://ui/scenes/hud/QuestBanner.tscn" id="8_a0bi2"]
-[ext_resource type="PackedScene" path="res://UI/Scenes/HUD/Boss_Bar.tscn" id="9_xiqk4"]
-[ext_resource type="PackedScene" uid="uid://48o5ux8rosuq" path="res://ui/scenes/hud/Skill_Bar.tscn" id="10_tjx0j"]
-[ext_resource type="PackedScene" uid="uid://c1x4piy7lfeb3" path="res://ui/scenes/hud/Pact_Gold.tscn" id="12_i4me4"]
-[ext_resource type="Script" uid="uid://d4mn7qt5si4h1" path="res://ui/scripts/toast_stack.gd" id="13_hpflq"]
-[ext_resource type="PackedScene" uid="uid://83r3wpl6jkqs" path="res://ui/scenes/hud/Interact_Prompt.tscn" id="14_ndbxt"]
-[ext_resource type="Script" uid="uid://dqo648jmajrrv" path="res://ui/scripts/hud_binder.gd" id="15_pf6pt"]
-[ext_resource type="Texture2D" uid="uid://ddx4lpulfnk5h" path="res://assets/ui/01_HUD/08_ThongBao/HUD_Whisper_Sigil.png" id="21_wqovk"]
+[ext_resource type="Script" uid="uid://hw1c56egw07t" path="res://UI/Scripts/hud.gd" id="1_x"]
+[ext_resource type="Theme" uid="uid://cn2xph4q8xklx" path="res://UI/Theme/TWF_Theme.tres" id="2_x"]
+[ext_resource type="Texture2D" uid="uid://5yq61yxk8ulc" path="res://assets/ui/01_HUD/10_HieuUngManHinh/HUD_Vignette_LowHP.png" id="3_x"]
+[ext_resource type="PackedScene" uid="uid://cygwd84et47t0" path="res://UI/Scenes/HUD/Quest_Tracker.tscn" id="4_x"]
+[ext_resource type="PackedScene" uid="uid://b1ebrknvwy4s0" path="res://UI/Scenes/HUD/Player_Frame.tscn" id="5_x"]
+[ext_resource type="PackedScene" uid="uid://b881qedakc2r4" path="res://UI/Scenes/HUD/Minimap.tscn" id="6_x"]
+[ext_resource type="PackedScene" uid="uid://b6gc8ka0kb7sg" path="res://UI/Scenes/HUD/Area_Banner.tscn" id="7_x"]
+[ext_resource type="PackedScene" uid="uid://bhva67axwum2w" path="res://UI/Scenes/HUD/QuestBanner.tscn" id="8_x"]
+[ext_resource type="PackedScene" path="res://UI/Scenes/HUD/Boss_Bar.tscn" id="9_x"]
+[ext_resource type="PackedScene" uid="uid://48o5ux8rosuq" path="res://UI/Scenes/HUD/Skill_Bar.tscn" id="10_x"]
+[ext_resource type="Texture2D" uid="uid://cqsy1tlm1hclr" path="res://assets/ui/Man_01_HUD/05_ThongBao/WH_Sigil.png" id="11_x"]
+[ext_resource type="Script" uid="uid://d4mn7qt5si4h1" path="res://UI/Scripts/toast_stack.gd" id="12_x"]
+[ext_resource type="PackedScene" uid="uid://83r3wpl6jkqs" path="res://UI/Scenes/HUD/Interact_Prompt.tscn" id="13_x"]
+[ext_resource type="PackedScene" path="res://UI/Scenes/Book/WitchBook.tscn" id="14_x"]
+[ext_resource type="Script" uid="uid://dqo648jmajrrv" path="res://UI/Scripts/hud_binder.gd" id="15_x"]
 
-[node name="HUD" type="CanvasLayer" unique_id=238904527]
-script = ExtResource("1_dhege")
+[node name="HUD" type="CanvasLayer" unique_id=2012168031]
+script = ExtResource("1_x")
 
-[node name="Root" type="Control" parent="." unique_id=1486653987]
-texture_filter = 4
+[node name="Root" type="Control" parent="." unique_id=1410935404]
+texture_filter = 2
 layout_mode = 3
 anchors_preset = 0
-offset_right = 1635.5557
-offset_bottom = 920.00006
-scale = Vector2(0.29347825, 0.29347825)
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(0.25, 0.25)
 mouse_filter = 2
-theme = ExtResource("2_rvxp8")
+theme = ExtResource("2_x")
 
-[node name="LowHPVignette" type="TextureRect" parent="Root" unique_id=445223388]
+[node name="LowHPVignette" type="TextureRect" parent="Root" unique_id=953172418]
 visible = false
-layout_mode = 0
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("3_wwbh3")
+texture = ExtResource("3_x")
 expand_mode = 1
 
-[node name="WorldLayer" type="Control" parent="Root" unique_id=1471262967]
+[node name="WorldLayer" type="Control" parent="Root" unique_id=773719025]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -47,173 +50,148 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="PlayerFrame" parent="Root" unique_id=87454031 instance=ExtResource("4_dk5cu")]
+[node name="QuestTracker" parent="Root" unique_id=335612420 instance=ExtResource("4_x")]
 layout_mode = 0
-offset_left = 22.0
-offset_top = 22.0
-offset_right = 430.0
-offset_bottom = 112.0
-scale = Vector2(1.5630478, 1.5546443)
+offset_left = 18.0
+offset_top = 320.0
+offset_right = 488.0
+offset_bottom = 678.0
 
-[node name="Minimap" parent="Root" unique_id=2020327879 instance=ExtResource("5_pf6pt")]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -245.33337
-offset_top = 27.259258
-offset_right = -76.333374
-offset_bottom = 231.25926
-grow_horizontal = 0
-scale = Vector2(1.3029991, 1.3029991)
+[node name="PlayerFrame" parent="Root" unique_id=688292762 instance=ExtResource("5_x")]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 694.0
+offset_bottom = 284.0
 
-[node name="QuestTracker" parent="Root" unique_id=192188266 instance=ExtResource("6_c47mu")]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -295.55566
-offset_top = -110.00003
-offset_right = -25.555664
-offset_bottom = -2.000061
-grow_horizontal = 0
-grow_vertical = 2
-scale = Vector2(1.027106, 1.027106)
-
-[node name="AreaBanner" parent="Root" unique_id=1846981207 instance=ExtResource("7_348h4")]
+[node name="Minimap" parent="Root" unique_id=1606787884 instance=ExtResource("6_x")]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.51250005
-anchor_top = 0.029629631
-anchor_right = 0.5125001
-anchor_bottom = 0.029629631
-offset_left = -293.0371
-offset_top = 136.2963
-offset_right = 217.96289
-offset_bottom = 208.2963
-grow_horizontal = 2
-scale = Vector2(1.2858483, 1.2858483)
-metadata/_edit_use_anchors_ = true
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -320.0
+offset_top = 22.0
+offset_right = -20.0
+offset_bottom = 396.0
+grow_horizontal = 0
 
-[node name="QuestBanner" parent="Root" unique_id=1129947283 instance=ExtResource("8_a0bi2")]
-visible = false
+[node name="AreaBanner" parent="Root" unique_id=262632399 instance=ExtResource("7_x")]
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -299.8518
-offset_top = 190.8148
-offset_right = 179.1482
-offset_bottom = 276.81482
+offset_left = -380.0
+offset_top = 290.0
+offset_right = 380.0
+offset_bottom = 422.0
 grow_horizontal = 2
-scale = Vector2(1.2587264, 1.2330303)
 
-[node name="BossBar" parent="Root" unique_id=233694083 instance=ExtResource("9_xiqk4")]
+[node name="QuestBanner" parent="Root" unique_id=1313352840 instance=ExtResource("8_x")]
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -408.88885
-offset_top = 190.81482
-offset_right = 106.111145
-offset_bottom = 261.81482
+offset_left = -320.0
+offset_top = 440.0
+offset_right = 320.0
+offset_bottom = 590.0
 grow_horizontal = 2
-scale = Vector2(1.4707446, 1.4707446)
 
-[node name="SkillBar" parent="Root" unique_id=1695736338 instance=ExtResource("10_tjx0j")]
+[node name="BossBar" parent="Root" unique_id=1660556590 instance=ExtResource("9_x")]
 layout_mode = 1
-anchors_preset = 7
+anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -190.81488
-offset_top = -156.74072
-offset_right = 289.1853
-offset_bottom = -45.240723
+offset_left = -450.0
+offset_top = -340.0
+offset_right = 450.0
+offset_bottom = -210.0
 grow_horizontal = 2
 grow_vertical = 0
-scale = Vector2(1.0190645, 1.0190645)
 
-[node name="Whisper" type="VBoxContainer" parent="Root" unique_id=2000042714]
-visible = false
+[node name="SkillBar" parent="Root" unique_id=1989387303 instance=ExtResource("10_x")]
 layout_mode = 1
-anchors_preset = 7
+anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -572.4445
-offset_top = -320.2964
-offset_right = 267.55542
-offset_bottom = -266.2964
+offset_left = -360.0
+offset_top = -179.0
+offset_right = 350.0
+offset_bottom = 3.0
 grow_horizontal = 2
 grow_vertical = 0
-scale = Vector2(1.4120468, 1.4120468)
+
+[node name="Whisper" type="VBoxContainer" parent="Root" unique_id=2028359991]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -520.0
+offset_top = -470.0
+offset_right = 520.0
+offset_bottom = -360.0
+grow_horizontal = 2
+grow_vertical = 0
 mouse_filter = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = 2
 alignment = 2
 
-[node name="Header" type="HBoxContainer" parent="Root/Whisper" unique_id=139424329]
+[node name="Header" type="HBoxContainer" parent="Root/Whisper" unique_id=1558708804]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 5
+theme_override_constants/separation = 8
 alignment = 1
 
-[node name="Sigil" type="TextureRect" parent="Root/Whisper/Header" unique_id=1862944419]
-custom_minimum_size = Vector2(12, 14.5)
+[node name="Sigil" type="TextureRect" parent="Root/Whisper/Header" unique_id=892306615]
+custom_minimum_size = Vector2(28, 34)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("21_wqovk")
+texture = ExtResource("11_x")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="Root/Whisper/Header" unique_id=843558418]
+[node name="Label" type="Label" parent="Root/Whisper/Header" unique_id=140120058]
 layout_mode = 2
 theme_type_variation = &"CapsLabel"
-theme_override_colors/font_color = Color(0.8784314, 0.49803922, 0.627451, 1)
 text = "THỰC THỂ"
 vertical_alignment = 1
 
-[node name="Text" type="Label" parent="Root/Whisper" unique_id=926866520]
+[node name="Text" type="Label" parent="Root/Whisper" unique_id=1950084041]
 layout_mode = 2
 theme_type_variation = &"WhisperLabel"
 text = "“Lời thì thầm”"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PactGold" parent="Root" unique_id=2130419789 instance=ExtResource("12_i4me4")]
+[node name="ToastStack" type="VBoxContainer" parent="Root" unique_id=786846543]
 layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 27.25926
-offset_top = -184.00006
-offset_right = 243.25926
-offset_bottom = -94.00006
-grow_vertical = 0
-scale = Vector2(1.6212804, 1.6212804)
-
-[node name="ToastStack" type="VBoxContainer" parent="Root" unique_id=2042775111]
-layout_mode = 0
+anchors_preset = -1
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -267.0
-offset_top = -262.0
-offset_right = -22.0
-offset_bottom = -22.0
+offset_left = -460.0
+offset_top = -560.0
+offset_right = -24.0
+offset_bottom = -210.0
+grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 8
 alignment = 2
-script = ExtResource("13_hpflq")
+script = ExtResource("12_x")
 
-[node name="InteractPrompt" parent="Root" unique_id=1596119840 instance=ExtResource("14_ndbxt")]
+[node name="InteractPrompt" parent="Root" unique_id=1346924311 instance=ExtResource("13_x")]
 layout_mode = 0
 
-[node name="HUDBinder" type="Node" parent="." unique_id=734018970]
-script = ExtResource("15_pf6pt")
+[node name="WitchBook" parent="." unique_id=59070066 instance=ExtResource("14_x")]
+
+[node name="HUDBinder" type="Node" parent="." unique_id=1804237236]
+script = ExtResource("15_x")

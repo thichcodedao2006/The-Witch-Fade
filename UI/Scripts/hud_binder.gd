@@ -62,8 +62,8 @@ func bind_player(p: PlayerCharacter) -> void:
 		p.experience.leveled_up.connect(hud.show_level_up)
 	if p.skill_caster:
 		hud.bind_skills(p.skill_caster)
-	#if _inventory:
-		#hud.set_gold(_inventory.gold)
+	if _inventory:
+		hud.set_gold(_inventory.gold)
 
 func _process(_delta: float) -> void:
 	if _player and is_instance_valid(_player):

@@ -21,7 +21,8 @@ func _process(delta: float) -> void:
 	if hide_after > 0.0:
 		_t -= delta
 		if _t <= 0.0: visible = false
-	if target == null: return
+	if target == null or not is_instance_valid(target): return
 	var cam := get_viewport().get_camera_3d()
 	if cam:
-		position = cam.unproject_position(target.global_position + world_offset) - size * 0.5
+		var local := TWFUI.screen_to_local(get_parent() as CanvasItem, cam.unproject_position(target.global_position + world_offset))
+		position = local - size * 0.5
