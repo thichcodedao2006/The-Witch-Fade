@@ -13,9 +13,9 @@ signal open_documents(quest_id: String)
 signal tab_changed(tab_name: String)
 signal closed
 
-const ITEM := preload("res://ui/scenes/quest/quest_list_item.tscn")
-const OBJ := preload("res://ui/scenes/quest/objective_row.tscn")
-const CHIP := preload("res://ui/scenes/quest/reward_chip.tscn")
+const ITEM := preload("res://ui/scenes/quest/Quest_List_Item.tscn")
+const OBJ := preload("res://ui/scenes/quest/Objective_Row.tscn")
+const CHIP := preload("res://ui/scenes/quest/Reward_Chip.tscn")
 const TYPE_TEXT := {"main": "Chính", "side": "Phụ"}
 
 @onready var book: TWFBookFrame = $Book

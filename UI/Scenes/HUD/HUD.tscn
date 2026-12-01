@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://b2ypl1xulcnr0"]
 
-
-
 [ext_resource type="Script" uid="uid://hw1c56egw07t" path="res://ui/scripts/hud.gd" id="1_x"]
 [ext_resource type="Theme" uid="uid://cn2xph4q8xklx" path="res://ui/theme/TWF_Theme.tres" id="2_x"]
 [ext_resource type="Texture2D" uid="uid://5yq61yxk8ulc" path="res://assets/ui/01_HUD/10_HieuUngManHinh/HUD_Vignette_LowHP.png" id="3_x"]
@@ -17,7 +15,6 @@
 [ext_resource type="PackedScene" uid="uid://83r3wpl6jkqs" path="res://ui/scenes/hud/Interact_Prompt.tscn" id="13_x"]
 [ext_resource type="PackedScene" path="res://ui/scenes/Book/WitchBook.tscn" id="14_x"]
 [ext_resource type="Script" uid="uid://dqo648jmajrrv" path="res://ui/scripts/hud_binder.gd" id="15_x"]
-
 
 [node name="HUD" type="CanvasLayer" unique_id=2012168031]
 script = ExtResource("1_x")
@@ -94,10 +91,6 @@ offset_top = 290.0
 offset_right = 380.0
 offset_bottom = 422.0
 grow_horizontal = 2
-
-
-[node name="BossBar" parent="Root" unique_id=233694083 instance=ExtResource("9_pf6pt")]
-layout_mode = 0
 
 [node name="QuestBanner" parent="Root" unique_id=1313352840 instance=ExtResource("8_x")]
 layout_mode = 1

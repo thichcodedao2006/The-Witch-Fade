@@ -2,13 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-<<<<<<<< HEAD:claude_outputs/so_sanh_cach_cam_truong.png.import
-uid="uid://bxogm0hnaofn7"
-path="res://.godot/imported/so_sanh_cach_cam_truong.png-c01a5487802c051c58e4a4aec04aebe9.ctex"
-========
-uid="uid://bg0whegoe0r2l"
+uid="uid://b3crog2ao5be1"
 path="res://.godot/imported/tex_hive_floor.png-3bc70a924d5d42c58e9c433a20451d6e.ctex"
->>>>>>>> 42ff0c9e1dfddcacfd501cb67f1b59ed21e0f3e3:assets/meshes/beehive/interior/tex_hive_floor.png.import
 metadata={
 "vram_texture": false
 }
