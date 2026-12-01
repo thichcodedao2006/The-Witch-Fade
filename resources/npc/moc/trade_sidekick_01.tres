@@ -21,6 +21,6 @@ metadata/_custom_type_script = "uid://cjapja56xd75c"
 script = ExtResource("2_exfpr")
 npc_id = &"trade_sidekick_01"
 display_name = "Phụ thương"
-walk_speed = 2.5
+walk_speed = 4.0
 dialogs = Array[ExtResource("1_guv1k")]([SubResource("Resource_m2b27"), SubResource("Resource_xvtqa")])
 metadata/_custom_type_script = "uid://cxvugdvgnuagx"

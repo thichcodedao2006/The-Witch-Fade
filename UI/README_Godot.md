@@ -54,6 +54,11 @@ Gọi từ code: `hud.book.open("Kỹ năng")`, `hud.book.close()`.
 | `EquipmentBinder` | WitchBook/Inventory | StatsComponent, ItemInventory, **EquipmentComponent** (mới) |
 | `SkillTreeBinder` | WitchBook/Skills | SkillDB, SkillInventory, SkillCaster (gắn ô), ExperienceComponent (điểm), WorldState |
 
+<<<<<<< HEAD
+hud.tracker.set_quest("Nhiệm vụ chính", "Dấu vết của Tòa dị giáo", [
+	{"text": "Tìm trang nhật ký bị đốt", "progress": "2 / 3"},
+	{"text": "Gặp người gác đền", "done": true, "pre": true}])
+=======
 ### Luật cây kỹ năng (SkillTreeBinder)
 - Mỗi nút tốn 1 điểm kỹ năng; giữ chuột trái ~1 giây lên nút "có thể mở" để mở (có hiệu ứng).
 - Nút mở được khi nút cha đã học và số điểm đã đầu tư vào hệ ≥ `required_points` của nút.
@@ -63,6 +68,7 @@ Gọi từ code: `hud.book.open("Kỹ năng")`, `hud.book.close()`.
 - Kéo skill đã học vào ô 1–3 → `SkillCaster.equip()`; chuột phải để gỡ.
 - Hệ Mộc, Hỏa mở sẵn; hệ khác chỉ giữ-để-mở khi WorldState có cờ `skilltree.element.<hệ>.available`.
 - Cấu trúc cây nằm trong `SkillTree.tscn` (các node `Tree_moc/…`, sửa `kind / skill_id / required_points / requires` trong Inspector).
+>>>>>>> 42ff0c9e1dfddcacfd501cb67f1b59ed21e0f3e3
 
 ## Việc cần làm trong Editor
 1. **Trang bị:** thêm node `EquipmentComponent` (script `scripts/inventory/equipment_component.gd`) vào `scenes/player/player.tscn`,

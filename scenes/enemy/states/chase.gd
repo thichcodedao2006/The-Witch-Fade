@@ -32,6 +32,6 @@ func _should_give_up(e: EnemyCharacter) -> bool:
 		return true
 	if e.target.has_node("HealthComponent") and e.target.get_node("HealthComponent").is_dead:
 		return true                                   # mục tiêu đã chết
-	if e.data and e.distance_to_target() > e.data.lose_range:
+	if e.has_lost_target():
 		return true
 	return e.is_too_far_from_home()
