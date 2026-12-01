@@ -5,4 +5,5 @@
 [node name="EmberBigHitEffect" unique_id=541943736 instance=ExtResource("1_smrec")]
 
 [node name="AnimatedSprite3D" parent="." index="0" unique_id=325940135]
-pixel_size = 0.12
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7024354, 0)
+pixel_size = 0.0625

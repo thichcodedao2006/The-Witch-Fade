@@ -47,6 +47,7 @@ class Groups:
 	const INTERACTABLE := &"interactable"   # Rương, cửa, điểm nghỉ: phím tương tác
 	const BURNABLE := &"burnable"           # Dây leo khô, cỏ khô, tổ côn trùng
 	const CAMERA_RIG := &"camera_rig"       # Camera nhận lệnh rung (SkillInstance.shake_camera)
+	const WORLD_HOLD := &"world_hold"       # Đứng hình khi cutscene giữ thế giới (quái, đạn…)
 
 ## Tên chuẩn của animation (không gồm hướng). BaseCharacter tự ghép thêm
 ## hậu tố hướng: "run" → "run_down", "run_left"…
@@ -61,3 +62,4 @@ class Anim:
 	const FALL := "fall"
 	const WALK := "walk"
 	const SPRINT := "sprint"
+	const SCARED := "scared"

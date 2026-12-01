@@ -1,0 +1,100 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cabpopm8jsjha"]
+
+[ext_resource type="Texture2D" uid="uid://dxmohurjukuts" path="res://assets/monsters/moc/queen_bee/vfx/QBEE-03/QBEE-03_sheet.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="At_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(4, 4, 112, 64)
+
+[sub_resource type="AtlasTexture" id="At_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(120, 4, 112, 64)
+
+[sub_resource type="AtlasTexture" id="At_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(236, 4, 112, 64)
+
+[sub_resource type="AtlasTexture" id="At_4"]
+atlas = ExtResource("1_sheet")
+region = Rect2(352, 4, 112, 64)
+
+[sub_resource type="AtlasTexture" id="At_5"]
+atlas = ExtResource("1_sheet")
+region = Rect2(468, 4, 112, 64)
+
+[sub_resource type="AtlasTexture" id="At_6"]
+atlas = ExtResource("1_sheet")
+region = Rect2(584, 4, 112, 64)
+
+[sub_resource type="AtlasTexture" id="At_7"]
+atlas = ExtResource("1_sheet")
+region = Rect2(4, 72, 48, 48)
+
+[sub_resource type="AtlasTexture" id="At_8"]
+atlas = ExtResource("1_sheet")
+region = Rect2(56, 72, 48, 48)
+
+[sub_resource type="AtlasTexture" id="At_9"]
+atlas = ExtResource("1_sheet")
+region = Rect2(108, 72, 48, 48)
+
+[sub_resource type="AtlasTexture" id="At_10"]
+atlas = ExtResource("1_sheet")
+region = Rect2(160, 72, 48, 48)
+
+[sub_resource type="AtlasTexture" id="At_11"]
+atlas = ExtResource("1_sheet")
+region = Rect2(212, 72, 48, 48)
+
+[sub_resource type="AtlasTexture" id="At_12"]
+atlas = ExtResource("1_sheet")
+region = Rect2(264, 72, 48, 48)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_6")
+}],
+"loop": 1,
+"name": &"call",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_12")
+}],
+"loop": 0,
+"name": &"spawn",
+"speed": 12.0
+}]

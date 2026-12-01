@@ -4,6 +4,9 @@ extends Resource
 ## Một đòn của quái. Quái có thể có nhiều đòn, chọn theo khoảng cách, phase, trọng số.
 
 @export var skill: SkillData
+## Animation của đòn này (tên gốc, không kèm hướng), vd "sting".
+## Để trống: dùng anim_attack của quái.
+@export var anim := ""
 @export var min_range := 0.0          # người chơi gần hơn mức này thì không dùng
 @export var max_range := 2.0          # xa hơn thì không với tới
 @export var weight := 1.0             # nhiều đòn đủ điều kiện thì chọn ngẫu nhiên theo trọng số

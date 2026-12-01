@@ -9,15 +9,21 @@ extends BaseCharacter
 
 signal talk_started(by: Node3D)
 signal talk_ended
+signal left_scene
 
 @export var data: NPCData
 ## Đặt khi thả vào map: kéo các Marker3D vào. Ưu tiên hơn đi lòng vòng ngẫu nhiên.
 @export var patrol_points: Array[Node3D] = []
+## Cờ này đã bật thì NPC không xuất hiện nữa (vd. thương đội đã rời đi).
+@export var despawn_flag := ""
+## Còn sợ (state Scared) cho tới khi cờ này bật, vd. "moc.ambush.cleared". Trống = không dùng.
+@export var scared_until_flag := ""
 
 @export_group("Tên animation")
 @export var anim_idle: String = Constants.Anim.IDLE
 @export var anim_walk: String = Constants.Anim.RUN
 @export var anim_run: String = Constants.Anim.RUN
+@export var anim_scared: String = Constants.Anim.SCARED
 
 @export_group("Node trong scene")
 @export var interactable: Interactable
@@ -27,11 +33,15 @@ var follow_target: Node3D = null
 var home_position := Vector3.ZERO
 var patrol_index := 0
 var talk_partner: Node3D = null
+var leave_point := Vector3.ZERO
 
 var _threats: Array[Node3D] = []
 var _my_timeline := ""
 
 func _ready() -> void:
+	if despawn_flag != "" and WorldState.is_set(despawn_flag):
+		queue_free()
+		return
 	home_position = global_position
 	if threat_area:
 		threat_area.body_entered.connect(_on_threat_entered)
@@ -81,6 +91,20 @@ func end_talk() -> void:
 	if fsm and fsm.current_state == fsm.states.get("talk"):
 		fsm.change_state(fsm.states.follow if is_following() else fsm.states.idle)
 
+# =================== Rời đi ===================
+
+## Đi tới point rồi biến mất (state Leave). Cần node States/Leave.
+func leave(point: Vector3) -> void:
+	assert(fsm != null and fsm.states.has("leave"), "%s: thiếu state States/Leave" % name)
+	leave_point = point
+	talk_partner = null
+	fsm.change_state(fsm.states.leave)
+
+## State Leave gọi khi đã ra khỏi màn hình hoặc tới nơi.
+func finish_leave() -> void:
+	left_scene.emit()
+	queue_free()
+
 # =================== Đi theo ===================
 
 func start_following(target: Node3D) -> void:
@@ -91,6 +115,9 @@ func stop_following() -> void:
 
 func is_following() -> bool:
 	return follow_target != null and is_instance_valid(follow_target)
+
+func is_scared() -> bool:
+	return scared_until_flag != "" and not WorldState.is_set(scared_until_flag)
 
 # =================== Quái ===================
 

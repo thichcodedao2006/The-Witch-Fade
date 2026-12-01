@@ -3,4 +3,7 @@
 [ext_resource type="Script" uid="uid://bctdrjwle7e6e" path="res://scripts/area/see_through_zone.gd" id="1_lu4og"]
 
 [node name="SeeThroughZone" type="Area3D" unique_id=854651222]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
 script = ExtResource("1_lu4og")

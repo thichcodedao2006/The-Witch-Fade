@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="NPCData" format=3 uid="uid://gn3htnstmrp3"]
+
+[ext_resource type="Script" uid="uid://cjapja56xd75c" path="res://scripts/dialog/data/npc_dialog.gd" id="1_xb0qm"]
+[ext_resource type="Script" uid="uid://cxvugdvgnuagx" path="res://scripts/npc/data/npc_data.gd" id="2_1l2gv"]
+
+[sub_resource type="Resource" id="Resource_h3okb"]
+script = ExtResource("1_xb0qm")
+timeline = "merchant_thanks"
+require_flags = Array[String](["moc.ambush.cleared"])
+forbid_flags = Array[String](["quest.sq_moc_01.done"])
+priority = 20
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Resource_coj17"]
+script = ExtResource("1_xb0qm")
+timeline = "merchant_help"
+forbid_flags = Array[String](["moc.ambush.cleared"])
+priority = 10
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[resource]
+script = ExtResource("2_1l2gv")
+npc_id = &"trade_chief"
+display_name = "Chủ thương"
+walk_speed = 2.5
+dialogs = Array[ExtResource("1_xb0qm")]([SubResource("Resource_h3okb"), SubResource("Resource_coj17")])
+metadata/_custom_type_script = "uid://cxvugdvgnuagx"

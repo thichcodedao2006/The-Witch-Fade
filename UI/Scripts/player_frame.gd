@@ -50,6 +50,15 @@ func set_stamina(cur: float, max_value: float) -> void:
 	st_bar.set_value(cur, max_value)
 	st_label.text = "%d / %d" % [cur, max_value]
 	_update_stamina_tint()
+	
+func set_gold(amount: int) -> void:
+	# định dạng 1.240 kiểu Việt Nam
+	var s := str(amount)
+	var out := ""
+	while s.length() > 3:
+		out = "." + s.right(3) + out
+		s = s.left(s.length() - 3)
+	gold_label.text = s + out
 
 func flash_stamina_denied() -> void:
 	if _st_tw: _st_tw.kill()

@@ -66,7 +66,9 @@ func get_ratio() -> float:
 
 func _set_current(value: float) -> void:
 	value = clampf(value, 0.0, max_stamina)
-	if is_equal_approx(value, current):
+	# So sánh chính xác: is_equal_approx coi 1e-13 bằng 0 và chặn mất bước chốt về 0,
+	# khiến thể lực kẹt ở số dương cực nhỏ và sprint không bao giờ cạn.
+	if value == current:
 		return
 	current = value
 	stamina_changed.emit(current, max_stamina)

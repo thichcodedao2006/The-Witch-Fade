@@ -132,8 +132,8 @@ Ghép chuỗi nổ: 6 điểm cách nhau 2 m trên đường 12 m. Mỗi điểm
 
 ```gdscript
 for i in 6:
-    var p := origin + dir * (1.0 + i * 2.0)
-    get_tree().create_timer(i * 0.12).timeout.connect(_spawn_blast.bind(p))
+	var p := origin + dir * (1.0 + i * 2.0)
+	get_tree().create_timer(i * 0.12).timeout.connect(_spawn_blast.bind(p))
 ```
 
 ## 4. `pixel_size` đề xuất để khớp tầm trong tài liệu

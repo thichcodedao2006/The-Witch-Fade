@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://con656yqee1jv"]
+
+[ext_resource type="Script" uid="uid://d14w3q3vy8sgs" path="res://scenes/skills/enemy/moc/skills/melee_skill.gd" id="1_anukq"]
+[ext_resource type="PackedScene" uid="uid://cedkarbo7h0iw" path="res://scenes/skills/enemy/moc/instances/melee_hit.tscn" id="2_i63f6"]
+
+[node name="MeleeSkill" type="Node3D" unique_id=1211905510]
+script = ExtResource("1_anukq")
+hit_scene = ExtResource("2_i63f6")

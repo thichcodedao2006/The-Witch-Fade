@@ -8,6 +8,8 @@ signal status_removed(target: Node, status_id: StringName)
 signal reaction_triggered(target: Node, reaction_id: StringName, position: Vector3)
 signal skill_cast(caster: Node, skill_id: StringName)
 signal entity_died(entity: Node, killer: Node)
+signal boss_fight_started(boss: Node)
+signal boss_fight_ended(boss: Node)
 
 # --- World ---
 signal interactable_triggered(interactable: Node, by: Node)
@@ -35,3 +37,7 @@ signal quest_tracked_changed(quest: QuestData)   # null = không theo dõi gì
 # --- Exp ---
 ## Cộng XP cho Player. source: kẻ địch bị hạ, QuestData…
 signal xp_granted(amount: int, source: Object)
+
+# --- Cutscene ---
+signal cutscene_started(cutscene: Node)
+signal cutscene_ended(cutscene: Node)

@@ -1,0 +1,10 @@
+# Lính canh cổng Mộc Thành — tiếp nhận Thư giới thiệu từ người chơi (MQ-MOC-03 mục tiêu 1).
+
+gate_guard_old: Ngươi là ai? Vì sao lại tới cổng Mộc Thành?
+witch: Tôi tới đây để gặp Chủ thành. Đây là thư giới thiệu của tôi từ Trưởng làng Giao Thương.
+gate_guard_old (surprised): Hừm... đúng là dấu ấn của Trưởng làng Giao Thương.
+gate_guard_old: Ngài đứng đây chờ một lát để chúng tôi mang thư vào xác nhận.
+[signal arg="item:take:thu_gioi_thieu:1"]
+[signal arg="quest:objective:mq_moc_03:0"]
+gate_guard_young: Để tôi chạy vào trong trình báo ngay!
+[signal arg="flag:moc.castle.verifying"]

@@ -43,12 +43,14 @@ func _ready() -> void:
 	auto_hit_on_enter = true
 	collision_layer = 0
 	super._ready()
+	CutsceneDirector.join_world_hold(self)
 	hitted.connect(_on_hitted)
 	_velocity = direction.normalized() * speed
 	if visual:
 		_visual_scale = visual.scale
 		_orient_visual()
 		print("đạn bắt đầu ở Y = %.2f | hình ở Y = %.2f" % [global_position.y, visual.global_position.y])
+	
 
 ## Skill gọi để viên này mang thêm hiệu ứng đặc biệt.
 func enable_bonus_status() -> void:

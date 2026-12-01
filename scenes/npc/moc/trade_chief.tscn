@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dd024h3grqe1v"]
+
+[ext_resource type="PackedScene" uid="uid://b3r8bwpvfeod3" path="res://scenes/npc/npc_base.tscn" id="1_jgie4"]
+[ext_resource type="Resource" uid="uid://gn3htnstmrp3" path="res://resources/npc/moc/trade_chief.tres" id="2_plp63"]
+[ext_resource type="AnimationLibrary" uid="uid://brkbyg7iemjm3" path="res://assets/characters/npc/NPC06_chu_thuong/animations/chu_thuong_animations.tres" id="2_vg2py"]
+[ext_resource type="Texture2D" uid="uid://bp5gmleowvgto" path="res://assets/characters/npc/NPC06_chu_thuong/spritesheets/chu_thuong_spritesheet.png" id="3_plp63"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8a2u5"]
+height = 1.8745117
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sccaa"]
+size = Vector3(0.638916, 1.2969971, 0.6801758)
+
+[node name="TradeChief" unique_id=667874076 node_paths=PackedStringArray("interactable") instance=ExtResource("1_jgie4")]
+data = ExtResource("2_plp63")
+interactable = NodePath("Direction/Interactable")
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=692653151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8173883, 0)
+shape = SubResource("CapsuleShape3D_8a2u5")
+
+[node name="CollisionShape3D" parent="Direction/Interactable" parent_id_path=PackedInt32Array(827355837) index="0" unique_id=559674431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04724121, 0.74601245, 0.61131406)
+shape = SubResource("BoxShape3D_sccaa")
+
+[node name="AnimationPlayer" parent="." index="2" unique_id=1921030827]
+libraries/ = ExtResource("2_vg2py")
+
+[node name="Sprite3D" parent="." index="3" unique_id=680664117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05178523, 0)
+texture = ExtResource("3_plp63")
+hframes = 8
+vframes = 96
+frame = 197
+
+[node name="PromptPoint" parent="." index="4" unique_id=1157142945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8914466, 0)

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="NPCData" format=3 uid="uid://dyr3bscfsot8h"]
+
+[ext_resource type="Script" uid="uid://cjapja56xd75c" path="res://scripts/dialog/data/npc_dialog.gd" id="1_8fqkg"]
+[ext_resource type="Script" uid="uid://cxvugdvgnuagx" path="res://scripts/npc/data/npc_data.gd" id="2_yobgw"]
+
+[sub_resource type="Resource" id="Resource_yr5i2"]
+script = ExtResource("1_8fqkg")
+timeline = "helper1_safe"
+require_flags = Array[String](["moc.ambush.cleared"])
+priority = 10
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Resource_874fo"]
+script = ExtResource("1_8fqkg")
+timeline = "helper1_scared"
+forbid_flags = Array[String](["moc.ambush.cleared"])
+priority = 5
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[resource]
+script = ExtResource("2_yobgw")
+npc_id = &"trade_sidekick_02"
+display_name = "Thương phụ"
+walk_speed = 2.5
+dialogs = Array[ExtResource("1_8fqkg")]([SubResource("Resource_yr5i2"), SubResource("Resource_874fo")])
+metadata/_custom_type_script = "uid://cxvugdvgnuagx"

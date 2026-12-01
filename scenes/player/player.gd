@@ -18,8 +18,8 @@ var _invulnerable_until := 0.0
 var _invulnerable_running := false
 var controls_enabled := true
 var _diag_left_at := -1.0
-## Cạn thể lực khi sprint: phải thả phím sprint rồi bấm lại mới được sprint tiếp.
-var sprint_exhausted := false
+var _scripted_move_input := Vector2.ZERO
+var _scripted_move_speed_scale := 0.72
 
 func _ready() -> void:
 	fsm = FSM.new(self, $States, $States/Idle, true)
@@ -121,8 +121,54 @@ func set_controls_enabled(on: bool) -> void:
 	if interactor:
 		interactor.set_process_unhandled_input(on)
 	if not on:
+		_scripted_move_input = Vector2.ZERO
 		velocity.x = 0.0
 		velocity.z = 0.0
+
+## Kiểm tra nhân vật có đang bước tự động trong cutscene chuyển cảnh hay không.
+func has_scripted_move() -> bool:
+	return _scripted_move_input.length_squared() > 0.0001
+
+func get_scripted_move_input() -> Vector2:
+	return _scripted_move_input
+
+func get_scripted_move_speed_scale() -> float:
+	return _scripted_move_speed_scale
+
+## Dừng bước tự động và trả về trạng thái đứng yên.
+func clear_scripted_move() -> void:
+	_scripted_move_input = Vector2.ZERO
+	velocity.x = 0.0
+	velocity.z = 0.0
+	if fsm != null and fsm.states.has("idle") and fsm.current_state != fsm.states.dead:
+		fsm.change_state(fsm.states.idle)
+
+## Cho nhân vật tự bước mượt tới target_world_pos (dùng trong cutscene vào/ra cửa hang).
+## Dùng chung FSM walk + hướng 8 chiều + trọng lực thật, vẫn khóa bàn phím người chơi.
+func walk_to_point(
+	target_world_pos: Vector3,
+	speed_scale: float = 0.68,
+	max_duration: float = 1.4,
+	stop_dist: float = 0.35
+) -> void:
+	_scripted_move_speed_scale = clampf(speed_scale, 0.15, 1.5)
+	var elapsed: float = 0.0
+	while elapsed < max_duration:
+		if not is_instance_valid(self) or not is_inside_tree():
+			return
+		var delta_xz := Vector2(
+			target_world_pos.x - global_position.x,
+			target_world_pos.z - global_position.z
+		)
+		if delta_xz.length() <= stop_dist:
+			break
+		_scripted_move_input = delta_xz.normalized()
+		await get_tree().physics_frame
+		if not is_instance_valid(self) or not is_inside_tree():
+			return
+		elapsed += get_physics_process_delta_time()
+	if is_instance_valid(self):
+		clear_scripted_move()
 		
 ## Quay mặt theo input, có xử lý thả phím chéo.
 func face_input(input: Vector2) -> void:
@@ -134,7 +180,3 @@ func face_input(input: Vector2) -> void:
 			return
 	_diag_left_at = -1.0
 	change_direction(dir)
-
-func _input(event: InputEvent) -> void:
-	if event.is_action_released("sprint"):
-		sprint_exhausted = false

@@ -3,21 +3,59 @@
 [ext_resource type="Script" uid="uid://cxvugdvgnuagx" path="res://scripts/npc/data/npc_data.gd" id="1_h8b87"]
 [ext_resource type="Script" uid="uid://cjapja56xd75c" path="res://scripts/dialog/data/npc_dialog.gd" id="1_lw8m5"]
 
-[sub_resource type="Resource" id="Resource_vot8m"]
+[sub_resource type="Resource" id="Resource_moc02_report"]
 script = ExtResource("1_lw8m5")
-timeline = "chief_intro"
-forbid_flags = Array[String](["met_chief"])
+timeline = "trade_chief_moc02_report"
+require_flags = Array[String](["quest.mq_moc_02.active", "moc.miniboss.defeated"])
+priority = 40
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Resource_moc02_progress"]
+script = ExtResource("1_lw8m5")
+timeline = "trade_chief_moc02_progress"
+require_flags = Array[String](["quest.mq_moc_02.active"])
+forbid_flags = Array[String](["moc.miniboss.defeated"])
+priority = 35
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Resource_moc02_offer"]
+script = ExtResource("1_lw8m5")
+timeline = "trade_chief_moc02_offer"
+require_flags = Array[String](["quest.mq_moc_01.done"])
+forbid_flags = Array[String](["quest.mq_moc_02.active", "quest.mq_moc_02.done"])
+priority = 30
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Resource_moc03_idle"]
+script = ExtResource("1_lw8m5")
+timeline = "trade_chief_moc03_idle"
+require_flags = Array[String](["quest.mq_moc_03.active"])
+priority = 25
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Resource_ejn1j"]
+script = ExtResource("1_lw8m5")
+timeline = "trade_chief_report"
+require_flags = Array[String](["quest.mq_moc_01.active", "moc.gate.cleared", "moc.village.cleared"])
+priority = 20
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Resource_xghvy"]
+script = ExtResource("1_lw8m5")
+timeline = "trade_chief_siege"
+require_flags = Array[String](["quest.mq_moc_01.active"])
+forbid_flags = Array[String](["moc.village.cleared"])
 priority = 10
 metadata/_custom_type_script = "uid://cjapja56xd75c"
 
-[sub_resource type="Resource" id="Resource_gqwrh"]
+[sub_resource type="Resource" id="Resource_1o1v2"]
 script = ExtResource("1_lw8m5")
-timeline = "chief_idle"
+timeline = "trade_chief_idle"
 metadata/_custom_type_script = "uid://cjapja56xd75c"
 
 [resource]
 script = ExtResource("1_h8b87")
 npc_id = &"village_chief"
-display_name = "Trưởng làng"
-dialogs = Array[ExtResource("1_lw8m5")]([SubResource("Resource_vot8m"), SubResource("Resource_gqwrh")])
+display_name = "Trưởng làng Giao Thương"
+dialogs = Array[ExtResource("1_lw8m5")]([SubResource("Resource_moc02_report"), SubResource("Resource_moc02_progress"), SubResource("Resource_moc02_offer"), SubResource("Resource_moc03_idle"), SubResource("Resource_ejn1j"), SubResource("Resource_xghvy"), SubResource("Resource_1o1v2")])
 metadata/_custom_type_script = "uid://cxvugdvgnuagx"

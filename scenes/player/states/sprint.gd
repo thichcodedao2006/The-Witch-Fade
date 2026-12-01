@@ -1,38 +1,53 @@
 extends PlayerState
 
-## Chạy nhanh: trên mặt đất, giữ phím "sprint", tốn thể lực mỗi giây.
-## Thả phím sprint thì control_moving() tự chuyển về Walk.
-## Cạn thể lực: về Walk NGAY dù vẫn giữ Shift. Phải thả Shift rồi bấm lại mới sprint tiếp.
-
 ## Thể lực tiêu hao mỗi giây.
 @export var stamina_per_second := 10.0
-## Cần tối thiểu bấy nhiêu thể lực mới bắt đầu sprint được.
+## Thể lực tối thiểu để bắt đầu sprint.
 @export var min_stamina_to_start := 15.0
 
-## true: đã cạn (hoặc bị từ chối) và người chơi chưa thả phím sprint.
+## Đã cạn thể lực hoặc bị từ chối sprint.
+## Phải nhả Shift mới được sprint lại.
 var exhausted := false
 
+
 func _enter() -> void:
+	# Không cho sprint nếu đã bị khóa.
+	if exhausted:
+		change_state(fsm.states.walk)
+		return
+	exhausted = false
 	obj.set_sprinting(true)
 	obj.change_animation("sprint")
 
+
 func _update(delta: float) -> void:
-	# Kiểm tra thể lực TRƯỚC mọi thứ khác
-	if obj.stamina and not obj.stamina.drain(stamina_per_second * delta):
-		_exhaust()
+	if not Input.is_action_pressed("sprint"):
+		obj.set_sprinting(false)
+		exhausted = false
+		change_state(fsm.states.walk)
 		return
+	if exhausted:
+		obj.set_sprinting(false)
+		change_state(fsm.states.walk)
+		return
+	if obj.stamina:
+		if not obj.stamina.drain(stamina_per_second * delta):
+			_exhaust()
+			return
 	if control_dash():
 		return
 	if not control_moving():
+		obj.set_sprinting(false)
 		change_state(fsm.states.idle)
 		return
 	if not obj.is_on_floor():
+		obj.set_sprinting(false)
 		change_state(fsm.states.fall)
 
-## Có được vào Sprint không. Gọi mỗi frame từ PlayerState._ground_move_state().
+
 func can_enter() -> bool:
 	if not Input.is_action_pressed("sprint"):
-		exhausted = false                     # đã thả phím: cho phép lần bấm sau
+		exhausted = false
 		return false
 	if exhausted:
 		return false
@@ -41,10 +56,15 @@ func can_enter() -> bool:
 		return false
 	return true
 
+
 func _exhaust() -> void:
-	print("[Sprint] cạn thể lực → Walk")    # xóa sau khi test xong
-	_deny()
+	print("[Sprint] Hết thể lực -> Walk")
+	exhausted = true
+	obj.set_sprinting(false)
+	if obj.stamina:
+		obj.stamina.notify_denied()
 	change_state(fsm.states.walk)
+
 
 func _deny() -> void:
 	exhausted = true
