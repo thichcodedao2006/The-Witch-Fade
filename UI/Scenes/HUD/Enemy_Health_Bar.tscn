@@ -1,50 +1,54 @@
 [gd_scene format=3 uid="uid://vvv2i8n83qso"]
 
-[ext_resource type="Script" uid="uid://0fv1cxnj68jf" path="res://ui/scripts/enemy_health_bar.gd" id="1_cfu7q"]
-[ext_resource type="Script" uid="uid://dmuk0n1453hw4" path="res://ui/scripts/twf_bar.gd" id="2_3g04c"]
-[ext_resource type="Texture2D" uid="uid://bye8bbmr4g4yg" path="res://assets/ui/01_HUD/07_KeDich/HUD_Enemy_Bar_Frame.png" id="3_ueg03"]
-[ext_resource type="Texture2D" uid="uid://ot0iwwiiwid8" path="res://assets/ui/01_HUD/07_KeDich/HUD_Enemy_Bar_Lag.png" id="4_lyf05"]
-[ext_resource type="Texture2D" uid="uid://dkghnavnjb32e" path="res://assets/ui/01_HUD/07_KeDich/HUD_Enemy_Bar_Fill.png" id="5_gfiwt"]
+[ext_resource type="Script" path="res://ui/scripts/enemy_health_bar.gd" id="1_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/06_KeDich_Boss/EB_Frame.png" id="2_x"]
+[ext_resource type="Script" path="res://ui/scripts/twf_bar.gd" id="3_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/06_KeDich_Boss/EB_Lag.png" id="4_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/06_KeDich_Boss/EB_Fill.png" id="5_x"]
 
-[node name="EnemyHealthBar" type="Control" unique_id=2108134534]
+[node name="EnemyHealthBar" type="Control"]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 50.0
-offset_bottom = 7.0
+offset_right = 128.0
+offset_bottom = 18.0
 mouse_filter = 2
-script = ExtResource("1_cfu7q")
+script = ExtResource("1_x")
 
-[node name="Bar" type="Control" parent="." unique_id=573498783]
-anchors_preset = 0
-offset_right = 50.0
-offset_bottom = 7.0
-mouse_filter = 2
-script = ExtResource("2_3g04c")
-
-[node name="Frame" type="TextureRect" parent="Bar" unique_id=253590927]
+[node name="Frame" type="TextureRect" parent="."]
 layout_mode = 0
-offset_right = 50.0
-offset_bottom = 7.0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 130.0
+offset_bottom = 20.0
 mouse_filter = 2
-texture = ExtResource("3_ueg03")
+texture = ExtResource("2_x")
 
-[node name="Lag" type="TextureProgressBar" parent="Bar" unique_id=1100617926]
+[node name="Bar" type="Control" parent="."]
 layout_mode = 0
-offset_left = 1.0
-offset_top = 1.0
-offset_right = 50.0
-offset_bottom = 6.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 125.0
+offset_bottom = 15.0
+mouse_filter = 2
+script = ExtResource("3_x")
+
+[node name="Lag" type="TextureProgressBar" parent="Bar"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 122.0
+offset_bottom = 12.0
 mouse_filter = 2
 value = 100.0
+texture_progress = ExtResource("4_x")
 nine_patch_stretch = true
-texture_progress = ExtResource("4_lyf05")
 
-[node name="Fill" type="TextureProgressBar" parent="Bar" unique_id=1843275219]
+[node name="Fill" type="TextureProgressBar" parent="Bar"]
 layout_mode = 0
-offset_left = 1.0
-offset_top = 1.0
-offset_right = 1.0
-offset_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 122.0
+offset_bottom = 12.0
 mouse_filter = 2
 value = 100.0
-texture_progress = ExtResource("5_gfiwt")
+texture_progress = ExtResource("5_x")

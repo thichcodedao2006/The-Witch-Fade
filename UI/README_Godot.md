@@ -1,116 +1,85 @@
-# The Witch Fade – Scene UI cho Godot 4 (khung 1080 × 920)
+# The Witch Fade – UI (bản v7: HUD + Sổ phù thủy)
 
-Đã chạy thử trên Godot 4.3 và 4.7.2, cả trong editor lẫn khi chạy game.
+Khung thiết kế **1920×1080 = 4 × viewport 480×270** của dự án. Mỗi màn có một node gốc được
+`TWFUI.fit_control()` thu về đúng khung hiển thị (0,25 khi viewport 480×270), nên tỉ lệ luôn giữ nguyên.
+Asset vẽ đúng kích thước khung thiết kế (`TWFUI.K = 1`).
 
-## Cài đặt
-1. Xoá thư mục UI cũ (`TheWitchFade_UI_v2` hoặc `UI` bản trước) khỏi project.
-2. Chép **cả thư mục `UI`** vào gốc project → `res://UI/`. Không đổi tên thư mục này.
-3. *Project Settings → Display → Window*: Viewport Width **1080**, Height **920** (khung thiết kế; kích thước khác vẫn chạy được, UI tự thu phóng vừa khung), Stretch Mode **canvas_items**, Aspect **expand**.
-4. Mở `UI/05_Godot/Scenes/Demo/Demo_HUD_KhamPha.tscn`, bấm **F6**.
-
-## Bố cục (khung 1080 × 920, lề 22 px)
-| Khối | Anchor | Vị trí · kích thước |
-| --- | --- | --- |
-| PlayerFrame | trên trái | (22, 22) · 408 × 90 |
-| Minimap | trên phải | (889, 22) · 169 × 204 |
-| AreaBanner / BossBar | trên giữa | y 118 · 511 / 515 rộng |
-| QuestBanner | trên giữa | y 200 |
-| QuestTracker | trái, giữa | (22, 388) · 270 rộng |
-| Whisper | dưới giữa | ngay trên SkillBar |
-| SkillBar | dưới giữa | (300, 790) · 480 × 112 |
-| PactGold | dưới trái | (22, 808) · 216 × 90 |
-| ToastStack | dưới phải | (813, 658) · 245 rộng, xếp từ dưới lên |
-| QuestJournal | toàn khung | cột trái 351 px, khung chi tiết co giãn |
-
-Sprite trong `01_HUD`, `02_Quest` đã thu còn 60 % so với bản 1920×1080 (`TWFUI.K = 0.6`).
-
-## Khung hiển thị (đường xanh trong editor)
-- HUD và Sổ nhiệm vụ **luôn nằm gọn trong khung đường xanh** – tức kích thước viewport đặt trong *Project Settings → Display → Window* – cả khi mở scene trong editor lẫn khi chạy game.
-- Bố cục thiết kế cho khung 1080 × 920. Nếu khung đường xanh khác kích thước, `TWFUI.fit_control()` thu phóng đồng đều toàn bộ UI cho vừa khung (không méo, không chồng), các khối vẫn bám đúng góc/cạnh.
-- Đã đo tự động ở các khung 1080×920, 1152×648 (mặc định Godot), 1280×720, 1920×1080: không khối nào ra ngoài khung, không khối nào chồng nhau.
-- `HUD.tscn` và `QuestJournal.tscn` dùng script `@tool` để tính lại ngay trong editor. Đổi kích thước viewport trong Project Settings xong thì đóng/mở lại scene để cập nhật.
-- Tắt chế độ tự vừa khung: bỏ chọn `fit_viewport` trên node `HUD`.
-- Ô kỹ năng / tuyệt kỹ chạy cả trong editor: phím, mana, icon từng ô hiện đúng khi mở scene.
-- Ảnh kiểm tra: `00_Preview/Godot_Editor_*.png` (editor), `00_Preview/Godot_1080x920_*.png` (khi chạy).
-
-## Thư mục `05_Godot`
+## Thư mục
 ```
-05_Godot/
-├── Theme/TWF_Theme.tres          theme chung: font, màu, nút, tab, checkbox, thanh cuộn
-├── Scripts/                      21 script (class_name TWF...)
-├── Scenes/
-│   ├── HUD/HUD.tscn              ★ HUD hoàn chỉnh (CanvasLayer) – thêm vào scene gameplay
-│   ├── HUD/…                     các phần con: PlayerFrame, SkillBar, SkillSlot, UltSlot, PactGold,
-│   │                             Minimap, QuestTracker, TrackerRow, Toast, AreaBanner, QuestBanner,
-│   │                             BossBar, InteractPrompt, EnemyHealthBar, DamageNumber
-│   ├── Quest/QuestJournal.tscn   ★ Sổ phù thủy – tab Nhiệm vụ
-│   ├── Quest/…                   QuestListItem, ObjectiveRow, RewardChip
-│   └── Demo/                     3 cảnh xem thử có dữ liệu mẫu
-├── Tools/build_ui.gd             dựng lại toàn bộ scene (đổi tỉ lệ: sửa hằng số K)
-└── Demo_Assets/                  ảnh nền minh hoạ + bản đồ mẫu cho minimap (chỉ để demo)
+UI/
+├── Theme/TWF_Theme.tres         theme chung: font Texturina (nội dung) + Grenze Gotisch (tiêu đề), nút, tab, checkbox, thanh cuộn
+├── Scripts/                     script (class_name TWF…) + binder nối gameplay
+└── Scenes/
+	├── HUD/        HUD.tscn ★ (CanvasLayer, đã có trong levels/level1/Wood.tscn)
+	│               Player_Frame, Minimap, Skill_Bar, SkillSlot, Element_Orb, Quest_Tracker, Tracker_Row,
+	│               Area_Banner, QuestBanner, Toast, Interact_Prompt, Boss_Bar, Enemy_Health_Bar, Damage_Number
+	├── Book/       WitchBook.tscn ★ (gắn sẵn trong HUD.tscn) · Book_Frame.tscn (bìa + tab + gợi ý phím, dùng chung)
+	├── Quest/      QuestJournal.tscn (trang Nhiệm vụ) · Quest_List_Item · Objective_Row · Reward_Chip
+	├── Equipment/  Equipment.tscn (trang Túi đồ) · Item_Slot · Stat_Row · Item_Tooltip
+	└── Skills/     SkillTree.tscn (trang Kỹ năng) · Skill_Node · Element_Medallion · Loadout_Slot ·
+					Skill_Tooltip · Unlock_VFX_Skill · Unlock_VFX_Element
+
+assets/ui/
+├── Man_00_SoPhuThuy_Chung/   khung sách, tab, phím, nút gỗ, thanh cuộn, tooltip, checkbox, bộ lọc
+├── Man_01_HUD/               01_KhungNhanVat · 02_Minimap · 03_ThanhKyNang · 04_TheoDoiNhiemVu ·
+│                             05_ThongBao · 06_KeDich_Boss · 07_TuongTac
+├── Man_02_SoNhiemVu/         dòng nhiệm vụ, tag Mới, dấu Hoàn thành, icon
+├── Man_03_TrangBi/           01_KhungVatPham · 02_OTrong · 03_IconTrangBi · 04_ChiSo · 05_NhanVat
+├── Man_04_KyNang/            01_NutCay · 03_NguHanh · 04_ThanhKyNang · 05_Icon · 06_VFX (sprite sheet mở khoá)
+└── 04_Fonts/                 + Texturina, Texturina-Italic, GrenzeGotisch (OFL)
 ```
+Thư mục cũ `assets/ui/01_HUD`, `02_Quest`, `03_Icons` không còn được scene mới dùng, trừ
+`01_HUD/10_HieuUngManHinh/HUD_Vignette_LowHP.png` (viền đỏ khi máu thấp) và các scene cũ chưa dùng
+(`Pact_Gold.tscn`, `Ult_Slot.tscn`).
 
-## Dùng HUD
-Thêm `HUD.tscn` vào scene gameplay (hoặc khai báo làm Autoload), rồi gọi:
-```gdscript
-@onready var hud: TWFHud = $HUD
+## Mở Sổ phù thủy
+`WitchBook` nằm trong HUD, tự tạm dừng game (GameManager → MENU) khi mở. Phím mặc định
+(đổi trong Inspector của node `HUD/WitchBook`, không sửa Input Map):
 
-hud.set_hp(82, 120)              # máu (≤30% tự bật viền đỏ)
-hud.set_mana(46, 80)
-hud.set_xp(68)                   # %
-hud.set_level(4)
-hud.add_status("giap_vo_cay", 8) # giap_vo_cay | roi_troi | cham | bong, đếm ngược tự xoá
-hud.set_pact(35, 60)             # năng lượng giao kèo
-hud.set_gold(1240)               # hiện "1.240"
+| Phím | Việc |
+|---|---|
+| I | Túi đồ (Trang bị) |
+| K | Kỹ năng |
+| J | Nhiệm vụ |
+| Q / E | Đổi trang khi sổ đang mở |
+| Esc | Đóng |
 
-hud.skills.start_cooldown(0, 2.4)                          # kỹ năng 1–3 = index 0–2
-hud.skills.set_skill_state(1, TWFSkillSlot.State.NO_MANA)  # READY | ACTIVE | NO_MANA
-hud.skills.set_ult_charge(100)                             # 0–100, đầy thì phát sáng
+Gọi từ code: `hud.book.open("Kỹ năng")`, `hud.book.close()`.
 
-hud.toast(icon_texture, "+35 tiền")                                  # góc phải dưới, tối đa 4
-hud.toast(icon, "+1 Tinh thể mana", "Năng lượng giao kèo 35 / 60", "pact")
-hud.show_area("KHU VỰC MỚI", "Làng Hệ Mộc")
-hud.show_quest_banner("new", "Lá thư không người nhận", "Nhận từ: Người đưa thư")  # new | update | done | pre
-hud.whisper("Thêm một linh hồn nữa thôi…")
+## Binder (cầu nối gameplay ↔ UI)
+| Binder | Gắn ở | Đọc / ghi |
+|---|---|---|
+| `HudBinder` | HUD | Health/Mana/Stamina/Experience, SkillCaster, ItemInventory (tiền), QuestManager, EventBus |
+| `QuestJournalBinder` | WitchBook/Journal | QuestDB, QuestManager (theo dõi 1 nhiệm vụ) |
+| `EquipmentBinder` | WitchBook/Inventory | StatsComponent, ItemInventory, **EquipmentComponent** (mới) |
+| `SkillTreeBinder` | WitchBook/Skills | SkillDB, SkillInventory, SkillCaster (gắn ô), ExperienceComponent (điểm), WorldState |
 
+<<<<<<< HEAD
 hud.tracker.set_quest("Nhiệm vụ chính", "Dấu vết của Tòa dị giáo", [
 	{"text": "Tìm trang nhật ký bị đốt", "progress": "2 / 3"},
 	{"text": "Gặp người gác đền", "done": true, "pre": true}])
+=======
+### Luật cây kỹ năng (SkillTreeBinder)
+- Mỗi nút tốn 1 điểm kỹ năng; giữ chuột trái ~1 giây lên nút "có thể mở" để mở (có hiệu ứng).
+- Nút mở được khi nút cha đã học và số điểm đã đầu tư vào hệ ≥ `required_points` của nút.
+- Mở khoá → `SkillInventory.add_skill`, Tăng cấp → `SkillInventory.upgrade`,
+  Sức mạnh → +8% sát thương hệ (modifier `skill_tree_power_<hệ>` trên StatsComponent).
+- Tuyệt kỹ không mua bằng điểm; khi đã có trong SkillInventory thì kéo vào ô 4.
+- Kéo skill đã học vào ô 1–3 → `SkillCaster.equip()`; chuột phải để gỡ.
+- Hệ Mộc, Hỏa mở sẵn; hệ khác chỉ giữ-để-mở khi WorldState có cờ `skilltree.element.<hệ>.available`.
+- Cấu trúc cây nằm trong `SkillTree.tscn` (các node `Tree_moc/…`, sửa `kind / skill_id / required_points / requires` trong Inspector).
+>>>>>>> 42ff0c9e1dfddcacfd501cb67f1b59ed21e0f3e3
 
-hud.prompt.show_for(npc_node3d, "Nói chuyện", "Bà lão bán thuốc")   # bám theo NPC 3D
-hud.prompt.hide()
+## Việc cần làm trong Editor
+1. **Trang bị:** thêm node `EquipmentComponent` (script `scripts/inventory/equipment_component.gd`) vào `scenes/player/player.tscn`,
+   gán `stats` = StatsComponent, `inventory` = ItemInventory. Tạo vật phẩm trang bị: file `.tres` trong `resources/items/`
+   dùng script `EquipmentData` (ô, độ hiếm, cấp, danh sách StatModifier).
+2. **Icon skill:** nếu SkillData.icon còn trống, UI tự dùng icon vẽ sẵn trong `Man_04_KyNang/05_Icon` (theo id). Gán icon trong `.tres` để thay.
+3. (Tuỳ chọn) Thêm `@export var giver_name` và `@export var location` vào QuestData để Sổ nhiệm vụ hiện người giao / địa điểm.
+4. Mở dự án một lần để Godot import ảnh/font mới và tạo file `.uid` cho script mới.
 
-hud.boss.show_boss("Thẩm phán Rễ Đen", [70, 30]); hud.boss.set_hp(57, 100); hud.boss.set_armor(60)
+## Chưa có trong gameplay (UI hiển thị "—" hoặc 0%)
+Chí mạng, Tốc đánh, Giảm hồi chiêu, Kháng theo hệ; nút "Đánh dấu trên bản đồ"/"Xem tài liệu" mới phát signal.
 
-hud.spawn_damage(enemy.global_position + Vector3.UP * 2, 48, "khac_che")  # thuong | khac_che | chi_mang | bi_tru | hoi_mau
-var bar := hud.create_enemy_bar(enemy)   # thanh máu trên đầu quái, tự ẩn sau 3 giây
-bar.damage(hp, max_hp)
-```
-### Minimap
-```gdscript
-hud.minimap.map_texture = preload("res://map_lang_he_moc.png")   # ảnh bản đồ nhìn từ trên xuống
-hud.minimap.world_rect = Rect2(-64, -36, 128, 72)  # vùng thế giới (x, z, rộng, sâu – mét) mà ảnh phủ
-hud.minimap.set_player_position(Vector2(player.global_position.x, player.global_position.z))
-hud.minimap.set_marker("npc_1", "quest_npc", Vector2(x, z))   # objective | quest_npc | checkpoint | enemy
-hud.minimap.set_area_name("Làng Hệ Mộc")
-```
-Nút + / − phóng to, thu nhỏ (giới hạn 0,5–3). Ảnh bản đồ được cắt tròn bằng `HUD_Minimap_Mask` (Clip Children).
-
-## Dùng Sổ phù thủy – Nhiệm vụ
-```gdscript
-var journal: TWFQuestJournal = preload("res://UI/05_Godot/Scenes/Quest/QuestJournal.tscn").instantiate()
-add_child(journal)
-journal.set_quests(quests)   # cấu trúc dữ liệu: xem đầu file Scripts/quest_journal.gd hoặc Demo/demo_quest.gd
-journal.track_toggled.connect(func(id, on): ...)   # chỉ theo dõi 1 nhiệm vụ một lúc
-journal.mark_on_map.connect(func(id): ...)
-journal.open_documents.connect(func(id): ...)
-journal.tab_changed.connect(func(tab): ...)        # Túi đồ, Kỹ năng, Bản đồ… (chưa làm nội dung)
-journal.closed.connect(func(): journal.queue_free())   # Esc
-```
-Bộ lọc Tất cả / Chính / Phụ / Đã xong, ô nhiệm vụ đổi khung theo trạng thái (đang chọn, NPC đã chết, đã xong).
-
-## Ghi chú
-- Chân dung nhân vật đang là icon giữ chỗ (`PlayerFrame/Portrait/Image`) – thay bằng ảnh thật.
-- Toàn bộ chữ do engine vẽ bằng font trong `04_Fonts`, sửa trực tiếp trong scene hoặc qua code.
-- Các node nền đặt Mouse Filter = Ignore để không chặn input gameplay; chỉ nút minimap và Sổ phù thủy nhận chuột.
-- Phím (Q/E đổi tab, T theo dõi, M bản đồ, phím 1–3, R, Space) mới hiển thị trên UI; cần tự gán trong Input Map.
+## Lưu ý
+`Tools/build_ui.gd` là công cụ dựng bộ UI cũ (khung 1080×920) – **không chạy lại**, sẽ tạo lại scene cũ.

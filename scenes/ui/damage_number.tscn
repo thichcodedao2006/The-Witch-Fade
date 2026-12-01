@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://dnoe0guhap0rt"]
-
-[ext_resource type="Script" uid="uid://bitdu63bkc2yv" path="res://scenes/ui/damage_number.gd" id="1_ul084"]
-
-[node name="DamageNumber" type="Label3D" unique_id=2099010573]
-text = "Hello"
-font_size = 150
-script = ExtResource("1_ul084")

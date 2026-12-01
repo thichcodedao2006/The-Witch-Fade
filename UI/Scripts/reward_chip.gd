@@ -1,24 +1,17 @@
+## Ô phần thưởng (giấy nhạt + icon + chữ).
 extends PanelContainer
-const TEX := {
-	"xp": preload("res://assets/ui/02_Quest/03_ChiTiet/Quest_Chip_XP.png"),
-	"gold": preload("res://assets/ui/02_Quest/03_ChiTiet/Quest_Chip_Gold.png"),
-	"pact": preload("res://assets/ui/02_Quest/03_ChiTiet/Quest_Chip_Pact.png"),
-	"item": preload("res://assets/ui/02_Quest/03_ChiTiet/Quest_Chip_Item.png"),
-}
-const COLOR := {"xp": "#E3C25C", "gold": "#EBC27A", "pact": "#F0A6BF", "item": "#E4D6A9"}
-@onready var label: Label = $Label
+class_name TWFRewardChip
 
-func setup(kind: String, t: String) -> void:
-	var sb := StyleBoxTexture.new()
-	sb.texture = TEX[kind]
-	sb.texture_margin_left = 26
-	sb.texture_margin_right = 12
-	sb.texture_margin_top = 10
-	sb.texture_margin_bottom = 10
-	sb.content_margin_left = 29
-	sb.content_margin_right = 13
-	sb.content_margin_top = 5
-	sb.content_margin_bottom = 5
-	add_theme_stylebox_override("panel", sb)
+const ICON := {
+	"xp": preload("res://assets/ui/Man_02_SoNhiemVu/QJ_Icon_XP.png"),
+	"gold": preload("res://assets/ui/Man_02_SoNhiemVu/QJ_Icon_Gold.png"),
+	"item": preload("res://assets/ui/Man_02_SoNhiemVu/QJ_Icon_Item.png"),
+	"pact": preload("res://assets/ui/Man_02_SoNhiemVu/QJ_Icon_Item.png"),
+}
+@onready var icon: TextureRect = $Row/Icon
+@onready var label: Label = $Row/Label
+
+func setup(kind: String, t: String, received := false) -> void:
+	icon.texture = ICON.get(kind, ICON["item"])
 	label.text = t
-	label.add_theme_color_override("font_color", Color(COLOR[kind]))
+	modulate = Color(1, 1, 1, 0.6) if received else Color.WHITE

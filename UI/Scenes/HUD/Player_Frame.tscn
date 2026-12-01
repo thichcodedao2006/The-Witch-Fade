@@ -1,302 +1,262 @@
 [gd_scene format=3 uid="uid://b1ebrknvwy4s0"]
 
-[ext_resource type="Script" uid="uid://0bi3a5yyq2m2" path="res://ui/scripts/player_frame.gd" id="1_w2etv"]
-[ext_resource type="Texture2D" uid="uid://culw87slnotty" path="res://assets/ui/01_HUD/01_KhungNhanVat/HUD_Portrait_Frame.png" id="2_m0cv4"]
-[ext_resource type="Texture2D" uid="uid://dn2glcwh1xp88" path="res://assets/ui/03_Icons/PNG_72px/Icon_ChanDung.png" id="3_6d2pv"]
-[ext_resource type="Texture2D" uid="uid://bh1s28ifxls4l" path="res://assets/ui/01_HUD/01_KhungNhanVat/HUD_Level_Badge.png" id="4_3dw00"]
-[ext_resource type="Texture2D" uid="uid://be5cvc5hx36wi" path="res://assets/ui/02_Quest/02_DanhSach/Quest_ListItem_Selected.png" id="5_ncyy6"]
-[ext_resource type="Script" uid="uid://dmuk0n1453hw4" path="res://ui/scripts/twf_bar.gd" id="6_3uvn6"]
-[ext_resource type="Texture2D" uid="uid://op2uwxmut603" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_HP_Frame.png" id="7_e6uor"]
-[ext_resource type="Texture2D" uid="uid://c6t0bxerhewm3" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_Lag_Fill.png" id="8_djcpt"]
-[ext_resource type="Texture2D" uid="uid://d3xhtdb1tnor5" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_HP_Fill.png" id="9_y7ub3"]
-[ext_resource type="Texture2D" uid="uid://bmrm8dpya6pkg" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_Mana_Frame.png" id="10_f82pi"]
-[ext_resource type="Texture2D" uid="uid://syqsgl587jnq" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_Mana_Fill.png" id="11_xh6ba"]
-[ext_resource type="Texture2D" uid="uid://b4maekph7w727" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_Stamina_Frame.png" id="12_xnsl7"]
-[ext_resource type="Texture2D" uid="uid://cf4wbm78hv3sv" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_Stamina_Fill.png" id="13_hc7p4"]
-[ext_resource type="Texture2D" uid="uid://cudwylyckiru0" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_XP_Frame.png" id="14_fpbjs"]
-[ext_resource type="Texture2D" uid="uid://dcj36c5vxf2qf" path="res://assets/ui/01_HUD/02_ThanhChiSo/HUD_Bar_XP_Fill.png" id="15_f4g61"]
-[ext_resource type="Texture2D" uid="uid://deimyg8ipdycy" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Gold_Plate.png" id="16_t15hh"]
-[ext_resource type="Texture2D" uid="uid://b83dr7g44jteu" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Icon_Gold.png" id="17_vr417"]
+[ext_resource type="Script" uid="uid://0bi3a5yyq2m2" path="res://ui/scripts/player_frame.gd" id="1_x"]
+[ext_resource type="Texture2D" uid="uid://64tww8abi5ph" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Gold_Tag.png" id="2_x"]
+[ext_resource type="Texture2D" uid="uid://cfmrxmoyu7tyw" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Base.png" id="3_x"]
+[ext_resource type="Texture2D" uid="uid://jlopfmqtv2mg" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_XPRing_Fill.png" id="4_x"]
+[ext_resource type="Texture2D" uid="uid://b2tikhd7qj7f3" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Portrait_Mask.png" id="5_x"]
+[ext_resource type="Texture2D" uid="uid://cle37niovobyf" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Portrait_BG.png" id="6_x"]
+[ext_resource type="Texture2D" uid="uid://b4x1rhyh1bgyd" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Portrait_Witch.png" id="7_x"]
+[ext_resource type="Texture2D" uid="uid://27llx6l7np0p" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Ring_Over.png" id="8_x"]
+[ext_resource type="Texture2D" uid="uid://48ni854t2iis" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Level_Shield.png" id="9_x"]
+[ext_resource type="Script" uid="uid://dmuk0n1453hw4" path="res://ui/scripts/twf_bar.gd" id="10_x"]
+[ext_resource type="Texture2D" uid="uid://e8th85r5i55x" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Bar_Lag.png" id="11_x"]
+[ext_resource type="Texture2D" uid="uid://lqr2w11xila6" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Bar_HP_Fill.png" id="12_x"]
+[ext_resource type="Texture2D" uid="uid://b5l24vbdj6e5o" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Bar_HP_Ticks.png" id="13_x"]
+[ext_resource type="Texture2D" uid="uid://cg7guw4ct24cp" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Bar_MP_Fill.png" id="14_x"]
+[ext_resource type="Texture2D" uid="uid://b6ht780qqw4sq" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Bar_MP_Ticks.png" id="15_x"]
+[ext_resource type="Texture2D" uid="uid://c3hrv60w6a4bq" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Bar_ST_Fill.png" id="16_x"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gi865"]
-content_margin_left = 14.5
-content_margin_top = 9.0
-content_margin_right = 14.5
-content_margin_bottom = 9.0
-texture = ExtResource("16_t15hh")
-texture_margin_left = 14.5
-texture_margin_top = 14.5
-texture_margin_right = 14.5
-texture_margin_bottom = 14.5
-
-[node name="PlayerFrame" type="Control" unique_id=87454031]
+[node name="PlayerFrame" type="Control" unique_id=1124877560]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 408.0
-offset_bottom = 90.0
-scale = Vector2(1.2029918, 1.1965241)
+offset_right = 680.0
+offset_bottom = 270.0
 mouse_filter = 2
-script = ExtResource("1_w2etv")
+script = ExtResource("1_x")
 
-[node name="Portrait" type="Control" parent="." unique_id=1708117143]
-anchors_preset = 0
-offset_top = 10.0
-offset_right = 75.5
-offset_bottom = 97.0
-mouse_filter = 2
-
-[node name="Frame" type="TextureRect" parent="Portrait" unique_id=299314226]
+[node name="GoldTag" type="TextureRect" parent="." unique_id=588522990]
 layout_mode = 0
-offset_right = 76.0
-offset_bottom = 76.0
+offset_left = 218.0
+offset_top = 198.0
+offset_right = 382.0
+offset_bottom = 248.0
 mouse_filter = 2
-texture = ExtResource("2_m0cv4")
+texture = ExtResource("2_x")
 
-[node name="Image" type="TextureRect" parent="Portrait" unique_id=1704669996]
-modulate = Color(0.6039216, 0.48235294, 0.34509805, 1)
-custom_minimum_size = Vector2(39.5, 39.5)
+[node name="Amount" type="Label" parent="GoldTag" unique_id=515549627]
 layout_mode = 0
-offset_left = 18.0
-offset_top = 18.0
-offset_right = 57.5
-offset_bottom = 57.5
-mouse_filter = 2
-texture = ExtResource("3_6d2pv")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="LevelBadge" type="TextureRect" parent="Portrait" unique_id=1213474502]
-layout_mode = 0
-offset_left = 11.5
-offset_top = 67.0
-offset_right = 63.5
-offset_bottom = 85.0
-mouse_filter = 2
-texture = ExtResource("4_3dw00")
-
-[node name="Label" type="Label" parent="Portrait/LevelBadge" unique_id=547818153]
-layout_mode = 0
-offset_left = 0.13765189
-offset_top = -1.8111748
-offset_right = 52.137653
-offset_bottom = 21.188826
-theme_type_variation = &"ValueLabel"
-theme_override_font_sizes/font_size = 13
-text = "Cấp 4"
+offset_left = 54.0
+offset_top = 4.0
+offset_right = 156.0
+offset_bottom = 40.0
+theme_type_variation = &"GoldLabel"
+text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Bars" type="Control" parent="." unique_id=38220412]
-anchors_preset = 0
-offset_left = 89.776
-offset_top = 12.0
-offset_right = 383.776
-offset_bottom = 102.0
-mouse_filter = 2
-
-[node name="TextureRect" type="TextureRect" parent="Bars" unique_id=1632362482]
+[node name="Base" type="TextureRect" parent="." unique_id=407143248]
 layout_mode = 0
-offset_left = -8.536437
-offset_top = -2.5072622
-offset_right = 342.46356
-offset_bottom = 53.492737
-scale = Vector2(0.935, 1.45)
-texture = ExtResource("5_ncyy6")
-
-[node name="HP" type="Control" parent="Bars" unique_id=1121726482]
-anchors_preset = 0
-offset_top = 5.5
-offset_right = 243.0
-offset_bottom = 19.5
+offset_right = 680.0
+offset_bottom = 270.0
 mouse_filter = 2
-script = ExtResource("6_3uvn6")
+texture = ExtResource("3_x")
 
-[node name="Frame" type="TextureRect" parent="Bars/HP" unique_id=140144710]
+[node name="XPRing" type="TextureProgressBar" parent="." unique_id=1673533643]
 layout_mode = 0
-offset_right = 243.0
-offset_bottom = 14.0
+offset_left = 16.0
+offset_top = 26.0
+offset_right = 200.0
+offset_bottom = 210.0
 mouse_filter = 2
-texture = ExtResource("7_e6uor")
+fill_mode = 4
+texture_progress = ExtResource("4_x")
 
-[node name="Lag" type="TextureProgressBar" parent="Bars/HP" unique_id=66870722]
+[node name="Portrait" type="TextureRect" parent="." unique_id=1238001583]
+clip_children = 1
 layout_mode = 0
-offset_left = 1.0
-offset_top = 1.0
-offset_right = 242.0
-offset_bottom = 14.0
+offset_left = 44.0
+offset_top = 54.0
+offset_right = 172.0
+offset_bottom = 182.0
 mouse_filter = 2
-value = 100.0
-nine_patch_stretch = true
-texture_progress = ExtResource("8_djcpt")
+texture = ExtResource("5_x")
 
-[node name="Fill" type="TextureProgressBar" parent="Bars/HP" unique_id=199430249]
+[node name="BG" type="TextureRect" parent="Portrait" unique_id=310742216]
 layout_mode = 0
-offset_left = 1.0
-offset_top = 1.0
-offset_right = 1.0
-offset_bottom = 1.0
+offset_right = 128.0
+offset_bottom = 128.0
 mouse_filter = 2
-value = 100.0
-texture_progress = ExtResource("9_y7ub3")
+texture = ExtResource("6_x")
 
-[node name="HPLabel" type="Label" parent="Bars" unique_id=1111458776]
+[node name="Image" type="TextureRect" parent="Portrait" unique_id=996737527]
 layout_mode = 0
-offset_left = 250.0
-offset_top = 2.5
-offset_right = 316.0
-offset_bottom = 25.5
-theme_type_variation = &"ValueLabel"
-text = "82 / 120"
-vertical_alignment = 1
-
-[node name="Mana" type="Control" parent="Bars" unique_id=356189174]
-anchors_preset = 0
-offset_top = 27.0
-offset_right = 207.0
-offset_bottom = 38.0
+offset_right = 128.0
+offset_bottom = 128.0
 mouse_filter = 2
-script = ExtResource("6_3uvn6")
-
-[node name="Frame" type="TextureRect" parent="Bars/Mana" unique_id=1328832364]
-layout_mode = 0
-offset_right = 207.0
-offset_bottom = 11.0
-mouse_filter = 2
-texture = ExtResource("10_f82pi")
-
-[node name="Fill" type="TextureProgressBar" parent="Bars/Mana" unique_id=987331130]
-layout_mode = 0
-offset_left = 1.0
-offset_top = 1.0
-offset_right = 1.0
-offset_bottom = 1.0
-mouse_filter = 2
-value = 100.0
-texture_progress = ExtResource("11_xh6ba")
-
-[node name="ManaLabel" type="Label" parent="Bars" unique_id=1310282354]
-layout_mode = 0
-offset_left = 214.0
-offset_top = 22.0
-offset_right = 280.0
-offset_bottom = 45.0
-theme_type_variation = &"ValueLabel"
-theme_override_colors/font_color = Color(0.6627451, 0.78431374, 0.9490196, 1)
-text = "46 / 80"
-vertical_alignment = 1
-
-[node name="Stamina" type="Control" parent="Bars" unique_id=2124115035]
-anchors_preset = 0
-offset_top = 45.966476
-offset_right = 207.0
-offset_bottom = 54.966476
-mouse_filter = 2
-script = ExtResource("6_3uvn6")
-
-[node name="Frame" type="TextureRect" parent="Bars/Stamina" unique_id=1718657233]
-layout_mode = 0
-offset_right = 207.0
-offset_bottom = 9.0
-mouse_filter = 2
-texture = ExtResource("12_xnsl7")
+texture = ExtResource("7_x")
 expand_mode = 1
 
-[node name="Fill" type="TextureProgressBar" parent="Bars/Stamina" unique_id=939223737]
+[node name="RingOver" type="TextureRect" parent="." unique_id=84807158]
 layout_mode = 0
-offset_left = 1.0
-offset_top = 1.0
-offset_right = 206.0
-offset_bottom = 8.0
+offset_right = 680.0
+offset_bottom = 270.0
 mouse_filter = 2
-value = 100.0
-nine_patch_stretch = true
-texture_progress = ExtResource("13_hc7p4")
+texture = ExtResource("8_x")
 
-[node name="StaminaTag" type="Label" parent="Bars" unique_id=562269015]
+[node name="LevelShield" type="TextureRect" parent="." unique_id=2065515583]
 layout_mode = 0
-offset_left = 213.634
-offset_top = 39.280445
-offset_right = 279.634
-offset_bottom = 62.280445
-scale = Vector2(0.9010041, 0.9010041)
-theme_type_variation = &"SmallMuted"
-theme_override_colors/font_color = Color(0.72156864, 0.8352941, 0.47058824, 1)
-text = "Thể lực"
-vertical_alignment = 1
-
-[node name="XP" type="Control" parent="Bars" unique_id=685810204]
-anchors_preset = 0
-offset_left = 3.3250434
-offset_top = 61.845806
-offset_right = 210.32504
-offset_bottom = 66.84581
+offset_left = 70.0
+offset_top = 176.0
+offset_right = 146.0
+offset_bottom = 254.0
 mouse_filter = 2
-script = ExtResource("6_3uvn6")
+texture = ExtResource("9_x")
 
-[node name="Frame" type="TextureRect" parent="Bars/XP" unique_id=772509353]
-layout_mode = 0
-offset_right = 207.0
-offset_bottom = 5.0
-mouse_filter = 2
-texture = ExtResource("14_fpbjs")
-
-[node name="Fill" type="TextureProgressBar" parent="Bars/XP" unique_id=668352767]
-layout_mode = 0
-offset_left = 1.0
-offset_top = 1.0
-offset_right = 1.0
-offset_bottom = 1.0
-mouse_filter = 2
-value = 100.0
-texture_progress = ExtResource("15_f4g61")
-
-[node name="XPLabel" type="Label" parent="Bars" unique_id=1556350065]
-layout_mode = 0
-offset_left = 214.0
-offset_top = 55.159767
-offset_right = 280.0
-offset_bottom = 78.15977
-scale = Vector2(0.85752994, 0.85752994)
-theme_type_variation = &"SmallMuted"
-text = "XP 68%"
-vertical_alignment = 1
-
-[node name="Status" type="HBoxContainer" parent="Bars" unique_id=1015131525]
-layout_mode = 0
-offset_top = 72.0
-offset_right = 180.0
-offset_bottom = 99.0
-mouse_filter = 2
-theme_override_constants/separation = 7
-
-[node name="Gold" type="PanelContainer" parent="." unique_id=689436964]
+[node name="Cap" type="Label" parent="LevelShield" unique_id=688397436]
 layout_mode = 1
-anchors_preset = 4
+anchors_preset = 8
+anchor_left = 0.5
 anchor_top = 0.5
+anchor_right = 0.5
 anchor_bottom = 0.5
-offset_top = 55.0
-offset_right = 93.0
-offset_bottom = 96.0
+offset_left = -32.0
+offset_top = -24.0
+offset_right = 32.0
+offset_bottom = -1.0
+grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_gi865")
-
-[node name="Row" type="HBoxContainer" parent="Gold" unique_id=1604810349]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 6
-
-[node name="Icon" type="TextureRect" parent="Gold/Row" unique_id=568091135]
-custom_minimum_size = Vector2(16, 16)
-layout_mode = 2
-size_flags_horizontal = 4
-mouse_filter = 2
-texture = ExtResource("17_vr417")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Amount" type="Label" parent="Gold/Row" unique_id=261100307]
-layout_mode = 2
-theme_type_variation = &"BoldLabel"
-text = "1.240"
+theme_type_variation = &"LevelSmall"
+text = "Cấp"
+horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Level" type="Label" parent="LevelShield" unique_id=1093808389]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -9.0
+offset_right = 32.0
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"LevelNumber"
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bars" type="Control" parent="." unique_id=749816001]
+anchors_preset = 0
+offset_right = 680.0
+offset_bottom = 270.0
+mouse_filter = 2
+
+[node name="HP" type="Control" parent="Bars" unique_id=877055297]
+anchors_preset = 0
+offset_left = 258.0
+offset_top = 72.0
+offset_right = 606.0
+offset_bottom = 96.0
+mouse_filter = 2
+script = ExtResource("10_x")
+
+[node name="Lag" type="TextureProgressBar" parent="Bars/HP" unique_id=209430975]
+layout_mode = 0
+offset_right = 348.0
+offset_bottom = 24.0
+mouse_filter = 2
+value = 100.0
+nine_patch_stretch = true
+texture_progress = ExtResource("11_x")
+
+[node name="Fill" type="TextureProgressBar" parent="Bars/HP" unique_id=752604421]
+layout_mode = 0
+offset_right = 348.0
+offset_bottom = 24.0
+mouse_filter = 2
+value = 100.0
+texture_progress = ExtResource("12_x")
+
+[node name="Ticks" type="TextureRect" parent="Bars/HP" unique_id=803066788]
+layout_mode = 0
+offset_right = 348.0
+offset_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource("13_x")
+
+[node name="HPLabel" type="Label" parent="Bars" unique_id=171539424]
+layout_mode = 0
+offset_left = 404.0
+offset_top = 69.0
+offset_right = 600.0
+offset_bottom = 99.0
+theme_type_variation = &"HudValue"
+text = "100 / 100"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Mana" type="Control" parent="Bars" unique_id=408803487]
+anchors_preset = 0
+offset_left = 258.0
+offset_top = 117.0
+offset_right = 606.0
+offset_bottom = 135.0
+mouse_filter = 2
+script = ExtResource("10_x")
+
+[node name="Fill" type="TextureProgressBar" parent="Bars/Mana" unique_id=1057368655]
+layout_mode = 0
+offset_right = 348.0
+offset_bottom = 18.0
+mouse_filter = 2
+value = 100.0
+texture_progress = ExtResource("14_x")
+
+[node name="Ticks" type="TextureRect" parent="Bars/Mana" unique_id=395092047]
+layout_mode = 0
+offset_right = 348.0
+offset_bottom = 18.0
+mouse_filter = 2
+texture = ExtResource("15_x")
+
+[node name="ManaLabel" type="Label" parent="Bars" unique_id=263208687]
+layout_mode = 0
+offset_left = 404.0
+offset_top = 111.0
+offset_right = 600.0
+offset_bottom = 141.0
+theme_type_variation = &"HudValue"
+text = "100 / 100"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Stamina" type="Control" parent="Bars" unique_id=1617381953]
+anchors_preset = 0
+offset_left = 258.0
+offset_top = 157.0
+offset_right = 606.0
+offset_bottom = 171.0
+mouse_filter = 2
+script = ExtResource("10_x")
+
+[node name="Fill" type="TextureProgressBar" parent="Bars/Stamina" unique_id=1930457838]
+layout_mode = 0
+offset_right = 348.0
+offset_bottom = 14.0
+mouse_filter = 2
+value = 100.0
+texture_progress = ExtResource("16_x")
+
+[node name="StaminaLabel" type="Label" parent="Bars" unique_id=681380377]
+layout_mode = 0
+offset_left = 404.0
+offset_top = 149.0
+offset_right = 600.0
+offset_bottom = 179.0
+theme_type_variation = &"HudValue"
+text = "100 / 100"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Status" type="HBoxContainer" parent="." unique_id=1097669512]
+layout_mode = 0
+offset_left = 398.0
+offset_top = 210.0
+offset_right = 678.0
+offset_bottom = 266.0
+mouse_filter = 2
+theme_override_constants/separation = 8

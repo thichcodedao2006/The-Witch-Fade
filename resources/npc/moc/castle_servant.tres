@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NPCData" format=3 uid="uid://cwpu88bfy16si"]
+
+[ext_resource type="Script" uid="uid://cxvugdvgnuagx" path="res://scripts/npc/data/npc_data.gd" id="1_npc"]
+[ext_resource type="Script" uid="uid://cjapja56xd75c" path="res://scripts/dialog/data/npc_dialog.gd" id="2_dlg"]
+
+[sub_resource type="Resource" id="Resource_idle"]
+script = ExtResource("2_dlg")
+timeline = "servant_idle"
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[resource]
+script = ExtResource("1_npc")
+npc_id = &"castle_servant"
+display_name = "Người hầu tòa thành"
+walk_speed = 2.4
+run_speed = 4.0
+dialogs = Array[ExtResource("2_dlg")]([SubResource("Resource_idle")])
+metadata/_custom_type_script = "uid://cxvugdvgnuagx"

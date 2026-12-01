@@ -39,6 +39,10 @@ CutsceneDirector="*uid://ghm0o1aeftl1"
 [dialogic]
 
 directories/dch_directory={
+"castle_servant": "res://dialog/characters/castle_servant.dch",
+"city_lord": "res://dialog/characters/city_lord.dch",
+"gate_guard_old": "res://dialog/characters/gate_guard_old.dch",
+"gate_guard_young": "res://dialog/characters/gate_guard_young.dch",
 "trade_chief": "res://dialog/characters/trade_chief.dch",
 "trade_sidekick_01": "res://dialog/characters/trade_sidekick_01.dch",
 "trade_sidekick_02": "res://dialog/characters/trade_sidekick_02.dch",
@@ -49,9 +53,21 @@ directories/dtl_directory={
 "caravan_help": "res://dialog/timelines/caravan_help.dtl",
 "chief_idle": "res://dialog/timelines/chief_idle.dtl",
 "chief_intro": "res://dialog/timelines/chief_intro.dtl",
+"city_lord_after_mq03": "res://dialog/timelines/city_lord_after_mq03.dtl",
+"city_lord_intro": "res://dialog/timelines/city_lord_intro.dtl",
+"city_lord_mq03_main": "res://dialog/timelines/city_lord_mq03_main.dtl",
+"guard_gate_approved": "res://dialog/timelines/guard_gate_approved.dtl",
+"guard_gate_blocked": "res://dialog/timelines/guard_gate_blocked.dtl",
+"guard_gate_entered_idle": "res://dialog/timelines/guard_gate_entered_idle.dtl",
+"guard_gate_letter": "res://dialog/timelines/guard_gate_letter.dtl",
 "merchant_thanks": "res://dialog/timelines/merchant_thanks.dtl",
 "save_village": "res://dialog/timelines/save_village.dtl",
+"servant_idle": "res://dialog/timelines/servant_idle.dtl",
 "trade_chief_idle": "res://dialog/timelines/trade_chief_idle.dtl",
+"trade_chief_moc02_offer": "res://dialog/timelines/trade_chief_moc02_offer.dtl",
+"trade_chief_moc02_progress": "res://dialog/timelines/trade_chief_moc02_progress.dtl",
+"trade_chief_moc02_report": "res://dialog/timelines/trade_chief_moc02_report.dtl",
+"trade_chief_moc03_idle": "res://dialog/timelines/trade_chief_moc03_idle.dtl",
 "trade_chief_report": "res://dialog/timelines/trade_chief_report.dtl",
 "trade_chief_siege": "res://dialog/timelines/trade_chief_siege.dtl"
 }

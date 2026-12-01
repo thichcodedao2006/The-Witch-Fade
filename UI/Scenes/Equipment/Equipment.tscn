@@ -1,0 +1,1273 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/scripts/equipment_screen.gd" id="1_x"]
+[ext_resource type="Theme" path="res://ui/theme/TWF_Theme.tres" id="2_x"]
+[ext_resource type="PackedScene" path="res://ui/scenes/Book/Book_Frame.tscn" id="3_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Ink_Rule.png" id="4_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/05_NhanVat/Character_Card_BG.png" id="5_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/05_NhanVat/Character_Witch_Idle.png" id="6_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/05_NhanVat/Character_Name_Band.png" id="7_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/05_NhanVat/Character_Card_Frame.png" id="8_x"]
+[ext_resource type="PackedScene" path="res://ui/scenes/Equipment/Item_Slot.tscn" id="9_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/05_NhanVat/Slot_Link_Dash.png" id="10_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/05_NhanVat/XP_Bar_Track.png" id="11_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/05_NhanVat/XP_Bar_Fill.png" id="12_x"]
+[ext_resource type="PackedScene" path="res://ui/scenes/Equipment/Stat_Row.tscn" id="13_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Icon_hp.png" id="14_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Fill_hp.png" id="15_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Icon_mp.png" id="16_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Fill_mp.png" id="17_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Icon_st.png" id="18_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Fill_st.png" id="19_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Icon_crit.png" id="20_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Fill_crit.png" id="21_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Icon_atk.png" id="22_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Fill_atk.png" id="23_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Icon_def.png" id="24_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Fill_def.png" id="25_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Icon_spd.png" id="26_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Fill_spd.png" id="27_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Icon_cdr.png" id="28_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Fill_cdr.png" id="29_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Elem_Token_kim.png" id="30_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Elem_Token_moc.png" id="31_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Elem_Token_thuy.png" id="32_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Elem_Token_hoa.png" id="33_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Elem_Token_tho.png" id="34_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Tooltip_Panel.png" id="35_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Fill_res.png" id="36_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/03_IconTrangBi/Filter_Mu.png" id="37_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/03_IconTrangBi/Filter_Giap.png" id="38_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/03_IconTrangBi/Filter_Gang.png" id="39_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/03_IconTrangBi/Filter_Giay.png" id="40_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/03_IconTrangBi/Filter_Nhan.png" id="41_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/03_IconTrangBi/Filter_DayChuyen.png" id="42_x"]
+[ext_resource type="PackedScene" path="res://ui/scenes/Equipment/Item_Tooltip.tscn" id="43_x"]
+
+[node name="Equipment" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(0.25, 0.25)
+mouse_filter = 0
+script = ExtResource("1_x")
+theme = ExtResource("2_x")
+texture_filter = 2
+
+[node name="Book" parent="." instance=ExtResource("3_x")]
+active_tab = "Túi đồ"
+hints = PackedStringArray("Esc|Đóng", "Q / E|Đổi tab", "Chuột trái|Trang bị / Tháo", "Chuột phải|Khóa")
+
+[node name="Left" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="DropCap" type="Label" parent="Left"]
+layout_mode = 0
+offset_left = 246.0
+offset_top = 160.0
+offset_right = 316.0
+offset_bottom = 260.0
+mouse_filter = 2
+theme_type_variation = &"DropCap"
+text = "T"
+vertical_alignment = 1
+
+[node name="TitleRest" type="Label" parent="Left"]
+layout_mode = 0
+offset_left = 294.0
+offset_top = 180.0
+offset_right = 814.0
+offset_bottom = 244.0
+mouse_filter = 2
+theme_type_variation = &"InkTitle"
+text = "rang bị"
+vertical_alignment = 1
+
+[node name="Rule" type="TextureRect" parent="Left"]
+layout_mode = 0
+offset_left = 254.0
+offset_top = 245.0
+offset_right = 904.0
+offset_bottom = 259.0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+texture = ExtResource("4_x")
+
+[node name="Card" type="Control" parent="Left"]
+layout_mode = 0
+offset_left = 461.0
+offset_top = 278.0
+offset_right = 697.0
+offset_bottom = 608.0
+mouse_filter = 2
+
+[node name="Clip" type="Control" parent="Left/Card"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 224.0
+offset_bottom = 318.0
+mouse_filter = 2
+clip_contents = true
+
+[node name="BG" type="TextureRect" parent="Left/Card/Clip"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 212.0
+offset_bottom = 306.0
+mouse_filter = 2
+texture = ExtResource("5_x")
+
+[node name="Sprite" type="TextureRect" parent="Left/Card/Clip"]
+layout_mode = 0
+offset_left = -122.0
+offset_top = -95.0
+offset_right = 313.2
+offset_bottom = 340.2
+mouse_filter = 2
+texture_filter = 1
+texture = ExtResource("6_x")
+expand_mode = 1
+
+[node name="NameBand" type="TextureRect" parent="Left/Card"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 272.0
+offset_right = 224.0
+offset_bottom = 318.0
+mouse_filter = 2
+texture = ExtResource("7_x")
+
+[node name="Frame" type="TextureRect" parent="Left/Card"]
+layout_mode = 0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 240.0
+offset_bottom = 334.0
+mouse_filter = 2
+texture = ExtResource("8_x")
+
+[node name="Name" type="Label" parent="Left/Card"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 272.0
+offset_right = 224.0
+offset_bottom = 318.0
+mouse_filter = 2
+theme_type_variation = &"HudTitle"
+text = "Phù thủy"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slots" type="Control" parent="Left"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="head" parent="Left/Slots" instance=ExtResource("9_x")]
+layout_mode = 0
+offset_left = 305.0
+offset_top = 272.0
+offset_right = 409.0
+offset_bottom = 376.0
+scale = Vector2(0.8846, 0.8846)
+ghost_slot = "head"
+
+[node name="head_name" type="Label" parent="Left/Slots"]
+layout_mode = 0
+offset_left = 285.0
+offset_top = 366.0
+offset_right = 417.0
+offset_bottom = 394.0
+mouse_filter = 2
+theme_type_variation = &"InkLabel"
+text = "Mũ"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 18
+
+[node name="head_link" type="TextureRect" parent="Left/Slots"]
+layout_mode = 0
+offset_left = 401.0
+offset_top = 316.0
+offset_right = 459.0
+offset_bottom = 320.0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+texture = ExtResource("10_x")
+
+[node name="chest" parent="Left/Slots" instance=ExtResource("9_x")]
+layout_mode = 0
+offset_left = 305.0
+offset_top = 394.0
+offset_right = 409.0
+offset_bottom = 498.0
+scale = Vector2(0.8846, 0.8846)
+ghost_slot = "chest"
+
+[node name="chest_name" type="Label" parent="Left/Slots"]
+layout_mode = 0
+offset_left = 285.0
+offset_top = 488.0
+offset_right = 417.0
+offset_bottom = 516.0
+mouse_filter = 2
+theme_type_variation = &"InkLabel"
+text = "Giáp"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 18
+
+[node name="chest_link" type="TextureRect" parent="Left/Slots"]
+layout_mode = 0
+offset_left = 401.0
+offset_top = 438.0
+offset_right = 459.0
+offset_bottom = 442.0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+texture = ExtResource("10_x")
+
+[node name="gloves" parent="Left/Slots" instance=ExtResource("9_x")]
+layout_mode = 0
+offset_left = 305.0
+offset_top = 516.0
+offset_right = 409.0
+offset_bottom = 620.0
+scale = Vector2(0.8846, 0.8846)
+ghost_slot = "gloves"
+
+[node name="gloves_name" type="Label" parent="Left/Slots"]
+layout_mode = 0
+offset_left = 285.0
+offset_top = 610.0
+offset_right = 417.0
+offset_bottom = 638.0
+mouse_filter = 2
+theme_type_variation = &"InkLabel"
+text = "Găng"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 18
+
+[node name="gloves_link" type="TextureRect" parent="Left/Slots"]
+layout_mode = 0
+offset_left = 401.0
+offset_top = 560.0
+offset_right = 459.0
+offset_bottom = 564.0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+texture = ExtResource("10_x")
+
+[node name="boots" parent="Left/Slots" instance=ExtResource("9_x")]
+layout_mode = 0
+offset_left = 761.0
+offset_top = 272.0
+offset_right = 865.0
+offset_bottom = 376.0
+scale = Vector2(0.8846, 0.8846)
+ghost_slot = "boots"
+
+[node name="boots_name" type="Label" parent="Left/Slots"]
+layout_mode = 0
+offset_left = 741.0
+offset_top = 366.0
+offset_right = 873.0
+offset_bottom = 394.0
+mouse_filter = 2
+theme_type_variation = &"InkLabel"
+text = "Giày"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 18
+
+[node name="boots_link" type="TextureRect" parent="Left/Slots"]
+layout_mode = 0
+offset_left = 703.0
+offset_top = 316.0
+offset_right = 757.0
+offset_bottom = 320.0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+texture = ExtResource("10_x")
+
+[node name="ring" parent="Left/Slots" instance=ExtResource("9_x")]
+layout_mode = 0
+offset_left = 761.0
+offset_top = 394.0
+offset_right = 865.0
+offset_bottom = 498.0
+scale = Vector2(0.8846, 0.8846)
+ghost_slot = "ring"
+
+[node name="ring_name" type="Label" parent="Left/Slots"]
+layout_mode = 0
+offset_left = 741.0
+offset_top = 488.0
+offset_right = 873.0
+offset_bottom = 516.0
+mouse_filter = 2
+theme_type_variation = &"InkLabel"
+text = "Nhẫn"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 18
+
+[node name="ring_link" type="TextureRect" parent="Left/Slots"]
+layout_mode = 0
+offset_left = 703.0
+offset_top = 438.0
+offset_right = 757.0
+offset_bottom = 442.0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+texture = ExtResource("10_x")
+
+[node name="amulet" parent="Left/Slots" instance=ExtResource("9_x")]
+layout_mode = 0
+offset_left = 761.0
+offset_top = 516.0
+offset_right = 865.0
+offset_bottom = 620.0
+scale = Vector2(0.8846, 0.8846)
+ghost_slot = "amulet"
+
+[node name="amulet_name" type="Label" parent="Left/Slots"]
+layout_mode = 0
+offset_left = 741.0
+offset_top = 610.0
+offset_right = 873.0
+offset_bottom = 638.0
+mouse_filter = 2
+theme_type_variation = &"InkLabel"
+text = "Dây chuyền"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 18
+
+[node name="amulet_link" type="TextureRect" parent="Left/Slots"]
+layout_mode = 0
+offset_left = 703.0
+offset_top = 560.0
+offset_right = 757.0
+offset_bottom = 564.0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+texture = ExtResource("10_x")
+
+[node name="Level" type="Control" parent="Left"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Left/Level"]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 640.0
+offset_right = 455.0
+offset_bottom = 674.0
+mouse_filter = 2
+theme_type_variation = &"InkHeadingS"
+text = "Cấp 1"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 24
+
+[node name="Track" type="TextureRect" parent="Left/Level"]
+layout_mode = 0
+offset_left = 467.0
+offset_top = 652.0
+offset_right = 679.0
+offset_bottom = 664.0
+mouse_filter = 2
+texture = ExtResource("11_x")
+
+[node name="Fill" type="TextureProgressBar" parent="Left/Level"]
+layout_mode = 0
+offset_left = 468.0
+offset_top = 653.0
+offset_right = 678.0
+offset_bottom = 663.0
+mouse_filter = 2
+value = 0.0
+texture_progress = ExtResource("12_x")
+
+[node name="Text" type="Label" parent="Left/Level"]
+layout_mode = 0
+offset_left = 693.0
+offset_top = 640.0
+offset_right = 913.0
+offset_bottom = 674.0
+mouse_filter = 2
+theme_type_variation = &"InkLabel"
+text = "0 / 0 KN"
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 18
+
+[node name="StatsHead" type="Label" parent="Left"]
+layout_mode = 0
+offset_left = 254.0
+offset_top = 694.0
+offset_right = 454.0
+offset_bottom = 734.0
+mouse_filter = 2
+theme_type_variation = &"InkHeading"
+text = "Chỉ số"
+vertical_alignment = 1
+
+[node name="StatsLine" type="ColorRect" parent="Left"]
+layout_mode = 0
+offset_left = 254.0
+offset_top = 736.0
+offset_right = 354.0
+offset_bottom = 739.0
+mouse_filter = 2
+color = Color(0.5569, 0.1216, 0.1333, 1.0000)
+
+[node name="Stats" type="Control" parent="Left"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="hp" parent="Left/Stats" instance=ExtResource("13_x")]
+layout_mode = 0
+offset_left = 254.0
+offset_top = 748.0
+offset_right = 559.0
+offset_bottom = 788.0
+stat_key = "hp"
+stat_name = "Máu"
+icon = ExtResource("14_x")
+fill_texture = ExtResource("15_x")
+
+[node name="mp" parent="Left/Stats" instance=ExtResource("13_x")]
+layout_mode = 0
+offset_left = 254.0
+offset_top = 792.0
+offset_right = 559.0
+offset_bottom = 832.0
+stat_key = "mp"
+stat_name = "Mana"
+icon = ExtResource("16_x")
+fill_texture = ExtResource("17_x")
+
+[node name="st" parent="Left/Stats" instance=ExtResource("13_x")]
+layout_mode = 0
+offset_left = 254.0
+offset_top = 836.0
+offset_right = 559.0
+offset_bottom = 876.0
+stat_key = "st"
+stat_name = "Thể lực"
+icon = ExtResource("18_x")
+fill_texture = ExtResource("19_x")
+
+[node name="crit" parent="Left/Stats" instance=ExtResource("13_x")]
+layout_mode = 0
+offset_left = 254.0
+offset_top = 880.0
+offset_right = 559.0
+offset_bottom = 920.0
+stat_key = "crit"
+stat_name = "Chí mạng"
+icon = ExtResource("20_x")
+fill_texture = ExtResource("21_x")
+
+[node name="atk" parent="Left/Stats" instance=ExtResource("13_x")]
+layout_mode = 0
+offset_left = 599.0
+offset_top = 748.0
+offset_right = 904.0
+offset_bottom = 788.0
+stat_key = "atk"
+stat_name = "Tấn công"
+icon = ExtResource("22_x")
+fill_texture = ExtResource("23_x")
+
+[node name="def" parent="Left/Stats" instance=ExtResource("13_x")]
+layout_mode = 0
+offset_left = 599.0
+offset_top = 792.0
+offset_right = 904.0
+offset_bottom = 832.0
+stat_key = "def"
+stat_name = "Phòng thủ"
+icon = ExtResource("24_x")
+fill_texture = ExtResource("25_x")
+
+[node name="spd" parent="Left/Stats" instance=ExtResource("13_x")]
+layout_mode = 0
+offset_left = 599.0
+offset_top = 836.0
+offset_right = 904.0
+offset_bottom = 876.0
+stat_key = "spd"
+stat_name = "Tốc đánh"
+icon = ExtResource("26_x")
+fill_texture = ExtResource("27_x")
+
+[node name="cdr" parent="Left/Stats" instance=ExtResource("13_x")]
+layout_mode = 0
+offset_left = 599.0
+offset_top = 880.0
+offset_right = 904.0
+offset_bottom = 920.0
+stat_key = "cdr"
+stat_name = "Giảm hồi chiêu"
+icon = ExtResource("28_x")
+fill_texture = ExtResource("29_x")
+
+[node name="Resist" type="Control" parent="Left"]
+layout_mode = 0
+offset_left = 254.0
+offset_top = 930.0
+offset_right = 904.0
+offset_bottom = 966.0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Left/Resist"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 190.0
+offset_bottom = 34.0
+mouse_filter = 2
+theme_type_variation = &"InkLabel"
+text = "Kháng nguyên tố"
+vertical_alignment = 1
+
+[node name="Values" type="HBoxContainer" parent="Left/Resist"]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 0.0
+offset_right = 520.0
+offset_bottom = 34.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="kim_icon" type="TextureRect" parent="Left/Resist/Values"]
+layout_mode = 2
+custom_minimum_size = Vector2(24.0, 24.0)
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("30_x")
+expand_mode = 1
+
+[node name="kim" type="Label" parent="Left/Resist/Values"]
+layout_mode = 2
+custom_minimum_size = Vector2(34.0, 0.0)
+theme_type_variation = &"InkBodyBold"
+theme_override_font_sizes/font_size = 18
+text = "0%"
+
+[node name="moc_icon" type="TextureRect" parent="Left/Resist/Values"]
+layout_mode = 2
+custom_minimum_size = Vector2(24.0, 24.0)
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("31_x")
+expand_mode = 1
+
+[node name="moc" type="Label" parent="Left/Resist/Values"]
+layout_mode = 2
+custom_minimum_size = Vector2(34.0, 0.0)
+theme_type_variation = &"InkBodyBold"
+theme_override_font_sizes/font_size = 18
+text = "0%"
+
+[node name="thuy_icon" type="TextureRect" parent="Left/Resist/Values"]
+layout_mode = 2
+custom_minimum_size = Vector2(24.0, 24.0)
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("32_x")
+expand_mode = 1
+
+[node name="thuy" type="Label" parent="Left/Resist/Values"]
+layout_mode = 2
+custom_minimum_size = Vector2(34.0, 0.0)
+theme_type_variation = &"InkBodyBold"
+theme_override_font_sizes/font_size = 18
+text = "0%"
+
+[node name="hoa_icon" type="TextureRect" parent="Left/Resist/Values"]
+layout_mode = 2
+custom_minimum_size = Vector2(24.0, 24.0)
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("33_x")
+expand_mode = 1
+
+[node name="hoa" type="Label" parent="Left/Resist/Values"]
+layout_mode = 2
+custom_minimum_size = Vector2(34.0, 0.0)
+theme_type_variation = &"InkBodyBold"
+theme_override_font_sizes/font_size = 18
+text = "0%"
+
+[node name="tho_icon" type="TextureRect" parent="Left/Resist/Values"]
+layout_mode = 2
+custom_minimum_size = Vector2(24.0, 24.0)
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("34_x")
+expand_mode = 1
+
+[node name="tho" type="Label" parent="Left/Resist/Values"]
+layout_mode = 2
+custom_minimum_size = Vector2(34.0, 0.0)
+theme_type_variation = &"InkBodyBold"
+theme_override_font_sizes/font_size = 18
+text = "0%"
+
+[node name="More" type="Button" parent="Left/Resist"]
+layout_mode = 0
+offset_left = 528.0
+offset_top = -2.0
+offset_right = 650.0
+offset_bottom = 34.0
+focus_mode = 0
+theme_type_variation = &"PaperButton"
+text = "Xem thêm"
+
+[node name="ResistPopover" type="Control" parent="Left"]
+layout_mode = 0
+offset_left = 434.0
+offset_top = 538.0
+offset_right = 904.0
+offset_bottom = 918.0
+visible = false
+mouse_filter = 0
+
+[node name="Panel" type="NinePatchRect" parent="Left/ResistPopover"]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 478.0
+offset_bottom = 388.0
+mouse_filter = 2
+texture = ExtResource("35_x")
+patch_margin_left = 38
+patch_margin_top = 38
+patch_margin_right = 38
+patch_margin_bottom = 38
+
+[node name="Title" type="Label" parent="Left/ResistPopover"]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 18.0
+offset_right = 426.0
+offset_bottom = 62.0
+mouse_filter = 2
+theme_type_variation = &"InkHeading"
+text = "Kháng nguyên tố"
+vertical_alignment = 1
+
+[node name="Line" type="ColorRect" parent="Left/ResistPopover"]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 62.0
+offset_right = 444.0
+offset_bottom = 64.0
+mouse_filter = 2
+color = Color(0.5569, 0.1216, 0.1333, 1.0000)
+
+[node name="Rows" type="Control" parent="Left/ResistPopover"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 470.0
+offset_bottom = 380.0
+mouse_filter = 2
+
+[node name="kim" type="Control" parent="Left/ResistPopover/Rows"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 76.0
+offset_right = 470.0
+offset_bottom = 126.0
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Left/ResistPopover/Rows/kim"]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 6.0
+offset_right = 56.0
+offset_bottom = 36.0
+mouse_filter = 2
+texture = ExtResource("30_x")
+expand_mode = 1
+
+[node name="Name" type="Label" parent="Left/ResistPopover/Rows/kim"]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 0.0
+offset_right = 216.0
+offset_bottom = 26.0
+mouse_filter = 2
+theme_type_variation = &"InkBodyBold"
+text = "Kim"
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="Desc" type="Label" parent="Left/ResistPopover/Rows/kim"]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 24.0
+offset_right = 286.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_type_variation = &"InkSmall"
+text = "Giảm sát thương từ đòn Kim"
+vertical_alignment = 1
+
+[node name="Bar" type="TextureProgressBar" parent="Left/ResistPopover/Rows/kim"]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 14.0
+offset_right = 390.0
+offset_bottom = 24.0
+mouse_filter = 2
+value = 0.0
+texture_progress = ExtResource("36_x")
+nine_patch_stretch = true
+
+[node name="Value" type="Label" parent="Left/ResistPopover/Rows/kim"]
+layout_mode = 0
+offset_left = 392.0
+offset_top = 0.0
+offset_right = 444.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_type_variation = &"InkBodyBold"
+text = "0%"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="moc" type="Control" parent="Left/ResistPopover/Rows"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 130.0
+offset_right = 470.0
+offset_bottom = 180.0
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Left/ResistPopover/Rows/moc"]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 6.0
+offset_right = 56.0
+offset_bottom = 36.0
+mouse_filter = 2
+texture = ExtResource("31_x")
+expand_mode = 1
+
+[node name="Name" type="Label" parent="Left/ResistPopover/Rows/moc"]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 0.0
+offset_right = 216.0
+offset_bottom = 26.0
+mouse_filter = 2
+theme_type_variation = &"InkBodyBold"
+text = "Mộc"
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="Desc" type="Label" parent="Left/ResistPopover/Rows/moc"]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 24.0
+offset_right = 286.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_type_variation = &"InkSmall"
+text = "Giảm sát thương từ đòn Mộc"
+vertical_alignment = 1
+
+[node name="Bar" type="TextureProgressBar" parent="Left/ResistPopover/Rows/moc"]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 14.0
+offset_right = 390.0
+offset_bottom = 24.0
+mouse_filter = 2
+value = 0.0
+texture_progress = ExtResource("36_x")
+nine_patch_stretch = true
+
+[node name="Value" type="Label" parent="Left/ResistPopover/Rows/moc"]
+layout_mode = 0
+offset_left = 392.0
+offset_top = 0.0
+offset_right = 444.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_type_variation = &"InkBodyBold"
+text = "0%"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="thuy" type="Control" parent="Left/ResistPopover/Rows"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 184.0
+offset_right = 470.0
+offset_bottom = 234.0
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Left/ResistPopover/Rows/thuy"]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 6.0
+offset_right = 56.0
+offset_bottom = 36.0
+mouse_filter = 2
+texture = ExtResource("32_x")
+expand_mode = 1
+
+[node name="Name" type="Label" parent="Left/ResistPopover/Rows/thuy"]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 0.0
+offset_right = 216.0
+offset_bottom = 26.0
+mouse_filter = 2
+theme_type_variation = &"InkBodyBold"
+text = "Thủy"
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="Desc" type="Label" parent="Left/ResistPopover/Rows/thuy"]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 24.0
+offset_right = 286.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_type_variation = &"InkSmall"
+text = "Giảm sát thương từ đòn Thủy"
+vertical_alignment = 1
+
+[node name="Bar" type="TextureProgressBar" parent="Left/ResistPopover/Rows/thuy"]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 14.0
+offset_right = 390.0
+offset_bottom = 24.0
+mouse_filter = 2
+value = 0.0
+texture_progress = ExtResource("36_x")
+nine_patch_stretch = true
+
+[node name="Value" type="Label" parent="Left/ResistPopover/Rows/thuy"]
+layout_mode = 0
+offset_left = 392.0
+offset_top = 0.0
+offset_right = 444.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_type_variation = &"InkBodyBold"
+text = "0%"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="hoa" type="Control" parent="Left/ResistPopover/Rows"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 238.0
+offset_right = 470.0
+offset_bottom = 288.0
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Left/ResistPopover/Rows/hoa"]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 6.0
+offset_right = 56.0
+offset_bottom = 36.0
+mouse_filter = 2
+texture = ExtResource("33_x")
+expand_mode = 1
+
+[node name="Name" type="Label" parent="Left/ResistPopover/Rows/hoa"]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 0.0
+offset_right = 216.0
+offset_bottom = 26.0
+mouse_filter = 2
+theme_type_variation = &"InkBodyBold"
+text = "Hỏa"
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="Desc" type="Label" parent="Left/ResistPopover/Rows/hoa"]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 24.0
+offset_right = 286.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_type_variation = &"InkSmall"
+text = "Giảm sát thương từ đòn Hỏa"
+vertical_alignment = 1
+
+[node name="Bar" type="TextureProgressBar" parent="Left/ResistPopover/Rows/hoa"]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 14.0
+offset_right = 390.0
+offset_bottom = 24.0
+mouse_filter = 2
+value = 0.0
+texture_progress = ExtResource("36_x")
+nine_patch_stretch = true
+
+[node name="Value" type="Label" parent="Left/ResistPopover/Rows/hoa"]
+layout_mode = 0
+offset_left = 392.0
+offset_top = 0.0
+offset_right = 444.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_type_variation = &"InkBodyBold"
+text = "0%"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="tho" type="Control" parent="Left/ResistPopover/Rows"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 292.0
+offset_right = 470.0
+offset_bottom = 342.0
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Left/ResistPopover/Rows/tho"]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 6.0
+offset_right = 56.0
+offset_bottom = 36.0
+mouse_filter = 2
+texture = ExtResource("34_x")
+expand_mode = 1
+
+[node name="Name" type="Label" parent="Left/ResistPopover/Rows/tho"]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 0.0
+offset_right = 216.0
+offset_bottom = 26.0
+mouse_filter = 2
+theme_type_variation = &"InkBodyBold"
+text = "Thổ"
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="Desc" type="Label" parent="Left/ResistPopover/Rows/tho"]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 24.0
+offset_right = 286.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_type_variation = &"InkSmall"
+text = "Giảm sát thương từ đòn Thổ"
+vertical_alignment = 1
+
+[node name="Bar" type="TextureProgressBar" parent="Left/ResistPopover/Rows/tho"]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 14.0
+offset_right = 390.0
+offset_bottom = 24.0
+mouse_filter = 2
+value = 0.0
+texture_progress = ExtResource("36_x")
+nine_patch_stretch = true
+
+[node name="Value" type="Label" parent="Left/ResistPopover/Rows/tho"]
+layout_mode = 0
+offset_left = 392.0
+offset_top = 0.0
+offset_right = 444.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_type_variation = &"InkBodyBold"
+text = "0%"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="Foot" type="Label" parent="Left/ResistPopover"]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 340.0
+offset_right = 326.0
+offset_bottom = 366.0
+mouse_filter = 2
+theme_type_variation = &"InkItalicFaded"
+text = "Tối đa 15% mỗi hệ"
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 16
+
+[node name="Right" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Right"]
+layout_mode = 0
+offset_left = 1016.0
+offset_top = 180.0
+offset_right = 1536.0
+offset_bottom = 240.0
+mouse_filter = 2
+theme_type_variation = &"InkTitle"
+text = "Túi trang bị"
+vertical_alignment = 1
+
+[node name="Count" type="Label" parent="Right"]
+layout_mode = 0
+offset_left = 1446.0
+offset_top = 198.0
+offset_right = 1666.0
+offset_bottom = 238.0
+mouse_filter = 2
+theme_type_variation = &"InkLabel"
+text = "0 / 40"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 24
+
+[node name="Rule" type="TextureRect" parent="Right"]
+layout_mode = 0
+offset_left = 1016.0
+offset_top = 245.0
+offset_right = 1666.0
+offset_bottom = 259.0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+texture = ExtResource("4_x")
+
+[node name="Filters" type="HBoxContainer" parent="Right"]
+layout_mode = 0
+offset_left = 1016.0
+offset_top = 272.0
+offset_right = 1476.0
+offset_bottom = 318.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="All" type="Button" parent="Right/Filters"]
+layout_mode = 2
+custom_minimum_size = Vector2(96.0, 46.0)
+focus_mode = 0
+theme_type_variation = &"FilterButton"
+toggle_mode = true
+button_pressed = true
+text = "Tất cả"
+metadata/slot = ""
+
+[node name="head" type="Button" parent="Right/Filters"]
+layout_mode = 2
+custom_minimum_size = Vector2(48.0, 46.0)
+focus_mode = 0
+theme_type_variation = &"FilterButton"
+toggle_mode = true
+icon = ExtResource("37_x")
+icon_alignment = 1
+tooltip_text = "Mũ"
+metadata/slot = "head"
+
+[node name="chest" type="Button" parent="Right/Filters"]
+layout_mode = 2
+custom_minimum_size = Vector2(48.0, 46.0)
+focus_mode = 0
+theme_type_variation = &"FilterButton"
+toggle_mode = true
+icon = ExtResource("38_x")
+icon_alignment = 1
+tooltip_text = "Giáp"
+metadata/slot = "chest"
+
+[node name="gloves" type="Button" parent="Right/Filters"]
+layout_mode = 2
+custom_minimum_size = Vector2(48.0, 46.0)
+focus_mode = 0
+theme_type_variation = &"FilterButton"
+toggle_mode = true
+icon = ExtResource("39_x")
+icon_alignment = 1
+tooltip_text = "Găng"
+metadata/slot = "gloves"
+
+[node name="boots" type="Button" parent="Right/Filters"]
+layout_mode = 2
+custom_minimum_size = Vector2(48.0, 46.0)
+focus_mode = 0
+theme_type_variation = &"FilterButton"
+toggle_mode = true
+icon = ExtResource("40_x")
+icon_alignment = 1
+tooltip_text = "Giày"
+metadata/slot = "boots"
+
+[node name="ring" type="Button" parent="Right/Filters"]
+layout_mode = 2
+custom_minimum_size = Vector2(48.0, 46.0)
+focus_mode = 0
+theme_type_variation = &"FilterButton"
+toggle_mode = true
+icon = ExtResource("41_x")
+icon_alignment = 1
+tooltip_text = "Nhẫn"
+metadata/slot = "ring"
+
+[node name="amulet" type="Button" parent="Right/Filters"]
+layout_mode = 2
+custom_minimum_size = Vector2(48.0, 46.0)
+focus_mode = 0
+theme_type_variation = &"FilterButton"
+toggle_mode = true
+icon = ExtResource("42_x")
+icon_alignment = 1
+tooltip_text = "Dây chuyền"
+metadata/slot = "amulet"
+
+[node name="Sort" type="OptionButton" parent="Right"]
+layout_mode = 0
+offset_left = 1496.0
+offset_top = 272.0
+offset_right = 1666.0
+offset_bottom = 316.0
+focus_mode = 0
+selected = 0
+item_count = 3
+popup/item_0/text = "Độ hiếm"
+popup/item_0/id = 0
+popup/item_1/text = "Cấp"
+popup/item_1/id = 1
+popup/item_2/text = "Mới nhất"
+popup/item_2/id = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Right"]
+layout_mode = 0
+offset_left = 1010.0
+offset_top = 334.0
+offset_right = 1666.0
+offset_bottom = 894.0
+horizontal_scroll_mode = 0
+
+[node name="Grid" type="GridContainer" parent="Right/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+columns = 5
+
+[node name="Legend" type="HBoxContainer" parent="Right"]
+layout_mode = 0
+offset_left = 1016.0
+offset_top = 906.0
+offset_right = 1666.0
+offset_bottom = 936.0
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Thường_c" type="ColorRect" parent="Right/Legend"]
+layout_mode = 2
+custom_minimum_size = Vector2(16.0, 16.0)
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.6392, 0.6118, 0.5647, 1.0000)
+
+[node name="Thường" type="Label" parent="Right/Legend"]
+layout_mode = 2
+custom_minimum_size = Vector2(0.0, 0.0)
+theme_type_variation = &"InkLabel"
+theme_override_font_sizes/font_size = 20
+text = "Thường    "
+
+[node name="Hiếm_c" type="ColorRect" parent="Right/Legend"]
+layout_mode = 2
+custom_minimum_size = Vector2(16.0, 16.0)
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.3569, 0.5255, 0.6902, 1.0000)
+
+[node name="Hiếm" type="Label" parent="Right/Legend"]
+layout_mode = 2
+custom_minimum_size = Vector2(0.0, 0.0)
+theme_type_variation = &"InkLabel"
+theme_override_font_sizes/font_size = 20
+text = "Hiếm    "
+
+[node name="Sử_thi_c" type="ColorRect" parent="Right/Legend"]
+layout_mode = 2
+custom_minimum_size = Vector2(16.0, 16.0)
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.5216, 0.4000, 0.7216, 1.0000)
+
+[node name="Sử_thi" type="Label" parent="Right/Legend"]
+layout_mode = 2
+custom_minimum_size = Vector2(0.0, 0.0)
+theme_type_variation = &"InkLabel"
+theme_override_font_sizes/font_size = 20
+text = "Sử thi    "
+
+[node name="Huyền_thoại_c" type="ColorRect" parent="Right/Legend"]
+layout_mode = 2
+custom_minimum_size = Vector2(16.0, 16.0)
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.7843, 0.5647, 0.1804, 1.0000)
+
+[node name="Huyền_thoại" type="Label" parent="Right/Legend"]
+layout_mode = 2
+custom_minimum_size = Vector2(0.0, 0.0)
+theme_type_variation = &"InkLabel"
+theme_override_font_sizes/font_size = 20
+text = "Huyền thoại    "
+
+[node name="Tooltip" parent="." instance=ExtResource("43_x")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 440.0
+offset_bottom = 624.0

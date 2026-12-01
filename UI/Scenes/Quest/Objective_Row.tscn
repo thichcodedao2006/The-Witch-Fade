@@ -1,69 +1,81 @@
 [gd_scene format=3 uid="uid://cswmfx1fgtcxe"]
 
-[ext_resource type="Script" uid="uid://ij0ou44uhxl0" path="res://ui/scripts/objective_row.gd" id="1_8yyyo"]
-[ext_resource type="Texture2D" uid="uid://tha81c42yef3" path="res://assets/ui/02_Quest/03_ChiTiet/Quest_Obj_Todo.png" id="2_7vo2t"]
-[ext_resource type="Texture2D" uid="uid://cd1w5qcrx12ar" path="res://assets/ui/02_Quest/03_ChiTiet/Quest_Tag_DaGhiNhanTruoc.png" id="3_s5plm"]
-[ext_resource type="Texture2D" uid="uid://nfuh2y6yn21f" path="res://assets/ui/02_Quest/03_ChiTiet/Quest_Divider.png" id="4_ryc6y"]
+[ext_resource type="Script" path="res://ui/scripts/objective_row.gd" id="1_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Checkbox_Empty.png" id="2_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/04_TheoDoiNhiemVu/QT_Tag_Pre.png" id="3_x"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i2llw"]
-content_margin_left = 8.5
-content_margin_top = 2.0
-content_margin_right = 8.5
-content_margin_bottom = 2.0
-texture = ExtResource("3_s5plm")
-texture_margin_left = 8.5
-texture_margin_top = 8.5
-texture_margin_right = 8.5
-texture_margin_bottom = 8.5
-
-[node name="ObjectiveRow" type="VBoxContainer" unique_id=1383386934]
+[node name="ObjectiveRow" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 618.0
+offset_bottom = 42.0
 mouse_filter = 2
-theme_override_constants/separation = 0
-script = ExtResource("1_8yyyo")
+script = ExtResource("1_x")
+custom_minimum_size = Vector2(618.0, 42.0)
 
-[node name="Row" type="HBoxContainer" parent="." unique_id=1306620573]
-custom_minimum_size = Vector2(0, 33.5)
-layout_mode = 2
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 8.0
+offset_right = 26.0
+offset_bottom = 34.0
 mouse_filter = 2
-theme_override_constants/separation = 11
+texture = ExtResource("2_x")
 
-[node name="Icon" type="TextureRect" parent="Row" unique_id=1785665938]
-custom_minimum_size = Vector2(18, 18)
-layout_mode = 2
-size_flags_vertical = 4
+[node name="Text" type="Label" parent="."]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 0.0
+offset_right = 458.0
+offset_bottom = 42.0
 mouse_filter = 2
-texture = ExtResource("2_7vo2t")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Text" type="Label" parent="Row" unique_id=473755361]
-layout_mode = 2
-size_flags_horizontal = 3
+theme_type_variation = &"InkBody"
 text = "Mục tiêu"
 vertical_alignment = 1
+theme_override_font_sizes/font_size = 24
+text_overrun_behavior = 3
 
-[node name="Tag" type="PanelContainer" parent="Row" unique_id=1178427780]
+[node name="Strike" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 22.0
+offset_right = 46.0
+offset_bottom = 24.0
+mouse_filter = 2
+color = Color(0.4157, 0.3529, 0.2824, 1.0000)
 visible = false
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_styles/panel = SubResource("StyleBoxTexture_i2llw")
 
-[node name="Label" type="Label" parent="Row/Tag" unique_id=554850179]
-layout_mode = 2
-theme_type_variation = &"ValueLabel"
-theme_override_colors/font_color = Color(0.6627451, 0.83137256, 0.41568628, 1)
-theme_override_constants/outline_size = 0
-theme_override_font_sizes/font_size = 12
+[node name="Tag" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 330.0
+offset_top = 8.0
+offset_right = 462.0
+offset_bottom = 34.0
+mouse_filter = 2
+texture = ExtResource("3_x")
+visible = false
+
+[node name="Label" type="Label" parent="Tag"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 132.0
+offset_bottom = 26.0
+mouse_filter = 2
+theme_type_variation = &"TagLabel"
 text = "Đã ghi nhận trước"
+horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Progress" type="Label" parent="Row" unique_id=241674548]
-layout_mode = 2
-theme_type_variation = &"BoldLabel"
+[node name="Progress" type="Label" parent="."]
+layout_mode = 0
+offset_left = 466.0
+offset_top = 0.0
+offset_right = 618.0
+offset_bottom = 42.0
+mouse_filter = 2
+theme_type_variation = &"InkLabel"
+text = ""
+horizontal_alignment = 2
 vertical_alignment = 1
-
-[node name="Divider" type="TextureRect" parent="." unique_id=802594540]
-custom_minimum_size = Vector2(0, 1)
-layout_mode = 2
-texture = ExtResource("4_ryc6y")
-expand_mode = 1
+theme_override_font_sizes/font_size = 24

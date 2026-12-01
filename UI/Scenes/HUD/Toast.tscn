@@ -1,80 +1,79 @@
 [gd_scene format=3 uid="uid://bc8lelrv32pus"]
 
-[ext_resource type="Texture2D" uid="uid://cay4qvigordpg" path="res://assets/ui/01_HUD/08_ThongBao/HUD_Toast_Panel.png" id="1_a83lb"]
-[ext_resource type="Script" uid="uid://bbl0ppl88xvdv" path="res://ui/scripts/toast.gd" id="2_8qbar"]
-[ext_resource type="Texture2D" uid="uid://d2irbajfvjk2d" path="res://assets/ui/01_HUD/08_ThongBao/HUD_Toast_Pact_Panel.png" id="3_3odyn"]
-[ext_resource type="Texture2D" uid="uid://djqwf1dwamevl" path="res://assets/ui/01_HUD/08_ThongBao/HUD_Toast_IconFrame.png" id="4_0nsk8"]
-[ext_resource type="Texture2D" uid="uid://cr4s8fekjteph" path="res://assets/ui/03_Icons/PNG_72px/Icon_VatPham.png" id="5_hr35g"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/05_ThongBao/TS_Panel.png" id="1_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/05_ThongBao/TS_Panel_Alt.png" id="3_x"]
+[ext_resource type="Script" path="res://ui/scripts/toast.gd" id="5_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/05_ThongBao/TS_IconFrame.png" id="6_x"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8do0s"]
-content_margin_left = 12.5
-content_margin_top = 9.0
-content_margin_right = 12.5
-content_margin_bottom = 9.0
-texture = ExtResource("1_a83lb")
-texture_margin_left = 14.5
-texture_margin_top = 14.5
-texture_margin_right = 14.5
-texture_margin_bottom = 14.5
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("1_x")
+texture_margin_left = 26.0
+texture_margin_top = 26.0
+texture_margin_right = 26.0
+texture_margin_bottom = 26.0
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s148b"]
-content_margin_left = 12.5
-content_margin_top = 9.0
-content_margin_right = 12.5
-content_margin_bottom = 9.0
-texture = ExtResource("3_3odyn")
-texture_margin_left = 14.5
-texture_margin_top = 14.5
-texture_margin_right = 14.5
-texture_margin_bottom = 14.5
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("3_x")
+texture_margin_left = 26.0
+texture_margin_top = 26.0
+texture_margin_right = 26.0
+texture_margin_bottom = 26.0
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
 
-[node name="Toast" type="PanelContainer" unique_id=1207895320]
-custom_minimum_size = Vector2(245, 0)
-size_flags_horizontal = 8
+[node name="Toast" type="PanelContainer"]
+custom_minimum_size = Vector2(420.0, 92.0)
+offset_right = 420.0
+offset_bottom = 92.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_8do0s")
-script = ExtResource("2_8qbar")
-style_normal = SubResource("StyleBoxTexture_8do0s")
-style_pact = SubResource("StyleBoxTexture_s148b")
+theme_override_styles/panel = SubResource("StyleBoxTexture_2")
+script = ExtResource("5_x")
+style_normal = SubResource("StyleBoxTexture_2")
+style_pact = SubResource("StyleBoxTexture_4")
 
-[node name="Row" type="HBoxContainer" parent="." unique_id=1083220545]
+[node name="Row" type="HBoxContainer" parent="."]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 14
 
-[node name="IconFrame" type="TextureRect" parent="Row" unique_id=980825045]
-custom_minimum_size = Vector2(29, 29)
+[node name="IconFrame" type="TextureRect" parent="Row"]
 layout_mode = 2
+custom_minimum_size = Vector2(64.0, 64.0)
 size_flags_vertical = 4
 mouse_filter = 2
-texture = ExtResource("4_0nsk8")
+texture = ExtResource("6_x")
+expand_mode = 1
 
-[node name="Icon" type="TextureRect" parent="Row/IconFrame" unique_id=1684127992]
-custom_minimum_size = Vector2(18, 18)
+[node name="Icon" type="TextureRect" parent="Row/IconFrame"]
 layout_mode = 0
-offset_left = 5.5
-offset_top = 5.5
-offset_right = 23.5
-offset_bottom = 23.5
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 50.0
+offset_bottom = 50.0
 mouse_filter = 2
-texture = ExtResource("5_hr35g")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Text" type="VBoxContainer" parent="Row" unique_id=1847763035]
+[node name="Text" type="VBoxContainer" parent="Row"]
 layout_mode = 2
-size_flags_vertical = 4
+size_flags_horizontal = 3
+alignment = 1
 mouse_filter = 2
 theme_override_constants/separation = 0
 
-[node name="Title" type="Label" parent="Row/Text" unique_id=1639091141]
+[node name="Title" type="Label" parent="Row/Text"]
 layout_mode = 2
-theme_type_variation = &"BoldLabel"
-theme_override_font_sizes/font_size = 17
+theme_type_variation = &"ToastTitle"
 text = "Vật phẩm"
-vertical_alignment = 1
+text_overrun_behavior = 3
 
-[node name="Sub" type="Label" parent="Row/Text" unique_id=1627825682]
+[node name="Sub" type="Label" parent="Row/Text"]
 layout_mode = 2
-theme_type_variation = &"SmallMuted"
-vertical_alignment = 1
+theme_type_variation = &"ToastSub"
+text = "+1"

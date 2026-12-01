@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://b3r8bwpvfeod3" path="res://scenes/npc/npc_base.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://resources/npc/moc/gate_guard_young.tres" id="2_data"]
+[ext_resource type="AnimationLibrary" path="res://assets/characters/npc/NPC04_linh_canh_tre/animations/linh_canh_tre_animations.tres" id="3_anim"]
+[ext_resource type="Texture2D" path="res://assets/characters/npc/NPC04_linh_canh_tre/spritesheets/linh_canh_tre_spritesheet.png" id="4_tex"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_talk"]
+size = Vector3(2.4, 1.8, 2.4)
+
+[node name="GateGuardYoung" node_paths=PackedStringArray("interactable") instance=ExtResource("1_base")]
+data = ExtResource("2_data")
+interactable = NodePath("Direction/Interactable")
+direction = "left"
+use_8_directions = true
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="CollisionShape3D" parent="Direction/Interactable" parent_id_path=PackedInt32Array(827355837) index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.4)
+shape = SubResource("BoxShape3D_talk")
+
+[node name="AnimationPlayer" parent="." index="2"]
+libraries/ = ExtResource("3_anim")
+
+[node name="Sprite3D" parent="." index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+texture = ExtResource("4_tex")
+hframes = 8
+vframes = 120
+
+[node name="PromptPoint" parent="." index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)

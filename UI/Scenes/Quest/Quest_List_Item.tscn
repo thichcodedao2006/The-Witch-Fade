@@ -1,74 +1,126 @@
 [gd_scene format=3 uid="uid://oexfdmy56v5h"]
 
-[ext_resource type="Script" uid="uid://cswyxreamamk3" path="res://ui/scripts/quest_list_item.gd" id="1_14cal"]
-[ext_resource type="Texture2D" uid="uid://lv5m8havqvet" path="res://assets/ui/02_Quest/02_DanhSach/Quest_ListItem_Warning.png" id="2_ntb8k"]
-[ext_resource type="Texture2D" uid="uid://cl0srg3fs25xj" path="res://assets/ui/02_Quest/02_DanhSach/Quest_ListItem_Done.png" id="3_pt27u"]
-[ext_resource type="Texture2D" uid="uid://yirvxa32o1x2" path="res://assets/ui/02_Quest/02_DanhSach/Quest_Icon_Tracked.png" id="4_4xd2r"]
+[ext_resource type="Script" path="res://ui/scripts/quest_list_item.gd" id="1_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_02_SoNhiemVu/QJ_Icon_Main.png" id="2_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_02_SoNhiemVu/QJ_Tag_New.png" id="3_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_02_SoNhiemVu/QJ_Icon_Tracked.png" id="4_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_02_SoNhiemVu/QJ_Row_Divider.png" id="5_x"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_03ptp"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-texture = ExtResource("2_ntb8k")
-texture_margin_left = 11.0
-texture_margin_top = 11.0
-texture_margin_right = 11.0
-texture_margin_bottom = 11.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bmf85"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-texture = ExtResource("3_pt27u")
-texture_margin_left = 11.0
-texture_margin_top = 11.0
-texture_margin_right = 11.0
-texture_margin_bottom = 11.0
-
-[node name="QuestListItem" type="Button" unique_id=322383627]
-custom_minimum_size = Vector2(351, 54)
+[node name="QuestListItem" type="Button"]
+custom_minimum_size = Vector2(674.0, 92.0)
+offset_right = 674.0
+offset_bottom = 92.0
 focus_mode = 0
 theme_type_variation = &"QuestListItem"
 toggle_mode = true
-script = ExtResource("1_14cal")
-style_warning = SubResource("StyleBoxTexture_03ptp")
-style_done = SubResource("StyleBoxTexture_bmf85")
+script = ExtResource("1_x")
 
-[node name="Box" type="VBoxContainer" parent="." unique_id=1396341324]
+[node name="Icon" type="TextureRect" parent="."]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 8.5
-offset_right = 319.0
-offset_bottom = 44.5
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 56.0
+offset_bottom = 50.0
 mouse_filter = 2
-theme_override_constants/separation = -1
+texture = ExtResource("2_x")
 
-[node name="Title" type="Label" parent="Box" unique_id=2032176762]
-layout_mode = 2
-theme_type_variation = &"BoldLabel"
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 4.0
+offset_right = 536.0
+offset_bottom = 52.0
+mouse_filter = 2
+theme_type_variation = &"InkBodyL"
 text = "Tên nhiệm vụ"
 vertical_alignment = 1
+text_overrun_behavior = 3
 
-[node name="Sub" type="Label" parent="Box" unique_id=579092524]
-layout_mode = 2
-theme_type_variation = &"SmallMuted"
-text = "Chính · Đang làm"
+[node name="Strike" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 30.0
+offset_right = 164.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0.4157, 0.3529, 0.2824, 1.0000)
+visible = false
+
+[node name="Sub" type="Label" parent="."]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 48.0
+offset_right = 466.0
+offset_bottom = 82.0
+mouse_filter = 2
+theme_type_variation = &"InkItalic"
+text = "Nhiệm vụ chính"
 vertical_alignment = 1
 
-[node name="Pin" type="TextureRect" parent="." unique_id=749089321]
-custom_minimum_size = Vector2(16, 20)
+[node name="State" type="Label" parent="."]
 layout_mode = 0
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -34.0
-offset_top = -10.0
-offset_right = -18.0
-offset_bottom = 10.0
+offset_left = 420.0
+offset_top = 12.0
+offset_right = 660.0
+offset_bottom = 52.0
 mouse_filter = 2
-texture = ExtResource("4_4xd2r")
-expand_mode = 1
-stretch_mode = 5
+theme_type_variation = &"InkLabel"
+text = "Đang làm"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="TagNew" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 584.0
+offset_top = 16.0
+offset_right = 660.0
+offset_bottom = 48.0
+mouse_filter = 2
+texture = ExtResource("3_x")
+visible = false
+
+[node name="Label" type="Label" parent="TagNew"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 0.0
+offset_right = 76.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_type_variation = &"TagNewLabel"
+text = "Mới"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tracked" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 470.0
+offset_top = 50.0
+offset_right = 660.0
+offset_bottom = 82.0
+mouse_filter = 2
+alignment = 2
+visible = false
+theme_override_constants/separation = 6
+
+[node name="Label" type="Label" parent="Tracked"]
+layout_mode = 2
+theme_type_variation = &"InkItalic"
+theme_override_colors/font_color = Color(0.5569, 0.1216, 0.1333, 1.0000)
+theme_override_font_sizes/font_size = 18
+text = "Theo dõi"
+
+[node name="Eye" type="TextureRect" parent="Tracked"]
+layout_mode = 2
+custom_minimum_size = Vector2(32.0, 32.0)
+mouse_filter = 2
+texture = ExtResource("4_x")
+
+[node name="Divider" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 88.0
+offset_right = 674.0
+offset_bottom = 92.0
+mouse_filter = 2
+texture = ExtResource("5_x")

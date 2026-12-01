@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://cabpopm8jsjha"]
 
 [ext_resource type="Texture2D" uid="uid://dxmohurjukuts" path="res://assets/monsters/moc/queen_bee/vfx/QBEE-03/QBEE-03_sheet.png" id="1_sheet"]
 

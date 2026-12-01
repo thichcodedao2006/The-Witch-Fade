@@ -1,10 +1,10 @@
 @tool
-## HUD chính – gom toàn bộ API để gameplay gọi.
+## HUD chính – gom toàn bộ API để gameplay gọi (khung thiết kế 1920×1080).
 extends CanvasLayer
 class_name TWFHud
 
-const DMG := preload("res://ui/scenes/hud/Damage_Number.tscn")
-const ENEMY_BAR := preload("res://ui/scenes/hud/Enemy_Health_Bar.tscn")
+const DMG := preload("res://ui/scenes/hud//Damage_Number.tscn")
+const ENEMY_BAR := preload("res://ui/scenes/hud//Enemy_Health_Bar.tscn")
 
 @onready var player: TWFPlayerFrame = $Root/PlayerFrame
 @onready var minimap: TWFMinimap = $Root/Minimap
@@ -19,10 +19,11 @@ const ENEMY_BAR := preload("res://ui/scenes/hud/Enemy_Health_Bar.tscn")
 @onready var whisper_label: Label = $Root/Whisper/Text
 @onready var vignette: TextureRect = $Root/LowHPVignette
 @onready var world_layer: Control = $Root/WorldLayer
+## Sổ phù thủy (Túi đồ / Kỹ năng / Nhiệm vụ). Có thể null nếu scene không gắn.
+@onready var book: TWFWitchBook = get_node_or_null("WitchBook")
 @onready var pact_gold: TWFPactGold = $Root/PactGold
 ## Khi chạy game: khung Root phủ kín cửa sổ và thu phóng đồng đều sao cho vùng thiết kế
-## luôn tối thiểu 1080×920 → tỉ lệ giữa các thành phần giữ nguyên, không bị ép chồng nhau.
-## (Trong editor giữ cố định 1080×920.)
+## luôn tối thiểu 1920×1080 → tỉ lệ giữa các thành phần giữ nguyên.
 @export var fit_viewport := true
 
 
@@ -31,14 +32,13 @@ func _ready() -> void:
 	_fit()
 	if not Engine.is_editor_hint():
 		get_viewport().size_changed.connect(_fit)
-		
-		
+
+
 ## Gọi lại khi Player được tạo mới (chuyển khu, hồi sinh).
 func bind_skills(caster: SkillCaster) -> void:
 	skills.bind(caster)
 
 
-## Thu phóng đồng đều để toàn bộ HUD nằm gọn trong khung hiển thị (cả trong editor)
 func _fit() -> void:
 	TWFUI.fit_control($Root, TWFUI.screen_size(self))
 
@@ -56,6 +56,7 @@ func show_level_up(lv: int, points: int) -> void:
 	show_quest_banner("done", "Lên cấp %d" % lv, "+%d điểm kỹ năng" % points if points > 0 else "")
 func add_status(kind: String, seconds: float) -> void: player.add_status(kind, seconds)
 
+# ---- Tiền ----
 ## ---- Giao kèo / tiền ----
 func set_pact(cur: int, required: int) -> void: pact_gold.set_pact(cur, required)
 func set_gold(amount: int) -> void: player.set_gold(amount)
@@ -84,11 +85,12 @@ func whisper(text: String, seconds := 3.0) -> void:
 func spawn_damage(world_pos: Vector3, amount: int, kind := "thuong") -> void:
 	var cam := get_viewport().get_camera_3d()
 	if cam: spawn_damage_screen(cam.unproject_position(world_pos), amount, kind)
+## screen_pos: pixel viewport (480×270) → đổi sang toạ độ thiết kế của WorldLayer.
 func spawn_damage_screen(screen_pos: Vector2, amount: int, kind := "thuong", animate := true) -> void:
 	var d: TWFDamageNumber = DMG.instantiate()
 	d.animate = animate
 	world_layer.add_child(d)
-	d.position = screen_pos
+	d.position = TWFUI.screen_to_local(world_layer, screen_pos)
 	d.setup(amount, kind)
 ## Tạo thanh máu bám theo một quái 3D
 func create_enemy_bar(target: Node3D) -> TWFEnemyHealthBar:

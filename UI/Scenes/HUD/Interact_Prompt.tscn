@@ -1,70 +1,77 @@
 [gd_scene format=3 uid="uid://83r3wpl6jkqs"]
 
-[ext_resource type="Script" uid="uid://cnu8104yynjk6" path="res://ui/scripts/interact_prompt.gd" id="1_k62rn"]
-[ext_resource type="Texture2D" uid="uid://d1wpu3gdx8vhs" path="res://assets/ui/01_HUD/06_TuongTac/HUD_Prompt_Panel.png" id="2_o3std"]
-[ext_resource type="Texture2D" uid="uid://c8fs74y08th34" path="res://assets/ui/01_HUD/06_TuongTac/HUD_Keycap.png" id="3_q6y7c"]
+[ext_resource type="Script" path="res://ui/scripts/interact_prompt.gd" id="1_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/07_TuongTac/IP_Panel.png" id="2_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Keycap.png" id="4_x"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5pk6y"]
-content_margin_left = 12.5
-content_margin_top = 9.5
-content_margin_right = 12.5
-content_margin_bottom = 9.5
-texture = ExtResource("2_o3std")
-texture_margin_left = 14.5
-texture_margin_top = 14.5
-texture_margin_right = 14.5
-texture_margin_bottom = 14.5
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("2_x")
+texture_margin_left = 24.0
+texture_margin_top = 24.0
+texture_margin_right = 24.0
+texture_margin_bottom = 24.0
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 22.0
+content_margin_bottom = 10.0
 
-[node name="InteractPrompt" type="Control" unique_id=1596119840]
-visible = false
+[node name="InteractPrompt" type="Control"]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 162.0
-offset_bottom = 66.0
+offset_right = 320.0
+offset_bottom = 80.0
 mouse_filter = 2
-script = ExtResource("1_k62rn")
+script = ExtResource("1_x")
+visible = false
 
-[node name="Panel" type="PanelContainer" parent="." unique_id=778866768]
-layout_mode = 0
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_5pk6y")
+theme_override_styles/panel = SubResource("StyleBoxTexture_3")
 
-[node name="Row" type="HBoxContainer" parent="Panel" unique_id=889573291]
+[node name="Row" type="HBoxContainer" parent="Panel"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 14
 
-[node name="Key" type="TextureRect" parent="Panel/Row" unique_id=2135759763]
-custom_minimum_size = Vector2(29, 34)
+[node name="Key" type="TextureRect" parent="Panel/Row"]
 layout_mode = 2
+custom_minimum_size = Vector2(38.0, 38.0)
 size_flags_vertical = 4
 mouse_filter = 2
-texture = ExtResource("3_q6y7c")
+texture = ExtResource("4_x")
+expand_mode = 1
 
-[node name="Label" type="Label" parent="Panel/Row/Key" unique_id=1573030334]
+[node name="Label" type="Label" parent="Panel/Row/Key"]
 layout_mode = 0
-offset_top = -1.0
-offset_right = 29.0
-offset_bottom = 30.0
-theme_type_variation = &"BoldLabel"
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 38.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_type_variation = &"KeycapLabel"
 text = "E"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Text" type="VBoxContainer" parent="Panel/Row" unique_id=1827926495]
+[node name="Text" type="VBoxContainer" parent="Panel/Row"]
 layout_mode = 2
-size_flags_vertical = 4
+size_flags_horizontal = 3
+alignment = 1
 mouse_filter = 2
-theme_override_constants/separation = -2
+theme_override_constants/separation = 0
 
-[node name="Action" type="Label" parent="Panel/Row/Text" unique_id=204195]
+[node name="Action" type="Label" parent="Panel/Row/Text"]
 layout_mode = 2
-theme_type_variation = &"BoldLabel"
+theme_type_variation = &"PromptAction"
 text = "Nói chuyện"
-vertical_alignment = 1
 
-[node name="Target" type="Label" parent="Panel/Row/Text" unique_id=277256215]
+[node name="Target" type="Label" parent="Panel/Row/Text"]
 layout_mode = 2
-theme_type_variation = &"SmallMuted"
-text = "Tên NPC"
-vertical_alignment = 1
+theme_type_variation = &"PromptTarget"
+text = ""
