@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://rab4jibj8c7"]
+
+[ext_resource type="PackedScene" uid="uid://d36vt1p0tdpbg" path="res://scenes/enemy/enemy_base.tscn" id="1_gldu3"]
+[ext_resource type="Script" uid="uid://dhnet50d2gqg8" path="res://scenes/enemy/moc/queen_bee.gd" id="2_ecdpc"]
+[ext_resource type="Shader" uid="uid://d3jxdmqjmfl5q" path="res://assets/shaders/enemy/hit_flash.gdshader" id="3_j27cw"]
+[ext_resource type="Resource" uid="uid://bjkhtket7tus8" path="res://resources/enemy/moc/queen_bee.tres" id="3_wi4xi"]
+[ext_resource type="Texture2D" uid="uid://dog00rqq21hf2" path="res://assets/monsters/moc/queen_bee/spritesheets/queen_bee_spritesheet.png" id="5_qv7bn"]
+[ext_resource type="AnimationLibrary" uid="uid://clq8etpus1hm3" path="res://assets/monsters/moc/queen_bee/animations/queen_bee_animations.tres" id="6_cvkvo"]
+[ext_resource type="AnimationLibrary" uid="uid://cd3fyaxyr5c3b" path="res://assets/monsters/moc/queen_bee/animations/queen_bee_phase2_animations.tres" id="7_mn83e"]
+[ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="8_kkvd7"]
+[ext_resource type="SpriteFrames" path="res://assets/monsters/moc/queen_bee/vfx/QBEE-04/QBEE-04_frames.tres" id="9_r1ak5"]
+[ext_resource type="Script" path="res://scenes/enemy/states/queen_attack.gd" id="10_qatk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y17oe"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_j27cw")
+shader_parameter/sprite_texture = ExtResource("5_qv7bn")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5e5sx"]
+radius = 0.85
+height = 3.2
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_dlaii"]
+radius = 14.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qv7bn"]
+radius = 1.1
+height = 3.6
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_htemk"]
+radius = 1.0
+height = 3.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dash"]
+radius = 1.25
+height = 3.2
+
+[node name="QueenBee" unique_id=614724691 node_paths=PackedStringArray("aura_back", "aura_front", "enrage_burst") instance=ExtResource("1_gldu3")]
+script = ExtResource("2_ecdpc")
+phase_libraries = Array[StringName]([&"phase1", &"phase2"])
+aura_back = NodePath("VfxBack/AuraBack")
+aura_front = NodePath("VfxFront/AuraFront")
+enrage_burst = NodePath("VfxFront/EnrageBurst")
+phase2_shake_strength = 0.3
+phase2_shake_duration = 0.35
+wait_for_intro = false
+intro_done_flag = ""
+intro_anim = "summon"
+intro_anim_duration = 0.9
+intro_fly_speed = 11.0
+intro_max_fly_time = 6.0
+intro_shake_strength = 0.35
+intro_shake_duration = 0.45
+hover_height = 0.2
+height_follow = 6.0
+ground_probe = 8.0
+ground_mask = 1
+acceleration = 14.0
+separation_radius = 2.0
+separation_strength = 0.5
+data = ExtResource("3_wi4xi")
+anim_run = "move"
+anim_chase = "move"
+anim_attack = "dash"
+anim_die = "death"
+gravity = 0.0
+use_8_directions = true
+
+[node name="Sprite3D" parent="." index="0" unique_id=144102049]
+material_override = SubResource("ShaderMaterial_y17oe")
+offset = Vector2(0, 86)
+pixel_size = 0.03125
+texture = ExtResource("5_qv7bn")
+hframes = 8
+vframes = 60
+frame = 135
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=1326072137]
+libraries/phase1 = ExtResource("6_cvkvo")
+libraries/phase2 = ExtResource("7_mn83e")
+
+[node name="CollisionShape3D" parent="." index="2" unique_id=341062815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+shape = SubResource("CapsuleShape3D_5e5sx")
+
+[node name="CollisionShape3D" parent="Direction/DetectPlayerArea3D" parent_id_path=PackedInt32Array(791235397) index="0" unique_id=1809624183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+shape = SubResource("SphereShape3D_dlaii")
+
+[node name="CollisionShape3D" parent="Direction/HurtArea3D" parent_id_path=PackedInt32Array(687628246) index="0" unique_id=1376170875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+shape = SubResource("CapsuleShape3D_qv7bn")
+
+[node name="CastPoint" type="Marker3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590) index="4" unique_id=465740557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.7)
+
+[node name="HitArea3D" type="Area3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590) index="5" unique_id=839841101]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("8_kkvd7")
+power = 15.0
+element = 2
+knockback_force = 8.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/HitArea3D" index="0" unique_id=489738425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("CapsuleShape3D_htemk")
+
+[node name="DashHitArea3D" type="Area3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590) index="6"]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("8_kkvd7")
+power = 24.0
+element = 2
+knockback_force = 10.0
+auto_hit_on_enter = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/DashHitArea3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0.35)
+shape = SubResource("CapsuleShape3D_dash")
+
+[node name="HitFlash" parent="." index="8" unique_id=191334340]
+duration = 0.5
+
+[node name="Attack" parent="States" parent_id_path=PackedInt32Array(761140750) index="4" unique_id=1617929442]
+script = ExtResource("10_qatk")
+
+[node name="HeadPoint" parent="." index="10" unique_id=1151875831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+
+[node name="CenterPoint" parent="." index="11" unique_id=1096127826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+
+[node name="VfxBack" type="Node3D" parent="." index="12" unique_id=848819630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28, -0.15)
+
+[node name="AuraBack" type="AnimatedSprite3D" parent="VfxBack" index="0" unique_id=246761839]
+visible = false
+sorting_offset = -1.0
+offset = Vector2(0, 12)
+pixel_size = 0.0422
+billboard = 1
+texture_filter = 0
+render_priority = -1
+sprite_frames = ExtResource("9_r1ak5")
+animation = &"aura_back"
+
+[node name="VfxFront" type="Node3D" parent="." index="13" unique_id=341578415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28, 0.25)
+
+[node name="AuraFront" type="AnimatedSprite3D" parent="VfxFront" index="0" unique_id=1266733030]
+visible = false
+sorting_offset = 1.0
+offset = Vector2(0, 12)
+pixel_size = 0.0422
+billboard = 1
+texture_filter = 0
+render_priority = 1
+sprite_frames = ExtResource("9_r1ak5")
+animation = &"aura_front"
+frame_progress = 0.19796441
+
+[node name="EnrageBurst" type="AnimatedSprite3D" parent="VfxFront" index="1" unique_id=1352213244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.84, 0)
+visible = false
+sorting_offset = 2.0
+offset = Vector2(0, 8)
+pixel_size = 0.03125
+billboard = 1
+texture_filter = 0
+render_priority = 2
+sprite_frames = ExtResource("9_r1ak5")
+animation = &"burst"

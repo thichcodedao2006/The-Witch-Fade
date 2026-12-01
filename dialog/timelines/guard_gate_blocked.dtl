@@ -1,0 +1,4 @@
+# Lính canh cổng Mộc Thành — chặn người chơi khi chưa có Thư giới thiệu / chưa nhận MQ-MOC-03.
+
+gate_guard_old (angry): Dừng lại! Người ngoài không có thư giới thiệu hoặc lệnh triệu tập không được phép tiến vào Mộc Thành.
+gate_guard_young: Gần đây tình hình quanh thành rất bất ổn, Chủ thành cũng đang bận sự vụ. Xin ngài quay lại sau.

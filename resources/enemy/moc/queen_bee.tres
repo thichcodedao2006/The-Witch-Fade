@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://bjkhtket7tus8"]
+
+[ext_resource type="Script" uid="uid://dbdhpf6wia4xe" path="res://scripts/enemy/data/enemy_attack.gd" id="1_gbksy"]
+[ext_resource type="Script" uid="uid://chvgrbydp4o5k" path="res://scripts/enemy/data/enemy_phase.gd" id="2_cwll4"]
+[ext_resource type="Script" uid="uid://bf8c01vytth2w" path="res://scripts/enemy/data/enemy_data.gd" id="3_jbb5h"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/queen_dash.tres" id="4_dash"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/queen_spit.tres" id="5_spit"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/queen_summon.tres" id="6_summon"]
+
+[sub_resource type="Resource" id="Resource_atk_dash"]
+script = ExtResource("1_gbksy")
+skill = ExtResource("4_dash")
+anim = "dash"
+max_range = 13.0
+weight = 1.4
+windup = 0.0
+recover = 0.8
+metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
+
+[sub_resource type="Resource" id="Resource_atk_spit"]
+script = ExtResource("1_gbksy")
+skill = ExtResource("5_spit")
+anim = "spit"
+min_range = 2.5
+max_range = 16.0
+weight = 1.5
+windup = 0.0
+recover = 0.7
+metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
+
+[sub_resource type="Resource" id="Resource_atk_summon"]
+script = ExtResource("1_gbksy")
+skill = ExtResource("6_summon")
+anim = "summon"
+max_range = 22.0
+weight = 1.1
+windup = 0.0
+recover = 0.9
+metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
+
+[sub_resource type="Resource" id="Resource_eyp4u"]
+script = ExtResource("2_cwll4")
+move_speed_multiplier = 1.25
+metadata/_custom_type_script = "uid://chvgrbydp4o5k"
+
+[resource]
+script = ExtResource("3_jbb5h")
+id = &"queen_bee"
+display_name = "Ong Chúa"
+element = 2
+max_health = 600.0
+defense = 5.0
+move_speed = 5.0
+lose_range = 35.0
+leash_range = 40.0
+attacks = Array[ExtResource("1_gbksy")]([SubResource("Resource_atk_dash"), SubResource("Resource_atk_spit"), SubResource("Resource_atk_summon")])
+phases = Array[ExtResource("2_cwll4")]([SubResource("Resource_eyp4u")])
+stagger_immune = true
+xp = 60
+defeat_flag = "moc.miniboss.defeated"
+is_boss = true
+is_flying = true
+metadata/_custom_type_script = "uid://bf8c01vytth2w"

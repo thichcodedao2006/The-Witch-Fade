@@ -8,6 +8,8 @@ signal status_removed(target: Node, status_id: StringName)
 signal reaction_triggered(target: Node, reaction_id: StringName, position: Vector3)
 signal skill_cast(caster: Node, skill_id: StringName)
 signal entity_died(entity: Node, killer: Node)
+signal boss_fight_started(boss: Node)
+signal boss_fight_ended(boss: Node)
 
 # --- World ---
 signal interactable_triggered(interactable: Node, by: Node)

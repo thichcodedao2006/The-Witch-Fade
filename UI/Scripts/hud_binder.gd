@@ -9,6 +9,7 @@ extends Node
 
 var _player: PlayerCharacter
 var _inventory: ItemInventory
+var _boss: EnemyCharacter = null
 	
 func _ready() -> void:
 	if hud == null:
@@ -29,6 +30,8 @@ func _ready() -> void:
 	EventBus.quest_progress_changed.connect(_on_quest_progress)
 	EventBus.quest_tracked_changed.connect(_on_tracked_changed)
 	EventBus.area_change_finished.connect(_redraw_tracker.unbind(1))   # sau load save / đổi map
+	EventBus.boss_fight_started.connect(_on_boss_fight_started)
+	EventBus.boss_fight_ended.connect(_on_boss_fight_ended)
 
 	await get_tree().process_frame            # chờ Player và các component _ready xong
 	bind_player(get_tree().get_first_node_in_group(Constants.Groups.PLAYER) as PlayerCharacter)
@@ -144,3 +147,42 @@ func _reward_text(quest: QuestData) -> String:
 		var item_name := data.display_name if data else String(item_id)
 		parts.append("%s ×%d" % [item_name, quest.reward_items[item_id]])
 	return "  ·  ".join(parts)
+
+# =================== Thanh máu Boss ===================
+
+func _on_boss_fight_started(boss: Node) -> void:
+	var e := boss as EnemyCharacter
+	if e == null or e == _boss or hud.boss == null:
+		return
+	_unbind_boss()
+	_boss = e
+	var boss_name := e.data.display_name if (e.data and e.data.display_name != "") else String(e.name)
+	var phase_percents: Array = []
+	if e.data:
+		for p in e.data.phases:
+			if p:
+				phase_percents.append(p.below_health_ratio * 100.0)
+	hud.boss.show_boss(boss_name, phase_percents)
+	var armor := hud.boss.get_node_or_null("Armor") as CanvasItem
+	if armor:
+		armor.visible = false
+	if e.health:
+		e.health.health_changed.connect(_on_boss_hp_changed)
+		hud.boss.set_hp(e.health.current, e.health.max_health)
+
+func _on_boss_hp_changed(cur: float, max_value: float) -> void:
+	if hud.boss:
+		hud.boss.set_hp(cur, max_value)
+
+func _on_boss_fight_ended(boss: Node) -> void:
+	if boss != _boss:
+		return
+	_unbind_boss()
+	if hud.boss:
+		hud.boss.visible = false
+
+func _unbind_boss() -> void:
+	if _boss and is_instance_valid(_boss) and _boss.health \
+			and _boss.health.health_changed.is_connected(_on_boss_hp_changed):
+		_boss.health.health_changed.disconnect(_on_boss_hp_changed)
+	_boss = null

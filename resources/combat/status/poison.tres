@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://bcotqfati5myn"]
+
+[ext_resource type="Script" uid="uid://bitjutbw28a0t" path="res://resources/combat/state_modifier.gd" id="1_mod"]
+[ext_resource type="Script" uid="uid://gprm48dq260n" path="res://resources/combat/status_data.gd" id="2_status"]
+[ext_resource type="SpriteFrames" uid="uid://cjblwimyhkcsp" path="res://assets/monsters/moc/queen_bee/vfx/QBEE-02/QBEE-02_frames.tres" id="3_frames"]
+
+[sub_resource type="Resource" id="Resource_poison_slow"]
+script = ExtResource("1_mod")
+stat = 5
+op = 2
+value = 0.8
+stack_group = &"poison_slow"
+metadata/_custom_type_script = "uid://bitjutbw28a0t"
+
+[resource]
+script = ExtResource("2_status")
+id = &"poison"
+display_name = "Trúng độc"
+element = 2
+duration = 3.0
+tags = Array[StringName]([&"poison", &"slow"])
+modifiers = Array[ExtResource("1_mod")]([SubResource("Resource_poison_slow")])
+damage_per_second = 5.0
+vfx_frames = ExtResource("3_frames")
+vfx_animation = &"poisoned"
+vfx_pixel_size = 0.03125
+vfx_offset = Vector2(0, 8)
+vfx_height = 0.25
+metadata/_custom_type_script = "uid://gprm48dq260n"

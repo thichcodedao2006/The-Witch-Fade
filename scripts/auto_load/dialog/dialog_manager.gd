@@ -16,6 +16,10 @@ signal dialog_ended(timeline: String)
 var current := ""
 
 func _ready() -> void:
+	# Nạp lại danh sách .dch / .dtl trong bộ nhớ (không ghi đè project.godot)
+	# để mọi nhân vật & timeline mới tạo hoạt động ngay lần chạy đầu tiên.
+	DialogicResourceUtil.update_directory("dch")
+	DialogicResourceUtil.update_directory("dtl")
 	Dialogic.timeline_ended.connect(_on_timeline_ended)
 	Dialogic.signal_event.connect(_on_signal_event)
 
@@ -29,8 +33,16 @@ func start(timeline: String) -> void:
 	_set_player_controls(false)
 	EventBus.interact_prompt_hidden.emit()
 	dialog_started.emit(timeline)
-	var layout: Node = Dialogic.start(timeline)
+	var layout: Node = Dialogic.start(_resolve_timeline(timeline))
 	_raise_layout(layout)
+
+func _resolve_timeline(timeline: String) -> String:
+	if "://" in timeline:
+		return timeline
+	var direct_path := "res://dialog/timelines/%s.dtl" % timeline
+	if ResourceLoader.exists(direct_path):
+		return direct_path
+	return timeline
 
 func _on_timeline_ended() -> void:
 	var finished := current
