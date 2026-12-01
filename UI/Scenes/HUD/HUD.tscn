@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b2ypl1xulcnr0"]
 
-<<<<<<< HEAD
+
 [ext_resource type="Script" uid="uid://hw1c56egw07t" path="res://ui/scripts/hud.gd" id="1_dhege"]
 [ext_resource type="Theme" uid="uid://cn2xph4q8xklx" path="res://ui/theme/TWF_Theme.tres" id="2_rvxp8"]
 [ext_resource type="Texture2D" uid="uid://5yq61yxk8ulc" path="res://assets/ui/01_HUD/10_HieuUngManHinh/HUD_Vignette_LowHP.png" id="3_wwbh3"]
@@ -16,7 +16,6 @@
 [ext_resource type="PackedScene" uid="uid://83r3wpl6jkqs" path="res://ui/scenes/hud/Interact_Prompt.tscn" id="14_ndbxt"]
 [ext_resource type="Script" uid="uid://dqo648jmajrrv" path="res://ui/scripts/hud_binder.gd" id="15_pf6pt"]
 [ext_resource type="Texture2D" uid="uid://ddx4lpulfnk5h" path="res://assets/ui/01_HUD/08_ThongBao/HUD_Whisper_Sigil.png" id="21_wqovk"]
-=======
 [ext_resource type="Script" uid="uid://hw1c56egw07t" path="res://ui/scripts/hud.gd" id="1_x"]
 [ext_resource type="Theme" uid="uid://cn2xph4q8xklx" path="res://ui/theme/TWF_Theme.tres" id="2_x"]
 [ext_resource type="Texture2D" uid="uid://5yq61yxk8ulc" path="res://assets/ui/01_HUD/10_HieuUngManHinh/HUD_Vignette_LowHP.png" id="3_x"]
@@ -32,7 +31,7 @@
 [ext_resource type="PackedScene" uid="uid://83r3wpl6jkqs" path="res://ui/scenes/hud/Interact_Prompt.tscn" id="13_x"]
 [ext_resource type="PackedScene" path="res://ui/scenes/Book/WitchBook.tscn" id="14_x"]
 [ext_resource type="Script" uid="uid://dqo648jmajrrv" path="res://ui/scripts/hud_binder.gd" id="15_x"]
->>>>>>> 42ff0c9e1dfddcacfd501cb67f1b59ed21e0f3e3
+
 
 [node name="HUD" type="CanvasLayer" unique_id=2012168031]
 script = ExtResource("1_x")
