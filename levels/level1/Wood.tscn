@@ -5,7 +5,6 @@
 [ext_resource type="Shader" uid="uid://dpb5eo32g50ae" path="res://assets/shaders/post/depth_haze.gdshader" id="2_8cxpy"]
 [ext_resource type="Shader" uid="uid://d3jxdmqjmfl5q" path="res://assets/shaders/enemy/hit_flash.gdshader" id="2_ofqvb"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_ejn1j"]
-[ext_resource type="Texture2D" uid="uid://cwkkl08airpta" path="res://assets/foxy/fox_hat/foxy_hat_sprite_sheet.png" id="3_f8gpv"]
 [ext_resource type="PackedScene" uid="uid://dcyql2djk0qf1" path="res://scenes/npc/moc/companion.tscn" id="4_6252v"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="4_xghvy"]
 [ext_resource type="Shader" uid="uid://cgnb5ur7cswd1" path="res://assets/shaders/stylized_sky.gdshader" id="5_tdyr3"]
@@ -75,11 +74,14 @@ script = ExtResource("4_xghvy")
 fov = 50.0
 metadata/_custom_type_script = "uid://b8hhnqsugykly"
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_oxso8"]
+load_path = "res://.godot/imported/foxy_hat_sprite_sheet.png-5ecea6bb4194b702f30fedb9553b7744.ctex"
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_53fxp"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_ofqvb")
-shader_parameter/sprite_texture = ExtResource("3_f8gpv")
+shader_parameter/sprite_texture = SubResource("CompressedTexture2D_oxso8")
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_amount = 0.0
 
