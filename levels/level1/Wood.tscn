@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="4_xghvy"]
 [ext_resource type="Shader" uid="uid://cgnb5ur7cswd1" path="res://assets/shaders/stylized_sky.gdshader" id="5_tdyr3"]
 [ext_resource type="MeshLibrary" uid="uid://csm6ioxlcrpy0" path="res://assets/meshes/map_object_library.meshlib" id="7_2a27j"]
-[ext_resource type="PackedScene" uid="uid://b2ypl1xulcnr0" path="res://ui/scenes/hud/HUD.tscn" id="13_f8gpv"]
+[ext_resource type="PackedScene" uid="uid://b2ypl1xulcnr0" path="res://UI/Scenes/HUD/HUD.tscn" id="13_f8gpv"]
 [ext_resource type="Script" uid="uid://c1rvafamyl7fi" path="res://scripts/utils/tile_seam_fix.gd" id="13_n7tmx"]
 [ext_resource type="MeshLibrary" uid="uid://d2rox15qvxcc8" path="res://assets/meshes/HeMoc_DiaHinh_v2/HeMoc_DiaHinh_v2.meshlib" id="15_fcgcq"]
 [ext_resource type="MeshLibrary" uid="uid://cgxyy4vn4fiod" path="res://assets/meshes/drought_world_v2.meshlib" id="15_hyica"]

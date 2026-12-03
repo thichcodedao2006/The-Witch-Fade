@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://ui/scripts/boss_bar.gd" id="1_x"]
+[ext_resource type="Script" path="res://UI/Scripts/boss_bar.gd" id="1_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/06_KeDich_Boss/BB_Frame.png" id="2_x"]
-[ext_resource type="Script" path="res://ui/scripts/twf_bar.gd" id="3_x"]
+[ext_resource type="Script" path="res://UI/Scripts/twf_bar.gd" id="3_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/06_KeDich_Boss/BB_Lag.png" id="4_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/06_KeDich_Boss/BB_Fill.png" id="5_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/06_KeDich_Boss/BB_Armor_Frame.png" id="6_x"]

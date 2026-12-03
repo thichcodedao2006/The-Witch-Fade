@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b881qedakc2r4"]
 
-[ext_resource type="Script" path="res://ui/scripts/minimap.gd" id="1_x"]
+[ext_resource type="Script" path="res://UI/Scripts/minimap.gd" id="1_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/02_Minimap/MM_Mask.png" id="2_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/02_Minimap/MM_Background.png" id="3_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/02_Minimap/MM_Vignette.png" id="4_x"]

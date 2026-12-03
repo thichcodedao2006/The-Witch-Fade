@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://ui/scripts/unlock_vfx.gd" id="1_x"]
+[ext_resource type="Script" path="res://UI/Scripts/unlock_vfx.gd" id="1_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_04_KyNang/06_VFX/VFX_SkillUnlock_8x6_360px_30fps.png" id="2_x"]
 
 [node name="UnlockVFX" type="Control"]

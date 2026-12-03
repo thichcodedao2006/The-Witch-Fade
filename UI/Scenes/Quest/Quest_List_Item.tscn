@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://oexfdmy56v5h"]
 
-[ext_resource type="Script" path="res://ui/scripts/quest_list_item.gd" id="1_x"]
+[ext_resource type="Script" path="res://UI/Scripts/quest_list_item.gd" id="1_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_02_SoNhiemVu/QJ_Icon_Main.png" id="2_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_02_SoNhiemVu/QJ_Tag_New.png" id="3_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_02_SoNhiemVu/QJ_Icon_Tracked.png" id="4_x"]

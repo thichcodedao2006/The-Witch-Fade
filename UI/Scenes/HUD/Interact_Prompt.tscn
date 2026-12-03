@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://83r3wpl6jkqs"]
 
-[ext_resource type="Script" uid="uid://cnu8104yynjk6" path="res://ui/scripts/interact_prompt.gd" id="1_x"]
+[ext_resource type="Script" uid="uid://cnu8104yynjk6" path="res://UI/Scripts/interact_prompt.gd" id="1_x"]
 [ext_resource type="Texture2D" uid="uid://fd855hh8427g" path="res://assets/ui/Man_01_HUD/07_TuongTac/IP_Panel.png" id="2_x"]
 [ext_resource type="Texture2D" uid="uid://b4a1orqfww7n4" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Keycap.png" id="4_x"]
 

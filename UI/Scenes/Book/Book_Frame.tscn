@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://ui/scripts/book_frame.gd" id="1_x"]
+[ext_resource type="Script" path="res://UI/Scripts/book_frame.gd" id="1_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Vignette.png" id="2_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Base.png" id="3_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Ribbon.png" id="4_x"]

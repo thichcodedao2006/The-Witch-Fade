@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://ui/scripts/item_tooltip.gd" id="1_x"]
+[ext_resource type="Script" path="res://UI/Scripts/item_tooltip.gd" id="1_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Tooltip_Panel.png" id="2_x"]
-[ext_resource type="PackedScene" path="res://ui/scenes/Equipment/Item_Slot.tscn" id="3_x"]
+[ext_resource type="PackedScene" path="res://UI/Scenes/Equipment/Item_Slot.tscn" id="3_x"]
 
 [node name="ItemTooltip" type="Control"]
 layout_mode = 3
