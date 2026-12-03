@@ -22,7 +22,6 @@ enum State { READY, ACTIVE, NO_MANA }
 @onready var active_fx: CanvasItem = $Active
 @onready var nomana_fx: CanvasItem = $NoMana
 @onready var key_label_node: Label = $Key/Label
-@onready var cost_label: Label = $Cost
 
 ## Nguồn dữ liệu khi chạy game. Null = chế độ xem thử.
 var caster: SkillCaster
@@ -52,7 +51,6 @@ func bind(p_caster: SkillCaster, p_data: SkillData, action: StringName) -> void:
 
 func _apply() -> void:
 	key_label_node.text = key_text
-	cost_label.text = cost_text
 	icon.texture = icon_ready
 	set_state(start_state if caster == null else _state)
 

@@ -11,6 +11,8 @@ enum WorldMode {
 }
 
 @export var trigger_flag := ""
+## Tự chiếu ngay khi map load (màn mở đầu game), bỏ qua trigger_flag.
+@export var play_on_ready := false
 ## Chỉ chiếu một lần, kể cả sau khi load lại checkpoint đã qua cảnh này.
 @export var once := true
 @export var world_mode := WorldMode.IGNORE_PLAYER
@@ -21,6 +23,10 @@ func _ready() -> void:
 	_seen_flag = "cutscene." + String(get_path()).md5_text().left(12)
 	if once and WorldState.is_set(_seen_flag):
 		queue_free()
+		return
+	if play_on_ready:
+		# Deferred: đợi Player và các node anh em _ready xong (Player vào group).
+		CutsceneDirector.play.call_deferred(self)
 		return
 	assert(trigger_flag != "", "%s: chưa đặt trigger_flag" % name)
 	EventBus.flag_changed.connect(_on_flag_changed)

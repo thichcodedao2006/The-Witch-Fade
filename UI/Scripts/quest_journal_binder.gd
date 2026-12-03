@@ -60,9 +60,9 @@ func _build_data() -> Array:
 func _objectives(quest: QuestData, done: bool) -> Array:
 	var indices: Array[int] = []
 	if done:
-		indices.assign(range(quest.objectives.size()))
-	else:
-		indices = QuestManager.get_visible_indices(quest)
+		for i in quest.objectives.size():
+			if not quest.objectives[i].always_hidden:
+				indices.append(i)
 	var rows: Array = []
 	for i in indices:
 		var obj: QuestObjective = quest.objectives[i]

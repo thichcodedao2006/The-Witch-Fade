@@ -8,8 +8,12 @@ var _free_frames := 0
 
 ## Player gọi ngay sau khi skill được bắn. Đang ở Cast thì chạy lại từ đầu.
 func begin(data: SkillData) -> void:
-	var anim := String(data.cast_anim)
+	begin_anim(data.cast_anim)
+
+func begin_anim(anim_name: StringName) -> void:
+	var anim := String(anim_name)
 	_free_frames = 0
+	obj.clear_overlay_animation()
 	obj.stop_horizontal()
 	obj.lock_movement(obj.get_animation_length(anim))
 	obj.change_animation(anim)

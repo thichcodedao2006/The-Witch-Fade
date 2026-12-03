@@ -69,8 +69,12 @@ func _physics_process(delta: float) -> void:
 	_travelled += step.length()
 	_orient_visual()
 	if _travelled >= max_distance:
-		_done = true
-		queue_free()
+		_on_reach_max_distance()
+
+## Bay hết tầm. Lớp con ghi đè (vd. cầu lửa heavy nổ ở cuối đường).
+func _on_reach_max_distance() -> void:
+	_done = true
+	queue_free()
 
 func hit(hurt_area: Area3D) -> bool:
 	if _done:

@@ -4,7 +4,7 @@ extends Resource
 
 ## Thông tin CHUNG của mọi skill. Loại skill nào cần thêm thì extends, không thêm trường vào đây.
 
-enum AreaShape { NONE, CIRCLE, LINE }
+enum AreaShape { NONE, CIRCLE, LINE, CONE }
 enum CastMode { AIM_RELEASE, INSTANT }
 
 @export var id: StringName = &""
@@ -42,6 +42,7 @@ enum CastMode { AIM_RELEASE, INSTANT }
 ## Scene SkillInstance của skill này (dùng khi gắn skill theo id, vd. từ cây kỹ năng).
 ## Scene đó chỉ lưu skill_id (chuỗi) nên không bị vòng tham chiếu.
 @export var scene: PackedScene
+
 
 func clamp_level(level: int) -> int:
 	return clampi(level, min_level, max_level)

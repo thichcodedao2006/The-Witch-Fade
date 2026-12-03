@@ -78,6 +78,8 @@ var _played_direction: String = ""
 var _move_lock_time: float = 0.0
 var _missing_warned: Dictionary = {}
 var _force_replay := false
+var _overlay_anim := ""
+var _overlay_until := 0.0
 
 func _ready() -> void:
 	_next_direction = direction
@@ -261,13 +263,18 @@ func restart_animation() -> void:
 		anim_player.play(anim_name)
 
 func _check_changed_animation() -> void:
+	var wanted = _next_animation
+	if is_overlay_active():
+		wanted = _overlay_anim
+	elif _overlay_anim != "":
+		clear_overlay_animation()           # hết giờ hoặc đã sang state khác (Dash, Hurt…)
 	var force := _force_replay
 	_force_replay = false
-	var anim_changed: bool = _next_animation != current_animation
+	var anim_changed: bool = wanted != current_animation
 	var dir_changed: bool = direction != _played_direction
 	if not anim_changed and not dir_changed and not force:
 		return
-	current_animation = _next_animation
+	current_animation = wanted
 	_played_direction = direction
 	if anim_player == null or current_animation == null:
 		return
@@ -280,7 +287,6 @@ func _check_changed_animation() -> void:
 		return
 	if anim_name == anim_player.current_animation:
 		return
-	# Chỉ đổi hướng, cùng động tác: giữ nhịp, không chạy lại từ frame 0
 	var keep_pos := not anim_changed and anim_player.is_playing()
 	var pos := anim_player.current_animation_position
 	anim_player.play(anim_name)
@@ -290,6 +296,27 @@ func _check_changed_animation() -> void:
 ## Ép chạy lại animation từ frame 0 ở frame sau (bắn liên tục cùng một animation).
 func replay_animation() -> void:
 	_force_replay = true
+
+## Chạy animation "phủ" trong seconds giây mà không đổi state (vừa đi vừa đánh).
+## Trong lúc này phím đi không xoay mặt (PlayerCharacter.face_input bỏ qua).
+func play_overlay_animation(anim: String, seconds: float) -> void:
+	if anim == "" or seconds <= 0.0:
+		return
+	_overlay_anim = anim
+	_overlay_until = Time.get_ticks_msec() / 1000.0 + seconds
+	_force_replay = true
+
+func clear_overlay_animation() -> void:
+	_overlay_anim = ""
+	_overlay_until = 0.0
+
+func is_overlay_active() -> bool:
+	return _overlay_anim != "" and Time.get_ticks_msec() / 1000.0 < _overlay_until \
+		and _can_show_overlay()
+
+## Lớp con ghi đè: state nào cho phép animation phủ.
+func _can_show_overlay() -> bool:
+	return true
 
 ## Độ dài (giây) của animation base theo hướng hiện tại. Không có thì 0.
 func get_animation_length(base: String) -> float:

@@ -74,6 +74,8 @@ func get_visible_indices(quest: QuestData) -> Array[int]:
 	var current := get_current_index(quest)
 	for i in quest.objectives.size():
 		var obj: QuestObjective = quest.objectives[i]
+		if obj.always_hidden:
+			continue
 		if obj.hidden_until_reached and current >= 0 and i > current:
 			continue
 		if quest.sequential and current >= 0 and i > current:

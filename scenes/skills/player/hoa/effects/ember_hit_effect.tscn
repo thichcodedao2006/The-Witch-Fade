@@ -1,20 +1,25 @@
 [gd_scene format=3 uid="uid://qlm5s42hfkkr"]
 
 [ext_resource type="Script" uid="uid://c28rm0qgxnquh" path="res://scripts/vfx/one_shot_effect.gd" id="1_66j4d"]
-[ext_resource type="SpriteFrames" uid="uid://ckyswr5xhuxyc" path="res://assets/vfx/hoa/HOA-00/HOA-00_frames.tres" id="2_66j4d"]
+[ext_resource type="SpriteFrames" uid="uid://bxfwww0f0872u" path="res://assets/vfx/hoa/HOA-00/HOA-00_explode_frames.tres" id="2_66j4d"]
 
 [node name="EmberHitEffect" type="Node3D" unique_id=541943736]
 script = ExtResource("1_66j4d")
-lifetime = 0.5
+lifetime = 0.4
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=325940135]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3854649, 0)
-pixel_size = 0.03125
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+pixel_size = 0.0234
 billboard = 1
 alpha_cut = 1
 texture_filter = 0
 sprite_frames = ExtResource("2_66j4d")
-animation = &"hit"
-autoplay = "hit"
-frame = 5
-frame_progress = 1.0
+animation = &"explode"
+
+[node name="ShockWave" type="AnimatedSprite3D" parent="." unique_id=1234014358]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.03, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = ExtResource("2_66j4d")
+animation = &"shockwave"

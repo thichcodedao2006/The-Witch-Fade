@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="NPCData" format=3 uid="uid://dlyvipqxofyqn"]
+
+[ext_resource type="Script" uid="uid://cjapja56xd75c" path="res://scripts/dialog/data/npc_dialog.gd" id="1_uuk8b"]
+[ext_resource type="Script" uid="uid://cxvugdvgnuagx" path="res://scripts/npc/data/npc_data.gd" id="2_yjdu2"]
+
+[resource]
+script = ExtResource("2_yjdu2")
+npc_id = &"villageer_male_npc_6"
+display_name = "Anh chàng thư giãn"
+metadata/_custom_type_script = "uid://cxvugdvgnuagx"

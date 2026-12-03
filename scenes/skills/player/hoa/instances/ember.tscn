@@ -4,18 +4,20 @@
 [ext_resource type="PackedScene" uid="uid://cl8tk51rbh3ap" path="res://scenes/skills/player/hoa/effects/ember_big_hit_effect.tscn" id="2_k2f88"]
 [ext_resource type="Resource" uid="uid://cjk5cvnbts1b8" path="res://resources/combat/status/burn.tres" id="2_q8x4q"]
 [ext_resource type="PackedScene" uid="uid://qlm5s42hfkkr" path="res://scenes/skills/player/hoa/effects/ember_hit_effect.tscn" id="3_3iwhc"]
-[ext_resource type="SpriteFrames" uid="uid://ckyswr5xhuxyc" path="res://assets/vfx/hoa/HOA-00/HOA-00_frames.tres" id="5_3iwhc"]
+[ext_resource type="SpriteFrames" uid="uid://bxfwww0f0872u" path="res://assets/vfx/hoa/HOA-00/HOA-00_explode_frames.tres" id="5_3iwhc"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_to0j5"]
-radius = 0.35612705
+radius = 0.38209558
 
-[node name="Ember" type="Area3D" unique_id=1725911529 node_paths=PackedStringArray("collision_shape", "visual")]
+[node name="Ember" type="Area3D" unique_id=1725911529 node_paths=PackedStringArray("collision_shape", "head_sprite", "trail_sprite", "visual")]
 collision_layer = 0
 collision_mask = 17
 monitorable = false
 script = ExtResource("1_kukdr")
 collision_shape = NodePath("CollisionShape3D")
 empowered_hit_effect = ExtResource("2_k2f88")
+head_sprite = NodePath("Visual/AnimatedSprite3D")
+trail_sprite = NodePath("Visual/Trail")
 visual = NodePath("Visual")
 hit_effect = ExtResource("3_3iwhc")
 bonus_status = ExtResource("2_q8x4q")
@@ -32,15 +34,15 @@ pixel_size = 0.03125
 alpha_cut = 1
 texture_filter = 0
 sprite_frames = ExtResource("5_3iwhc")
-animation = &"fly"
-autoplay = "fly"
-frame_progress = 0.59021574
+animation = &"fly_s"
+autoplay = "fly_s"
+frame_progress = 0.23288816
 
 [node name="Trail" type="AnimatedSprite3D" parent="Visual" unique_id=2142145183]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6158509, 0, -0.028570056)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76, 0, -0.029)
 pixel_size = 0.03125
 alpha_cut = 1
 texture_filter = 0
 sprite_frames = ExtResource("5_3iwhc")
-animation = &"trail"
-frame_progress = 0.5281007
+animation = &"trail_s"
+autoplay = "trail_s"

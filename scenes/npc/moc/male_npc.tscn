@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bcp1i1utcb8d6"]
 
 [ext_resource type="PackedScene" uid="uid://b3r8bwpvfeod3" path="res://scenes/npc/npc_base.tscn" id="1_24mt2"]
-[ext_resource type="AnimationLibrary" path="res://assets/characters/npc/NPC13_dan_nam_tre/animations/dan_nam_tre_animations.tres" id="2_11oug"]
+[ext_resource type="AnimationLibrary" uid="uid://bt2qt7dgypigp" path="res://assets/characters/npc/NPC13_dan_nam_tre/animations/dan_nam_tre_animations.tres" id="2_11oug"]
+[ext_resource type="Script" uid="uid://5ovg3aj7e1ly" path="res://scripts/npc/land/land_npc.gd" id="2_r8p8u"]
 [ext_resource type="Texture2D" uid="uid://vxyebcgtuh8n" path="res://assets/characters/npc/NPC13_dan_nam_tre/spritesheets/dan_nam_tre_spritesheet.png" id="3_r8p8u"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1fwc4"]
@@ -11,7 +12,24 @@ height = 1.7836914
 [sub_resource type="BoxShape3D" id="BoxShape3D_8cxpy"]
 size = Vector3(0.5135498, 1, 0.4897461)
 
-[node name="MaleNPC" unique_id=667874076 instance=ExtResource("1_24mt2")]
+[sub_resource type="SphereShape3D" id="SphereShape3D_pimgl"]
+radius = 9.0
+
+[node name="MaleNPC" unique_id=667874076 node_paths=PackedStringArray("interactable", "threat_area") instance=ExtResource("1_24mt2")]
+script = ExtResource("2_r8p8u")
+avoid_obstacles = true
+probe_length = 1.2
+probe_height = 0.6
+probe_angles = [30.0, 60.0, 90.0, 120.0]
+probe_mask = 1
+check_ledge = false
+detour_hold = 0.4
+anim_walk = "walk"
+anim_run = "flee"
+anim_scared = "cower"
+interactable = NodePath("Direction/Interactable")
+threat_area = NodePath("ThreatArea")
+use_8_directions = true
 
 [node name="CollisionShape3D" parent="." index="0" unique_id=692653151]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76923203, 0)
@@ -21,14 +39,15 @@ shape = SubResource("CapsuleShape3D_1fwc4")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.055603027, 0.74488235, 0.5505675)
 shape = SubResource("BoxShape3D_8cxpy")
 
-[node name="AnimationPlayer" parent="." index="2" unique_id=1921030827]
+[node name="CollisionShape3D" parent="ThreatArea" parent_id_path=PackedInt32Array(119365859) index="0" unique_id=1112709858]
+shape = SubResource("SphereShape3D_pimgl")
+
+[node name="AnimationPlayer" parent="." index="3" unique_id=1921030827]
 libraries/ = ExtResource("2_11oug")
 
-[node name="Sprite3D" parent="." index="3" unique_id=680664117]
+[node name="Sprite3D" parent="." index="4" unique_id=680664117]
 texture = ExtResource("3_r8p8u")
-hframes = 8
-vframes = 96
-frame = 5
+frame = 640
 
-[node name="PromptPoint" parent="." index="4" unique_id=1157142945]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7827395, 0)
+[node name="PromptPoint" parent="." index="5" unique_id=1157142945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9868232, 0)

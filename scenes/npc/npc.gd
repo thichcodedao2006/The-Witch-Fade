@@ -121,6 +121,22 @@ func is_scared() -> bool:
 
 # =================== Quái ===================
 
+## Hướng thoát trung bình khỏi MỌI quái trong tầm (trung bình các vector đơn vị quái → NPC).
+## Dài gần 1: quái dồn một phía, chạy được. Gần 0: quái vây nhiều phía.
+func escape_vector() -> Vector3:
+	if not has_threat():
+		return Vector3.ZERO
+	var sum := Vector3.ZERO
+	for t in _threats:
+		var away := global_position - t.global_position
+		away.y = 0.0
+		if away.length() > 0.01:
+			sum += away.normalized()
+	return sum / _threats.size()
+
+func threat_count() -> int:
+	return _threats.size() if has_threat() else 0
+
 func _on_threat_entered(body: Node3D) -> void:
 	if body.is_in_group(Constants.Groups.ENEMY) and not _threats.has(body):
 		_threats.append(body)

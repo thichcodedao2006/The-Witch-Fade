@@ -34,6 +34,13 @@ metadata/_custom_type_script = "uid://xs2yagvwkapl"
 
 [node name="DownRayCast3D" type="RayCast3D" parent="Direction" unique_id=1089319093]
 
+[node name="ThreatArea" type="Area3D" parent="." unique_id=119365859]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ThreatArea" unique_id=1112709858]
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1921030827]
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=680664117]

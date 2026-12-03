@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://ffl17a8g8vfy"]
 
 [ext_resource type="PackedScene" uid="uid://b3r8bwpvfeod3" path="res://scenes/npc/npc_base.tscn" id="1_n2rcy"]
-[ext_resource type="AnimationLibrary" path="res://assets/characters/npc/NPC17_dan_nu_tre_2/animations/dan_nu_tre_2_animations.tres" id="2_ovdno"]
+[ext_resource type="AnimationLibrary" uid="uid://dmt08d0igpppi" path="res://assets/characters/npc/NPC17_dan_nu_tre_2/animations/dan_nu_tre_2_animations.tres" id="2_ovdno"]
+[ext_resource type="Script" uid="uid://5ovg3aj7e1ly" path="res://scripts/npc/land/land_npc.gd" id="2_vgme1"]
 [ext_resource type="Texture2D" uid="uid://dpxmwfevcl0u1" path="res://assets/characters/npc/NPC17_dan_nu_tre_2/spritesheets/dan_nu_tre_2_spritesheet.png" id="3_vgme1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vguex"]
@@ -11,7 +12,24 @@ height = 1.6313477
 [sub_resource type="BoxShape3D" id="BoxShape3D_11uqu"]
 size = Vector3(0.48638916, 1, 0.5352783)
 
-[node name="FemaleNPC2" unique_id=667874076 instance=ExtResource("1_n2rcy")]
+[sub_resource type="SphereShape3D" id="SphereShape3D_bhqr5"]
+radius = 9.0
+
+[node name="FemaleNPC2" unique_id=667874076 node_paths=PackedStringArray("interactable", "threat_area") instance=ExtResource("1_n2rcy")]
+script = ExtResource("2_vgme1")
+avoid_obstacles = true
+probe_length = 1.2
+probe_height = 0.6
+probe_angles = [30.0, 60.0, 90.0, 120.0]
+probe_mask = 1
+check_ledge = false
+detour_hold = 0.4
+anim_walk = "walk"
+anim_run = "flee"
+anim_scared = "cower"
+interactable = NodePath("Direction/Interactable")
+threat_area = NodePath("ThreatArea")
+use_8_directions = true
 
 [node name="CollisionShape3D" parent="." index="0" unique_id=692653151]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75364923, 0)
@@ -21,9 +39,15 @@ shape = SubResource("CapsuleShape3D_vguex")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.048919678, 0.73963106, 0.47380555)
 shape = SubResource("BoxShape3D_11uqu")
 
-[node name="AnimationPlayer" parent="." index="2" unique_id=1921030827]
+[node name="CollisionShape3D" parent="ThreatArea" parent_id_path=PackedInt32Array(119365859) index="0" unique_id=1112709858]
+shape = SubResource("SphereShape3D_bhqr5")
+
+[node name="AnimationPlayer" parent="." index="3" unique_id=1921030827]
 libraries/ = ExtResource("2_ovdno")
 
-[node name="Sprite3D" parent="." index="3" unique_id=680664117]
+[node name="Sprite3D" parent="." index="4" unique_id=680664117]
 texture = ExtResource("3_vgme1")
 frame = 320
+
+[node name="PromptPoint" parent="." index="5" unique_id=1157142945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9574237, 0)

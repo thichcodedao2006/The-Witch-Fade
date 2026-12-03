@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cm4ikn05f4gu3"]
+
+[ext_resource type="Script" uid="uid://7y8eth8m6bcf" path="res://scenes/skills/player/hoa/instances/flamethrower.gd" id="1_flame"]
+[ext_resource type="SpriteFrames" uid="uid://c1qlcavpaba7i" path="res://assets/vfx/hoa/HOA-01/HOA-01_stream_frames.tres" id="2_4bu8v"]
+
+[node name="Flamethrower" type="Node3D" unique_id=952231047 node_paths=PackedStringArray("visual", "flame")]
+script = ExtResource("1_flame")
+visual = NodePath("Visual")
+flame = NodePath("Visual/Flame")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1326121811]
+
+[node name="Flame" type="AnimatedSprite3D" parent="Visual" unique_id=982766322]
+offset = Vector2(81, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = ExtResource("2_4bu8v")
+animation = &"loop"

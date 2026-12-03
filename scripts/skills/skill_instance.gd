@@ -30,6 +30,19 @@ func _ready() -> void:
 func get_skill_data() -> SkillData:
 	return data
 
+## Lần thi triển vừa rồi có bắt người dùng đứng im không. Lớp con ghi đè (vd. combo đánh thường).
+func roots_caster() -> bool:
+	return true
+
+## Animation cho lần thi triển vừa rồi (tên gốc, không kèm hướng).
+func get_cast_anim() -> StringName:
+	return data.cast_anim if data else &""
+
+## Giây cộng thêm vào hồi chiêu của lần thi triển vừa rồi (vd. thời gian gồng).
+## SkillCaster đọc ngay sau execute(): hồi chiêu = cooldown của data + giá trị này.
+func get_cooldown_delay() -> float:
+	return 0.0
+
 func execute(level: int, dir: Vector3, target: Vector3) -> void:
 	if data == null or caster == null:
 		return

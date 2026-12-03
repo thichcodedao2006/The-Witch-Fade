@@ -88,6 +88,10 @@ func get_level(data: SkillData) -> int:
 	if _inventory == null:
 		return data.min_level
 	return data.clamp_level(_inventory.get_level(data.id))
+	
+## SkillInstance đang giữ skill id (đòn nền, ô 1..4 hoặc đòn gọi bằng code).
+func get_instance(id: StringName) -> SkillInstance:
+	return _find_instance(id)
 
 func get_cooldown_left(data: SkillData) -> float:
 	return _cooldowns.get(data.id, 0.0)
@@ -96,6 +100,23 @@ func get_cooldown_left(data: SkillData) -> float:
 func get_cooldown_ratio(data: SkillData) -> float:
 	var total: float = _cooldown_totals.get(data.id, 0.0)
 	return clampf(get_cooldown_left(data) / total, 0.0, 1.0) if total > 0.0 else 0.0
+
+## Xóa hồi chiêu ngay (vd. đòn gồng bị ngắt thì không bắt chờ).
+func clear_cooldown(id: StringName) -> void:
+	_cooldowns.erase(id)
+	_cooldown_totals.erase(id)
+
+## Đặt hồi chiêu = seconds tính từ bây giờ (skill vận: hồi chiêu bắt đầu khi kết thúc).
+func start_cooldown(id: StringName, seconds: float) -> void:
+	if seconds <= 0.0:
+		clear_cooldown(id)
+		return
+	_cooldowns[id] = seconds
+	_cooldown_totals[id] = seconds
+
+## Hướng / điểm ngắm theo chuột lúc này (skill vận đọc mỗi frame).
+func peek_aim(data: SkillData) -> Aim:
+	return _compute_aim(data)
 
 func execute_slot(index: int, dir: Vector3, target: Vector3) -> bool:
 	if index < 0 or index >= SLOT_COUNT:
@@ -303,7 +324,7 @@ func _try_execute(inst: SkillInstance, aim: Aim) -> bool:
 
 	inst.execute(level, aim.dir, aim.target)
 
-	var cd := data.get_cooldown(level)
+	var cd := data.get_cooldown(level) + inst.get_cooldown_delay()
 	if cd > 0.0:
 		_cooldowns[data.id] = cd
 		_cooldown_totals[data.id] = cd
