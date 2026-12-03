@@ -18,17 +18,17 @@ required_count = 10
 description = "Giải cứu dân làng khỏi bầy Ong"
 metadata/_custom_type_script = "uid://bjjm27e3cg61e"
 
-[sub_resource type="Resource" id="Resource_4hgso"]
+[sub_resource type="Resource" id="Resource_74hrj"]
 script = ExtResource("2_3gt2h")
-description = "Nói chuyện với Trưởng làng"
+always_hidden = true
 metadata/_custom_type_script = "uid://bjjm27e3cg61e"
 
 [resource]
 script = ExtResource("2_piymw")
 id = &"mq_moc_01"
-title = "Giải vây Làng Giao Thương"
-summary = "Bầy Ong rừng đang bao vây lối vào Làng Giao Thương. Dọn sạch chúng và gặp Trưởng làng để hỏi về tình hình."
-objectives = Array[ExtResource("1_duw2u")]([SubResource("Resource_duw2u"), SubResource("Resource_piymw"), SubResource("Resource_4hgso")])
+title = "Giải vây Làng Tân Thủ"
+summary = "Bầy Ong rừng đang tràn vào làng Tân Thủ. Dọn sạch chúng ngoài cổng và trong làng, rồi quay về xem dân làng ra sao."
+objectives = Array[ExtResource("1_duw2u")]([SubResource("Resource_duw2u"), SubResource("Resource_piymw"), SubResource("Resource_74hrj")])
 auto_complete = true
 reward_gold = 50
 reward_xp = 150

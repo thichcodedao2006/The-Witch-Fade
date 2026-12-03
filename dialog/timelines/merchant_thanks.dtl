@@ -1,4 +1,4 @@
-trade_chief: Cảm ơn cậu đã giúp chúng tôi thoát khỏi bầy Ong rừng.
-trade_chief: Nhưng phía trước là Làng Giao Thương đang bị lũ Ong bao vây, cậu nên cẩn thận.
-trade_chief: Chúng tôi phải đi tiếp đây. Hẹn gặp lại!
+trade_chief: Đi... Đi hết chưa vậy...
+trade_chief: Cảm ơn cậu nhiều lắm chàng trai trẻ. Chúng tôi là thương đội đến từ làng Giao Thương. Chúng tôi vừa đi trao đổi tại một ngôi làng gần đây thì bị tấn công.
+trade_chief: Nếu được hãy đến làng Giao Thương ở phía Tây, chúng tôi sẽ đợi cậu ở đó. Còn giờ chúng tôi phải đi đây.
 [signal arg="quest:objective:sq_moc_01:1"]

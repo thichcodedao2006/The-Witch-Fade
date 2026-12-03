@@ -14,6 +14,8 @@ transition = 1
 [sub_resource type="Resource" id="Resource_ql73s"]
 script = ExtResource("4_yktk8")
 fov = 25.0
+near = 1.0
+far = 300.0
 metadata/_custom_type_script = "uid://b8hhnqsugykly"
 
 [node name="GameCamera" type="Node3D" unique_id=2093508524]
@@ -23,6 +25,8 @@ transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0)
 top_level = true
 current = true
 fov = 25.0
+near = 1.0
+far = 300.0
 
 [node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=427660388]
 process_priority = 300

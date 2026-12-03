@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c4dbmdvx0qvd8"]
+
+[ext_resource type="Script" uid="uid://bo2po3pv1nn58" path="res://scripts/area/quest_zone.gd" id="1_6v7ac"]
+
+[node name="ScoutZone" type="Area3D" unique_id=355146220]
+script = ExtResource("1_6v7ac")
+metadata/_custom_type_script = "uid://bo2po3pv1nn58"

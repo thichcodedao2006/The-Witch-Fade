@@ -25,6 +25,7 @@
 [ext_resource type="Script" uid="uid://dnyp24lblf61t" path="res://scripts/components/stamina_component.gd" id="21_j4nxn"]
 [ext_resource type="PackedScene" uid="uid://cveg5g618gyn6" path="res://scenes/skills/player/hoa/skills/ember_skill.tscn" id="23_j4nxn"]
 [ext_resource type="Script" uid="uid://nn8vndcwpet0" path="res://scripts/inventory/item_inventory.gd" id="24_6cv16"]
+[ext_resource type="PackedScene" uid="uid://b35lg32b2argl" path="res://scenes/skills/player/hoa/skills/flamethrower_skill.tscn" id="24_28m0y"]
 [ext_resource type="Script" uid="uid://ck3aodwlw50qf" path="res://scripts/camera/player/see_through_point.gd" id="25_6cv16"]
 [ext_resource type="Script" uid="uid://cx5axqwydxt15" path="res://scripts/shaders/hit_flash.gd" id="25_007i1"]
 
@@ -143,6 +144,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4929775, 1.2873037)
 [node name="CompanionAnchor" type="Marker3D" parent="Direction" unique_id=2114061905]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1908119, 2.331224, 0.44447076)
 
+[node name="FlameCastPoint" type="Marker3D" parent="Direction" unique_id=470932355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625064, 1.3918933)
+
 [node name="HurtArea3D" type="Area3D" parent="Direction" unique_id=1957971638]
 collision_layer = 4
 collision_mask = 0
@@ -241,6 +245,7 @@ script = ExtResource("21_j4nxn")
 [node name="SkillCaster" type="Node" parent="." unique_id=931318437]
 script = ExtResource("20_skcast")
 basic_scene = ExtResource("23_j4nxn")
+default_loadout = Array[PackedScene]([ExtResource("24_28m0y"), null, null, null])
 
 [node name="SkillInventory" type="Node" parent="." unique_id=69961387]
 script = ExtResource("19_lgqa7")

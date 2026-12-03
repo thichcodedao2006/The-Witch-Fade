@@ -37,6 +37,16 @@ enum IdleBehavior { STAND, WANDER }
 @export var flee_safe_distance := 7.0
 ## Hết quái trong tầm bao lâu thì bình tĩnh lại (giây).
 @export var calm_time := 2.0
+## Không chạy xa chỗ đặt (nhà) quá khoảng này (mét). Vượt quá thì vòng về phía nhà. 0 = không giới hạn.
+@export var flee_leash := 8.0
+## Bị vây nhiều phía hoặc bị dồn vào góc → co rúm tại chỗ thay vì chạy giật qua lại.
+@export var cower_when_surrounded := true
+## 0..1. Độ dài hướng thoát trung bình nhỏ hơn mức này = đang bị vây. Lớn hơn = dễ bị coi là vây.
+@export var surround_threshold := 0.45
+## Cần ít nhất bấy nhiêu quái trong tầm mới xét bao vây.
+@export var surround_min_threats := 2
+## Co rúm ít nhất bao lâu rồi mới xét chạy lại (giây).
+@export var cower_time := 2.0
 
 @export_group("Hội thoại")
 ## Chọn hội thoại ưu tiên cao nhất đang thỏa điều kiện cờ WorldState.

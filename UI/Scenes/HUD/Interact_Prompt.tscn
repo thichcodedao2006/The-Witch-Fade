@@ -1,30 +1,30 @@
 [gd_scene format=3 uid="uid://83r3wpl6jkqs"]
 
-[ext_resource type="Script" path="res://ui/scripts/interact_prompt.gd" id="1_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/07_TuongTac/IP_Panel.png" id="2_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Keycap.png" id="4_x"]
+[ext_resource type="Script" uid="uid://cnu8104yynjk6" path="res://ui/scripts/interact_prompt.gd" id="1_x"]
+[ext_resource type="Texture2D" uid="uid://fd855hh8427g" path="res://assets/ui/Man_01_HUD/07_TuongTac/IP_Panel.png" id="2_x"]
+[ext_resource type="Texture2D" uid="uid://b4a1orqfww7n4" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Keycap.png" id="4_x"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 22.0
+content_margin_bottom = 10.0
 texture = ExtResource("2_x")
 texture_margin_left = 24.0
 texture_margin_top = 24.0
 texture_margin_right = 24.0
 texture_margin_bottom = 24.0
-content_margin_left = 18.0
-content_margin_top = 10.0
-content_margin_right = 22.0
-content_margin_bottom = 10.0
 
-[node name="InteractPrompt" type="Control"]
+[node name="InteractPrompt" type="Control" unique_id=1547410527]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 320.0
 offset_bottom = 80.0
 mouse_filter = 2
 script = ExtResource("1_x")
-visible = false
 
-[node name="Panel" type="PanelContainer" parent="."]
+[node name="Panel" type="PanelContainer" parent="." unique_id=836946937]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -34,44 +34,43 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_3")
 
-[node name="Row" type="HBoxContainer" parent="Panel"]
+[node name="Row" type="HBoxContainer" parent="Panel" unique_id=562613409]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 14
 
-[node name="Key" type="TextureRect" parent="Panel/Row"]
+[node name="Key" type="TextureRect" parent="Panel/Row" unique_id=962572162]
+custom_minimum_size = Vector2(38, 38)
 layout_mode = 2
-custom_minimum_size = Vector2(38.0, 38.0)
 size_flags_vertical = 4
 mouse_filter = 2
 texture = ExtResource("4_x")
 expand_mode = 1
 
-[node name="Label" type="Label" parent="Panel/Row/Key"]
+[node name="Label" type="Label" parent="Panel/Row/Key" unique_id=736900823]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 38.0
 offset_bottom = 36.0
-mouse_filter = 2
 theme_type_variation = &"KeycapLabel"
 text = "E"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Text" type="VBoxContainer" parent="Panel/Row"]
+[node name="Text" type="VBoxContainer" parent="Panel/Row" unique_id=2105479797]
 layout_mode = 2
 size_flags_horizontal = 3
-alignment = 1
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -5)
 mouse_filter = 2
 theme_override_constants/separation = 0
+alignment = 1
 
-[node name="Action" type="Label" parent="Panel/Row/Text"]
+[node name="Action" type="Label" parent="Panel/Row/Text" unique_id=253209757]
 layout_mode = 2
 theme_type_variation = &"PromptAction"
 text = "Nói chuyện"
 
-[node name="Target" type="Label" parent="Panel/Row/Text"]
+[node name="Target" type="Label" parent="Panel/Row/Text" unique_id=1967286547]
 layout_mode = 2
 theme_type_variation = &"PromptTarget"
-text = ""
+text = "Haha"

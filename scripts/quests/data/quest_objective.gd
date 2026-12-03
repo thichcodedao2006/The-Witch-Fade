@@ -12,6 +12,9 @@ extends Resource
 @export var description := ""
 ## Chỉ hiện trong nhật ký khi các mục tiêu trước đã xong (tránh lộ cốt truyện).
 @export var hidden_until_reached := false
+## Không bao giờ hiện trong tracker / nhật ký khi quest đang làm.
+## Dùng cho bước "bí mật" (tự quay về làng, sự kiện bất ngờ…).
+@export var always_hidden := false
 
 ## Số đã đạt được. Lớp con bắt buộc ghi đè.
 func get_progress(_quest_id: StringName, _index: int) -> int:

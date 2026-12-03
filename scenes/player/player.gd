@@ -17,9 +17,12 @@ var _blinking := false
 var _invulnerable_until := 0.0
 var _invulnerable_running := false
 var controls_enabled := true
+## Khóa hướng mặt: đi lại không quay mặt (skill vận như Phóng Hỏa bật trong lúc phun).
+var facing_locked := false
 var _diag_left_at := -1.0
 var _scripted_move_input := Vector2.ZERO
 var _scripted_move_speed_scale := 0.72
+var _last_dash_end := -1000.0
 
 func _ready() -> void:
 	fsm = FSM.new(self, $States, $States/Idle, true)
@@ -28,15 +31,37 @@ func _ready() -> void:
 	health.died.connect(_on_died)
 	if skill_caster:
 		skill_caster.skill_cast.connect(_on_skill_cast)
+	dash.dash_finished.connect(func(): _last_dash_end = _now())
 		
 func _on_skill_cast(data: SkillData, _level: int) -> void:
-	var cast: FSMState = fsm.states.get("cast")
-	if cast == null or data.cast_anim == &"" or (health and health.is_dead):
+	if health and health.is_dead:
 		return
-	cast.begin(data)
+	var inst := skill_caster.get_instance(data.id) if skill_caster else null
+	var anim: StringName = inst.get_cast_anim() if inst else data.cast_anim
+	if anim == &"":
+		return
+	if inst and not inst.roots_caster():
+		# Vừa đi vừa đánh: không vào Cast, mặt giữ theo hướng bắn trong lúc animation chạy.
+		play_overlay_animation(String(anim), get_animation_length(String(anim)))
+		return
+	var cast: FSMState = fsm.states.get("cast")
+	if cast:
+		cast.begin_anim(anim)
 
 func can_use_skills() -> bool:
 	return super.can_use_skills() and not _is_dashing()
+
+## Số giây kể từ lần lướt gần nhất kết thúc (Xung Lửa dùng).
+func seconds_since_dash() -> float:
+	return _now() - _last_dash_end
+
+## Animation phủ chỉ chạy khi đứng / đi / chạy.
+func _can_show_overlay() -> bool:
+	if fsm == null or fsm.current_state == null:
+		return false
+	var s := fsm.current_state
+	return s == fsm.states.get("idle") or s == fsm.states.get("walk") \
+		or s == fsm.states.get("sprint")
 
 func _is_dashing() -> bool:
 	return fsm != null and fsm.current_state != null and fsm.current_state == fsm.states.get("dash")
@@ -172,6 +197,8 @@ func walk_to_point(
 		
 ## Quay mặt theo input, có xử lý thả phím chéo.
 func face_input(input: Vector2) -> void:
+	if is_overlay_active() or facing_locked:
+		return 
 	var dir := BaseCharacter.direction_from_input(input, use_8_directions)
 	if DIAGONAL_FALLBACK.has(direction) and not DIAGONAL_FALLBACK.has(dir):
 		if _diag_left_at < 0.0:

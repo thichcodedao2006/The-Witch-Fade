@@ -1,0 +1,147 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://c1qlcavpaba7i"]
+
+[ext_resource type="Texture2D" uid="uid://xqqsgsqb3wx4" path="res://assets/vfx/hoa/HOA-01/HOA-01_stream_sheet.png" id="1_stream"]
+
+[sub_resource type="AtlasTexture" id="end_0"]
+atlas = ExtResource("1_stream")
+region = Rect2(4, 220, 168, 104)
+
+[sub_resource type="AtlasTexture" id="end_1"]
+atlas = ExtResource("1_stream")
+region = Rect2(176, 220, 168, 104)
+
+[sub_resource type="AtlasTexture" id="end_2"]
+atlas = ExtResource("1_stream")
+region = Rect2(348, 220, 168, 104)
+
+[sub_resource type="AtlasTexture" id="end_3"]
+atlas = ExtResource("1_stream")
+region = Rect2(520, 220, 168, 104)
+
+[sub_resource type="AtlasTexture" id="end_4"]
+atlas = ExtResource("1_stream")
+region = Rect2(692, 220, 168, 104)
+
+[sub_resource type="AtlasTexture" id="end_5"]
+atlas = ExtResource("1_stream")
+region = Rect2(864, 220, 168, 104)
+
+[sub_resource type="AtlasTexture" id="loop_0"]
+atlas = ExtResource("1_stream")
+region = Rect2(4, 112, 168, 104)
+
+[sub_resource type="AtlasTexture" id="loop_1"]
+atlas = ExtResource("1_stream")
+region = Rect2(176, 112, 168, 104)
+
+[sub_resource type="AtlasTexture" id="loop_2"]
+atlas = ExtResource("1_stream")
+region = Rect2(348, 112, 168, 104)
+
+[sub_resource type="AtlasTexture" id="loop_3"]
+atlas = ExtResource("1_stream")
+region = Rect2(520, 112, 168, 104)
+
+[sub_resource type="AtlasTexture" id="loop_4"]
+atlas = ExtResource("1_stream")
+region = Rect2(692, 112, 168, 104)
+
+[sub_resource type="AtlasTexture" id="loop_5"]
+atlas = ExtResource("1_stream")
+region = Rect2(864, 112, 168, 104)
+
+[sub_resource type="AtlasTexture" id="loop_6"]
+atlas = ExtResource("1_stream")
+region = Rect2(1036, 112, 168, 104)
+
+[sub_resource type="AtlasTexture" id="loop_7"]
+atlas = ExtResource("1_stream")
+region = Rect2(1208, 112, 168, 104)
+
+[sub_resource type="AtlasTexture" id="start_0"]
+atlas = ExtResource("1_stream")
+region = Rect2(4, 4, 168, 104)
+
+[sub_resource type="AtlasTexture" id="start_1"]
+atlas = ExtResource("1_stream")
+region = Rect2(176, 4, 168, 104)
+
+[sub_resource type="AtlasTexture" id="start_2"]
+atlas = ExtResource("1_stream")
+region = Rect2(348, 4, 168, 104)
+
+[sub_resource type="AtlasTexture" id="start_3"]
+atlas = ExtResource("1_stream")
+region = Rect2(520, 4, 168, 104)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("end_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("end_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("end_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("end_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("end_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("end_5")
+}],
+"loop": 0,
+"name": &"end",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("loop_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("loop_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("loop_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("loop_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("loop_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("loop_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("loop_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("loop_7")
+}],
+"loop": 1,
+"name": &"loop",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("start_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("start_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("start_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("start_3")
+}],
+"loop": 0,
+"name": &"start",
+"speed": 20.0
+}]

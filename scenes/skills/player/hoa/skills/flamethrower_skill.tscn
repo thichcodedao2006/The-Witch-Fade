@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b35lg32b2argl"]
+
+[ext_resource type="Script" uid="uid://bmehiaf47kbji" path="res://scenes/skills/player/hoa/skills/flamethrower_skill.gd" id="1_twq5f"]
+[ext_resource type="PackedScene" uid="uid://cm4ikn05f4gu3" path="res://scenes/skills/player/hoa/instances/flamethrower.tscn" id="2_fk7ev"]
+
+[node name="FlamethrowerSkill" type="Node" unique_id=797543251]
+script = ExtResource("1_twq5f")
+stream_scene = ExtResource("2_fk7ev")
+skill_id = &"HOA-01"

@@ -338,6 +338,10 @@ func fade_to(alpha: float, duration: float = FADE_TIME) -> void:
 func _fade_to(alpha: float) -> void:
 	await fade_to(alpha, FADE_TIME)
 	
+## Đặt độ đen ngay lập tức, không tween. Dùng cho khung hình đầu của màn mở đầu.
+func set_fade_alpha(alpha: float) -> void:
+	_set_fade_alpha(alpha)
+	
 # ---------- Debug ----------
 func _unhandled_key_input(e: InputEvent) -> void:
 	if not (e is InputEventKey and e.pressed):

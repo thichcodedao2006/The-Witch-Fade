@@ -41,12 +41,16 @@ CutsceneDirector="*uid://ghm0o1aeftl1"
 directories/dch_directory={
 "castle_servant": "res://dialog/characters/castle_servant.dch",
 "city_lord": "res://dialog/characters/city_lord.dch",
+"entity": "res://dialog/characters/entity.dch",
 "gate_guard_old": "res://dialog/characters/gate_guard_old.dch",
 "gate_guard_young": "res://dialog/characters/gate_guard_young.dch",
 "trade_chief": "res://dialog/characters/trade_chief.dch",
 "trade_sidekick_01": "res://dialog/characters/trade_sidekick_01.dch",
 "trade_sidekick_02": "res://dialog/characters/trade_sidekick_02.dch",
 "village_chief": "res://dialog/characters/village_chief.dch",
+"villager_hai_nam": "res://dialog/characters/villager_hai_nam.dch",
+"villager_hang_rau": "res://dialog/characters/villager_hang_rau.dch",
+"villager_tieu_phu": "res://dialog/characters/villager_tieu_phu.dch",
 "witch": "res://dialog/characters/witch.dch"
 }
 directories/dtl_directory={
@@ -61,6 +65,8 @@ directories/dtl_directory={
 "guard_gate_entered_idle": "res://dialog/timelines/guard_gate_entered_idle.dtl",
 "guard_gate_letter": "res://dialog/timelines/guard_gate_letter.dtl",
 "merchant_thanks": "res://dialog/timelines/merchant_thanks.dtl",
+"opening_escape": "res://dialog/timelines/opening_escape.dtl",
+"opening_scout": "res://dialog/timelines/opening_scout.dtl",
 "save_village": "res://dialog/timelines/save_village.dtl",
 "servant_idle": "res://dialog/timelines/servant_idle.dtl",
 "trade_chief_idle": "res://dialog/timelines/trade_chief_idle.dtl",
@@ -69,14 +75,17 @@ directories/dtl_directory={
 "trade_chief_moc02_report": "res://dialog/timelines/trade_chief_moc02_report.dtl",
 "trade_chief_moc03_idle": "res://dialog/timelines/trade_chief_moc03_idle.dtl",
 "trade_chief_report": "res://dialog/timelines/trade_chief_report.dtl",
-"trade_chief_siege": "res://dialog/timelines/trade_chief_siege.dtl"
+"trade_chief_siege": "res://dialog/timelines/trade_chief_siege.dtl",
+"village_whispers": "res://dialog/timelines/village_whispers.dtl"
 }
 layout/style_directory={
-"": "res://dialog/styles/premade_style.tres",
-"premade_style": "res://dialog/styles/premade_style.tres"
+"": "res://dialog/styles/ui_style.tres",
+"dialog_box_panel": "res://dialog/styles/dialog_box_panel.tres",
+"premade_style": "res://dialog/styles/premade_style.tres",
+"ui_style": "res://dialog/styles/ui_style.tres"
 }
-layout/style_list=["", "res://dialog/styles/premade_style.tres"]
-layout/default_style="res://dialog/styles/premade_style.tres"
+layout/style_list=["res://dialog/styles/premade_style.tres", "res://dialog/styles/dialog_box_panel.tres", "res://dialog/styles/ui_style.tres"]
+layout/default_style="res://dialog/styles/ui_style.tres"
 glossary/default_case_sensitive=true
 
 [display]

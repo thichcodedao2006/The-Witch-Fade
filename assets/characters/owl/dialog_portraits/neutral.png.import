@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://brqbufs4pi1jd"
-path="res://.godot/imported/foxy_hat_actions_sprite_sheet.png-4ebf4a4529695778b533562e6bd7b1aa.ctex"
+uid="uid://cp6nmwyp28sks"
+path="res://.godot/imported/neutral.png-caed7541f0ad2c82b1f0f4008fea0ec8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/foxy/fox_hat/foxy_hat_actions_sprite_sheet.png"
-dest_files=["res://.godot/imported/foxy_hat_actions_sprite_sheet.png-4ebf4a4529695778b533562e6bd7b1aa.ctex"]
+source_file="res://assets/characters/owl/dialog_portraits/neutral.png"
+dest_files=["res://.godot/imported/neutral.png-caed7541f0ad2c82b1f0f4008fea0ec8.ctex"]
 
 [params]
 

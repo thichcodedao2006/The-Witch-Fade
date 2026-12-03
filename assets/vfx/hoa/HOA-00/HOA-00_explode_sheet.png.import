@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cp6nmwyp28sks"
-path="res://.godot/imported/owl_neutral.png-ed003b19b574d2874c00778df5f587fa.ctex"
+uid="uid://cttnybattdadk"
+path="res://.godot/imported/HOA-00_explode_sheet.png-c4a93c10b4dd0082e0fd488fb070526a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/owl/dialog_portraits/owl_neutral.png"
-dest_files=["res://.godot/imported/owl_neutral.png-ed003b19b574d2874c00778df5f587fa.ctex"]
+source_file="res://assets/vfx/hoa/HOA-00/HOA-00_explode_sheet.png"
+dest_files=["res://.godot/imported/HOA-00_explode_sheet.png-c4a93c10b4dd0082e0fd488fb070526a.ctex"]
 
 [params]
 

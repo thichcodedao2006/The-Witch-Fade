@@ -1,17 +1,47 @@
 [gd_resource type="Resource" script_class="EmberSkillData" format=3 uid="uid://bbkibnksoghd7"]
 
 [ext_resource type="Script" uid="uid://cni46pw5crhdb" path="res://scripts/skills/data/projectile/ember/ember_skill_data.gd" id="1_7834p"]
-[ext_resource type="Texture2D" uid="uid://dh00itetn31sj" path="res://assets/vfx/hoa/HOA-00/HOA-00_sheet.png" id="1_pbft4"]
+[ext_resource type="Resource" uid="uid://cjk5cvnbts1b8" path="res://resources/combat/status/burn.tres" id="1_owi1q"]
 [ext_resource type="PackedScene" uid="uid://cveg5g618gyn6" path="res://scenes/skills/player/hoa/skills/ember_skill.tscn" id="2_nop0x"]
+[ext_resource type="Texture2D" uid="uid://4o7det7ok73e" path="res://assets/vfx/hoa/HOA-00/HOA-00_projectile_sheet.png" id="2_owi1q"]
+[ext_resource type="Script" uid="uid://b7n4083om0p25" path="res://scripts/skills/data/projectile/ember/ember_combo_step.gd" id="4_nop0x"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6252v"]
-atlas = ExtResource("1_pbft4")
-region = Rect2(13.122147, 59.84278, 36.87787, 39.394356)
+atlas = ExtResource("2_owi1q")
+region = Rect2(22.722145, 104.642784, 52.077858, 39.394356)
+
+[sub_resource type="Resource" id="Resource_owi1q"]
+script = ExtResource("4_nop0x")
+metadata/_custom_type_script = "uid://b7n4083om0p25"
+
+[sub_resource type="Resource" id="Resource_ha8o0"]
+script = ExtResource("4_nop0x")
+metadata/_custom_type_script = "uid://b7n4083om0p25"
+
+[sub_resource type="Resource" id="Resource_8d86f"]
+script = ExtResource("4_nop0x")
+power = Array[float]([16.0, 18.0])
+projectile_count = 2
+spread_degrees = 14.0
+roots_caster = true
+metadata/_custom_type_script = "uid://b7n4083om0p25"
+
+[sub_resource type="Resource" id="Resource_v6e83"]
+script = ExtResource("4_nop0x")
+power = Array[float]([60.0, 70.0])
+explode_radius = 2.5
+explode_at_end = true
+burn_stacks = 3
+windup = 0.35
+roots_caster = true
+visual_scale = 1.5
+metadata/_custom_type_script = "uid://b7n4083om0p25"
 
 [resource]
 script = ExtResource("1_7834p")
-range_m = Array[float]([14.0, 6.0])
-bonus_chance = 0.15
+steps = Array[ExtResource("4_nop0x")]([SubResource("Resource_owi1q"), SubResource("Resource_ha8o0"), SubResource("Resource_8d86f"), SubResource("Resource_v6e83")])
+burn_status = ExtResource("1_owi1q")
+range_m = Array[float]([10.0, 14.0])
 id = &"HOA-00"
 display_name = "Tàn lửa"
 element = 4
@@ -20,6 +50,6 @@ description = "Đòn nền. Cầu lửa bay thẳng 6 m, Power 32, 15% gây 1 t�
 icon = SubResource("AtlasTexture_6252v")
 max_level = 1
 power = Array[float]([32.0, 0.0])
-cooldown = Array[float]([0.7, 0.0])
+cooldown = Array[float]([0.3, 0.3])
 scene = ExtResource("2_nop0x")
 metadata/_custom_type_script = "uid://cni46pw5crhdb"

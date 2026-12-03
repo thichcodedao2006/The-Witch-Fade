@@ -1,0 +1,9 @@
+villager_hang_rau: Ơ... im hẳn rồi. Bầy Ong... đi hết thật rồi sao?
+villager_tieu_phu: Tôi thấy tận mắt! Có người đánh tan cả đàn, ngoài cổng lẫn trong làng.
+villager_hai_nam: Là ai vậy? Đâu phải người làng mình...
+villager_hang_rau: Áo choàng đen kìa... trông như một phù thủy.
+villager_tieu_phu: Phù thủy hay gì thì cũng vừa cứu mạng cả làng này đấy.
+villager_hai_nam: Suỵt! Người ta đang nhìn qua đây kìa!
+witch: ...Mọi người không sao chứ?
+villager_hang_rau: D-dạ không sao! Cảm ơn cô, cảm ơn cô nhiều lắm!
+[signal arg="quest:objective:mq_moc_01:2"]

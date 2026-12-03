@@ -22,7 +22,7 @@ height = 2.2624512
 radius = 7.9514356
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ho6qo"]
-radius = 0.71435547
+radius = 0.83447266
 height = 2.3050537
 
 [node name="Bee" unique_id=614724691 instance=ExtResource("1_8nvtb")]
@@ -55,7 +55,7 @@ pixel_size = 0.03125
 texture = ExtResource("3_x658u")
 hframes = 8
 vframes = 56
-frame = 50
+frame = 384
 
 [node name="AnimationPlayer" parent="." index="1" unique_id=1326072137]
 libraries/ = ExtResource("4_xla2x")
