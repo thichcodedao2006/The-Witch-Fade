@@ -3,8 +3,8 @@
 extends CanvasLayer
 class_name TWFHud
 
-const DMG := preload("res://ui/scenes/hud//Damage_Number.tscn")
-const ENEMY_BAR := preload("res://ui/scenes/hud//Enemy_Health_Bar.tscn")
+const DMG := preload("res://ui/scenes/hud/damage_number.tscn")
+const ENEMY_BAR := preload("res://ui/scenes/hud/enemy_health_bar.tscn")
 
 @onready var player: TWFPlayerFrame = $Root/PlayerFrame
 @onready var minimap: TWFMinimap = $Root/Minimap
@@ -21,7 +21,6 @@ const ENEMY_BAR := preload("res://ui/scenes/hud//Enemy_Health_Bar.tscn")
 @onready var world_layer: Control = $Root/WorldLayer
 ## Sổ phù thủy (Túi đồ / Kỹ năng / Nhiệm vụ). Có thể null nếu scene không gắn.
 @onready var book: TWFWitchBook = get_node_or_null("WitchBook")
-@onready var pact_gold: TWFPactGold = $Root/PactGold
 ## Khi chạy game: khung Root phủ kín cửa sổ và thu phóng đồng đều sao cho vùng thiết kế
 ## luôn tối thiểu 1920×1080 → tỉ lệ giữa các thành phần giữ nguyên.
 @export var fit_viewport := true
@@ -57,8 +56,6 @@ func show_level_up(lv: int, points: int) -> void:
 func add_status(kind: String, seconds: float) -> void: player.add_status(kind, seconds)
 
 # ---- Tiền ----
-## ---- Giao kèo / tiền ----
-func set_pact(cur: int, required: int) -> void: pact_gold.set_pact(cur, required)
 func set_gold(amount: int) -> void: player.set_gold(amount)
 
 # ---- Thông báo ----

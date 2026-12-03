@@ -17,7 +17,7 @@ signal lock_toggled(item_id: String)
 signal tab_changed(tab_name: String)
 signal closed
 
-const ITEM_SLOT := preload("res://ui/scenes/Equipment/Item_Slot.tscn")
+const ITEM_SLOT := preload("res://ui/scenes/equipment/item_slot.tscn")
 const SLOT_KEYS := ["head", "chest", "gloves", "boots", "ring", "amulet"]
 const STAT_KEYS := ["hp", "mp", "st", "crit", "atk", "def", "spd", "cdr"]
 const ELEMS := ["kim", "moc", "thuy", "hoa", "tho"]

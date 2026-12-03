@@ -15,7 +15,7 @@ signal dash_finished
 
 @export_group("Ghost")
 @export var sprite: Sprite3D                     # kéo Sprite3D của nhân vật vào đây
-@export var ghost_scene: PackedScene = preload("res://scenes/effects/DashGhost.tscn")
+@export var ghost_scene: PackedScene = preload("res://scenes/effects/dash_ghost.tscn")
 @export var ghost_interval := 0.04               # khoảng cách giữa các bóng
 @export var ghost_color := Color(0.6, 0.8, 1.0)
 @export var ghost_z_offset := 0.02               # mét, càng lớn bóng càng lùi xa camera
