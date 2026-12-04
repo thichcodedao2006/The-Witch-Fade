@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="FireSpinSkillData" format=3 uid="uid://dgno2ruq2q48p"]
+
+[ext_resource type="Script" uid="uid://q28ywojhvsxd" path="res://scripts/skills/data/area/fire_spin_skill_data.gd" id="1_3gfsn"]
+[ext_resource type="Resource" uid="uid://cjk5cvnbts1b8" path="res://resources/combat/status/burn.tres" id="1_qk40j"]
+[ext_resource type="Texture2D" uid="uid://di7wcij6b5n3q" path="res://assets/vfx/hoa/HOA-03/HOA-03_sheet.png" id="2_ahaed"]
+[ext_resource type="PackedScene" uid="uid://cfjbbyo4krapo" path="res://scenes/skills/player/hoa/skills/fire_spin_skill.tscn" id="3_cjrdy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3gfsn"]
+atlas = ExtResource("2_ahaed")
+region = Rect2(0, 199.34026, 117.771835, 92.431564)
+
+[resource]
+script = ExtResource("1_3gfsn")
+burn_status = ExtResource("1_qk40j")
+id = &"HOA-03"
+display_name = "Lốc lửa"
+element = 4
+category = 3
+icon = SubResource("AtlasTexture_3gfsn")
+power = Array[float]([40.0, 50.0])
+mana_cost = Array[float]([35.0, 35.0])
+cooldown = Array[float]([10.0, 10.0])
+area_shape = 1
+area_size = Array[Vector2]([Vector2(2.5, 0), Vector2(3, 0)])
+target_range = 7.0
+scene = ExtResource("3_cjrdy")
+metadata/_custom_type_script = "uid://q28ywojhvsxd"

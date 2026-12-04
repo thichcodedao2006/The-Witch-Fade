@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ck81v7uabthac"]
+
+[ext_resource type="Script" uid="uid://ctxfx06p1qwnr" path="res://scenes/skills/player/hoa/instances/fire_spin.gd" id="1_cafo6"]
+[ext_resource type="SpriteFrames" uid="uid://6vrb4c44lh82" path="res://assets/vfx/hoa/HOA-03/HOA-03_frames.tres" id="2_jvmad"]
+[ext_resource type="SpriteFrames" uid="uid://d0eo713li1afn" path="res://assets/vfx/hoa/HOA-03/HOA-03_pillar_frames.tres" id="2_qj8oi"]
+[ext_resource type="SpriteFrames" uid="uid://ccr0itb0y6lal" path="res://assets/vfx/hoa/HOA-03/HOA-03_ground_frames.tres" id="4_dayqv"]
+
+[node name="FireSpin" type="Node3D" unique_id=837705569 node_paths=PackedStringArray("ground")]
+script = ExtResource("1_cafo6")
+ground = NodePath("Ground")
+pillar_frames = ExtResource("2_qj8oi")
+cross_frames = ExtResource("2_jvmad")
+
+[node name="Ground" type="AnimatedSprite3D" parent="." unique_id=615568316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+offset = Vector2(0, 18)
+pixel_size = 0.03125
+axis = 1
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = ExtResource("4_dayqv")
+animation = &"rise"

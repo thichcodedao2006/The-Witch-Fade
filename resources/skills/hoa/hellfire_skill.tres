@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="HellfireSkillData" format=3 uid="uid://smtydvetjcxv"]
+
+[ext_resource type="Resource" uid="uid://cjk5cvnbts1b8" path="res://resources/combat/status/burn.tres" id="1_eyrem"]
+[ext_resource type="Script" uid="uid://o2ig081ma3t4" path="res://scripts/skills/data/ultimate/hellfire_skill_data.gd" id="1_u021d"]
+[ext_resource type="Texture2D" uid="uid://uc7wdqgcyeq" path="res://assets/vfx/hoa/HOA-07/HOA-07_sheet.png" id="2_sg21w"]
+[ext_resource type="PackedScene" uid="uid://d3b1f0y4iafwo" path="res://scenes/skills/player/hoa/skills/hellfire_skill.tscn" id="3_ebjyw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6vjw4"]
+atlas = ExtResource("2_sg21w")
+region = Rect2(-4.232971, 218.434, 141.44092, 173.16603)
+
+[resource]
+script = ExtResource("1_u021d")
+burn_status = ExtResource("1_eyrem")
+id = &"HOA-07"
+display_name = "Viêm đế"
+element = 4
+category = 5
+icon = SubResource("AtlasTexture_6vjw4")
+power = Array[float]([320.0, 380.0])
+mana_cost = Array[float]([60.0, 60.0])
+cooldown = Array[float]([2.0, 75.0])
+area_shape = 1
+area_size = Array[Vector2]([Vector2(4.5, 0), Vector2(5, 0)])
+target_range = 10.0
+cast_mode = 1
+scene = ExtResource("3_ebjyw")
+metadata/_custom_type_script = "uid://o2ig081ma3t4"

@@ -6,6 +6,18 @@ extends Node
 ## Muốn thay bộ UI khác thì chỉ sửa file này.
 
 @export var hud: TWFHud
+@export_group("Chữ phản ứng")
+## id phản ứng → chữ hiện ra. Không có trong bảng: không hiện chữ.
+@export var reaction_texts: Dictionary[StringName, String] = {
+	&"burst": "BÙNG NỔ!",
+	&"fire_burn": "BÙNG CHÁY!",
+}
+@export var reaction_colors: Dictionary[StringName, Color] = {
+	&"burst": Color("#FF6A2B"),
+	&"fire_burn": Color("#FFB347"),
+}
+## Độ cao chữ so với chân mục tiêu (m). Cao hơn số sát thương (1 m) để không đè nhau.
+@export var reaction_height := 2.0
 
 var _player: PlayerCharacter
 var _inventory: ItemInventory
@@ -32,6 +44,7 @@ func _ready() -> void:
 	EventBus.area_change_finished.connect(_redraw_tracker.unbind(1))   # sau load save / đổi map
 	EventBus.boss_fight_started.connect(_on_boss_fight_started)
 	EventBus.boss_fight_ended.connect(_on_boss_fight_ended)
+	EventBus.reaction_triggered.connect(_on_reaction_triggered)
 
 	await get_tree().process_frame            # chờ Player và các component _ready xong
 	bind_player(get_tree().get_first_node_in_group(Constants.Groups.PLAYER) as PlayerCharacter)
@@ -80,6 +93,9 @@ func _on_damage_dealt(target: Node, result: DamageResult) -> void:
 	match result.relation:
 		ElementChart.Relation.COUNTERS:  kind = "khac_che"
 		ElementChart.Relation.COUNTERED: kind = "bi_tru"
+	if result.packet and result.packet.is_reaction:
+		kind = "chi_mang"
+	
 	hud.spawn_damage(node.global_position + Vector3.UP, int(roundi(result.amount)), kind)
 
 func _on_prompt_shown(anchor: Node3D, text: String, name_text: String) -> void:
@@ -122,6 +138,14 @@ func _on_tracked_changed(quest: QuestData) -> void:
 	else:
 		hud.tracker.visible = false
 
+func _on_reaction_triggered(target: Node, reaction_id: StringName, pos: Vector3) -> void:
+	var text: String = reaction_texts.get(reaction_id, "")
+	if text == "":
+		return
+	var node := target as Node3D
+	var at := node.global_position if node else pos
+	hud.spawn_reaction_text(at + Vector3.UP * reaction_height, text,
+		reaction_colors.get(reaction_id, Color("#FF8A3D")))
 
 func _redraw_tracker() -> void:
 	_on_tracked_changed(QuestManager.get_tracked())

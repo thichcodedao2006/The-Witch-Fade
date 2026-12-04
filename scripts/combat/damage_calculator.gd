@@ -19,6 +19,7 @@ static func calculate(packet: DamagePacket, target_stats: StatsComponent,
 	var dealt_mult := atk.get_value(S.DAMAGE_DEALT) if atk else 1.0
 
 	var damage := packet.power * spell_damage / 100.0 * element_bonus * dealt_mult
+	damage *= _empower_multiplier(packet)        # HOA-02: đòn kế tiếp mạnh hơn
 
 	# --- Hệ số nguyên tố ---
 	result.relation = CHART.get_relation(packet.element, target_element)
@@ -42,3 +43,10 @@ static func _find_stats(node: Node) -> StatsComponent:
 	if node == null:
 		return null
 	return node.get_node_or_null("StatsComponent") as StatsComponent
+
+## Buff đòn kế tiếp của người gây đòn. Đòn phản ứng (Bùng nổ, Bùng Cháy) không được cộng.
+static func _empower_multiplier(packet: DamagePacket) -> float:
+	if packet.is_reaction or not is_instance_valid(packet.source):
+		return 1.0
+	var emp := packet.source.get_node_or_null("SkillEmpower") as SkillEmpower
+	return emp.get_multiplier(packet.skill_id) if emp else 1.0

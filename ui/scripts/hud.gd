@@ -5,6 +5,7 @@ class_name TWFHud
 
 const DMG := preload("res://ui/scenes/hud/damage_number.tscn")
 const ENEMY_BAR := preload("res://ui/scenes/hud/enemy_health_bar.tscn")
+const REACTION := preload("res://ui/scenes/hud/reaction_text.tscn")
 
 @onready var player: TWFPlayerFrame = $Root/PlayerFrame
 @onready var minimap: TWFMinimap = $Root/Minimap
@@ -83,12 +84,25 @@ func spawn_damage(world_pos: Vector3, amount: int, kind := "thuong") -> void:
 	var cam := get_viewport().get_camera_3d()
 	if cam: spawn_damage_screen(cam.unproject_position(world_pos), amount, kind)
 ## screen_pos: pixel viewport (480×270) → đổi sang toạ độ thiết kế của WorldLayer.
+
 func spawn_damage_screen(screen_pos: Vector2, amount: int, kind := "thuong", animate := true) -> void:
 	var d: TWFDamageNumber = DMG.instantiate()
 	d.animate = animate
 	world_layer.add_child(d)
 	d.position = TWFUI.screen_to_local(world_layer, screen_pos)
 	d.setup(amount, kind)
+	
+## Chữ phản ứng nổi tại vị trí 3D (BÙNG NỔ!, BÙNG CHÁY!…).
+func spawn_reaction_text(world_pos: Vector3, text: String, color := Color("#FF8A3D"),
+		font_size := 46) -> void:
+	var cam := get_viewport().get_camera_3d()
+	if cam == null or cam.is_position_behind(world_pos):
+		return
+	var r: TWFReactionText = REACTION.instantiate()
+	world_layer.add_child(r)
+	r.position = TWFUI.screen_to_local(world_layer, cam.unproject_position(world_pos))
+	r.setup(text, color, font_size)
+
 ## Tạo thanh máu bám theo một quái 3D
 func create_enemy_bar(target: Node3D) -> TWFEnemyHealthBar:
 	var b: TWFEnemyHealthBar = ENEMY_BAR.instantiate()

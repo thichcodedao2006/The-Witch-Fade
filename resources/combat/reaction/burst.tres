@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BurstData" format=3 uid="uid://cqprwo7cvrr5i"]
+
+[ext_resource type="Script" uid="uid://cmtdttbci7xny" path="res://resources/combat/burst_data.gd" id="1_umtmr"]
+[ext_resource type="SpriteFrames" uid="uid://bxfwww0f0872u" path="res://assets/vfx/hoa/HOA-00/HOA-00_explode_frames.tres" id="2_q5llu"]
+
+[resource]
+script = ExtResource("1_umtmr")
+vfx_frames = ExtResource("2_q5llu")
+metadata/_custom_type_script = "uid://cmtdttbci7xny"

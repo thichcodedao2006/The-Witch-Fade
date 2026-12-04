@@ -749,6 +749,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.770813, 0, 14.9635315)
 [node name="CutScene" type="Node3D" parent="MQ_MOC_01/VillageCutScene" unique_id=1267945922]
 script = ExtResource("22_disul")
 trigger_flag = "moc.village.siege_seen"
+world_mode = 0
 
 [node name="FocusVillage" type="Node3D" parent="MQ_MOC_01/VillageCutScene/CutScene" unique_id=2127338722 node_paths=PackedStringArray("pcam")]
 script = ExtResource("23_h5udd")

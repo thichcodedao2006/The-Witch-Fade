@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="FlameChargeSkillData" format=3 uid="uid://ba5tyq3168ds"]
+
+[ext_resource type="Script" uid="uid://bnfc77f8a2ox7" path="res://scripts/skills/data/mobility/flame_charge_skill_data.gd" id="1_7gy18"]
+[ext_resource type="Resource" uid="uid://cjk5cvnbts1b8" path="res://resources/combat/status/burn.tres" id="1_uoeer"]
+[ext_resource type="Texture2D" uid="uid://cs5gvceotkyma" path="res://assets/vfx/hoa/HOA-02/HOA-02_sheet.png" id="2_5t6gg"]
+[ext_resource type="PackedScene" uid="uid://dfc6h5sie4h2f" path="res://scenes/skills/player/hoa/skills/flame_charge_skill.tscn" id="3_ownt1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7gy18"]
+atlas = ExtResource("2_5t6gg")
+region = Rect2(0, 0, 55.887955, 63.42798)
+
+[resource]
+script = ExtResource("1_7gy18")
+burn_status = ExtResource("1_uoeer")
+id = &"HOA-02"
+display_name = "Hỏa tốc"
+element = 4
+category = 4
+icon = SubResource("AtlasTexture_7gy18")
+power = Array[float]([45.0, 55.0])
+mana_cost = Array[float]([15.0, 15.0])
+cooldown = Array[float]([8.0, 8.0])
+area_shape = 2
+area_size = Array[Vector2]([Vector2(5, 1.2), Vector2(6, 1.2)])
+cast_mode = 1
+cast_anim = &"dash"
+scene = ExtResource("3_ownt1")
+metadata/_custom_type_script = "uid://bnfc77f8a2ox7"

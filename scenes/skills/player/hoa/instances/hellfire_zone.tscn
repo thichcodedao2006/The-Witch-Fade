@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://be4icsv6vvn4i"]
+
+[ext_resource type="Script" uid="uid://borncwmynbuy4" path="res://scenes/skills/player/hoa/instances/hellfire_zone.gd" id="1_cdore"]
+[ext_resource type="SpriteFrames" uid="uid://bynbmioqs30kb" path="res://assets/vfx/hoa/HOA-07/HOA-07_frames.tres" id="2_0nadi"]
+
+[node name="HellfireZone" type="Node3D" unique_id=1963654933]
+script = ExtResource("1_cdore")
+frames = ExtResource("2_0nadi")

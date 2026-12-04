@@ -1,7 +1,7 @@
 # res://core/screen_fx.gd  → Autoload "ScreenFX"
 extends Node
 
-## Hiệu ứng toàn màn hình: dừng hình (hitstop), làm tối thế giới (ulti, cutscene).
+## Hiệu ứng toàn màn hình: dừng hình (hitstop), làm tối thế giới (ulti, cutscene), chớp sáng.
 ## Mọi thời gian ở đây tính theo GIÂY THẬT, không bị ảnh hưởng khi game đang dừng hình.
 
 ## Nhóm chứa đèn chính của map (DirectionalLight3D). Đèn trong nhóm này bị giảm sáng khi tối.
@@ -12,9 +12,12 @@ var _ambient := -1.0
 var _dim := 0.0     
 var _freeze_until := 0.0
 var _freezing := false  
+var _flash_rect: ColorRect
+var _flash_tween: Tween
 
 func _ready() -> void:
 	_set_dim(0.0)
+	_make_flash_layer()
 
 ## Dừng hình trong seconds giây thật. Gọi chồng nhau thì gộp lại: dừng tới mốc muộn nhất,
 ## không bị lần gọi trước trả tốc độ về sớm.
@@ -58,6 +61,27 @@ func undim(fade := 0.2) -> void:
 	await tw.finished
 	_light_energy.clear()
 	_ambient = -1.0
+
+## Chớp sáng toàn màn hình (vụ nổ lớn): hiện ngay ở độ đậm strength rồi mờ dần trong fade giây thật.
+func flash(strength := 0.9, fade := 0.35, color := Color(1.0, 0.97, 0.88)) -> void:
+	if _flash_rect == null:
+		return
+	if _flash_tween and _flash_tween.is_valid():
+		_flash_tween.kill()
+	color.a = clampf(strength, 0.0, 1.0)
+	_flash_rect.color = color
+	_flash_tween = create_tween().set_ignore_time_scale(true)
+	_flash_tween.tween_property(_flash_rect, "color:a", 0.0, maxf(fade, 0.01))
+
+func _make_flash_layer() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 100                            # trên HUD và hộp thoại
+	add_child(layer)
+	_flash_rect = ColorRect.new()
+	_flash_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_flash_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_flash_rect.color = Color(1, 1, 1, 0)
+	layer.add_child(_flash_rect)
 
 ## Chờ seconds giây thật (vẫn chạy khi time_scale = 0).
 func wait_real(seconds: float) -> void:

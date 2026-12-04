@@ -55,7 +55,7 @@ pixel_size = 0.03125
 texture = ExtResource("3_x658u")
 hframes = 8
 vframes = 56
-frame = 384
+frame = 354
 
 [node name="AnimationPlayer" parent="." index="1" unique_id=1326072137]
 libraries/ = ExtResource("4_xla2x")

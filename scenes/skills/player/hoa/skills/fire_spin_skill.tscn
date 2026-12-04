@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cfjbbyo4krapo"]
+
+[ext_resource type="Script" uid="uid://bld7jd0hmix8" path="res://scenes/skills/player/hoa/skills/fire_spin_skill.gd" id="1_te5hc"]
+[ext_resource type="PackedScene" uid="uid://ck81v7uabthac" path="res://scenes/skills/player/hoa/instances/fire_spin.tscn" id="2_qhopq"]
+
+[node name="FireSpinSkill" type="Node" unique_id=1297654339]
+script = ExtResource("1_te5hc")
+spin_scene = ExtResource("2_qhopq")
+skill_id = &"HOA-03"

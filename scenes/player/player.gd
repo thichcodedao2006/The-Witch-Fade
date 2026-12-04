@@ -23,6 +23,11 @@ var _diag_left_at := -1.0
 var _scripted_move_input := Vector2.ZERO
 var _scripted_move_speed_scale := 0.72
 var _last_dash_end := -1000.0
+## Ai đang chặn dùng skill / đòn nền: nguồn → mốc hết hạn (giây thật, INF = tới khi gỡ).
+## Vd. HOA-07: cầm cầu lửa thì chặn, ném xong kiệt sức chặn thêm vài giây.
+var _skill_blocks: Dictionary = {}
+## Ai đang chặn lướt (nguồn → true).
+var _dash_blocks: Dictionary = {}
 
 func _ready() -> void:
 	fsm = FSM.new(self, $States, $States/Idle, true)
@@ -49,7 +54,32 @@ func _on_skill_cast(data: SkillData, _level: int) -> void:
 		cast.begin_anim(anim)
 
 func can_use_skills() -> bool:
-	return super.can_use_skills() and not _is_dashing()
+	return super.can_use_skills() and not _is_dashing() and not is_skill_blocked()
+
+## Chặn dùng skill và đòn nền. seconds < 0: chặn tới khi gọi unblock_skills(source).
+func block_skills(source: StringName, seconds := -1.0) -> void:
+	_skill_blocks[source] = INF if seconds < 0.0 else _now() + seconds
+
+func unblock_skills(source: StringName) -> void:
+	_skill_blocks.erase(source)
+
+func is_skill_blocked() -> bool:
+	var now := _now()
+	for k in _skill_blocks.keys():
+		if _skill_blocks[k] > now:
+			return true
+		_skill_blocks.erase(k)                   # hết hạn thì tự gỡ
+	return false
+
+## Chặn / mở lướt theo nguồn.
+func block_dash(source: StringName, on: bool) -> void:
+	if on:
+		_dash_blocks[source] = true
+	else:
+		_dash_blocks.erase(source)
+
+func is_dash_blocked() -> bool:
+	return not _dash_blocks.is_empty()
 
 ## Số giây kể từ lần lướt gần nhất kết thúc (Xung Lửa dùng).
 func seconds_since_dash() -> float:
