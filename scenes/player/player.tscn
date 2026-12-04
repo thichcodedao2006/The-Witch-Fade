@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://kx1fr4p8vy0f" path="res://scenes/player/states/walk.gd" id="5_qek5x"]
 [ext_resource type="Script" uid="uid://nbx8cmf2agbf" path="res://scenes/player/states/dash.gd" id="7_0owmy"]
 [ext_resource type="Script" uid="uid://cqn00yvsknulb" path="res://scenes/player/states/fall.gd" id="7_h17s1"]
-[ext_resource type="PackedScene" uid="uid://cc7hr0706m6a5" path="res://scenes/effects/Dash.tscn" id="9_5gtgg"]
+[ext_resource type="PackedScene" uid="uid://cc7hr0706m6a5" path="res://scenes/effects/dash.tscn" id="9_5gtgg"]
 [ext_resource type="Texture2D" uid="uid://cps76bn48es36" path="res://assets/sprites/dust/dust.png" id="10_h17s1"]
 [ext_resource type="Script" uid="uid://c6jvkw1dvst37" path="res://scenes/player/states/dead.gd" id="10_ioxgp"]
 [ext_resource type="Script" uid="uid://xof36pb4vqq6" path="res://scenes/player/states/hurt.gd" id="11_cnsyf"]

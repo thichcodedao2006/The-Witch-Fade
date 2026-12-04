@@ -1,11 +1,11 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://ui/scripts/witch_book.gd" id="1_x"]
-[ext_resource type="PackedScene" path="res://ui/scenes/Equipment/Equipment.tscn" id="2_x"]
+[ext_resource type="PackedScene" path="res://ui/scenes/equipment/equipment.tscn" id="2_x"]
 [ext_resource type="Script" path="res://ui/scripts/equipment_binder.gd" id="3_x"]
-[ext_resource type="PackedScene" path="res://ui/scenes/Skills/SkillTree.tscn" id="4_x"]
+[ext_resource type="PackedScene" path="res://ui/scenes/skills/skill_tree.tscn" id="4_x"]
 [ext_resource type="Script" path="res://ui/scripts/skill_tree_binder.gd" id="5_x"]
-[ext_resource type="PackedScene" path="res://ui/scenes/quest/QuestJournal.tscn" id="6_x"]
+[ext_resource type="PackedScene" path="res://ui/scenes/quest/quest_journal.tscn" id="6_x"]
 [ext_resource type="Script" path="res://ui/scripts/quest_journal_binder.gd" id="7_x"]
 
 [node name="WitchBook" type="Control"]

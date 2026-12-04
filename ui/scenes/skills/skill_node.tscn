@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/Man_04_KyNang/01_NutCay/Node_Lock.png" id="5_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_04_KyNang/01_NutCay/Node_Hover.png" id="6_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_04_KyNang/01_NutCay/Node_Caption_Plate.png" id="7_x"]
-[ext_resource type="PackedScene" path="res://ui/scenes/Skills/Unlock_VFX_Skill.tscn" id="8_x"]
+[ext_resource type="PackedScene" path="res://ui/scenes/skills/unlock_vfx_skill.tscn" id="8_x"]
 
 [node name="SkillNode" type="Control"]
 layout_mode = 3
