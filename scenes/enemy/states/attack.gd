@@ -3,6 +3,10 @@ extends EnemyState
 ## Ra một đòn do EnemyCharacter.pick_attack() chọn.
 ## Hướng đánh KHÓA lúc bắt đầu gồng: người chơi thấy quái gồng thì né sang bên được.
 ## Animation lấy theo từng đòn (EnemyAttack.anim), trống thì dùng anim_attack của quái.
+## Xong đòn: báo Chase nghỉ EnemyData.rest_after_attack giây (lệch ±20%) rồi mới đuổi tiếp.
+
+## Thời gian nghỉ lệch ngẫu nhiên chừng này để cả đàn không cùng nhịp.
+const REST_JITTER := 0.2
 
 var _attack: EnemyAttack
 var _elapsed := 0.0
@@ -35,7 +39,15 @@ func _update(delta: float) -> void:
 		_casted = true
 		e.skill_caster.cast_skill(_attack.skill, _dir, _point)
 	if _casted and _elapsed >= _attack.windup + _attack.recover:
+		_request_rest(e)
 		change_state(fsm.states.chase)
+
+func _request_rest(e: EnemyCharacter) -> void:
+	if e.data == null or e.data.rest_after_attack <= 0.0:
+		return
+	var chase = fsm.states.get("chase")
+	if chase and chase.has_method("rest"):
+		chase.rest(e.data.rest_after_attack * randf_range(1.0 - REST_JITTER, 1.0 + REST_JITTER))
 
 func _anim_of(a: EnemyAttack, e: EnemyCharacter) -> String:
 	return a.anim if a.anim != "" else e.anim_attack

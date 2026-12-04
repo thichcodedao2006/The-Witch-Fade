@@ -41,6 +41,7 @@ var _cooldowns: Dictionary = {}              # id -> giây còn lại
 var _cooldown_totals: Dictionary = {}        # id -> tổng thời gian hồi lần dùng gần nhất
 
 var _aiming_slot := -1
+var _aim_started_at := 0.0                   # giây thật lúc bắt đầu giữ phím (skill tụ lực đọc)
 var _indicator: SkillAimIndicator
 
 @onready var _inventory: SkillInventory = get_parent().get_node_or_null("SkillInventory")
@@ -221,9 +222,12 @@ func _read_input() -> void:
 		var action := _slot_action(i)
 		if equipped[i] and _has_action(action) and Input.is_action_just_pressed(action):
 			var inst := equipped[i]
+			if inst.on_recast_pressed():
+				continue
 			if inst.data and inst.data.cast_mode == SkillData.CastMode.INSTANT:
 				if _aiming_slot != -1:
 					cancel_aim()                      # đang nhắm skill khác thì hủy
+				inst.charge_time = 0.0
 				_try_execute(inst, _compute_aim(inst.data))
 			else:
 				_begin_aim(i)
@@ -246,8 +250,10 @@ func _begin_aim(slot: int) -> void:
 	if _aiming_slot != -1:
 		_end_aim(false)
 	_aiming_slot = slot
+	_aim_started_at = _now()
 	if _indicator:
 		_indicator.show_for(inst.data, get_level(inst.data))
+	inst.charge_begin()
 	aim_started.emit(inst.data)
 	_update_aim()
 
@@ -262,10 +268,17 @@ func _update_aim() -> void:
 		origin.y = _character.global_position.y
 		_indicator.update_aim(origin, aim.dir, aim.target)
 	_face(aim.dir)
+	var held := _now() - _aim_started_at
+	inst.charge_update(held)
+	if inst.should_auto_release(held):
+		_release_aim()                           # vd. tụ lực đầy: phóng luôn, không chờ thả phím
 
 func _release_aim() -> void:
 	var inst := equipped[_aiming_slot]
-	var casted := _try_execute(inst, _compute_aim(inst.data)) if inst else false
+	var casted := false
+	if inst:
+		inst.charge_time = _now() - _aim_started_at   # giữ bao lâu: skill tụ lực đọc trong execute()
+		casted = _try_execute(inst, _compute_aim(inst.data))
 	_end_aim(casted)
 
 func _end_aim(casted: bool) -> void:
@@ -274,6 +287,7 @@ func _end_aim(casted: bool) -> void:
 	if _indicator:
 		_indicator.hide_indicator()
 	if inst:
+		inst.charge_end(casted)
 		aim_ended.emit(inst.data, casted)
 
 func _compute_aim(data: SkillData) -> Aim:
@@ -392,6 +406,9 @@ func _make_aim(dir: Vector3, target: Vector3) -> Aim:
 	aim.dir = dir.normalized()
 	aim.target = target
 	return aim
+
+func _now() -> float:
+	return Time.get_ticks_msec() / 1000.0
 
 func _slot_action(index: int) -> StringName:
 	return slot_actions[index] if index < slot_actions.size() else &""

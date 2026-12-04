@@ -66,6 +66,7 @@ func stop() -> void:
 		return
 	_stopping = true
 	finished.emit()
+	BurnBurst.detonate_area(self, caster.global_position, reach, caster, caster.target_hurt_mask, &"burst_test")   # TEST – xóa sau
 	if _has(end_anim):
 		_play(end_anim)
 	else:

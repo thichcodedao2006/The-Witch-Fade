@@ -67,6 +67,8 @@ func control_dash() -> bool:
 		return false
 	if not Input.is_action_just_pressed("dash") or obj.is_movement_locked():
 		return false
+	if obj.has_method("is_dash_blocked") and obj.is_dash_blocked():
+		return false                            # vd. đang cầm cầu lửa HOA-07
 	if obj.stamina and not obj.stamina.has(obj.dash.stamina_cost):
 		obj.stamina.notify_denied()
 		return false

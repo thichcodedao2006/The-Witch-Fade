@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="FireFistSkillData" format=3 uid="uid://cr4xrs6vcqhic"]
+
+[ext_resource type="Script" uid="uid://cd13p2ek88ihj" path="res://scripts/skills/data/melee/fire_fist_skill_data.gd" id="1_jvbyc"]
+[ext_resource type="Resource" uid="uid://cjk5cvnbts1b8" path="res://resources/combat/status/burn.tres" id="1_qt3oh"]
+[ext_resource type="Texture2D" uid="uid://cf2lvxpoauoc1" path="res://assets/vfx/hoa/HOA-09/HOA-09_sheet.png" id="2_2iajn"]
+[ext_resource type="PackedScene" uid="uid://dgwdqqdfxiwr3" path="res://scenes/skills/player/hoa/skills/fire_fist_skill.tscn" id="3_ayfax"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vi7el"]
+atlas = ExtResource("2_2iajn")
+region = Rect2(218.272, 57.744, 68.79999, 63.88)
+
+[resource]
+script = ExtResource("1_jvbyc")
+burn_status = ExtResource("1_qt3oh")
+id = &"HOA-09"
+display_name = "Hỏa quyền"
+element = 4
+icon = SubResource("AtlasTexture_vi7el")
+power = Array[float]([110.0, 130.0])
+mana_cost = Array[float]([30.0, 30.0])
+cooldown = Array[float]([7.0, 7.0])
+knockback = Array[float]([9.1, 11.1])
+knockup = Array[float]([2.5, 2.5])
+area_shape = 2
+area_size = Array[Vector2]([Vector2(1.5, 1.2), Vector2(1.5, 1.2)])
+scene = ExtResource("3_ayfax")
+metadata/_custom_type_script = "uid://cd13p2ek88ihj"

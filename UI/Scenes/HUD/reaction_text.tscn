@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dkvb8b0kj8nmx"]
+
+[ext_resource type="FontFile" uid="uid://vxdu1h7xgh3s" path="res://assets/ui/04_Fonts/Texturina.ttf" id="1_4ncbl"]
+[ext_resource type="Script" uid="uid://da75wkuyiiiyc" path="res://ui/scripts/reaction_text.gd" id="2_4ncbl"]
+
+[sub_resource type="FontVariation" id="FontVariation_2"]
+base_font = ExtResource("1_4ncbl")
+variation_opentype = {
+2003265652: 800
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = SubResource("FontVariation_2")
+font_size = 30
+font_color = Color(0.949, 0.902, 0.7843, 1)
+outline_size = 10
+outline_color = Color(0.0431, 0.0353, 0.0275, 1)
+
+[node name="ReactionText" type="Label" unique_id=1110980425]
+text = "BÙNG NỔ"
+label_settings = SubResource("LabelSettings_3")
+horizontal_alignment = 1
+script = ExtResource("2_4ncbl")

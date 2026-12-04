@@ -62,6 +62,10 @@ var hurt_area: HurtArea3D
 var found_player: Node3D = null
 var _freeze_until := 0.0
 var _held := false
+# Animation lúc bị giữ: tên + vị trí lúc bắt đầu giữ, để nhả ra thì khớp lại với logic
+var _held_anim := ""
+var _held_anim_pos := 0.0
+var _held_anim_loops := true
 
 func _ready() -> void:
 	add_to_group(Constants.Groups.ENEMY)
@@ -238,6 +242,8 @@ func can_target_player() -> bool:
 func _on_player_protection_changed(on: bool) -> void:
 	if health and health.is_dead:
 		return
+	if _held:
+		return                                 # thế giới đang dừng: giữ nguyên mục tiêu, nhả ra là chạy tiếp
 	if on:
 		if is_targeting_player():
 			target = null                      # bỏ người chơi; EnemyGroup sẽ cho đi quấy NPC lại
@@ -348,13 +354,55 @@ func _on_died() -> void:
 
 # =================== Hiệu ứng ===================
 
+## Cutscene / hội thoại giữ thế giới: dừng AI, di chuyển, hiệu ứng (đứng nguyên trạng thái đang có).
+## animate_when_held: animation vẫn chạy; đòn đánh dở (không lặp) chạy hết thì chuyển sang anim_idle.
+## Nhả ra: animation quay về đúng chỗ lúc bắt đầu giữ, logic chạy tiếp như chưa có gì xảy ra.
 func set_held(on: bool) -> void:
+	if on == _held:
+		return
 	_held = on
 	if on:
-		stop_moving()
+		velocity = Vector3.ZERO
 		process_mode = Node.PROCESS_MODE_DISABLED
-	elif _freeze_until <= Time.get_ticks_msec() / 1000.0:
-		process_mode = Node.PROCESS_MODE_INHERIT
+		if animate_when_held:
+			_hold_animation(true)
+	else:
+		_hold_animation(false)
+		if _freeze_until <= Time.get_ticks_msec() / 1000.0:
+			process_mode = Node.PROCESS_MODE_INHERIT
+
+## Cho AnimationPlayer chạy riêng trong lúc quái bị tắt xử lý.
+func _hold_animation(on: bool) -> void:
+	if anim_player == null:
+		return
+	if on:
+		_held_anim = anim_player.current_animation
+		_held_anim_pos = anim_player.current_animation_position if _held_anim != "" else 0.0
+		_held_anim_loops = _held_anim == "" \
+			or anim_player.get_animation(_held_anim).loop_mode != Animation.LOOP_NONE
+		# PAUSABLE: chạy dù cha bị tắt, nhưng vẫn dừng khi cả game tạm dừng (menu)
+		anim_player.process_mode = Node.PROCESS_MODE_PAUSABLE
+		if not anim_player.animation_finished.is_connected(_on_held_anim_finished):
+			anim_player.animation_finished.connect(_on_held_anim_finished)
+		if _held_anim == "" or not anim_player.is_playing():
+			_on_held_anim_finished(_held_anim)
+		return
+	if anim_player.animation_finished.is_connected(_on_held_anim_finished):
+		anim_player.animation_finished.disconnect(_on_held_anim_finished)
+	anim_player.process_mode = Node.PROCESS_MODE_INHERIT
+	# Đòn đánh dở: trả animation về đúng khung lúc dừng để khớp với thời gian gồng / ra đòn
+	if not _held_anim_loops and _held_anim != "" and anim_player.has_animation(_held_anim):
+		anim_player.play(_held_anim)
+		anim_player.seek(_held_anim_pos, true)
+	_held_anim = ""
+
+## Animation không lặp chạy hết lúc đang bị giữ: chuyển sang đứng yên (Ong vỗ cánh).
+func _on_held_anim_finished(_anim_name: StringName) -> void:
+	if not _held or (health and health.is_dead):
+		return
+	var idle := resolve_animation(anim_idle)
+	if idle != "" and anim_player.current_animation != idle:
+		anim_player.play(idle)
 
 ## Đóng băng quái trong seconds giây thật: dừng mọi xử lý (di chuyển, FSM, animation, hiệu ứng).
 ## Gọi chồng nhau thì giữ tới mốc muộn nhất.

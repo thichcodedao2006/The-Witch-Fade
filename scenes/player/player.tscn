@@ -28,6 +28,9 @@
 [ext_resource type="PackedScene" uid="uid://b35lg32b2argl" path="res://scenes/skills/player/hoa/skills/flamethrower_skill.tscn" id="24_28m0y"]
 [ext_resource type="Script" uid="uid://ck3aodwlw50qf" path="res://scripts/camera/player/see_through_point.gd" id="25_6cv16"]
 [ext_resource type="Script" uid="uid://cx5axqwydxt15" path="res://scripts/shaders/hit_flash.gd" id="25_007i1"]
+[ext_resource type="PackedScene" uid="uid://cfjbbyo4krapo" path="res://scenes/skills/player/hoa/skills/fire_spin_skill.tscn" id="25_uniwh"]
+[ext_resource type="PackedScene" uid="uid://dgwdqqdfxiwr3" path="res://scenes/skills/player/hoa/skills/fire_fist_skill.tscn" id="26_iqsei"]
+[ext_resource type="PackedScene" uid="uid://d3b1f0y4iafwo" path="res://scenes/skills/player/hoa/skills/hellfire_skill.tscn" id="27_tffgl"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_007i1"]
 resource_local_to_scene = true
@@ -245,7 +248,7 @@ script = ExtResource("21_j4nxn")
 [node name="SkillCaster" type="Node" parent="." unique_id=931318437]
 script = ExtResource("20_skcast")
 basic_scene = ExtResource("23_j4nxn")
-default_loadout = Array[PackedScene]([ExtResource("24_28m0y"), null, null, null])
+default_loadout = Array[PackedScene]([ExtResource("24_28m0y"), ExtResource("25_uniwh"), ExtResource("26_iqsei"), ExtResource("27_tffgl")])
 
 [node name="SkillInventory" type="Node" parent="." unique_id=69961387]
 script = ExtResource("19_lgqa7")

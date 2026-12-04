@@ -13,6 +13,9 @@ extends Node
 
 var data: SkillData
 var caster: BaseCharacter
+## Skill AIM_RELEASE: số giây người chơi đã giữ phím trước khi thả. SkillCaster gán ngay trước
+## execute() (skill INSTANT luôn là 0). Skill tụ lực (vd. Hỏa Quyền) đọc trong _execute().
+var charge_time := 0.0
 
 ## p_data: truyền thẳng SkillData (đòn của quái, không nằm trong SkillDB).
 ## Để trống: _ready() nạp từ SkillDB theo skill_id như cũ.
@@ -42,6 +45,27 @@ func get_cast_anim() -> StringName:
 ## SkillCaster đọc ngay sau execute(): hồi chiêu = cooldown của data + giá trị này.
 func get_cooldown_delay() -> float:
 	return 0.0
+
+## Người chơi nhấn lại phím của skill. true: skill đã xử lý (vd. siết Lốc Lửa),
+## SkillCaster bỏ qua lần nhấn này (không nhắm, không báo hồi chiêu).
+func on_recast_pressed() -> bool:
+	return false
+
+## Skill AIM_RELEASE: SkillCaster gọi lúc bắt đầu giữ phím, mỗi frame khi đang giữ (held = số giây
+## đã giữ), và khi thả / hủy (casted = đã thi triển chưa). Lớp con ghi đè để làm hiệu ứng tụ lực.
+func charge_begin() -> void:
+	pass
+
+func charge_update(_held: float) -> void:
+	pass
+
+func charge_end(_casted: bool) -> void:
+	pass
+
+## Skill AIM_RELEASE: true = tự thi triển ngay dù người chơi chưa thả phím (vd. tụ lực đã đầy).
+## SkillCaster hỏi mỗi frame khi đang giữ, sau charge_update().
+func should_auto_release(_held: float) -> bool:
+	return false
 
 func execute(level: int, dir: Vector3, target: Vector3) -> void:
 	if data == null or caster == null:
