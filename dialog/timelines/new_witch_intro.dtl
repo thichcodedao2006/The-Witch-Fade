@@ -1,0 +1,21 @@
+# Đoạn thoại mẫu cho nhân vật chính tạo hình mới (new_witch) — dùng đủ 11 biểu cảm chân dung.
+# Bối cảnh: ngay sau khi thoát khỏi kinh thành (nối tiếp opening_escape), trên đường tới vùng đất Mộc.
+
+new_witch (surprised): Thoát được rồi... Ta còn tưởng đã bỏ mạng dưới hầm ngục ấy.
+entity: Cậu chạy cũng nhanh đấy. Lính gác chưa kịp đuổi theo đâu.
+new_witch (talk_1): Nhưng tại sao ngươi lại cứu ta? Ta chẳng có gì để đền đáp cả.
+entity: Không vì lý do đặc biệt gì cả. Tôi chỉ không muốn thấy một người tốt như cậu phải nằm xuống như vậy.
+new_witch (indifferent): Người tốt à... Ở kinh thành, chẳng ai gọi ta như thế.
+entity: Nếu muốn trả ơn tôi, hãy tìm cách giải cứu vương quốc này khỏi tay nhà vua đó.
+new_witch (talk_2): Dù ngươi không nói thì ta cũng định làm vậy. Ilvaran đã lấy đi quá nhiều thứ rồi.
+new_witch (sad): Cả ngôi làng nơi ta lớn lên... giờ chỉ còn lại tro.
+entity: Vậy thì đừng để những vùng đất khác chịu chung số phận.
+new_witch (angry): Ta sẽ không để hắn chặt thêm một cái cây nào nữa.
+entity: Bình tĩnh đã. Với sức cậu bây giờ, xông thẳng vào kinh thành chỉ là tự sát.
+new_witch (disappointed): ...Ngươi nói đúng. Đến cả một ngọn lửa nhỏ ta còn điều khiển chưa vững.
+entity: Phía nam là vùng đất của nguyên tố Mộc. Nếu tìm được nơi Mộc còn tụ lại, cậu sẽ mạnh lên.
+new_witch (talk_0): Vậy thì đi về phía nam.
+entity: Nhớ kéo mũ trùm lên. Cái áo choàng đó trông còn đáng ngờ hơn cả cậu.
+new_witch (funny): Ngươi chê áo của ta đấy à? Nó vừa cứu ta khỏi ba mũi tên đấy nhé.
+new_witch (happy): Đi thôi. Lần này ta sẽ không chạy trốn nữa.
+new_witch (neutral): ...Mà khoan, phía nam là hướng nào nhỉ?
