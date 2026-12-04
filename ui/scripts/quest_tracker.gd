@@ -3,7 +3,7 @@ extends Control
 class_name TWFQuestTracker
 
 
-const ROW := preload("res://ui/scenes/hud//Tracker_Row.tscn")
+const ROW := preload("res://ui/scenes/hud/tracker_row.tscn")
 ## Chiều cao phần đầu (đinh, loại nhiệm vụ, tên) và lề dưới, theo khung thiết kế.
 const HEAD_H := 150.0
 const FOOT_H := 24.0
