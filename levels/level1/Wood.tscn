@@ -95,9 +95,20 @@ shader_parameter/curve = 1.5
 shader_parameter/blur_radius = 2.0
 shader_parameter/game_resolution = Vector2(480, 270)
 shader_parameter/pixel_snap = false
-shader_parameter/haze_color = Color(0.740041, 0.8712219, 0.95520395, 1)
-shader_parameter/haze_amount = 0.25
-shader_parameter/desaturate = 0.2
+shader_parameter/haze_color = Color(0.62, 0.5, 0.42, 1)
+shader_parameter/haze_amount = 0.28
+shader_parameter/desaturate = 0.3
+shader_parameter/shadow_tint = Color(0.43, 0.49, 0.56, 1)
+shader_parameter/highlight_tint = Color(0.6, 0.53, 0.42, 1)
+shader_parameter/split_strength = 0.45
+shader_parameter/split_balance = 0.45
+shader_parameter/grade_saturation = 0.95
+shader_parameter/grade_contrast = 1.04
+shader_parameter/grade_brightness = 1.03
+shader_parameter/vignette_color = Color(0.05, 0.035, 0.03, 1)
+shader_parameter/vignette_strength = 0.5
+shader_parameter/vignette_radius = 0.85
+shader_parameter/vignette_softness = 1.1
 shader_parameter/debug_mask = false
 
 [sub_resource type="Resource" id="Resource_1o1v2"]
@@ -123,11 +134,11 @@ shader_parameter/flash_amount = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tdyr3"]
 shader = ExtResource("5_tdyr3")
-shader_parameter/sky_top_color = Color(0.28, 0.46, 0.76, 1)
-shader_parameter/sky_horizon_color = Color(0.96, 0.68, 0.48, 1)
-shader_parameter/ground_bottom_color = Color(0.18, 0.16, 0.22, 1)
-shader_parameter/ground_horizon_color = Color(0.48, 0.38, 0.32, 1)
-shader_parameter/sun_color = Color(1, 0.92, 0.75, 1)
+shader_parameter/sky_top_color = Color(0.2, 0.24, 0.38, 1)
+shader_parameter/sky_horizon_color = Color(0.92, 0.56, 0.32, 1)
+shader_parameter/ground_bottom_color = Color(0.12, 0.1, 0.14, 1)
+shader_parameter/ground_horizon_color = Color(0.4, 0.28, 0.22, 1)
+shader_parameter/sun_color = Color(1, 0.76, 0.5, 1)
 shader_parameter/sun_disk_size = 0.04
 shader_parameter/sun_halo_size = 0.45
 shader_parameter/cloud_color_sun = Color(1, 0.94, 0.86, 1)
@@ -147,19 +158,25 @@ sky_material = SubResource("ShaderMaterial_tdyr3")
 background_mode = 2
 sky = SubResource("Sky_v0s4m")
 ambient_light_source = 3
-ambient_light_color = Color(0.42, 0.45, 0.52, 1)
-ambient_light_sky_contribution = 0.53
+ambient_light_color = Color(0.4, 0.37, 0.48, 1)
+ambient_light_sky_contribution = 0.3
 ambient_light_energy = 0.5
 tonemap_mode = 3
+tonemap_exposure = 1.08
 ssao_enabled = true
 glow_enabled = true
+glow_intensity = 0.7
+glow_strength = 1.1
+glow_bloom = 0.06
+glow_blend_mode = 1
+glow_hdr_threshold = 0.85
 fog_light_color = Color(0.935741, 0.85430586, 0.76737565, 1)
 fog_density = 0.002
 fog_sky_affect = 0.0
 adjustment_enabled = true
-adjustment_brightness = 0.94
-adjustment_contrast = 1.16
-adjustment_saturation = 1.18
+adjustment_brightness = 1.0
+adjustment_contrast = 1.14
+adjustment_saturation = 1.02
 
 [sub_resource type="BoxMesh" id="BoxMesh_svnik"]
 size = Vector3(160, 80, 160)
@@ -364,9 +381,9 @@ material_override = SubResource("ShaderMaterial_r77b4")
 collision_layer = 1
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=542862913 groups=["sun"]]
-transform = Transform3D(0.81915206, 0.46984634, -0.3289899, 0, 0.5735764, 0.819152, 0.57357645, -0.6710101, 0.46984625, 0, 11, 0)
-light_color = Color(1, 0.88, 0.7, 1)
-light_energy = 0.288
+transform = Transform3D(0.819, 0.329, -0.469, 0, 0.819, 0.574, 0.573, -0.47, 0.671, 0, 11, 0)
+light_color = Color(1, 0.77, 0.54, 1)
+light_energy = 0.58
 shadow_enabled = true
 shadow_blur = 2.2
 directional_shadow_blend_splits = true
