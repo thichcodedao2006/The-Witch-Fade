@@ -23,5 +23,6 @@ cooldown = Array[float]([10.0, 10.0])
 area_shape = 1
 area_size = Array[Vector2]([Vector2(2.5, 0), Vector2(3, 0)])
 target_range = 7.0
+cast_anim = &"cast_target"
 scene = ExtResource("3_cjrdy")
 metadata/_custom_type_script = "uid://q28ywojhvsxd"

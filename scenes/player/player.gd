@@ -16,6 +16,8 @@ class_name PlayerCharacter
 var _blinking := false
 var _invulnerable_until := 0.0
 var _invulnerable_running := false
+## Mốc hết nhấp nháy (giây thật). Bất tử khi lộn không nhấp nháy, trúng đòn thì có.
+var _blink_until := 0.0
 var controls_enabled := true
 ## Khóa hướng mặt: đi lại không quay mặt (skill vận như Phóng Hỏa bật trong lúc phun).
 var facing_locked := false
@@ -123,9 +125,12 @@ func _on_hit_received(result: DamageResult, _dealt: float) -> void:
 		fsm.change_state(fsm.states.hurt)
 		
 ## Bất tử trong seconds giây. Gọi chồng nhau thì giữ tới mốc muộn nhất.
-## Sprite nhấp nháy (ẩn / hiện) trong lúc bất tử, luôn hiện lại khi hết.
-func start_invulnerable(seconds: float) -> void:
-	_invulnerable_until = maxf(_invulnerable_until, _now() + seconds)
+## blink = true: sprite nhấp nháy (trúng đòn). false: bất tử lặng lẽ (nhào lộn).
+func start_invulnerable(seconds: float, blink := true) -> void:
+	var now := _now()
+	_invulnerable_until = maxf(_invulnerable_until, now + seconds)
+	if blink:
+		_blink_until = maxf(_blink_until, now + seconds)
 	set_invulnerable(true)
 	if _invulnerable_running:
 		return                                  # vòng lặp đang chạy sẽ tự kéo dài tới mốc mới
@@ -134,9 +139,12 @@ func start_invulnerable(seconds: float) -> void:
 	var sprite := $Sprite3D as Node3D
 	var next_blink := 0.0
 	while _now() < _invulnerable_until:
-		if _now() >= next_blink:
-			sprite.visible = not sprite.visible
-			next_blink = _now() + blink_interval
+		if _now() < _blink_until:
+			if _now() >= next_blink:
+				sprite.visible = not sprite.visible
+				next_blink = _now() + blink_interval
+		elif not sprite.visible:
+			sprite.visible = true
 		await get_tree().process_frame
 		if not is_instance_valid(self):
 			return
