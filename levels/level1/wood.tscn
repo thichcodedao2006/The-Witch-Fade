@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://c5dpljs8k6ydc" path="res://scenes/camera/game_camera.tscn" id="1_disul"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_4hgso"]
 [ext_resource type="Shader" uid="uid://dpb5eo32g50ae" path="res://assets/shaders/post/depth_haze.gdshader" id="2_8cxpy"]
-[ext_resource type="Shader" uid="uid://d3jxdmqjmfl5q" path="res://assets/shaders/enemy/hit_flash.gdshader" id="2_ofqvb"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_ejn1j"]
 [ext_resource type="PackedScene" uid="uid://dcyql2djk0qf1" path="res://scenes/npc/moc/companion.tscn" id="4_6252v"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="4_xghvy"]
@@ -90,17 +89,6 @@ near = 1.0
 far = 300.0
 metadata/_custom_type_script = "uid://b8hhnqsugykly"
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_oxso8"]
-load_path = "res://.godot/imported/foxy_hat_sprite_sheet.png-5ecea6bb4194b702f30fedb9553b7744.ctex"
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_xnnfu"]
-resource_local_to_scene = true
-render_priority = 0
-shader = ExtResource("2_ofqvb")
-shader_parameter/sprite_texture = SubResource("CompressedTexture2D_oxso8")
-shader_parameter/flash_color = Color(1, 1, 1, 1)
-shader_parameter/flash_amount = 0.0
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tdyr3"]
 shader = ExtResource("5_tdyr3")
 shader_parameter/sky_top_color = Color(0.28, 0.46, 0.76, 1)
@@ -157,7 +145,7 @@ shader_parameter/wind_direction = Vector2(1, 0.35)
 shader_parameter/box_half_extents = Vector3(80, 40, 80)
 shader_parameter/edge_fade = 12.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_106qw"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ea3fm"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -186,6 +174,46 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_leaf_life"]
 gradient = SubResource("Gradient_leaf_life")
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xnnfu"]
+resource_local_to_scene = true
+lifetime_randomness = 0.25
+emission_shape = 3
+emission_box_extents = Vector3(14, 3.5, 10)
+angle_max = 360.0
+direction = Vector3(0.45, -1, 0.2)
+spread = 35.0
+initial_velocity_min = 0.6
+initial_velocity_max = 1.4
+gravity = Vector3(0.35, -0.85, 0.12)
+damping_min = 0.2
+damping_max = 0.5
+scale_min = 0.75
+scale_max = 1.25
+color_ramp = SubResource("GradientTexture1D_leaf_life")
+anim_offset_max = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_106qw"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("18_lft7l")
+shader_parameter/leaf_atlas = ExtResource("19_ktwwm")
+shader_parameter/zone_palette = 0
+shader_parameter/leaf_size_scale = 1.0
+shader_parameter/alpha_cutoff = 0.35
+shader_parameter/color_tint_a = Color(1, 1, 1, 1)
+shader_parameter/color_tint_b = Color(0.86, 0.98, 0.76, 1)
+shader_parameter/tint_strength = 0.35
+shader_parameter/brightness_variation = 0.14
+shader_parameter/tumble_speed = 2.2
+shader_parameter/sway_amplitude = 0.28
+shader_parameter/sway_frequency = 1.8
+shader_parameter/flutter_bend = 0.16
+shader_parameter/wind_direction = Vector2(1, 0.35)
+shader_parameter/rim_color = Color(1, 0.95, 0.78, 1)
+shader_parameter/rim_strength = 0.25
+shader_parameter/rim_power = 2.5
+shader_parameter/backlight_transmission = 0.2
+
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1w6cd"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
@@ -209,46 +237,6 @@ resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
 shader_parameter/leaf_atlas = ExtResource("19_ktwwm")
-shader_parameter/zone_palette = 0
-shader_parameter/leaf_size_scale = 1.0
-shader_parameter/alpha_cutoff = 0.35
-shader_parameter/color_tint_a = Color(1, 1, 1, 1)
-shader_parameter/color_tint_b = Color(0.86, 0.98, 0.76, 1)
-shader_parameter/tint_strength = 0.35
-shader_parameter/brightness_variation = 0.14
-shader_parameter/tumble_speed = 2.2
-shader_parameter/sway_amplitude = 0.28
-shader_parameter/sway_frequency = 1.8
-shader_parameter/flutter_bend = 0.16
-shader_parameter/wind_direction = Vector2(1, 0.35)
-shader_parameter/rim_color = Color(1, 0.95, 0.78, 1)
-shader_parameter/rim_strength = 0.25
-shader_parameter/rim_power = 2.5
-shader_parameter/backlight_transmission = 0.2
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hd8rt"]
-resource_local_to_scene = true
-lifetime_randomness = 0.25
-emission_shape = 3
-emission_box_extents = Vector3(14, 3.5, 10)
-angle_max = 360.0
-direction = Vector3(0.45, -1, 0.2)
-spread = 35.0
-initial_velocity_min = 0.6
-initial_velocity_max = 1.4
-gravity = Vector3(0.35, -0.85, 0.12)
-damping_min = 0.2
-damping_max = 0.5
-scale_min = 0.75
-scale_max = 1.25
-color_ramp = SubResource("GradientTexture1D_leaf_life")
-anim_offset_max = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_twx14"]
-resource_local_to_scene = true
-render_priority = 0
-shader = ExtResource("18_lft7l")
-shader_parameter/leaf_atlas = ExtResource("19_ktwwm")
 shader_parameter/zone_palette = 1
 shader_parameter/leaf_size_scale = 1.0
 shader_parameter/alpha_cutoff = 0.35
@@ -266,7 +254,7 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_aeq03"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hd8rt"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -336,9 +324,13 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="Player" parent="." unique_id=1928380781 instance=ExtResource("player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 373.65295, 7.3310776, 33.056503)
-
-[node name="Sprite3D" parent="Player" index="0" unique_id=604982565]
-material_override = SubResource("ShaderMaterial_xnnfu")
+hurt_invulnerable_time = null
+blink_interval = null
+diagonal_release_grace = null
+gravity = null
+direction = null
+sprint_multiplier = null
+target_hurt_mask = null
 
 [node name="Companion" parent="." unique_id=667874076 instance=ExtResource("4_6252v")]
 collision_layer = 1
@@ -517,22 +509,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 346, 3, 197)
 
 [node name="FallingLeaves" parent="Leaves" unique_id=224373069 instance=ExtResource("17_84jg4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 240.13065, 14.790894, 48.789673)
+material_override = SubResource("ShaderMaterial_ea3fm")
+speed_scale = 0.8
+process_material = SubResource("ParticleProcessMaterial_xnnfu")
+
+[node name="FallingLeaves3" parent="Leaves" unique_id=1538924119 instance=ExtResource("17_84jg4")]
+transform = Transform3D(4.5, 0, 0, 0, 1.5, 0, 0, 0, 3, 96.16794, 33.184937, 52.37142)
 material_override = SubResource("ShaderMaterial_106qw")
 speed_scale = 0.8
 process_material = SubResource("ParticleProcessMaterial_1w6cd")
 
-[node name="FallingLeaves3" parent="Leaves" unique_id=1538924119 instance=ExtResource("17_84jg4")]
-transform = Transform3D(4.5, 0, 0, 0, 1.5, 0, 0, 0, 3, 96.16794, 33.184937, 52.37142)
-material_override = SubResource("ShaderMaterial_wv81e")
-speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_hd8rt")
-
 [node name="FallingLeaves2" parent="Leaves" unique_id=311733118 instance=ExtResource("17_84jg4")]
 transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 353.9499, 14.791, 98.17208)
-material_override = SubResource("ShaderMaterial_twx14")
+material_override = SubResource("ShaderMaterial_wv81e")
 lifetime = 20.0
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_aeq03")
+process_material = SubResource("ParticleProcessMaterial_hd8rt")
 
 [node name="HUD" parent="." unique_id=238904527 instance=ExtResource("13_f8gpv")]
 

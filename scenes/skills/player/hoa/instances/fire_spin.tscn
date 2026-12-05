@@ -9,6 +9,7 @@
 script = ExtResource("1_cafo6")
 ground = NodePath("Ground")
 pillar_frames = ExtResource("2_qj8oi")
+squeeze_time = 0.25
 cross_frames = ExtResource("2_jvmad")
 
 [node name="Ground" type="AnimatedSprite3D" parent="." unique_id=615568316]

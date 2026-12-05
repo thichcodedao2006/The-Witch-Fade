@@ -23,6 +23,6 @@ cooldown = Array[float]([8.0, 8.0])
 area_shape = 2
 area_size = Array[Vector2]([Vector2(5, 1.2), Vector2(6, 1.2)])
 cast_mode = 1
-cast_anim = &"dash"
+cast_anim = &"charge"
 scene = ExtResource("3_ownt1")
 metadata/_custom_type_script = "uid://bnfc77f8a2ox7"

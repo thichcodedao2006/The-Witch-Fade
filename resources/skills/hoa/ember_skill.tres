@@ -12,10 +12,12 @@ region = Rect2(22.722145, 104.642784, 52.077858, 39.394356)
 
 [sub_resource type="Resource" id="Resource_owi1q"]
 script = ExtResource("4_nop0x")
+anim = &"fire_atk1"
 metadata/_custom_type_script = "uid://b7n4083om0p25"
 
 [sub_resource type="Resource" id="Resource_ha8o0"]
 script = ExtResource("4_nop0x")
+anim = &"fire_atk2"
 metadata/_custom_type_script = "uid://b7n4083om0p25"
 
 [sub_resource type="Resource" id="Resource_8d86f"]
@@ -24,6 +26,7 @@ power = Array[float]([16.0, 18.0])
 projectile_count = 2
 spread_degrees = 14.0
 roots_caster = true
+anim = &"fire_atk3"
 metadata/_custom_type_script = "uid://b7n4083om0p25"
 
 [sub_resource type="Resource" id="Resource_v6e83"]
@@ -34,6 +37,7 @@ explode_at_end = true
 burn_stacks = 3
 windup = 0.35
 roots_caster = true
+anim = &"fire_atk4_heavy"
 visual_scale = 1.5
 metadata/_custom_type_script = "uid://b7n4083om0p25"
 
@@ -51,5 +55,6 @@ icon = SubResource("AtlasTexture_6252v")
 max_level = 1
 power = Array[float]([32.0, 0.0])
 cooldown = Array[float]([0.3, 0.3])
+cast_anim = &"fire_dash_strike"
 scene = ExtResource("2_nop0x")
 metadata/_custom_type_script = "uid://cni46pw5crhdb"

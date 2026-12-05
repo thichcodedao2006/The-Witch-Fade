@@ -1,20 +1,37 @@
 class_name FlamethrowerSkill
 extends SkillInstance
 
-## HOA-01 Phóng Hỏa: giữ phím → nón ngắm; thả phím → phun lửa duration giây.
+## HOA-01 Phóng Hỏa: giữ phím → nón ngắm; thả phím → gồng windup giây → phun lửa duration giây.
 ## Vừa đi vừa phun (chậm theo move_speed_mult). Hướng phun và hướng mặt khóa tới khi xong.
-## Dùng skill khác, đánh thường, lướt, chết hoặc bị khóa điều khiển → lửa tắt.
+## Dùng skill khác, đánh thường, lướt, chết, bị khóa điều khiển, bị đánh (Hurt) hoặc rơi (Fall)
+## → lửa tắt (đang gồng thì hủy đòn và trả hồi chiêu).
 ## Hồi chiêu bắt đầu khi lửa tắt.
+## Animation: channel_start_anim (một lần) → channel_anim khi đứng / channel_walk_anim khi đi.
 
 @export var stream_scene: PackedScene
-## Animation phủ khi phun (nên là anim lặp). Để trống: giữ walk/idle bình thường.
-@export var channel_anim: StringName = &""
+## Gồng trước khi lửa ra (giây). Nên gần độ dài channel_start (4 khung / 14 fps ≈ 0,29 s).
+@export var windup := 0.25
+## Animation mở đầu (chạy một lần). Để trống: vào thẳng channel_anim.
+@export var channel_start_anim: StringName = &"channel_start"
+## Animation lặp khi phun và đứng yên.
+@export var channel_anim: StringName = &"channel_loop"
+## Animation lặp khi phun và đang đi. Để trống hoặc chưa có trong library: dùng channel_anim.
+@export var channel_walk_anim: StringName = &"channel_walk"
+## Tốc độ ngang (m/s) trở lên thì coi là đang đi.
+@export var walk_threshold := 0.3
+## Người dùng vào một trong các state này (tên node trong States, viết thường) thì ngắt chiêu.
+@export var interrupt_states: Array[StringName] = [&"hurt", &"fall", &"dead"]
 
 var _stream: Flamethrower
 var _channeling := false
+var _winding := false
 var _clear_anim := true
 var _level := 1
 var _sc: SkillCaster
+var _anim_token := 0          # tăng mỗi lần phun / ngắt: lệnh chờ cũ tự bỏ qua
+var _loop_phase := false      # đã qua channel_start, đang chạy loop / walk
+var _loop_anim := &""         # anim lặp đang phát
+var _channel_end := 0.0       # thời điểm (giây) lửa tắt theo lịch
 
 func _ready() -> void:
 	super._ready()
@@ -42,12 +59,12 @@ func get_cast_anim() -> StringName:
 	return &""                 # tự chạy animation phủ trong _execute (nếu có)
 
 func get_cooldown_delay() -> float:
-	# Không cho dùng lại trong lúc phun; khi lửa tắt sẽ đặt lại hồi chiêu thật.
+	# Không cho dùng lại trong lúc gồng + phun; khi lửa tắt sẽ đặt lại hồi chiêu thật.
 	var d := data as FlamethrowerSkillData
-	return d.duration if d else 0.0
+	return (windup + d.duration) if d else 0.0
 
 func is_channeling() -> bool:
-	return _channeling
+	return _channeling or _winding
 
 # ---------- Thi triển ----------
 
@@ -58,21 +75,45 @@ func _execute(level: int, dir: Vector3, _target: Vector3) -> void:
 		return
 	stop_channel()
 	_level = level
-	# SkillCaster đã quay mặt theo dir trước khi gọi execute().
-	_stream = spawn_entity(stream_scene, caster.global_position, level, dir,
-		_configure_stream.bind(d, level)) as Flamethrower
-	if _stream == null:
-		return
-	_channeling = true
+	_anim_token += 1
+	var token := _anim_token
 	_clear_anim = true
-	_stream.finished.connect(_on_stream_ended)
-	_stream.tree_exiting.connect(_on_stream_ended)
+	_loop_phase = false
+	_loop_anim = &""
+	# SkillCaster đã quay mặt theo dir trước khi gọi execute().
 	_set_facing_locked(true)
 	if caster.stats and d.move_speed_mult < 1.0:
 		caster.stats.add_modifier(Constants.Stat.MOVE_SPEED, Constants.ModifierOp.MULTIPLY,
-			d.move_speed_mult, _slow_source(), d.duration + 0.5)
-	if channel_anim != &"":
-		caster.play_overlay_animation(String(channel_anim), d.duration)
+			d.move_speed_mult, _slow_source(), windup + d.duration + 0.5)
+	var start_len := _anim_len(channel_start_anim)
+	if start_len > 0.0:
+		caster.play_overlay_animation(String(channel_start_anim), maxf(start_len, windup))
+
+	if windup > 0.0:
+		_winding = true
+		await get_tree().create_timer(windup, false).timeout
+		_winding = false
+		if token != _anim_token or not is_instance_valid(caster):
+			return                                  # bị ngắt trong lúc gồng (_cancel_windup đã dọn)
+
+	_stream = spawn_entity(stream_scene, caster.global_position, level, dir,
+		_configure_stream.bind(d, level)) as Flamethrower
+	if _stream == null:
+		_end_effects()
+		return
+	_channeling = true
+	_channel_end = _now() + d.duration
+	_stream.finished.connect(_on_stream_ended)
+	_stream.tree_exiting.connect(_on_stream_ended)
+
+	# channel_start còn dư sau windup thì chạy nốt rồi mới vào loop.
+	var rest := start_len - windup
+	if rest > 0.0:
+		await get_tree().create_timer(rest, false).timeout
+		if token != _anim_token or not _channeling or not is_instance_valid(caster):
+			return
+	_loop_phase = true
+	_update_loop_anim()
 
 func _configure_stream(e: SkillEntity, d: FlamethrowerSkillData, level: int) -> void:
 	var f := e as Flamethrower
@@ -87,18 +128,62 @@ func _configure_stream(e: SkillEntity, d: FlamethrowerSkillData, level: int) -> 
 	f.cast_point = data.cast_point
 
 func _physics_process(_delta: float) -> void:
-	if _channeling and _sc and not _sc.input_enabled:    # hội thoại / cutscene
+	if not (_channeling or _winding):
+		return
+	if _sc and not _sc.input_enabled:           # hội thoại / cutscene
 		stop_channel()
+		return
+	if _caster_interrupted():                   # bị đánh (Hurt), rơi (Fall), chết
+		stop_channel()
+		return
+	if _channeling and _loop_phase:
+		_update_loop_anim()
+
+## Người dùng đang ở state ngắt chiêu (interrupt_states) không.
+func _caster_interrupted() -> bool:
+	if not is_instance_valid(caster):
+		return true
+	var fsm: FSM = caster.get(&"fsm") as FSM
+	if fsm == null or fsm.current_state == null:
+		return false
+	return interrupt_states.has(StringName(String(fsm.current_state.name).to_lower()))
+
+## Đứng → channel_anim, đi → channel_walk_anim. Chỉ gọi lại khi đổi để không chạy lại từ đầu.
+func _update_loop_anim() -> void:
+	if not is_instance_valid(caster):
+		return
+	var want := channel_anim
+	var v: Vector3 = caster.velocity
+	if Vector2(v.x, v.z).length() >= walk_threshold and _anim_len(channel_walk_anim) > 0.0:
+		want = channel_walk_anim
+	if want == &"" or want == _loop_anim:
+		return
+	_loop_anim = want
+	var remain := _channel_end - _now()
+	if remain > 0.0:
+		caster.play_overlay_animation(String(want), remain)
 
 # ---------- Ngắt / kết thúc ----------
 
 func stop_channel(clear_anim := true) -> void:
+	if _winding:
+		_cancel_windup(clear_anim)
+		return
 	if _channeling and is_instance_valid(_stream):
 		_clear_anim = clear_anim
 		_stream.stop()                          # phát finished → _on_stream_ended
 
+## Bị ngắt khi chưa ra lửa: mất đòn, trả hồi chiêu (giống nhịp gồng của Tàn Lửa).
+func _cancel_windup(clear_anim: bool) -> void:
+	_winding = false
+	_anim_token += 1
+	_clear_anim = clear_anim
+	_end_effects()
+	if is_instance_valid(_sc):
+		_sc.clear_cooldown(data.id)
+
 func _on_any_skill_cast(d: SkillData, _lv: int) -> void:
-	if _channeling and d and d.id != data.id:
+	if (_channeling or _winding) and d and d.id != data.id:
 		stop_channel(false)    # không xóa anim phủ: skill mới vừa đặt anim của nó
 
 func _on_dash_started(_dir: Vector3) -> void:
@@ -108,15 +193,27 @@ func _on_stream_ended() -> void:
 	if not _channeling:
 		return
 	_channeling = false
+	_anim_token += 1                            # hủy lệnh nối loop còn chờ
 	_stream = null
+	_end_effects()
+	if is_instance_valid(_sc):
+		_sc.start_cooldown(data.id, data.get_cooldown(_level))
+
+## Gỡ khóa mặt, gỡ làm chậm, gỡ anim phủ.
+func _end_effects() -> void:
+	_loop_phase = false
+	_loop_anim = &""
 	_set_facing_locked(false)
 	if is_instance_valid(caster):
 		if caster.stats:
 			caster.stats.remove_by_source(_slow_source())
-		if _clear_anim and channel_anim != &"":
+		if _clear_anim:
 			caster.clear_overlay_animation()
-	if is_instance_valid(_sc):
-		_sc.start_cooldown(data.id, data.get_cooldown(_level))
+
+func _anim_len(anim: StringName) -> float:
+	if anim == &"" or not is_instance_valid(caster):
+		return 0.0
+	return caster.get_animation_length(String(anim))
 
 func _set_facing_locked(on: bool) -> void:
 	if is_instance_valid(caster) and &"facing_locked" in caster:
@@ -124,6 +221,9 @@ func _set_facing_locked(on: bool) -> void:
 
 func _slow_source() -> StringName:
 	return StringName("%s_slow" % skill_id)
+
+static func _now() -> float:
+	return Time.get_ticks_msec() / 1000.0
 
 static func _burn_list(status: StatusData, stacks: int) -> Array[StatusData]:
 	var out: Array[StatusData] = []

@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://jlopfmqtv2mg" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_XPRing_Fill.png" id="4_x"]
 [ext_resource type="Texture2D" uid="uid://b2tikhd7qj7f3" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Portrait_Mask.png" id="5_x"]
 [ext_resource type="Texture2D" uid="uid://cle37niovobyf" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Portrait_BG.png" id="6_x"]
-[ext_resource type="Texture2D" uid="uid://b4x1rhyh1bgyd" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Portrait_Witch.png" id="7_x"]
+[ext_resource type="Texture2D" uid="uid://dbscl8vvjjmn3" path="res://assets/characters/new_witch/dialog_portraits/new_witch_neutral.png" id="7_iownc"]
 [ext_resource type="Texture2D" uid="uid://27llx6l7np0p" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Ring_Over.png" id="8_x"]
 [ext_resource type="Texture2D" uid="uid://48ni854t2iis" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Level_Shield.png" id="9_x"]
 [ext_resource type="Script" uid="uid://dmuk0n1453hw4" path="res://ui/scripts/twf_bar.gd" id="10_x"]
@@ -84,7 +84,7 @@ layout_mode = 0
 offset_right = 128.0
 offset_bottom = 128.0
 mouse_filter = 2
-texture = ExtResource("7_x")
+texture = ExtResource("7_iownc")
 expand_mode = 1
 
 [node name="RingOver" type="TextureRect" parent="." unique_id=84807158]
