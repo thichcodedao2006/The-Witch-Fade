@@ -1,4 +1,4 @@
-# Lão Ngư Dân — giao Side Quest câu cá (sq_moc_fishing) và tặng Cần Câu Tre.
+# Lão Ngư Dân — giao Side Quest câu cá (sq_moc_02) và tặng Cần Câu Tre.
 
 fisherman: Chà, lâu lắm mới thấy khách trẻ ghé qua bờ hồ này!
 fisherman: Dạo này lũ ong rừng làm náo loạn khắp lối, nhưng dưới mặt nước các hồ trong rừng Mộc vẫn còn nhiều đàn cá bơi lội lắm.
@@ -10,6 +10,6 @@ fisherman: Nếu cậu rảnh tay, cầm lấy nó rồi câu giúp ta 2 con Cá
 	fisherman (happy): Tuyệt quá! Cậu cứ đứng gần các cọc đèn ven hồ rồi bấm E để thả câu.
 	fisherman: Khi phao giật mạnh và hiện dấu chấm than, bấm E hoặc Space thật nhanh rồi canh kim vào vùng sáng để kéo lên nhé!
 	[signal arg="item:give:can_cau:1"]
-	[signal arg="quest:start:sq_moc_fishing"]
+	[signal arg="quest:start:sq_moc_02"]
 - Để cháu quay lại sau nhé.
 	fisherman: Không vội đâu, ta vẫn ngồi hóng gió quanh bờ thác này thôi. Lúc nào thích câu cứ quay lại tìm ta!

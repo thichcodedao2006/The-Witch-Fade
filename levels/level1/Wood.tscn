@@ -748,6 +748,7 @@ collision_mask = 2
 monitorable = false
 script = ExtResource("21_84jg4")
 flag = "moc.village.siege_seen"
+require_flags = Array[String](["quest.sq_moc_01.done"])
 metadata/_custom_type_script = "uid://bo2po3pv1nn58"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MQ_MOC_01/VillageCutScene/QuestZone" unique_id=28149796]

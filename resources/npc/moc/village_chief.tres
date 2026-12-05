@@ -6,14 +6,15 @@
 [sub_resource type="Resource" id="Resource_moc02_report"]
 script = ExtResource("1_lw8m5")
 timeline = "trade_chief_moc02_report"
-require_flags = Array[String](["quest.mq_moc_02.active", "moc.miniboss.defeated"])
+require_flags = Array[String](["quest.mq_moc_05.active"])
+forbid_flags = Array[String](["quest.mq_moc_05.done"])
 priority = 40
 metadata/_custom_type_script = "uid://cjapja56xd75c"
 
 [sub_resource type="Resource" id="Resource_moc02_progress"]
 script = ExtResource("1_lw8m5")
 timeline = "trade_chief_moc02_progress"
-require_flags = Array[String](["quest.mq_moc_02.active"])
+require_flags = Array[String](["quest.mq_moc_04.active"])
 forbid_flags = Array[String](["moc.miniboss.defeated"])
 priority = 35
 metadata/_custom_type_script = "uid://cjapja56xd75c"
@@ -22,14 +23,14 @@ metadata/_custom_type_script = "uid://cjapja56xd75c"
 script = ExtResource("1_lw8m5")
 timeline = "trade_chief_moc02_offer"
 require_flags = Array[String](["quest.mq_moc_01.done"])
-forbid_flags = Array[String](["quest.mq_moc_02.active", "quest.mq_moc_02.done"])
+forbid_flags = Array[String](["quest.mq_moc_04.active", "quest.mq_moc_04.done"])
 priority = 30
 metadata/_custom_type_script = "uid://cjapja56xd75c"
 
 [sub_resource type="Resource" id="Resource_moc03_idle"]
 script = ExtResource("1_lw8m5")
 timeline = "trade_chief_moc03_idle"
-require_flags = Array[String](["quest.mq_moc_03.active"])
+require_flags = Array[String](["quest.mq_moc_06.active"])
 priority = 25
 metadata/_custom_type_script = "uid://cjapja56xd75c"
 

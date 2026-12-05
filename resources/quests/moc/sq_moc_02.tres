@@ -27,9 +27,9 @@ description = "Câu 1 con Cá Mộc Linh (Cực hiếm)"
 
 [resource]
 script = ExtResource("3_quest")
-id = &"sq_moc_fishing"
-title = "Bữa Tiệc Cá Bên Hồ"
-summary = "Lão Ngư Dân bên bờ Thác Nước tặng cậu chiếc Cần Câu Tre và nhờ cậu câu giúp vài loài cá quý ở các hồ quanh rừng Mộc."
+id = &"sq_moc_02"
+title = "Câu cá cùng ngư dân"
+summary = "Lão Ngư Dân bên bờ hồ tặng cậu chiếc Cần Câu Tre và nhờ cậu câu giúp vài loài cá quý ở các hồ quanh rừng Mộc."
 type = 1
 objectives = Array[ExtResource("1_obj")]([SubResource("Collect_ro_suoi"), SubResource("Collect_loc_bac"), SubResource("Collect_moc_linh")])
 sequential = false

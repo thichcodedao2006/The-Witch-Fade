@@ -1,7 +1,7 @@
-# Chủ thành Mộc Thành — mở đầu cuộc gặp và cho Người hầu lui ra (MQ-MOC-03 mục tiêu 3).
+# Chủ thành Mộc Thành — mở đầu cuộc gặp và cho Người hầu lui ra (MQ-MOC-06 mục tiêu 3).
 
 city_lord: Ta nghe nói ngươi là người được Trưởng làng Giao Thương giới thiệu. Ngươi đến đây có chuyện gì?
 city_lord: Các ngươi lui ra ngoài hết đi. Ta có chuyện cần nói riêng với vị khách này.
 castle_servant: Vâng, thưa Chủ thành.
-[signal arg="quest:objective:mq_moc_03:2"]
+[signal arg="quest:objective:mq_moc_06:2"]
 [signal arg="flag:moc.lord.dismiss_servant"]
