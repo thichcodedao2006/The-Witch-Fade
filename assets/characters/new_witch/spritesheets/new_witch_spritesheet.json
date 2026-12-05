@@ -631,6 +631,166 @@
     "left",
     "down_left"
    ]
+  },
+  "punch_charge_start": {
+   "frames": 4,
+   "fps": 14,
+   "loop": false,
+   "size": 160,
+   "impact_frame": -1,
+   "file": "new_witch_punch_charge_start.png",
+   "hframes": 4,
+   "vframes": 8,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "punch_charge": {
+   "frames": 6,
+   "fps": 14,
+   "loop": true,
+   "size": 160,
+   "impact_frame": -1,
+   "file": "new_witch_punch_charge.png",
+   "hframes": 6,
+   "vframes": 8,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "ult_hoa_ritual_start": {
+   "frames": 4,
+   "fps": 14,
+   "loop": false,
+   "size": 160,
+   "impact_frame": -1,
+   "file": "new_witch_ult_hoa_ritual_start.png",
+   "hframes": 4,
+   "vframes": 8,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "ult_hoa_ritual": {
+   "frames": 6,
+   "fps": 14,
+   "loop": true,
+   "size": 160,
+   "impact_frame": -1,
+   "file": "new_witch_ult_hoa_ritual.png",
+   "hframes": 6,
+   "vframes": 8,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "ult_hoa_raise": {
+   "frames": 5,
+   "fps": 14,
+   "loop": false,
+   "size": 160,
+   "impact_frame": -1,
+   "file": "new_witch_ult_hoa_raise.png",
+   "hframes": 5,
+   "vframes": 8,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "ult_hoa_hold": {
+   "frames": 6,
+   "fps": 14,
+   "loop": true,
+   "size": 160,
+   "impact_frame": -1,
+   "file": "new_witch_ult_hoa_hold.png",
+   "hframes": 6,
+   "vframes": 8,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "ult_hoa_hold_walk": {
+   "frames": 12,
+   "fps": 10,
+   "loop": true,
+   "size": 160,
+   "impact_frame": -1,
+   "file": "new_witch_ult_hoa_hold_walk.png",
+   "hframes": 12,
+   "vframes": 8,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "ult_hoa_throw": {
+   "frames": 8,
+   "fps": 14,
+   "loop": false,
+   "size": 160,
+   "impact_frame": 3,
+   "file": "new_witch_ult_hoa_throw.png",
+   "hframes": 8,
+   "vframes": 8,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
   }
  }
 }

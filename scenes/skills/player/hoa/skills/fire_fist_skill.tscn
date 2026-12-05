@@ -6,5 +6,6 @@
 [node name="FireFistSkill" type="Node" unique_id=61005995]
 script = ExtResource("1_xfmk8")
 frames = ExtResource("2_ep63g")
+fist_half = 0.3
 hitstop_time = 0.13
 skill_id = &"HOA-09"

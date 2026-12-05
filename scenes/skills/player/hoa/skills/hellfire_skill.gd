@@ -3,22 +3,40 @@ extends SkillInstance
 
 ## HOA-07 Hỏa Ngục Bùng Nổ (tối thượng). Bốn pha:
 ##  1. Nghi thức: giữ thế giới (quái, đạn dừng logic, vẫn chạy animation), tối màn hình, camera lùi.
-##     Vòng nghi thức (circle) vẽ từ ngoài vào, aura lửa ôm người, đốm lửa (ember) bật lên rồi xoáy
-##     về trên đầu thành cầu lửa (orb_grow → orb_loop), lóe sáng. Người chơi bất tử, đứng yên.
-##  2. Cầm cầu: thế giới chạy lại. Đi chậm, không lướt, không dùng skill / đòn nền, không hủy được.
-##     Chuột trái ném vào điểm ngắm (kẹp trong target_range). Hết hold_time thì tự ném.
-##     Bị đánh trúng: cầu vỡ, nổ yếu ngay dưới chân, người chơi mất máu và kiệt sức lâu hơn.
-##  3. Ném: cầu lao thẳng từ trên đầu xuống, nhanh dần. Chạm đất: chớp trắng, dừng hình, rung,
-##     nổ (impact) + Cháy rồi Bùng nổ, hố nứt cháy (HellfireZone crack_*) và các vũng lửa bắn ra.
-##  4. Kiệt sức: không dùng skill / đòn nền một lúc. Hồi chiêu tính lại từ lúc ném (hoặc lúc vỡ).
+##     Người chơi vào thế tấn, đan chéo tay trước ngực (ritual_start → ritual). Vòng lửa vẽ dưới chân,
+##     đốm lửa bật lên rồi xoáy về trên đầu thành cầu lửa; lúc tụ cầu người chơi đứng dậy, giơ tay
+##     phải đỡ cầu (raise → hold). Người chơi bất tử, đứng yên.
+##  2. Cầm cầu: thế giới chạy lại. Đi chậm (hold_walk), không lướt, không dùng skill / đòn nền.
+##     Chuột trái hoặc nhấn lại phím chiêu để ném vào điểm ngắm (kẹp trong target_range).
+##     Hết hold_time thì tự ném. Bị đánh trúng (kể cả lúc đang lấy đà ném): cầu vỡ, nổ yếu ngay dưới
+##     chân, người chơi mất máu và kiệt sức lâu hơn.
+##  3. Ném: anim throw (cong tay ra sau rồi quăng), cầu rời tay ở throw_release_time, lao thẳng xuống,
+##     nhanh dần. Chạm đất: chớp trắng, dừng hình, rung, nổ + Cháy rồi Bùng nổ, hố nứt, vũng lửa.
+##  4. Kiệt sức: không dùng skill / đòn nền một lúc. Đứng yên thì chạy anim exhausted, đi thì đi
+##     bình thường. Hồi chiêu tính lại từ lúc cầu rời tay (hoặc lúc vỡ).
 
 const HOLD_SRC := &"hoa07:hold"
 const EXHAUSTED_SRC := &"hoa07:exhausted"
+const LOOP_SECONDS := 3600.0                    # anim lặp phủ: đặt dài, skill tự tắt
 
-enum Phase { IDLE, RITUAL, HOLD, FALL }
+enum Phase { IDLE, RITUAL, HOLD, THROW, FALL }
+enum AnimMode { NONE, RITUAL, HOLD, EXHAUSTED }
 
 ## hellfire_zone.tscn (dùng cho cả hố nứt lẫn vũng lửa)
 @export var zone_scene: PackedScene
+
+@export_group("Anim nhân vật")
+@export var ritual_start_anim: StringName = &"ult_hoa_ritual_start"
+@export var ritual_anim: StringName = &"ult_hoa_ritual"
+@export var raise_anim: StringName = &"ult_hoa_raise"
+@export var hold_anim: StringName = &"ult_hoa_hold"
+@export var hold_walk_anim: StringName = &"ult_hoa_hold_walk"
+@export var throw_anim: StringName = &"ult_hoa_throw"
+@export var exhausted_anim: StringName = &"exhausted"
+## Tốc độ (m/s) trên mức này thì coi là đang đi (hold_walk / bỏ exhausted).
+@export var walk_threshold := 0.3
+## Cầu rời tay sau khi bấm ném bao lâu (giây). Khung buông của throw: 3 / 14 fps.
+@export var throw_release_time := 0.2143
 
 @export_group("VFX")
 ## HOA-07_frames.tres
@@ -26,10 +44,12 @@ enum Phase { IDLE, RITUAL, HOLD, FALL }
 @export var pixel_size := 0.03125
 ## particle_0.png của HOA-07 (tia lửa bắn ra từ cầu)
 @export var spark_texture: Texture2D
-## Tâm cầu lửa trên đầu người chơi (m, tính từ chân).
-@export var orb_height := 4.3
+## Tâm cầu lửa trên đầu người chơi (m, tính từ chân). 4.9: đáy cầu vừa chạm bàn tay đang giơ.
+@export var orb_height := 4.9
 ## Hình orb_loop có bán kính 56 px = 1,75 m. Đổi để phóng to / thu nhỏ cầu.
 @export var orb_scale := 1.0
+## Đống lửa ôm chân người chơi lúc nghi thức / cầm cầu. Tắt: vòng lửa xoáy đã đủ.
+@export var show_aura := false
 ## aura 64×80, chân (32, 70) → dịch hình lên 30 px.
 @export var aura_offset := Vector2(0, 30)
 ## impact 224×224, mặt đất (112, 184) → dịch hình lên 72 px.
@@ -39,6 +59,11 @@ enum Phase { IDLE, RITUAL, HOLD, FALL }
 @export var impact_scale := 1.15
 @export var exhausted_height := 3.0
 @export var ember_count := 16
+## Đặt vòng, cầu, đốm lửa theo chỗ chân nhân vật HIỆN trên màn hình thay vì gốc node player
+## (Sprite3D của player được đẩy lên trước nên hai điểm này lệch nhau).
+@export var follow_sprite_feet := true
+## Hàng pixel của bàn chân trong ô sprite người chơi (ô 160, chân ở hàng 136).
+@export var sprite_feet_row := 136.0
 
 @export_group("Đèn")
 @export var light_color := Color(1.0, 0.55, 0.2)
@@ -63,10 +88,24 @@ var _circle: AnimatedSprite3D
 var _aura: AnimatedSprite3D
 var _indicator: SkillAimIndicator
 var _broken := false
+var _recast := false            # nhấn lại phím chiêu khi đang cầm cầu = ném
+var _feet := Vector3.ZERO       # từ gốc player tới chỗ chân hiện trên màn hình (trên mặt đất)
 
-## Đang dùng chiêu thì nhấn lại phím chiêu cuối không làm gì.
+# Anim nhân vật: một anim chạy một lần (_once_until), sau đó anim lặp theo _anim_mode.
+var _anim_mode := AnimMode.NONE
+var _once_until := 0.0
+var _cur_loop: StringName = &""
+var _exhaust_until := 0.0
+
+## Đang dùng chiêu thì nhấn lại phím chiêu cuối: lúc cầm cầu là ném, lúc khác không làm gì.
 func on_recast_pressed() -> bool:
+	if _phase == Phase.HOLD:
+		_recast = true
 	return _phase != Phase.IDLE
+
+## Anim do skill tự chạy theo pha (không vào state Cast, vì anim phủ chỉ hiện ở idle / walk).
+func get_cast_anim() -> StringName:
+	return &""
 
 func _execute(level: int, _dir: Vector3, _target: Vector3) -> void:
 	var d := data as HellfireSkillData
@@ -77,6 +116,8 @@ func _execute(level: int, _dir: Vector3, _target: Vector3) -> void:
 		return
 	_level = level
 	_broken = false
+	_recast = false
+	_feet = _visual_feet_offset()
 	await _ritual(d)
 	if _phase != Phase.RITUAL:
 		return                                   # bị hủy (chết) trong nghi thức
@@ -91,9 +132,12 @@ func _ritual(d: HellfireSkillData) -> void:
 	CutsceneDirector.hold_world(self)
 	ScreenFX.dim_world(d.dim_amount, 0.2)
 	_zoom(d.zoom_factor, 0.35)
+	_anim_mode = AnimMode.RITUAL
+	_play_once(ritual_start_anim)                # vào thế tấn → ritual lặp
 
 	_circle = _spawn_circle()
-	_aura = _attach(&"aura", aura_offset, -1.0)
+	if show_aura:
+		_aura = _attach(&"aura", aura_offset, -1.0)
 	if not await _wait(d.ritual_draw):
 		return
 
@@ -101,6 +145,8 @@ func _ritual(d: HellfireSkillData) -> void:
 	if not await _wait(d.ritual_spark):
 		return
 
+	_anim_mode = AnimMode.HOLD
+	_play_once(raise_anim)                       # đứng dậy, giơ tay đỡ cầu → hold lặp
 	_orb = _spawn_orb(d)
 	_gather(embers, d.ritual_gather)
 	if not await _wait(d.ritual_gather):
@@ -124,6 +170,7 @@ func _ritual(d: HellfireSkillData) -> void:
 
 func _hold(d: HellfireSkillData) -> void:
 	_phase = Phase.HOLD
+	_recast = false
 	var player := caster as PlayerCharacter
 	if player:
 		player.block_skills(HOLD_SRC)
@@ -148,12 +195,12 @@ func _hold(d: HellfireSkillData) -> void:
 		var aim := _aim()
 		_update_indicator(aim)
 		caster.change_direction(BaseCharacter.direction_to(caster.global_position, aim.target))
-		if Input.is_action_just_pressed(&"attack") or t >= d.hold_time:
+		if Input.is_action_just_pressed(&"attack") or _recast or t >= d.hold_time:
 			_throw(d, aim.target)
 			return
 
 func _on_hit(_result: DamageResult, _dealt: float) -> void:
-	if _phase == Phase.HOLD:
+	if _phase == Phase.HOLD or _phase == Phase.THROW:
 		_break(data as HellfireSkillData)
 
 func _end_hold() -> void:
@@ -173,7 +220,16 @@ func _end_hold() -> void:
 
 # =================== 3. Ném / vỡ ===================
 
+## Lấy đà (anim throw), cầu rời tay ở throw_release_time rồi mới rơi.
 func _throw(d: HellfireSkillData, target: Vector3) -> void:
+	_phase = Phase.THROW
+	_anim_mode = AnimMode.NONE
+	var throw_len := _play_once(throw_anim)
+	caster.lock_movement(maxf(throw_len, throw_release_time))
+	if not await _wait(throw_release_time):
+		return
+	if _phase != Phase.THROW:
+		return                                   # bị đánh lúc lấy đà: cầu đã vỡ
 	_phase = Phase.FALL
 	_end_hold()
 	_after_release(d, d.get_exhausted_time(_level))
@@ -203,9 +259,10 @@ func _fall(d: HellfireSkillData, target: Vector3) -> void:
 func _break(d: HellfireSkillData) -> void:
 	_phase = Phase.FALL
 	_broken = true
+	_once_until = 0.0                            # bỏ anim ném đang chạy (Hurt sẽ đè lên)
 	_end_hold()
 	_after_release(d, d.break_exhausted)
-	var pos := caster.global_position
+	var pos := caster.global_position + _feet         # cầu vỡ ngay trên đầu nhân vật đang hiện
 	if caster.health:
 		caster.health.take_damage(caster.health.max_health * d.break_self_damage, caster)
 	_explode(d, pos, true)
@@ -216,6 +273,10 @@ func _after_release(d: HellfireSkillData, exhausted: float) -> void:
 	if player and exhausted > 0.0:
 		player.block_skills(EXHAUSTED_SRC, exhausted)
 		_show_exhausted(exhausted)
+		_anim_mode = AnimMode.EXHAUSTED          # chạy sau khi anim ném xong
+		_exhaust_until = _now() + exhausted
+	else:
+		_anim_mode = AnimMode.NONE
 	var sc := get_parent() as SkillCaster
 	if sc:
 		sc.start_cooldown(data.id, data.get_cooldown(_level))
@@ -260,6 +321,76 @@ func _explode(d: HellfireSkillData, center: Vector3, broken: bool) -> void:
 		for hurt in targets:
 			if is_instance_valid(hurt) and hurt.health and not hurt.health.is_dead:
 				BurnBurst.detonate(hurt, caster, data.id)
+
+# =================== Anim nhân vật ===================
+
+func _physics_process(_delta: float) -> void:
+	if _anim_mode == AnimMode.NONE or not is_instance_valid(caster):
+		return
+	if _anim_mode == AnimMode.EXHAUSTED and _now() >= _exhaust_until:
+		_anim_mode = AnimMode.NONE
+		_set_loop(&"")
+		return
+	if _now() < _once_until:
+		return                                   # anim một lần (vào thế / giơ tay / ném) đang chạy
+	match _anim_mode:
+		AnimMode.RITUAL:
+			_set_loop(ritual_anim)
+		AnimMode.HOLD:
+			_set_loop(hold_walk_anim if _is_walking() and _has_anim(hold_walk_anim) else hold_anim)
+		AnimMode.EXHAUSTED:
+			_set_loop(&"" if _is_walking() else exhausted_anim)
+
+## Chạy anim một lần; trả độ dài (giây). Xong thì _physics_process đặt anim lặp của _anim_mode.
+func _play_once(anim: StringName) -> float:
+	var t_len := _anim_len(anim)
+	if t_len <= 0.0:
+		return 0.0
+	caster.play_overlay_animation(String(anim), t_len)
+	_once_until = _now() + t_len
+	_cur_loop = &""
+	return t_len
+
+## Đặt anim lặp. Chỉ gọi lại khi đổi anim hoặc anim phủ bị state khác (Hurt…) xóa mất,
+## vì gọi lại cùng tên sẽ chạy lại từ khung 0. &"" = trả về anim thường của state.
+func _set_loop(anim: StringName) -> void:
+	if anim == &"":
+		if _cur_loop != &"":
+			caster.clear_overlay_animation()
+			_cur_loop = &""
+		return
+	if anim == _cur_loop and caster.is_overlay_active():
+		return
+	if not _overlay_allowed():
+		_cur_loop = &""                          # đang Hurt / Dash…: chờ quay lại idle / walk
+		return
+	caster.play_overlay_animation(String(anim), LOOP_SECONDS)
+	_cur_loop = anim
+
+func _stop_anims() -> void:
+	_anim_mode = AnimMode.NONE
+	_once_until = 0.0
+	if is_instance_valid(caster) and (_cur_loop != &"" or caster.is_overlay_active()):
+		caster.clear_overlay_animation()
+	_cur_loop = &""
+
+func _overlay_allowed() -> bool:
+	return caster.has_method(&"_can_show_overlay") and caster._can_show_overlay()
+
+func _is_walking() -> bool:
+	var v: Vector3 = caster.velocity
+	return Vector2(v.x, v.z).length() >= walk_threshold
+
+func _has_anim(anim: StringName) -> bool:
+	return _anim_len(anim) > 0.0
+
+func _anim_len(anim: StringName) -> float:
+	if anim == &"" or not is_instance_valid(caster):
+		return 0.0
+	return caster.get_animation_length(String(anim))
+
+func _now() -> float:
+	return Time.get_ticks_msec() / 1000.0
 
 # =================== Vùng lửa ===================
 
@@ -317,7 +448,7 @@ func _spawn_circle() -> AnimatedSprite3D:
 	s.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
 	s.render_priority = -1
 	caster.add_child(s)
-	s.position = Vector3.UP * 0.03
+	s.position = _feet + Vector3.UP * 0.03
 	s.play(&"circle")
 	var to_loop := func() -> void:
 		if is_instance_valid(s) and s.animation == &"circle":
@@ -346,6 +477,7 @@ func _attach(anim: StringName, offset: Vector2, sorting := 0.0) -> AnimatedSprit
 	var s := Vfx.make_sprite(frames, anim, pixel_size, offset, true)
 	s.sorting_offset = sorting
 	caster.add_child(s)
+	s.position = _feet
 	s.play(anim)
 	return s
 
@@ -354,7 +486,7 @@ func _spawn_embers() -> Array[AnimatedSprite3D]:
 	var out: Array[AnimatedSprite3D] = []
 	if frames == null or not frames.has_animation(&"ember"):
 		return out
-	var c := caster.global_position
+	var c := caster.global_position + _feet
 	for i in ember_count:
 		var a := TAU * i / ember_count + randf_range(-0.15, 0.15)
 		var r := randf_range(1.2, 3.6)
@@ -367,7 +499,7 @@ func _spawn_embers() -> Array[AnimatedSprite3D]:
 
 ## Đốm lửa bay xoáy về cầu lửa trên đầu rồi biến mất.
 func _gather(embers: Array[AnimatedSprite3D], time: float) -> void:
-	var center := caster.global_position
+	var center := caster.global_position + _feet
 	for e in embers:
 		var start := e.global_position
 		var a0 := atan2(start.z - center.z, start.x - center.x)
@@ -390,7 +522,7 @@ func _spawn_orb(d: HellfireSkillData) -> AnimatedSprite3D:
 		return null
 	var s := Vfx.make_sprite(frames, &"orb_grow", pixel_size, Vector2.ZERO, true)
 	caster.add_child(s)
-	s.position = Vector3.UP * orb_height
+	s.position = _feet + Vector3.UP * orb_height
 	s.scale = Vector3.ONE * orb_scale
 	s.speed_scale = Vfx.anim_length(frames, &"orb_grow") / maxf(d.ritual_gather, 0.05)
 	s.play(&"orb_grow")
@@ -453,12 +585,37 @@ func _show_exhausted(time: float) -> void:
 	if frames == null or not frames.has_animation(&"exhausted"):
 		return
 	var s := _attach(&"exhausted", Vector2.ZERO)
-	s.position = Vector3.UP * exhausted_height
+	s.position = _feet + Vector3.UP * exhausted_height
 	s.scale = Vector3.ONE * 1.5
 	var remove := func() -> void:
 		if is_instance_valid(s):
 			s.queue_free()
 	get_tree().create_timer(time, false).timeout.connect(remove)
+
+## Điểm trên mặt đất mà camera thấy trùng với bàn chân trong sprite người chơi, tính từ gốc player.
+## Sprite3D billboard: chân nằm dưới tâm hình theo trục "lên" của camera; chiếu điểm đó dọc
+## hướng nhìn của camera xuống mặt đất. Không có Sprite3D / camera thì trả về 0.
+func _visual_feet_offset() -> Vector3:
+	if not follow_sprite_feet or not is_instance_valid(caster):
+		return Vector3.ZERO
+	var spr := caster.get_node_or_null(^"Sprite3D") as Sprite3D
+	var cam := get_viewport().get_camera_3d()
+	if spr == null or cam == null:
+		return Vector3.ZERO
+	var cell_h := 160.0
+	if spr.texture:
+		cell_h = spr.texture.get_height() / float(maxi(spr.vframes, 1))
+	var below_px := sprite_feet_row - cell_h * 0.5 - spr.offset.y
+	var cb := cam.global_transform.basis
+	var feet := spr.global_position - cb.y.normalized() * below_px * spr.pixel_size
+	var view := -cb.z.normalized()
+	var ground_y := caster.global_position.y
+	if absf(view.y) < 0.01:
+		return Vector3.ZERO
+	var hit := feet + view * ((ground_y - feet.y) / view.y)
+	var off := hit - caster.global_position
+	off.y = 0.0
+	return off
 
 # =================== Ngắm ===================
 
@@ -516,6 +673,7 @@ func _abort() -> void:
 	if is_instance_valid(caster):
 		_set_invulnerable(false)
 		_end_hold()
+	_stop_anims()
 	_zoom(1.0, 0.4)
 	for n in [_orb, _aura, _circle]:
 		if is_instance_valid(n):

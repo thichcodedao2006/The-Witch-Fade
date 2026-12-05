@@ -215,5 +215,61 @@
   "loop": true,
   "size": 160,
   "impact_frame": -1
+ },
+ "punch_charge_start": {
+  "frames": 4,
+  "fps": 14,
+  "loop": false,
+  "size": 160,
+  "impact_frame": -1
+ },
+ "punch_charge": {
+  "frames": 6,
+  "fps": 14,
+  "loop": true,
+  "size": 160,
+  "impact_frame": -1
+ },
+ "ult_hoa_ritual_start": {
+  "frames": 4,
+  "fps": 14,
+  "loop": false,
+  "size": 160,
+  "impact_frame": -1
+ },
+ "ult_hoa_ritual": {
+  "frames": 6,
+  "fps": 14,
+  "loop": true,
+  "size": 160,
+  "impact_frame": -1
+ },
+ "ult_hoa_raise": {
+  "frames": 5,
+  "fps": 14,
+  "loop": false,
+  "size": 160,
+  "impact_frame": -1
+ },
+ "ult_hoa_hold": {
+  "frames": 6,
+  "fps": 14,
+  "loop": true,
+  "size": 160,
+  "impact_frame": -1
+ },
+ "ult_hoa_hold_walk": {
+  "frames": 12,
+  "fps": 10,
+  "loop": true,
+  "size": 160,
+  "impact_frame": -1
+ },
+ "ult_hoa_throw": {
+  "frames": 8,
+  "fps": 14,
+  "loop": false,
+  "size": 160,
+  "impact_frame": 3
  }
 }
