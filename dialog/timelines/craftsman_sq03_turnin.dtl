@@ -1,0 +1,6 @@
+# Thợ Thủ Công — trả SQ-MOC-03.
+
+craftsman (happy): Ôi chà, thảo dược còn thơm mùi nhựa tươi thế này! Đủ nấu hẳn hai nồi thuốc mỡ cho bà con rồi.
+witch: Chỉ là vài bụi cây trên đồi thôi.
+craftsman (happy): Với cô thì nhẹ tênh, chứ người già chân yếu như tôi leo lên đồi lúc bầy ong đang loạn thế này thì chịu chết. Cầm lấy tiền công đi, tôi cũng sẽ nói đỡ với Trưởng làng một tiếng cho cô!
+[signal arg="quest:complete:sq_moc_03"]

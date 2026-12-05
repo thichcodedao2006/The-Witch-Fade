@@ -8,7 +8,7 @@ script = ExtResource("1_lw8m5")
 timeline = "trade_chief_moc02_report"
 require_flags = Array[String](["quest.mq_moc_05.active"])
 forbid_flags = Array[String](["quest.mq_moc_05.done"])
-priority = 40
+priority = 50
 metadata/_custom_type_script = "uid://cjapja56xd75c"
 
 [sub_resource type="Resource" id="Resource_moc02_progress"]
@@ -16,22 +16,53 @@ script = ExtResource("1_lw8m5")
 timeline = "trade_chief_moc02_progress"
 require_flags = Array[String](["quest.mq_moc_04.active"])
 forbid_flags = Array[String](["moc.miniboss.defeated"])
-priority = 35
+priority = 45
 metadata/_custom_type_script = "uid://cjapja56xd75c"
 
 [sub_resource type="Resource" id="Resource_moc02_offer"]
 script = ExtResource("1_lw8m5")
 timeline = "trade_chief_moc02_offer"
-require_flags = Array[String](["quest.mq_moc_01.done"])
+require_flags = Array[String](["quest.mq_moc_03a.done", "quest.mq_moc_03b.done"])
 forbid_flags = Array[String](["quest.mq_moc_04.active", "quest.mq_moc_04.done"])
-priority = 30
+priority = 40
 metadata/_custom_type_script = "uid://cjapja56xd75c"
 
 [sub_resource type="Resource" id="Resource_moc03_idle"]
 script = ExtResource("1_lw8m5")
 timeline = "trade_chief_moc03_idle"
 require_flags = Array[String](["quest.mq_moc_06.active"])
-priority = 25
+priority = 35
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Resource_trust_turnin"]
+script = ExtResource("1_lw8m5")
+timeline = "chief_trust_turnin"
+require_flags = Array[String](["quest.mq_moc_02.active", "quest.mq_moc_02.ready"])
+priority = 30
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Resource_trust_progress"]
+script = ExtResource("1_lw8m5")
+timeline = "chief_trust_progress"
+require_flags = Array[String](["quest.mq_moc_02.active"])
+forbid_flags = Array[String](["quest.mq_moc_02.ready"])
+priority = 28
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Resource_trust_done"]
+script = ExtResource("1_lw8m5")
+timeline = "chief_trust_done"
+require_flags = Array[String](["quest.mq_moc_02.done"])
+forbid_flags = Array[String](["quest.mq_moc_03a.done", "quest.mq_moc_04.active", "quest.mq_moc_04.done"])
+priority = 26
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Resource_trust_offer"]
+script = ExtResource("1_lw8m5")
+timeline = "chief_trust_offer"
+require_flags = Array[String](["quest.mq_moc_01.done"])
+forbid_flags = Array[String](["quest.mq_moc_02.active", "quest.mq_moc_02.done"])
+priority = 24
 metadata/_custom_type_script = "uid://cjapja56xd75c"
 
 [sub_resource type="Resource" id="Resource_xghvy"]
@@ -51,5 +82,5 @@ metadata/_custom_type_script = "uid://cjapja56xd75c"
 script = ExtResource("1_h8b87")
 npc_id = &"village_chief"
 display_name = "Trưởng làng Giao Thương"
-dialogs = Array[ExtResource("1_lw8m5")]([SubResource("Resource_moc02_report"), SubResource("Resource_moc02_progress"), SubResource("Resource_moc02_offer"), SubResource("Resource_moc03_idle"), SubResource("Resource_xghvy"), SubResource("Resource_1o1v2")])
+dialogs = Array[ExtResource("1_lw8m5")]([SubResource("Resource_moc02_report"), SubResource("Resource_moc02_progress"), SubResource("Resource_moc02_offer"), SubResource("Resource_moc03_idle"), SubResource("Resource_trust_turnin"), SubResource("Resource_trust_progress"), SubResource("Resource_trust_done"), SubResource("Resource_trust_offer"), SubResource("Resource_xghvy"), SubResource("Resource_1o1v2")])
 metadata/_custom_type_script = "uid://cxvugdvgnuagx"
