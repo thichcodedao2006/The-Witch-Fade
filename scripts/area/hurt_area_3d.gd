@@ -21,6 +21,10 @@ func _ready() -> void:
 	if health == null:
 		push_warning("%s: không tìm thấy HealthComponent trên %s" % [name, owner.name])
 
+## Chủ của vùng nhận đòn đang bay (không giẫm lên vùng trên mặt đất).
+func is_flying() -> bool:
+	return owner != null and owner.has_method(&"is_flying") and owner.call(&"is_flying")
+
 func receive_hit(packet: DamagePacket) -> void:
 	if owner and owner.is_in_group(Constants.Groups.PLAYER) and CutsceneDirector.is_player_protected():
 		return

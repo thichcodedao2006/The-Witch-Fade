@@ -217,6 +217,9 @@ func _on_hit_received(result: DamageResult, _dealt: float) -> void:
 func is_stagger_immune() -> bool:
 	return data != null and (data.stagger_immune or data.is_boss)
 
+func is_flying() -> bool:
+	return data != null and data.is_flying
+
 # =================== Mục tiêu và vị trí ===================
 
 ## Bắt đầu lao tới mục tiêu ở xa: nới leash đủ để tới được chỗ mục tiêu.
@@ -267,6 +270,9 @@ func is_too_far_from_home() -> bool:
 
 func is_rooted() -> bool:
 	return status != null and status.is_rooted()
+	
+func is_stunned() -> bool:
+	return status != null and status.is_stunned()
 
 ## Bị báo động từ bên ngoài (đồng loại trong đàn). KHÔNG phát lại alerted để không lan vòng tròn.
 ## Đang về nhà (ReturnHome) thì không nghe: tránh bị kéo qua lại ở mép leash.
@@ -325,7 +331,7 @@ func _check_phase(current: float, max_value: float) -> void:
 
 ## Chọn ngẫu nhiên theo trọng số trong các đòn: hết hồi chiêu, đúng tầm, đủ phase.
 func pick_attack() -> EnemyAttack:
-	if skill_caster == null or data == null or not has_valid_target():
+	if skill_caster == null or data == null or not has_valid_target() or is_stunned():
 		return null
 	var dist := distance_to_target()
 	var pool: Array[EnemyAttack] = []

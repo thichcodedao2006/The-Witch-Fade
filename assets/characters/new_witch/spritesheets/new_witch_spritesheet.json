@@ -791,6 +791,26 @@
     "left",
     "down_left"
    ]
+  },
+  "root_kneel": {
+   "frames": 13,
+   "fps": 16,
+   "loop": false,
+   "size": 160,
+   "impact_frame": 4,
+   "file": "new_witch_root_kneel.png",
+   "hframes": 13,
+   "vframes": 8,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
   }
  }
 }

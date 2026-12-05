@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bxj22g1usqty1"]
 
 [ext_resource type="Script" uid="uid://c1c5r408naivc" path="res://scenes/skills/player/moc/instances/leaf.gd" id="1_tctsr"]
-[ext_resource type="PackedScene" uid="uid://e3var7i3o2st" path="res://scenes/skills/player/moc/effects/hit_effect.tscn" id="2_e0xxa"]
-[ext_resource type="SpriteFrames" uid="uid://c54sjmy1x0r6j" path="res://assets/vfx/moc/MOC-00/MOC-00_frames.tres" id="2_tctsr"]
-[ext_resource type="Texture2D" uid="uid://dkwtoah1fmx67" path="res://assets/vfx/moc/MOC-00/particle_0.png" id="4_isvap"]
-[ext_resource type="Texture2D" uid="uid://o6n0jvkjh8fa" path="res://assets/vfx/moc/MOC-00/particle_2.png" id="5_hbtk1"]
+[ext_resource type="PackedScene" path="res://scenes/skills/player/moc/effects/leaf_hit_effect.tscn" id="2_e0xxa"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-00/MOC-00_leaf_frames.tres" id="2_tctsr"]
+[ext_resource type="Texture2D" uid="uid://s43fv6fvvoji" path="res://assets/vfx/moc/MOC-00/leaf_particle_0.png" id="4_isvap"]
+[ext_resource type="Texture2D" uid="uid://cwe5n1cfjg1wm" path="res://assets/vfx/moc/MOC-00/leaf_particle_3.png" id="5_hbtk1"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_tctsr"]
 radius = 0.35366893
@@ -87,7 +87,6 @@ render_priority = 1
 sprite_frames = ExtResource("2_tctsr")
 animation = &"fly"
 autoplay = "fly"
-frame_progress = 0.97568417
 
 [node name="Trail" type="AnimatedSprite3D" parent="Visual" unique_id=296626500]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6109843, -0.013193488, -0.11686796)
@@ -97,7 +96,6 @@ texture_filter = 0
 sprite_frames = ExtResource("2_tctsr")
 animation = &"trail"
 autoplay = "trail"
-frame_progress = 0.5513568
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2132030437]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13920659, 0.15, 0)

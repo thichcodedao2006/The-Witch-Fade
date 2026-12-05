@@ -25,6 +25,8 @@ enum VfxAnchor { FEET, CENTER, HEAD }
 @export var modifiers_scale_with_stacks := false
 ## Mục tiêu không di chuyển được (Trói). Vẫn tấn công tại chỗ.
 @export var blocks_movement := false
+## Mục tiêu không di chuyển và không ra đòn (Choáng, Ngủ). Tự tính là khóa di chuyển.
+@export var blocks_actions := false
 ## Sát thương mỗi giây, mỗi tầng (Ký Sinh 8, Thiêu đốt 6).
 @export var damage_per_second := 0.0
 @export var tick_interval := 1.0

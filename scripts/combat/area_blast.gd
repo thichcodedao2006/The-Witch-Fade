@@ -20,6 +20,8 @@ var knockup := 0.0
 var can_trigger_reaction := false
 ## Đẩy lùi tính hướng từ điểm này (vd. vị trí người đấm). Vector3.INF: tính từ tâm nổ như cũ.
 var knockback_origin := Vector3.INF
+## true: vùng trên mặt đất (vũng lửa…), bỏ qua quái đang bay.
+var ground_only := false
 
 ## Trả về số mục tiêu bị trúng.
 func detonate(space_from: Node3D, center: Vector3, primary: HurtArea3D = null) -> int:
@@ -51,6 +53,8 @@ func find_targets(space_from: Node3D, center: Vector3) -> Array[HurtArea3D]:
 	return out
 
 func _is_target(hurt: HurtArea3D) -> bool:
+	if ground_only and hurt.is_flying():
+		return false
 	return hurt.owner != source and hurt.health != null and not hurt.health.is_dead
 
 func _nearest(targets: Array[HurtArea3D], center: Vector3) -> HurtArea3D:

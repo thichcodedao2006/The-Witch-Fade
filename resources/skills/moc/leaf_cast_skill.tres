@@ -1,25 +1,76 @@
-[gd_resource type="Resource" script_class="ProjectileSkillData" format=3 uid="uid://bcy0l07hefb7w"]
+[gd_resource type="Resource" script_class="LeafSkillData" format=3 uid="uid://bcy0l07hefb7w"]
 
 [ext_resource type="PackedScene" uid="uid://c1x6a4c0av33u" path="res://scenes/skills/player/moc/skills/leaf_cast_skill.tscn" id="1_nxrqs"]
 [ext_resource type="Texture2D" uid="uid://chh7wfk88x6qm" path="res://assets/vfx/moc/MOC-00/MOC-00_sheet.png" id="1_qcvel"]
-[ext_resource type="Script" uid="uid://cmax6tu2p5f27" path="res://scripts/skills/data/projectile/projectile_skill_data.gd" id="1_uo1bi"]
+[ext_resource type="Script" uid="uid://bo8xuyyxsmcah" path="res://scripts/skills/data/projectile/leaf/leaf_skill_data.gd" id="2_data"]
+[ext_resource type="Script" uid="uid://dkncxtiun4p0x" path="res://scripts/skills/data/projectile/leaf/leaf_combo_step.gd" id="3_step"]
+[ext_resource type="Resource" path="res://resources/combat/status/poison_moc.tres" id="4_poison"]
+[ext_resource type="Resource" path="res://resources/combat/status/stun.tres" id="5_stun"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lk5rr"]
 atlas = ExtResource("1_qcvel")
 region = Rect2(160.82019, 58.703854, 46.88205, 48.081264)
 
+[sub_resource type="Resource" id="Step_1"]
+script = ExtResource("3_step")
+label = "Quạt lá 1"
+kind = 0
+power = Array[float]([9.0, 11.0])
+poison_stacks = 1
+anim = &"leaf_atk1"
+fire_delay = 0.214
+roots_caster = false
+metadata/_custom_type_script = "uid://dkncxtiun4p0x"
+
+[sub_resource type="Resource" id="Step_2"]
+script = ExtResource("3_step")
+label = "Quạt lá 2"
+kind = 0
+power = Array[float]([9.0, 11.0])
+poison_stacks = 1
+anim = &"leaf_atk2"
+fire_delay = 0.2
+roots_caster = false
+metadata/_custom_type_script = "uid://dkncxtiun4p0x"
+
+[sub_resource type="Resource" id="Step_3"]
+script = ExtResource("3_step")
+label = "Vòng cung"
+kind = 1
+power = Array[float]([14.0, 16.0])
+poison_stacks = 1
+anim = &"leaf_atk3_fan"
+fire_delay = 0.267
+roots_caster = true
+metadata/_custom_type_script = "uid://dkncxtiun4p0x"
+
+[sub_resource type="Resource" id="Step_4"]
+script = ExtResource("3_step")
+label = "Lốc lá"
+kind = 2
+power = Array[float]([8.0, 9.0])
+poison_stacks = 1
+anim = &"leaf_atk4_heavy"
+fire_delay = 0.357
+roots_caster = true
+metadata/_custom_type_script = "uid://dkncxtiun4p0x"
+
 [resource]
-script = ExtResource("1_uo1bi")
-projectile_count = Array[int]([3, 1])
+script = ExtResource("2_data")
+steps = Array[ExtResource("3_step")]([SubResource("Step_1"), SubResource("Step_2"), SubResource("Step_3"), SubResource("Step_4")])
+combo_window = 1.0
+poison_status = ExtResource("4_poison")
+stun_status = ExtResource("5_stun")
+projectile_count = Array[int]([3, 4])
 spread_degrees = 15.0
-range_m = Array[float]([14.0, 7.0])
+range_m = Array[float]([7.0, 7.0])
 id = &"MOC-00"
 display_name = "Lá phi đao"
 element = 2
 category = 0
-description = "Đòn nền. Quạt 3 lá bay thẳng 7 m, 3 × Power 9. Mỗi loạt 20% đặt 1 Gai."
+description = "Đòn nền, combo 4 nhịp. 1–2: quạt 3 lá × 9, mỗi lá +1 Độc (tối đa 50 tầng). 3: hai lá bay vòng cung chạm nhau cách 5 m (14 mỗi lá, nổ 12). 4: lốc lá bay 5 m, 8 mỗi 0,25 s, Choáng 0,8 s."
 icon = SubResource("AtlasTexture_lk5rr")
-power = Array[float]([9.0, 18.0])
-cooldown = Array[float]([0.6, 0.0])
+power = Array[float]([9.0, 11.0])
+cooldown = Array[float]([0.3, 0.3])
 scene = ExtResource("1_nxrqs")
-metadata/_custom_type_script = "uid://cmax6tu2p5f27"
+metadata/_custom_type_script = "uid://bo8xuyyxsmcah"

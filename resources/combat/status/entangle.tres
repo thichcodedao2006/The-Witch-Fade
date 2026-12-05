@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://ck55yroy8rfbu"]
+
+[ext_resource type="Script" uid="uid://gprm48dq260n" path="res://resources/combat/status_data.gd" id="1_status"]
+[ext_resource type="Script" uid="uid://bitjutbw28a0t" path="res://resources/combat/state_modifier.gd" id="2_mod"]
+[ext_resource type="SpriteFrames" uid="uid://cmtwugvgglx0u" path="res://assets/vfx/moc/MOC-01/MOC-01_fx_frames.tres" id="3_frames"]
+
+[sub_resource type="Resource" id="Mod_0"]
+script = ExtResource("2_mod")
+stat = 5
+op = 2
+value = 0.8
+stack_group = &"slow"
+
+[resource]
+script = ExtResource("1_status")
+id = &"entangle"
+display_name = "Quấn quanh"
+element = 2
+duration = 1.0
+tags = Array[StringName]([&"entangle", &"slow"])
+is_control = true
+modifiers = Array[ExtResource("2_mod")]([SubResource("Mod_0")])
+boss_rule = 3
+vfx_frames = ExtResource("3_frames")
+vfx_animation = &"entangle"
+vfx_pixel_size = 0.03
+vfx_offset = Vector2(0, 8)
+vfx_anchor = 0
+metadata/_custom_type_script = "uid://gprm48dq260n"

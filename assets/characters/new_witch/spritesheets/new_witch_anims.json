@@ -271,5 +271,12 @@
   "loop": false,
   "size": 160,
   "impact_frame": 3
+ },
+ "root_kneel": {
+  "frames": 13,
+  "fps": 16,
+  "loop": false,
+  "size": 160,
+  "impact_frame": 4
  }
 }

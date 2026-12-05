@@ -1,35 +1,49 @@
-# res://skills/moc/MOC-01_vine_whip/vine_whip.gd
+# res://scenes/skills/player/moc/instances/vine_whip.gd
 class_name VineWhip
 extends SkillEntity
 
-## MOC-01 Roi Dây Leo — một sợi roi.
-## Luồng: hiệu ứng thi triển → dây vươn dần (lash), vùng va chạm dài theo dây, đâm xuyên:
-##        ai nằm trên đường thì trúng ngay lúc đầu roi chạm tới (sát thương + Làm chậm)
-##        → lash chạy hết → rút dây về.
-##        Lv2 (pull_distance > 0): mọi mục tiêu sợi này đã trúng bị kéo về cùng lúc với dây.
-## Nhiều sợi trong một lần thi triển (LineSkill): mỗi sợi gây đòn độc lập;
-## chỉ sợi chính (is_main) khóa / mở khóa di chuyển người dùng.
+## MOC-01 Roi Dây Leo — một sợi roi bện từ tay người chơi.
+## Khớp anim whip (9 khung · 14 fps, tay duỗi thẳng ở khung 4 = 0,286 s):
+##   chờ sprout_delay → sprout: dây trồi từ tay, quấn thành nút gốc
+##   → lash: dây vươn HẾT CỠ, xuyên địch; ai bị đầu roi chạm: sát thương + Choáng dây
+##   → hold: căng ở cuối tầm
+##   → retract: rút dây, mọi địch đã trúng bị kéo về cùng lúc (quái miễn khựng: boss, mini-boss thì không)
+##   → thả: gỡ Choáng dây, áp release_status (Quấn quanh), mở khóa người dùng
+##   → wither: nút gốc tàn rồi tự xóa.
 
-@export var slow_status: StatusData
+@export_group("Trạng thái")
+## Choáng dây: blocks_actions, boss_rule IMMUNE. duration chỉ là giới hạn an toàn, code tự gỡ khi thả.
+@export var bind_status: StatusData
+## Áp lên mọi mục tiêu đã trúng lúc thả (Quấn quanh). Để trống: không áp.
+@export var release_status: StatusData
 ## Hiệu ứng khi đầu roi trúng mục tiêu (tùy chọn).
 @export var hit_effect: PackedScene
+@export var hit_effect_height := 0.8
 
 @export_group("Khớp animation")
-## Chờ sau khi hiệu ứng thi triển bắt đầu rồi dây mới hiện ra. 0 = chờ hiệu ứng chạy hết.
-@export var cast_delay := 0.0
-## Thời gian animation lash vươn hết dây (số frame ÷ FPS).
-@export var extend_time := 0.15
-## Khoảng cách pixel từ gốc dây tới đầu roi lúc vươn hết (đo trên sheet).
-@export var vine_px := 102.0
-## Chiều cao vùng va chạm (mét), đủ bao thân quái.
+## Chờ sau khi bấm rồi nút gốc mới trồi (khung 2 của anim whip).
+@export var sprout_delay := 0.086
+## Phần thời gian anim lash mà vùng va chạm đã dài hết tầm (khung 5/6 của sheet).
+@export_range(0.1, 1.0) var reach_full_at := 0.83
+## Thời gian căng ở cuối tầm trước khi rút.
+@export var hold_time := 0.2
+## Khoảng pixel trên sheet từ gốc dây tới đầu roi lúc vươn hết.
+@export var vine_px := 192.0
+## Toạ độ pixel của gốc dây (tay) trong một ô sheet.
+@export var root_px := Vector2(34, 32)
+## Chiều cao vùng va chạm (mét), đủ bao thân quái và quái bay thấp.
 @export var hit_height := 1.6
 ## Đẩy hình về phía camera (mét) để gốc dây không bị thân người dùng che.
 @export var toward_camera := 0.2
+## Khóa di chuyển người dùng từ lúc bấm tới lúc dây rút xong.
+@export var lock_caster := true
 
 @export_group("Tên animation")
+@export var anim_sprout: StringName = &"sprout"
 @export var anim_lash: StringName = &"lash"
+@export var anim_hold: StringName = &"hold"
 @export var anim_retract: StringName = &"retract"
-@export var anim_pull: StringName = &"pull"
+@export var anim_wither: StringName = &"wither"
 
 @export_group("Cảm giác trúng đòn")
 ## Dừng hình khi trúng (giây thật). 0 = không dừng.
@@ -42,93 +56,100 @@ extends SkillEntity
 @onready var _shape: CollisionShape3D = $Pivot/HitArea3D/CollisionShape3D
 @onready var _visual: Node3D = $Visual
 @onready var _vine: AnimatedSprite3D = $Visual/Vine
-@onready var _cast_fx: AnimatedSprite3D = get_node_or_null("Visual/CastEffect") as AnimatedSprite3D
 
-## Sợi chính: khóa / mở khóa di chuyển người dùng. LineSkill gán.
+## LineSkill gán: sợi chính khóa / mở khóa người dùng; sổ trúng dùng chung của lần thi triển.
 var is_main := true
+var hit_registry: Dictionary = {}
 
 var _length := 6.0
 var _width := 1.2
 var _box: BoxShape3D
-var _hit: Dictionary = {}                     # vùng sợi này đã xét (mỗi mục tiêu một lần mỗi sợi)
-var _hit_targets: Array[Node3D] = []          # mục tiêu sợi này đánh trúng (để giật ở Lv2)
+var _targets: Array[Node3D] = []      # mục tiêu đã trúng, theo thứ tự
+var _pulls: Array[Dictionary] = []    # {body, dir, left, speed}
+var _released := false
 
 func _ready() -> void:
-	if is_main:
-		caster.lock_movement(3.0)             # giới hạn an toàn; mở khóa trong _exit_tree()
+	if is_main and lock_caster:
+		caster.lock_movement(3.0)             # giới hạn an toàn; mở khóa lúc thả hoặc _exit_tree()
 
-	var line := data as LineSkillData
 	var size := area_size()
 	_length = size.x
 	_width = size.y
 
-	# Hướng: va chạm nằm trên mặt đất, hình ảnh nằm dọc mặt đất và lật về camera
+	# Va chạm nằm trên mặt đất; hình nằm dọc mặt đất, lật về camera
 	Orient.face_ground(_pivot, aim_dir)
 	Orient.face_along_ground(_visual, global_position, aim_dir, toward_camera)
 	_vine.pixel_size = _length / vine_px
+	_fit_root()
 
-	# Vùng va chạm bắt đầu từ độ dài 0
 	_box = BoxShape3D.new()
 	_shape.shape = _box
 	_set_reach(0.0)
 
 	var statuses: Array[StatusData] = []
-	if slow_status:
-		statuses.append(slow_status)
-	if line:
-		statuses = line.apply_control_duration(statuses, level)
+	if bind_status:
+		statuses.append(bind_status)
 	setup_hit_area(_area, data.get_power(level), statuses)
 
-	# 1. Hiệu ứng thi triển chạy trước, dây roi chưa hiện
+	# 1. Chờ tay vung tới rồi nút gốc trồi ra
 	_vine.visible = false
-	_vine.stop()
-	if _cast_fx:
-		_cast_fx.visible = true
-		_cast_fx.play()
-		_cast_fx.animation_finished.connect(func(): _cast_fx.visible = false, CONNECT_ONE_SHOT)
-		if cast_delay > 0.0:
-			await wait(cast_delay)
-		else:
-			await _cast_fx.animation_finished
-	else:
-		await wait(cast_delay)
+	await wait(sprout_delay)
 	if not still_valid():
 		return
-
-	# 2. Dây vươn ra, đâm xuyên: ai nằm trên đường thì trúng ngay lúc đầu roi chạm tới
 	_vine.visible = true
-	_vine.play(anim_lash)
-	await _extend()
-	if not still_valid():
-		return
-	await _finish_lash()                      # chờ lash chạy hết
+	await _play_and_wait(anim_sprout)
 	if not still_valid():
 		return
 
-	# 3. Rút dây về. Lv2: kéo mọi mục tiêu sợi này đã trúng về cùng lúc với dây.
-	var anim := anim_retract
-	var pull: float = line.get_pull_distance(level) if line else 0.0
-	if pull > 0.0 and not _hit_targets.is_empty():
-		if _vine.sprite_frames.has_animation(anim_pull):
-			anim = anim_pull
-		var duration := maxf(SkillEntity.anim_length(_vine, anim), 0.1)
-		for t in _hit_targets:
-			_pull(t, pull, line.pull_min_distance, duration)
-	await _play_and_wait(anim)
+	# 2. Vươn hết cỡ, xuyên địch
+	_vine.play(anim_lash)
+	await _extend(SkillEntity.anim_length(_vine, anim_lash))
+	if not still_valid():
+		return
+	if _vine.is_playing() and _vine.animation == anim_lash:
+		await _vine.animation_finished
+	if not still_valid():
+		return
+
+	# 3. Căng ở cuối tầm
+	_vine.play(anim_hold)
+	await wait(hold_time)
+	if not still_valid():
+		return
+
+	# 4. Rút dây, kéo mục tiêu về cùng lúc
+	var retract_time := maxf(SkillEntity.anim_length(_vine, anim_retract), 0.1)
+	_start_pull(retract_time)
+	await _play_and_wait(anim_retract)
+	if not still_valid():
+		return
+
+	# 5. Thả: gỡ Choáng, áp Quấn quanh, mở khóa người dùng; nút gốc tàn
+	_release()
+	await _play_and_wait(anim_wither)
 	queue_free()
 
 func _exit_tree() -> void:
-	if is_main and is_instance_valid(caster):
-		caster.unlock_movement()
+	_release()                               # bị gỡ giữa chừng: không để quái kẹt Choáng
+
+func _physics_process(delta: float) -> void:
+	for p in _pulls:
+		var body: CharacterBody3D = p.body
+		if p.left <= 0.0 or not is_instance_valid(body):
+			continue
+		var step: float = minf(p.speed * delta, p.left)
+		var col := body.move_and_collide(p.dir * step)
+		p.left = 0.0 if col else p.left - step   # gặp tường thì dừng kéo
 
 # =================== Vươn dây ===================
 
-## Kéo dài vùng va chạm theo thời gian, gây đòn mục tiêu mới lọt vào mỗi frame.
-func _extend() -> void:
+## Kéo dài vùng va chạm theo anim lash, gây đòn mục tiêu mới lọt vào mỗi frame vật lý.
+func _extend(duration: float) -> void:
+	var full := maxf(duration * reach_full_at, 0.05)
 	var t := 0.0
-	while t < extend_time:
+	while t < full:
 		t += get_physics_process_delta_time()
-		_set_reach(minf(t / extend_time, 1.0) * _length)
+		_set_reach(minf(t / full, 1.0) * _length)
 		await get_tree().physics_frame          # chờ engine cập nhật vùng chồng lên
 		if not still_valid():
 			return
@@ -147,47 +168,80 @@ func _set_reach(reach: float) -> void:
 func _hit_new_targets() -> void:
 	var hit_any := false
 	for a in _area.get_overlapping_areas():
-		if _hit.has(a):
-			continue                               # sợi này đã xét vùng này rồi
-		_hit[a] = true
-		if _area.hit(a):
-			hit_any = true
-			var target := a.owner as Node3D
-			if target:
-				_hit_targets.append(target)
-			if hit_effect:
-				var fx: Node3D = hit_effect.instantiate()
-				get_parent().add_child(fx)
-				fx.global_position = a.global_position + Vector3.UP * 0.8
-
+		if hit_registry.has(a):
+			continue                               # lần thi triển này đã xét vùng này rồi
+		hit_registry[a] = true
+		if not _area.hit(a):
+			continue
+		hit_any = true
+		var target := a.owner as Node3D
+		if target and not _targets.has(target):
+			_targets.append(target)
+		if hit_effect:
+			var fx: Node3D = hit_effect.instantiate()
+			get_parent().add_child(fx)
+			fx.global_position = a.global_position + Vector3.UP * hit_effect_height
 	if hit_any:
 		shake_camera(shake_strength, shake_time)
 		if hitstop_time > 0.0:
 			ScreenFX.hitstop(hitstop_time)
-# =================== Animation ===================
 
-## Chờ animation lash chạy hết (dây đứng yên ở frame cuối).
-func _finish_lash() -> void:
-	if _vine.animation == anim_lash and _vine.is_playing():
-		await _vine.animation_finished
+# =================== Kéo / thả ===================
+
+## Tính quãng kéo cho từng mục tiêu: về phía người dùng pull_distance mét, không gần hơn pull_min_distance.
+## Quái miễn khựng (boss, mini-boss) không bị kéo.
+func _start_pull(duration: float) -> void:
+	var line := data as LineSkillData
+	var pull: float = line.get_pull_distance(level) if line else 0.0
+	if pull <= 0.0:
+		return
+	for t in _targets:
+		var body := t as CharacterBody3D
+		if body == null or not is_instance_valid(body) or body == caster:
+			continue
+		if body.has_method(&"is_stagger_immune") and body.call(&"is_stagger_immune"):
+			continue
+		var to := caster.global_position - body.global_position
+		to.y = 0.0
+		var dist := to.length()
+		var move := minf(pull, dist - line.pull_min_distance)
+		if dist < 0.01 or move <= 0.01:
+			continue
+		_pulls.append({body = body, dir = to / dist, left = move, speed = move / duration})
+
+func _release() -> void:
+	if _released:
+		return
+	_released = true
+	_pulls.clear()
+	for t in _targets:
+		if not is_instance_valid(t):
+			continue
+		var st := t.get(&"status") as StatusComponent
+		if st == null:
+			continue
+		if bind_status:
+			st.remove(bind_status.id)
+		if release_status and is_instance_valid(caster):
+			st.apply(release_status, caster)
+	if is_main and lock_caster and is_instance_valid(caster):
+		caster.unlock_movement()
+
+# =================== Hình ảnh ===================
+
+## Dời sprite cho gốc dây (root_px trên ô sheet) trùng gốc node.
+func _fit_root() -> void:
+	var sf := _vine.sprite_frames
+	if sf == null or not sf.has_animation(anim_lash) or sf.get_frame_count(anim_lash) == 0:
+		return
+	var tex := sf.get_frame_texture(anim_lash, 0)
+	if tex == null:
+		return
+	var cell := tex.get_size()
+	_vine.centered = true
+	_vine.offset = Vector2(cell.x * 0.5 - root_px.x, root_px.y - cell.y * 0.5)
 
 func _play_and_wait(anim: StringName) -> void:
 	if _vine.sprite_frames and _vine.sprite_frames.has_animation(anim):
 		_vine.play(anim)
 		await _vine.animation_finished
-
-# =================== Giật địch ===================
-
-func _pull(target: Node3D, distance: float, min_distance: float, duration: float) -> void:
-	if not is_instance_valid(target) or not is_instance_valid(caster):
-		return
-	var to_target := target.global_position - caster.global_position
-	to_target.y = 0.0
-	var dist := to_target.length()
-	var new_dist := maxf(dist - distance, min_distance)
-	if new_dist >= dist:
-		return
-	var dest := caster.global_position + to_target.normalized() * new_dist
-	dest.y = target.global_position.y
-	target.create_tween().tween_property(target, "global_position", dest, duration) \
-		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)

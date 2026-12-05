@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" uid="uid://gprm48dq260n" path="res://resources/combat/status_data.gd" id="1_status"]
+[ext_resource type="SpriteFrames" uid="uid://cxs331b3en2m4" path="res://assets/vfx/moc/MOC-00/MOC-00_leaf_frames.tres" id="2_frames"]
+
+[resource]
+script = ExtResource("1_status")
+id = &"poison_moc"
+display_name = "Độc"
+element = 2
+duration = 5.0
+max_stacks = 50
+stack_rule = 0
+tags = Array[StringName]([&"poison"])
+damage_per_second = 5.0
+tick_interval = 0.2
+vfx_frames = ExtResource("2_frames")
+vfx_animation = &"poison"
+vfx_pixel_size = 0.03
+vfx_anchor = 1
+metadata/_custom_type_script = "uid://gprm48dq260n"

@@ -132,10 +132,17 @@ func get_stacks_with_tag(tag: StringName) -> int:
 			total += s.stacks
 	return total
 
-## true khi có hiệu ứng khóa di chuyển (Trói).
+## true khi có hiệu ứng khóa di chuyển (Trói, Choáng, Ngủ).
 func is_rooted() -> bool:
 	for s in _active.values():
-		if s.data.blocks_movement:
+		if s.data.blocks_movement or s.data.blocks_actions:
+			return true
+	return false
+
+## true khi có hiệu ứng khóa cả ra đòn (Choáng, Ngủ).
+func is_stunned() -> bool:
+	for s in _active.values():
+		if s.data.blocks_actions:
 			return true
 	return false
 

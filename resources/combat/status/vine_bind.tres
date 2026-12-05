@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" uid="uid://gprm48dq260n" path="res://resources/combat/status_data.gd" id="1_status"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-01/MOC-01_fx_frames.tres" id="2_frames"]
+
+[resource]
+script = ExtResource("1_status")
+id = &"vine_bind"
+display_name = "Choáng (dây quấn)"
+element = 2
+duration = 3.0
+tags = Array[StringName]([&"stun", &"vine_bind"])
+blocks_actions = true
+boss_rule = 1
+vfx_frames = ExtResource("2_frames")
+vfx_animation = &"bind"
+vfx_pixel_size = 0.03
+vfx_anchor = 1
+metadata/_custom_type_script = "uid://gprm48dq260n"

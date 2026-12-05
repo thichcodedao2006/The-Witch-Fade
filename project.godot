@@ -211,6 +211,7 @@ dialogic_default_action={
 3d_physics/layer_6="object"
 3d_physics/layer_7="interactable"
 3d_physics/layer_8="npc"
+3d_physics/layer_9="skill_wall"
 
 [physics]
 

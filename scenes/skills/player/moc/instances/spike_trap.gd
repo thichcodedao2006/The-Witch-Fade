@@ -43,6 +43,7 @@ func _ready() -> void:
 	if d:
 		statuses = d.apply_control_duration(statuses, level)
 	setup_hit_area(hit_area, data.get_power(level), statuses)
+	hit_area.ground_only = true                  # quái bay bay qua không kích gai
 	hit_area.area_entered.connect(_on_area_entered)
 
 	spikes.visible = false
@@ -60,16 +61,19 @@ func _ready() -> void:
 
 # =================== Đâm ===================
 
-## Sẵn sàng đâm. Có quái đang đứng sẵn trong bãi thì đâm ngay.
+## Sẵn sàng đâm. Có quái (dưới đất) đang đứng sẵn trong bãi thì đâm ngay.
 func _arm() -> void:
 	if _expired:
 		return
 	_armed = true
-	if hit_area.has_overlapping_areas():
-		_trigger()
+	for a in hit_area.get_overlapping_areas():
+		if hit_area.can_reach(a):
+			_trigger()
+			return
 
-func _on_area_entered(_area: Area3D) -> void:
-	_trigger()
+func _on_area_entered(area: Area3D) -> void:
+	if hit_area.can_reach(area):
+		_trigger()
 
 func _trigger() -> void:
 	if not _armed or _expired:

@@ -434,7 +434,8 @@ func _spawn_pools(d: HellfireSkillData, center: Vector3) -> void:
 	for i in n:
 		var a := TAU * i / n + randf_range(-0.35, 0.35)
 		var dist := randf_range(d.pool_distance.x, d.pool_distance.y)
-		var pos := center + Vector3(cos(a), 0.0, sin(a)) * dist
+		# Thả vũng xuống mặt đất thật chỗ nó rơi (vũng văng qua mép tầng thì rơi xuống tầng dưới)
+		var pos := Ground.snap(caster, center + Vector3(cos(a), 0.0, sin(a)) * dist)
 		_spawn_zone(d, pos, d.pool_radius, d.pool_duration, false, from)
 
 # =================== VFX ===================
