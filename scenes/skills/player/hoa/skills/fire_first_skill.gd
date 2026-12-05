@@ -5,10 +5,12 @@ extends SkillInstance
 ## mặt đốt ngón chạm mục tiêu: hit (nắm đấm ép lại + vòng xung kích trước mặt), sóng xung kích
 ## dưới đất, nổ, dừng hình, rung camera.
 ## Bị Hurt/Dead trong lúc gồng: hủy đòn, trả hồi chiêu (giống nhịp gồng của Tàn Lửa).
-## Tụ lực (cast_mode AIM_RELEASE): giữ phím thì người chơi đứng chạy animation tụ lực (charge_anim),
-## thanh vòng cung nhỏ trên đầu (ChargeArc) đầy dần qua 3 nấc. Chưa hiện gì của skill cho tới khi thả;
-## tụ đầy thì thanh nảy một nhịp ngắn rồi tự đấm.
+## Tụ lực (cast_mode AIM_RELEASE): giữ phím thì người chơi vào thế gồng (charge_start_anim, một lần)
+## rồi giữ lực (charge_anim, lặp), lửa tụ ở nắm tay phải. Thanh vòng cung nhỏ trên đầu (ChargeArc)
+## đầy dần qua 3 nấc. Chưa hiện gì của skill cho tới khi thả; tụ đầy thì thanh nảy một nhịp ngắn rồi tự đấm.
 ## Thả ra: đấm mạnh hơn, nổ rộng hơn, đẩy xa hơn và hất lên. Số liệu tụ lực nằm trong FireFistSkillData.
+## Đấm về phía camera (down…): nắm đấm được hạ thấp, đẩy xa thêm và vệt lửa thu ngắn theo góc nhìn
+## để không đè lên người chơi. Chỉ đổi phần hình, vùng trúng và vụ nổ giữ nguyên.
 
 const ANIM_FIST := &"fist"
 const ANIM_HIT := &"hit"
@@ -34,6 +36,16 @@ const CHARGE_SRC := &"hoa09:charge"
 ## Nửa bề dài nắm đấm (m): dừng khi mặt đốt ngón chạm tâm mục tiêu.
 @export var fist_half := 0.4
 
+@export_group("Nắm đấm theo góc camera")
+## Thu ngắn vệt lửa theo góc nhìn: đấm ngang giữ nguyên, đấm lên / xuống thì ngắn lại.
+@export var foreshorten_fist := true
+## Không thu ngắn quá tỉ lệ này (giữ nắm đấm còn đọc được).
+@export_range(0.2, 1.0) var fist_min_length := 0.55
+## Đấm thẳng về phía camera: hạ nắm đấm xuống chừng này mét (hướng chéo thì theo tỉ lệ).
+@export var fist_drop_toward_cam := 0.35
+## Đấm thẳng về phía camera: nắm đấm sinh ra xa thêm chừng này mét (không vượt điểm chạm).
+@export var fist_push_toward_cam := 0.5
+
 @export_group("Cảm giác đòn")
 ## Dừng hình khi trúng (giây thật). Mỗi mục tiêu phụ cộng thêm, tối đa hitstop_max.
 @export var hitstop_time := 0.09
@@ -45,8 +57,12 @@ const CHARGE_SRC := &"hoa09:charge"
 @export var shake_duration := 0.2
 
 @export_group("Tụ lực")
-## Animation người chơi khi đang giữ phím (tên gốc, không kèm hướng). Tạm dùng cast_heal.
-@export var charge_anim := &"cast_heal"
+## Anim vào thế gồng, chạy một lần khi bắt đầu giữ phím (tên gốc, không kèm hướng). Trống = bỏ qua.
+@export var charge_start_anim := &"punch_charge_start"
+## Độ dài charge_start_anim (giây): 4 khung / 14 fps. Hết thời gian này thì chuyển sang charge_anim.
+@export var charge_start_time := 0.2857
+## Anim giữ lực (lặp) trong lúc giữ phím (tên gốc, không kèm hướng).
+@export var charge_anim := &"punch_charge"
 ## Độ cao thanh tụ lực trên chân người chơi (m).
 @export var charge_bar_height := 3.0
 ## Nắm đấm và hiệu ứng trúng to tối đa chừng này lần khi tụ đầy.
@@ -56,6 +72,8 @@ const CHARGE_SRC := &"hoa09:charge"
 @export var charge_shake_bonus := 1.5
 
 var _charge_bar: ChargeArc
+## true khi đang chạy charge_start_anim, chờ chuyển sang charge_anim.
+var _charge_in_start := false
 
 func get_cooldown_delay() -> float:
 	var d := data as FireFistSkillData
@@ -87,15 +105,21 @@ func _execute(level: int, dir: Vector3, _target: Vector3) -> void:
 
 	# 2. Nắm đấm bay từ tay tới khi mặt đốt ngón chạm tâm nổ
 	var primary := _find_primary(d, level, dir)
-	var hand := get_cast_origin(dir)
 	var center := _blast_center(d, level, dir, primary)
+	var to_cam := _toward_camera(dir)            # 0 = ngang / lên, 1 = thẳng về phía camera
+	var hand := get_cast_origin(dir)
+	hand.y -= fist_drop_toward_cam * to_cam
 	var dist := maxf(Vector2(center.x - hand.x, center.z - hand.z).length() - fist_half, 0.05)
 	var contact := hand + dir * dist
-	var fly_time := maxf(dist / maxf(fly_speed, 0.1), min_fly_time)
+	# Về phía camera: sinh ra xa thêm, nhưng luôn trước điểm chạm
+	var start := hand + dir * minf(fist_push_toward_cam * to_cam, maxf(dist - 0.05, 0.0))
+	var fly_time := maxf(start.distance_to(contact) / maxf(fly_speed, 0.1), min_fly_time)
 
-	var fist := _spawn_aligned(ANIM_FIST, hand, dir, fist_center_px, true)
+	var fist := _spawn_aligned(ANIM_FIST, start, dir, fist_center_px, true)
 	if fist:
 		fist.scale = Vector3.ONE * lerpf(1.0, charge_fist_scale, k)
+		if foreshorten_fist:
+			fist.scale.x *= _screen_length(dir)  # trục x của sprite = hướng đấm trên màn hình
 		var tw := fist.create_tween()
 		tw.tween_property(fist, "global_position", contact, fly_time)
 	await get_tree().create_timer(fly_time, false).timeout
@@ -147,6 +171,28 @@ func _hit(d: FireFistSkillData, level: int, dir: Vector3, primary: HurtArea3D,
 func _radius(d: FireFistSkillData, level: int, k: float) -> float:
 	return d.get_blast_radius(level) * lerpf(1.0, d.charge_radius_mult, k)
 
+# ---------- Góc camera ----------
+
+## 0 khi đấm ngang hoặc ra xa camera (up), 1 khi đấm thẳng về phía camera (down).
+func _toward_camera(dir: Vector3) -> float:
+	var cam := caster.get_viewport().get_camera_3d() if is_instance_valid(caster) else null
+	if cam == null:
+		return 0.0
+	var into := -cam.global_basis.z               # hướng nhìn của camera = "lên" trên màn hình
+	into.y = 0.0
+	if into.length_squared() < 0.0001:
+		return 0.0
+	return clampf(-dir.dot(into.normalized()), 0.0, 1.0)
+
+## Độ dài trên màn hình của một đoạn ngang dài 1 theo dir (ngang = 1, lên / xuống ngắn hơn).
+func _screen_length(dir: Vector3) -> float:
+	var cam := caster.get_viewport().get_camera_3d() if is_instance_valid(caster) else null
+	if cam == null:
+		return 1.0
+	var cb := cam.global_basis
+	var v := Vector2(dir.dot(cb.x), dir.dot(cb.y)).length()
+	return clampf(v, fist_min_length, 1.0)
+
 # ---------- Tụ lực ----------
 
 func charge_begin() -> void:
@@ -156,7 +202,11 @@ func charge_begin() -> void:
 	if caster.stats:
 		caster.stats.add_modifier(Constants.Stat.MOVE_SPEED, Constants.ModifierOp.MULTIPLY,
 			d.charge_move_speed, CHARGE_SRC)
-	if charge_anim != &"":
+	# Vào thế gồng trước (một lần), charge_update() chuyển sang anim giữ lực khi hết charge_start_time
+	_charge_in_start = charge_start_anim != &"" and charge_start_time > 0.0
+	if _charge_in_start:
+		caster.play_overlay_animation(String(charge_start_anim), 3600.0)
+	elif charge_anim != &"":
 		caster.play_overlay_animation(String(charge_anim), 3600.0)   # tới khi charge_end gỡ
 	_charge_bar = ChargeArc.new()
 	add_child(_charge_bar)
@@ -164,9 +214,14 @@ func charge_begin() -> void:
 
 func charge_update(held: float) -> void:
 	var d := data as FireFistSkillData
-	if d == null or not is_instance_valid(_charge_bar):
+	if d == null:
 		return
-	_charge_bar.set_ratio(d.get_charge_ratio(held))
+	if _charge_in_start and held >= charge_start_time:
+		_charge_in_start = false
+		if is_instance_valid(caster) and charge_anim != &"":
+			caster.play_overlay_animation(String(charge_anim), 3600.0)   # lặp tới khi charge_end gỡ
+	if is_instance_valid(_charge_bar):
+		_charge_bar.set_ratio(d.get_charge_ratio(held))
 
 ## Tụ đầy, thanh nảy thêm charge_full_hold giây rồi tự đấm (charge_auto_release trong FireFistSkillData).
 func should_auto_release(held: float) -> bool:
@@ -174,6 +229,7 @@ func should_auto_release(held: float) -> bool:
 	return d != null and d.is_charge_ready(held)
 
 func charge_end(_casted: bool) -> void:
+	_charge_in_start = false
 	if is_instance_valid(caster):
 		if caster.stats:
 			caster.stats.remove_by_source(CHARGE_SRC)
