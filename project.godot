@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="The Witch Fade"
-run/main_scene="uid://f70y53rbs1si"
+run/main_scene="uid://c60uqjpegnon1"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
