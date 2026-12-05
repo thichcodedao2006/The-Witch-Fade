@@ -15,7 +15,11 @@ var mask := 0
 var statuses: Array[StatusData] = []
 var tags: Array[StringName] = []
 var knockback := 0.0
+## Lực hất lên (m/s). > 0: mục tiêu bay lên rồi rơi xuống (quái bay, boss bỏ qua).
+var knockup := 0.0
 var can_trigger_reaction := false
+## Đẩy lùi tính hướng từ điểm này (vd. vị trí người đấm). Vector3.INF: tính từ tâm nổ như cũ.
+var knockback_origin := Vector3.INF
 
 ## Trả về số mục tiêu bị trúng.
 func detonate(space_from: Node3D, center: Vector3, primary: HurtArea3D = null) -> int:
@@ -69,8 +73,11 @@ func _make_packet(hurt: HurtArea3D, center: Vector3, is_primary: bool) -> Damage
 	p.can_trigger_reaction = can_trigger_reaction
 	p.apply_statuses = statuses.duplicate()
 	p.hit_position = hurt.global_position
-	var dir := hurt.global_position - center
+	var from := knockback_origin if knockback_origin != Vector3.INF else center
+	var dir := hurt.global_position - from
 	dir.y = 0.0
 	if knockback > 0.0 and dir.length_squared() > 0.0001:
 		p.knockback = dir.normalized() * knockback
+	if knockup > 0.0:
+		p.knockback += Vector3.UP * knockup
 	return p

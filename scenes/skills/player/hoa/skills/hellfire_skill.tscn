@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d3b1f0y4iafwo"]
+
+[ext_resource type="Script" uid="uid://n50vlcgx1fg3" path="res://scenes/skills/player/hoa/skills/hellfire_skill.gd" id="1_sohpx"]
+[ext_resource type="PackedScene" uid="uid://be4icsv6vvn4i" path="res://scenes/skills/player/hoa/instances/hellfire_zone.tscn" id="2_7g6gl"]
+[ext_resource type="SpriteFrames" uid="uid://bynbmioqs30kb" path="res://assets/vfx/hoa/HOA-07/HOA-07_frames.tres" id="3_ah81f"]
+[ext_resource type="Texture2D" uid="uid://babaxqj7a7ttm" path="res://assets/vfx/hoa/HOA-07/particle_0.png" id="4_c3rvf"]
+
+[node name="HellfireSkill" type="Node" unique_id=538176673]
+script = ExtResource("1_sohpx")
+zone_scene = ExtResource("2_7g6gl")
+frames = ExtResource("3_ah81f")
+spark_texture = ExtResource("4_c3rvf")
+skill_id = &"HOA-07"

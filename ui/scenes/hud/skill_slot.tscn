@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://dr6hastbtdpjt"]
+
+[ext_resource type="Script" uid="uid://dn7kqt63a1572" path="res://ui/scripts/skill_slot.gd" id="1_x"]
+[ext_resource type="Texture2D" uid="uid://dwaq6rdq7rdci" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SS_Frame.png" id="2_x"]
+[ext_resource type="Texture2D" uid="uid://bs4m645377hr6" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SS_Grime.png" id="3_x"]
+[ext_resource type="Texture2D" uid="uid://b6y1upxqajfil" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SS_NoMana.png" id="4_x"]
+[ext_resource type="Texture2D" uid="uid://cve2bukxb5qrr" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SS_Cooldown.png" id="5_x"]
+[ext_resource type="Texture2D" uid="uid://dx0ulo2ms6lvr" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SS_Active.png" id="6_x"]
+[ext_resource type="Texture2D" uid="uid://c0qb83wobeggw" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SS_KeyTab.png" id="7_x"]
+
+[node name="SkillSlot" type="Control" unique_id=533656758]
+custom_minimum_size = Vector2(124, 124)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 124.0
+offset_bottom = 124.0
+mouse_filter = 2
+script = ExtResource("1_x")
+
+[node name="Frame" type="TextureRect" parent="." unique_id=1211873431]
+layout_mode = 0
+offset_right = 124.0
+offset_bottom = 124.0
+mouse_filter = 2
+texture = ExtResource("2_x")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=144541200]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 30.0
+offset_right = 98.0
+offset_bottom = 102.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Grime" type="TextureRect" parent="." unique_id=77650254]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 22.0
+offset_right = 106.0
+offset_bottom = 110.0
+mouse_filter = 2
+texture = ExtResource("3_x")
+
+[node name="NoMana" type="TextureRect" parent="." unique_id=280826686]
+visible = false
+layout_mode = 0
+offset_right = 124.0
+offset_bottom = 124.0
+mouse_filter = 2
+texture = ExtResource("4_x")
+
+[node name="Cooldown" type="TextureProgressBar" parent="." unique_id=1379388687]
+visible = false
+layout_mode = 0
+offset_left = 18.0
+offset_top = 22.0
+offset_right = 106.0
+offset_bottom = 110.0
+mouse_filter = 2
+fill_mode = 4
+texture_progress = ExtResource("5_x")
+
+[node name="CooldownLabel" type="Label" parent="." unique_id=1197668483]
+visible = false
+layout_mode = 0
+offset_left = 18.0
+offset_top = 22.0
+offset_right = 106.0
+offset_bottom = 110.0
+theme_type_variation = &"CooldownLabel"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Active" type="TextureRect" parent="." unique_id=612742870]
+visible = false
+layout_mode = 0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 132.0
+offset_bottom = 132.0
+mouse_filter = 2
+texture = ExtResource("6_x")
+
+[node name="Key" type="TextureRect" parent="." unique_id=1233653067]
+layout_mode = 0
+offset_left = 90.0
+offset_top = -2.0
+offset_right = 128.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("7_x")
+
+[node name="Label" type="Label" parent="Key" unique_id=1251276855]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 34.0
+offset_bottom = 28.0
+theme_type_variation = &"KeyTabLabel"
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -17,6 +17,8 @@ extends EnemyCharacter
 
 ## Trong stuck_time_limit giây mà đi được ít hơn chừng này (mét) thì tính là kẹt.
 const STUCK_MOVE := 0.3
+## Tốc độ tối thiểu khi phanh gần đích (m/s), để chắc chắn tới nơi chứ không nhích mãi.
+const ARRIVE_MIN_SPEED := 0.8
 
 @export_group("Độ cao")
 ## Khoảng cách từ mặt đất tới chân thân (mét). Giữ nhỏ để HurtArea còn phủ độ cao của đạn.
@@ -102,6 +104,9 @@ func move_to_point(point: Vector3, arrive_distance := 0.3) -> bool:
 	_track_stuck(delta)
 	var dir := _follow_wall(to.normalized())
 	var speed := get_move_speed()
+	# Gần đích thì chậm dần (phanh kịp với acceleration): dừng đúng chỗ, không trôi lố vào người chơi
+	var brake_speed := sqrt(2.0 * acceleration * (to.length() - arrive_distance))
+	speed = minf(speed, maxf(brake_speed, ARRIVE_MIN_SPEED))
 	var desired := (dir + _separation() * separation_strength) * speed
 	desired = desired.limit_length(speed)
 	_steer(Vector2(desired.x, desired.z), delta)

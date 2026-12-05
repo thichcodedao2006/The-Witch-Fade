@@ -1,0 +1,114 @@
+@tool
+## HUD chính – gom toàn bộ API để gameplay gọi (khung thiết kế 1920×1080).
+extends CanvasLayer
+class_name TWFHud
+
+const DMG := preload("res://ui/scenes/hud/damage_number.tscn")
+const ENEMY_BAR := preload("res://ui/scenes/hud/enemy_health_bar.tscn")
+const REACTION := preload("res://ui/scenes/hud/reaction_text.tscn")
+
+@onready var player: TWFPlayerFrame = $Root/PlayerFrame
+@onready var minimap: TWFMinimap = $Root/Minimap
+@onready var tracker: TWFQuestTracker = $Root/QuestTracker
+@onready var toasts: TWFToastStack = $Root/ToastStack
+@onready var skills: TWFSkillBar = $Root/SkillBar
+@onready var area_banner: TWFBanner = $Root/AreaBanner
+@onready var quest_banner: TWFBanner = $Root/QuestBanner
+@onready var boss: TWFBossBar = $Root/BossBar
+@onready var prompt: TWFInteractPrompt = $Root/InteractPrompt
+@onready var whisper_box: Control = $Root/Whisper
+@onready var whisper_label: Label = $Root/Whisper/Text
+@onready var vignette: TextureRect = $Root/LowHPVignette
+@onready var world_layer: Control = $Root/WorldLayer
+## Sổ phù thủy (Túi đồ / Kỹ năng / Nhiệm vụ). Có thể null nếu scene không gắn.
+@onready var book: TWFWitchBook = get_node_or_null("WitchBook")
+@onready var pact_gold: TWFPactGold = $Root/PactGold
+@onready var fishing_ui: TWFFishingUI = get_node_or_null("Root/FishingMinigame")
+@onready var consumable_slot: TWFConsumableSlot = get_node_or_null("Root/ConsumableSlot")
+## Khi chạy game: khung Root phủ kín cửa sổ và thu phóng đồng đều sao cho vùng thiết kế
+## luôn tối thiểu 1920×1080 → tỉ lệ giữa các thành phần giữ nguyên.
+@export var fit_viewport := true
+
+
+func _ready() -> void:
+	if not fit_viewport: return
+	_fit()
+	if not Engine.is_editor_hint():
+		get_viewport().size_changed.connect(_fit)
+
+
+## Gọi lại khi Player được tạo mới (chuyển khu, hồi sinh).
+func bind_skills(caster: SkillCaster) -> void:
+	skills.bind(caster)
+
+
+func _fit() -> void:
+	TWFUI.fit_control($Root, TWFUI.screen_size(self))
+
+# ---- Nhân vật ----
+func set_hp(cur: float, max_value: float) -> void:
+	player.set_hp(cur, max_value)
+	vignette.visible = cur <= max_value * 0.3
+func set_mana(cur: float, max_value: float) -> void: player.set_mana(cur, max_value)
+func set_stamina(cur: float, max_value: float) -> void: player.set_stamina(cur, max_value)
+func set_stamina_threshold(value: float) -> void: player.set_stamina_threshold(value)
+func flash_stamina_denied() -> void: player.flash_stamina_denied()
+func set_xp(current: int, needed: int) -> void: player.set_xp(current, needed)
+func set_level(lv: int) -> void: player.set_level(lv)
+func show_level_up(lv: int, points: int) -> void:
+	show_quest_banner("done", "Lên cấp %d" % lv, "+%d điểm kỹ năng" % points if points > 0 else "")
+func add_status(kind: String, seconds: float) -> void: player.add_status(kind, seconds)
+
+# ---- Tiền ----
+func set_gold(amount: int) -> void: player.set_gold(amount)
+
+# ---- Thông báo ----
+func toast(icon: Texture2D, text: String, sub_text := "", kind := "normal", lifetime := 3.5) -> void:
+	toasts.push(icon, text, sub_text, kind, lifetime)
+func show_area(sub_text: String, area_name: String, hold := -1.0) -> void:
+	area_banner.show_banner(area_name, sub_text, "", hold)
+	minimap.set_area_name(area_name)
+## kind: new | update | done | pre
+func show_quest_banner(kind: String, title: String, sub_text := "", hold := -1.0) -> void:
+	quest_banner.show_banner(title, sub_text, kind, hold)
+func whisper(text: String, seconds := 3.0) -> void:
+	whisper_label.text = "“%s”" % text
+	whisper_box.visible = true
+	whisper_box.modulate.a = 1.0
+	if seconds <= 0.0: return
+	var tw := create_tween()
+	tw.tween_interval(seconds)
+	tw.tween_property(whisper_box, "modulate:a", 0.0, 0.6)
+	tw.tween_callback(whisper_box.hide)
+
+# ---- Chiến đấu ----
+## Số sát thương tại vị trí 3D (cần Camera3D). kind: thuong | khac_che | chi_mang | bi_tru | hoi_mau
+func spawn_damage(world_pos: Vector3, amount: int, kind := "thuong") -> void:
+	var cam := get_viewport().get_camera_3d()
+	if cam: spawn_damage_screen(cam.unproject_position(world_pos), amount, kind)
+## screen_pos: pixel viewport (480×270) → đổi sang toạ độ thiết kế của WorldLayer.
+
+func spawn_damage_screen(screen_pos: Vector2, amount: int, kind := "thuong", animate := true) -> void:
+	var d: TWFDamageNumber = DMG.instantiate()
+	d.animate = animate
+	world_layer.add_child(d)
+	d.position = TWFUI.screen_to_local(world_layer, screen_pos)
+	d.setup(amount, kind)
+	
+## Chữ phản ứng nổi tại vị trí 3D (BÙNG NỔ!, BÙNG CHÁY!…).
+func spawn_reaction_text(world_pos: Vector3, text: String, color := Color("#FF8A3D"),
+		font_size := 46) -> void:
+	var cam := get_viewport().get_camera_3d()
+	if cam == null or cam.is_position_behind(world_pos):
+		return
+	var r: TWFReactionText = REACTION.instantiate()
+	world_layer.add_child(r)
+	r.position = TWFUI.screen_to_local(world_layer, cam.unproject_position(world_pos))
+	r.setup(text, color, font_size)
+
+## Tạo thanh máu bám theo một quái 3D
+func create_enemy_bar(target: Node3D) -> TWFEnemyHealthBar:
+	var b: TWFEnemyHealthBar = ENEMY_BAR.instantiate()
+	world_layer.add_child(b)
+	b.target = target
+	return b

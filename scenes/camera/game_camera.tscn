@@ -5,6 +5,9 @@
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_sfpkf"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="4_yktk8"]
 [ext_resource type="Script" uid="uid://ccmiitq0sdh7j" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_noise_emitter_3d.gd" id="5_jhgb0"]
+[ext_resource type="Script" uid="uid://cotxq5ahb021q" path="res://scripts/camera/camera_shaker.gd" id="5_sfpkf"]
+[ext_resource type="Script" uid="uid://cuffvge5ad4aa" path="res://addons/phantom_camera/scripts/resources/phantom_camera_noise_3d.gd" id="7_yktk8"]
+[ext_resource type="Script" uid="uid://ct26yjb5lt2s8" path="res://scripts/camera/camera_zoom.gd" id="8_yktk8"]
 
 [sub_resource type="Resource" id="Resource_ovgjj"]
 script = ExtResource("3_sfpkf")
@@ -17,6 +20,14 @@ fov = 25.0
 near = 1.0
 far = 300.0
 metadata/_custom_type_script = "uid://b8hhnqsugykly"
+
+[sub_resource type="Resource" id="Resource_tffgl"]
+script = ExtResource("7_yktk8")
+frequency = 20.0
+rotational_noise = false
+positional_noise = true
+positional_multiplier_z = 0.0
+metadata/_custom_type_script = "uid://cuffvge5ad4aa"
 
 [node name="GameCamera" type="Node3D" unique_id=2093508524]
 
@@ -47,8 +58,15 @@ follow_damping = true
 noise_emitter_layer = 1
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
-[node name="CameraShaker" type="Node" parent="." unique_id=545003147]
+[node name="CameraShaker" type="Node" parent="." unique_id=545003147 node_paths=PackedStringArray("emitter")]
+script = ExtResource("5_sfpkf")
+emitter = NodePath("NoiseEmitter")
 
 [node name="NoiseEmitter" type="Node3D" parent="CameraShaker" unique_id=649163290]
 script = ExtResource("5_jhgb0")
+noise = SubResource("Resource_tffgl")
 metadata/_custom_type_script = "uid://ccmiitq0sdh7j"
+
+[node name="CameraZoom" type="Node" parent="." unique_id=458561506 node_paths=PackedStringArray("pcam")]
+script = ExtResource("8_yktk8")
+pcam = NodePath("../PlayerPCamera")

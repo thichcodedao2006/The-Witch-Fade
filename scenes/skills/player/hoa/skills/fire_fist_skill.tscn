@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dgwdqqdfxiwr3"]
+
+[ext_resource type="Script" uid="uid://iksei828vrbi" path="res://scenes/skills/player/hoa/skills/fire_first_skill.gd" id="1_xfmk8"]
+[ext_resource type="SpriteFrames" uid="uid://creesscj5mul" path="res://assets/vfx/hoa/HOA-09/HOA-09_frames.tres" id="2_ep63g"]
+
+[node name="FireFistSkill" type="Node" unique_id=61005995]
+script = ExtResource("1_xfmk8")
+frames = ExtResource("2_ep63g")
+fist_half = 0.3
+hitstop_time = 0.13
+skill_id = &"HOA-09"

@@ -23,5 +23,6 @@ cooldown = Array[float]([5.0, 5.0])
 area_shape = 3
 area_size = Array[Vector2]([Vector2(4.5, 90), Vector2(4.5, 90)])
 cast_point = &"FlameCastPoint"
+cast_anim = &"channel_start"
 scene = ExtResource("3_scene")
 metadata/_custom_type_script = "uid://bnsxhyytkx3dg"

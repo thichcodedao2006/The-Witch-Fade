@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://hwtwmp5xst2u"]
+
+[ext_resource type="Script" uid="uid://by66afdw2irux" path="res://scenes/skills/player/hoa/instances/flame_trail.gd" id="1_yucwc"]
+[ext_resource type="SpriteFrames" uid="uid://d14la34n5x33u" path="res://assets/vfx/hoa/HOA-02/HOA-02_frames.tres" id="2_g4q78"]
+
+[node name="FlameTrail" type="Node3D" unique_id=1475401599]
+script = ExtResource("1_yucwc")
+frames = ExtResource("2_g4q78")

@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/scripts/skill_node.gd" id="1_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_04_KyNang/01_NutCay/Node_Well_Skill.png" id="2_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_04_KyNang/01_NutCay/Node_Mask_Skill.png" id="3_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_04_KyNang/01_NutCay/Node_Skill_Locked.png" id="4_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_04_KyNang/01_NutCay/Node_Lock.png" id="5_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_04_KyNang/01_NutCay/Node_Hover.png" id="6_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_04_KyNang/01_NutCay/Node_Caption_Plate.png" id="7_x"]
+[ext_resource type="PackedScene" path="res://ui/scenes/skills/unlock_vfx_skill.tscn" id="8_x"]
+
+[node name="SkillNode" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 76.0
+offset_bottom = 76.0
+mouse_filter = 0
+script = ExtResource("1_x")
+
+[node name="Well" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 76.0
+offset_bottom = 76.0
+mouse_filter = 2
+texture = ExtResource("2_x")
+
+[node name="Clip" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 76.0
+offset_bottom = 76.0
+mouse_filter = 2
+texture = ExtResource("3_x")
+clip_children = 1
+
+[node name="Icon" type="TextureRect" parent="Clip"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 76.0
+offset_bottom = 76.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Frame" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 84.0
+offset_bottom = 84.0
+mouse_filter = 2
+texture = ExtResource("4_x")
+
+[node name="Lock" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 20.0
+offset_right = 54.0
+offset_bottom = 56.0
+mouse_filter = 2
+texture = ExtResource("5_x")
+
+[node name="Hover" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 88.0
+offset_bottom = 88.0
+mouse_filter = 2
+texture = ExtResource("6_x")
+visible = false
+
+[node name="Caption" type="Control" parent="."]
+layout_mode = 0
+offset_left = -32.0
+offset_top = 80.0
+offset_right = 108.0
+offset_bottom = 102.0
+mouse_filter = 2
+
+[node name="Plate" type="TextureRect" parent="Caption"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 140.0
+offset_bottom = 22.0
+mouse_filter = 2
+texture = ExtResource("7_x")
+
+[node name="Label" type="Label" parent="Caption"]
+layout_mode = 0
+offset_left = -20.0
+offset_top = -2.0
+offset_right = 160.0
+offset_bottom = 24.0
+mouse_filter = 2
+theme_type_variation = &"CaptionLabel"
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VFX" parent="." instance=ExtResource("8_x")]
+layout_mode = 0
+offset_left = -142.0
+offset_top = -142.0
+offset_right = 218.0
+offset_bottom = 218.0
+mouse_filter = 2

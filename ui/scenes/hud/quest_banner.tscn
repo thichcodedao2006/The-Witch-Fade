@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bhva67axwum2w"]
+
+[ext_resource type="Texture2D" uid="uid://duhwhrggealjr" path="res://assets/ui/Man_01_HUD/05_ThongBao/BN_Quest_New.png" id="1_x"]
+[ext_resource type="Texture2D" uid="uid://62mi2trxrijn" path="res://assets/ui/Man_01_HUD/05_ThongBao/BN_Quest_Update.png" id="2_x"]
+[ext_resource type="Texture2D" uid="uid://c6p5s6ms0v4hu" path="res://assets/ui/Man_01_HUD/05_ThongBao/BN_Quest_Done.png" id="3_x"]
+[ext_resource type="Texture2D" uid="uid://cpb3h6hhjkc3p" path="res://assets/ui/Man_01_HUD/05_ThongBao/BN_Quest_Pre.png" id="4_x"]
+[ext_resource type="Script" uid="uid://bcbeie8j3fsr5" path="res://ui/scripts/banner.gd" id="5_x"]
+
+[node name="QuestBanner" type="Control" unique_id=1027090967]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 150.0
+mouse_filter = 2
+script = ExtResource("5_x")
+tex_new = ExtResource("1_x")
+tex_update = ExtResource("2_x")
+tex_done = ExtResource("3_x")
+tex_pre = ExtResource("4_x")
+
+[node name="Bg" type="TextureRect" parent="." unique_id=1756996834]
+layout_mode = 0
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 650.0
+offset_bottom = 160.0
+mouse_filter = 2
+texture = ExtResource("1_x")
+
+[node name="Kind" type="Label" parent="." unique_id=556033406]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 22.0
+offset_right = 602.0
+offset_bottom = 50.0
+theme_type_variation = &"BannerKind"
+text = "NHIỆM VỤ MỚI"
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="." unique_id=61193455]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 46.0
+offset_right = 602.0
+offset_bottom = 100.0
+theme_type_variation = &"BannerTitleInk"
+text = "Tên nhiệm vụ"
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Sub" type="Label" parent="." unique_id=1824847145]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 98.0
+offset_right = 602.0
+offset_bottom = 128.0
+theme_type_variation = &"BannerSubInk"
+vertical_alignment = 1
+text_overrun_behavior = 3

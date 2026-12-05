@@ -2,16 +2,15 @@
 
 [ext_resource type="Script" uid="uid://davqlx4c2v0on" path="res://scenes/player/player.gd" id="1_gmlin"]
 [ext_resource type="Shader" uid="uid://d3jxdmqjmfl5q" path="res://assets/shaders/enemy/hit_flash.gdshader" id="2_6cv16"]
-[ext_resource type="Texture2D" uid="uid://dgyqscdmpldcf" path="res://assets/characters/witch/spritesheets/witch_spritesheet.png" id="3_ioxgp"]
+[ext_resource type="Texture2D" uid="uid://cd6kdg7xmw6pf" path="res://assets/characters/new_witch/spritesheets/new_witch_cast_target.png" id="3_bbmj2"]
 [ext_resource type="Script" uid="uid://bytwgpxy1wbb3" path="res://scenes/player/states/idle.gd" id="4_0owmy"]
-[ext_resource type="AnimationLibrary" uid="uid://frdeafta1xic" path="res://assets/characters/witch/animations/witch_animations.tres" id="4_cnsyf"]
 [ext_resource type="Script" uid="uid://coy8holsj103m" path="res://scripts/area/hurt_area_3d.gd" id="4_qek5x"]
+[ext_resource type="AnimationLibrary" uid="uid://chda6gep6k8pd" path="res://assets/characters/new_witch/animations/new_witch_animations.tres" id="5_5mf0n"]
 [ext_resource type="Script" uid="uid://h5klldt70rah" path="res://scripts/area/interactor.gd" id="5_cnsyf"]
 [ext_resource type="Script" uid="uid://kx1fr4p8vy0f" path="res://scenes/player/states/walk.gd" id="5_qek5x"]
 [ext_resource type="Script" uid="uid://nbx8cmf2agbf" path="res://scenes/player/states/dash.gd" id="7_0owmy"]
 [ext_resource type="Script" uid="uid://cqn00yvsknulb" path="res://scenes/player/states/fall.gd" id="7_h17s1"]
-[ext_resource type="PackedScene" uid="uid://cc7hr0706m6a5" path="res://scenes/effects/Dash.tscn" id="9_5gtgg"]
-[ext_resource type="Texture2D" uid="uid://cps76bn48es36" path="res://assets/sprites/dust/dust.png" id="10_h17s1"]
+[ext_resource type="PackedScene" uid="uid://cc7hr0706m6a5" path="res://scenes/effects/dash.tscn" id="9_5gtgg"]
 [ext_resource type="Script" uid="uid://c6jvkw1dvst37" path="res://scenes/player/states/dead.gd" id="10_ioxgp"]
 [ext_resource type="Script" uid="uid://xof36pb4vqq6" path="res://scenes/player/states/hurt.gd" id="11_cnsyf"]
 [ext_resource type="Script" uid="uid://dfofvtwdlxlpy" path="res://scripts/components/health_component.gd" id="12_ugbui"]
@@ -23,84 +22,37 @@
 [ext_resource type="Script" uid="uid://bid16lttfyb3f" path="res://scripts/components/experience_component.gd" id="20_6cv16"]
 [ext_resource type="Script" uid="uid://gdxiht6hv2e5" path="res://scripts/components/skill_caster.gd" id="20_skcast"]
 [ext_resource type="Script" uid="uid://dnyp24lblf61t" path="res://scripts/components/stamina_component.gd" id="21_j4nxn"]
+[ext_resource type="Script" uid="uid://c0o75mklxvf40" path="res://scripts/components/footstep_dust.gd" id="21_tffgl"]
+[ext_resource type="PackedScene" uid="uid://rrwhc688mwj4" path="res://scenes/effects/dust_puff.tscn" id="22_bbmj2"]
 [ext_resource type="PackedScene" uid="uid://cveg5g618gyn6" path="res://scenes/skills/player/hoa/skills/ember_skill.tscn" id="23_j4nxn"]
+[ext_resource type="Texture2D" uid="uid://ckiis0e2yxw1b" path="res://assets/sprites/dust/dust_puff.png" id="23_kxw46"]
 [ext_resource type="Script" uid="uid://nn8vndcwpet0" path="res://scripts/inventory/item_inventory.gd" id="24_6cv16"]
+[ext_resource type="Texture2D" uid="uid://c208yyvuxyedb" path="res://assets/sprites/dust/dust_sand.png" id="24_8qxvo"]
 [ext_resource type="PackedScene" uid="uid://b35lg32b2argl" path="res://scenes/skills/player/hoa/skills/flamethrower_skill.tscn" id="24_28m0y"]
+[ext_resource type="Texture2D" uid="uid://bh3f3bygqnqnv" path="res://assets/sprites/dust/dust_clump.png" id="25_5q8fn"]
 [ext_resource type="Script" uid="uid://ck3aodwlw50qf" path="res://scripts/camera/player/see_through_point.gd" id="25_6cv16"]
 [ext_resource type="Script" uid="uid://cx5axqwydxt15" path="res://scripts/shaders/hit_flash.gd" id="25_007i1"]
+[ext_resource type="PackedScene" uid="uid://cfjbbyo4krapo" path="res://scenes/skills/player/hoa/skills/fire_spin_skill.tscn" id="25_uniwh"]
+[ext_resource type="PackedScene" uid="uid://dgwdqqdfxiwr3" path="res://scenes/skills/player/hoa/skills/fire_fist_skill.tscn" id="26_iqsei"]
+[ext_resource type="PackedScene" uid="uid://d3b1f0y4iafwo" path="res://scenes/skills/player/hoa/skills/hellfire_skill.tscn" id="27_tffgl"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_007i1"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tffgl"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_6cv16")
-shader_parameter/sprite_texture = ExtResource("3_ioxgp")
+shader_parameter/sprite_texture = ExtResource("3_bbmj2")
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_amount = 0.0
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fe31a"]
-height = 1.6713867
+height = 2.0847168
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ql73s"]
-radius = 0.60009766
-height = 1.8857422
+radius = 0.6699219
+height = 2.0825195
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ql73s"]
-
-[sub_resource type="Curve" id="Curve_h17s1"]
-_limits = [0.0, 2.0, 0.0, 1.0]
-_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(1, 1.5000001), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_h17s1"]
-curve = SubResource("Curve_h17s1")
-
-[sub_resource type="Gradient" id="Gradient_je7p5"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_j8300"]
-gradient = SubResource("Gradient_je7p5")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fm80t"]
-lifetime_randomness = 0.7
-angle_min = 306.00003
-angle_max = 360.00003
-gravity = Vector3(0, 0.3, 0)
-damping_min = 1.0
-damping_max = 1.5000001
-scale_min = 0.79999995
-color_ramp = SubResource("GradientTexture1D_j8300")
-anim_speed_min = 1.0
-anim_speed_max = 1.0
-anim_speed_curve = SubResource("CurveTexture_h17s1")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sdhfp"]
-transparency = 1
-shading_mode = 0
-albedo_texture = ExtResource("10_h17s1")
-texture_filter = 0
-billboard_mode = 3
-particles_anim_h_frames = 5
-particles_anim_v_frames = 1
-particles_anim_loop = false
-
-[sub_resource type="QuadMesh" id="QuadMesh_gx1jg"]
-material = SubResource("StandardMaterial3D_sdhfp")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h17s1"]
-lifetime_randomness = 0.7
-angle_min = 306.00003
-angle_max = 360.00003
-spread = 50.0
-initial_velocity_min = 1.5
-initial_velocity_max = 2.5
-gravity = Vector3(0, 0.3, 0)
-damping_min = 1.0
-damping_max = 1.5000001
-scale_min = 0.79999995
-color_ramp = SubResource("GradientTexture1D_j8300")
-anim_speed_min = 1.0
-anim_speed_max = 1.0
-anim_speed_curve = SubResource("CurveTexture_h17s1")
+size = Vector3(1, 1.2462158, 1.1293945)
 
 [node name="Player" type="CharacterBody3D" unique_id=1928380781 groups=["player"]]
 collision_layer = 2
@@ -109,43 +61,52 @@ floor_constant_speed = true
 floor_max_angle = 0.87266463
 floor_snap_length = 0.2
 script = ExtResource("1_gmlin")
+hurt_invulnerable_time = null
+blink_interval = null
+diagonal_release_grace = null
+gravity = null
+direction = null
 use_8_directions = true
+sprint_multiplier = null
+target_hurt_mask = null
 metadata/_custom_type_script = "uid://clw03abs2j8ss"
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=604982565]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7699561, 0.82243204)
-material_override = SubResource("ShaderMaterial_007i1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2394915, 0.82243204)
+material_override = SubResource("ShaderMaterial_tffgl")
 instance_shader_parameters/dim_exempt = 1.0
-offset = Vector2(0, 22)
-pixel_size = 0.03125
+offset = Vector2(0, 0.57)
+pixel_size = 0.0234375
 billboard = 1
 shaded = true
 texture_filter = 0
-texture = ExtResource("3_ioxgp")
+texture = ExtResource("3_bbmj2")
 hframes = 9
-vframes = 56
-frame = 288
+vframes = 8
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=69861185]
-libraries/ = ExtResource("4_cnsyf")
+libraries/ = ExtResource("5_5mf0n")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=612492034]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.79773295, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.004398, 0)
 shape = SubResource("CapsuleShape3D_fe31a")
 
 [node name="Direction" type="Node3D" parent="." unique_id=921974409]
 
 [node name="CastPoint" type="Marker3D" parent="Direction" unique_id=1852347286]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3452239, 1.442081)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8948324, 1.442081)
 
 [node name="RoiCastPoint" type="Marker3D" parent="Direction" unique_id=812414671]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4929775, 1.2873037)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7667905, 1.2873037)
 
 [node name="CompanionAnchor" type="Marker3D" parent="Direction" unique_id=2114061905]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1908119, 2.331224, 0.44447076)
 
 [node name="FlameCastPoint" type="Marker3D" parent="Direction" unique_id=470932355]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625064, 1.3918933)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9421861, 1.3918933)
+
+[node name="FistCastPoint" type="Marker3D" parent="Direction" unique_id=1594711441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 1.9)
 
 [node name="HurtArea3D" type="Area3D" parent="Direction" unique_id=1957971638]
 collision_layer = 4
@@ -156,7 +117,7 @@ element = 4
 metadata/_custom_type_script = "uid://coy8holsj103m"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/HurtArea3D" unique_id=826242385]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93140495, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0297936, 0)
 shape = SubResource("CapsuleShape3D_ql73s")
 
 [node name="Interactor" type="Area3D" parent="Direction" unique_id=2120782613]
@@ -167,7 +128,7 @@ script = ExtResource("5_cnsyf")
 metadata/_custom_type_script = "uid://h5klldt70rah"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/Interactor" unique_id=2079766835]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7557737, 0.9332652)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87888163, 0.9979625)
 shape = SubResource("BoxShape3D_ql73s")
 
 [node name="States" type="Node" parent="." unique_id=1365175893]
@@ -197,31 +158,7 @@ script = ExtResource("13_cnsyf")
 [node name="Cast" type="Node" parent="States" unique_id=1422801011]
 script = ExtResource("14_007i1")
 
-[node name="Dash" parent="." unique_id=259426976 node_paths=PackedStringArray("sprite", "dust_burst", "dust_trail", "body") instance=ExtResource("9_5gtgg")]
-distance = 4.0
-sprite = NodePath("../Sprite3D")
-ghost_color = Color(0.44833946, 0.8378286, 0.3200248, 1)
-dust_burst = NodePath("../DustBurst")
-dust_trail = NodePath("../DustTrail")
-body = NodePath("..")
-
-[node name="DustTrail" type="GPUParticles3D" parent="." unique_id=1204491215]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.239, 0.4)
-emitting = false
-lifetime = 0.6
-one_shot = true
-explosiveness = 0.7
-process_material = SubResource("ParticleProcessMaterial_fm80t")
-draw_pass_1 = SubResource("QuadMesh_gx1jg")
-
-[node name="DustBurst" type="GPUParticles3D" parent="." unique_id=40781684]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4182947, 0.4)
-emitting = false
-lifetime = 0.8
-one_shot = true
-explosiveness = 1.0
-process_material = SubResource("ParticleProcessMaterial_h17s1")
-draw_pass_1 = SubResource("QuadMesh_gx1jg")
+[node name="Dash" parent="." unique_id=259426976 instance=ExtResource("9_5gtgg")]
 
 [node name="HealthComponent" type="Node3D" parent="." unique_id=381889848]
 script = ExtResource("12_ugbui")
@@ -242,10 +179,17 @@ metadata/_custom_type_script = "uid://xe60xdto00vl"
 [node name="StaminaComponent" type="Node3D" parent="." unique_id=42605988]
 script = ExtResource("21_j4nxn")
 
+[node name="FootstepDust" type="Node3D" parent="." unique_id=536077799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3546599, 0.08162585)
+script = ExtResource("21_tffgl")
+puff_scene = ExtResource("22_bbmj2")
+textures = Array[Texture2D]([ExtResource("23_kxw46"), ExtResource("24_8qxvo"), ExtResource("25_5q8fn")])
+metadata/_custom_type_script = "uid://c0o75mklxvf40"
+
 [node name="SkillCaster" type="Node" parent="." unique_id=931318437]
 script = ExtResource("20_skcast")
 basic_scene = ExtResource("23_j4nxn")
-default_loadout = Array[PackedScene]([ExtResource("24_28m0y"), null, null, null])
+default_loadout = Array[PackedScene]([ExtResource("24_28m0y"), ExtResource("25_uniwh"), ExtResource("26_iqsei"), ExtResource("27_tffgl")])
 
 [node name="SkillInventory" type="Node" parent="." unique_id=69961387]
 script = ExtResource("19_lgqa7")

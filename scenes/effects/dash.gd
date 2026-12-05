@@ -1,35 +1,31 @@
-# dash_component.gd
+# dash.gd – DashComponent: nhào lộn né đòn
 class_name DashComponent
 extends Node
 
 signal dash_started(direction: Vector3)
 signal dash_finished
 
-@export var distance := 5.0          # mét
-@export var duration := 0.2          # giây
-@export var cooldown := 0.6          # tính từ lúc bắt đầu dash, phải > duration
-@export var iframe_time := 0.15
+## Quãng đường một cú lộn (mét).
+@export var distance := 4.5
+## Thời gian lộn mặc định. State Dash truyền độ dài anim dash_roll vào để khớp anim.
+@export var duration := 0.6
+## Hồi chiêu tính từ lúc bắt đầu lộn. Luôn tối thiểu = thời gian lộn + 0.05 s.
+@export var cooldown := 0.85
+## Thời gian bất tử tính từ đầu cú lộn (giây).
+@export var iframe_time := 0.35
+## Độ gắt của tốc độ: 1 = đều; > 1 = lao nhanh lúc đầu, chậm dần lúc đứng dậy.
+@export_range(1.0, 4.0, 0.1) var ease_power := 1.8
+## Qua tỉ lệ này của cú lộn, giữ phím hướng là bỏ phần đứng dậy để đi tiếp.
+@export_range(0.0, 1.0, 0.05) var cancel_after := 0.8
 
 @export_group("Stamina")
-@export var stamina_cost := 30.0             # mỗi lần dash tốn bấy nhiêu
-
-@export_group("Ghost")
-@export var sprite: Sprite3D                     # kéo Sprite3D của nhân vật vào đây
-@export var ghost_scene: PackedScene = preload("res://scenes/effects/DashGhost.tscn")
-@export var ghost_interval := 0.04               # khoảng cách giữa các bóng
-@export var ghost_color := Color(0.6, 0.8, 1.0)
-@export var ghost_z_offset := 0.02               # mét, càng lớn bóng càng lùi xa camera
-
-@export_group("Dust")
-@export var dust_burst: GPUParticles3D
-@export var dust_trail: GPUParticles3D           # kéo node DustTrail (con của Player) vào
-@export var body: CharacterBody3D                # kéo Player vào, để biết có đang đứng trên đất
+@export var stamina_cost := 30.0             # mỗi lần lộn tốn bấy nhiêu
 
 @onready var duration_timer: Timer = $Duration
 @onready var cooldown_timer: Timer = $Cooldown
 
 var direction := Vector3.ZERO
-var _ghost_timer := 0.0
+var _duration := 0.6
 
 
 func _ready() -> void:
@@ -38,80 +34,47 @@ func _ready() -> void:
 		t.autostart = false
 		t.process_callback = Timer.TIMER_PROCESS_PHYSICS
 	duration_timer.timeout.connect(_on_duration_timeout)
-	_stop_dust()
-
-func _physics_process(delta: float) -> void:
-	if not is_dashing():
-		return
-	_ghost_timer -= delta
-	if _ghost_timer <= 0.0:
-		instance_ghost()
-		_ghost_timer = ghost_interval
 
 func can_dash() -> bool:
 	return cooldown_timer.is_stopped() and not is_dashing()
 
-func start_dash(dir: Vector3) -> void:
+## Bắt đầu lộn theo dir. length > 0: dùng làm thời gian lộn (độ dài anim).
+func start_dash(dir: Vector3, length := -1.0) -> void:
 	direction = dir.normalized()
-	duration_timer.start(duration)
-	cooldown_timer.start(cooldown)
-	_ghost_timer = 0.0               # tạo bóng đầu tiên ngay frame đầu
-	_start_dust()
+	_duration = length if length > 0.0 else duration
+	duration_timer.start(_duration)
+	cooldown_timer.start(maxf(cooldown, _duration + 0.05))
 	dash_started.emit(direction)
-
-func instance_ghost() -> void:
-	if sprite == null or ghost_scene == null:
-		return
-	var ghost: Sprite3D = ghost_scene.instantiate()
-	ghost.texture = sprite.texture
-	ghost.hframes = sprite.hframes
-	ghost.vframes = sprite.vframes
-	ghost.frame = sprite.frame
-	ghost.flip_h = sprite.flip_h
-	ghost.offset = sprite.offset
-	ghost.pixel_size = sprite.pixel_size
-	ghost.billboard = sprite.billboard
-	var mat := ghost.material_override as ShaderMaterial
-	mat.set_shader_parameter("sprite_texture", sprite.texture)
-	mat.set_shader_parameter("ghost_color", ghost_color)
-	get_tree().current_scene.add_child(ghost)
-	ghost.global_transform = sprite.global_transform
-	ghost.global_position.z -= ghost_z_offset
 
 func is_dashing() -> bool:
 	return not duration_timer.is_stopped()
 
+## Tiến độ cú lộn 0 → 1.
+func get_progress() -> float:
+	if not is_dashing() or _duration <= 0.0:
+		return 1.0
+	return clampf(1.0 - duration_timer.time_left / _duration, 0.0, 1.0)
+
+## Quãng đường p(u) = 1 - (1 - u)^n  →  tốc độ = n·(1 - u)^(n-1) · distance / thời gian.
 func get_velocity() -> Vector3:
-	return direction * (distance / duration)
+	if not is_dashing():
+		return Vector3.ZERO
+	var u := get_progress()
+	var k := ease_power * pow(1.0 - u, ease_power - 1.0)
+	return direction * (distance / _duration) * k
+
+## Đã qua phần lộn chính, được hủy phần đứng dậy.
+func can_cancel() -> bool:
+	return is_dashing() and get_progress() >= cancel_after
 
 func is_invulnerable() -> bool:
-	return is_dashing() and (duration - duration_timer.time_left) < iframe_time
+	return is_dashing() and (_duration - duration_timer.time_left) < iframe_time
 
-## Dừng dash giữa chừng (bị trói, bị đánh trúng…). Vẫn phát dash_finished
-## để các hiệu ứng nghe signal này (bụi, âm thanh…) tắt đúng lúc.
+## Dừng lộn giữa chừng (bị trói, chết, hủy phần đứng dậy…). Vẫn phát dash_finished.
 func cancel() -> void:
 	if is_dashing():
 		duration_timer.stop()
-		_stop_dust()
 		dash_finished.emit()
 
 func _on_duration_timeout() -> void:
-	_stop_dust()
 	dash_finished.emit()
-
-func _start_dust() -> void:
-	if body != null and not body.is_on_floor():
-		return                                   # dash trên không thì không có bụi
-
-	if dust_trail:
-		dust_trail.restart()
-		dust_trail.emitting = true
-
-	if dust_burst:
-		var mat := dust_burst.process_material as ParticleProcessMaterial
-		mat.direction = -direction + Vector3.UP * 0.5   # bung ngược hướng dash, hơi hất lên
-		dust_burst.restart()
-
-func _stop_dust() -> void:
-	if dust_trail:
-		dust_trail.emitting = false

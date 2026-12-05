@@ -23,6 +23,11 @@ enum Aggression { AGGRESSIVE, NEUTRAL }
 @export var wander_radius := 0.0
 @export var attacks: Array[EnemyAttack] = []
 @export var phases: Array[EnemyPhase] = []
+## Đuổi tới tầm đòn gần nhất (max_range nhỏ nhất) thì đứng lại chờ hồi chiêu,
+## không lấn vào đẩy người chơi. Tắt: áp sát tới 1 m như cũ.
+@export var hold_at_attack_range := false
+## Đánh xong đứng nghỉ chừng này giây (lệch ±20%) rồi mới đuổi tiếp. 0 = đuổi ngay.
+@export var rest_after_attack := 0.0
 
 @export_group("Nhận đòn")
 ## Không bị đẩy lùi, không bị khựng.
@@ -37,4 +42,4 @@ enum Aggression { AGGRESSIVE, NEUTRAL }
 
 @export_group("Đặc tính")
 @export var is_boss := false
-@export var is_flying := false	
+@export var is_flying := false

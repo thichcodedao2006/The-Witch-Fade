@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://duot4ln0e6vx1"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Paper_Chip.png" id="1_x"]
+[ext_resource type="Script" path="res://ui/scripts/reward_chip.gd" id="3_x"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("1_x")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+
+[node name="RewardChip" type="PanelContainer"]
+offset_right = 180.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_2")
+script = ExtResource("3_x")
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Icon" type="TextureRect" parent="Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(32.0, 32.0)
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Row"]
+layout_mode = 2
+theme_type_variation = &"InkBodyBold"
+theme_override_font_sizes/font_size = 22
+text = "120 KN"
+vertical_alignment = 1

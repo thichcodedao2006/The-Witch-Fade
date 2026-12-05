@@ -1,0 +1,310 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/scripts/book_frame.gd" id="1_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Vignette.png" id="2_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Base.png" id="3_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Ribbon.png" id="4_x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Keycap.png" id="5_x"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
+texture = ExtResource("5_x")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+content_margin_left = 12.0
+content_margin_right = 12.0
+content_margin_top = 2.0
+content_margin_bottom = 4.0
+
+[node name="BookFrame" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 0
+script = ExtResource("1_x")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -1000.0
+offset_top = -1000.0
+offset_right = 2920.0
+offset_bottom = 2080.0
+mouse_filter = 2
+color = Color(0.0275, 0.0196, 0.0392, 0.7200)
+
+[node name="Vignette" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+texture = ExtResource("2_x")
+modulate = Color(1.0000, 1.0000, 1.0000, 0.8000)
+
+[node name="Base" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 110.0
+offset_right = 1780.0
+offset_bottom = 1010.0
+mouse_filter = 2
+texture = ExtResource("3_x")
+
+[node name="Ribbon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1650.0
+offset_top = 160.0
+offset_right = 1682.0
+offset_bottom = 1040.0
+mouse_filter = 2
+texture = ExtResource("4_x")
+visible = false
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 48.0
+offset_right = 550.0
+offset_bottom = 112.0
+mouse_filter = 2
+theme_type_variation = &"BookTitle"
+text = "Sổ phù thủy"
+vertical_alignment = 1
+
+[node name="KeyQ" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 491.0
+offset_top = 73.0
+offset_right = 529.0
+offset_bottom = 111.0
+mouse_filter = 2
+texture = ExtResource("5_x")
+
+[node name="Label" type="Label" parent="KeyQ"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 0.0
+offset_right = 36.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_type_variation = &"KeycapLabel"
+text = "Q"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tabs" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 64.0
+offset_right = 1342.0
+offset_bottom = 122.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Tab1" type="Button" parent="Tabs"]
+layout_mode = 2
+custom_minimum_size = Vector2(150.0, 58.0)
+focus_mode = 0
+theme_type_variation = &"BookTab"
+toggle_mode = true
+text = "Túi đồ"
+
+[node name="Tab2" type="Button" parent="Tabs"]
+layout_mode = 2
+custom_minimum_size = Vector2(150.0, 58.0)
+focus_mode = 0
+theme_type_variation = &"BookTab"
+toggle_mode = true
+text = "Kỹ năng"
+
+[node name="Tab3" type="Button" parent="Tabs"]
+layout_mode = 2
+custom_minimum_size = Vector2(150.0, 58.0)
+focus_mode = 0
+theme_type_variation = &"BookTab"
+toggle_mode = true
+text = "Nhiệm vụ"
+
+[node name="Tab4" type="Button" parent="Tabs"]
+layout_mode = 2
+custom_minimum_size = Vector2(150.0, 58.0)
+focus_mode = 0
+theme_type_variation = &"BookTab"
+toggle_mode = true
+text = "Bản đồ"
+
+[node name="Tab5" type="Button" parent="Tabs"]
+layout_mode = 2
+custom_minimum_size = Vector2(150.0, 58.0)
+focus_mode = 0
+theme_type_variation = &"BookTab"
+toggle_mode = true
+text = "Tài liệu"
+
+[node name="KeyE" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1373.0
+offset_top = 73.0
+offset_right = 1411.0
+offset_bottom = 111.0
+mouse_filter = 2
+texture = ExtResource("5_x")
+
+[node name="Label" type="Label" parent="KeyE"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 0.0
+offset_right = 36.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_type_variation = &"KeycapLabel"
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Footer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 1018.0
+offset_right = 1920.0
+offset_bottom = 1062.0
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 36
+
+[node name="Hint1" type="HBoxContainer" parent="Footer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Key" type="PanelContainer" parent="Footer/Hint1"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_6")
+
+[node name="Label" type="Label" parent="Footer/Hint1/Key"]
+layout_mode = 2
+theme_type_variation = &"KeycapLabel"
+text = "Esc"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="Footer/Hint1"]
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "Đóng"
+
+[node name="Hint2" type="HBoxContainer" parent="Footer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Key" type="PanelContainer" parent="Footer/Hint2"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_6")
+
+[node name="Label" type="Label" parent="Footer/Hint2/Key"]
+layout_mode = 2
+theme_type_variation = &"KeycapLabel"
+text = "Esc"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="Footer/Hint2"]
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "Đóng"
+
+[node name="Hint3" type="HBoxContainer" parent="Footer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Key" type="PanelContainer" parent="Footer/Hint3"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_6")
+
+[node name="Label" type="Label" parent="Footer/Hint3/Key"]
+layout_mode = 2
+theme_type_variation = &"KeycapLabel"
+text = "Esc"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="Footer/Hint3"]
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "Đóng"
+
+[node name="Hint4" type="HBoxContainer" parent="Footer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Key" type="PanelContainer" parent="Footer/Hint4"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_6")
+
+[node name="Label" type="Label" parent="Footer/Hint4/Key"]
+layout_mode = 2
+theme_type_variation = &"KeycapLabel"
+text = "Esc"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="Footer/Hint4"]
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "Đóng"
+
+[node name="Hint5" type="HBoxContainer" parent="Footer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Key" type="PanelContainer" parent="Footer/Hint5"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_6")
+
+[node name="Label" type="Label" parent="Footer/Hint5/Key"]
+layout_mode = 2
+theme_type_variation = &"KeycapLabel"
+text = "Esc"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="Footer/Hint5"]
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "Đóng"
+
+[node name="Hint6" type="HBoxContainer" parent="Footer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Key" type="PanelContainer" parent="Footer/Hint6"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_6")
+
+[node name="Label" type="Label" parent="Footer/Hint6/Key"]
+layout_mode = 2
+theme_type_variation = &"KeycapLabel"
+text = "Esc"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="Footer/Hint6"]
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "Đóng"

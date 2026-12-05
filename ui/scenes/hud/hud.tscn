@@ -1,0 +1,234 @@
+[gd_scene format=3 uid="uid://b0s74132jvx2x"]
+
+[ext_resource type="Script" uid="uid://hw1c56egw07t" path="res://ui/scripts/hud.gd" id="1_x"]
+[ext_resource type="Theme" uid="uid://cn2xph4q8xklx" path="res://ui/theme/twf_theme.tres" id="2_x"]
+[ext_resource type="Texture2D" uid="uid://5yq61yxk8ulc" path="res://assets/ui/01_HUD/10_HieuUngManHinh/HUD_Vignette_LowHP.png" id="3_x"]
+[ext_resource type="PackedScene" uid="uid://cygwd84et47t0" path="res://ui/scenes/hud/quest_tracker.tscn" id="4_x"]
+[ext_resource type="PackedScene" uid="uid://b1ebrknvwy4s0" path="res://ui/scenes/hud/player_frame.tscn" id="5_x"]
+[ext_resource type="PackedScene" uid="uid://b881qedakc2r4" path="res://ui/scenes/hud/minimap.tscn" id="6_x"]
+[ext_resource type="PackedScene" uid="uid://b6gc8ka0kb7sg" path="res://ui/scenes/hud/area_banner.tscn" id="7_x"]
+[ext_resource type="PackedScene" uid="uid://bhva67axwum2w" path="res://ui/scenes/hud/quest_banner.tscn" id="8_x"]
+[ext_resource type="PackedScene" path="res://ui/scenes/hud/boss_bar.tscn" id="9_x"]
+[ext_resource type="PackedScene" uid="uid://48o5ux8rosuq" path="res://ui/scenes/hud/skill_bar.tscn" id="10_x"]
+[ext_resource type="Texture2D" uid="uid://cqsy1tlm1hclr" path="res://assets/ui/Man_01_HUD/05_ThongBao/WH_Sigil.png" id="11_x"]
+[ext_resource type="Script" uid="uid://d4mn7qt5si4h1" path="res://ui/scripts/toast_stack.gd" id="12_x"]
+[ext_resource type="PackedScene" uid="uid://83r3wpl6jkqs" path="res://ui/scenes/hud/interact_prompt.tscn" id="13_x"]
+[ext_resource type="PackedScene" path="res://ui/scenes/book/witch_book.tscn" id="14_x"]
+[ext_resource type="Script" uid="uid://dqo648jmajrrv" path="res://ui/scripts/hud_binder.gd" id="15_x"]
+[ext_resource type="PackedScene" path="res://ui/scenes/hud/fishing_minigame.tscn" id="16_fishing"]
+[ext_resource type="PackedScene" path="res://ui/scenes/hud/consumable_slot.tscn" id="17_consumable"]
+
+[node name="HUD" type="CanvasLayer" unique_id=2012168031]
+script = ExtResource("1_x")
+
+[node name="Root" type="Control" parent="." unique_id=1410935404]
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(0.25, 0.25)
+mouse_filter = 2
+theme = ExtResource("2_x")
+
+[node name="LowHPVignette" type="TextureRect" parent="Root" unique_id=953172418]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_x")
+expand_mode = 1
+
+[node name="WorldLayer" type="Control" parent="Root" unique_id=773719025]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="QuestTracker" parent="Root" unique_id=335612420 instance=ExtResource("4_x")]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 40.0
+offset_top = -179.0
+offset_right = 510.0
+offset_bottom = 179.0
+grow_vertical = 2
+scale = Vector2(0.7, 0.7)
+
+[node name="PlayerFrame" parent="Root" unique_id=688292762 instance=ExtResource("5_x")]
+layout_mode = 1
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 710.0
+offset_bottom = 300.0
+
+[node name="Minimap" parent="Root" unique_id=1606787884 instance=ExtResource("6_x")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -270.0
+offset_top = 50.0
+offset_right = 30.0
+offset_bottom = 424.0
+grow_horizontal = 0
+scale = Vector2(0.7, 0.7)
+
+[node name="AreaBanner" parent="Root" unique_id=262632399 instance=ExtResource("7_x")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -380.0
+offset_top = 290.0
+offset_right = 380.0
+offset_bottom = 422.0
+grow_horizontal = 2
+
+[node name="QuestBanner" parent="Root" unique_id=1313352840 instance=ExtResource("8_x")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -320.0
+offset_top = 200.0
+offset_right = 320.0
+offset_bottom = 350.0
+grow_horizontal = 2
+
+[node name="BossBar" parent="Root" unique_id=1660556590 instance=ExtResource("9_x")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -450.0
+offset_top = -340.0
+offset_right = 450.0
+offset_bottom = -210.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="SkillBar" parent="Root" unique_id=1989387303 instance=ExtResource("10_x")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -160.0
+offset_right = 460.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.7, 0.7)
+
+[node name="Whisper" type="VBoxContainer" parent="Root" unique_id=2028359991]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -520.0
+offset_top = -470.0
+offset_right = 520.0
+offset_bottom = -360.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 2
+
+[node name="Header" type="HBoxContainer" parent="Root/Whisper" unique_id=1558708804]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Sigil" type="TextureRect" parent="Root/Whisper/Header" unique_id=892306615]
+custom_minimum_size = Vector2(28, 34)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("11_x")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Root/Whisper/Header" unique_id=140120058]
+layout_mode = 2
+theme_type_variation = &"CapsLabel"
+text = "THỰC THỂ"
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="Root/Whisper" unique_id=1950084041]
+layout_mode = 2
+theme_type_variation = &"WhisperLabel"
+text = "“Lời thì thầm”"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ToastStack" type="VBoxContainer" parent="Root" unique_id=786846543]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -460.0
+offset_top = -560.0
+offset_right = -24.0
+offset_bottom = -210.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 2
+script = ExtResource("12_x")
+
+[node name="InteractPrompt" parent="Root" unique_id=1346924311 instance=ExtResource("13_x")]
+layout_mode = 0
+
+[node name="FishingMinigame" parent="Root" instance=ExtResource("16_fishing")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = -390.0
+offset_right = 340.0
+offset_bottom = -205.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ConsumableSlot" parent="Root" instance=ExtResource("17_consumable")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 290.0
+offset_top = -126.0
+offset_right = 590.0
+offset_bottom = -58.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="WitchBook" parent="." unique_id=59070066 instance=ExtResource("14_x")]
+
+[node name="HUDBinder" type="Node" parent="." unique_id=1804237236]
+script = ExtResource("15_x")

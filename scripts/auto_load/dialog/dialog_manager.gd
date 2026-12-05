@@ -6,14 +6,19 @@ extends Node
 ## - Hết timeline: mở khóa, phát dialog_ended.
 ## - Sự kiện Signal trong timeline được dịch thành hành động trong game.
 ##   Cú pháp: "flag:ten_co"  "unflag:ten_co"  (sau này thêm "quest:id", "item:id:so_luong"…)
+## - Hội thoại ngoài cutscene: giữ thế giới (quái, đạn dừng logic, vẫn chạy animation),
+##   người chơi không mất máu. Hội thoại trong cutscene: Cutscene.world_mode quyết định.
 
 signal dialog_started(timeline: String)
 signal dialog_ended(timeline: String)
 
 ## Lớp vẽ của hộp thoại (trên HUD = 10).
 @export var dialog_layer := 30
+## Nói chuyện (ngoài cutscene) thì dừng quái và đạn, hết thoại chạy tiếp.
+@export var hold_world_in_dialog := true
 
 var current := ""
+var _holding_world := false
 
 func _ready() -> void:
 	# Nạp lại danh sách .dch / .dtl trong bộ nhớ (không ghi đè project.godot)
@@ -31,6 +36,7 @@ func start(timeline: String) -> void:
 		return
 	current = timeline
 	_set_player_controls(false)
+	_set_world_held(true)
 	EventBus.interact_prompt_hidden.emit()
 	dialog_started.emit(timeline)
 	var layout: Node = Dialogic.start(_resolve_timeline(timeline))
@@ -48,7 +54,22 @@ func _on_timeline_ended() -> void:
 	var finished := current
 	current = ""
 	_set_player_controls(true)
+	_set_world_held(false)
 	dialog_ended.emit(finished)
+
+## Giữ thế giới trước rồi mới bảo vệ người chơi (nhả theo thứ tự ngược lại),
+## để quái đang bị giữ không bỏ mục tiêu.
+func _set_world_held(on: bool) -> void:
+	if on:
+		if not hold_world_in_dialog or _holding_world or CutsceneDirector.is_playing():
+			return
+		_holding_world = true
+		CutsceneDirector.hold_world(self)
+		CutsceneDirector.protect_player(self)
+	elif _holding_world:
+		_holding_world = false
+		CutsceneDirector.release_world(self)
+		CutsceneDirector.unprotect_player(self)
 
 ## Dịch signal trong timeline thành hành động của game. WorldState là nguồn sự thật.
 func _on_signal_event(argument: Variant) -> void:

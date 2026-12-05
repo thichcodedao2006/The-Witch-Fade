@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/scripts/witch_book.gd" id="1_x"]
+[ext_resource type="PackedScene" path="res://ui/scenes/equipment/equipment.tscn" id="2_x"]
+[ext_resource type="Script" path="res://ui/scripts/equipment_binder.gd" id="3_x"]
+[ext_resource type="PackedScene" path="res://ui/scenes/skills/skill_tree.tscn" id="4_x"]
+[ext_resource type="Script" path="res://ui/scripts/skill_tree_binder.gd" id="5_x"]
+[ext_resource type="PackedScene" path="res://ui/scenes/quest/quest_journal.tscn" id="6_x"]
+[ext_resource type="Script" path="res://ui/scripts/quest_journal_binder.gd" id="7_x"]
+
+[node name="WitchBook" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+visible = false
+script = ExtResource("1_x")
+
+[node name="Inventory" parent="." instance=ExtResource("2_x")]
+visible = false
+
+[node name="Binder" type="Node" parent="Inventory"]
+script = ExtResource("3_x")
+
+[node name="Skills" parent="." instance=ExtResource("4_x")]
+visible = false
+
+[node name="Binder" type="Node" parent="Skills"]
+script = ExtResource("5_x")
+
+[node name="Journal" parent="." instance=ExtResource("6_x")]
+visible = false
+
+[node name="Binder" type="Node" parent="Journal"]
+script = ExtResource("7_x")

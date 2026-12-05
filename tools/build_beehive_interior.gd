@@ -29,7 +29,7 @@ const SHADER_BIO_PATH := "res://assets/shaders/world/hive_bio_glow.gdshader"
 
 const PLAYER_SCENE_PATH := "res://scenes/player/player.tscn"
 const CAMERA_SCENE_PATH := "res://scenes/camera/game_camera.tscn"
-const HUD_SCENE_PATH := "res://UI/Scenes/HUD.tscn"
+const HUD_SCENE_PATH := "res://ui/scenes/hud/hud.tscn"
 const BEE_SCENE_PATH := "res://scenes/enemy/moc/bee.tscn"
 const QUEEN_BEE_SCENE_PATH := "res://scenes/enemy/moc/queen_bee.tscn"
 const QUEST_ZONE_SCENE_PATH := "res://scripts/area/quest_zone.tscn"
@@ -38,7 +38,7 @@ const TRANSITION_ZONE_SCRIPT := "res://scripts/area/area_transition_zone.gd"
 const CUTSCENE_SCRIPT := "res://scripts/cutscene/cutscene.gd"
 const CAMERA_FOCUS_STEP_SCRIPT := "res://scripts/cutscene/steps/camera_focus_step.gd"
 const BOSS_INTRO_STEP_SCRIPT := "res://scripts/cutscene/steps/boss_intro_step.gd"
-const WOOD_SCENE_PATH := "res://levels/level1/Wood.tscn"
+const WOOD_SCENE_PATH := "res://levels/level1/wood.tscn"
 
 # Lưới gọn ôm sát hang chữ S + dải tường mỏng ~6.8m (giảm mạnh số ô & tam giác!)
 const GRID_X_MIN := -48.0
