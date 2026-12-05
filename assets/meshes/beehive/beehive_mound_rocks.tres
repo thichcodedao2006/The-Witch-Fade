@@ -1,7 +1,7 @@
-[gd_resource type="ArrayMesh" format=4]
+[gd_resource type="ArrayMesh" format=4 uid="uid://c4v1vfqpyp00d"]
 
-[ext_resource type="Shader" path="res://assets/shaders/world/see_through_env.gdshader" id="1_aw5rq"]
-[ext_resource type="Texture2D" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_RockTrim_BaseColor.png" id="2_87650"]
+[ext_resource type="Shader" uid="uid://cyh1hmdniq24" path="res://assets/shaders/world/see_through_env.gdshader" id="1_aw5rq"]
+[ext_resource type="Texture2D" uid="uid://cjkvnccfnq4st" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_RockTrim_BaseColor.png" id="2_87650"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_52q23"]
 render_priority = 0
@@ -9,27 +9,27 @@ shader = ExtResource("1_aw5rq")
 shader_parameter/albedo_texture = ExtResource("2_87650")
 shader_parameter/albedo_color = Color(1.12, 1.02, 0.92, 1)
 shader_parameter/use_vertex_color = true
-shader_parameter/alpha_scissor = null
+shader_parameter/alpha_scissor = 0.0
 shader_parameter/uv1_scale = Vector3(1, 1, 1)
-shader_parameter/uv1_offset = null
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/fade_opacity = 0.35
 shader_parameter/fade_shadow = false
 shader_parameter/auto_fade = false
-shader_parameter/occluder_bottom = null
-shader_parameter/occluder_top = null
-shader_parameter/occluder_radius = null
-shader_parameter/occluder_center = null
-shader_parameter/fade_corridor = null
-shader_parameter/player_height = null
-shader_parameter/view_slope = null
-shader_parameter/debug_fade = null
+shader_parameter/occluder_bottom = 1.0
+shader_parameter/occluder_top = 3.0
+shader_parameter/occluder_radius = 1.2
+shader_parameter/occluder_center = Vector2(0, 0)
+shader_parameter/fade_corridor = false
+shader_parameter/player_height = 1.6
+shader_parameter/view_slope = 1.0
+shader_parameter/debug_fade = false
 shader_parameter/wind_strength = 0.0
-shader_parameter/wind_speed = null
-shader_parameter/wind_height_start = null
-shader_parameter/wind_height_scale = null
-shader_parameter/leaf_flutter_strength = null
-shader_parameter/leaf_flutter_speed = null
-shader_parameter/wind_direction = null
+shader_parameter/wind_speed = 1.6
+shader_parameter/wind_height_start = 1.2
+shader_parameter/wind_height_scale = 2.5
+shader_parameter/leaf_flutter_strength = 0.04
+shader_parameter/leaf_flutter_speed = 4.2
+shader_parameter/wind_direction = Vector2(1, 0.35)
 
 [resource]
 _surfaces = [{

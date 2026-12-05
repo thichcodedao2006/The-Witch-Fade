@@ -1,4 +1,4 @@
-[gd_resource type="ArrayMesh" format=4]
+[gd_resource type="ArrayMesh" format=4 uid="uid://rykilyatj2wa"]
 
 [ext_resource type="Texture2D" path="res://assets/meshes/fallen_tree/tex_fallen_heartwood.tres" id="1_b0sja"]
 

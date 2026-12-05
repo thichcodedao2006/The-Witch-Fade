@@ -32,6 +32,8 @@ func _ready() -> void:
 	EventBus.area_change_finished.connect(_redraw_tracker.unbind(1))   # sau load save / đổi map
 	EventBus.boss_fight_started.connect(_on_boss_fight_started)
 	EventBus.boss_fight_ended.connect(_on_boss_fight_ended)
+	EventBus.toast_requested.connect(_on_toast_requested)
+	EventBus.fishing_state_changed.connect(_on_fishing_state_changed)
 
 	await get_tree().process_frame            # chờ Player và các component _ready xong
 	bind_player(get_tree().get_first_node_in_group(Constants.Groups.PLAYER) as PlayerCharacter)
@@ -186,3 +188,14 @@ func _unbind_boss() -> void:
 			and _boss.health.health_changed.is_connected(_on_boss_hp_changed):
 		_boss.health.health_changed.disconnect(_on_boss_hp_changed)
 	_boss = null
+
+
+# =================== Câu cá & Thông báo chung ===================
+
+func _on_toast_requested(icon: Texture2D, text: String, sub_text: String, kind: String) -> void:
+	hud.toast(icon, text, sub_text, kind)
+
+
+func _on_fishing_state_changed(state: StringName, payload: Dictionary) -> void:
+	if hud.fishing_ui:
+		hud.fishing_ui.show_state(state, payload)

@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://83r3wpl6jkqs" path="res://UI/Scenes/HUD/Interact_Prompt.tscn" id="13_x"]
 [ext_resource type="PackedScene" path="res://UI/Scenes/Book/WitchBook.tscn" id="14_x"]
 [ext_resource type="Script" uid="uid://dqo648jmajrrv" path="res://UI/Scripts/hud_binder.gd" id="15_x"]
+[ext_resource type="PackedScene" path="res://UI/Scenes/HUD/Fishing_Minigame.tscn" id="16_fishing"]
 
 [node name="HUD" type="CanvasLayer" unique_id=2012168031]
 script = ExtResource("1_x")
@@ -197,6 +198,20 @@ script = ExtResource("12_x")
 
 [node name="InteractPrompt" parent="Root" unique_id=1346924311 instance=ExtResource("13_x")]
 layout_mode = 0
+
+[node name="FishingMinigame" parent="Root" instance=ExtResource("16_fishing")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = -390.0
+offset_right = 340.0
+offset_bottom = -205.0
+grow_horizontal = 2
+grow_vertical = 0
 
 [node name="WitchBook" parent="." unique_id=59070066 instance=ExtResource("14_x")]
 

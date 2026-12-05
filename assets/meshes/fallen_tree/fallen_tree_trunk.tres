@@ -1,7 +1,7 @@
-[gd_resource type="ArrayMesh" format=4]
+[gd_resource type="ArrayMesh" format=4 uid="uid://c7oqsvwndj85k"]
 
-[ext_resource type="Texture2D" path="res://assets/nature_pack/Bark_DeadTree.png" id="1_pvuwc"]
-[ext_resource type="Texture2D" path="res://assets/nature_pack/Bark_DeadTree_Normal.png" id="2_c6xyp"]
+[ext_resource type="Texture2D" uid="uid://ba354j6g5jqff" path="res://assets/nature_pack/Bark_DeadTree.png" id="1_pvuwc"]
+[ext_resource type="Texture2D" uid="uid://drv2hpgqm6tcn" path="res://assets/nature_pack/Bark_DeadTree_Normal.png" id="2_c6xyp"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p68wt"]
 vertex_color_use_as_albedo = true

@@ -63,6 +63,14 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/interactables/small_hive_cluster.tscn" id="69_small_hive"]
 [ext_resource type="PackedScene" path="res://scenes/objects/interactables/inspectable_wrecked_cart.tscn" id="72_cart"]
 [ext_resource type="PackedScene" path="res://scenes/objects/interactables/inspectable_wax_trail.tscn" id="73_wax_trail"]
+[ext_resource type="Script" uid="uid://d2l3ol0kflt4u" path="res://scripts/ambient/ambient_critter_zone.gd" id="74_critter_zone"]
+[ext_resource type="PackedScene" path="res://scenes/ambient/butterfly.tscn" id="75_butterfly"]
+[ext_resource type="PackedScene" path="res://scenes/ambient/bird.tscn" id="76_bird"]
+[ext_resource type="PackedScene" path="res://scenes/ambient/frog.tscn" id="77_frog"]
+[ext_resource type="PackedScene" path="res://scenes/ambient/fish_shadow.tscn" id="78_fish_shadow"]
+[ext_resource type="PackedScene" path="res://scenes/ambient/fireflies.tscn" id="79_fireflies"]
+[ext_resource type="PackedScene" path="res://scenes/objects/fishing/fishing_spot.tscn" id="80_fishing_spot"]
+[ext_resource type="PackedScene" path="res://scenes/npc/moc/fisherman.tscn" id="81_fisherman"]
 [ext_resource type="Script" uid="uid://cjhtswoirq1y1" path="res://scenes/effects/cloud_shadow_overlay.gd" id="cloud_shadow_overlay_script"]
 [ext_resource type="Shader" uid="uid://bocttgdbtfvv0" path="res://assets/shaders/cloud_shadow_overlay.gdshader" id="cloud_shadow_overlay_shader"]
 [ext_resource type="MeshLibrary" uid="uid://bq00wumq6dk4w" path="res://assets/meshes/foliage_library.meshlib" id="foliage_lib"]
@@ -97,7 +105,7 @@ metadata/_custom_type_script = "uid://b8hhnqsugykly"
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_oxso8"]
 load_path = "res://.godot/imported/foxy_hat_sprite_sheet.png-5ecea6bb4194b702f30fedb9553b7744.ctex"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_74hrj"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rcvxp"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_ofqvb")
@@ -161,7 +169,7 @@ shader_parameter/wind_direction = Vector2(1, 0.35)
 shader_parameter/box_half_extents = Vector3(80, 40, 80)
 shader_parameter/edge_fade = 12.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_5binx"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4ip3m"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -190,7 +198,7 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_leaf_life"]
 gradient = SubResource("Gradient_leaf_life")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_uk8kt"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xdpvu"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -208,7 +216,7 @@ scale_max = 1.25
 color_ramp = SubResource("GradientTexture1D_leaf_life")
 anim_offset_max = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_iappn"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gicrr"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -230,7 +238,7 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2g8m6"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_niyy6"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -248,7 +256,7 @@ scale_max = 1.25
 color_ramp = SubResource("GradientTexture1D_leaf_life")
 anim_offset_max = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ver88"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_igcsn"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -270,7 +278,7 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_kvjpf"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ow045"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -342,7 +350,7 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 373.65295, 7.3310776, 33.056503)
 
 [node name="Sprite3D" parent="Player" index="0" unique_id=604982565]
-material_override = SubResource("ShaderMaterial_74hrj")
+material_override = SubResource("ShaderMaterial_rcvxp")
 
 [node name="Companion" parent="." unique_id=667874076 instance=ExtResource("4_6252v")]
 collision_layer = 1
@@ -509,22 +517,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 346, 3, 197)
 
 [node name="FallingLeaves" parent="Leaves" unique_id=224373069 instance=ExtResource("17_84jg4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 240.13065, 14.790894, 48.789673)
-material_override = SubResource("ShaderMaterial_5binx")
+material_override = SubResource("ShaderMaterial_4ip3m")
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_uk8kt")
+process_material = SubResource("ParticleProcessMaterial_xdpvu")
 
 [node name="FallingLeaves3" parent="Leaves" unique_id=1538924119 instance=ExtResource("17_84jg4")]
 transform = Transform3D(4.5, 0, 0, 0, 1.5, 0, 0, 0, 3, 96.16794, 33.184937, 52.37142)
-material_override = SubResource("ShaderMaterial_iappn")
+material_override = SubResource("ShaderMaterial_gicrr")
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_2g8m6")
+process_material = SubResource("ParticleProcessMaterial_niyy6")
 
 [node name="FallingLeaves2" parent="Leaves" unique_id=311733118 instance=ExtResource("17_84jg4")]
 transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 353.9499, 14.791, 98.17208)
-material_override = SubResource("ShaderMaterial_ver88")
+material_override = SubResource("ShaderMaterial_igcsn")
 lifetime = 20.0
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_kvjpf")
+process_material = SubResource("ParticleProcessMaterial_ow045")
 
 [node name="HUD" parent="." unique_id=238904527 instance=ExtResource("13_f8gpv")]
 
@@ -652,6 +660,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 367.43887, 1.3433547, 125.734
 data = ExtResource("52_fj8i2")
 scared_until_flag = "moc.village.cleared"
 anim_scared = "cower"
+
+[node name="Fisherman" parent="NPCs" unique_id=617921713 instance=ExtResource("81_fisherman")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 348.806, 4.2954345, 182.51306)
+avoid_obstacles = true
+probe_length = 1.2
+probe_height = 0.6
+probe_angles = [30.0, 60.0, 90.0, 120.0]
+probe_mask = 1
+check_ledge = false
+detour_hold = 0.4
 
 [node name="MQ_MOC_01" type="Node3D" parent="." unique_id=1325717195]
 
@@ -905,42 +923,42 @@ transform = Transform3D(0.1443125, 0, 0.9895322, 0, 1, 0, -0.9895322, 0, 0.14431
 [node name="WalkTarget" type="Marker3D" parent="SpawnPoints/FromBeehive" unique_id=1592764774]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.8)
 
-[node name="Khu1Interactables" type="Node3D" parent="."]
+[node name="Khu1Interactables" type="Node3D" parent="." unique_id=1850758658]
 
-[node name="FallenTree_StairEntry" parent="Khu1Interactables" instance=ExtResource("67_fallen_tree")]
-transform = Transform3D(0.06975647, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975647, 137.5, 3.0, 132.5)
+[node name="FallenTree_StairEntry" parent="Khu1Interactables" unique_id=944360103 instance=ExtResource("67_fallen_tree")]
+transform = Transform3D(0.06975647, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975647, 137.5, 3, 132.5)
 state_flag = "moc.khu1.log_stair_cleared"
 
-[node name="SmallHive_NorthTrail" parent="Khu1Interactables" instance=ExtResource("69_small_hive")]
-transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 130.0, 3.0, 136.5)
+[node name="SmallHive_NorthTrail" parent="Khu1Interactables" unique_id=906015137 instance=ExtResource("69_small_hive")]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 130, 3, 136.5)
 state_flag = "moc.khu1.small_hive_north"
 
-[node name="WreckedCart_Khu1" parent="Khu1Interactables" instance=ExtResource("72_cart")]
-transform = Transform3D(0.81915206, 0, 0.57357645, 0, 1, 0, -0.57357645, 0, 0.81915206, 124.5, 3.0, 145.0)
+[node name="WreckedCart_Khu1" parent="Khu1Interactables" unique_id=240673014 instance=ExtResource("72_cart")]
+transform = Transform3D(0.81915206, 0, 0.57357645, 0, 1, 0, -0.57357645, 0, 0.81915206, 124.5, 3, 145)
 inspected_flag = "moc.khu1.clue_cart"
 
-[node name="SmallHive_MidTrail" parent="Khu1Interactables" instance=ExtResource("69_small_hive")]
-transform = Transform3D(0.5, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, 0.5, 121.0, 3.0, 154.5)
+[node name="SmallHive_MidTrail" parent="Khu1Interactables" unique_id=470638256 instance=ExtResource("69_small_hive")]
+transform = Transform3D(0.5, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, 0.5, 121, 3, 154.5)
 state_flag = "moc.khu1.small_hive_mid"
 
-[node name="WaxTrail_Approach" parent="Khu1Interactables" instance=ExtResource("73_wax_trail")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134.5, 3.0, 162.5)
+[node name="WaxTrail_Approach" parent="Khu1Interactables" unique_id=1047447605 instance=ExtResource("73_wax_trail")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134.5, 3, 162.5)
 inspected_flag = "moc.khu1.clue_wax_approach"
 
-[node name="FallenTree_HiveApproach" parent="Khu1Interactables" instance=ExtResource("67_fallen_tree")]
-transform = Transform3D(0.17364818, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364818, 131.0, 3.0, 169.5)
+[node name="FallenTree_HiveApproach" parent="Khu1Interactables" unique_id=603990103 instance=ExtResource("67_fallen_tree")]
+transform = Transform3D(0.17364818, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364818, 131, 3, 169.5)
 state_flag = "moc.khu1.log_hive_approach_cleared"
 
-[node name="SmallHive_NearDoor" parent="Khu1Interactables" instance=ExtResource("69_small_hive")]
-transform = Transform3D(-0.5, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.5, 123.5, 3.0, 176.5)
+[node name="SmallHive_NearDoor" parent="Khu1Interactables" unique_id=1735635723 instance=ExtResource("69_small_hive")]
+transform = Transform3D(-0.5, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.5, 123.5, 3, 176.5)
 state_flag = "moc.khu1.small_hive_door"
 
-[node name="FallenTree_SouthFlank" parent="Khu1Interactables" instance=ExtResource("67_fallen_tree")]
-transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, 118.5, 3.0, 181.5)
+[node name="FallenTree_SouthFlank" parent="Khu1Interactables" unique_id=2018927250 instance=ExtResource("67_fallen_tree")]
+transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, 118.5, 3, 181.5)
 state_flag = "moc.khu1.log_south_flank_cleared"
 
-[node name="SmallHive_SouthTrail" parent="Khu1Interactables" instance=ExtResource("69_small_hive")]
-transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 135.0, 3.0, 188.0)
+[node name="SmallHive_SouthTrail" parent="Khu1Interactables" unique_id=1383074667 instance=ExtResource("69_small_hive")]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 135, 3, 188)
 state_flag = "moc.khu1.small_hive_south"
 
 [node name="OpeningCutscene" parent="." unique_id=1992609552 instance=ExtResource("65_gatjw")]
@@ -958,6 +976,166 @@ timeline = "opening_scout"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Zones/ScoutZone" unique_id=844775720]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.540039, -3.5410156, 0)
 shape = SubResource("BoxShape3D_ql73s")
+
+[node name="FishingSpots" type="Node3D" parent="." unique_id=1052484278]
+
+[node name="FishingSpot_HoLangDong" parent="FishingSpots" unique_id=140969869 instance=ExtResource("80_fishing_spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 340.5, 3, 188.5)
+
+[node name="FishingSpot_CauDa" parent="FishingSpots" unique_id=1024848690 instance=ExtResource("80_fishing_spot")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 273.5, 1, 171)
+
+[node name="FishingSpot_SuoiThieng" parent="FishingSpots" unique_id=1484294576 instance=ExtResource("80_fishing_spot")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 207.5, 1, 57.5)
+
+[node name="AmbientWildlife" type="Node3D" parent="." unique_id=51120613]
+
+[node name="FishZone_Waterfall" type="Node3D" parent="AmbientWildlife" unique_id=360131577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 306.5, -0.09, 39)
+script = ExtResource("74_critter_zone")
+critter_scene = ExtResource("78_fish_shadow")
+count = 5
+spawn_radius = 4.5
+
+[node name="FishZone_HoLangDong" type="Node3D" parent="AmbientWildlife" unique_id=1594005836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 342, 1.91, 200)
+script = ExtResource("74_critter_zone")
+critter_scene = ExtResource("78_fish_shadow")
+count = 7
+spawn_radius = 8.0
+wander_radius = 8.5
+
+[node name="FishZone_CauDa" type="Node3D" parent="AmbientWildlife" unique_id=1614284967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 267.5, -0.09, 173)
+script = ExtResource("74_critter_zone")
+critter_scene = ExtResource("78_fish_shadow")
+spawn_radius = 4.0
+wander_radius = 4.5
+
+[node name="FishZone_SuoiThieng" type="Node3D" parent="AmbientWildlife" unique_id=1769560454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 206.5, -0.09, 48)
+script = ExtResource("74_critter_zone")
+critter_scene = ExtResource("78_fish_shadow")
+count = 6
+spawn_radius = 6.0
+wander_radius = 6.5
+
+[node name="FrogZone_Waterfall" type="Node3D" parent="AmbientWildlife" unique_id=1630722717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 313.8, 1.1, 40.5)
+script = ExtResource("74_critter_zone")
+critter_scene = ExtResource("77_frog")
+count = 3
+spawn_radius = 2.5
+wander_radius = 2.5
+snap_to_ground = true
+preferred_flee_dir = Vector3(-1, 0, 0)
+
+[node name="FrogZone_HoLangDong" type="Node3D" parent="AmbientWildlife" unique_id=486356950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 345.5, 3.1, 188)
+script = ExtResource("74_critter_zone")
+critter_scene = ExtResource("77_frog")
+spawn_radius = 3.5
+wander_radius = 3.0
+snap_to_ground = true
+preferred_flee_dir = Vector3(0, 0, 1)
+
+[node name="FrogZone_CauDa" type="Node3D" parent="AmbientWildlife" unique_id=536559557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 274.5, 1.1, 174.5)
+script = ExtResource("74_critter_zone")
+critter_scene = ExtResource("77_frog")
+count = 3
+spawn_radius = 2.5
+wander_radius = 2.5
+snap_to_ground = true
+preferred_flee_dir = Vector3(-1, 0, 0)
+
+[node name="FrogZone_SuoiThieng" type="Node3D" parent="AmbientWildlife" unique_id=412154859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210, 1.1, 58.2)
+script = ExtResource("74_critter_zone")
+critter_scene = ExtResource("77_frog")
+count = 3
+spawn_radius = 3.0
+wander_radius = 2.5
+snap_to_ground = true
+preferred_flee_dir = Vector3(0, 0, -1)
+
+[node name="ButterflyZone_VuonHoa" type="Node3D" parent="AmbientWildlife" unique_id=1277049423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 178.3, 1.2, 201)
+script = ExtResource("74_critter_zone")
+critter_scene = ExtResource("75_butterfly")
+count = 7
+spawn_radius = 8.5
+wander_radius = 6.0
+height_offset = 1.0
+
+[node name="ButterflyZone_LangDong" type="Node3D" parent="AmbientWildlife" unique_id=756070941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 358, 1.4, 114)
+script = ExtResource("74_critter_zone")
+critter_scene = ExtResource("75_butterfly")
+count = 5
+spawn_radius = 10.0
+wander_radius = 6.0
+height_offset = 1.0
+
+[node name="ButterflyZone_LangTay" type="Node3D" parent="AmbientWildlife" unique_id=128659695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 205, 1.2, 165)
+script = ExtResource("74_critter_zone")
+critter_scene = ExtResource("75_butterfly")
+count = 5
+spawn_radius = 9.0
+wander_radius = 5.5
+height_offset = 1.0
+
+[node name="ButterflyZone_ThacNuoc" type="Node3D" parent="AmbientWildlife" unique_id=1474902842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 320, 1.3, 46)
+script = ExtResource("74_critter_zone")
+critter_scene = ExtResource("75_butterfly")
+spawn_radius = 7.5
+height_offset = 1.0
+
+[node name="BirdZone_StartRoad" type="Node3D" parent="AmbientWildlife" unique_id=1362486358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 344, 2, 56)
+script = ExtResource("74_critter_zone")
+critter_scene = ExtResource("76_bird")
+spawn_radius = 9.0
+wander_radius = 4.5
+snap_to_ground = true
+
+[node name="BirdZone_LangDongSouth" type="Node3D" parent="AmbientWildlife" unique_id=91752609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 349, 1.5, 158)
+script = ExtResource("74_critter_zone")
+critter_scene = ExtResource("76_bird")
+spawn_radius = 9.0
+wander_radius = 4.5
+snap_to_ground = true
+
+[node name="BirdZone_BridgeRoad" type="Node3D" parent="AmbientWildlife" unique_id=1884803775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 281, 1.5, 175)
+script = ExtResource("74_critter_zone")
+critter_scene = ExtResource("76_bird")
+spawn_radius = 8.0
+wander_radius = 4.5
+snap_to_ground = true
+
+[node name="BirdZone_MocThanh" type="Node3D" parent="AmbientWildlife" unique_id=227620087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 261, 3.5, 127.6)
+script = ExtResource("74_critter_zone")
+critter_scene = ExtResource("76_bird")
+spawn_radius = 9.0
+wander_radius = 4.5
+snap_to_ground = true
+
+[node name="Fireflies_SuoiThieng" parent="AmbientWildlife" unique_id=1598109866 instance=ExtResource("79_fireflies")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 207.5, 2.2, 54)
+
+[node name="Fireflies_KhuRung2" parent="AmbientWildlife" unique_id=2094293333 instance=ExtResource("79_fireflies")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 226, 2.4, 83.6)
+
+[node name="Fireflies_Waterfall" parent="AmbientWildlife" unique_id=1179269351 instance=ExtResource("79_fireflies")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 311, 2, 38)
+
+[node name="Fireflies_HoLangDong" parent="AmbientWildlife" unique_id=1254427022 instance=ExtResource("79_fireflies")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 342, 3.8, 196)
 
 [editable path="GameCamera"]
 [editable path="Player"]

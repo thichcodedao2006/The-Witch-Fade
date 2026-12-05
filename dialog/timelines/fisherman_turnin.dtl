@@ -1,0 +1,6 @@
+# Lão Ngư Dân — hoàn thành Side Quest câu cá (sq_moc_fishing).
+
+fisherman (happy): Ôi chao! Cậu câu được đủ cả Cá Rô Suối, Cá Lóc Bạc lẫn Cá Mộc Linh phát sáng cơ à!
+witch: Con Cá Mộc Linh đúng là kéo khá vất vả, nhưng câu cá ở mấy hồ quanh đây thư giãn thật đấy.
+fisherman (happy): Tay nghề cậu cừ hơn ta hồi trẻ nhiều! Cầm lấy chút tiền công này, còn chiếc Cần Câu Tre cứ giữ lại để lúc nào thích thì thả câu ở bất cứ hồ nào trong rừng nhé.
+[signal arg="quest:complete:sq_moc_fishing"]
