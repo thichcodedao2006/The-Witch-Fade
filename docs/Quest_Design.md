@@ -93,25 +93,26 @@ Tài liệu mô tả toàn bộ tuyến nhiệm vụ tại khu vực khởi đ�
 - **`SQ-MOC-04` – Dọn dẹp khu vực:** Nhận yêu cầu từ NPC tại Khu E → tiêu diệt nhóm quái chỉ định → báo cáo lại.
 - **`SQ-MOC-05` – Phá hủy vật cản:** Nhận yêu cầu dọn vật cản → phá hủy các vật thể được đánh dấu (thùng hàng / thân cây đổ / tổ ong nhỏ) → báo cáo lại.
 
-### 4.6. `MQ-MOC-03A` – Điều tra nguyên nhân bầy Ong tấn công *(v3 – dự kiến triển khai)*
+### 4.6. `MQ-MOC-03A` – Điều tra nguyên nhân bầy Ong tấn công
 - **Vị trí:** 3 – Làng Giao Thương và 4 – Khu rừng 1.
 - **NPC nhận / trả:** Trưởng làng Giao Thương.
 - **Điều kiện mở khóa:** Hoàn thành `MQ-MOC-02 – Chứng minh năng lực`.
-- **Mục tiêu:** Hỏi chuyện người dân, thương nhân, người đi rừng → kiểm tra dấu vết trên tuyến đường vận chuyển và trong Khu rừng 1 (xe hàng hỏng, dấu sáp ong, tổ nhỏ bị xáo trộn) → báo cáo Trưởng làng.
-- **Phần thưởng / mở khóa:** Cờ `bee_clues_complete`, mở khóa `MQ-MOC-03B`.
+- **Mục tiêu:** Hỏi thăm **Thương nhân** (`Merchant`) và **Tráng Đinh Làng** (`VillageScout`) tại Làng Giao Thương → vào Khu rừng 1 kiểm tra 3 dấu vết (`WreckedCart_Khu1`, `WaxTrail_Approach`, `DisturbedHive_Khu1` – chung counter `moc.clues.khu1`) → quay về báo cáo Trưởng làng.
+- **Phần thưởng / mở khóa:** 60 Vàng, 120 XP, cờ `bee_clues_complete`, mở khóa `MQ-MOC-03B`.
 
-### 4.7. `MQ-MOC-03B` – Chuẩn bị đẩy lùi bầy Ong *(v3 – dự kiến triển khai)*
+### 4.7. `MQ-MOC-03B` – Chuẩn bị đối phó bầy Ong
 - **Vị trí:** 3 – Làng Giao Thương và 4 – Khu rừng 1.
-- **NPC nhận / trả:** Trưởng làng Giao Thương (cùng NPC phụ trách chuẩn bị vật dụng).
+- **NPC nhận / trả:** Trưởng làng Giao Thương (chế tạo tại **Thợ Thủ Công** `Craftsman`).
 - **Điều kiện mở khóa:** Hoàn thành `MQ-MOC-03A`.
-- **Mục tiêu:** Thu thập nguyên liệu tại Khu rừng 1 & từ quái nhỏ → giao cho NPC chế tạo vật phẩm hỗ trợ → nhận vật phẩm hỗ trợ và báo cáo Trưởng làng.
-- **Phần thưởng / mở khóa:** Vật phẩm hỗ trợ xua Ong, cờ `bee_preparation_complete`, mở điều kiện vào Dungeon tổ Ong (`MQ-MOC-04`).
+- **Mục tiêu:** Thu thập **3 Thảo Dược Đậm Mùi** (`thao_duoc_dam_mui`) và **4 Sáp Ong Cứng** (`sap_ong_cung`, từ các tổ ong nhỏ hoặc ong tuần tra Khu rừng 1) → mang tới Thợ Thủ Công chế thành **Thuốc Mỡ Sáp Thảo Dược** (`thuoc_mo_khang_ong`) → quay về báo cáo Trưởng làng.
+- **Cơ chế hỗ trợ chiến đấu:** Khi dùng **Thuốc Mỡ Sáp Thảo Dược** (bấm phím `[F]` trên HUD hoặc dùng ngay tại hộp thoại xác nhận trước cửa `BeehiveMound`), người chơi nhận buff `moc.buff.queen_resist` giúp **giảm 20% sát thương từ Ong Chúa** trong suốt trận đấu (tự tắt khi Ong Chúa bị tiêu diệt).
+- **Phần thưởng / mở khóa:** 80 Vàng, 150 XP, cờ `bee_preparation_complete` và `moc.hive.unlocked` (mở khóa trực tiếp lối vào Dungeon tổ Ong cho `MQ-MOC-04`).
 
 ### 4.8. `MQ-MOC-04` – Tiêu diệt Ong chúa
 - **Vị trí:** F – Dungeon tổ Ong chúa (thuộc Khu rừng 1).
 - **NPC nhận / trả:** Trưởng làng Giao Thương.
-- **Điều kiện mở khóa (mục tiêu v3):** Hoàn thành `MQ-MOC-03A` và `MQ-MOC-03B`. *(Ghi chú triển khai hiện tại: tạm nối trực tiếp từ `quest.mq_moc_01.done` để bản build hiện tại chơi thông suốt cho đến khi bổ sung `02 / 03A / 03B`.)*
-- **Mục tiêu:** Tiếp cận cửa Dungeon (xác nhận với lính canh khi triển khai đầy đủ) → vượt các khoang tổ (Ong thường, Ong Elite) → đánh bại **Ong Chúa** tại phòng cuối.
+- **Điều kiện mở khóa:** Hoàn thành `MQ-MOC-03A` và `MQ-MOC-03B` (Trưởng làng trực tiếp mở khóa cửa Hang Ong sau khi báo cáo `03B`).
+- **Mục tiêu:** Tiếp cận cửa Hang Ong `BeehiveMound` (có hộp thoại nhắc bôi **Thuốc Mỡ Sáp Thảo Dược** nếu chưa dùng) → vượt các khoang tổ (Ong thường, Ong Elite) → đánh bại **Ong Chúa** tại phòng cuối.
 - **Phần thưởng / mở khóa:** 50 Vàng, 150 XP, tự động mở `MQ-MOC-05`.
 
 ### 4.9. `MQ-MOC-05` – Báo cáo và nhận thư giới thiệu
@@ -160,8 +161,8 @@ Tài liệu mô tả toàn bộ tuyến nhiệm vụ tại khu vực khởi đ�
 | `sq_moc_02` | `sq_moc_fishing` | `resources/quests/moc/sq_moc_02.tres` | Mở tự do tại Hồ (Lão Ngư Dân) | Đã triển khai |
 | `mq_moc_02` | *(mới ở v3)* | `resources/quests/moc/mq_moc_02.tres` | `["quest.mq_moc_01.done"]` (hoàn thành 2/3 SQ rồi báo Trưởng làng) | Đã triển khai |
 | `sq_moc_03` / `04` / `05` | *(mới ở v3)* | `sq_moc_03.tres`, `sq_moc_04.tres`, `sq_moc_05.tres` | `["moc.trial.unlocked"]` (Thợ Thủ Công / Tráng Đinh / Thợ Mộc) | Đã triển khai |
-| `mq_moc_03a` | `mq_moc_01a` | *(chưa tạo; đã có vật thể manh mối Khu 1)* | `["quest.mq_moc_02.done"]` | Chờ triển khai |
-| `mq_moc_03b` | `mq_moc_01b` | *(chưa tạo)* | `["quest.mq_moc_03a.done"]` | Chờ triển khai |
+| `mq_moc_03a` | `mq_moc_01a` | `resources/quests/moc/mq_moc_03a.tres` | `["quest.mq_moc_02.done"]` | Đã triển khai |
+| `mq_moc_03b` | `mq_moc_01b` | `resources/quests/moc/mq_moc_03b.tres` | `["quest.mq_moc_03a.done"]` | Đã triển khai |
 | `mq_moc_04` | `mq_moc_02` | `resources/quests/moc/mq_moc_04.tres` | `["quest.mq_moc_03a.done", "quest.mq_moc_03b.done"]` | Đã triển khai |
 | `mq_moc_05` | *(gộp trong `mq_moc_02`)* | `resources/quests/moc/mq_moc_05.tres` | `["quest.mq_moc_04.done"]` (`auto_start = true`) | Đã triển khai |
 | `mq_moc_06` | `mq_moc_03` | `resources/quests/moc/mq_moc_06.tres` | `["quest.mq_moc_05.done", "moc.letter.received"]` | Đã triển khai |

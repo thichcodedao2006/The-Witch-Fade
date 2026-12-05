@@ -141,6 +141,9 @@ fade_delay = 0.4
 fade_out_time = 0.55
 fade_in_time = 0.55
 disable_collider_on_walk = NodePath("../Collisions/TunnelBackCollider")
+pre_enter_item = &"thuoc_mo_khang_ong"
+pre_enter_skip_flag = "moc.buff.queen_resist"
+pre_enter_timeline = "beehive_confirm_ointment"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="EntranceTransition" unique_id=47940449]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 8.2)

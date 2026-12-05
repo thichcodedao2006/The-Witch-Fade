@@ -75,6 +75,9 @@
 [ext_resource type="PackedScene" path="res://scenes/npc/moc/village_scout.tscn" id="83_village_scout"]
 [ext_resource type="PackedScene" path="res://scenes/npc/moc/carpenter.tscn" id="84_carpenter"]
 [ext_resource type="PackedScene" path="res://scenes/objects/interactables/herb_bush.tscn" id="85_herb_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/npc/moc/merchant.tscn" id="86_merchant"]
+[ext_resource type="PackedScene" path="res://scenes/objects/interactables/disturbed_hive_khu1.tscn" id="87_disturbed_hive"]
+[ext_resource type="PackedScene" path="res://scenes/objects/interactables/aromatic_herb_bush.tscn" id="88_aromatic_herb"]
 [ext_resource type="Script" uid="uid://cjhtswoirq1y1" path="res://scenes/effects/cloud_shadow_overlay.gd" id="cloud_shadow_overlay_script"]
 [ext_resource type="Shader" uid="uid://bocttgdbtfvv0" path="res://assets/shaders/cloud_shadow_overlay.gdshader" id="cloud_shadow_overlay_shader"]
 [ext_resource type="MeshLibrary" uid="uid://bq00wumq6dk4w" path="res://assets/meshes/foliage_library.meshlib" id="foliage_lib"]
@@ -109,7 +112,7 @@ metadata/_custom_type_script = "uid://b8hhnqsugykly"
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_oxso8"]
 load_path = "res://.godot/imported/foxy_hat_sprite_sheet.png-5ecea6bb4194b702f30fedb9553b7744.ctex"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_niyy6"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_phrek"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_ofqvb")
@@ -173,7 +176,7 @@ shader_parameter/wind_direction = Vector2(1, 0.35)
 shader_parameter/box_half_extents = Vector3(80, 40, 80)
 shader_parameter/edge_fade = 12.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_igcsn"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r77b4"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -202,7 +205,7 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_leaf_life"]
 gradient = SubResource("Gradient_leaf_life")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ow045"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bnrgm"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -220,7 +223,7 @@ scale_max = 1.25
 color_ramp = SubResource("GradientTexture1D_leaf_life")
 anim_offset_max = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_phrek"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_28u0v"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -242,7 +245,7 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_r77b4"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2v85j"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -260,7 +263,7 @@ scale_max = 1.25
 color_ramp = SubResource("GradientTexture1D_leaf_life")
 anim_offset_max = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_bnrgm"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_db35p"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -282,7 +285,7 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_28u0v"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ob4e8"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -354,7 +357,7 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 373.65295, 7.3310776, 33.056503)
 
 [node name="Sprite3D" parent="Player" index="0" unique_id=604982565]
-material_override = SubResource("ShaderMaterial_niyy6")
+material_override = SubResource("ShaderMaterial_phrek")
 
 [node name="Companion" parent="." unique_id=667874076 instance=ExtResource("4_6252v")]
 collision_layer = 1
@@ -521,22 +524,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 346, 3, 197)
 
 [node name="FallingLeaves" parent="Leaves" unique_id=224373069 instance=ExtResource("17_84jg4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 240.13065, 14.790894, 48.789673)
-material_override = SubResource("ShaderMaterial_igcsn")
+material_override = SubResource("ShaderMaterial_r77b4")
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_ow045")
+process_material = SubResource("ParticleProcessMaterial_bnrgm")
 
 [node name="FallingLeaves3" parent="Leaves" unique_id=1538924119 instance=ExtResource("17_84jg4")]
 transform = Transform3D(4.5, 0, 0, 0, 1.5, 0, 0, 0, 3, 96.16794, 33.184937, 52.37142)
-material_override = SubResource("ShaderMaterial_phrek")
+material_override = SubResource("ShaderMaterial_28u0v")
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_r77b4")
+process_material = SubResource("ParticleProcessMaterial_2v85j")
 
 [node name="FallingLeaves2" parent="Leaves" unique_id=311733118 instance=ExtResource("17_84jg4")]
 transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 353.9499, 14.791, 98.17208)
-material_override = SubResource("ShaderMaterial_bnrgm")
+material_override = SubResource("ShaderMaterial_db35p")
 lifetime = 20.0
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_28u0v")
+process_material = SubResource("ParticleProcessMaterial_ob4e8")
 
 [node name="HUD" parent="." unique_id=238904527 instance=ExtResource("13_f8gpv")]
 
@@ -704,6 +707,9 @@ probe_angles = [30.0, 60.0, 90.0, 120.0]
 probe_mask = 1
 check_ledge = false
 detour_hold = 0.4
+
+[node name="Merchant" parent="NPCs" unique_id=1122702699 instance=ExtResource("86_merchant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 184, 1.25, 172)
 
 [node name="MQ_MOC_01" type="Node3D" parent="." unique_id=1325717195]
 
@@ -971,6 +977,8 @@ state_flag = "moc.khu1.small_hive_north"
 [node name="WreckedCart_Khu1" parent="Khu1Interactables" unique_id=240673014 instance=ExtResource("72_cart")]
 transform = Transform3D(0.81915206, 0, 0.57357645, 0, 1, 0, -0.57357645, 0, 0.81915206, 124.5, 3, 145)
 inspected_flag = "moc.khu1.clue_cart"
+reward_flag = "moc.clues.khu1"
+reward_as_counter = true
 
 [node name="SmallHive_MidTrail" parent="Khu1Interactables" unique_id=470638256 instance=ExtResource("69_small_hive")]
 transform = Transform3D(0.5, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, 0.5, 121, 3, 154.5)
@@ -979,6 +987,12 @@ state_flag = "moc.khu1.small_hive_mid"
 [node name="WaxTrail_Approach" parent="Khu1Interactables" unique_id=1047447605 instance=ExtResource("73_wax_trail")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134.5, 3, 162.5)
 inspected_flag = "moc.khu1.clue_wax_approach"
+reward_flag = "moc.clues.khu1"
+reward_as_counter = true
+
+[node name="DisturbedHive_Khu1" parent="Khu1Interactables" unique_id=656069606 instance=ExtResource("87_disturbed_hive")]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 127, 3, 172)
+inspected_flag = "moc.khu1.clue_disturbed_hive"
 
 [node name="FallenTree_HiveApproach" parent="Khu1Interactables" unique_id=603990103 instance=ExtResource("67_fallen_tree")]
 transform = Transform3D(0.17364818, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364818, 131, 3, 169.5)
@@ -1229,6 +1243,36 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 311, 2, 38)
 
 [node name="Fireflies_HoLangDong" parent="AmbientWildlife" unique_id=1254427022 instance=ExtResource("79_fireflies")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 342, 3.8, 196)
+
+[node name="MQ_MOC_03B" type="Node3D" parent="." unique_id=102562825]
+
+[node name="AromaticHerbs" type="Node3D" parent="MQ_MOC_03B" unique_id=307206158]
+
+[node name="AromaticHerb1" parent="MQ_MOC_03B/AromaticHerbs" unique_id=1482294121 instance=ExtResource("88_aromatic_herb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140, 3, 148)
+pickup_flag = "moc.khu1.aromatic_herb_1"
+
+[node name="AromaticHerb2" parent="MQ_MOC_03B/AromaticHerbs" unique_id=356519450 instance=ExtResource("88_aromatic_herb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138, 3, 176)
+pickup_flag = "moc.khu1.aromatic_herb_2"
+
+[node name="AromaticHerb3" parent="MQ_MOC_03B/AromaticHerbs" unique_id=1119274764 instance=ExtResource("88_aromatic_herb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 126, 3, 186)
+pickup_flag = "moc.khu1.aromatic_herb_3"
+
+[node name="Khu1BeePatrol" type="Node3D" parent="MQ_MOC_03B" unique_id=363298852]
+
+[node name="Khu1Bee1" parent="MQ_MOC_03B/Khu1BeePatrol" unique_id=696090885 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134, 3.5, 152)
+
+[node name="Khu1Bee2" parent="MQ_MOC_03B/Khu1BeePatrol" unique_id=1102955999 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 3.5, 158)
+
+[node name="Khu1Bee3" parent="MQ_MOC_03B/Khu1BeePatrol" unique_id=2043700957 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 3.5, 174)
+
+[node name="Khu1Bee4" parent="MQ_MOC_03B/Khu1BeePatrol" unique_id=1798645992 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 136, 3.5, 180)
 
 [editable path="GameCamera"]
 [editable path="Player"]
