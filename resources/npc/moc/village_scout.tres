@@ -3,6 +3,13 @@
 [ext_resource type="Script" uid="uid://cxvugdvgnuagx" path="res://scripts/npc/data/npc_data.gd" id="1_npc"]
 [ext_resource type="Script" uid="uid://cjapja56xd75c" path="res://scripts/dialog/data/npc_dialog.gd" id="2_dlg"]
 
+[sub_resource type="Resource" id="Dlg_moc03a"]
+script = ExtResource("2_dlg")
+timeline = "scout_moc03a"
+require_flags = Array[String](["quest.mq_moc_03a.active"])
+forbid_flags = Array[String](["moc.clue.talk_scout"])
+priority = 50
+
 [sub_resource type="Resource" id="Dlg_turnin"]
 script = ExtResource("2_dlg")
 timeline = "scout_sq04_turnin"
@@ -37,4 +44,4 @@ timeline = "scout_sq04_before"
 script = ExtResource("1_npc")
 npc_id = &"village_scout"
 display_name = "Tráng Đinh Làng"
-dialogs = Array[ExtResource("2_dlg")]([SubResource("Dlg_turnin"), SubResource("Dlg_progress"), SubResource("Dlg_done"), SubResource("Dlg_offer"), SubResource("Dlg_before")])
+dialogs = Array[ExtResource("2_dlg")]([SubResource("Dlg_moc03a"), SubResource("Dlg_turnin"), SubResource("Dlg_progress"), SubResource("Dlg_done"), SubResource("Dlg_offer"), SubResource("Dlg_before")])
