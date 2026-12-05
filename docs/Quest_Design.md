@@ -158,11 +158,11 @@ Tài liệu mô tả toàn bộ tuyến nhiệm vụ tại khu vực khởi đ�
 | `sq_moc_01` | `sq_moc_01` | `resources/quests/moc/sq_moc_01.tres` | `["moc.ambush.seen"]` | Đã triển khai |
 | `mq_moc_01` | `mq_moc_01` | `resources/quests/moc/mq_moc_01.tres` | `["quest.sq_moc_01.done"]` | Đã triển khai |
 | `sq_moc_02` | `sq_moc_fishing` | `resources/quests/moc/sq_moc_02.tres` | Mở tự do tại Hồ (Lão Ngư Dân) | Đã triển khai |
-| `mq_moc_02` | *(mới ở v3)* | *(chưa tạo)* | `["quest.mq_moc_01.done"]` | Chờ triển khai |
-| `sq_moc_03` / `04` / `05` | *(mới ở v3)* | *(chưa tạo)* | `["quest.mq_moc_02.active"]` | Chờ triển khai |
+| `mq_moc_02` | *(mới ở v3)* | `resources/quests/moc/mq_moc_02.tres` | `["quest.mq_moc_01.done"]` (hoàn thành 2/3 SQ rồi báo Trưởng làng) | Đã triển khai |
+| `sq_moc_03` / `04` / `05` | *(mới ở v3)* | `sq_moc_03.tres`, `sq_moc_04.tres`, `sq_moc_05.tres` | `["moc.trial.unlocked"]` (Thợ Thủ Công / Tráng Đinh / Thợ Mộc) | Đã triển khai |
 | `mq_moc_03a` | `mq_moc_01a` | *(chưa tạo; đã có vật thể manh mối Khu 1)* | `["quest.mq_moc_02.done"]` | Chờ triển khai |
 | `mq_moc_03b` | `mq_moc_01b` | *(chưa tạo)* | `["quest.mq_moc_03a.done"]` | Chờ triển khai |
-| `mq_moc_04` | `mq_moc_02` | `resources/quests/moc/mq_moc_04.tres` | `["quest.mq_moc_01.done"]` *(tạm nối thẳng cho tới khi có 03A/03B)* | Đã triển khai |
+| `mq_moc_04` | `mq_moc_02` | `resources/quests/moc/mq_moc_04.tres` | `["quest.mq_moc_03a.done", "quest.mq_moc_03b.done"]` | Đã triển khai |
 | `mq_moc_05` | *(gộp trong `mq_moc_02`)* | `resources/quests/moc/mq_moc_05.tres` | `["quest.mq_moc_04.done"]` (`auto_start = true`) | Đã triển khai |
 | `mq_moc_06` | `mq_moc_03` | `resources/quests/moc/mq_moc_06.tres` | `["quest.mq_moc_05.done", "moc.letter.received"]` | Đã triển khai |
 | `mq_moc_07a..e`, `08..10` | `mq_moc_04a..e`, `05..07` | *(chưa tạo)* | Sau `quest.mq_moc_06.done` | Chờ triển khai |

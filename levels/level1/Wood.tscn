@@ -71,6 +71,10 @@
 [ext_resource type="PackedScene" path="res://scenes/ambient/fireflies.tscn" id="79_fireflies"]
 [ext_resource type="PackedScene" path="res://scenes/objects/fishing/fishing_spot.tscn" id="80_fishing_spot"]
 [ext_resource type="PackedScene" path="res://scenes/npc/moc/fisherman.tscn" id="81_fisherman"]
+[ext_resource type="PackedScene" path="res://scenes/npc/moc/craftsman.tscn" id="82_craftsman"]
+[ext_resource type="PackedScene" path="res://scenes/npc/moc/village_scout.tscn" id="83_village_scout"]
+[ext_resource type="PackedScene" path="res://scenes/npc/moc/carpenter.tscn" id="84_carpenter"]
+[ext_resource type="PackedScene" path="res://scenes/objects/interactables/herb_bush.tscn" id="85_herb_pickup"]
 [ext_resource type="Script" uid="uid://cjhtswoirq1y1" path="res://scenes/effects/cloud_shadow_overlay.gd" id="cloud_shadow_overlay_script"]
 [ext_resource type="Shader" uid="uid://bocttgdbtfvv0" path="res://assets/shaders/cloud_shadow_overlay.gdshader" id="cloud_shadow_overlay_shader"]
 [ext_resource type="MeshLibrary" uid="uid://bq00wumq6dk4w" path="res://assets/meshes/foliage_library.meshlib" id="foliage_lib"]
@@ -105,7 +109,7 @@ metadata/_custom_type_script = "uid://b8hhnqsugykly"
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_oxso8"]
 load_path = "res://.godot/imported/foxy_hat_sprite_sheet.png-5ecea6bb4194b702f30fedb9553b7744.ctex"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_rcvxp"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_niyy6"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_ofqvb")
@@ -169,7 +173,7 @@ shader_parameter/wind_direction = Vector2(1, 0.35)
 shader_parameter/box_half_extents = Vector3(80, 40, 80)
 shader_parameter/edge_fade = 12.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_4ip3m"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_igcsn"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -198,7 +202,7 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_leaf_life"]
 gradient = SubResource("Gradient_leaf_life")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xdpvu"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ow045"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -216,7 +220,7 @@ scale_max = 1.25
 color_ramp = SubResource("GradientTexture1D_leaf_life")
 anim_offset_max = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_gicrr"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_phrek"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -238,7 +242,7 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_niyy6"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_r77b4"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -256,7 +260,7 @@ scale_max = 1.25
 color_ramp = SubResource("GradientTexture1D_leaf_life")
 anim_offset_max = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_igcsn"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bnrgm"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -278,7 +282,7 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ow045"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_28u0v"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -350,7 +354,7 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 373.65295, 7.3310776, 33.056503)
 
 [node name="Sprite3D" parent="Player" index="0" unique_id=604982565]
-material_override = SubResource("ShaderMaterial_rcvxp")
+material_override = SubResource("ShaderMaterial_niyy6")
 
 [node name="Companion" parent="." unique_id=667874076 instance=ExtResource("4_6252v")]
 collision_layer = 1
@@ -368,7 +372,7 @@ directional_shadow_max_distance = 90.0
 environment = SubResource("Environment_ql73s")
 
 [node name="CloudShadowOverlay" type="MeshInstance3D" parent="." unique_id=987654321 node_paths=PackedStringArray("target")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 349.3333, 1.08, 157.6667)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 349.33356, 1.0609571, 157.68721)
 cast_shadow = 0
 mesh = SubResource("BoxMesh_svnik")
 surface_material_override/0 = SubResource("ShaderMaterial_cloud_overlay")
@@ -517,22 +521,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 346, 3, 197)
 
 [node name="FallingLeaves" parent="Leaves" unique_id=224373069 instance=ExtResource("17_84jg4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 240.13065, 14.790894, 48.789673)
-material_override = SubResource("ShaderMaterial_4ip3m")
+material_override = SubResource("ShaderMaterial_igcsn")
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_xdpvu")
+process_material = SubResource("ParticleProcessMaterial_ow045")
 
 [node name="FallingLeaves3" parent="Leaves" unique_id=1538924119 instance=ExtResource("17_84jg4")]
 transform = Transform3D(4.5, 0, 0, 0, 1.5, 0, 0, 0, 3, 96.16794, 33.184937, 52.37142)
-material_override = SubResource("ShaderMaterial_gicrr")
+material_override = SubResource("ShaderMaterial_phrek")
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_niyy6")
+process_material = SubResource("ParticleProcessMaterial_r77b4")
 
 [node name="FallingLeaves2" parent="Leaves" unique_id=311733118 instance=ExtResource("17_84jg4")]
 transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 353.9499, 14.791, 98.17208)
-material_override = SubResource("ShaderMaterial_igcsn")
+material_override = SubResource("ShaderMaterial_bnrgm")
 lifetime = 20.0
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_ow045")
+process_material = SubResource("ParticleProcessMaterial_28u0v")
 
 [node name="HUD" parent="." unique_id=238904527 instance=ExtResource("13_f8gpv")]
 
@@ -663,6 +667,36 @@ anim_scared = "cower"
 
 [node name="Fisherman" parent="NPCs" unique_id=617921713 instance=ExtResource("81_fisherman")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 348.806, 4.2954345, 182.51306)
+avoid_obstacles = true
+probe_length = 1.2
+probe_height = 0.6
+probe_angles = [30.0, 60.0, 90.0, 120.0]
+probe_mask = 1
+check_ledge = false
+detour_hold = 0.4
+
+[node name="Craftsman" parent="NPCs" unique_id=1508456955 instance=ExtResource("82_craftsman")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 182, 1.25, 181)
+avoid_obstacles = true
+probe_length = 1.2
+probe_height = 0.6
+probe_angles = [30.0, 60.0, 90.0, 120.0]
+probe_mask = 1
+check_ledge = false
+detour_hold = 0.4
+
+[node name="VillageScout" parent="NPCs" unique_id=62636492 instance=ExtResource("83_village_scout")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 196, 1.25, 174)
+avoid_obstacles = true
+probe_length = 1.2
+probe_height = 0.6
+probe_angles = [30.0, 60.0, 90.0, 120.0]
+probe_mask = 1
+check_ledge = false
+detour_hold = 0.4
+
+[node name="Carpenter" parent="NPCs" unique_id=1883965304 instance=ExtResource("84_carpenter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168, 1.25, 168)
 avoid_obstacles = true
 probe_length = 1.2
 probe_height = 0.6
@@ -978,13 +1012,71 @@ timeline = "opening_scout"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.540039, -3.5410156, 0)
 shape = SubResource("BoxShape3D_ql73s")
 
+[node name="MQ_MOC_02" type="Node3D" parent="." unique_id=1861382418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 193.04529, 0, 175.6701)
+
+[node name="SQ03_Herbs" type="Node3D" parent="MQ_MOC_02" unique_id=158470364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.64644, 1, -27.077103)
+
+[node name="Herb1" parent="MQ_MOC_02/SQ03_Herbs" unique_id=64088054 instance=ExtResource("85_herb_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.15332, 0, 0)
+pickup_flag = "moc.trial.herb_1"
+
+[node name="Herb2" parent="MQ_MOC_02/SQ03_Herbs" unique_id=1114414208 instance=ExtResource("85_herb_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.143799, 0, 5.031006)
+pickup_flag = "moc.trial.herb_2"
+
+[node name="Herb3" parent="MQ_MOC_02/SQ03_Herbs" unique_id=1237294482 instance=ExtResource("85_herb_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5892334, 0, 4.0267334)
+pickup_flag = "moc.trial.herb_3"
+
+[node name="Herb4" parent="MQ_MOC_02/SQ03_Herbs" unique_id=1162484399 instance=ExtResource("85_herb_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.37158203)
+pickup_flag = "moc.trial.herb_4"
+
+[node name="SQ04_BeeSwarm" type="Node3D" parent="MQ_MOC_02" unique_id=1245647368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.620346, 5, 37.999756)
+script = ExtResource("20_3ewpd")
+progress_counter = "moc.trial.bees_killed"
+cleared_flag = "moc.trial.bees_cleared"
+shared_aggro = true
+
+[node name="TrialBee1" parent="MQ_MOC_02/SQ04_BeeSwarm" unique_id=359298076 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.499176, 0, 0)
+
+[node name="TrialBee2" parent="MQ_MOC_02/SQ04_BeeSwarm" unique_id=1959488554 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.042328, 0, 0)
+
+[node name="TrialBee3" parent="MQ_MOC_02/SQ04_BeeSwarm" unique_id=1472883075 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.7681885)
+
+[node name="TrialBee4" parent="MQ_MOC_02/SQ04_BeeSwarm" unique_id=1145030992 instance=ExtResource("21_f566a")]
+transform = Transform3D(0.99999803, 0.0016532737, -0.0010835545, -0.0016533654, 0.99999857, -8.3348525e-05, 0.0010834145, 8.514876e-05, 0.9999994, 7.779236, 0, 5.63855)
+
+[node name="TrialBee5" parent="MQ_MOC_02/SQ04_BeeSwarm" unique_id=2100369823 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23851013, 0, 0)
+
+[node name="SQ05_Obstacles" type="Node3D" parent="MQ_MOC_02" unique_id=987096859]
+
+[node name="TrialLog1" parent="MQ_MOC_02/SQ05_Obstacles" unique_id=1479677843 instance=ExtResource("67_fallen_tree")]
+transform = Transform3D(0.83914804, 0, -0.5439034, 0, 1, 0, 0.5439034, 0, 0.83914804, -24.045288, 1.1751709, -14.607666)
+state_flag = "moc.trial.obstacle_1"
+counter_flag = "moc.trial.obstacles_cleared"
+accept_any_element = true
+
+[node name="TrialLog2" parent="MQ_MOC_02/SQ05_Obstacles" unique_id=1394445186 instance=ExtResource("67_fallen_tree")]
+transform = Transform3D(-0.5290755, 0, -0.84857476, 0, 1, 0, 0.84857476, 0, -0.5290755, -15.784714, 1.1563721, -16.747437)
+state_flag = "moc.trial.obstacle_3"
+counter_flag = "moc.trial.obstacles_cleared"
+accept_any_element = true
+
 [node name="FishingSpots" type="Node3D" parent="." unique_id=1052484278]
 
 [node name="FishingSpot_HoLangDong" parent="FishingSpots" unique_id=140969869 instance=ExtResource("80_fishing_spot")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 340.5, 3, 188.5)
 
 [node name="FishingSpot_CauDa" parent="FishingSpots" unique_id=1024848690 instance=ExtResource("80_fishing_spot")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 273.5, 1, 171)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 255.68057, 1, 190.09338)
 
 [node name="FishingSpot_SuoiThieng" parent="FishingSpots" unique_id=1484294576 instance=ExtResource("80_fishing_spot")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 207.5, 1, 57.5)
