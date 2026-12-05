@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://e5q2bf0q8orw"]
 
-[ext_resource type="PackedScene" uid="uid://cbi3xewe8mrt3" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/01_CastleKit_DoiMau/GLB/TWF_Castle_Corner_2.glb" id="1_r"]
-[ext_resource type="PackedScene" uid="uid://8vn311g6swhh" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/01_CastleKit_DoiMau/GLB/TWF_Castle_Gate_2_Open.glb" id="2_r"]
+[ext_resource type="PackedScene" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/01_CastleKit_DoiMau/TWF_Castle_Corner_2_Clean.tscn" id="1_r"]
+[ext_resource type="PackedScene" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/01_CastleKit_DoiMau/TWF_Castle_Gate_2_Open_Clean.tscn" id="2_r"]
 [ext_resource type="PackedScene" uid="uid://cv78pqjfimnkv" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/01_CastleKit_DoiMau/GLB/TWF_Castle_Wall_Double.glb" id="3_r"]
 [ext_resource type="PackedScene" uid="uid://8i5pt6lj1g2k" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/01_CastleKit_DoiMau/GLB/TWF_Castle_Tower_2.glb" id="4_r"]
 [ext_resource type="PackedScene" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/03_Prefab_Godot/Nha/Nha_02_NhaHaiTang.tscn" id="5_r"]
@@ -12,6 +12,61 @@
 [ext_resource type="PackedScene" uid="uid://ggb0c4i2qstw" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/Prop_Crate.gltf" id="10_r"]
 [ext_resource type="PackedScene" uid="uid://b4wkmw87ec8m6" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/Prop_Wagon.gltf" id="11_r"]
 [ext_resource type="PackedScene" uid="uid://deus1vvyrcpa8" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/Prop_WoodenFence_Single.gltf" id="12_r"]
+[ext_resource type="PackedScene" path="res://scenes/objects/drawbridge/castle_gate_door.tscn" id="13_gate_door"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_north"]
+size = Vector3(58.2, 8.5, 3.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_side"]
+size = Vector3(3.4, 8.5, 93.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_front_left"]
+size = Vector3(27.92, 8.5, 3.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_front_right"]
+size = Vector3(27.42, 8.5, 3.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gate_flank"]
+size = Vector3(4.98, 12.0, 6.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gate_lintel"]
+size = Vector3(3.4, 7.6, 4.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_corner_tower"]
+size = Vector3(6.6, 12.0, 6.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_side_tower"]
+size = Vector3(6.2, 12.0, 6.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_keep_main"]
+size = Vector3(9.2, 15.6, 9.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_keep_wing"]
+size = Vector3(5.6, 9.6, 5.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nha02"]
+size = Vector3(8.9, 9.0, 7.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nha04"]
+size = Vector3(4.6, 12.0, 4.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nha03"]
+size = Vector3(11.0, 7.6, 7.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nha05"]
+size = Vector3(4.9, 9.0, 4.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nha01"]
+size = Vector3(6.8, 7.0, 4.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_crates"]
+size = Vector3(2.25, 1.1, 1.75)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wagon"]
+size = Vector3(3.2, 1.55, 4.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fence"]
+size = Vector3(0.35, 1.1, 4.2)
 
 [node name="LauDai_02_ThanhLuyTron" type="Node3D" unique_id=255772697]
 editor_description = "Thành luỹ tháp tròn ~55×90 m: cổng mở phía nam, cụm 3 tháp chính + 7 nhà trong sân"
@@ -96,3 +151,118 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -20, 0, 22)
 
 [node name="Prop_WoodenFence_Single_02" parent="." unique_id=535193989 instance=ExtResource("12_r")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -20, 0, 24.1)
+
+[node name="CastleGateDoor" parent="." instance=ExtResource("13_gate_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.252, 0, 45.38)
+
+[node name="CastleCollisions" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WallNorth" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.25, -45)
+shape = SubResource("BoxShape3D_wall_north")
+
+[node name="WallEast" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 4.25, 0)
+shape = SubResource("BoxShape3D_wall_side")
+
+[node name="WallWest" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.5, 4.25, 0)
+shape = SubResource("BoxShape3D_wall_side")
+
+[node name="WallFrontLeft" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.14, 4.25, 44.88)
+shape = SubResource("BoxShape3D_wall_front_left")
+
+[node name="WallFrontRight" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.39, 4.25, 44.88)
+shape = SubResource("BoxShape3D_wall_front_right")
+
+[node name="GateFlankLeft" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.71, 6, 44.88)
+shape = SubResource("BoxShape3D_gate_flank")
+
+[node name="GateFlankRight" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.21, 6, 44.88)
+shape = SubResource("BoxShape3D_gate_flank")
+
+[node name="GateLintel" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 8.2, 44.88)
+shape = SubResource("BoxShape3D_gate_lintel")
+
+[node name="CornerTowerSE" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 6, 45)
+shape = SubResource("BoxShape3D_corner_tower")
+
+[node name="CornerTowerSW" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.5, 6, 45)
+shape = SubResource("BoxShape3D_corner_tower")
+
+[node name="CornerTowerNW" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.5, 6, -45)
+shape = SubResource("BoxShape3D_corner_tower")
+
+[node name="CornerTowerNE" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 6, -45)
+shape = SubResource("BoxShape3D_corner_tower")
+
+[node name="SideTowerEast" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 6, -0.1)
+shape = SubResource("BoxShape3D_side_tower")
+
+[node name="SideTowerWest" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.5, 6, 0.1)
+shape = SubResource("BoxShape3D_side_tower")
+
+[node name="KeepTowerMain" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.8, -32)
+shape = SubResource("BoxShape3D_keep_main")
+
+[node name="KeepTowerLeft" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 4.8, -30)
+shape = SubResource("BoxShape3D_keep_wing")
+
+[node name="KeepTowerRight" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 4.8, -30)
+shape = SubResource("BoxShape3D_keep_wing")
+
+[node name="House_Nha02" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 4.5, -16)
+shape = SubResource("BoxShape3D_nha02")
+
+[node name="House_Nha04" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 6, -18)
+shape = SubResource("BoxShape3D_nha04")
+
+[node name="House_Nha03" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 3.8, 10)
+shape = SubResource("BoxShape3D_nha03")
+
+[node name="House_Nha05_01" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 4.5, 4)
+shape = SubResource("BoxShape3D_nha05")
+
+[node name="House_Nha05_02" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 4.5, 14)
+shape = SubResource("BoxShape3D_nha05")
+
+[node name="House_Nha01_01" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 3.5, 30)
+shape = SubResource("BoxShape3D_nha01")
+
+[node name="House_Nha01_02" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.5, 30)
+shape = SubResource("BoxShape3D_nha01")
+
+[node name="Prop_Crates" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 0.55, 38.25)
+shape = SubResource("BoxShape3D_crates")
+
+[node name="Prop_Wagon" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.52, 0.78, 34.97)
+shape = SubResource("BoxShape3D_wagon")
+
+[node name="Prop_Fence" type="CollisionShape3D" parent="CastleCollisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.55, 23)
+shape = SubResource("BoxShape3D_fence")

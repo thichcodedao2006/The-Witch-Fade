@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/01_CastleKit_DoiMau/TWF_Castle_Gate_2_Open_Clean.tres" id="1_mesh"]
+
+[node name="TWF_Castle_Gate_2_Open_Clean" type="Node3D"]
+
+[node name="geometry_0" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_mesh")
