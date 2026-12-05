@@ -19,6 +19,10 @@ signal destroyed(obstacle: DestructibleObstacle)
 @export var persist_destroy: bool = true
 ## Cờ WorldState riêng. Để trống sẽ tự sinh theo đường dẫn node trong scene.
 @export var state_flag: String = ""
+## Counter WorldState cộng +1 khi bị phá (dùng cho nhiệm vụ đếm số vật cản, vd. "moc.trial.obstacles_cleared").
+@export var counter_flag: String = ""
+## true: cho phép phá bằng mọi nguyên tố/đòn đánh (ghi đè required_element trên ObstacleHurtArea3D).
+@export var accept_any_element: bool = false
 ## Thêm vào group Constants.Groups.BURNABLE (dây leo khô, thân cây chết, sáp ong).
 @export var is_burnable: bool = true
 ## true: chỉ phá hủy phần visuals + blocker_body + hurt_area, giữ lại node gốc và các phần cố định (vd. gốc cây).
@@ -64,6 +68,8 @@ func _ready() -> void:
 		_collect_meshes(visuals)
 
 	if hurt_area != null:
+		if accept_any_element and hurt_area is ObstacleHurtArea3D:
+			(hurt_area as ObstacleHurtArea3D).required_element = Constants.Element.NONE
 		hurt_area.hit_received.connect(_on_hit_received)
 		if hurt_area.has_signal(&"hit_rejected"):
 			hurt_area.connect(&"hit_rejected", _on_hit_rejected)
@@ -123,6 +129,8 @@ func _on_died() -> void:
 
 	if persist_destroy and _resolved_flag != "":
 		WorldState.set_flag(_resolved_flag, true)
+	if counter_flag != "":
+		WorldState.add_counter(counter_flag)
 
 	_grant_rewards()
 	destroyed.emit(self)
