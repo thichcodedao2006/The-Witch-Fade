@@ -160,6 +160,10 @@ func _evaluate(quest: QuestData) -> void:
 			and has_progress(quest):
 		reveal(quest.id)
 	var finished := get_current_index(quest) == -1
+	if quest.id == &"mq_moc_03b" and quest.objectives.size() >= 2:
+		var mats_ready := quest.objectives[0].is_complete(quest.id, 0) and quest.objectives[1].is_complete(quest.id, 1)
+		if mats_ready != WorldState.is_set("moc.prep.craft_ready"):
+			WorldState.set_flag("moc.prep.craft_ready", mats_ready)
 	if finished and quest.auto_complete:
 		complete(quest.id)
 	elif finished or WorldState.is_set(F_READY % quest.id):
@@ -199,6 +203,14 @@ func _on_entity_died(entity: Node, _killer: Node) -> void:
 	if enemy == null or enemy.data == null or enemy.data.id == &"":
 		return
 	WorldState.add_counter(kill_counter(enemy.data.id))
+	# Rơi thêm Sáp Ong Cứng khi đang làm MQ-MOC-03B (chống thiếu nguyên liệu)
+	if enemy.data.id == &"bee" and is_active(&"mq_moc_03b"):
+		var inv := inventory()
+		if inv and inv.amount(&"sap_ong_cung") < 4:
+			inv.add(&"sap_ong_cung", 1)
+	# Hết trận Ong Chúa thì tắt buff kháng Ong Chúa
+	if enemy.data.id == &"queen_bee" and WorldState.is_set("moc.buff.queen_resist"):
+		WorldState.set_flag("moc.buff.queen_resist", false)
 	# add_counter → set_flag → flag_changed → _refresh(). Không gọi tay.
 
 # =================== Theo dõi (HUD) ===================

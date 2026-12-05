@@ -17,6 +17,13 @@ func _ready() -> void:
 	if WorldState.is_set(pickup_flag):
 		queue_free()
 		return
+	var item_data := ItemDB.get_item(item_id)
+	if item_data != null:
+		var spr := get_node_or_null("Sprite3D") as Sprite3D
+		if spr != null and item_data.icon != null:
+			spr.texture = item_data.icon
+		if interactable != null and item_data.display_name != "":
+			interactable.prompt_text = "Nhặt " + item_data.display_name
 	if interactable:
 		interactable.interacted.connect(_on_interacted)
 

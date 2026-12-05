@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/items/icon_bo_thao_duoc.png" id="3_icon"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_herb"]
-radius = 2.0
+radius = 3.0
 
 [node name="HerbPickup" type="Node3D" node_paths=PackedStringArray("interactable")]
 script = ExtResource("1_pickup")

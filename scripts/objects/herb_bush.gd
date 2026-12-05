@@ -16,6 +16,10 @@ signal harvested(bush: HerbBush)
 @export var pickup_scene: PackedScene
 ## Cờ lưu trạng thái đã nhặt/hái xong bó thảo dược của bụi này.
 @export var pickup_flag: String = ""
+## Khoảng cách văng ra của vật phẩm khi đánh vào bụi cây (mét).
+@export var drop_distance: float = 2.35
+## Độ cao đỉnh vòng cung khi vật phẩm nảy ra.
+@export var drop_arc_height: float = 1.05
 ## Tên material phần hoa cần ẩn sau khi thu hoạch (khớp bề mặt "Flowers" của Bush_Common_Flowers.gltf).
 @export var flower_material_name: String = "Flowers"
 
@@ -183,7 +187,7 @@ func _spawn_dropped_pickup(animate_pop: bool) -> void:
 		drop_dir = Vector3(cos(a), 0.0, sin(a))
 
 	var start_pos := global_position + Vector3(0.0, 0.65, 0.0)
-	var land_pos := global_position + drop_dir * 1.15
+	var land_pos := global_position + drop_dir * drop_distance
 	land_pos.y = global_position.y
 
 	if not animate_pop:
@@ -197,7 +201,7 @@ func _spawn_dropped_pickup(animate_pop: bool) -> void:
 			if not is_instance_valid(pickup):
 				return
 			var p := start_pos.lerp(land_pos, t)
-			p.y += sin(t * PI) * 0.85
+			p.y += sin(t * PI) * drop_arc_height
 			pickup.global_position = p,
-		0.0, 1.0, 0.36
+		0.0, 1.0, 0.42
 	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
