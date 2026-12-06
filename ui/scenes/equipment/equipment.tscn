@@ -60,8 +60,11 @@ active_tab = "Túi đồ"
 
 [node name="Left" type="Control" parent="." unique_id=582627048]
 anchors_preset = 0
-offset_right = 1920.0
-offset_bottom = 1080.0
+offset_left = 94.0
+offset_top = 72.0
+offset_right = 2014.0
+offset_bottom = 1152.0
+scale = Vector2(0.8, 0.8)
 mouse_filter = 2
 
 [node name="DropCap" type="Label" parent="Left" unique_id=1563068185]
@@ -965,8 +968,11 @@ vertical_alignment = 1
 
 [node name="Right" type="Control" parent="." unique_id=66135221]
 anchors_preset = 0
-offset_right = 1920.0
-offset_bottom = 1080.0
+offset_left = 162.0
+offset_top = 72.0
+offset_right = 2082.0
+offset_bottom = 1152.0
+scale = Vector2(0.8, 0.8)
 mouse_filter = 2
 
 [node name="Title" type="Label" parent="Right" unique_id=1804221688]

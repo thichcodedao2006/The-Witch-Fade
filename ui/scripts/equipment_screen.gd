@@ -151,7 +151,8 @@ func _on_hover(s: TWFItemSlot, on: bool) -> void:
 			var txt := ("+%s" if dv > 0 else "−%s") % _num(absf(dv))
 			row.set_preview(txt, dv / ref)
 			cmp.append(["%s %s" % [row.stat_name, txt], dv > 0])
-	tooltip.show_item(item, _data.get("level", 1), cur.get("name", ""), cmp, s.global_position * (Vector2.ONE / scale) - global_position / scale + Vector2(s.size.x * s.scale.x + 26, -12))
+	var slot_w := book.control_width_in_page(s, self)
+	tooltip.show_item(item, _data.get("level", 1), cur.get("name", ""), cmp, book.control_to_page_local(s, self) + Vector2(slot_w + 22.0, -12.0))
 
 func _num(v: float) -> String:
 	return str(roundi(v)) if is_equal_approx(v, roundf(v)) else "%.1f" % v

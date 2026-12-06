@@ -103,14 +103,15 @@ func redraw_links() -> void:
 		if l: l.queue_redraw()
 
 func _local(c: Control) -> Vector2:
-	return (c.global_position - global_position) / scale
+	return book.control_to_page_local(c, self)
 
 func _on_node_hover(n: TWFSkillNode, on: bool) -> void:
 	if not on or not info_provider.is_valid():
 		tooltip.visible = false
 		return
+	var node_w := book.control_width_in_page(n, self)
 	var at := _local(n) + Vector2(-480, -40)
-	if at.x < 980: at.x = _local(n).x + n.size.x * n.scale.x + 30
+	if at.x < 910: at.x = _local(n).x + node_w + 26.0
 	tooltip.show_info(info_provider.call(n), at)
 
 func _on_slot_hover(s: TWFLoadoutSlot, on: bool) -> void:
