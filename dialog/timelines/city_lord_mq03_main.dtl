@@ -1,4 +1,4 @@
-# Chủ thành Mộc Thành — đối thoại riêng bám sát Script_Moc.md (MQ-MOC-03 mục tiêu 4 & 5).
+# Chủ thành Mộc Thành — đối thoại riêng bám sát Script_Moc.md (MQ-MOC-06 mục tiêu 4 & 5).
 
 witch: Tôi muốn xin phép vào khu rừng phía sau thành. Tôi nghe nói nơi đó vẫn còn một khu rừng xanh biếc, chưa bị khô cằn như những khu vực khác.
 city_lord (surprised): Ngươi muốn vào khu rừng đó sao? Ta đoán ngươi cũng đã nghe về tình trạng của Mộc Thành rồi.
@@ -14,11 +14,11 @@ witch: Nếu đã biết nguyên nhân, tại sao ngài không ngăn chặn vi�
 city_lord (angry): Ngươi nghĩ ta có thể làm gì? Lệnh này do chính nhà vua ban xuống. Nếu ta công khai chống đối, không chỉ bản thân ta mà cả người dân trong thành cũng sẽ bị liên lụy. Ta chỉ có thể cố gắng hạn chế thiệt hại trong khả năng của mình.
 witch: Vậy lệnh cấm người khác vào khu rừng là do Mộc Hươu?
 city_lord (sad): Đúng vậy. Ta đã ra lệnh đóng cửa khu rừng để tránh người dân vô tình đi vào lãnh địa của nó và bị tấn công. Ta không muốn có thêm người phải bỏ mạng vì chuyện này.
-[signal arg="quest:objective:mq_moc_03:3"]
+[signal arg="quest:objective:mq_moc_06:3"]
 witch: Nếu tôi có thể giải quyết vấn đề của Mộc Hươu thì sao?
 city_lord (surprised): Ngươi muốn đối đầu với nó ư? Đừng xem thường Mộc Hươu. Đó không phải một con thú bình thường mà là linh thú đã bảo hộ khu rừng này từ hàng trăm năm trước.
 witch: Tôi cần Mảnh chìa khóa Mộc. Nếu ngài có thể giao nó cho tôi sau khi giải quyết được vấn đề này, tôi sẽ giúp.
 city_lord: Được. Nếu ngươi có thể khiến Mộc Hươu không còn là mối đe dọa đối với người dân, ta sẽ trao Mảnh chìa khóa Mộc cho ngươi. Nhưng hãy nhớ, đừng nghĩ rằng đánh bại nó là có thể giải quyết tất cả. Thứ thực sự gây ra cuộc khủng hoảng này vẫn còn tồn tại.
 witch: Tôi hiểu rồi. Tôi sẽ tìm cách giải quyết chuyện này.
 city_lord: Vậy ta sẽ cho phép ngươi tiến vào Khu rừng 2. Mong rằng ngươi có thể làm được điều mà ta và những người khác không thể.
-[signal arg="quest:objective:mq_moc_03:4"]
+[signal arg="quest:objective:mq_moc_06:4"]

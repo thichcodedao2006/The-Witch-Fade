@@ -41,3 +41,9 @@ signal xp_granted(amount: int, source: Object)
 # --- Cutscene ---
 signal cutscene_started(cutscene: Node)
 signal cutscene_ended(cutscene: Node)
+
+# --- Fishing & Notifications ---
+signal fishing_started(spot: Node3D, fish: Resource)
+signal fishing_state_changed(state: StringName, payload: Dictionary)
+signal fishing_ended(success: bool, fish: Resource)
+signal toast_requested(icon: Texture2D, text: String, sub_text: String, kind: String)

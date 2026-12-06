@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://vvv2i8n83qso"]
+[gd_scene format=3 uid="uid://bi1g12httipaj"]
 
 [ext_resource type="Script" path="res://ui/scripts/enemy_health_bar.gd" id="1_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/06_KeDich_Boss/EB_Frame.png" id="2_x"]

@@ -1,0 +1,11 @@
+# Tráng Đinh Làng — giao SQ-MOC-04 (5 con ong rừng trên gò đồi cao phía đông nam làng).
+
+village_scout: Ồ, Trưởng làng bảo cô sang phụ một tay à? May quá đi mất!
+village_scout: Cô nhìn lên triền đồi cao phía đông nam làng xem — có một đàn năm con ong rừng không biết từ đâu bay về đóng chốt trên đó. Hễ dân làng đi ngang chân đồi là chúng bổ nhào xuống ngay.
+village_scout: Tôi chỉ có mỗi cây gậy gỗ, xông lên một mình chỉ tổ mang thương. Cô dẹp gọn lũ ong trên đó giúp làng được không?
+
+- Được, để tôi lên đồi dọn sạch chúng.
+	village_scout (happy): Nghe là thấy yên tâm rồi! Chúng bay thành bầy năm con, cô nhớ để ý né nọc độc nhé. Xong xuôi quay lại báo tôi một tiếng!
+	[signal arg="quest:start:sq_moc_04"]
+- Để tôi chuẩn bị chút rồi quay lại.
+	village_scout: Ừ, cứ chuẩn bị kỹ đi. Tôi vẫn đứng canh chừng quanh đây, lúc nào đi được thì bảo tôi.

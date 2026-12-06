@@ -36,6 +36,8 @@ enum Type { MAIN, SIDE }
 @export var reward_items: Dictionary[StringName, int] = {}
 ## Cờ bật khi hoàn thành, ngoài cờ "quest.<id>.done" mà QuestManager tự bật.
 @export var reward_flags: Array[String] = []
+## Counter cộng +1 khi hoàn thành (vd. "moc.trust.trials_done" cho chuỗi nhiệm vụ chứng minh năng lực).
+@export var reward_counters: Array[String] = []
 
 func is_available() -> bool:
 	for f in require_flags:

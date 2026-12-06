@@ -95,6 +95,10 @@ func _on_signal_event(argument: Variant) -> void:
 			var inv_g := ItemInventory.of_player(get_tree())
 			if inv_g:
 				inv_g.add_gold(int(parts[1]))
+		"consumable":
+			# "consumable:queen_resist"
+			if parts.size() > 1 and parts[1] == "queen_resist":
+				use_queen_resist_ointment()
 		"quest":
 			# "quest:start:mq_moc_01" | "quest:complete:mq_moc_01"
 			# "quest:objective:mq_moc_01:1"  (đánh dấu mục tiêu FlagObjective)
@@ -115,6 +119,26 @@ func _set_player_controls(on: bool) -> void:
 	var player := get_tree().get_first_node_in_group(Constants.Groups.PLAYER)
 	if player and player.has_method("set_controls_enabled"):
 		player.set_controls_enabled(on)
+
+
+## Kích hoạt Thuốc Mỡ Sáp Thảo Dược (-20% sát thương Ong Chúa suốt trận Boss).
+func use_queen_resist_ointment() -> bool:
+	if WorldState.is_set("moc.buff.queen_resist"):
+		return false
+	var inv := ItemInventory.of_player(get_tree())
+	if inv == null or not inv.has(&"thuoc_mo_khang_ong"):
+		return false
+	if not inv.remove(&"thuoc_mo_khang_ong", 1):
+		return false
+	WorldState.set_flag("moc.buff.queen_resist", true)
+	var data := ItemDB.get_item(&"thuoc_mo_khang_ong")
+	EventBus.toast_requested.emit(
+		data.icon if data else null,
+		"Đã thoa Thuốc Mỡ Sáp",
+		"Giảm 20% sát thương từ Ong Chúa",
+		"normal"
+	)
+	return true
 
 ## Đặt mọi CanvasLayer của giao diện hội thoại lên trên HUD.
 func _raise_layout(layout: Node) -> void:

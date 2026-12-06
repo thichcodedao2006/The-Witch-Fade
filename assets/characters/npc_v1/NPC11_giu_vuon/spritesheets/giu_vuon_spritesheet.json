@@ -1,0 +1,224 @@
+{
+ "code": "NPC11",
+ "folder": "NPC11_giu_vuon",
+ "frame_size": 160,
+ "hframes": 16,
+ "vframes": 39,
+ "frame_count": 624,
+ "direction_order": [
+  "down",
+  "down_right",
+  "right",
+  "up_right",
+  "up",
+  "up_left",
+  "left",
+  "down_left"
+ ],
+ "ground_y": 136,
+ "name": "Người giữ vườn",
+ "age": "~20",
+ "height_cm": 172,
+ "height_px": 93,
+ "pixel_size": 0.0182,
+ "offset": [
+  0,
+  56
+ ],
+ "style": "v6 (cùng kiểu new_witch)",
+ "layout": "khung đánh số liên tục theo hàng (hframes = 16); mỗi anim x hướng là một dải liên tục bắt đầu ở first_frame[hướng]",
+ "animations": {
+  "idle": {
+   "frames": 6,
+   "fps": 6,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 0,
+    "down_right": 6,
+    "right": 12,
+    "up_right": 18,
+    "up": 24,
+    "up_left": 30,
+    "left": 36,
+    "down_left": 42
+   }
+  },
+  "walk": {
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 48,
+    "down_right": 56,
+    "right": 64,
+    "up_right": 72,
+    "up": 80,
+    "up_left": 88,
+    "left": 96,
+    "down_left": 104
+   }
+  },
+  "talk": {
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 112,
+    "down_right": 118,
+    "right": 124,
+    "up_right": 130,
+    "up": 136,
+    "up_left": 142,
+    "left": 148,
+    "down_left": 154
+   }
+  },
+  "dig": {
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 160,
+    "down_right": 168,
+    "right": 176,
+    "up_right": 184,
+    "up": 192,
+    "up_left": 200,
+    "left": 208,
+    "down_left": 216
+   }
+  },
+  "water_plants": {
+   "frames": 6,
+   "fps": 6,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 224,
+    "down_right": 230,
+    "right": 236,
+    "up_right": 242,
+    "up": 248,
+    "up_left": 254,
+    "left": 260,
+    "down_left": 266
+   }
+  },
+  "carry_bucket": {
+   "frames": 8,
+   "fps": 9,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 272,
+    "down_right": 280,
+    "right": 288,
+    "up_right": 296,
+    "up": 304,
+    "up_left": 312,
+    "left": 320,
+    "down_left": 328
+   }
+  },
+  "pick_up": {
+   "frames": 8,
+   "fps": 8,
+   "loop": false,
+   "size": 160,
+   "first_frame": {
+    "down": 336,
+    "down_right": 344,
+    "right": 352,
+    "up_right": 360,
+    "up": 368,
+    "up_left": 376,
+    "left": 384,
+    "down_left": 392
+   }
+  },
+  "sit": {
+   "frames": 6,
+   "fps": 4,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 400,
+    "down_right": 406,
+    "right": 412,
+    "up_right": 418,
+    "up": 424,
+    "up_left": 430,
+    "left": 436,
+    "down_left": 442
+   }
+  },
+  "laugh": {
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 448,
+    "down_right": 454,
+    "right": 460,
+    "up_right": 466,
+    "up": 472,
+    "up_left": 478,
+    "left": 484,
+    "down_left": 490
+   }
+  },
+  "scared": {
+   "frames": 4,
+   "fps": 10,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 496,
+    "down_right": 500,
+    "right": 504,
+    "up_right": 508,
+    "up": 512,
+    "up_left": 516,
+    "left": 520,
+    "down_left": 524
+   }
+  },
+  "flee": {
+   "frames": 8,
+   "fps": 14,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 528,
+    "down_right": 536,
+    "right": 544,
+    "up_right": 552,
+    "up": 560,
+    "up_left": 568,
+    "left": 576,
+    "down_left": 584
+   }
+  },
+  "cower": {
+   "frames": 4,
+   "fps": 8,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 592,
+    "down_right": 596,
+    "right": 600,
+    "up_right": 604,
+    "up": 608,
+    "up_left": 612,
+    "left": 616,
+    "down_left": 620
+   }
+  }
+ }
+}

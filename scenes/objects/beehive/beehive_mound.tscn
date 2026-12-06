@@ -1,122 +1,134 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://assets/meshes/beehive/beehive_mound_body.tres" id="1_jc623"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/beehive/beehive_mound_arch_vents.tres" id="2_6r1am"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/beehive/beehive_mound_interior.tres" id="3_5ebyw"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/beehive/beehive_mound_roots.tres" id="4_gtw61"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/beehive/beehive_mound_rocks.tres" id="5_sw516"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/beehive/beehive_mound_wax.tres" id="6_x81ay"]
-[ext_resource type="Script" path="res://scripts/area/see_through_zone.gd" id="7_yrjf4"]
-[ext_resource type="Script" path="res://scripts/area/area_transition_zone.gd" id="8_3fpqr"]
-[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="9_pcam3d"]
-[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="10_pcamtween"]
-[ext_resource type="Script" uid="uid://bo2po3pv1nn58" path="res://scripts/area/quest_zone.gd" id="11_qzone"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/beehive/beehive_mound_body.tres" id="1_6r1am"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/beehive/beehive_mound_arch_vents.tres" id="2_5ebyw"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/beehive/beehive_mound_interior.tres" id="3_gtw61"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/beehive/beehive_mound_roots.tres" id="4_sw516"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/beehive/beehive_mound_rocks.tres" id="5_x81ay"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/beehive/beehive_mound_wax.tres" id="6_yrjf4"]
+[ext_resource type="Script" path="res://scripts/area/see_through_zone.gd" id="7_3fpqr"]
+[ext_resource type="Script" path="res://scripts/area/area_transition_zone.gd" id="8_trzone"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="8_8xwj1"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="9_rtaqq"]
+[ext_resource type="Script" uid="uid://bo2po3pv1nn58" path="res://scripts/area/quest_zone.gd" id="10_qzone"]
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_8xwj1"]
-height = 20.5
-radius = 16.2
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_o4spo"]
+height = 11.0
+radius = 7.8
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_rtaqq"]
-height = 14.0
-radius = 9.35
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_o4spo"]
-size = Vector3(3.4, 5.2, 6.2)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_2d54j"]
-size = Vector3(4.2, 4.2, 1.4)
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_2d54j"]
+height = 7.6
+radius = 4.45
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_htmqm"]
-size = Vector3(40, 8, 32)
+size = Vector3(2.2, 4.2, 4.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qfiwx"]
-size = Vector3(3.0, 3.1, 2.4)
+size = Vector3(3.6, 3.5, 1.1)
 
-[sub_resource type="Resource" id="Resource_entcam"]
-script = ExtResource("10_pcamtween")
+[sub_resource type="BoxShape3D" id="BoxShape3D_tye04"]
+size = Vector3(22, 6.5, 17.5)
+
+[sub_resource type="Resource" id="Resource_e88eo"]
+script = ExtResource("9_rtaqq")
 duration = 1.05
 transition = 7
-metadata/_custom_type_script = "uid://8umksf8e80fw"
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_hivefound"]
-radius = 12.0
+[sub_resource type="BoxShape3D" id="BoxShape3D_j8fm1"]
+size = Vector3(2.7, 2.9, 2.3)
 
-[node name="BeehiveMound" type="Node3D" unique_id=421132226]
+[sub_resource type="SphereShape3D" id="SphereShape3D_y1vjy"]
+radius = 8.5
 
-[node name="Visuals" type="Node3D" parent="." unique_id=1416033764]
+[node name="BeehiveMound" type="Node3D" unique_id=1736675335]
 
-[node name="MoundBody" type="MeshInstance3D" parent="Visuals" unique_id=1657535496]
-mesh = ExtResource("1_jc623")
+[node name="Visuals" type="Node3D" parent="." unique_id=1876672734]
 
-[node name="CaveArchAndVents" type="MeshInstance3D" parent="Visuals" unique_id=415390041]
-mesh = ExtResource("2_6r1am")
+[node name="MoundBody" type="MeshInstance3D" parent="Visuals" unique_id=1220205374]
+mesh = ExtResource("1_6r1am")
 
-[node name="CaveInterior" type="MeshInstance3D" parent="Visuals" unique_id=1503867010]
+[node name="CaveArchAndVents" type="MeshInstance3D" parent="Visuals" unique_id=38667912]
+mesh = ExtResource("2_5ebyw")
+
+[node name="CaveInterior" type="MeshInstance3D" parent="Visuals" unique_id=342181906]
 cast_shadow = 0
-mesh = ExtResource("3_5ebyw")
+mesh = ExtResource("3_gtw61")
 
-[node name="DryRoots" type="MeshInstance3D" parent="Visuals" unique_id=1833383476]
-mesh = ExtResource("4_gtw61")
+[node name="DryRoots" type="MeshInstance3D" parent="Visuals" unique_id=965111311]
+mesh = ExtResource("4_sw516")
 
-[node name="BaseRocks" type="MeshInstance3D" parent="Visuals" unique_id=631683088]
-mesh = ExtResource("5_sw516")
+[node name="BaseRocks" type="MeshInstance3D" parent="Visuals" unique_id=553388251]
+mesh = ExtResource("5_x81ay")
 
-[node name="WaxAccents" type="MeshInstance3D" parent="Visuals" unique_id=479616004]
-mesh = ExtResource("6_x81ay")
+[node name="WaxAccents" type="MeshInstance3D" parent="Visuals" unique_id=850818817]
+mesh = ExtResource("6_yrjf4")
 
-[node name="CaveGlowLight" type="OmniLight3D" parent="Visuals" unique_id=1133841412]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 16)
+[node name="CaveGlowLight" type="OmniLight3D" parent="Visuals" unique_id=1343785280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 7.8)
 light_color = Color(0.98, 0.64, 0.2, 1)
-light_energy = 1.65
-omni_range = 6.2
+light_energy = 1.6
+omni_range = 5.5
 omni_attenuation = 1.65
 
-[node name="Collisions" type="StaticBody3D" parent="." unique_id=828900025]
+[node name="Collisions" type="StaticBody3D" parent="." unique_id=2007536579]
 collision_mask = 0
 
-[node name="CoreCollider" type="CollisionShape3D" parent="Collisions" unique_id=1326827599]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.25, -3.4)
-shape = SubResource("CylinderShape3D_8xwj1")
+[node name="CoreCollider" type="CollisionShape3D" parent="Collisions" unique_id=467320599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -2)
+shape = SubResource("CylinderShape3D_o4spo")
 
-[node name="LeftShoulderCollider" type="CollisionShape3D" parent="Collisions" unique_id=930112037]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.2, 7, 8.4)
-shape = SubResource("CylinderShape3D_rtaqq")
+[node name="LeftShoulderCollider" type="CollisionShape3D" parent="Collisions" unique_id=723273354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 3.8, 4.1)
+shape = SubResource("CylinderShape3D_2d54j")
 
-[node name="RightShoulderCollider" type="CollisionShape3D" parent="Collisions" unique_id=642860752]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, 7, 8.4)
-shape = SubResource("CylinderShape3D_rtaqq")
+[node name="RightShoulderCollider" type="CollisionShape3D" parent="Collisions" unique_id=1771007750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1, 3.8, 4.1)
+shape = SubResource("CylinderShape3D_2d54j")
 
-[node name="LeftJambCollider" type="CollisionShape3D" parent="Collisions" unique_id=1205679129]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 2.6, 16.8)
-shape = SubResource("BoxShape3D_o4spo")
-
-[node name="RightJambCollider" type="CollisionShape3D" parent="Collisions" unique_id=1600355717]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 2.6, 16.8)
-shape = SubResource("BoxShape3D_o4spo")
-
-[node name="TunnelBackCollider" type="CollisionShape3D" parent="Collisions" unique_id=1728841944]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 13.3)
-shape = SubResource("BoxShape3D_2d54j")
-
-[node name="FadeCenter" type="Marker3D" parent="." unique_id=2066091095]
-
-[node name="SeeThroughZone" type="Area3D" parent="." unique_id=817389762 node_paths=PackedStringArray("fade_center")]
-collision_layer = 0
-collision_mask = 2
-monitorable = false
-script = ExtResource("7_yrjf4")
-fade_center = NodePath("../FadeCenter")
-fade_radius = 6.0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SeeThroughZone" unique_id=1847435358]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -28)
+[node name="LeftJambCollider" type="CollisionShape3D" parent="Collisions" unique_id=1226123097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7, 2.1, 8.1)
 shape = SubResource("BoxShape3D_htmqm")
 
-[node name="EntranceTransition" type="Area3D" parent="." unique_id=739917360 node_paths=PackedStringArray("focus_camera", "walk_target", "disable_collider_on_walk")]
+[node name="RightJambCollider" type="CollisionShape3D" parent="Collisions" unique_id=738593821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 2.1, 8.1)
+shape = SubResource("BoxShape3D_htmqm")
+
+[node name="TunnelBackCollider" type="CollisionShape3D" parent="Collisions" unique_id=862820371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 6)
+shape = SubResource("BoxShape3D_qfiwx")
+
+[node name="FadeCenter" type="Marker3D" parent="." unique_id=1549107852]
+
+[node name="SeeThroughZone" type="Area3D" parent="." unique_id=1992954971 node_paths=PackedStringArray("fade_center")]
 collision_layer = 0
 collision_mask = 2
 monitorable = false
-script = ExtResource("8_3fpqr")
+script = ExtResource("7_3fpqr")
+fade_center = NodePath("../FadeCenter")
+fade_radius = 5.2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SeeThroughZone" unique_id=438076133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25, -14.5)
+shape = SubResource("BoxShape3D_tye04")
+
+[node name="WalkInTarget" type="Marker3D" parent="." unique_id=639099299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 6.1)
+
+[node name="EntranceCam" type="Node3D" parent="." unique_id=1028633279 node_paths=PackedStringArray("follow_target")]
+transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 1, 9.45, 23.3)
+top_level = true
+script = ExtResource("8_8xwj1")
+follow_mode = 2
+follow_target = NodePath("../Visuals/CaveGlowLight")
+tween_resource = SubResource("Resource_e88eo")
+follow_offset = Vector3(1, 8, 15.5)
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="EntranceTransition" type="Area3D" parent="." unique_id=1027356567 node_paths=PackedStringArray("focus_camera", "walk_target", "disable_collider_on_walk")]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("8_trzone")
 target_scene_path = "res://levels/level1/beehive_interior.tscn"
 target_spawn_id = "FromExterior"
 required_flag = "moc.hive.unlocked"
@@ -124,43 +136,33 @@ play_transition_cutscene = true
 focus_camera = NodePath("../EntranceCam")
 walk_target = NodePath("../WalkInTarget")
 walk_speed_scale = 0.65
-walk_duration = 1.25
-fade_delay = 0.42
+walk_duration = 1.2
+fade_delay = 0.4
 fade_out_time = 0.55
 fade_in_time = 0.55
 disable_collider_on_walk = NodePath("../Collisions/TunnelBackCollider")
+pre_enter_item = &"thuoc_mo_khang_ong"
+pre_enter_skip_flag = "moc.buff.queen_resist"
+pre_enter_timeline = "beehive_confirm_ointment"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="EntranceTransition" unique_id=1209554677]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 17.1)
-shape = SubResource("BoxShape3D_qfiwx")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EntranceTransition" unique_id=47940449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 8.2)
+shape = SubResource("BoxShape3D_j8fm1")
 
-[node name="WalkInTarget" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 13.5)
+[node name="ExitSpawnPoint" type="Marker3D" parent="." unique_id=241131978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 11.2)
 
-[node name="EntranceCam" type="Node3D" parent="." node_paths=PackedStringArray("follow_target")]
-transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 1.2, 11.75, 36.0)
-top_level = true
-script = ExtResource("9_pcam3d")
-follow_mode = 2
-follow_target = NodePath("../Visuals/CaveGlowLight")
-tween_resource = SubResource("Resource_entcam")
-follow_offset = Vector3(1.2, 10.2, 20.0)
-metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+[node name="WalkTarget" type="Marker3D" parent="ExitSpawnPoint" unique_id=872729305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.8)
 
-[node name="ExitSpawnPoint" type="Marker3D" parent="." unique_id=1816693851]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 19.8)
-
-[node name="WalkTarget" type="Marker3D" parent="ExitSpawnPoint"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.3)
-
-[node name="HiveFoundZone" type="Area3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 22.5)
+[node name="HiveFoundZone" type="Area3D" parent="." unique_id=1727484852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 11.5)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
-script = ExtResource("11_qzone")
+script = ExtResource("10_qzone")
 flag = "moc.hive.found"
 metadata/_custom_type_script = "uid://bo2po3pv1nn58"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HiveFoundZone"]
-shape = SubResource("SphereShape3D_hivefound")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HiveFoundZone" unique_id=1311516270]
+shape = SubResource("SphereShape3D_y1vjy")

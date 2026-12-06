@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://b2ypl1xulcnr0"]
+[gd_scene format=3 uid="uid://b0s74132jvx2x"]
 
 [ext_resource type="Script" uid="uid://hw1c56egw07t" path="res://ui/scripts/hud.gd" id="1_x"]
 [ext_resource type="Theme" uid="uid://cn2xph4q8xklx" path="res://ui/theme/twf_theme.tres" id="2_x"]
@@ -15,6 +15,8 @@
 [ext_resource type="PackedScene" uid="uid://83r3wpl6jkqs" path="res://ui/scenes/hud/interact_prompt.tscn" id="13_x"]
 [ext_resource type="PackedScene" path="res://ui/scenes/book/witch_book.tscn" id="14_x"]
 [ext_resource type="Script" uid="uid://dqo648jmajrrv" path="res://ui/scripts/hud_binder.gd" id="15_x"]
+[ext_resource type="PackedScene" path="res://ui/scenes/hud/fishing_minigame.tscn" id="16_fishing"]
+[ext_resource type="PackedScene" path="res://ui/scenes/hud/consumable_slot.tscn" id="17_consumable"]
 
 [node name="HUD" type="CanvasLayer" unique_id=2012168031]
 script = ExtResource("1_x")
@@ -197,6 +199,34 @@ script = ExtResource("12_x")
 
 [node name="InteractPrompt" parent="Root" unique_id=1346924311 instance=ExtResource("13_x")]
 layout_mode = 0
+
+[node name="FishingMinigame" parent="Root" instance=ExtResource("16_fishing")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = -390.0
+offset_right = 340.0
+offset_bottom = -205.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ConsumableSlot" parent="Root" instance=ExtResource("17_consumable")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 290.0
+offset_top = -126.0
+offset_right = 590.0
+offset_bottom = -58.0
+grow_horizontal = 2
+grow_vertical = 0
 
 [node name="WitchBook" parent="." unique_id=59070066 instance=ExtResource("14_x")]
 

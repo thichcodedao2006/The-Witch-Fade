@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/icon_bo_thao_duoc.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"bo_thao_duoc"
+display_name = "Bó Thảo Dược Rừng"
+description = "Bó thảo dược tươi tỏa mùi hương thanh mát mọc quanh Vườn Hoa và rìa Làng Giao Thương, dùng để pha chế thuốc và hương liệu."
+icon = ExtResource("2_icon")
+category = 0
+max_stack = 99
+value = 12
+can_discard = true

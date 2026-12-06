@@ -1,9 +1,9 @@
-# Trưởng làng Giao Thương — trả nhiệm vụ MQ-MOC-02, trao Thư giới thiệu và giao tiếp MQ-MOC-03.
+# Trưởng làng Giao Thương — hoàn thành MQ-MOC-05, trao Thư giới thiệu và giao tiếp MQ-MOC-06.
 
 village_chief: Cậu đã đánh bại được Ong Chúa rồi sao? Thật không ngờ...
 village_chief: Cảm ơn cậu đã giúp làng chúng tôi giải quyết triệt để vấn nạn này. Đây là bức Thư giới thiệu tôi đã hứa cho cậu.
 [signal arg="flag:moc.hive.found"]
-[signal arg="quest:objective:mq_moc_02:2"]
+[signal arg="quest:objective:mq_moc_05:0"]
 village_chief: Cứ mang lá thư này tới cổng Mộc Thành và đưa cho lính canh xác nhận. Sau khi vào thành, hãy gặp trực tiếp Chủ thành để xin phép tiến vào Khu rừng 2.
 witch: Cảm ơn ông. Tôi sẽ mang thư tới Mộc Thành ngay.
-[signal arg="quest:start:mq_moc_03"]
+[signal arg="quest:start:mq_moc_06"]

@@ -1,0 +1,6 @@
+# Tráng Đinh Làng — trả SQ-MOC-04.
+
+village_scout (happy): Im bặt tiếng vo ve trên đồi rồi! Cô xử lý nhanh gọn thật đấy!
+witch: Chỉ là vài con ong lạc bầy thôi, nhưng chúng hung hãn hơn bình thường.
+village_scout: Đúng rồi, trước giờ chúng đâu có dữ vậy... Thôi trước mắt cứ mừng vì chân đồi đã yên ổn cái đã. Cầm lấy chỗ tiền công này đi — tôi sẽ sang kể ngay với Trưởng làng!
+[signal arg="quest:complete:sq_moc_04"]

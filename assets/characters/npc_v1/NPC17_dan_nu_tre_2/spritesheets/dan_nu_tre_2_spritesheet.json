@@ -1,0 +1,224 @@
+{
+ "code": "NPC17",
+ "folder": "NPC17_dan_nu_tre_2",
+ "frame_size": 160,
+ "hframes": 16,
+ "vframes": 38,
+ "frame_count": 608,
+ "direction_order": [
+  "down",
+  "down_right",
+  "right",
+  "up_right",
+  "up",
+  "up_left",
+  "left",
+  "down_left"
+ ],
+ "ground_y": 136,
+ "name": "Dân làng nữ trẻ – màu 2",
+ "age": "~20",
+ "height_cm": 160,
+ "height_px": 83,
+ "pixel_size": 0.0182,
+ "offset": [
+  0,
+  56
+ ],
+ "style": "v6 (cùng kiểu new_witch)",
+ "layout": "khung đánh số liên tục theo hàng (hframes = 16); mỗi anim x hướng là một dải liên tục bắt đầu ở first_frame[hướng]",
+ "animations": {
+  "idle": {
+   "frames": 6,
+   "fps": 5,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 0,
+    "down_right": 6,
+    "right": 12,
+    "up_right": 18,
+    "up": 24,
+    "up_left": 30,
+    "left": 36,
+    "down_left": 42
+   }
+  },
+  "walk": {
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 48,
+    "down_right": 56,
+    "right": 64,
+    "up_right": 72,
+    "up": 80,
+    "up_left": 88,
+    "left": 96,
+    "down_left": 104
+   }
+  },
+  "talk": {
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 112,
+    "down_right": 118,
+    "right": 124,
+    "up_right": 130,
+    "up": 136,
+    "up_left": 142,
+    "left": 148,
+    "down_left": 154
+   }
+  },
+  "wave": {
+   "frames": 6,
+   "fps": 8,
+   "loop": false,
+   "size": 160,
+   "first_frame": {
+    "down": 160,
+    "down_right": 166,
+    "right": 172,
+    "up_right": 178,
+    "up": 184,
+    "up_left": 190,
+    "left": 196,
+    "down_left": 202
+   }
+  },
+  "sell": {
+   "frames": 6,
+   "fps": 6,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 208,
+    "down_right": 214,
+    "right": 220,
+    "up_right": 226,
+    "up": 232,
+    "up_left": 238,
+    "left": 244,
+    "down_left": 250
+   }
+  },
+  "carry_bucket": {
+   "frames": 8,
+   "fps": 9,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 256,
+    "down_right": 264,
+    "right": 272,
+    "up_right": 280,
+    "up": 288,
+    "up_left": 296,
+    "left": 304,
+    "down_left": 312
+   }
+  },
+  "laugh": {
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 320,
+    "down_right": 326,
+    "right": 332,
+    "up_right": 338,
+    "up": 344,
+    "up_left": 350,
+    "left": 356,
+    "down_left": 362
+   }
+  },
+  "pick_up": {
+   "frames": 8,
+   "fps": 8,
+   "loop": false,
+   "size": 160,
+   "first_frame": {
+    "down": 368,
+    "down_right": 376,
+    "right": 384,
+    "up_right": 392,
+    "up": 400,
+    "up_left": 408,
+    "left": 416,
+    "down_left": 424
+   }
+  },
+  "sit": {
+   "frames": 6,
+   "fps": 4,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 432,
+    "down_right": 438,
+    "right": 444,
+    "up_right": 450,
+    "up": 456,
+    "up_left": 462,
+    "left": 468,
+    "down_left": 474
+   }
+  },
+  "scared": {
+   "frames": 4,
+   "fps": 10,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 480,
+    "down_right": 484,
+    "right": 488,
+    "up_right": 492,
+    "up": 496,
+    "up_left": 500,
+    "left": 504,
+    "down_left": 508
+   }
+  },
+  "flee": {
+   "frames": 8,
+   "fps": 13,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 512,
+    "down_right": 520,
+    "right": 528,
+    "up_right": 536,
+    "up": 544,
+    "up_left": 552,
+    "left": 560,
+    "down_left": 568
+   }
+  },
+  "cower": {
+   "frames": 4,
+   "fps": 8,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 576,
+    "down_right": 580,
+    "right": 584,
+    "up_right": 588,
+    "up": 592,
+    "up_left": 596,
+    "left": 600,
+    "down_left": 604
+   }
+  }
+ }
+}

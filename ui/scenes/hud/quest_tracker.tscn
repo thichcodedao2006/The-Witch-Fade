@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cygwd84et47t0"]
+[gd_scene format=3 uid="uid://v6ulh57j401t"]
 
 [ext_resource type="Script" path="res://ui/scripts/quest_tracker.gd" id="1_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/04_TheoDoiNhiemVu/QT_Paper.png" id="2_x"]

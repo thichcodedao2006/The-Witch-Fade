@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://b881qedakc2r4"]
+[gd_scene format=3 uid="uid://bub3xwlrbmctb"]
 
 [ext_resource type="Script" uid="uid://bd3krp36jsonx" path="res://ui/scripts/minimap.gd" id="1_x"]
 [ext_resource type="Texture2D" uid="uid://bunn66dlu11qa" path="res://assets/ui/Man_01_HUD/02_Minimap/MM_Mask.png" id="2_x"]

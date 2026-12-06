@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://c1x4piy7lfeb3"]
+[gd_scene format=3 uid="uid://bmmf1ufdjp4em"]
 
 [ext_resource type="Script" uid="uid://o1xlfk03vkky" path="res://ui/scripts/pact_gold.gd" id="1_wjwtj"]
 [ext_resource type="Texture2D" uid="uid://b6wvvxcsfdoy" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Pact_Sigil_Base.png" id="2_2bbvq"]

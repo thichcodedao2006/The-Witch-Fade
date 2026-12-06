@@ -1,0 +1,127 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/fishing_spot.gd" id="1_spot"]
+[ext_resource type="Script" path="res://scripts/area/interactable.gd" id="2_inter"]
+[ext_resource type="Resource" path="res://resources/fishing/wood_shared_pool.tres" id="3_pool"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fishing/bobber.png" id="4_bobber"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fishing/bite_exclaim.png" id="5_alert"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fishing/water_ripple.png" id="6_ripple"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
+albedo_color = Color(0.45, 0.31, 0.18, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lantern"]
+albedo_color = Color(0.95, 0.84, 0.52, 1)
+emission_enabled = true
+emission = Color(0.96, 0.78, 0.38, 1)
+emission_energy_multiplier = 0.85
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_post"]
+material = SubResource("StandardMaterial3D_wood")
+top_radius = 0.11
+bottom_radius = 0.13
+height = 1.45
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_board"]
+material = SubResource("StandardMaterial3D_wood")
+size = Vector3(0.62, 0.32, 0.08)
+
+[sub_resource type="SphereMesh" id="SphereMesh_lantern"]
+material = SubResource("StandardMaterial3D_lantern")
+radius = 0.14
+height = 0.28
+radial_segments = 8
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_line"]
+shading_mode = 0
+albedo_color = Color(0.92, 0.96, 1, 0.9)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_inter"]
+radius = 2.6
+
+[node name="FishingSpot" type="Node3D" node_paths=PackedStringArray("interactable", "cast_point", "bobber_node", "bobber_sprite", "alert_sprite", "ripple_sprite", "line_mesh")]
+script = ExtResource("1_spot")
+interactable = NodePath("Interactable")
+cast_point = NodePath("CastPoint")
+bobber_node = NodePath("Bobber")
+bobber_sprite = NodePath("Bobber/BobberSprite")
+alert_sprite = NodePath("Bobber/AlertSprite")
+ripple_sprite = NodePath("WaterRipple")
+line_mesh = NodePath("FishingLine")
+pool = ExtResource("3_pool")
+
+[node name="MarkerVisual" type="Node3D" parent="."]
+
+[node name="Post" type="MeshInstance3D" parent="MarkerVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("CylinderMesh_post")
+
+[node name="SignBoard" type="MeshInstance3D" parent="MarkerVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.18, 0.12)
+mesh = SubResource("BoxMesh_board")
+
+[node name="Lantern" type="MeshInstance3D" parent="MarkerVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.56, 0)
+mesh = SubResource("SphereMesh_lantern")
+
+[node name="LanternLight" type="OmniLight3D" parent="MarkerVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.58, 0)
+light_color = Color(1, 0.85, 0.48, 1)
+light_energy = 0.55
+omni_range = 3.2
+shadow_enabled = false
+
+[node name="PromptPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0)
+
+[node name="CastPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.12, 4.5)
+
+[node name="Interactable" type="Area3D" parent="." node_paths=PackedStringArray("prompt_marker")]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("2_inter")
+prompt_text = "Câu cá"
+prompt_marker = NodePath("../PromptPoint")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("SphereShape3D_inter")
+
+[node name="Bobber" type="Node3D" parent="."]
+visible = false
+
+[node name="BobberSprite" type="Sprite3D" parent="Bobber"]
+offset = Vector2(0, 4)
+pixel_size = 0.036
+billboard = 1
+texture_filter = 0
+render_priority = 23
+texture = ExtResource("4_bobber")
+
+[node name="AlertSprite" type="Sprite3D" parent="Bobber"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+pixel_size = 0.045
+billboard = 1
+shaded = false
+texture_filter = 0
+render_priority = 25
+texture = ExtResource("5_alert")
+
+[node name="WaterRipple" type="Sprite3D" parent="."]
+visible = false
+pixel_size = 0.055
+axis = 1
+shaded = false
+texture_filter = 0
+render_priority = 22
+texture = ExtResource("6_ripple")
+
+[node name="FishingLine" type="MeshInstance3D" parent="."]
+visible = false
+material_override = SubResource("StandardMaterial3D_line")
+cast_shadow = 0

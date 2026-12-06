@@ -1,0 +1,7 @@
+# Trưởng làng Giao Thương — hoàn thành MQ-MOC-02, bật cờ village_trust_earned.
+
+village_chief: Khỏi cần cô nói, tiếng lành đồn nhanh lắm — bà con vừa sang kể cô xông xáo giúp họ gọn gàng thế nào.
+witch: Vậy giờ dân làng đã yên tâm chưa?
+village_chief: Hoàn toàn rồi. Quả thật trước đây tôi có phần đa nghi, mong cô bỏ qua. Cầm lấy chút tiền công này gọi là tấm lòng của Làng Giao Thương.
+[signal arg="quest:complete:mq_moc_02"]
+village_chief: Giờ tôi có thể tin tưởng giao việc lớn cho cô được rồi. Cô cứ nghỉ chân lấy sức đi, lát nữa tôi sẽ bàn với cô chuyện lần tìm manh mối bầy ong trong Rừng Mật Tây.
