@@ -102,7 +102,8 @@ func _process(_delta: float) -> void:
 	if _player and is_instance_valid(_player):
 		hud.minimap.set_player_position(
 			Vector2(_player.global_position.x, _player.global_position.z))
-
+		var f := _player.forward()
+		hud.minimap.set_player_heading(Vector2(f.x, f.z))
 # =================== Nghe EventBus ===================
 
 func _on_damage_dealt(target: Node, result: DamageResult) -> void:

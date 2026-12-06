@@ -45,6 +45,8 @@ signal alerted(new_target: Node3D)
 @export var anim_attack: String = Constants.Anim.ATTACK
 @export var anim_hurt: String = Constants.Anim.HURT
 @export var anim_die: String = Constants.Anim.DEAD
+## Bị Choáng / Ngủ (state Disabled). Trống: dùng anim_idle (chưa có anim riêng).
+@export var anim_disabled: String = ""
 ## Lúc cutscene giữ thế giới: vẫn chạy animation đứng yên (Ong vỗ cánh), AI thì dừng.
 @export var animate_when_held := true
 
@@ -66,6 +68,7 @@ var _held := false
 var _held_anim := ""
 var _held_anim_pos := 0.0
 var _held_anim_loops := true
+var _launching := false
 
 func _ready() -> void:
 	add_to_group(Constants.Groups.ENEMY)
@@ -73,6 +76,8 @@ func _ready() -> void:
 	_init_detect_player_area()
 	_init_hurt_area()
 	_apply_data()
+	if status:
+		status.status_applied.connect(_on_status_applied)
 	if fsm == null and has_node("States/Idle"):
 		fsm = FSM.new(self, $States, $States/Idle, true)
 	super._ready()
@@ -110,6 +115,7 @@ func _apply_data() -> void:
 	if status:
 		status.resistances = data.status_resistances
 		status.is_boss = data.is_boss
+		status.is_miniboss = data.is_miniboss
 	if skill_caster:
 		skill_caster.input_enabled = false
 
@@ -217,6 +223,16 @@ func _on_hit_received(result: DamageResult, _dealt: float) -> void:
 func is_stagger_immune() -> bool:
 	return data != null and (data.stagger_immune or data.is_boss)
 
+func is_flying() -> bool:
+	return data != null and data.is_flying
+	
+## Dính hiệu ứng khóa hành động (Choáng, Ngủ): vào state Disabled, đứng im tới khi hết.
+func _on_status_applied(s: StatusData, _stacks: int) -> void:
+	if not s.blocks_actions or (health and health.is_dead) or fsm == null:
+		return
+	if fsm.states.has("disabled") and fsm.current_state != fsm.states.get("dead"):
+		fsm.change_state(fsm.states.disabled)
+
 # =================== Mục tiêu và vị trí ===================
 
 ## Bắt đầu lao tới mục tiêu ở xa: nới leash đủ để tới được chỗ mục tiêu.
@@ -267,6 +283,9 @@ func is_too_far_from_home() -> bool:
 
 func is_rooted() -> bool:
 	return status != null and status.is_rooted()
+	
+func is_stunned() -> bool:
+	return status != null and status.is_stunned()
 
 ## Bị báo động từ bên ngoài (đồng loại trong đàn). KHÔNG phát lại alerted để không lan vòng tròn.
 ## Đang về nhà (ReturnHome) thì không nghe: tránh bị kéo qua lại ở mép leash.
@@ -325,7 +344,7 @@ func _check_phase(current: float, max_value: float) -> void:
 
 ## Chọn ngẫu nhiên theo trọng số trong các đòn: hết hồi chiêu, đúng tầm, đủ phase.
 func pick_attack() -> EnemyAttack:
-	if skill_caster == null or data == null or not has_valid_target():
+	if skill_caster == null or data == null or not has_valid_target() or is_stunned():
 		return null
 	var dist := distance_to_target()
 	var pool: Array[EnemyAttack] = []
@@ -403,6 +422,39 @@ func _on_held_anim_finished(_anim_name: StringName) -> void:
 	var idle := resolve_animation(anim_idle)
 	if idle != "" and anim_player.current_animation != idle:
 		anim_player.play(idle)
+
+## Bị hất bay theo đường vòng cung tới điểm `to` trong `time` giây (vd. MOC-09 Rừng Gai văng quái
+## ra ngoài mép rừng). Trong lúc bay: tắt trọng lực, không nhận vận tốc, state đang có (Disabled…)
+## vẫn chạy. Quái bay giữ độ cao của `to`. Gọi bằng await để biết lúc chạm đích.
+func launch_to(to: Vector3, time: float, height: float) -> void:
+	_launching = true
+	var from := global_position
+	var had_gravity := gravity_enabled
+	gravity_enabled = false
+	velocity = Vector3.ZERO
+	var t := 0.0
+	while t < time:
+		await get_tree().physics_frame
+		if not is_instance_valid(self) or (health and health.is_dead):
+			break
+		t += get_physics_process_delta_time()
+		var k := minf(t / maxf(time, 0.01), 1.0)
+		var p := from.lerp(to, k)
+		p.y += sin(k * PI) * height
+		global_position = p
+		velocity = Vector3.ZERO
+	if is_instance_valid(self):
+		gravity_enabled = had_gravity
+		_launching = false
+
+func is_launching() -> bool:
+	return _launching
+
+## Chết ngay (vd. bị văng vào chỗ không có chỗ đứng): trừ hết máu → state Dead như bị giết.
+func kill(source: Node = null) -> void:
+	if health and not health.is_dead:
+		health.take_damage(health.current + 1.0, source)
+
 
 ## Đóng băng quái trong seconds giây thật: dừng mọi xử lý (di chuyển, FSM, animation, hiệu ứng).
 ## Gọi chồng nhau thì giữ tới mốc muộn nhất.

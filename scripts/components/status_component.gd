@@ -17,6 +17,8 @@ class ActiveStatus:
 
 ## Boss áp dụng StatusData.boss_rule (miễn Trói, đổi thành Chậm…).
 @export var is_boss := false
+## Mini-boss: thời gian hiệu ứng nhân StatusData.miniboss_duration_mult.
+@export var is_miniboss := false
 
 @onready var _stats: StatsComponent = _find(&"StatsComponent") as StatsComponent
 @onready var _health: HealthComponent = _find(&"HealthComponent") as HealthComponent
@@ -59,6 +61,10 @@ func apply(data: StatusData, source: Node, stacks := 1, duration_mult := 1.0) ->
 		return
 
 	var duration := data.duration * duration_mult
+	if is_boss:
+		duration *= data.boss_duration_mult
+	elif is_miniboss:
+		duration *= data.miniboss_duration_mult
 	var s: ActiveStatus = _active.get(data.id)
 	if s == null:
 		s = ActiveStatus.new()
@@ -105,6 +111,12 @@ func remove_with_tags(tags: Array[StringName]) -> void:
 		if _has_any(_active[id].data.tags, tags):
 			remove(id)
 
+## Trúng đòn trực tiếp: gỡ các hiệu ứng break_on_direct_hit (Ngủ tỉnh dậy). DoT không đi qua đây.
+func break_on_hit() -> void:
+	for id in _active.keys():
+		if _active.has(id) and _active[id].data.break_on_direct_hit:
+			remove(id)
+
 ## Gỡ hết (khi chết / hồi sinh).
 func clear() -> void:
 	for id in _active.keys():
@@ -132,10 +144,17 @@ func get_stacks_with_tag(tag: StringName) -> int:
 			total += s.stacks
 	return total
 
-## true khi có hiệu ứng khóa di chuyển (Trói).
+## true khi có hiệu ứng khóa di chuyển (Trói, Choáng, Ngủ).
 func is_rooted() -> bool:
 	for s in _active.values():
-		if s.data.blocks_movement:
+		if s.data.blocks_movement or s.data.blocks_actions:
+			return true
+	return false
+
+## true khi có hiệu ứng khóa cả ra đòn (Choáng, Ngủ).
+func is_stunned() -> bool:
+	for s in _active.values():
+		if s.data.blocks_actions:
 			return true
 	return false
 

@@ -24,6 +24,8 @@ signal hitted(area: Area3D)
 ## true: tự gây đòn khi có HurtArea đi vào vùng (đạn, thân quái).
 ## false: chỉ gây đòn khi gọi hit_once() (đòn bấm phím).
 @export var auto_hit_on_enter := true
+## true: vùng nằm trên mặt đất (bãi gai, rễ…), không trúng quái đang bay.
+@export var ground_only := false
 
 ## Người gây đòn. Để trống thì lấy owner (hitbox gắn sẵn trong scene nhân vật).
 ## Skill/đạn sinh ra lúc chạy phải gán biến này vì owner của chúng không phải nhân vật.
@@ -49,13 +51,20 @@ func hit_once() -> int:
 			count += 1
 	return count
 
-## Gây đòn lên một vùng cụ thể. Trả về true nếu thật sự trúng.
-func hit(hurt_area: Area3D) -> bool:
+## Vùng này có đánh được vùng nhận đòn kia không (không tính chính mình, quái bay khi ground_only).
+func can_reach(hurt_area: Area3D) -> bool:
 	if hurt_area.owner == get_source():
 		return false                         # không tự đánh vào chính mình
 	if not hurt_area.has_method("receive_hit"):
 		return false
+	if ground_only and hurt_area.has_method(&"is_flying") and hurt_area.call(&"is_flying"):
+		return false                         # vùng trên đất: quái bay không giẫm lên
+	return true
 
+## Gây đòn lên một vùng cụ thể. Trả về true nếu thật sự trúng.
+func hit(hurt_area: Area3D) -> bool:
+	if not can_reach(hurt_area):
+		return false
 	hurt_area.receive_hit(_build_packet(hurt_area))
 	hitted.emit(hurt_area)
 	return true

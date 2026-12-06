@@ -1,23 +1,22 @@
 [gd_scene format=3 uid="uid://c4j47eyr32c0p"]
 
-[ext_resource type="Script" path="res://scenes/skills/player/moc/instances/root_area.gd" id="1_b851p"]
-[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-02/MOC-02_frames.tres" id="1_i1fif"]
-[ext_resource type="Texture2D" path="res://assets/vfx/moc/MOC-02/particle_2.png" id="3_qm105"]
+[ext_resource type="Script" uid="uid://d4klbu3tt4v3m" path="res://scenes/skills/player/moc/instances/root_area.gd" id="1_b851p"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-02/MOC-02_ground_frames.tres" id="2_frames"]
+[ext_resource type="Texture2D" uid="uid://c163qxen8ex8c" path="res://assets/vfx/moc/MOC-02/particle_2.png" id="3_qm105"]
 
-[sub_resource type="Gradient" id="Gradient_idd05"]
+[sub_resource type="Gradient" id="Gradient_fade"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_e0rlu"]
-gradient = SubResource("Gradient_idd05")
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fade"]
+gradient = SubResource("Gradient_fade")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_41ktj"]
 lifetime_randomness = 0.4
 emission_shape = 6
-emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_axis = Vector3(0, 1, 0)
 emission_ring_height = 0.1
-emission_ring_radius = 1.2
-emission_ring_inner_radius = 0.4
-emission_ring_cone_angle = 90.0
+emission_ring_radius = 1.9
+emission_ring_inner_radius = 0.6
 direction = Vector3(0, 1, 0)
 spread = 20.0
 initial_velocity_min = 0.3
@@ -25,9 +24,9 @@ initial_velocity_max = 0.8
 gravity = Vector3(0, 0.5, 0)
 scale_min = 0.8
 scale_max = 1.2
-color_ramp = SubResource("GradientTexture1D_e0rlu")
+color_ramp = SubResource("GradientTexture1D_fade")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ts7o8"]
+[sub_resource type="StandardMaterial3D" id="Mat_spore"]
 transparency = 1
 shading_mode = 0
 albedo_texture = ExtResource("3_qm105")
@@ -37,28 +36,26 @@ particles_anim_h_frames = 1
 particles_anim_v_frames = 1
 particles_anim_loop = false
 
-[sub_resource type="QuadMesh" id="QuadMesh_krysw"]
-material = SubResource("StandardMaterial3D_ts7o8")
-size = Vector2(0.504, 0.504)
+[sub_resource type="QuadMesh" id="Quad_spore"]
+material = SubResource("Mat_spore")
+size = Vector2(0.4, 0.4)
 
-[node name="RootArea" type="Node3D" unique_id=537299378 node_paths=PackedStringArray("ring")]
+[node name="RootArea" type="Node3D" unique_id=537299378 node_paths=PackedStringArray("ring", "spores")]
 script = ExtResource("1_b851p")
 ring = NodePath("Area")
-scale_with_level = true
+spores = NodePath("SporeParticles")
 
 [node name="Area" type="AnimatedSprite3D" parent="." unique_id=1408802319]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0.02, 0)
-offset = Vector2(0, 15)
-pixel_size = 0.06
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+pixel_size = 0.03125
 axis = 1
-alpha_cut = 1
 texture_filter = 0
-sprite_frames = ExtResource("1_i1fif")
+sprite_frames = ExtResource("2_frames")
 animation = &"telegraph"
 
 [node name="SporeParticles" type="GPUParticles3D" parent="." unique_id=140978810]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
-amount = 14
+amount = 18
 lifetime = 0.8
 process_material = SubResource("ParticleProcessMaterial_41ktj")
-draw_pass_1 = SubResource("QuadMesh_krysw")
+draw_pass_1 = SubResource("Quad_spore")

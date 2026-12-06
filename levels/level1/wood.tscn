@@ -373,6 +373,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 373.65295, 7.3310776, 33.0565
 [node name="Sprite3D" parent="Player" index="0" unique_id=604982565]
 material_override = SubResource("ShaderMaterial_swhve")
 
+[node name="Sprite3D" parent="Player" index="0" unique_id=604982565]
+material_override = SubResource("ShaderMaterial_106qw")
+
 [node name="Companion" parent="." unique_id=667874076 instance=ExtResource("4_6252v")]
 collision_layer = 1
 

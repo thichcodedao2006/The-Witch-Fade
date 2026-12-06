@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://ciop0epr2gyhe" path="res://scenes/skills/player/moc/instances/leaf_whirl.gd" id="1_whirl"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-00/MOC-00_whirl_frames.tres" id="2_frames"]
+
+[node name="LeafWhirl" type="Node3D" node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_whirl")
+sprite = NodePath("Sprite")
+
+[node name="Sprite" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.74, 0)
+pixel_size = 0.03
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+render_priority = 1
+sprite_frames = ExtResource("2_frames")
+animation = &"start"

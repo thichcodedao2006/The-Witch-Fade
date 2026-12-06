@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://vtf5gcl50y6w" path="res://scenes/enemy/states/return_home.gd" id="14_bepl5"]
 [ext_resource type="Script" uid="uid://blsn8qbp104w0" path="res://scenes/enemy/states/dead.gd" id="15_kjku4"]
 [ext_resource type="Script" uid="uid://lphcx45d4qnh" path="res://scenes/enemy/states/run.gd" id="16_5bgl3"]
+[ext_resource type="Script" uid="uid://c1mqmnccyhbvj" path="res://scenes/enemy/states/disabled.gd" id="17_88d20"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ql73s"]
 resource_local_to_scene = true
@@ -105,6 +106,9 @@ script = ExtResource("15_kjku4")
 
 [node name="Run" type="Node" parent="States" unique_id=5382332]
 script = ExtResource("16_5bgl3")
+
+[node name="Disabled" type="Node" parent="States" unique_id=157545483]
+script = ExtResource("17_88d20")
 
 [node name="HeadPoint" type="Marker3D" parent="." unique_id=1151875831]
 

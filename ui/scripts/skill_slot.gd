@@ -1,4 +1,5 @@
-## Một ô kỹ năng trên HUD: khung đá, icon, lớp hồi chiêu dạng quạt, phím, chi phí mana.
+## Một ô kỹ năng trên HUD: khung đá, icon, lớp hồi chiêu dạng quạt, phím, chi phí mana,
+## vòng combo (xanh, chạy theo thời gian combo còn lại, vd. Bãi Gai ném tiếp).
 ##   - Có caster (trong game): icon, mana, hồi chiêu đều đọc từ SkillCaster mỗi frame.
 ##   - Không caster (xem thử): dùng các @export và start_cooldown().
 extends Control
@@ -16,6 +17,15 @@ enum State { READY, ACTIVE, NO_MANA }
 		if is_node_ready(): _apply()
 @export var start_state: State = State.READY
 
+@export_group("Vòng combo")
+## Tâm vòng (toạ độ trong ô 124×124): giữa icon.
+@export var combo_ring_center := Vector2(62, 66)
+@export var combo_ring_radius := 44.0
+@export var combo_ring_width := 5.0
+@export var combo_ring_color := Color(0.62, 0.82, 0.29)
+@export var combo_head_color := Color(0.98, 1.0, 0.88)
+@export var combo_track_color := Color(0.06, 0.11, 0.07, 0.75)
+
 @onready var icon: TextureRect = $Icon
 @onready var cd_bar: TextureProgressBar = $Cooldown
 @onready var cd_label: Label = $CooldownLabel
@@ -30,11 +40,44 @@ var data: SkillData
 var _cd_left := 0.0
 var _cd_total := 0.0
 var _state: State = State.READY
+var _combo := 0.0
+var _combo_ring: Control
 
 func _ready() -> void:
 	cd_bar.visible = false
 	cd_label.visible = false
+	_make_combo_ring()
 	_apply()
+
+## Lớp vẽ vòng combo: nằm trên icon / hồi chiêu / Active, dưới thẻ phím.
+func _make_combo_ring() -> void:
+	_combo_ring = Control.new()
+	_combo_ring.name = "ComboRing"
+	_combo_ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_combo_ring.size = size if size != Vector2.ZERO else Vector2(124, 124)
+	_combo_ring.draw.connect(_draw_combo_ring)
+	add_child(_combo_ring)
+	var key := get_node_or_null(^"Key")
+	if key:
+		move_child(_combo_ring, key.get_index())
+
+func _draw_combo_ring() -> void:
+	if _combo <= 0.0:
+		return
+	var c := combo_ring_center
+	var r := combo_ring_radius
+	_combo_ring.draw_arc(c, r, 0.0, TAU, 64, combo_track_color, combo_ring_width + 3.0, true)
+	var a0 := -PI * 0.5
+	var a1 := a0 + TAU * _combo
+	_combo_ring.draw_arc(c, r, a0, a1, 64, combo_ring_color, combo_ring_width, true)
+	_combo_ring.draw_circle(c + Vector2.from_angle(a1) * r, combo_ring_width * 0.75, combo_head_color)
+
+func _set_combo(v: float) -> void:
+	if is_equal_approx(v, _combo):
+		return
+	_combo = v
+	if _combo_ring:
+		_combo_ring.queue_redraw()
 
 ## Nối ô vào một skill thật. p_data = null nghĩa là ô trống.
 func bind(p_caster: SkillCaster, p_data: SkillData, action: StringName) -> void:
@@ -80,6 +123,7 @@ func _process(delta: float) -> void:
 	if caster != null and data != null:
 		_sync()
 		return
+	_set_combo(0.0)
 	if _cd_left <= 0.0:
 		return
 	_cd_left = max(0.0, _cd_left - delta)
@@ -98,6 +142,7 @@ func _sync() -> void:
 	if cooling:
 		cd_bar.value = caster.get_cooldown_ratio(data) * 100.0
 		cd_label.text = _time_label(left)
+	_set_combo(caster.get_combo_ratio(data))
 
 	var want := State.READY
 	if caster.is_aiming() and caster.get_aiming_skill() == data:

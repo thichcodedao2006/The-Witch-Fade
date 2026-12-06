@@ -117,6 +117,7 @@ func _hit(add_burn: bool) -> void:
 	finder.source = caster if is_instance_valid(caster) else null
 	finder.radius = radius
 	finder.mask = caster.target_hurt_mask if is_instance_valid(caster) else 0
+	finder.ground_only = true                    # vũng / hố nứt trên đất: quái bay không dính
 	var seen := {}
 	for hurt in finder.find_targets(self, global_position + Vector3.UP * probe_height):
 		if seen.has(hurt.owner):

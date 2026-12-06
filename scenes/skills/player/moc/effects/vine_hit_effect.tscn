@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/vfx/one_shot_effect.gd" id="1_qkost"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-01/MOC-01_fx_frames.tres" id="2_qe38o"]
+[ext_resource type="Texture2D" uid="uid://s43fv6fvvoji" path="res://assets/vfx/moc/MOC-00/leaf_particle_0.png" id="3_qe38o"]
+[ext_resource type="Texture2D" uid="uid://cwe5n1cfjg1wm" path="res://assets/vfx/moc/MOC-00/leaf_particle_3.png" id="4_c1l2n"]
+
+[sub_resource type="Gradient" id="Gradient_c1l2n"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_sjodw"]
+gradient = SubResource("Gradient_c1l2n")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_uatsq"]
+lifetime_randomness = 0.5
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 2.0
+initial_velocity_max = 3.5
+gravity = Vector3(0, -6, 0)
+damping_min = 2.5
+damping_max = 4.5
+scale_min = 0.8
+scale_max = 1.2
+color_ramp = SubResource("GradientTexture1D_sjodw")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6x57j"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("3_qe38o")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_w0qh7"]
+material = SubResource("StandardMaterial3D_6x57j")
+size = Vector2(0.616, 0.616)
+
+[sub_resource type="Gradient" id="Gradient_sjodw"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_uatsq"]
+gradient = SubResource("Gradient_sjodw")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6x57j"]
+lifetime_randomness = 0.4
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+spread = 160.0
+initial_velocity_min = 2.5
+initial_velocity_max = 4.0
+gravity = Vector3(0, -9, 0)
+damping_min = 2.0
+damping_max = 4.0
+scale_min = 0.8
+scale_max = 1.2
+color_ramp = SubResource("GradientTexture1D_uatsq")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w0qh7"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("4_c1l2n")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_y4v6k"]
+material = SubResource("StandardMaterial3D_w0qh7")
+size = Vector2(0.504, 0.504)
+
+[node name="VineHitEffect" type="Node3D"]
+script = ExtResource("1_qkost")
+lifetime = 0.4
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+pixel_size = 0.03
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = ExtResource("2_qe38o")
+animation = &"hit"
+
+[node name="HitParticles" type="GPUParticles3D" parent="."]
+amount = 12
+lifetime = 0.35
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_uatsq")
+draw_pass_1 = SubResource("QuadMesh_w0qh7")
+
+[node name="DebrisParticles" type="GPUParticles3D" parent="."]
+amount = 6
+lifetime = 0.35
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_6x57j")
+draw_pass_1 = SubResource("QuadMesh_y4v6k")

@@ -37,6 +37,12 @@ enum ModifierOp {
 	MULTIPLY,      # nhân độc lập: ×0.6
 }
 
+## Số thứ tự lớp va chạm 3D (1–32), khớp Project Settings > Layer Names > 3D Physics.
+class Layers:
+	const WORLD := 1
+	const ENEMY := 4
+	const SKILL_WALL := 9        # khối cản do skill tạo (Rễ Trói): quái đất va, người chơi / quái bay đi xuyên
+
 ## Tên group dùng chung trong dự án. Luôn dùng hằng số này thay vì gõ chuỗi,
 ## để gõ sai tên thì Godot báo lỗi ngay thay vì lặng lẽ không chạy.
 class Groups:

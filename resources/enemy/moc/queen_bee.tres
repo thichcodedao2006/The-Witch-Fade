@@ -59,5 +59,6 @@ stagger_immune = true
 xp = 60
 defeat_flag = "moc.miniboss.defeated"
 is_boss = true
+is_miniboss = true
 is_flying = true
 metadata/_custom_type_script = "uid://bf8c01vytth2w"
