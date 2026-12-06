@@ -1,0 +1,240 @@
+{
+ "code": "NPC12",
+ "folder": "NPC12_nguoi_hau",
+ "frame_size": 160,
+ "hframes": 16,
+ "vframes": 42,
+ "frame_count": 672,
+ "direction_order": [
+  "down",
+  "down_right",
+  "right",
+  "up_right",
+  "up",
+  "up_left",
+  "left",
+  "down_left"
+ ],
+ "ground_y": 136,
+ "name": "Người hầu tòa thành",
+ "age": "~30",
+ "height_cm": 160,
+ "height_px": 86,
+ "pixel_size": 0.0182,
+ "offset": [
+  0,
+  56
+ ],
+ "style": "v6 (cùng kiểu new_witch)",
+ "layout": "khung đánh số liên tục theo hàng (hframes = 16); mỗi anim x hướng là một dải liên tục bắt đầu ở first_frame[hướng]",
+ "animations": {
+  "idle": {
+   "frames": 6,
+   "fps": 4,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 0,
+    "down_right": 6,
+    "right": 12,
+    "up_right": 18,
+    "up": 24,
+    "up_left": 30,
+    "left": 36,
+    "down_left": 42
+   }
+  },
+  "walk": {
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 48,
+    "down_right": 56,
+    "right": 64,
+    "up_right": 72,
+    "up": 80,
+    "up_left": 88,
+    "left": 96,
+    "down_left": 104
+   }
+  },
+  "talk": {
+   "frames": 6,
+   "fps": 7,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 112,
+    "down_right": 118,
+    "right": 124,
+    "up_right": 130,
+    "up": 136,
+    "up_left": 142,
+    "left": 148,
+    "down_left": 154
+   }
+  },
+  "sweep": {
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 160,
+    "down_right": 168,
+    "right": 176,
+    "up_right": 184,
+    "up": 192,
+    "up_left": 200,
+    "left": 208,
+    "down_left": 216
+   }
+  },
+  "bow": {
+   "frames": 6,
+   "fps": 8,
+   "loop": false,
+   "size": 160,
+   "first_frame": {
+    "down": 224,
+    "down_right": 230,
+    "right": 236,
+    "up_right": 242,
+    "up": 248,
+    "up_left": 254,
+    "left": 260,
+    "down_left": 266
+   }
+  },
+  "carry_box": {
+   "frames": 8,
+   "fps": 9,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 272,
+    "down_right": 280,
+    "right": 288,
+    "up_right": 296,
+    "up": 304,
+    "up_left": 312,
+    "left": 320,
+    "down_left": 328
+   }
+  },
+  "hand_over": {
+   "frames": 6,
+   "fps": 7,
+   "loop": false,
+   "size": 160,
+   "first_frame": {
+    "down": 336,
+    "down_right": 342,
+    "right": 348,
+    "up_right": 354,
+    "up": 360,
+    "up_left": 366,
+    "left": 372,
+    "down_left": 378
+   }
+  },
+  "pick_up": {
+   "frames": 8,
+   "fps": 8,
+   "loop": false,
+   "size": 160,
+   "first_frame": {
+    "down": 384,
+    "down_right": 392,
+    "right": 400,
+    "up_right": 408,
+    "up": 416,
+    "up_left": 424,
+    "left": 432,
+    "down_left": 440
+   }
+  },
+  "listen": {
+   "frames": 6,
+   "fps": 5,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 448,
+    "down_right": 454,
+    "right": 460,
+    "up_right": 466,
+    "up": 472,
+    "up_left": 478,
+    "left": 484,
+    "down_left": 490
+   }
+  },
+  "drink": {
+   "frames": 6,
+   "fps": 6,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 496,
+    "down_right": 502,
+    "right": 508,
+    "up_right": 514,
+    "up": 520,
+    "up_left": 526,
+    "left": 532,
+    "down_left": 538
+   }
+  },
+  "scared": {
+   "frames": 4,
+   "fps": 10,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 544,
+    "down_right": 548,
+    "right": 552,
+    "up_right": 556,
+    "up": 560,
+    "up_left": 564,
+    "left": 568,
+    "down_left": 572
+   }
+  },
+  "flee": {
+   "frames": 8,
+   "fps": 12,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 576,
+    "down_right": 584,
+    "right": 592,
+    "up_right": 600,
+    "up": 608,
+    "up_left": 616,
+    "left": 624,
+    "down_left": 632
+   }
+  },
+  "cower": {
+   "frames": 4,
+   "fps": 8,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 640,
+    "down_right": 644,
+    "right": 648,
+    "up_right": 652,
+    "up": 656,
+    "up_left": 660,
+    "left": 664,
+    "down_left": 668
+   }
+  }
+ }
+}

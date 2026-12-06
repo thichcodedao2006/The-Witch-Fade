@@ -1,0 +1,272 @@
+{
+ "code": "NPC04",
+ "folder": "NPC04_linh_canh_tre",
+ "frame_size": 160,
+ "hframes": 16,
+ "vframes": 49,
+ "frame_count": 784,
+ "direction_order": [
+  "down",
+  "down_right",
+  "right",
+  "up_right",
+  "up",
+  "up_left",
+  "left",
+  "down_left"
+ ],
+ "ground_y": 136,
+ "name": "Lính canh cổng (trẻ)",
+ "age": "~20",
+ "height_cm": 178,
+ "height_px": 123,
+ "pixel_size": 0.0182,
+ "offset": [
+  0,
+  56
+ ],
+ "style": "v6 (cùng kiểu new_witch)",
+ "layout": "khung đánh số liên tục theo hàng (hframes = 16); mỗi anim x hướng là một dải liên tục bắt đầu ở first_frame[hướng]",
+ "animations": {
+  "idle": {
+   "frames": 6,
+   "fps": 5,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 0,
+    "down_right": 6,
+    "right": 12,
+    "up_right": 18,
+    "up": 24,
+    "up_left": 30,
+    "left": 36,
+    "down_left": 42
+   }
+  },
+  "walk": {
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 48,
+    "down_right": 56,
+    "right": 64,
+    "up_right": 72,
+    "up": 80,
+    "up_left": 88,
+    "left": 96,
+    "down_left": 104
+   }
+  },
+  "talk": {
+   "frames": 6,
+   "fps": 7,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 112,
+    "down_right": 118,
+    "right": 124,
+    "up_right": 130,
+    "up": 136,
+    "up_left": 142,
+    "left": 148,
+    "down_left": 154
+   }
+  },
+  "halt": {
+   "frames": 6,
+   "fps": 8,
+   "loop": false,
+   "size": 160,
+   "first_frame": {
+    "down": 160,
+    "down_right": 166,
+    "right": 172,
+    "up_right": 178,
+    "up": 184,
+    "up_left": 190,
+    "left": 196,
+    "down_left": 202
+   }
+  },
+  "look_around": {
+   "frames": 8,
+   "fps": 6,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 208,
+    "down_right": 216,
+    "right": 224,
+    "up_right": 232,
+    "up": 240,
+    "up_left": 248,
+    "left": 256,
+    "down_left": 264
+   }
+  },
+  "stretch": {
+   "frames": 8,
+   "fps": 6,
+   "loop": false,
+   "size": 160,
+   "first_frame": {
+    "down": 272,
+    "down_right": 280,
+    "right": 288,
+    "up_right": 296,
+    "up": 304,
+    "up_left": 312,
+    "left": 320,
+    "down_left": 328
+   }
+  },
+  "laugh": {
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 336,
+    "down_right": 342,
+    "right": 348,
+    "up_right": 354,
+    "up": 360,
+    "up_left": 366,
+    "left": 372,
+    "down_left": 378
+   }
+  },
+  "drink": {
+   "frames": 6,
+   "fps": 6,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 384,
+    "down_right": 390,
+    "right": 396,
+    "up_right": 402,
+    "up": 408,
+    "up_left": 414,
+    "left": 420,
+    "down_left": 426
+   }
+  },
+  "salute": {
+   "frames": 6,
+   "fps": 7,
+   "loop": false,
+   "size": 160,
+   "first_frame": {
+    "down": 432,
+    "down_right": 438,
+    "right": 444,
+    "up_right": 450,
+    "up": 456,
+    "up_left": 462,
+    "left": 468,
+    "down_left": 474
+   }
+  },
+  "alert": {
+   "frames": 6,
+   "fps": 10,
+   "loop": false,
+   "size": 160,
+   "first_frame": {
+    "down": 480,
+    "down_right": 486,
+    "right": 492,
+    "up_right": 498,
+    "up": 504,
+    "up_left": 510,
+    "left": 516,
+    "down_left": 522
+   }
+  },
+  "charge": {
+   "frames": 8,
+   "fps": 13,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 528,
+    "down_right": 536,
+    "right": 544,
+    "up_right": 552,
+    "up": 560,
+    "up_left": 568,
+    "left": 576,
+    "down_left": 584
+   }
+  },
+  "thrust": {
+   "frames": 6,
+   "fps": 14,
+   "loop": false,
+   "size": 160,
+   "first_frame": {
+    "down": 592,
+    "down_right": 598,
+    "right": 604,
+    "up_right": 610,
+    "up": 616,
+    "up_left": 622,
+    "left": 628,
+    "down_left": 634
+   }
+  },
+  "block": {
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "size": 160,
+   "first_frame": {
+    "down": 640,
+    "down_right": 646,
+    "right": 652,
+    "up_right": 658,
+    "up": 664,
+    "up_left": 670,
+    "left": 676,
+    "down_left": 682
+   }
+  },
+  "hurt": {
+   "frames": 4,
+   "fps": 12,
+   "loop": false,
+   "size": 160,
+   "first_frame": {
+    "down": 688,
+    "down_right": 692,
+    "right": 696,
+    "up_right": 700,
+    "up": 704,
+    "up_left": 708,
+    "left": 712,
+    "down_left": 716
+   }
+  },
+  "flee": {
+   "frames": 8,
+   "fps": 13,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 720,
+    "down_right": 728,
+    "right": 736,
+    "up_right": 744,
+    "up": 752,
+    "up_left": 760,
+    "left": 768,
+    "down_left": 776
+   }
+  }
+ }
+}
