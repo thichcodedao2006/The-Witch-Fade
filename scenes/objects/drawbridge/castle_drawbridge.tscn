@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/castle_drawbridge.gd" id="1_bridge"]
+
+[node name="CastleDrawbridge" type="Node3D"]
+script = ExtResource("1_bridge")
+span_length = 14.0
+height_drop = 2.0
+deck_width = 5.2
+start_raised = false
+raised_angle_deg = 82.0
+move_duration = 1.6

@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dixem20lt3o0t"]
+
+[ext_resource type="Texture2D" uid="uid://dtgmdp3y1hsk0" path="res://assets/sprites/critters/fish_shadow_sheet.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="swim_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="swim_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="swim_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="swim_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(96, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("swim_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_3")
+}],
+"loop": 1,
+"name": &"swim",
+"speed": 6.0
+}]

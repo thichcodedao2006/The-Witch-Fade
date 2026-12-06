@@ -35,9 +35,20 @@ static func calculate(packet: DamagePacket, target_stats: StatsComponent,
 			damage *= result.defense_multiplier
 		damage *= target_stats.get_value(S.DAMAGE_TAKEN)
 
+	if WorldState.is_set("moc.buff.queen_resist") and _is_queen_bee_attack(packet.source):
+		damage *= 0.80
+
 	damage *= weak_point_multiplier
 	result.amount = maxf(damage, 0.0)
 	return result
+
+static func _is_queen_bee_attack(source: Node) -> bool:
+	if source == null or not is_instance_valid(source):
+		return false
+	if source is QueenBee:
+		return true
+	var enemy := source as EnemyCharacter
+	return enemy != null and enemy.data != null and enemy.data.id == &"queen_bee"
 
 static func _find_stats(node: Node) -> StatsComponent:
 	if node == null:

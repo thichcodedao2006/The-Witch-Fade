@@ -1,5 +1,4 @@
-# Trưởng làng Giao Thương — lần nói chuyện thứ 2 sau khi xong MQ-MOC-01.
-# Giao nhiệm vụ chính MQ-MOC-02: Tiêu diệt Ong chúa, mở khóa cửa Hang Ong.
+# Trưởng làng Giao Thương — giao nhiệm vụ chính MQ-MOC-04: Tiêu diệt Ong chúa, mở khóa cửa Hang Ong.
 
 witch: Ông có biết quanh đây chỗ nào vẫn còn rừng rậm xanh tốt không?
 village_chief: Có, tôi biết. Còn một khu rừng rậm xanh biếc nằm gần Mộc Thành.
@@ -14,6 +13,6 @@ village_chief: Nếu cậu tìm tới tổ Ong và tiêu diệt Ong Chúa giúp 
 - Đồng ý. Tôi sẽ đi tiêu diệt Ong Chúa.
 	village_chief: Cảm ơn cậu rất nhiều! Tổ Ong khổng lồ nằm sâu trong khu rừng ngoài làng — hãy thật cẩn thận với lũ ong canh giữ bên trong.
 	[signal arg="flag:moc.hive.unlocked"]
-	[signal arg="quest:start:mq_moc_02"]
+	[signal arg="quest:start:mq_moc_04"]
 - Để tôi chuẩn bị thêm một lát.
 	village_chief: Được thôi, Ong Chúa không dễ đối phó đâu. Khi nào sẵn sàng hãy quay lại nói với tôi.

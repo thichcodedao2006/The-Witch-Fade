@@ -1,0 +1,11 @@
+# Thợ Thủ Công — chế Thuốc Mỡ Sáp Thảo Dược khi đủ 3 Thảo Dược Đậm Mùi + 4 Sáp Ong Cứng.
+
+witch: Tôi gom đủ 3 bó Thảo Dược Đậm Mùi với 4 mảng Sáp Ong Cứng rồi đây!
+craftsman (happy): Nhanh tay thật đấy! Đưa tôi nấu luôn cho còn nóng.
+craftsman: Đun chảy sáp ong cho quện lại, giã nát phần lá đậm mùi rồi lọc qua vải thưa... Mùi hăng xộc lên thế này là chuẩn bài rồi!
+[signal arg="item:take:thao_duoc_dam_mui:3"]
+[signal arg="item:take:sap_ong_cung:4"]
+[signal arg="item:give:thuoc_mo_khang_ong:1"]
+[signal arg="flag:moc.prep.crafted"]
+craftsman (happy): Xong rồi, lọ Thuốc Mỡ Sáp Thảo Dược của cô đây! Cô có thể bấm phím [F] để bôi ngay lúc chuẩn bị đánh, hoặc đứng trước cửa hang Ong Chúa dùng thẳng luôn. Nó giúp giảm 20% sát thương từ đòn của Ong Chúa suốt cả trận đấy!
+witch: Đa tạ bác. Giờ tôi quay lại báo cho Trưởng làng biết để chuẩn bị vào hang.

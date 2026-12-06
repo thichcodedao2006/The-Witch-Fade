@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://c8snxysvyr14e"]
+
+[ext_resource type="Texture2D" uid="uid://bx5rpvvi7nyao" path="res://assets/sprites/critters/butterfly_sheet.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="fly_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="fly_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(24, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="fly_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(48, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="fly_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(72, 0, 24, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("fly_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("fly_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("fly_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("fly_3")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 10.0
+}]

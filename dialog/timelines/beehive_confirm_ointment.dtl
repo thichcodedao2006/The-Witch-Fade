@@ -1,0 +1,9 @@
+# Hỏi nhanh trước khi bước vào Hang Ong nếu đang có Thuốc Mỡ Sáp Thảo Dược.
+
+entity: Trong hành trang của cô vẫn còn Thuốc Mỡ Sáp Thảo Dược đấy. Bên trong gò đất là lãnh địa của Ong Chúa, bôi ngay trước khi vào sẽ giảm 20% sát thương từ nó suốt trận đấu.
+
+- Bôi Thuốc Mỡ Sáp Thảo Dược ngay và tiến vào hang.
+	[signal arg="consumable:queen_resist"]
+	entity: Hương thảo dược và sáp ấm phủ đều quanh người cô rồi. Vào thôi, nhớ coi chừng đòn lao của Ong Chúa!
+- Chưa dùng vội, cứ bước vào trước đã.
+	entity: Được thôi, nếu đổi ý cô vẫn có thể bấm [F] để dùng bất cứ lúc nào.

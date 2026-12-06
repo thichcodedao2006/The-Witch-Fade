@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" uid="uid://bsx6h2wfc6eur" path="res://scripts/quests/data/quest_objective.gd" id="1_obj"]
+[ext_resource type="Script" uid="uid://bjjm27e3cg61e" path="res://scripts/quests/data/flag_objective.gd" id="2_flag"]
+[ext_resource type="Script" uid="uid://boc5lo5v53qj5" path="res://scripts/quests/data/quest_data.gd" id="3_quest"]
+
+[sub_resource type="Resource" id="Resource_report_chief"]
+script = ExtResource("2_flag")
+description = "Quay lại Làng Giao Thương báo cáo với Trưởng làng và nhận Thư giới thiệu"
+metadata/_custom_type_script = "uid://bjjm27e3cg61e"
+
+[resource]
+script = ExtResource("3_quest")
+id = &"mq_moc_05"
+title = "Báo cáo và nhận thư giới thiệu"
+summary = "Ong Chúa đã bị tiêu diệt. Hãy quay về Làng Giao Thương báo cáo kết quả cho Trưởng làng để nhận Thư giới thiệu đến Mộc Thành."
+objectives = Array[ExtResource("1_obj")]([SubResource("Resource_report_chief")])
+require_flags = Array[String](["quest.mq_moc_04.done"])
+auto_start = true
+auto_complete = true
+reward_gold = 80
+reward_xp = 100
+reward_items = Dictionary[StringName, int]({
+&"thu_gioi_thieu": 1
+})
+reward_flags = Array[String](["moc.letter.received"])
+metadata/_custom_type_script = "uid://boc5lo5v53qj5"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/icon_thuoc_mo_khang_ong.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"thuoc_mo_khang_ong"
+display_name = "Thuốc Mỡ Sáp Thảo Dược"
+description = "Lọ thuốc mỡ cô đặc từ sáp ong cứng và thảo dược đậm mùi. Bôi trước khi vào tổ Ong Chúa để giảm 20% sát thương từ đòn đánh của Ong Chúa trong suốt trận đấu."
+icon = ExtResource("2_icon")
+category = 1
+max_stack = 5
+value = 45
+can_discard = false

@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://3rj3mgfkrlfv"]
+[gd_scene format=3 uid="uid://dru0mhr1814hh"]
 
 [ext_resource type="Script" path="res://ui/scripts/tracker_row.gd" id="1_x"]
 [ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/04_TheoDoiNhiemVu/QT_Row_Highlight.png" id="2_x"]

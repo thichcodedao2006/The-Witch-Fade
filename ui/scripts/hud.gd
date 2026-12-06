@@ -22,6 +22,9 @@ const REACTION := preload("res://ui/scenes/hud/reaction_text.tscn")
 @onready var world_layer: Control = $Root/WorldLayer
 ## Sổ phù thủy (Túi đồ / Kỹ năng / Nhiệm vụ). Có thể null nếu scene không gắn.
 @onready var book: TWFWitchBook = get_node_or_null("WitchBook")
+@onready var pact_gold: TWFPactGold = $Root/PactGold
+@onready var fishing_ui: TWFFishingUI = get_node_or_null("Root/FishingMinigame")
+@onready var consumable_slot: TWFConsumableSlot = get_node_or_null("Root/ConsumableSlot")
 ## Khi chạy game: khung Root phủ kín cửa sổ và thu phóng đồng đều sao cho vùng thiết kế
 ## luôn tối thiểu 1920×1080 → tỉ lệ giữa các thành phần giữ nguyên.
 @export var fit_viewport := true

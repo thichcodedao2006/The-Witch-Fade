@@ -1,6 +1,6 @@
-# Lính canh cổng Mộc Thành — sau khi Lính canh trẻ chạy vào xác nhận và quay lại (MQ-MOC-03 mục tiêu 2).
+# Lính canh cổng Mộc Thành — sau khi Lính canh trẻ chạy vào xác nhận và quay lại (MQ-MOC-06 mục tiêu 2).
 
 gate_guard_young (happy): Thưa ngài, Chủ thành đã xem thư và đồng ý tiếp kiến!
 gate_guard_old (happy): Mời ngài đi theo lối này vào sân thành. Chủ thành đang đợi trước tòa thành chính.
 [signal arg="flag:moc.castle.entered"]
-[signal arg="quest:objective:mq_moc_03:1"]
+[signal arg="quest:objective:mq_moc_06:1"]

@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bjne1fdq6o2pg"]
+[gd_scene format=3 uid="uid://de0b6po4rmssf"]
 
 [ext_resource type="FontFile" path="res://assets/ui/04_Fonts/Texturina.ttf" id="1_x"]
 [ext_resource type="Script" path="res://ui/scripts/damage_number.gd" id="4_x"]

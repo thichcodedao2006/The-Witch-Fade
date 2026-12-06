@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" uid="uid://bsx6h2wfc6eur" path="res://scripts/quests/data/quest_objective.gd" id="1_obj"]
+[ext_resource type="Script" uid="uid://bjjm27e3cg61e" path="res://scripts/quests/data/flag_objective.gd" id="2_flag"]
+[ext_resource type="Script" uid="uid://boc5lo5v53qj5" path="res://scripts/quests/data/quest_data.gd" id="3_quest"]
+
+[sub_resource type="Resource" id="Obj_kill_bees"]
+script = ExtResource("2_flag")
+flag = "moc.trial.bees_killed"
+required_count = 5
+description = "Dọn sạch 5 con Ong rừng trên triền đồi phía đông nam làng rồi báo Tráng Đinh"
+metadata/_custom_type_script = "uid://bjjm27e3cg61e"
+
+[resource]
+script = ExtResource("3_quest")
+id = &"sq_moc_04"
+title = "Dọn dẹp khu vực"
+summary = "Một đàn Ong rừng đang tụ tập vo ve trên gò đồi cao phía đông nam Làng Giao Thương. Hãy dẹp gọn cả 5 con rồi quay về báo cho Tráng Đinh Làng."
+type = 1
+objectives = Array[ExtResource("1_obj")]([SubResource("Obj_kill_bees")])
+sequential = true
+require_flags = Array[String](["moc.trial.unlocked"])
+auto_start = false
+auto_complete = false
+reward_gold = 40
+reward_xp = 60
+reward_flags = Array[String](["clear_area_complete"])
+reward_counters = Array[String](["moc.trust.trials_done"])
+metadata/_custom_type_script = "uid://boc5lo5v53qj5"
