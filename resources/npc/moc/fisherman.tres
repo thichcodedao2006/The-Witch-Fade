@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="NPCData" format=3 uid="uid://bhshvjd0nppyi"]
+
+[ext_resource type="Script" uid="uid://cxvugdvgnuagx" path="res://scripts/npc/data/npc_data.gd" id="1_npc"]
+[ext_resource type="Script" uid="uid://cjapja56xd75c" path="res://scripts/dialog/data/npc_dialog.gd" id="2_dlg"]
+
+[sub_resource type="Resource" id="Dialog_turnin"]
+script = ExtResource("2_dlg")
+timeline = "fisherman_turnin"
+require_flags = Array[String](["quest.sq_moc_02.active", "quest.sq_moc_02.ready"])
+priority = 40
+
+[sub_resource type="Resource" id="Dialog_progress"]
+script = ExtResource("2_dlg")
+timeline = "fisherman_progress"
+require_flags = Array[String](["quest.sq_moc_02.active"])
+forbid_flags = Array[String](["quest.sq_moc_02.ready"])
+priority = 30
+
+[sub_resource type="Resource" id="Dialog_done"]
+script = ExtResource("2_dlg")
+timeline = "fisherman_done"
+require_flags = Array[String](["quest.sq_moc_02.done"])
+priority = 20
+
+[sub_resource type="Resource" id="Dialog_offer"]
+script = ExtResource("2_dlg")
+timeline = "fisherman_offer"
+forbid_flags = Array[String](["quest.sq_moc_02.active", "quest.sq_moc_02.done"])
+priority = 10
+
+[resource]
+script = ExtResource("1_npc")
+npc_id = &"fisherman"
+display_name = "Lão Ngư Dân"
+dialogs = Array[ExtResource("2_dlg")]([SubResource("Dialog_turnin"), SubResource("Dialog_progress"), SubResource("Dialog_done"), SubResource("Dialog_offer")])

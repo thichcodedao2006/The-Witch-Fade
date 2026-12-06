@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://b1ebrknvwy4s0"]
+[gd_scene format=3 uid="uid://bnxfvio8l4s8w"]
 
 [ext_resource type="Script" uid="uid://0bi3a5yyq2m2" path="res://ui/scripts/player_frame.gd" id="1_x"]
 [ext_resource type="Texture2D" uid="uid://64tww8abi5ph" path="res://assets/ui/Man_01_HUD/01_KhungNhanVat/PF_Gold_Tag.png" id="2_x"]

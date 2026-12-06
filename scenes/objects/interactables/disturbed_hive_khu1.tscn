@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/inspectable_object.gd" id="1_insp"]
+[ext_resource type="Script" path="res://scripts/area/interactable.gd" id="2_inter"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/beehive/beehive_mound_roots.tres" id="3_roots"]
+[ext_resource type="Texture2D" path="res://assets/meshes/beehive/tex_hive_comb.png" id="4_comb"]
+[ext_resource type="Texture2D" path="res://assets/meshes/beehive/tex_hive_clay.png" id="5_soil"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_soil"]
+albedo_color = Color(0.56, 0.44, 0.34, 1)
+albedo_texture = ExtResource("5_soil")
+uv1_scale = Vector3(2.0, 2.0, 2.0)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_comb"]
+albedo_color = Color(1.0, 0.88, 0.62, 1)
+albedo_texture = ExtResource("4_comb")
+uv1_scale = Vector3(2.2, 2.2, 2.2)
+texture_filter = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_mound"]
+material = SubResource("StandardMaterial3D_soil")
+radius = 0.85
+height = 0.55
+radial_segments = 10
+rings = 5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_broken_hive"]
+material = SubResource("StandardMaterial3D_comb")
+top_radius = 0.34
+bottom_radius = 0.46
+height = 0.55
+radial_segments = 8
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_block"]
+height = 0.9
+radius = 0.95
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_inter"]
+radius = 2.6
+
+[node name="DisturbedHiveKhu1" type="Node3D" node_paths=PackedStringArray("interactable", "visuals")]
+script = ExtResource("1_insp")
+interactable = NodePath("Interactable")
+visuals = NodePath("Visuals")
+prompt_text = "Kiểm tra rễ cây bị cào xới"
+timeline = "clue_hive_disturbed"
+repeat_timeline = "clue_hive_trail_repeat"
+inspected_flag = "inspect.khu1.disturbed_hive"
+reward_flag = "moc.clues.khu1"
+reward_as_counter = true
+
+[node name="Visuals" type="Node3D" parent="."]
+
+[node name="TornSoil" type="MeshInstance3D" parent="Visuals"]
+transform = Transform3D(1.1, 0, 0, 0, 0.5, 0, 0, 0, 1.0, 0, 0.14, 0)
+mesh = SubResource("SphereMesh_mound")
+
+[node name="CrushedComb" type="MeshInstance3D" parent="Visuals"]
+transform = Transform3D(0.92, -0.38, 0, 0.38, 0.92, 0, 0, 0, 1, 0.25, 0.24, 0.18)
+mesh = SubResource("CylinderMesh_broken_hive")
+
+[node name="ExposedRoots" type="MeshInstance3D" parent="Visuals"]
+transform = Transform3D(0.22, 0, 0, 0, 0.22, 0, 0, 0, 0.22, -0.1, 0.05, -0.15)
+mesh = ExtResource("3_roots")
+
+[node name="BlockerBody" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BlockerBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("CylinderShape3D_block")
+
+[node name="PromptPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+
+[node name="Interactable" type="Area3D" parent="." node_paths=PackedStringArray("prompt_marker")]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("2_inter")
+prompt_text = "Kiểm tra rễ cây bị cào xới"
+prompt_marker = NodePath("../PromptPoint")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+shape = SubResource("SphereShape3D_inter")

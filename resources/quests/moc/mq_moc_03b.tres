@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" uid="uid://bsx6h2wfc6eur" path="res://scripts/quests/data/quest_objective.gd" id="1_obj"]
+[ext_resource type="Script" path="res://scripts/quests/data/collect_objective.gd" id="2_collect"]
+[ext_resource type="Script" uid="uid://bjjm27e3cg61e" path="res://scripts/quests/data/flag_objective.gd" id="3_flag"]
+[ext_resource type="Script" uid="uid://boc5lo5v53qj5" path="res://scripts/quests/data/quest_data.gd" id="4_quest"]
+
+[sub_resource type="Resource" id="Obj_herbs"]
+script = ExtResource("2_collect")
+item_id = &"thao_duoc_dam_mui"
+required_count = 3
+consume_on_turn_in = false
+satisfied_by_flag = "moc.prep.crafted"
+description = "Hái 3 Thảo Dược Đậm Mùi trong Rừng Mật Tây"
+
+[sub_resource type="Resource" id="Obj_wax"]
+script = ExtResource("2_collect")
+item_id = &"sap_ong_cung"
+required_count = 4
+consume_on_turn_in = false
+satisfied_by_flag = "moc.prep.crafted"
+description = "Thu thập 4 Sáp Ong Cứng (từ tổ ong nhỏ hoặc ong trong Rừng Mật Tây)"
+
+[sub_resource type="Resource" id="Obj_craft"]
+script = ExtResource("3_flag")
+flag = "moc.prep.crafted"
+description = "Nhờ Thợ Thủ Công chế Thuốc Mỡ Sáp Thảo Dược"
+hidden_until_reached = true
+metadata/_custom_type_script = "uid://bjjm27e3cg61e"
+
+[resource]
+script = ExtResource("4_quest")
+id = &"mq_moc_03b"
+title = "Chuẩn bị đối phó bầy ong"
+summary = "Để đối đầu với Ong Chúa mà không bị đàn ong làm cho kiệt sức, Trưởng làng khuyên cô thu thập 3 Thảo Dược Đậm Mùi và 4 Sáp Ong Cứng trong Rừng Mật Tây, nhờ Thợ Thủ Công chế thành Thuốc Mỡ Sáp Thảo Dược rồi quay về báo cáo."
+type = 0
+objectives = Array[ExtResource("1_obj")]([SubResource("Obj_herbs"), SubResource("Obj_wax"), SubResource("Obj_craft")])
+sequential = false
+require_flags = Array[String](["quest.mq_moc_03a.done"])
+auto_start = false
+auto_complete = false
+reward_gold = 80
+reward_xp = 150
+reward_flags = Array[String](["bee_preparation_complete", "moc.hive.unlocked"])
+metadata/_custom_type_script = "uid://boc5lo5v53qj5"

@@ -31,11 +31,11 @@ metadata/_custom_type_script = "uid://bjjm27e3cg61e"
 
 [resource]
 script = ExtResource("3_quest")
-id = &"mq_moc_03"
+id = &"mq_moc_06"
 title = "Xin phép vào Khu rừng 2"
 summary = "Mang Thư giới thiệu của Trưởng làng Giao Thương đến cổng Mộc Thành, trình cho lính canh và gặp Chủ thành để xin phép tiến vào Khu rừng 2."
 objectives = Array[ExtResource("1_obj")]([SubResource("Resource_give_letter"), SubResource("Resource_wait_guard"), SubResource("Resource_meet_lord"), SubResource("Resource_ask_forest2"), SubResource("Resource_accept_deer")])
-require_flags = Array[String](["quest.mq_moc_02.done", "moc.letter.received"])
+require_flags = Array[String](["quest.mq_moc_05.done", "moc.letter.received"])
 auto_complete = true
 reward_gold = 100
 reward_xp = 250

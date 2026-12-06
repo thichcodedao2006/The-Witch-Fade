@@ -44,11 +44,18 @@ func _ready() -> void:
 	EventBus.area_change_finished.connect(_redraw_tracker.unbind(1))   # sau load save / đổi map
 	EventBus.boss_fight_started.connect(_on_boss_fight_started)
 	EventBus.boss_fight_ended.connect(_on_boss_fight_ended)
+	EventBus.toast_requested.connect(_on_toast_requested)
+	EventBus.fishing_state_changed.connect(_on_fishing_state_changed)
+	EventBus.flag_changed.connect(_on_flag_changed)
+	EventBus.area_change_finished.connect(_refresh_consumable_slot.unbind(1))
+	if hud.consumable_slot:
+		hud.consumable_slot.use_requested.connect(_try_use_ointment)
 	EventBus.reaction_triggered.connect(_on_reaction_triggered)
 
 	await get_tree().process_frame            # chờ Player và các component _ready xong
 	bind_player(get_tree().get_first_node_in_group(Constants.Groups.PLAYER) as PlayerCharacter)
 	_redraw_tracker()
+	_refresh_consumable_slot()
 # =================== Thuộc về Player: nối trực tiếp ===================
 
 func bind_player(p: PlayerCharacter) -> void:
@@ -111,7 +118,11 @@ func _on_gold_changed(inventory: Node, total: int, _delta: int) -> void:
 		hud.set_gold(total)
 
 func _on_item_changed(inventory: Node, item_id: StringName, _total: int, delta: int) -> void:
-	if inventory != _inventory or delta <= 0:
+	if inventory != _inventory:
+		return
+	if item_id == &"thuoc_mo_khang_ong":
+		_refresh_consumable_slot()
+	if delta <= 0:
 		return
 	var data := ItemDB.get_item(item_id)
 	if data:
@@ -210,3 +221,49 @@ func _unbind_boss() -> void:
 			and _boss.health.health_changed.is_connected(_on_boss_hp_changed):
 		_boss.health.health_changed.disconnect(_on_boss_hp_changed)
 	_boss = null
+
+
+# =================== Câu cá & Thông báo chung ===================
+
+func _on_toast_requested(icon: Texture2D, text: String, sub_text: String, kind: String) -> void:
+	hud.toast(icon, text, sub_text, kind)
+
+
+func _on_fishing_state_changed(state: StringName, payload: Dictionary) -> void:
+	if hud.fishing_ui:
+		hud.fishing_ui.show_state(state, payload)
+
+
+# =================== Ô dùng nhanh Thuốc Mỡ Sáp Thảo Dược ===================
+
+func _on_flag_changed(flag_name: String, _value: Variant) -> void:
+	if flag_name == "moc.buff.queen_resist":
+		_refresh_consumable_slot()
+
+
+func _refresh_consumable_slot() -> void:
+	if hud.consumable_slot == null:
+		return
+	var cnt: int = _inventory.amount(&"thuoc_mo_khang_ong") if _inventory else 0
+	var active := WorldState.is_set("moc.buff.queen_resist")
+	var data := ItemDB.get_item(&"thuoc_mo_khang_ong")
+	hud.consumable_slot.set_state(cnt, active, data.icon if data else null)
+
+
+func _try_use_ointment() -> void:
+	if _player == null or not is_instance_valid(_player) or not _player.controls_enabled:
+		return
+	if GameManager.state != Constants.GameState.PLAYING or DialogManager.is_running():
+		return
+	DialogManager.use_queen_resist_ointment()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	var k := event as InputEventKey
+	if k == null or not k.pressed or k.echo:
+		return
+	var code: Key = k.physical_keycode if k.physical_keycode != KEY_NONE else k.keycode
+	if code == KEY_F and _inventory and _inventory.has(&"thuoc_mo_khang_ong") \
+			and not WorldState.is_set("moc.buff.queen_resist"):
+		_try_use_ointment()
+		get_viewport().set_input_as_handled()

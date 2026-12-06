@@ -1,0 +1,169 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/fallen_tree/fallen_tree_stump.tres" id="1_r1ujv"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/fallen_tree/fallen_tree_stump_wood.tres" id="2_ob0xq"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/fallen_tree/fallen_tree_stump_soil.tres" id="3_ko0nd"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/fallen_tree/fallen_tree_trunk.tres" id="4_pv31s"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/fallen_tree/fallen_tree_trunk_wood.tres" id="5_ryme5"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="6_x4lw8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/dust/dust.png" id="7_0jhw6"]
+[ext_resource type="Script" path="res://scripts/objects/destructible_obstacle.gd" id="8_obs"]
+[ext_resource type="Script" path="res://scripts/area/obstacle_hurt_area_3d.gd" id="9_hurt"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_yjjqi"]
+height = 1.65
+radius = 0.86
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1xfhf"]
+size = Vector3(5.6, 1.85, 1.55)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iq3ip"]
+size = Vector3(6.4, 2.25, 2.75)
+
+[sub_resource type="Gradient" id="Gradient_hykrv"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 0.8, 0.22, 1, 0.95, 0.34, 0.08, 0.9, 0.18, 0.14, 0.12, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2r4ky"]
+gradient = SubResource("Gradient_hykrv")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5585x"]
+emission_shape = 3
+emission_box_extents = Vector3(2.5, 0.5, 0.65)
+direction = Vector3(0, 1, 0)
+initial_velocity_min = 1.4
+initial_velocity_max = 3.2
+gravity = Vector3(0, 1, 0)
+scale_min = 0.55
+scale_max = 1.15
+color_ramp = SubResource("GradientTexture1D_2r4ky")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kjcjo"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("7_0jhw6")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 5
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_p6qu1"]
+material = SubResource("StandardMaterial3D_kjcjo")
+size = Vector2(0.85, 0.85)
+
+[sub_resource type="Gradient" id="Gradient_hbsgd"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 0.8, 0.22, 1, 0.95, 0.34, 0.08, 0.9, 0.18, 0.14, 0.12, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2ey06"]
+gradient = SubResource("Gradient_hbsgd")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8hro2"]
+emission_shape = 3
+emission_box_extents = Vector3(2.7, 0.6, 0.85)
+direction = Vector3(0, 1, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 4.8
+gravity = Vector3(0, 1, 0)
+scale_min = 0.85
+scale_max = 1.65
+color_ramp = SubResource("GradientTexture1D_2ey06")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gf2d1"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("7_0jhw6")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 5
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_1ccnt"]
+material = SubResource("StandardMaterial3D_gf2d1")
+size = Vector2(0.85, 0.85)
+
+[node name="FallenDeadTree" type="Node3D" unique_id=320749720 node_paths=PackedStringArray("health", "hurt_area", "blocker_body", "visuals", "burn_particles", "destroy_particles")]
+script = ExtResource("8_obs")
+health = NodePath("HealthComponent")
+hurt_area = NodePath("HurtArea3D")
+blocker_body = NodePath("TrunkBlocker")
+visuals = NodePath("FallenTrunk")
+burn_particles = NodePath("BurnParticles")
+destroy_particles = NodePath("DestroyParticles")
+persist_destroy = true
+is_burnable = true
+keep_root_on_destroy = true
+reward_xp = 12
+
+[node name="Stump" type="Node3D" parent="." unique_id=588452837]
+
+[node name="StumpBark" type="MeshInstance3D" parent="Stump" unique_id=1636552437]
+mesh = ExtResource("1_r1ujv")
+
+[node name="StumpHeartwood" type="MeshInstance3D" parent="Stump" unique_id=1920646585]
+mesh = ExtResource("2_ob0xq")
+
+[node name="StumpSoil" type="MeshInstance3D" parent="Stump" unique_id=479309535]
+mesh = ExtResource("3_ko0nd")
+
+[node name="StumpBlocker" type="StaticBody3D" parent="Stump" unique_id=1315156209]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stump/StumpBlocker" unique_id=996835086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.45, 0.82, 0)
+shape = SubResource("CylinderShape3D_yjjqi")
+
+[node name="FallenTrunk" type="Node3D" parent="." unique_id=729079678]
+
+[node name="TrunkBark" type="MeshInstance3D" parent="FallenTrunk" unique_id=868824156]
+mesh = ExtResource("4_pv31s")
+
+[node name="TrunkHeartwood" type="MeshInstance3D" parent="FallenTrunk" unique_id=747437602]
+mesh = ExtResource("5_ryme5")
+
+[node name="TrunkBlocker" type="StaticBody3D" parent="." unique_id=1010989406]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrunkBlocker" unique_id=421384731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0.92, 0)
+shape = SubResource("BoxShape3D_1xfhf")
+
+[node name="HealthComponent" type="Node3D" parent="." unique_id=548721038]
+script = ExtResource("6_x4lw8")
+max_health = 65.0
+
+[node name="HurtArea3D" type="Area3D" parent="." unique_id=338046410]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("9_hurt")
+element = 2
+required_element = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtArea3D" unique_id=1791508329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 1.05, 0)
+shape = SubResource("BoxShape3D_iq3ip")
+
+[node name="BurnParticles" type="GPUParticles3D" parent="." unique_id=373157822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.65, 0)
+emitting = false
+amount = 18
+lifetime = 0.58
+one_shot = true
+explosiveness = 0.78
+process_material = SubResource("ParticleProcessMaterial_5585x")
+draw_pass_1 = SubResource("QuadMesh_p6qu1")
+
+[node name="DestroyParticles" type="GPUParticles3D" parent="." unique_id=1737376227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.8, 0)
+emitting = false
+amount = 34
+lifetime = 0.8
+one_shot = true
+explosiveness = 0.78
+process_material = SubResource("ParticleProcessMaterial_8hro2")
+draw_pass_1 = SubResource("QuadMesh_1ccnt")

@@ -1,0 +1,13 @@
+# Thợ Thủ Công — giao SQ-MOC-03 (4 bụi cây thuốc hoa tím trên triền đồi cao phía tây bắc làng).
+
+craftsman: À, cô là người Trưởng làng vừa nhắc phải không? Gặp cô đúng lúc quá!
+craftsman: Mấy hôm nay dân làng đi lại bị ong đốt liên miên, hũ thuốc mỡ trong xưởng tôi sắp vét đáy rồi.
+craftsman: Trên triền đồi cao phía tây bắc làng còn mọc mấy bụi cây thuốc xanh rì nở đầy hoa tím. Cô lên đó kiếm giúp tôi chừng bốn bó được không?
+witch: Bụi cây hoa tím phía tây bắc làng? Được, tôi lên xem thử.
+craftsman: Cẩn thận dốc đá nhé. Cô cứ phát nhẹ vào bụi cây cho thảo dược rớt ra rồi nhặt, hoặc lại sát hái tay luôn cũng được!
+
+- Để tôi lên triền đồi tìm giúp ông.
+	craftsman (happy): Quý hóa quá! Đủ bốn bó thì mang về đây, tôi gửi tiền công đàng hoàng.
+	[signal arg="quest:start:sq_moc_03"]
+- Chốc nữa tôi quay lại sau.
+	craftsman: Không sao đâu, xưởng tôi ngay đây, khi nào tiện tay cô ghé qua nhé.

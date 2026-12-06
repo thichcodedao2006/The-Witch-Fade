@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ambient/ambient_critter.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/critters/bird_frames.tres" id="2_frames"]
+
+[node name="Bird" type="Node3D" node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_script")
+behavior = 1
+sprite = NodePath("AnimatedSprite3D")
+wander_radius = 4.0
+move_speed = 1.4
+flee_radius = 5.5
+flee_speed = 8.0
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+offset = Vector2(0, 12)
+pixel_size = 0.032
+billboard = 1
+texture_filter = 0
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+autoplay = "idle"

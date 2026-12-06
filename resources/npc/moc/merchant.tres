@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="NPCData" format=3 uid="uid://bldorbsg3jx82"]
+
+[ext_resource type="Script" uid="uid://cjapja56xd75c" path="res://scripts/dialog/data/npc_dialog.gd" id="1_dlg"]
+[ext_resource type="Script" uid="uid://cxvugdvgnuagx" path="res://scripts/npc/data/npc_data.gd" id="2_npc"]
+
+[sub_resource type="Resource" id="Dlg_moc03a"]
+script = ExtResource("1_dlg")
+timeline = "merchant_moc03a"
+require_flags = Array[String](["quest.mq_moc_03a.active"])
+forbid_flags = Array[String](["moc.clue.talk_merchant"])
+priority = 30
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Dlg_moc03a_done"]
+script = ExtResource("1_dlg")
+timeline = "merchant_moc03a_done"
+require_flags = Array[String](["moc.clue.talk_merchant"])
+priority = 15
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Dlg_idle"]
+script = ExtResource("1_dlg")
+timeline = "merchant_idle"
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[resource]
+script = ExtResource("2_npc")
+npc_id = &"merchant"
+display_name = "Thương nhân"
+walk_speed = 4.0
+dialogs = Array[ExtResource("1_dlg")]([SubResource("Dlg_moc03a"), SubResource("Dlg_moc03a_done"), SubResource("Dlg_idle")])
+metadata/_custom_type_script = "uid://cxvugdvgnuagx"

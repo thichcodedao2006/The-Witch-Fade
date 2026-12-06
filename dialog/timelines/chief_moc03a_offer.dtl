@@ -1,0 +1,13 @@
+# Trưởng làng Giao Thương — giao MQ-MOC-03A: Điều tra nguyên nhân bầy ong nổi loạn.
+
+village_chief: Cô nghỉ ngơi lấy lại sức rồi chứ? Chuyện bầy ong ngoài Rừng Mật Tây hôm nay lại rộ lên nữa rồi.
+witch: Tôi nghe Tráng đinh nói chúng chỉ quanh quẩn ngoài rừng trước đây thôi, sao giờ hung hãn thế?
+village_chief: Chính chỗ đó mới lạ. Mấy hôm nay lũ ong không còn đi kiếm mật bình thường nữa mà lao vào tấn công cả người qua đường lẫn xe hàng.
+village_chief: Trong làng hiện có một ông Thương nhân vừa chạy thoát từ rìa Rừng Mật Tây về, mặt mũi còn chưa hoàn hồn. Tráng đinh ngoài chốt cũng canh sát hướng đó mấy ngày nay.
+village_chief: Nhờ cô hỏi chuyện Thương nhân và Tráng Đinh Làng xem có đầu mối gì, rồi tiện đường vào Rừng Mật Tây kiểm tra kỹ các dấu vết xem điều gì đã chọc giận bầy ong.
+
+- Được, để tôi đi hỏi thăm rồi vào rừng kiểm tra ngay.
+	village_chief: Nhớ giữ khoảng cách an toàn khi lần dấu trong rừng nhé. Điều tra xong cứ quay lại đây, tôi chờ tin cô.
+	[signal arg="quest:start:mq_moc_03a"]
+- Để tôi thu xếp đồ đạc một lát đã.
+	village_chief: Ừ, đừng vội quá. Khi nào sẵn sàng điều tra thì nói với tôi.

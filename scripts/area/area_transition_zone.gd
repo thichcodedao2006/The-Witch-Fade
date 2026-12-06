@@ -41,6 +41,12 @@ signal transition_requested(target_scene_path: String, target_spawn_id: String, 
 ## Tạm tắt collider chắn đáy hầm (vd. TunnelBackCollider / SouthExitStopCollider) để nhân vật đi sâu hẳn vào trong.
 @export var disable_collider_on_walk: CollisionShape3D
 
+@export_group("Xác nhận trước khi vào")
+## Nếu có vật phẩm này trong túi và chưa bật skip_flag, chạy timeline hỏi trước khi chuyển cảnh.
+@export var pre_enter_item: StringName = &""
+@export var pre_enter_skip_flag: String = ""
+@export var pre_enter_timeline: String = ""
+
 var _last_trigger_msec: int = -100000
 var _is_transitioning: bool = false
 
@@ -74,6 +80,20 @@ func _on_body_entered(body: Node3D) -> void:
 	if not ResourceLoader.exists(target_scene_path):
 		push_error("AreaTransitionZone '%s': không tìm thấy scene '%s'." % [name, target_scene_path])
 		return
+
+	if pre_enter_timeline != "" and pre_enter_item != &"" \
+			and (pre_enter_skip_flag == "" or not WorldState.is_set(pre_enter_skip_flag)):
+		var inv := ItemInventory.of_player(get_tree())
+		if inv and inv.has(pre_enter_item) and not DialogManager.is_running():
+			_is_transitioning = true
+			DialogManager.start(pre_enter_timeline)
+			while DialogManager.is_running():
+				var finished: String = await DialogManager.dialog_ended
+				if finished == pre_enter_timeline:
+					break
+			if not is_instance_valid(self) or not is_inside_tree():
+				return
+			_is_transitioning = false
 
 	if play_transition_cutscene:
 		_run_transition_cutscene(body)

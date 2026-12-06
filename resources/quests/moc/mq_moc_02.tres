@@ -4,35 +4,25 @@
 [ext_resource type="Script" uid="uid://bjjm27e3cg61e" path="res://scripts/quests/data/flag_objective.gd" id="2_flag"]
 [ext_resource type="Script" uid="uid://boc5lo5v53qj5" path="res://scripts/quests/data/quest_data.gd" id="3_quest"]
 
-[sub_resource type="Resource" id="Resource_find_hive"]
+[sub_resource type="Resource" id="Obj_trials"]
 script = ExtResource("2_flag")
-flag = "moc.hive.found"
-description = "Tìm thấy Tổ Ong rừng"
-metadata/_custom_type_script = "uid://bjjm27e3cg61e"
-
-[sub_resource type="Resource" id="Resource_kill_queen"]
-script = ExtResource("2_flag")
-flag = "moc.miniboss.defeated"
-description = "Đánh bại Ong Chúa"
-metadata/_custom_type_script = "uid://bjjm27e3cg61e"
-
-[sub_resource type="Resource" id="Resource_report_chief"]
-script = ExtResource("2_flag")
-description = "Quay lại báo cáo với Trưởng làng Giao Thương"
+flag = "moc.trust.trials_done"
+required_count = 2
+description = "Hoàn thành 2 nhiệm vụ phụ giúp dân Làng Giao Thương rồi báo cáo Trưởng làng"
 metadata/_custom_type_script = "uid://bjjm27e3cg61e"
 
 [resource]
 script = ExtResource("3_quest")
 id = &"mq_moc_02"
-title = "Tiêu diệt Ong chúa"
-summary = "Trưởng làng Giao Thương hứa sẽ viết Thư giới thiệu để gặp Chủ thành Mộc Thành nếu cậu tìm ra tổ Ong rừng và đánh bại Ong Chúa."
-objectives = Array[ExtResource("1_obj")]([SubResource("Resource_find_hive"), SubResource("Resource_kill_queen"), SubResource("Resource_report_chief")])
+title = "Chứng minh năng lực tại Làng Giao Thương"
+summary = "Trưởng làng Giao Thương cần thấy năng lực thực sự của cậu trước khi giao việc trọng đại. Hãy hoàn thành ít nhất 2 trong 3 nhiệm vụ phụ quanh làng (Thợ Thủ Công, Tráng Đinh hoặc Thợ Mộc) rồi quay lại báo cáo."
+type = 0
+objectives = Array[ExtResource("1_obj")]([SubResource("Obj_trials")])
+sequential = true
 require_flags = Array[String](["quest.mq_moc_01.done"])
-auto_complete = true
+auto_start = false
+auto_complete = false
 reward_gold = 80
-reward_xp = 200
-reward_items = Dictionary[StringName, int]({
-&"thu_gioi_thieu": 1
-})
-reward_flags = Array[String](["moc.letter.received"])
+reward_xp = 150
+reward_flags = Array[String](["village_trust_earned"])
 metadata/_custom_type_script = "uid://boc5lo5v53qj5"
