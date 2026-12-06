@@ -33,6 +33,8 @@ func receive_hit(packet: DamagePacket) -> void:
 	var before := health.current
 	var result := DamageCalculator.calculate(packet, stats, element, damage_multiplier)
 	var dealt := health.take_damage(result.amount, packet.source)
+	if status and dealt > 0.0 and not packet.tags.has(&"dot"):
+		status.break_on_hit()                    # Ngủ: trúng đòn trực tiếp thì tỉnh (trước khi state xử lý)
 	print("%s | tính ra %.1f | trừ thật %.1f | máu %.1f → %.1f" % [
 	owner.name, result.amount, dealt, before, health.current])
 	hit_received.emit(result, dealt)

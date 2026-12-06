@@ -811,6 +811,126 @@
     "left",
     "down_left"
    ]
+  },
+  "seed_flick": {
+   "frames": 12,
+   "fps": 16,
+   "loop": false,
+   "size": 160,
+   "impact_frame": 5,
+   "file": "new_witch_seed_flick.png",
+   "hframes": 12,
+   "vframes": 8,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "fall": {
+   "frames": 6,
+   "fps": 10,
+   "loop": true,
+   "size": 160,
+   "impact_frame": -1,
+   "file": "new_witch_fall.png",
+   "hframes": 6,
+   "vframes": 8,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "land": {
+   "frames": 12,
+   "fps": 16,
+   "loop": false,
+   "size": 160,
+   "impact_frame": 2,
+   "file": "new_witch_land.png",
+   "hframes": 12,
+   "vframes": 8,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "spore_pray_start": {
+   "frames": 6,
+   "fps": 16,
+   "loop": false,
+   "size": 160,
+   "impact_frame": 3,
+   "file": "new_witch_spore_pray_start.png",
+   "hframes": 6,
+   "vframes": 8,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "spore_pray_loop": {
+   "frames": 6,
+   "fps": 10,
+   "loop": true,
+   "size": 160,
+   "impact_frame": -1,
+   "file": "new_witch_spore_pray_loop.png",
+   "hframes": 6,
+   "vframes": 8,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
+  },
+  "spore_pray_end": {
+   "frames": 6,
+   "fps": 14,
+   "loop": false,
+   "size": 160,
+   "impact_frame": -1,
+   "file": "new_witch_spore_pray_end.png",
+   "hframes": 6,
+   "vframes": 8,
+   "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ]
   }
  }
 }

@@ -17,6 +17,8 @@ class ActiveStatus:
 
 ## Boss áp dụng StatusData.boss_rule (miễn Trói, đổi thành Chậm…).
 @export var is_boss := false
+## Mini-boss: thời gian hiệu ứng nhân StatusData.miniboss_duration_mult.
+@export var is_miniboss := false
 
 @onready var _stats: StatsComponent = _find(&"StatsComponent") as StatsComponent
 @onready var _health: HealthComponent = _find(&"HealthComponent") as HealthComponent
@@ -59,6 +61,10 @@ func apply(data: StatusData, source: Node, stacks := 1, duration_mult := 1.0) ->
 		return
 
 	var duration := data.duration * duration_mult
+	if is_boss:
+		duration *= data.boss_duration_mult
+	elif is_miniboss:
+		duration *= data.miniboss_duration_mult
 	var s: ActiveStatus = _active.get(data.id)
 	if s == null:
 		s = ActiveStatus.new()
@@ -103,6 +109,12 @@ func remove(id: StringName) -> void:
 func remove_with_tags(tags: Array[StringName]) -> void:
 	for id in _active.keys():
 		if _has_any(_active[id].data.tags, tags):
+			remove(id)
+
+## Trúng đòn trực tiếp: gỡ các hiệu ứng break_on_direct_hit (Ngủ tỉnh dậy). DoT không đi qua đây.
+func break_on_hit() -> void:
+	for id in _active.keys():
+		if _active.has(id) and _active[id].data.break_on_direct_hit:
 			remove(id)
 
 ## Gỡ hết (khi chết / hồi sinh).

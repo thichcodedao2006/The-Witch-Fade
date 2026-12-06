@@ -45,6 +45,8 @@ signal alerted(new_target: Node3D)
 @export var anim_attack: String = Constants.Anim.ATTACK
 @export var anim_hurt: String = Constants.Anim.HURT
 @export var anim_die: String = Constants.Anim.DEAD
+## Bị Choáng / Ngủ (state Disabled). Trống: dùng anim_idle (chưa có anim riêng).
+@export var anim_disabled: String = ""
 ## Lúc cutscene giữ thế giới: vẫn chạy animation đứng yên (Ong vỗ cánh), AI thì dừng.
 @export var animate_when_held := true
 
@@ -73,6 +75,8 @@ func _ready() -> void:
 	_init_detect_player_area()
 	_init_hurt_area()
 	_apply_data()
+	if status:
+		status.status_applied.connect(_on_status_applied)
 	if fsm == null and has_node("States/Idle"):
 		fsm = FSM.new(self, $States, $States/Idle, true)
 	super._ready()
@@ -110,6 +114,7 @@ func _apply_data() -> void:
 	if status:
 		status.resistances = data.status_resistances
 		status.is_boss = data.is_boss
+		status.is_miniboss = data.is_miniboss
 	if skill_caster:
 		skill_caster.input_enabled = false
 
@@ -219,6 +224,13 @@ func is_stagger_immune() -> bool:
 
 func is_flying() -> bool:
 	return data != null and data.is_flying
+	
+## Dính hiệu ứng khóa hành động (Choáng, Ngủ): vào state Disabled, đứng im tới khi hết.
+func _on_status_applied(s: StatusData, _stacks: int) -> void:
+	if not s.blocks_actions or (health and health.is_dead) or fsm == null:
+		return
+	if fsm.states.has("disabled") and fsm.current_state != fsm.states.get("dead"):
+		fsm.change_state(fsm.states.disabled)
 
 # =================== Mục tiêu và vị trí ===================
 

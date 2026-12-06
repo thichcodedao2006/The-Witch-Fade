@@ -59,11 +59,6 @@ enum AnimMode { NONE, RITUAL, HOLD, EXHAUSTED }
 @export var impact_scale := 1.15
 @export var exhausted_height := 3.0
 @export var ember_count := 16
-## Đặt vòng, cầu, đốm lửa theo chỗ chân nhân vật HIỆN trên màn hình thay vì gốc node player
-## (Sprite3D của player được đẩy lên trước nên hai điểm này lệch nhau).
-@export var follow_sprite_feet := true
-## Hàng pixel của bàn chân trong ô sprite người chơi (ô 160, chân ở hàng 136).
-@export var sprite_feet_row := 136.0
 
 @export_group("Đèn")
 @export var light_color := Color(1.0, 0.55, 0.2)
@@ -200,6 +195,9 @@ func _hold(d: HellfireSkillData) -> void:
 			return
 
 func _on_hit(_result: DamageResult, _dealt: float) -> void:
+	var player := caster as PlayerCharacter
+	if player and player.is_steady():
+		return                                   # Vững (đứng trong Bãi Gai): cầu không vỡ
 	if _phase == Phase.HOLD or _phase == Phase.THROW:
 		_break(data as HellfireSkillData)
 
@@ -593,30 +591,6 @@ func _show_exhausted(time: float) -> void:
 			s.queue_free()
 	get_tree().create_timer(time, false).timeout.connect(remove)
 
-## Điểm trên mặt đất mà camera thấy trùng với bàn chân trong sprite người chơi, tính từ gốc player.
-## Sprite3D billboard: chân nằm dưới tâm hình theo trục "lên" của camera; chiếu điểm đó dọc
-## hướng nhìn của camera xuống mặt đất. Không có Sprite3D / camera thì trả về 0.
-func _visual_feet_offset() -> Vector3:
-	if not follow_sprite_feet or not is_instance_valid(caster):
-		return Vector3.ZERO
-	var spr := caster.get_node_or_null(^"Sprite3D") as Sprite3D
-	var cam := get_viewport().get_camera_3d()
-	if spr == null or cam == null:
-		return Vector3.ZERO
-	var cell_h := 160.0
-	if spr.texture:
-		cell_h = spr.texture.get_height() / float(maxi(spr.vframes, 1))
-	var below_px := sprite_feet_row - cell_h * 0.5 - spr.offset.y
-	var cb := cam.global_transform.basis
-	var feet := spr.global_position - cb.y.normalized() * below_px * spr.pixel_size
-	var view := -cb.z.normalized()
-	var ground_y := caster.global_position.y
-	if absf(view.y) < 0.01:
-		return Vector3.ZERO
-	var hit := feet + view * ((ground_y - feet.y) / view.y)
-	var off := hit - caster.global_position
-	off.y = 0.0
-	return off
 
 # =================== Ngắm ===================
 

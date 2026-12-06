@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://dfsajn5c41g4h" path="res://scripts/components/mana_component.gd" id="13_fcs02"]
 [ext_resource type="Script" uid="uid://cong1kgfudcdb" path="res://scenes/player/states/cast.gd" id="14_007i1"]
 [ext_resource type="Script" uid="uid://xe60xdto00vl" path="res://scripts/components/stats_component.gd" id="14_myrg7"]
+[ext_resource type="Script" uid="uid://bgiyvlx083jrd" path="res://scenes/player/states/land.gd" id="15_kxw46"]
 [ext_resource type="Script" uid="uid://bnsypn3brmp4t" path="res://scripts/inventory/skill_inventory.gd" id="19_lgqa7"]
 [ext_resource type="Script" uid="uid://bid16lttfyb3f" path="res://scripts/components/experience_component.gd" id="20_6cv16"]
 [ext_resource type="Script" uid="uid://gdxiht6hv2e5" path="res://scripts/components/skill_caster.gd" id="20_skcast"]
@@ -25,16 +26,17 @@
 [ext_resource type="Script" uid="uid://c0o75mklxvf40" path="res://scripts/components/footstep_dust.gd" id="21_tffgl"]
 [ext_resource type="PackedScene" uid="uid://rrwhc688mwj4" path="res://scenes/effects/dust_puff.tscn" id="22_bbmj2"]
 [ext_resource type="Texture2D" uid="uid://ckiis0e2yxw1b" path="res://assets/sprites/dust/dust_puff.png" id="23_kxw46"]
+[ext_resource type="PackedScene" path="res://scenes/effects/dust_ring.tscn" id="24_5q8fn"]
 [ext_resource type="Script" uid="uid://nn8vndcwpet0" path="res://scripts/inventory/item_inventory.gd" id="24_6cv16"]
 [ext_resource type="Texture2D" uid="uid://c208yyvuxyedb" path="res://assets/sprites/dust/dust_sand.png" id="24_8qxvo"]
 [ext_resource type="Texture2D" uid="uid://bh3f3bygqnqnv" path="res://assets/sprites/dust/dust_clump.png" id="25_5q8fn"]
 [ext_resource type="Script" uid="uid://ck3aodwlw50qf" path="res://scripts/camera/player/see_through_point.gd" id="25_6cv16"]
 [ext_resource type="Script" uid="uid://cx5axqwydxt15" path="res://scripts/shaders/hit_flash.gd" id="25_007i1"]
-[ext_resource type="PackedScene" uid="uid://dgwdqqdfxiwr3" path="res://scenes/skills/player/hoa/skills/fire_fist_skill.tscn" id="26_iqsei"]
 [ext_resource type="PackedScene" uid="uid://c1x6a4c0av33u" path="res://scenes/skills/player/moc/skills/leaf_cast_skill.tscn" id="27_bbmj2"]
-[ext_resource type="PackedScene" uid="uid://d3b1f0y4iafwo" path="res://scenes/skills/player/hoa/skills/hellfire_skill.tscn" id="27_tffgl"]
 [ext_resource type="PackedScene" uid="uid://bc1nviqt11afm" path="res://scenes/skills/player/moc/skills/vine_whip_skill.tscn" id="28_bbmj2"]
 [ext_resource type="PackedScene" uid="uid://cc2mtjhwoew2p" path="res://scenes/skills/player/moc/skills/root_bind_skill.tscn" id="29_bbmj2"]
+[ext_resource type="PackedScene" uid="uid://6fm653emr583" path="res://scenes/skills/player/moc/skills/spike_trap_skill.tscn" id="30_bbmj2"]
+[ext_resource type="PackedScene" uid="uid://c0cdoe3p4bamk" path="res://scenes/skills/player/moc/skills/spore_sleep_skill.tscn" id="32_8qxvo"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tffgl"]
 resource_local_to_scene = true
@@ -61,14 +63,7 @@ floor_constant_speed = true
 floor_max_angle = 0.87266463
 floor_snap_length = 0.2
 script = ExtResource("1_gmlin")
-hurt_invulnerable_time = null
-blink_interval = null
-diagonal_release_grace = null
-gravity = null
-direction = null
 use_8_directions = true
-sprint_multiplier = null
-target_hurt_mask = null
 metadata/_custom_type_script = "uid://clw03abs2j8ss"
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=604982565]
@@ -158,6 +153,9 @@ script = ExtResource("13_cnsyf")
 [node name="Cast" type="Node" parent="States" unique_id=1422801011]
 script = ExtResource("14_007i1")
 
+[node name="Land" type="Node" parent="States" unique_id=1155808051]
+script = ExtResource("15_kxw46")
+
 [node name="Dash" parent="." unique_id=259426976 instance=ExtResource("9_5gtgg")]
 
 [node name="HealthComponent" type="Node3D" parent="." unique_id=381889848]
@@ -183,13 +181,14 @@ script = ExtResource("21_j4nxn")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3546599, 0.08162585)
 script = ExtResource("21_tffgl")
 puff_scene = ExtResource("22_bbmj2")
+ring_scene = ExtResource("24_5q8fn")
 textures = Array[Texture2D]([ExtResource("23_kxw46"), ExtResource("24_8qxvo"), ExtResource("25_5q8fn")])
 metadata/_custom_type_script = "uid://c0o75mklxvf40"
 
 [node name="SkillCaster" type="Node" parent="." unique_id=931318437]
 script = ExtResource("20_skcast")
 basic_scene = ExtResource("27_bbmj2")
-default_loadout = Array[PackedScene]([ExtResource("28_bbmj2"), ExtResource("29_bbmj2"), ExtResource("26_iqsei"), ExtResource("27_tffgl")])
+default_loadout = Array[PackedScene]([ExtResource("28_bbmj2"), ExtResource("29_bbmj2"), ExtResource("30_bbmj2"), ExtResource("32_8qxvo")])
 
 [node name="SkillInventory" type="Node" parent="." unique_id=69961387]
 script = ExtResource("19_lgqa7")

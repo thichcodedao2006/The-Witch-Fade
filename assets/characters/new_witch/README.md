@@ -25,10 +25,10 @@ Tên animation trong thư viện: `<anim>_<hướng>`, ví dụ `sprint_up_left`
 
 | Nhóm | Anim (số khung · fps · lặp) |
 |---|---|
-| Di chuyển | idle (8·8·lặp), walk (8·10·lặp), sprint (8·14·lặp), dash_roll (12·20) |
+| Di chuyển | idle (8·8·lặp), walk (8·10·lặp), sprint (8·14·lặp), dash_roll (12·20), fall (6·10·lặp), land (12·16) |
 | Đòn thường Hỏa | fire_atk1 (7·14), fire_atk2 (6·15), fire_atk3 (9·15), fire_atk4_heavy (13·14), fire_dash_strike (8·16) |
 | Đòn thường Mộc | leaf_atk1 (7·14), leaf_atk2 (7·15), leaf_atk3_fan (9·15), leaf_atk4_heavy (13·14) |
-| Kỹ năng Mộc | cast_target (9·12), cast_ground (9·12), whip (9·14), root_kneel (13·16), counter_stance (6·10·lặp), counter_burst (7·14) |
+| Kỹ năng Mộc | cast_target (9·12), cast_ground (9·12), whip (9·14), root_kneel (13·16), seed_flick (12·16), spore_pray_start (6·16), spore_pray_loop (6·10·lặp), spore_pray_end (6·14), counter_stance (6·10·lặp), counter_burst (7·14) |
 | Kỹ năng Hỏa | channel_start (4·14), channel_loop (6·14·lặp), punch (10·16), charge (6·16) |
 | Tối thượng | ult_moc_charge (8·10·lặp), ult_moc_release (12·14), ult_hoa_charge (8·10·lặp), ult_hoa_release (13·14), exhausted (6·6·lặp) |
 | Khác | hurt (6·14), death (10·10) |

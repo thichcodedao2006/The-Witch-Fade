@@ -1,26 +1,29 @@
-[gd_resource type="Resource" script_class="TrapSkillData" format=3 uid="uid://b5snhibajtcyd"]
+[gd_resource type="Resource" script_class="SpikeTrapSkillData" format=3 uid="uid://b5snhibajtcyd"]
 
-[ext_resource type="Texture2D" uid="uid://bxxklab5q0vgw" path="res://assets/vfx/moc/MOC-04/MOC-04_sheet.png" id="1_jkb1h"]
-[ext_resource type="Script" uid="uid://qkbvavxpwc7m" path="res://scripts/skills/data/area/trap/trap_skill_data.gd" id="1_xwhv0"]
+[ext_resource type="Texture2D" uid="uid://4i1nasy35ymg" path="res://assets/vfx/moc/MOC-04/MOC-04_thorn_sheet.png" id="1_jkb1h"]
+[ext_resource type="Script" uid="uid://bd6m2kndh5q6u" path="res://scripts/skills/data/area/trap/spike_trap_skill_data.gd" id="1_xwhv0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kk6m5"]
 atlas = ExtResource("1_jkb1h")
-region = Rect2(92.99404, 163.17119, 70.92411, 52.48604)
+region = Rect2(144.68451, 80.827095, 70.9241, 98.82955)
 
 [resource]
 script = ExtResource("1_xwhv0")
-control_duration = Array[float]([10.0, 10.0])
+control_duration = Array[float]([2.0, 2.0])
 id = &"MOC-04"
-display_name = "Bãi gai"
+display_name = "Bãi Gai"
 element = 2
 category = 3
+description = "Búng hạt gai tới điểm nhắm, hạt cắm đất mọc thành bãi gai bán kính 1,5 m. Có kẻ địch trong bãi thì cả bãi đâm lên: 20 sát thương, hất tung, đẩy lùi và Chậm 40% trong 2 giây, nghỉ 1 giây rồi đâm tiếp. Nhấn lại trong 2 giây để ném thêm hạt (tối đa 2 bãi). Đứng trong bãi được Vững: nhận ít hơn 20% sát thương, tụ lực tối thượng không bị ngắt. Nhấn lại khi đang hồi chiêu: mọi bãi bùng gai, 30 sát thương, hất văng rồi biến mất. Lv2: bán kính 1,75 m, tối đa 3 bãi, đâm 25 và cắm 2 Gai, Vững 25%, bùng 35."
 icon = SubResource("AtlasTexture_kk6m5")
-power = Array[float]([50.0, 60.0])
+power = Array[float]([20.0, 25.0])
 mana_cost = Array[float]([15.0, 15.0])
 cooldown = Array[float]([5.0, 5.0])
-knockback = Array[float]([5.0, 5.0])
+knockback = Array[float]([3.0, 3.0])
+knockup = Array[float]([3.5, 3.5])
 area_shape = 1
-area_size = Array[Vector2]([Vector2(1.5, 0), Vector2(1.5, 0)])
+area_size = Array[Vector2]([Vector2(1.5, 0), Vector2(1.75, 0)])
 target_range = 6.0
-cast_lock = 0.25
-metadata/_custom_type_script = "uid://qkbvavxpwc7m"
+cast_lock = 0.45
+cast_anim = &"seed_flick"
+metadata/_custom_type_script = "uid://bd6m2kndh5q6u"

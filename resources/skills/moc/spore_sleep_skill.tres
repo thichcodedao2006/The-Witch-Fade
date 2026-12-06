@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="SporeSleepSkillData" format=3 uid="uid://ycne8fauslqm"]
+
+[ext_resource type="Script" uid="uid://dbwp2b5fjc3st" path="res://scripts/skills/data/area/spore_sleep_skill_data.gd" id="1_data"]
+[ext_resource type="Texture2D" uid="uid://bhm3xrdfd7nou" path="res://assets/vfx/moc/MOC-07/MOC-07_spore_sheet.png" id="1_qs55u"]
+[ext_resource type="Resource" path="res://resources/combat/status/sleep.tres" id="2_sleep"]
+[ext_resource type="PackedScene" uid="uid://c0cdoe3p4bamk" path="res://scenes/skills/player/moc/skills/spore_sleep_skill.tscn" id="3_scene"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sxuyx"]
+atlas = ExtResource("1_qs55u")
+region = Rect2(317.8954, 989.9999, 72.02466, 126.7168)
+
+[resource]
+script = ExtResource("1_data")
+sleep_status = ExtResource("2_sleep")
+control_duration = Array[float]([3.0, 3.0])
+id = &"MOC-07"
+display_name = "Bào Tử Ru Ngủ"
+element = 2
+category = 2
+description = "Chắp tay nhắm mắt: nấm mọc quanh người, phun bào tử thành lớp sương bọc vùng bán kính 2,5 m trong 1 giây, người chơi đứng yên. Kẻ địch chạm vùng, kể cả quái bay, rơi vào Ngủ 3 giây (mini-boss 1,5 giây, boss 1 giây); trúng đòn trực tiếp thì tỉnh, Độc và Cháy không đánh thức. Đạn bay vào vùng bị chặn. Lv2: bán kính 3 m, giữ 1,2 giây."
+icon = SubResource("AtlasTexture_sxuyx")
+mana_cost = Array[float]([20.0, 20.0])
+cooldown = Array[float]([10.0, 10.0])
+area_shape = 1
+area_size = Array[Vector2]([Vector2(2.5, 0), Vector2(3, 0)])
+cast_mode = 1
+cast_anim = &""
+scene = ExtResource("3_scene")
+metadata/_custom_type_script = "uid://dbwp2b5fjc3st"

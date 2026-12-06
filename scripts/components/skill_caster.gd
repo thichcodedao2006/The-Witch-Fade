@@ -85,7 +85,7 @@ func can_cast(data: SkillData) -> StringName:
 	if _cooldowns.has(data.id):
 		return &"cooldown"
 	var mana := _character.mana
-	if mana and not mana.has_mana(data.get_mana_cost(get_level(data))):
+	if mana and not mana.has_mana(_mana_cost(data)):
 		return &"mana"
 	return &""
 
@@ -105,6 +105,17 @@ func get_cooldown_left(data: SkillData) -> float:
 func get_cooldown_ratio(data: SkillData) -> float:
 	var total: float = _cooldown_totals.get(data.id, 0.0)
 	return clampf(get_cooldown_left(data) / total, 0.0, 1.0) if total > 0.0 else 0.0
+
+## Phần còn lại của cửa sổ combo (1 → 0); 0 = không trong combo. HUD vẽ vòng quanh ô skill.
+func get_combo_ratio(data: SkillData) -> float:
+	var inst := _find_instance(data.id) if data else null
+	return inst.get_combo_ratio() if inst else 0.0
+
+## Mana cho lần thi triển kế tiếp: hỏi SkillInstance (vd. hạt ném tiếp trong combo miễn phí).
+func _mana_cost(data: SkillData) -> float:
+	var level := get_level(data)
+	var inst := _find_instance(data.id)
+	return inst.get_mana_cost(level) if inst else data.get_mana_cost(level)
 
 ## Xóa hồi chiêu ngay (vd. đòn gồng bị ngắt thì không bắt chờ).
 func clear_cooldown(id: StringName) -> void:
@@ -213,8 +224,7 @@ func cancel_aim() -> void:
 ## Đủ Mana cho cấp hiện tại của skill không (HUD dùng để tô xám ô).
 func can_afford(data: SkillData) -> bool:
 	var mana := _character.mana
-	return mana == null or mana.has_mana(data.get_mana_cost(get_level(data)))
-
+	return mana == null or mana.has_mana(_mana_cost(data))
 # =================== Input ===================
 
 func _read_input() -> void:
@@ -351,15 +361,16 @@ func _try_execute(inst: SkillInstance, aim: Aim) -> bool:
 
 	var level := get_level(data)
 	if _character.mana:
-		_character.mana.spend(data.get_mana_cost(level))
+		_character.mana.spend(inst.get_mana_cost(level))   # hỏi trước execute (combo đổi giá)
 	_face(aim.dir)
 
 	inst.execute(level, aim.dir, aim.target)
 
-	var cd := data.get_cooldown(level) + inst.get_cooldown_delay()
-	if cd > 0.0:
-		_cooldowns[data.id] = cd
-		_cooldown_totals[data.id] = cd
+	if inst.starts_cooldown_on_cast():
+		var cd := data.get_cooldown(level) + inst.get_cooldown_delay()
+		if cd > 0.0:
+			_cooldowns[data.id] = cd
+			_cooldown_totals[data.id] = cd
 	if data.cast_lock > 0.0:
 		_character.lock_movement(data.cast_lock)
 	skill_cast.emit(data, level)
