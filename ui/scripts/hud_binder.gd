@@ -22,6 +22,7 @@ extends Node
 var _player: PlayerCharacter
 var _inventory: ItemInventory
 var _boss: EnemyCharacter = null
+var _suppress_fish_toast: StringName = &""
 	
 func _ready() -> void:
 	if hud == null:
@@ -123,6 +124,9 @@ func _on_item_changed(inventory: Node, item_id: StringName, _total: int, delta: 
 	if item_id == &"thuoc_mo_khang_ong":
 		_refresh_consumable_slot()
 	if delta <= 0:
+		return
+	if item_id == _suppress_fish_toast:
+		_suppress_fish_toast = &""
 		return
 	var data := ItemDB.get_item(item_id)
 	if data:
@@ -230,6 +234,25 @@ func _on_toast_requested(icon: Texture2D, text: String, sub_text: String, kind: 
 
 
 func _on_fishing_state_changed(state: StringName, payload: Dictionary) -> void:
+	match state:
+		&"casting":
+			hud.set_fishing_hud_hidden(true)
+		&"result":
+			var suppress_id := StringName(payload.get("suppress_toast_id", &""))
+			if suppress_id != &"":
+				_suppress_fish_toast = suppress_id
+		&"discovery":
+			if hud.fish_discovery:
+				hud.fish_discovery.show_discovery(payload)
+		&"discovery_closed":
+			if hud.fish_discovery:
+				hud.fish_discovery.dismiss()
+		&"closed":
+			_suppress_fish_toast = &""
+			if hud.fish_discovery:
+				hud.fish_discovery.dismiss()
+			hud.set_fishing_hud_hidden(false)
+
 	if hud.fishing_ui:
 		hud.fishing_ui.show_state(state, payload)
 

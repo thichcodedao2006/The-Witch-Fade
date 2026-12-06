@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/fishing/bobber.png" id="4_bobber"]
 [ext_resource type="Texture2D" path="res://assets/sprites/fishing/bite_exclaim.png" id="5_alert"]
 [ext_resource type="Texture2D" path="res://assets/sprites/fishing/water_ripple.png" id="6_ripple"]
+[ext_resource type="SpriteFrames" uid="uid://dixem20lt3o0t" path="res://assets/sprites/critters/fish_shadow_frames.tres" id="7_fish_frames"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
 albedo_color = Color(0.45, 0.31, 0.18, 1)
@@ -42,7 +43,21 @@ albedo_color = Color(0.92, 0.96, 1, 0.9)
 [sub_resource type="SphereShape3D" id="SphereShape3D_inter"]
 radius = 2.6
 
-[node name="FishingSpot" type="Node3D" node_paths=PackedStringArray("interactable", "cast_point", "bobber_node", "bobber_sprite", "alert_sprite", "ripple_sprite", "line_mesh")]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_splash"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.9, 0.97, 1, 0.92)
+
+[sub_resource type="BoxMesh" id="BoxMesh_splash"]
+material = SubResource("StandardMaterial3D_splash")
+size = Vector3(0.085, 0.085, 0.085)
+
+[sub_resource type="Curve" id="Curve_splash_scale"]
+_data = [Vector2(0, 0.7), 0.0, 2.0, 0, 0, Vector2(0.35, 1.1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="FishingSpot" type="Node3D" node_paths=PackedStringArray("interactable", "cast_point", "bobber_node", "bobber_sprite", "alert_sprite", "ripple_sprite", "extra_ripples", "fish_shadow", "splash_particles", "line_mesh")]
 script = ExtResource("1_spot")
 interactable = NodePath("Interactable")
 cast_point = NodePath("CastPoint")
@@ -50,6 +65,9 @@ bobber_node = NodePath("Bobber")
 bobber_sprite = NodePath("Bobber/BobberSprite")
 alert_sprite = NodePath("Bobber/AlertSprite")
 ripple_sprite = NodePath("WaterRipple")
+extra_ripples = [NodePath("WaterRipple2"), NodePath("WaterRipple3")]
+fish_shadow = NodePath("HookedFishShadow")
+splash_particles = NodePath("WaterSplash")
 line_mesh = NodePath("FishingLine")
 pool = ExtResource("3_pool")
 
@@ -112,6 +130,19 @@ texture_filter = 0
 render_priority = 25
 texture = ExtResource("5_alert")
 
+[node name="HookedFishShadow" type="AnimatedSprite3D" parent="."]
+visible = false
+modulate = Color(0.12, 0.22, 0.28, 0.72)
+pixel_size = 0.056
+axis = 1
+shaded = false
+alpha_cut = 0
+texture_filter = 0
+render_priority = 21
+sprite_frames = ExtResource("7_fish_frames")
+animation = &"swim"
+autoplay = "swim"
+
 [node name="WaterRipple" type="Sprite3D" parent="."]
 visible = false
 pixel_size = 0.055
@@ -120,6 +151,42 @@ shaded = false
 texture_filter = 0
 render_priority = 22
 texture = ExtResource("6_ripple")
+
+[node name="WaterRipple2" type="Sprite3D" parent="."]
+visible = false
+pixel_size = 0.055
+axis = 1
+shaded = false
+texture_filter = 0
+render_priority = 22
+texture = ExtResource("6_ripple")
+
+[node name="WaterRipple3" type="Sprite3D" parent="."]
+visible = false
+pixel_size = 0.055
+axis = 1
+shaded = false
+texture_filter = 0
+render_priority = 22
+texture = ExtResource("6_ripple")
+
+[node name="WaterSplash" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 14
+lifetime = 0.45
+randomness = 0.35
+mesh = SubResource("BoxMesh_splash")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.05
+emission_ring_radius = 0.32
+emission_ring_inner_radius = 0.08
+direction = Vector3(0, 1, 0)
+spread = 46.0
+gravity = Vector3(0, -11.5, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 3.8
+scale_amount_curve = SubResource("Curve_splash_scale")
 
 [node name="FishingLine" type="MeshInstance3D" parent="."]
 visible = false
