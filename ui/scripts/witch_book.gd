@@ -82,6 +82,13 @@ func _ready() -> void:
 func set_dock_control(ctrl: Control) -> void:
 	_dock_control = ctrl
 
+## Bật / tắt badge NEW nhấp nháy trên thẻ bookmark của mọi trang trong sổ.
+func set_tab_new(tab_name: String, on: bool) -> void:
+	for page in pages.values():
+		var bf := (page as Node).get_node_or_null("Book") as TWFBookFrame
+		if bf:
+			bf.set_tab_new(tab_name, on)
+
 func _setup_transition_rig() -> void:
 	_trans_layer = Control.new()
 	_trans_layer.name = "BookTransitionLayer"

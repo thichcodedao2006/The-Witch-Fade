@@ -25,6 +25,7 @@ const SLOT_FILE := {"head": "Mu", "chest": "Giap", "gloves": "Gang", "boots": "G
 @onready var badge_new: Control = $New
 
 var item: Dictionary = {}
+var _new_tween: Tween
 
 func _ready() -> void:
 	mouse_entered.connect(func(): hover_fx.visible = true; hovered.emit(self, true))
@@ -43,15 +44,44 @@ func setup(p_item: Dictionary) -> void:
 	icon.visible = not empty
 	if not empty:
 		var tex: Texture2D = item.get("icon")
-		icon.texture = tex if tex else load(DIR + "03_IconTrangBi/Icon_Item_%s.png" % SLOT_FILE.get(item.get("slot", "head"), "Mu"))
+		if tex:
+			icon.texture = tex
+		elif item.get("is_equipment", true):
+			icon.texture = load(DIR + "03_IconTrangBi/Icon_Item_%s.png" % SLOT_FILE.get(item.get("slot", "head"), "Mu"))
+		else:
+			icon.texture = load("res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Icon_Bag.png")
 	ghost.visible = empty and ghost_slot != "none" and SLOT_FILE.has(ghost_slot)
 	if ghost.visible:
 		ghost.texture = load(DIR + "02_OTrong/Slot_Ghost_%s.png" % SLOT_FILE[ghost_slot])
-	level_box.visible = not empty and item.has("level")
-	level_label.text = str(item.get("level", ""))
+	if empty:
+		level_box.visible = false
+	elif item.get("is_equipment", true):
+		level_box.visible = item.has("level")
+		level_label.text = str(item.get("level", ""))
+	else:
+		var cnt: int = int(item.get("count", 1))
+		level_box.visible = cnt > 1
+		level_label.text = "x%d" % cnt
 	badge_equipped.visible = item.get("equipped", false)
 	badge_lock.visible = item.get("locked", false)
-	badge_new.visible = item.get("new", false)
+	_set_new_badge(not empty and item.get("new", false))
+
+func _set_new_badge(on: bool) -> void:
+	if _new_tween and is_instance_valid(_new_tween):
+		_new_tween.kill()
+		_new_tween = null
+	badge_new.visible = on
+	badge_new.modulate.a = 1.0
+	badge_new.scale = Vector2.ONE
+	if not on or not is_inside_tree():
+		return
+	badge_new.pivot_offset = badge_new.size * 0.5
+	_new_tween = create_tween().set_loops()
+	_new_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_new_tween.tween_property(badge_new, "modulate:a", 0.42, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_new_tween.parallel().tween_property(badge_new, "scale", Vector2(1.08, 1.08), 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_new_tween.tween_property(badge_new, "modulate:a", 1.0, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_new_tween.parallel().tween_property(badge_new, "scale", Vector2.ONE, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 func _gui_input(e: InputEvent) -> void:
 	var mb := e as InputEventMouseButton

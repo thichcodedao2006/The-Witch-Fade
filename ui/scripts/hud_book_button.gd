@@ -8,9 +8,12 @@ signal pressed
 
 @onready var book_icon: TextureRect = $BookIcon
 @onready var key_badge: Control = $KeyBadge
+@onready var new_badge: Control = $NewBadge
 
 var _hover_tween: Tween
+var _new_tween: Tween
 var _dock_hidden := false
+var _has_new := false
 
 func _ready() -> void:
 	mouse_entered.connect(_on_hover.bind(true))
@@ -38,9 +41,34 @@ func set_docked_visible(v: bool) -> void:
 	_dock_hidden = not v
 	book_icon.visible = v
 	key_badge.visible = v
+	_refresh_new_badge()
 	if v:
 		book_icon.scale = Vector2.ONE
 		book_icon.position = Vector2.ZERO
+
+## Bật / tắt badge NEW nhấp nháy trên cuốn sách góc HUD.
+func set_has_new(on: bool) -> void:
+	_has_new = on
+	if is_node_ready():
+		_refresh_new_badge()
+
+func _refresh_new_badge() -> void:
+	if _new_tween and is_instance_valid(_new_tween):
+		_new_tween.kill()
+		_new_tween = null
+	var show_badge := _has_new and not _dock_hidden
+	new_badge.visible = show_badge
+	new_badge.modulate.a = 1.0
+	new_badge.scale = Vector2.ONE
+	if not show_badge or not is_inside_tree():
+		return
+	new_badge.pivot_offset = new_badge.size * 0.5
+	_new_tween = create_tween().set_loops()
+	_new_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_new_tween.tween_property(new_badge, "modulate:a", 0.45, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_new_tween.parallel().tween_property(new_badge, "scale", Vector2(1.09, 1.09), 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_new_tween.tween_property(new_badge, "modulate:a", 1.0, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_new_tween.parallel().tween_property(new_badge, "scale", Vector2.ONE, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 ## Trả về vùng Rect2 của icon cuốn sách trong hệ tọa độ 1920×1080 của HUD/Root.
 func get_icon_design_rect(target_space: Control) -> Rect2:

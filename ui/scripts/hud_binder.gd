@@ -88,6 +88,15 @@ func bind_player(p: PlayerCharacter) -> void:
 		hud.bind_skills(p.skill_caster)
 	if _inventory:
 		hud.set_gold(_inventory.gold)
+		if not _inventory.new_items_changed.is_connected(_on_new_items_changed):
+			_inventory.new_items_changed.connect(_on_new_items_changed)
+		_on_new_items_changed(_inventory.has_new_items())
+
+func _on_new_items_changed(has_new: bool) -> void:
+	if hud.book_button:
+		hud.book_button.set_has_new(has_new)
+	if hud.book:
+		hud.book.set_tab_new("Túi đồ", has_new)
 
 func _process(_delta: float) -> void:
 	if _player and is_instance_valid(_player):

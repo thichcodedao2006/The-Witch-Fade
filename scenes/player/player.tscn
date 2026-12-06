@@ -35,6 +35,7 @@
 [ext_resource type="PackedScene" uid="uid://cfjbbyo4krapo" path="res://scenes/skills/player/hoa/skills/fire_spin_skill.tscn" id="25_uniwh"]
 [ext_resource type="PackedScene" uid="uid://dgwdqqdfxiwr3" path="res://scenes/skills/player/hoa/skills/fire_fist_skill.tscn" id="26_iqsei"]
 [ext_resource type="PackedScene" uid="uid://d3b1f0y4iafwo" path="res://scenes/skills/player/hoa/skills/hellfire_skill.tscn" id="27_tffgl"]
+[ext_resource type="Script" path="res://scripts/inventory/equipment_component.gd" id="28_equip"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tffgl"]
 resource_local_to_scene = true
@@ -196,6 +197,11 @@ script = ExtResource("19_lgqa7")
 
 [node name="ItemInventory" type="Node" parent="." unique_id=788117328]
 script = ExtResource("24_6cv16")
+
+[node name="EquipmentComponent" type="Node" parent="." node_paths=PackedStringArray("stats", "inventory")]
+script = ExtResource("28_equip")
+stats = NodePath("../StatsComponent")
+inventory = NodePath("../ItemInventory")
 
 [node name="HitFlash" type="Node" parent="." unique_id=1373544323 node_paths=PackedStringArray("sprite")]
 script = ExtResource("25_007i1")

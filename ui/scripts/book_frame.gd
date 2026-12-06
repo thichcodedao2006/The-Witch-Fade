@@ -44,6 +44,7 @@ const TAB_STYLES := {
 
 var _tex_cache: Dictionary = {}
 var _tab_tweens: Dictionary = {}
+var _tab_badge_tweens: Dictionary = {}
 var _warp_container: SubViewportContainer
 var _warp_vp: SubViewport
 var _warp_mat: ShaderMaterial
@@ -207,3 +208,55 @@ func _refresh_hints() -> void:
 		slot.visible = true
 		(slot.get_node("Key/Label") as Label).text = parts[0]
 		(slot.get_node("Text") as Label).text = parts[1] if parts.size() > 1 else ""
+
+## Bật / tắt badge NEW nhấp nháy trên một thẻ bookmark cụ thể (vd "Túi đồ").
+func set_tab_new(tab_name: String, on: bool) -> void:
+	if not is_node_ready():
+		return
+	for b in _tabs.get_children():
+		var btn := b as Button
+		if btn == null or _tab_name(btn) != tab_name:
+			continue
+		var visual := btn.get_node_or_null("Visual") as Control
+		if visual == null:
+			continue
+		var badge := visual.get_node_or_null("NewBadge") as Control
+		if badge == null:
+			if not on:
+				return
+			badge = _create_tab_new_badge()
+			visual.add_child(badge)
+		if _tab_badge_tweens.has(tab_name) and is_instance_valid(_tab_badge_tweens[tab_name]):
+			(_tab_badge_tweens[tab_name] as Tween).kill()
+			_tab_badge_tweens.erase(tab_name)
+		badge.visible = on
+		badge.modulate.a = 1.0
+		badge.scale = Vector2.ONE
+		if on and is_inside_tree():
+			badge.pivot_offset = badge.size * 0.5
+			var tw := create_tween().set_loops()
+			tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+			tw.tween_property(badge, "modulate:a", 0.45, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			tw.parallel().tween_property(badge, "scale", Vector2(1.08, 1.08), 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			tw.tween_property(badge, "modulate:a", 1.0, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			tw.parallel().tween_property(badge, "scale", Vector2.ONE, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			_tab_badge_tweens[tab_name] = tw
+		return
+
+func _create_tab_new_badge() -> Label:
+	var lbl := Label.new()
+	lbl.name = "NewBadge"
+	lbl.position = Vector2(74.0, -2.0)
+	lbl.size = Vector2(64.0, 24.0)
+	lbl.text = "NEW!"
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lbl.add_theme_color_override("font_color", Color(1.0, 0.93, 0.12, 1.0))
+	lbl.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.85))
+	lbl.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.02, 1.0))
+	lbl.add_theme_constant_override("shadow_offset_x", 1)
+	lbl.add_theme_constant_override("shadow_offset_y", 2)
+	lbl.add_theme_constant_override("outline_size", 5)
+	lbl.add_theme_font_size_override("font_size", 15)
+	return lbl

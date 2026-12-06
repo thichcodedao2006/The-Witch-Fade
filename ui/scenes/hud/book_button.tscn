@@ -52,3 +52,23 @@ theme_override_font_sizes/font_size = 20
 text = "I"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="NewBadge" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 70.0
+offset_top = -4.0
+offset_right = 144.0
+offset_bottom = 26.0
+pivot_offset = Vector2(37, 15)
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.12, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.88)
+theme_override_colors/font_outline_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "NEW!"
+horizontal_alignment = 2
+vertical_alignment = 1
