@@ -10,10 +10,12 @@ signal closed
 
 const CURL_3D_SHADER := preload("res://ui/shaders/book_page_curl_3d.gdshader")
 const STATIC_3D_SHADER := preload("res://ui/shaders/book_page_static_3d.gdshader")
+const CLOSED_BOOK_TEX := preload("res://assets/ui/01_HUD/06_TuongTac/HUD_WitchBook_Closed.png")
 
 ## Kích thước SubViewport 3D trong suốt (phủ rộng gần toàn màn hình để góc trang vồng 3D không bao giờ bị cắt cạnh).
 const FLIP_VIEW_SIZE := Vector2(1720.0, 1060.0)
 const FLIP_CAMERA_FOV := 20.0
+const BOOK_CENTER := Vector2(898.0, 542.0)
 
 @export var key_inventory: Key = KEY_I
 @export var key_skills: Key = KEY_K
@@ -36,6 +38,16 @@ var current := ""
 var _capture_vp: SubViewport
 var _flip_layer: Control
 var _hold_frame: TextureRect
+
+# Giàn dựng animation bay từ góc HUD ra giữa khi mở/đóng
+var _dock_control: Control = null
+var _trans_layer: Control
+var _trans_backdrop: ColorRect
+var _trans_closed_book: TextureRect
+var _trans_tween: Tween
+var _opening := false
+var _closing := false
+var _blank_page_tex: Texture2D
 
 # Giàn dựng 3D Realistic Curl (ẩn và tắt render khi đứng yên -> 0 chi phí GPU)
 var _flip_3d_display: TextureRect
@@ -64,7 +76,60 @@ func _ready() -> void:
 		if page.has_signal("closed"):
 			page.closed.connect(close)
 	_setup_flip_rig()
+	_setup_transition_rig()
 	get_viewport().size_changed.connect(_fit_flip_layer)
+
+func set_dock_control(ctrl: Control) -> void:
+	_dock_control = ctrl
+
+func _setup_transition_rig() -> void:
+	_trans_layer = Control.new()
+	_trans_layer.name = "BookTransitionLayer"
+	_trans_layer.visible = false
+	_trans_layer.z_index = 60
+	_trans_layer.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(_trans_layer)
+
+	_trans_backdrop = ColorRect.new()
+	_trans_backdrop.name = "Backdrop"
+	_trans_backdrop.position = Vector2(-1000.0, -1000.0)
+	_trans_backdrop.size = Vector2(3920.0, 3080.0)
+	_trans_backdrop.color = Color(0.0275, 0.0196, 0.0392, 0.0)
+	_trans_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_trans_layer.add_child(_trans_backdrop)
+
+	_trans_closed_book = TextureRect.new()
+	_trans_closed_book.name = "FlyingClosedBook"
+	_trans_closed_book.size = Vector2(136.0, 136.0)
+	_trans_closed_book.pivot_offset = Vector2(68.0, 68.0)
+	_trans_closed_book.texture = CLOSED_BOOK_TEX
+	_trans_closed_book.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_trans_closed_book.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_trans_closed_book.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_trans_layer.add_child(_trans_closed_book)
+
+	_fit_flip_layer()
+
+func _get_dock_design_rect() -> Rect2:
+	if _dock_control and is_instance_valid(_dock_control) and _dock_control.has_method("get_icon_design_rect"):
+		return _dock_control.call("get_icon_design_rect", _trans_layer)
+	return Rect2(1744.0, 904.0, 136.0, 136.0)
+
+func _set_dock_visible(v: bool) -> void:
+	if _dock_control and is_instance_valid(_dock_control) and _dock_control.has_method("set_docked_visible"):
+		_dock_control.call("set_docked_visible", v)
+
+func _get_blank_page_tex() -> Texture2D:
+	if _blank_page_tex:
+		return _blank_page_tex
+	var img := Image.create(64, 64, false, Image.FORMAT_RGBA8)
+	for y in 64:
+		for x in 64:
+			var edge := float(x) / 63.0
+			var shade := lerpf(0.84, 1.0, smoothstep(0.0, 0.25, edge))
+			img.set_pixel(x, y, Color(0.82 * shade, 0.74 * shade, 0.58 * shade, 1.0))
+	_blank_page_tex = ImageTexture.create_from_image(img)
+	return _blank_page_tex
 
 func _setup_flip_rig() -> void:
 	# 1. SubViewport 2D chụp ảnh 2 nửa trang (trái / phải) ở độ phân giải sắc nét 1336×748
@@ -187,8 +252,11 @@ func _setup_flip_rig() -> void:
 	_fit_flip_layer()
 
 func _fit_flip_layer() -> void:
+	var scr := TWFUI.screen_size(self)
 	if _flip_layer and is_instance_valid(_flip_layer):
-		TWFUI.fit_control(_flip_layer, TWFUI.screen_size(self))
+		TWFUI.fit_control(_flip_layer, scr)
+	if _trans_layer and is_instance_valid(_trans_layer):
+		TWFUI.fit_control(_trans_layer, scr)
 
 func is_open() -> bool:
 	return visible
@@ -197,28 +265,190 @@ func open(page_name: String) -> void:
 	if not pages.has(page_name):
 		push_warning("TWFWitchBook: không có trang '%s'" % page_name)
 		return
-	var was_open := visible
+	if _closing:
+		_cancel_transition()
+	var was_open := visible and not _opening
 	if not visible and pause_game:
 		GameManager.set_state(Constants.GameState.MENU)
 	visible = true
 	if was_open and current != "" and current != page_name:
 		_request_flip(page_name, 0)
+		opened.emit(page_name)
 	else:
 		_cancel_flip()
-		_show(page_name)
-	opened.emit(page_name)
+		_play_open_sequence(page_name)
+		opened.emit(page_name)
 
 func close() -> void:
-	if not visible:
+	if not visible or _closing:
 		return
 	_cancel_flip()
+	_play_close_sequence()
+
+func _play_open_sequence(page_name: String) -> void:
+	_cancel_transition()
+	_opening = true
 	for p in pages.values():
 		p.visible = false
+	_set_dock_visible(false)
+
+	_fit_flip_layer()
+	var dock_rect := _get_dock_design_rect()
+	var start_pos := dock_rect.get_center() - _trans_closed_book.size * 0.5
+	var end_pos := BOOK_CENTER - _trans_closed_book.size * 0.5
+
+	_trans_closed_book.position = start_pos
+	_trans_closed_book.scale = Vector2.ONE
+	_trans_closed_book.rotation_degrees = -8.0
+	_trans_closed_book.modulate = Color.WHITE
+	_trans_closed_book.visible = true
+	_trans_backdrop.color.a = 0.0
+	_trans_layer.visible = true
+
+	# Bay từ góc dưới-phải ra giữa theo đường cong nhẹ + phóng to (0.28s)
+	_trans_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_trans_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_trans_tween.tween_property(_trans_backdrop, "color:a", 0.72, 0.26)
+	_trans_tween.tween_method(
+		func(t: float):
+			var p := start_pos.lerp(end_pos, t)
+			p.y -= sin(t * PI) * 85.0
+			_trans_closed_book.position = p,
+		0.0, 1.0, 0.28
+	)
+	_trans_tween.tween_property(_trans_closed_book, "scale", Vector2.ONE * 3.6, 0.28)
+	_trans_tween.tween_property(_trans_closed_book, "rotation_degrees", 0.0, 0.28)
+
+	# Song song lúc sách đang bay: chụp sẵn trang đích ở độ phân giải sắc nét
+	var to_page: Control = pages[page_name]
+	var to_halves := await _capture_page_halves(to_page)
+	if _trans_tween and is_instance_valid(_trans_tween) and _trans_tween.is_running():
+		await _trans_tween.finished
+	if not _opening or not visible:
+		return
+
+	# Mở bung bìa sách ra và lật 1 trang 3D Realistic Curl vào trang đích (~0.36s)
+	_show(page_name)
+	var page: Control = pages[page_name]
+	var book_node := page.get_node_or_null("Book") as Control
+	var base_scale := page.scale
+	page.pivot_offset = BOOK_CENTER
+	page.scale = Vector2(base_scale.x * 0.45, base_scale.y * 0.88)
+	page.modulate.a = 0.0
+	if book_node:
+		book_node.modulate.a = 1.0
+
+	var open_tw := create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	open_tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	open_tw.tween_property(_trans_closed_book, "modulate:a", 0.0, 0.12)
+	open_tw.tween_property(_trans_closed_book, "scale", Vector2(5.2, 4.2), 0.12)
+	open_tw.tween_property(page, "scale", base_scale, 0.16)
+	open_tw.tween_property(page, "modulate:a", 1.0, 0.12)
+	_trans_tween = open_tw
+	await open_tw.finished
+	if not _opening or not visible:
+		return
+
+	_trans_layer.visible = false
+	_opening = false
+	page.pivot_offset = Vector2.ZERO
+	TWFUI.fit_control(page, TWFUI.screen_size(page))
+
+	# Chạy tiếp 1 nhịp lật trang 3D Realistic Curl nhanh để mở vào trang đích
+	if not to_halves.is_empty():
+		var blank := _get_blank_page_tex()
+		_flipping = true
+		_flip_target = page_name
+		_left_static_mat.set_shader_parameter("u_tex", blank)
+		_right_static_mat.set_shader_parameter("u_tex", to_halves[1])
+		_turning_mat.set_shader_parameter("u_front_tex", blank)
+		_turning_mat.set_shader_parameter("u_back_tex", to_halves[0])
+		_set_flip_progress(0.0, 1.0)
+		_flip_3d_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		await RenderingServer.frame_post_draw
+		if not _flipping or not visible:
+			return
+		_flip_3d_display.visible = true
+		_flip_layer.visible = true
+		_flip_tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		_flip_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		_flip_tween.tween_method(
+			func(v: float): _set_flip_progress(v, 1.0),
+			0.0, 1.0, 0.34
+		)
+		_flip_tween.finished.connect(_on_flip_finished, CONNECT_ONE_SHOT)
+
+func _play_close_sequence() -> void:
+	_cancel_transition()
+	_closing = true
+	_fit_flip_layer()
+
+	var dock_rect := _get_dock_design_rect()
+	var end_pos := dock_rect.get_center() - _trans_closed_book.size * 0.5
+	var start_pos := BOOK_CENTER - _trans_closed_book.size * 0.5
+
+	_trans_closed_book.position = start_pos
+	_trans_closed_book.scale = Vector2.ONE * 3.8
+	_trans_closed_book.rotation_degrees = 0.0
+	_trans_closed_book.modulate = Color(1.0, 1.0, 1.0, 0.0)
+	_trans_closed_book.visible = true
+	_trans_backdrop.color.a = 0.72
+	_trans_layer.visible = true
+
+	var page: Control = pages.get(current)
+	var tw := create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	if page:
+		page.pivot_offset = BOOK_CENTER
+		tw.tween_property(page, "scale", Vector2(page.scale.x * 0.35, page.scale.y * 0.72), 0.14)
+		tw.tween_property(page, "modulate:a", 0.0, 0.14)
+	tw.tween_property(_trans_closed_book, "modulate:a", 1.0, 0.12)
+	tw.tween_property(_trans_backdrop, "color:a", 0.0, 0.32)
+	tw.tween_method(
+		func(t: float):
+			var p := start_pos.lerp(end_pos, t)
+			p.y -= sin(t * PI) * 65.0
+			_trans_closed_book.position = p,
+		0.0, 1.0, 0.34
+	)
+	tw.tween_property(_trans_closed_book, "scale", Vector2.ONE, 0.34)
+	tw.tween_property(_trans_closed_book, "rotation_degrees", -8.0, 0.34)
+	_trans_tween = tw
+	await tw.finished
+	if not _closing:
+		return
+
+	_finish_close_immediate()
+
+func _finish_close_immediate() -> void:
+	_closing = false
+	_opening = false
+	if _trans_layer:
+		_trans_layer.visible = false
+	for p in pages.values():
+		p.visible = false
+		p.modulate.a = 1.0
+		p.pivot_offset = Vector2.ZERO
+		TWFUI.fit_control(p, TWFUI.screen_size(p))
+	_set_dock_visible(true)
 	visible = false
 	current = ""
 	if pause_game and GameManager.state == Constants.GameState.MENU:
 		GameManager.set_state(Constants.GameState.PLAYING)
 	closed.emit()
+
+func _cancel_transition() -> void:
+	if _trans_tween and is_instance_valid(_trans_tween):
+		_trans_tween.kill()
+	_trans_tween = null
+	_opening = false
+	_closing = false
+	if _trans_layer:
+		_trans_layer.visible = false
+	for p in pages.values():
+		p.modulate.a = 1.0
+		p.pivot_offset = Vector2.ZERO
+		TWFUI.fit_control(p, TWFUI.screen_size(p))
 
 func toggle(page_name: String) -> void:
 	if visible and current == page_name:
@@ -460,9 +690,9 @@ func _unhandled_input(e: InputEvent) -> void:
 		toggle("Kỹ năng")
 	elif code == key_journal:
 		toggle("Nhiệm vụ")
-	elif visible and code == key_prev:
+	elif visible and not _opening and not _closing and code == key_prev:
 		_step(-1)
-	elif visible and code == key_next:
+	elif visible and not _opening and not _closing and code == key_next:
 		_step(1)
 	else:
 		handled = false

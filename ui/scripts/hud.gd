@@ -26,6 +26,7 @@ const REACTION := preload("res://ui/scenes/hud/reaction_text.tscn")
 @onready var fishing_ui: TWFFishingUI = get_node_or_null("Root/FishingMinigame")
 @onready var fish_discovery: TWFFishDiscoveryCard = get_node_or_null("Root/FishDiscoveryCard")
 @onready var consumable_slot: TWFConsumableSlot = get_node_or_null("Root/ConsumableSlot")
+@onready var book_button: TWFHudBookButton = get_node_or_null("Root/BookButton")
 ## Khi chạy game: khung Root phủ kín cửa sổ và thu phóng đồng đều sao cho vùng thiết kế
 ## luôn tối thiểu 1920×1080 → tỉ lệ giữa các thành phần giữ nguyên.
 @export var fit_viewport := true
@@ -83,7 +84,7 @@ func set_fishing_hud_hidden(hidden: bool, fade_time := 0.25) -> void:
 		_hud_fade_tween = null
 
 	var targets: Array[Control] = []
-	for c in [tracker, player, minimap, skills, consumable_slot, prompt, whisper_box]:
+	for c in [tracker, player, minimap, skills, consumable_slot, book_button, prompt, whisper_box]:
 		if c != null:
 			targets.append(c)
 

@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/scripts/hud_book_button.gd" id="1_btn"]
+[ext_resource type="Texture2D" path="res://assets/ui/01_HUD/06_TuongTac/HUD_WitchBook_Closed.png" id="2_book"]
+[ext_resource type="Texture2D" path="res://assets/ui/01_HUD/06_TuongTac/HUD_Keycap.png" id="3_key"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_key"]
+texture = ExtResource("3_key")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+content_margin_left = 12.0
+content_margin_right = 12.0
+content_margin_top = 2.0
+content_margin_bottom = 4.0
+
+[node name="BookButton" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 144.0
+offset_bottom = 144.0
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+script = ExtResource("1_btn")
+
+[node name="BookIcon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 136.0
+offset_bottom = 136.0
+mouse_filter = 2
+texture = ExtResource("2_book")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeyBadge" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 98.0
+offset_right = 140.0
+offset_bottom = 140.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_key")
+
+[node name="Label" type="Label" parent="KeyBadge"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"KeycapLabel"
+theme_override_font_sizes/font_size = 20
+text = "I"
+horizontal_alignment = 1
+vertical_alignment = 1

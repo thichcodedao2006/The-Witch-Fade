@@ -53,7 +53,10 @@ func _ready() -> void:
 		hud.consumable_slot.use_requested.connect(_try_use_ointment)
 	EventBus.reaction_triggered.connect(_on_reaction_triggered)
 
-	await get_tree().process_frame            # chờ Player và các component _ready xong
+	await get_tree().process_frame            # chờ Player, HUD @onready và các component _ready xong
+	if hud.book and hud.book_button:
+		hud.book.set_dock_control(hud.book_button)
+		hud.book_button.pressed.connect(func(): hud.book.toggle("Túi đồ"))
 	bind_player(get_tree().get_first_node_in_group(Constants.Groups.PLAYER) as PlayerCharacter)
 	_redraw_tracker()
 	_refresh_consumable_slot()
