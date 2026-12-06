@@ -29,6 +29,10 @@ signal loadout_changed
 
 @export_group("Nhắm")
 @export var aim_indicator_scene: PackedScene = preload("res://scenes/ui/aim_indicator/skill_aim_indicator.tscn")
+## Lớp va chạm của sàn / mặt đất: điểm nhắm bám theo mặt đất thật dưới con trỏ.
+@export_flags_3d_physics var ground_mask := 1
+## Độ dài tia từ camera tìm mặt đất dưới con trỏ (m).
+@export var aim_ray_length := 200.0
 
 class Aim:
 	var dir := Vector3.MODEL_FRONT
@@ -81,7 +85,7 @@ func can_cast(data: SkillData) -> StringName:
 	if _cooldowns.has(data.id):
 		return &"cooldown"
 	var mana := _character.mana
-	if mana and not mana.has_mana(data.get_mana_cost(get_level(data))):
+	if mana and not mana.has_mana(_mana_cost(data)):
 		return &"mana"
 	return &""
 
@@ -101,6 +105,17 @@ func get_cooldown_left(data: SkillData) -> float:
 func get_cooldown_ratio(data: SkillData) -> float:
 	var total: float = _cooldown_totals.get(data.id, 0.0)
 	return clampf(get_cooldown_left(data) / total, 0.0, 1.0) if total > 0.0 else 0.0
+
+## Phần còn lại của cửa sổ combo (1 → 0); 0 = không trong combo. HUD vẽ vòng quanh ô skill.
+func get_combo_ratio(data: SkillData) -> float:
+	var inst := _find_instance(data.id) if data else null
+	return inst.get_combo_ratio() if inst else 0.0
+
+## Mana cho lần thi triển kế tiếp: hỏi SkillInstance (vd. hạt ném tiếp trong combo miễn phí).
+func _mana_cost(data: SkillData) -> float:
+	var level := get_level(data)
+	var inst := _find_instance(data.id)
+	return inst.get_mana_cost(level) if inst else data.get_mana_cost(level)
 
 ## Xóa hồi chiêu ngay (vd. đòn gồng bị ngắt thì không bắt chờ).
 func clear_cooldown(id: StringName) -> void:
@@ -209,8 +224,7 @@ func cancel_aim() -> void:
 ## Đủ Mana cho cấp hiện tại của skill không (HUD dùng để tô xám ô).
 func can_afford(data: SkillData) -> bool:
 	var mana := _character.mana
-	return mana == null or mana.has_mana(data.get_mana_cost(get_level(data)))
-
+	return mana == null or mana.has_mana(_mana_cost(data))
 # =================== Input ===================
 
 func _read_input() -> void:
@@ -298,23 +312,37 @@ func _compute_aim(data: SkillData) -> Aim:
 	var mouse: Variant = _mouse_ground_point()
 	if mouse == null:
 		return aim
-	var to: Vector3 = mouse - origin
+	var m: Vector3 = mouse
+	var to := m - origin
 	to.y = 0.0
 	if to.length() > 0.1:
 		aim.dir = to.normalized()
 	if data.target_range > 0.0:
 		if to.length() > data.target_range:
-			to = to.normalized() * data.target_range
-		aim.target = origin + to
+			# Ngoài tầm: kéo về mép tầm (đo ngang), rồi thả xuống mặt đất ở đó
+			var p := origin + to.normalized() * data.target_range
+			p.y = maxf(m.y, origin.y)
+			aim.target = Ground.snap(_character, p, ground_mask)
+		else:
+			# Trong tầm: con trỏ đã nằm trên mặt đất thật, chỉ dò sát để bám đúng bề mặt
+			aim.target = Ground.snap(_character, m, ground_mask, 0.3)
 	return aim
 
+## Điểm trên mặt đất dưới con trỏ.
+## 1. Tia từ camera chạm sàn thật (tầng dưới, bậc thang…).
+## 2. Không chạm gì (trỏ ra khoảng trống): mặt phẳng ngang qua chân nhân vật như cũ.
 func _mouse_ground_point() -> Variant:
 	var cam := get_viewport().get_camera_3d()
 	if cam == null:
 		return null
 	var mp := get_viewport().get_mouse_position()
+	var from := cam.project_ray_origin(mp)
+	var dir := cam.project_ray_normal(mp)
+	var hit: Variant = Ground.ray(_character, from, from + dir * aim_ray_length, ground_mask)
+	if hit != null:
+		return hit
 	var plane := Plane(Vector3.UP, _character.global_position.y)
-	return plane.intersects_ray(cam.project_ray_origin(mp), cam.project_ray_normal(mp))
+	return plane.intersects_ray(from, dir)
 
 func _face(dir: Vector3) -> void:
 	var origin := _character.global_position
@@ -333,15 +361,16 @@ func _try_execute(inst: SkillInstance, aim: Aim) -> bool:
 
 	var level := get_level(data)
 	if _character.mana:
-		_character.mana.spend(data.get_mana_cost(level))
+		_character.mana.spend(inst.get_mana_cost(level))   # hỏi trước execute (combo đổi giá)
 	_face(aim.dir)
 
 	inst.execute(level, aim.dir, aim.target)
 
-	var cd := data.get_cooldown(level) + inst.get_cooldown_delay()
-	if cd > 0.0:
-		_cooldowns[data.id] = cd
-		_cooldown_totals[data.id] = cd
+	if inst.starts_cooldown_on_cast():
+		var cd := data.get_cooldown(level) + inst.get_cooldown_delay()
+		if cd > 0.0:
+			_cooldowns[data.id] = cd
+			_cooldown_totals[data.id] = cd
 	if data.cast_lock > 0.0:
 		_character.lock_movement(data.cast_lock)
 	skill_cast.emit(data, level)

@@ -30,6 +30,8 @@ var _last_dash_end := -1000.0
 var _skill_blocks: Dictionary = {}
 ## Ai đang chặn lướt (nguồn → true).
 var _dash_blocks: Dictionary = {}
+## Vững (đứng trong Bãi Gai…): tụ lực tối thượng không bị ngắt khi trúng đòn. Nguồn → true.
+var _steady_sources: Dictionary = {}
 
 func _ready() -> void:
 	fsm = FSM.new(self, $States, $States/Idle, true)
@@ -82,6 +84,16 @@ func block_dash(source: StringName, on: bool) -> void:
 
 func is_dash_blocked() -> bool:
 	return not _dash_blocks.is_empty()
+	
+## Bật / tắt Vững theo nguồn (vd. &"moc04:steady").
+func set_steady(source: StringName, on: bool) -> void:
+	if on:
+		_steady_sources[source] = true
+	else:
+		_steady_sources.erase(source)
+
+func is_steady() -> bool:
+	return not _steady_sources.is_empty()
 
 ## Số giây kể từ lần lướt gần nhất kết thúc (Xung Lửa dùng).
 func seconds_since_dash() -> float:

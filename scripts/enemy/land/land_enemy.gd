@@ -13,6 +13,7 @@ var down_ray_cast: RayCast3D
 
 func _ready() -> void:
 	gravity_enabled = true
+	set_collision_mask_value(Constants.Layers.SKILL_WALL, true)   # bị khối cản của skill chặn (Rễ Trói)
 	front_ray_cast = get_node_or_null("Direction/FrontRayCast3D")
 	down_ray_cast = get_node_or_null("Direction/DownRayCast3D")
 	super._ready()

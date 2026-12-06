@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://ckiis0e2yxw1b" path="res://assets/sprites/dust/dust_puff.png" id="1_0josw"]
+
+[sub_resource type="Curve" id="Curve_h17s1"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(1, 1.5000001), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_h17s1"]
+curve = SubResource("Curve_h17s1")
+
+[sub_resource type="Gradient" id="Gradient_je7p5"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.8, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_j8300"]
+gradient = SubResource("Gradient_je7p5")
+
+[sub_resource type="Curve" id="Curve_scale"]
+_data = [Vector2(0, 0.6), 0.0, 1.2, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_scale"]
+curve = SubResource("Curve_scale")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ring"]
+lifetime_randomness = 0.35
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.02
+emission_ring_radius = 0.32
+emission_ring_inner_radius = 0.26
+angle_min = 0.0
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+spread = 10.0
+initial_velocity_min = 0.0
+initial_velocity_max = 0.15
+radial_velocity_min = 2.4
+radial_velocity_max = 3.2
+gravity = Vector3(0, 0.35, 0)
+damping_min = 4.0
+damping_max = 5.0
+scale_min = 0.9
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_scale")
+color_ramp = SubResource("GradientTexture1D_j8300")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+anim_speed_curve = SubResource("CurveTexture_h17s1")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sdhfp"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("1_0josw")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 6
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_gx1jg"]
+material = SubResource("StandardMaterial3D_sdhfp")
+size = Vector2(0.8, 0.8)
+
+[node name="DustRing" type="GPUParticles3D"]
+emitting = false
+amount = 24
+lifetime = 0.7
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_ring")
+draw_pass_1 = SubResource("QuadMesh_gx1jg")

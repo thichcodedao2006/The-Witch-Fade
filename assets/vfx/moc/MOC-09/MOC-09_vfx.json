@@ -1,0 +1,982 @@
+{
+ "bramble_rise": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 0,
+  "cell": [
+   96,
+   64
+  ],
+  "frames": 6,
+  "fps": 16,
+  "loop": false,
+  "anchor": [
+   48,
+   60
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   28.0
+  ]
+ },
+ "bramble_idle": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 64,
+  "cell": [
+   96,
+   64
+  ],
+  "frames": 4,
+  "fps": 6,
+  "loop": true,
+  "anchor": [
+   48,
+   60
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   28.0
+  ]
+ },
+ "bramble_wither": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 128,
+  "cell": [
+   96,
+   64
+  ],
+  "frames": 6,
+  "fps": 12,
+  "loop": false,
+  "anchor": [
+   48,
+   60
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   28.0
+  ]
+ },
+ "bramble2_rise": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 192,
+  "cell": [
+   96,
+   64
+  ],
+  "frames": 6,
+  "fps": 16,
+  "loop": false,
+  "anchor": [
+   48,
+   60
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   28.0
+  ]
+ },
+ "bramble2_idle": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 256,
+  "cell": [
+   96,
+   64
+  ],
+  "frames": 4,
+  "fps": 6,
+  "loop": true,
+  "anchor": [
+   48,
+   60
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   28.0
+  ]
+ },
+ "bramble2_wither": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 320,
+  "cell": [
+   96,
+   64
+  ],
+  "frames": 6,
+  "fps": 12,
+  "loop": false,
+  "anchor": [
+   48,
+   60
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   28.0
+  ]
+ },
+ "vine_a_grow": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 384,
+  "cell": [
+   56,
+   76
+  ],
+  "frames": 6,
+  "fps": 14,
+  "loop": false,
+  "anchor": [
+   28,
+   72
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   34.0
+  ]
+ },
+ "vine_a_idle": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 460,
+  "cell": [
+   56,
+   76
+  ],
+  "frames": 4,
+  "fps": 7,
+  "loop": true,
+  "anchor": [
+   28,
+   72
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   34.0
+  ]
+ },
+ "vine_a_wither": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 536,
+  "cell": [
+   56,
+   76
+  ],
+  "frames": 6,
+  "fps": 12,
+  "loop": false,
+  "anchor": [
+   28,
+   72
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   34.0
+  ]
+ },
+ "vine_b_grow": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 612,
+  "cell": [
+   56,
+   76
+  ],
+  "frames": 6,
+  "fps": 14,
+  "loop": false,
+  "anchor": [
+   28,
+   72
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   34.0
+  ]
+ },
+ "vine_b_idle": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 688,
+  "cell": [
+   56,
+   76
+  ],
+  "frames": 4,
+  "fps": 7,
+  "loop": true,
+  "anchor": [
+   28,
+   72
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   34.0
+  ]
+ },
+ "vine_b_wither": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 764,
+  "cell": [
+   56,
+   76
+  ],
+  "frames": 6,
+  "fps": 12,
+  "loop": false,
+  "anchor": [
+   28,
+   72
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   34.0
+  ]
+ },
+ "vine_c_grow": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 840,
+  "cell": [
+   56,
+   76
+  ],
+  "frames": 6,
+  "fps": 14,
+  "loop": false,
+  "anchor": [
+   28,
+   72
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   34.0
+  ]
+ },
+ "vine_c_idle": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 916,
+  "cell": [
+   56,
+   76
+  ],
+  "frames": 4,
+  "fps": 7,
+  "loop": true,
+  "anchor": [
+   28,
+   72
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   34.0
+  ]
+ },
+ "vine_c_wither": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 992,
+  "cell": [
+   56,
+   76
+  ],
+  "frames": 6,
+  "fps": 12,
+  "loop": false,
+  "anchor": [
+   28,
+   72
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   34.0
+  ]
+ },
+ "thorn_hit": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 1068,
+  "cell": [
+   48,
+   80
+  ],
+  "frames": 10,
+  "fps": 18,
+  "loop": false,
+  "anchor": [
+   24,
+   77
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   37.0
+  ]
+ },
+ "oak_rise": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 1148,
+  "cell": [
+   232,
+   216
+  ],
+  "frames": 6,
+  "fps": 16,
+  "loop": false,
+  "anchor": [
+   116,
+   208
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   100.0
+  ]
+ },
+ "oak_idle": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 1364,
+  "cell": [
+   232,
+   216
+  ],
+  "frames": 4,
+  "fps": 6,
+  "loop": true,
+  "anchor": [
+   116,
+   208
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   100.0
+  ]
+ },
+ "oak_wither": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 1580,
+  "cell": [
+   232,
+   216
+  ],
+  "frames": 6,
+  "fps": 12,
+  "loop": false,
+  "anchor": [
+   116,
+   208
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   100.0
+  ]
+ },
+ "oak2_rise": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 1796,
+  "cell": [
+   216,
+   224
+  ],
+  "frames": 6,
+  "fps": 16,
+  "loop": false,
+  "anchor": [
+   108,
+   216
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   104.0
+  ]
+ },
+ "oak2_idle": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 2020,
+  "cell": [
+   216,
+   224
+  ],
+  "frames": 4,
+  "fps": 6,
+  "loop": true,
+  "anchor": [
+   108,
+   216
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   104.0
+  ]
+ },
+ "oak2_wither": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 2244,
+  "cell": [
+   216,
+   224
+  ],
+  "frames": 6,
+  "fps": 12,
+  "loop": false,
+  "anchor": [
+   108,
+   216
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   104.0
+  ]
+ },
+ "oak_young_rise": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 2468,
+  "cell": [
+   168,
+   168
+  ],
+  "frames": 6,
+  "fps": 16,
+  "loop": false,
+  "anchor": [
+   84,
+   162
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   78.0
+  ]
+ },
+ "oak_young_idle": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 2636,
+  "cell": [
+   168,
+   168
+  ],
+  "frames": 4,
+  "fps": 6,
+  "loop": true,
+  "anchor": [
+   84,
+   162
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   78.0
+  ]
+ },
+ "oak_young_wither": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 2804,
+  "cell": [
+   168,
+   168
+  ],
+  "frames": 6,
+  "fps": 12,
+  "loop": false,
+  "anchor": [
+   84,
+   162
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   78.0
+  ]
+ },
+ "oak_young2_rise": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 2972,
+  "cell": [
+   168,
+   168
+  ],
+  "frames": 6,
+  "fps": 16,
+  "loop": false,
+  "anchor": [
+   84,
+   162
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   78.0
+  ]
+ },
+ "oak_young2_idle": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 3140,
+  "cell": [
+   168,
+   168
+  ],
+  "frames": 4,
+  "fps": 6,
+  "loop": true,
+  "anchor": [
+   84,
+   162
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   78.0
+  ]
+ },
+ "oak_young2_wither": {
+  "sheet": "MOC-09_forest_sheet.png",
+  "y": 3308,
+  "cell": [
+   168,
+   168
+  ],
+  "frames": 6,
+  "fps": 12,
+  "loop": false,
+  "anchor": [
+   84,
+   162
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   78.0
+  ]
+ },
+ "stag_in": {
+  "sheet": "MOC-09_fx_sheet.png",
+  "y": 0,
+  "cell": [
+   256,
+   224
+  ],
+  "frames": 8,
+  "fps": 12,
+  "loop": false,
+  "anchor": [
+   128,
+   220
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   108.0
+  ]
+ },
+ "stag_loop": {
+  "sheet": "MOC-09_fx_sheet.png",
+  "y": 224,
+  "cell": [
+   256,
+   224
+  ],
+  "frames": 6,
+  "fps": 8,
+  "loop": true,
+  "anchor": [
+   128,
+   220
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   108.0
+  ]
+ },
+ "stag_out": {
+  "sheet": "MOC-09_fx_sheet.png",
+  "y": 448,
+  "cell": [
+   256,
+   224
+  ],
+  "frames": 8,
+  "fps": 12,
+  "loop": false,
+  "anchor": [
+   128,
+   220
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   108.0
+  ]
+ },
+ "dust": {
+  "sheet": "MOC-09_fx_sheet.png",
+  "y": 672,
+  "cell": [
+   32,
+   24
+  ],
+  "frames": 6,
+  "fps": 16,
+  "loop": false,
+  "anchor": [
+   16,
+   22
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   10.0
+  ]
+ },
+ "leaf": {
+  "sheet": "MOC-09_fx_sheet.png",
+  "y": 696,
+  "cell": [
+   8,
+   8
+  ],
+  "frames": 4,
+  "fps": 10,
+  "loop": true,
+  "anchor": [
+   4,
+   4
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   0.0
+  ]
+ },
+ "pebble": {
+  "sheet": "MOC-09_fx_sheet.png",
+  "y": 704,
+  "cell": [
+   6,
+   6
+  ],
+  "frames": 3,
+  "fps": 1,
+  "loop": false,
+  "anchor": [
+   3,
+   3
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   0.0
+  ]
+ },
+ "stun": {
+  "sheet": "MOC-09_fx_sheet.png",
+  "y": 710,
+  "cell": [
+   32,
+   20
+  ],
+  "frames": 6,
+  "fps": 10,
+  "loop": true,
+  "anchor": [
+   16,
+   19
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   9.0
+  ]
+ },
+ "exhausted": {
+  "sheet": "MOC-09_fx_sheet.png",
+  "y": 730,
+  "cell": [
+   24,
+   24
+  ],
+  "frames": 4,
+  "fps": 6,
+  "loop": true,
+  "anchor": [
+   12,
+   22
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   10.0
+  ]
+ },
+ "poof": {
+  "sheet": "MOC-09_fx_sheet.png",
+  "y": 754,
+  "cell": [
+   48,
+   48
+  ],
+  "frames": 7,
+  "fps": 14,
+  "loop": false,
+  "anchor": [
+   24,
+   40
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   16.0
+  ]
+ },
+ "hit": {
+  "sheet": "MOC-09_fx_sheet.png",
+  "y": 802,
+  "cell": [
+   40,
+   40
+  ],
+  "frames": 6,
+  "fps": 20,
+  "loop": false,
+  "anchor": [
+   20,
+   20
+  ],
+  "pixel_size": 0.025,
+  "offset": [
+   0.0,
+   0.0
+  ]
+ },
+ "crack_grow": {
+  "sheet": "MOC-09_ground_sheet.png",
+  "y": 0,
+  "cell": [
+   336,
+   336
+  ],
+  "frames": 12,
+  "fps": 16,
+  "loop": false,
+  "anchor": [
+   168,
+   168
+  ],
+  "pixel_size": 0.03125,
+  "offset": [
+   0.0,
+   0.0
+  ]
+ },
+ "crack_pulse": {
+  "sheet": "MOC-09_ground_sheet.png",
+  "y": 336,
+  "cell": [
+   336,
+   336
+  ],
+  "frames": 4,
+  "fps": 8,
+  "loop": true,
+  "anchor": [
+   168,
+   168
+  ],
+  "pixel_size": 0.03125,
+  "offset": [
+   0.0,
+   0.0
+  ]
+ },
+ "zone_open": {
+  "sheet": "MOC-09_ground_sheet.png",
+  "y": 672,
+  "cell": [
+   336,
+   336
+  ],
+  "frames": 7,
+  "fps": 18,
+  "loop": false,
+  "anchor": [
+   168,
+   168
+  ],
+  "pixel_size": 0.03125,
+  "offset": [
+   0.0,
+   0.0
+  ]
+ },
+ "zone": {
+  "sheet": "MOC-09_ground_sheet.png",
+  "y": 1008,
+  "cell": [
+   336,
+   336
+  ],
+  "frames": 4,
+  "fps": 6,
+  "loop": true,
+  "anchor": [
+   168,
+   168
+  ],
+  "pixel_size": 0.03125,
+  "offset": [
+   0.0,
+   0.0
+  ]
+ },
+ "zone_fade": {
+  "sheet": "MOC-09_ground_sheet.png",
+  "y": 1344,
+  "cell": [
+   336,
+   336
+  ],
+  "frames": 6,
+  "fps": 10,
+  "loop": false,
+  "anchor": [
+   168,
+   168
+  ],
+  "pixel_size": 0.03125,
+  "offset": [
+   0.0,
+   0.0
+  ]
+ },
+ "burst_wave": {
+  "sheet": "MOC-09_ground_sheet.png",
+  "y": 1680,
+  "cell": [
+   336,
+   336
+  ],
+  "frames": 6,
+  "fps": 18,
+  "loop": false,
+  "anchor": [
+   168,
+   168
+  ],
+  "pixel_size": 0.03125,
+  "offset": [
+   0.0,
+   0.0
+  ]
+ },
+ "rim_3": {
+  "sheet": "MOC-09_ground_sheet.png",
+  "y": 2016,
+  "cell": [
+   208,
+   208
+  ],
+  "frames": 1,
+  "fps": 1,
+  "loop": false,
+  "anchor": [
+   104,
+   104
+  ],
+  "pixel_size": 0.03125,
+  "offset": [
+   0.0,
+   0.0
+  ]
+ },
+ "rim_4": {
+  "sheet": "MOC-09_ground_sheet.png",
+  "y": 2224,
+  "cell": [
+   272,
+   272
+  ],
+  "frames": 1,
+  "fps": 1,
+  "loop": false,
+  "anchor": [
+   136,
+   136
+  ],
+  "pixel_size": 0.03125,
+  "offset": [
+   0.0,
+   0.0
+  ]
+ },
+ "rim_5": {
+  "sheet": "MOC-09_ground_sheet.png",
+  "y": 2496,
+  "cell": [
+   336,
+   336
+  ],
+  "frames": 1,
+  "fps": 1,
+  "loop": false,
+  "anchor": [
+   168,
+   168
+  ],
+  "pixel_size": 0.03125,
+  "offset": [
+   0.0,
+   0.0
+  ]
+ },
+ "rim_4_5": {
+  "sheet": "MOC-09_ground_sheet.png",
+  "y": 2832,
+  "cell": [
+   304,
+   304
+  ],
+  "frames": 1,
+  "fps": 1,
+  "loop": false,
+  "anchor": [
+   152,
+   152
+  ],
+  "pixel_size": 0.03125,
+  "offset": [
+   0.0,
+   0.0
+  ]
+ },
+ "rim_6": {
+  "sheet": "MOC-09_ground_sheet.png",
+  "y": 3136,
+  "cell": [
+   400,
+   400
+  ],
+  "frames": 1,
+  "fps": 1,
+  "loop": false,
+  "anchor": [
+   200,
+   200
+  ],
+  "pixel_size": 0.03125,
+  "offset": [
+   0.0,
+   0.0
+  ]
+ }
+}

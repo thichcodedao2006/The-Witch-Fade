@@ -1,25 +1,24 @@
 [gd_resource type="Resource" script_class="LineSkillData" format=3 uid="uid://p6alodrxgsck"]
 
-[ext_resource type="Texture2D" uid="uid://bgrbu2g6ndgh0" path="res://assets/vfx/moc/MOC-01/MOC-01_sheet.png" id="1_n8shw"]
+[ext_resource type="Texture2D" uid="uid://cd2y8qgjqgfb1" path="res://assets/vfx/moc/MOC-01/MOC-01_vine_sheet.png" id="1_n8shw"]
 [ext_resource type="Script" uid="uid://ifdc86ga6kte" path="res://scripts/skills/data/line/line_skill_data.gd" id="1_vurcc"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_jkb1h"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_bbmj2"]
 atlas = ExtResource("1_n8shw")
-region = Rect2(467.86148, 6.4395676, 103.27164, 52.455437)
+region = Rect2(0, 118.80518, 248.6175, 87.45846)
 
 [resource]
 script = ExtResource("1_vurcc")
-control_duration = Array[float]([1.5, 1.5])
-line_count = Array[int]([3, 3])
-pull_distance = Array[float]([0.0, 2.0])
+pull_distance = Array[float]([2.0, 2.5])
 id = &"MOC-01"
-display_name = "Roi dây leo"
+display_name = "Roi Dây Leo"
 element = 2
-icon = SubResource("AtlasTexture_jkb1h")
-power = Array[float]([30.0, 50.0])
+icon = SubResource("AtlasTexture_bbmj2")
+power = Array[float]([35.0, 42.0])
 mana_cost = Array[float]([10.0, 10.0])
 cooldown = Array[float]([3.0, 3.0])
 area_shape = 2
-area_size = Array[Vector2]([Vector2(6, 1.2), Vector2(0, 0)])
-cast_lock = 0.2
+area_size = Array[Vector2]([Vector2(6, 1.2), Vector2(7, 1.2)])
+cast_point = &"RoiCastPoint"
+cast_anim = &"whip"
 metadata/_custom_type_script = "uid://ifdc86ga6kte"

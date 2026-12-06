@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/vfx/one_shot_effect.gd" id="1_qkost"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-00/MOC-00_leaf_frames.tres" id="2_qe38o"]
+
+[node name="LeafFireEffect" type="Node3D"]
+script = ExtResource("1_qkost")
+lifetime = 0.3
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+pixel_size = 0.03
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+render_priority = 1
+sprite_frames = ExtResource("2_qe38o")
+animation = &"cast"

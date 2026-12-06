@@ -1,18 +1,17 @@
 [gd_scene format=3 uid="uid://bjhkxodiuvfv"]
 
-[ext_resource type="Script" path="res://scenes/skills/player/moc/instances/spike_trap.gd" id="1_4or2q"]
-[ext_resource type="Script" path="res://scripts/area/hit_area_3d.gd" id="1_xl2x0"]
-[ext_resource type="Resource" path="res://resources/combat/status/slow_spikes.tres" id="2_0d2yu"]
-[ext_resource type="PackedScene" path="res://scenes/skills/player/moc/instances/spike_area.tscn" id="2_4or2q"]
-[ext_resource type="Resource" path="res://resources/combat/status/thorn.tres" id="3_b3a7q"]
-[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-04/MOC-04_frames.tres" id="3_poqy0"]
-[ext_resource type="Script" path="res://scenes/skills/player/moc/instances/spike_area.gd" id="6_kpw8f"]
-[ext_resource type="Texture2D" path="res://assets/vfx/moc/MOC-04/particle_2.png" id="8_1ba44"]
-[ext_resource type="Texture2D" path="res://assets/vfx/moc/MOC-04/particle_1.png" id="9_0rqfp"]
+[ext_resource type="Script" uid="uid://cvucsmwus44q8" path="res://scenes/skills/player/moc/instances/spike_trap.gd" id="1_4or2q"]
+[ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="1_xl2x0"]
+[ext_resource type="Resource" uid="uid://l07bxv313heb" path="res://resources/combat/status/slow_spikes.tres" id="2_0d2yu"]
+[ext_resource type="Resource" uid="uid://dro653s2iduk8" path="res://resources/combat/status/thorn.tres" id="3_b3a7q"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-04/MOC-04_thorn_frames.tres" id="4_thorn"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-04/MOC-04_ground_frames.tres" id="5_ground"]
+[ext_resource type="Texture2D" uid="uid://ph8f14ju7hlr" path="res://assets/vfx/moc/MOC-04/particle_2.png" id="8_1ba44"]
+[ext_resource type="Texture2D" uid="uid://etcygyeebgal" path="res://assets/vfx/moc/MOC-04/particle_1.png" id="9_0rqfp"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_xl2x0"]
-height = 0.5209961
-radius = 0.50097656
+height = 1.0
+radius = 1.5
 
 [sub_resource type="Gradient" id="Gradient_vbny1"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -22,11 +21,14 @@ gradient = SubResource("Gradient_vbny1")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_obtod"]
 lifetime_randomness = 0.4
+emission_shape = 3
+emission_box_extents = Vector3(1.2, 0.05, 1.2)
 angle_max = 360.0
 direction = Vector3(0, 1, 0)
+spread = 25.0
 initial_velocity_min = 3.5
 initial_velocity_max = 5.5
-gravity = Vector3(0, -7, 0)
+gravity = Vector3(0, -9, 0)
 damping_min = 2.0
 damping_max = 4.0
 scale_min = 0.8
@@ -45,10 +47,12 @@ particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_gxa22"]
 material = SubResource("StandardMaterial3D_lrwv8")
-size = Vector2(0.616, 0.616)
+size = Vector2(0.5, 0.5)
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0ib7b"]
 lifetime_randomness = 0.4
+emission_shape = 3
+emission_box_extents = Vector3(1.2, 0.05, 1.2)
 angle_max = 360.0
 direction = Vector3(0, 1, 0)
 spread = 90.0
@@ -73,50 +77,66 @@ particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_5bt60"]
 material = SubResource("StandardMaterial3D_8oe4i")
-size = Vector2(0.504, 0.504)
+size = Vector2(0.42, 0.42)
 
-[node name="SpikeTrap" type="Node3D" unique_id=33983547 node_paths=PackedStringArray("hit_area", "area", "spikes")]
+[node name="SpikeTrap" type="Node3D" unique_id=33983547 node_paths=PackedStringArray("hit_area", "bed", "spikes_root", "column", "impact", "bursts")]
 script = ExtResource("1_4or2q")
 slow_status = ExtResource("2_0d2yu")
 thorn_status = ExtResource("3_b3a7q")
+spike_frames = ExtResource("4_thorn")
 hit_area = NodePath("HitArea3D")
-area = NodePath("SpikeArea")
-spikes = NodePath("Spikes")
-scale_with_level = true
+bed = NodePath("Bed")
+spikes_root = NodePath("Spikes")
+column = NodePath("Column")
+impact = NodePath("Impact")
+bursts = [NodePath("ThornBurst"), NodePath("ThornDebris")]
 
 [node name="HitArea3D" type="Area3D" parent="." unique_id=2095532364]
 collision_layer = 0
 collision_mask = 16
 monitorable = false
 script = ExtResource("1_xl2x0")
-knockback_force = 5.0
 auto_hit_on_enter = false
+ground_only = true
 metadata/_custom_type_script = "uid://bvv36o7f0oebf"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HitArea3D" unique_id=360889305]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27270508, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("CylinderShape3D_xl2x0")
 
-[node name="SpikeArea" type="Node3D" parent="." unique_id=829037335 node_paths=PackedStringArray("sprite") instance=ExtResource("2_4or2q")]
+[node name="Bed" type="AnimatedSprite3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
-script = ExtResource("6_kpw8f")
-sprite = NodePath("AnimatedSprite3D")
-anim_appear = &"place"
+pixel_size = 0.03125
+axis = 1
+texture_filter = 0
+sprite_frames = ExtResource("5_ground")
+animation = &"sprout"
 
-[node name="Spikes" type="AnimatedSprite3D" parent="." unique_id=930422129]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43523413, 0)
-pixel_size = 0.03
+[node name="Spikes" type="Node3D" parent="."]
+
+[node name="Column" type="AnimatedSprite3D" parent="."]
+visible = false
+offset = Vector2(0, 44)
+pixel_size = 0.025
 billboard = 1
 alpha_cut = 1
 texture_filter = 0
-sprite_frames = ExtResource("3_poqy0")
-animation = &"trigger"
-frame = 4
-frame_progress = 1.0
+sprite_frames = ExtResource("4_thorn")
+animation = &"burst"
+
+[node name="Impact" type="AnimatedSprite3D" parent="."]
+visible = false
+offset = Vector2(0, 16)
+pixel_size = 0.025
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = ExtResource("4_thorn")
+animation = &"seed_impact"
 
 [node name="ThornBurst" type="GPUParticles3D" parent="." unique_id=375351209]
 emitting = false
-amount = 12
+amount = 24
 lifetime = 0.35
 one_shot = true
 explosiveness = 1.0
@@ -125,6 +145,7 @@ draw_pass_1 = SubResource("QuadMesh_gxa22")
 
 [node name="ThornDebris" type="GPUParticles3D" parent="." unique_id=1915260050]
 emitting = false
+amount = 20
 lifetime = 0.35
 one_shot = true
 explosiveness = 1.0

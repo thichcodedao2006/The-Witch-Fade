@@ -104,7 +104,8 @@ func _find_targets() -> Array[HurtArea3D]:
 	q.collide_with_bodies = false
 	for r in get_world_3d().direct_space_state.intersect_shape(q, 32):
 		var hurt := r.collider as HurtArea3D
-		if hurt and hurt.owner != caster and hurt.health and not hurt.health.is_dead:
+		if hurt and hurt.owner != caster and hurt.health and not hurt.health.is_dead \
+			and not hurt.is_flying():        # vệt lửa trên đất: quái bay không dính
 			out.append(hurt)
 	return out
 

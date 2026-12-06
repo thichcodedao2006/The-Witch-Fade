@@ -21,6 +21,7 @@ const ICONS := {
 @onready var _map: TextureRect = $Mask/MapLayer/Map
 @onready var _markers_root: Control = $Mask/MapLayer/Markers
 @onready var _area_label: Label = $AreaLabel/Label
+@onready var _player_icon: Control = $Player
 
 var _player := Vector2.ZERO
 var _markers := {}
@@ -48,6 +49,15 @@ func set_area_name(n: String) -> void:
 func set_player_position(world_xz: Vector2) -> void:
 	_player = world_xz
 	_update()
+
+## hướng mặt người chơi trên mặt đất (x, z). Icon gốc vẽ chỉ lên trên = Bắc (-Z).
+func set_player_heading(forward_xz: Vector2) -> void:
+	if forward_xz.length_squared() < 0.0001:
+		return
+	_player_icon.pivot_offset = _player_icon.size * 0.5      # xoay quanh tâm icon
+	var target := atan2(forward_xz.x, -forward_xz.y)          # Bắc=0, Đông=90°, Nam=180°
+	# xoay mượt thay vì giật 45° mỗi lần đổi hướng (hàm này được gọi mỗi frame)
+	_player_icon.rotation = lerp_angle(_player_icon.rotation, target, 0.3)
 
 ## id: khoá tuỳ ý; kind: objective | quest_npc | checkpoint | enemy
 func set_marker(id: String, kind: String, world_xz: Vector2) -> void:

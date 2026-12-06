@@ -1,28 +1,29 @@
 [gd_resource type="Resource" script_class="AreaSkillData" format=3 uid="uid://dlo7qc3akd4q"]
 
 [ext_resource type="Script" uid="uid://vpdaq2ifsgfh" path="res://scripts/skills/data/area/area_skill_data.gd" id="1_4xw68"]
-[ext_resource type="Texture2D" uid="uid://k7u7gcofxbnh" path="res://assets/vfx/moc/MOC-02/MOC-02_sheet.png" id="1_kk6m5"]
+[ext_resource type="Texture2D" uid="uid://1io0sadxpiie" path="res://assets/vfx/moc/MOC-02/MOC-02_ground_sheet.png" id="1_kk6m5"]
 [ext_resource type="PackedScene" uid="uid://cc2mtjhwoew2p" path="res://scenes/skills/player/moc/skills/root_bind_skill.tscn" id="1_yvxbt"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qcvel"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_r5tia"]
 atlas = ExtResource("1_kk6m5")
-region = Rect2(264.28793, 59.141052, 62.5094, 68.525)
+region = Rect2(0, 215.67285, 146.89139, 152.62363)
 
 [resource]
 script = ExtResource("1_4xw68")
 delay = Array[float]([0.6, 0.6])
-control_duration = Array[float]([1.5, 1.8])
+control_duration = Array[float]([4.0, 5.0])
 id = &"MOC-02"
 display_name = "Rễ trói"
 element = 2
-description = "Rễ cây trồi lên trong vùng, Trói mọi kẻ địch. Lv2: thêm Ký Sinh."
-icon = SubResource("AtlasTexture_qcvel")
-power = Array[float]([40.0, 40.0])
+description = "Khụy gối đập tay xuống đất: sau 0,6 s rễ gai mọc kín vùng tại điểm nhắm, gây sát thương và Trói mọi kẻ địch trong vùng. Rễ đứng 4 giây, quái bên ngoài không đi xuyên qua được. Lv2: vùng 2,5 m, rễ đứng 5 giây."
+icon = SubResource("AtlasTexture_r5tia")
+power = Array[float]([20.0, 20.0])
 mana_cost = Array[float]([20.0, 20.0])
 cooldown = Array[float]([10.0, 9.0])
 area_shape = 1
-area_size = Array[Vector2]([Vector2(1.2, 0), Vector2(1.5, 0)])
+area_size = Array[Vector2]([Vector2(2, 0), Vector2(2.5, 0)])
 target_range = 8.0
-cast_lock = 0.3
+cast_lock = 0.8
+cast_anim = &"root_kneel"
 scene = ExtResource("1_yvxbt")
 metadata/_custom_type_script = "uid://vpdaq2ifsgfh"

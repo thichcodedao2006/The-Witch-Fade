@@ -129,6 +129,9 @@ func is_path_blocked() -> bool:
 func is_airborne() -> bool:
 	return false
 
+func is_flying() -> bool:
+	return true
+
 ## Điểm đi lòng vòng: vừa đâm tường thì ưu tiên hướng quay lưng lại bức tường đó.
 func random_wander_point() -> Vector3:
 	if data == null or data.wander_radius <= 0.0:
