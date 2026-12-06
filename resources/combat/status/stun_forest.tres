@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" uid="uid://gprm48dq260n" path="res://resources/combat/status_data.gd" id="1_status"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-09/MOC-09_fx_frames.tres" id="2_frames"]
+
+[resource]
+script = ExtResource("1_status")
+id = &"stun_forest"
+display_name = "Choáng"
+element = 2
+duration = 6.0
+tags = Array[StringName]([&"stun"])
+is_control = true
+blocks_actions = true
+boss_duration_mult = 0.15
+miniboss_duration_mult = 0.25
+vfx_frames = ExtResource("2_frames")
+vfx_animation = &"stun"
+vfx_pixel_size = 0.025
+vfx_offset = Vector2(0, 9)
+metadata/_custom_type_script = "uid://gprm48dq260n"

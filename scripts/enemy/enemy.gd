@@ -68,6 +68,7 @@ var _held := false
 var _held_anim := ""
 var _held_anim_pos := 0.0
 var _held_anim_loops := true
+var _launching := false
 
 func _ready() -> void:
 	add_to_group(Constants.Groups.ENEMY)
@@ -421,6 +422,39 @@ func _on_held_anim_finished(_anim_name: StringName) -> void:
 	var idle := resolve_animation(anim_idle)
 	if idle != "" and anim_player.current_animation != idle:
 		anim_player.play(idle)
+
+## Bị hất bay theo đường vòng cung tới điểm `to` trong `time` giây (vd. MOC-09 Rừng Gai văng quái
+## ra ngoài mép rừng). Trong lúc bay: tắt trọng lực, không nhận vận tốc, state đang có (Disabled…)
+## vẫn chạy. Quái bay giữ độ cao của `to`. Gọi bằng await để biết lúc chạm đích.
+func launch_to(to: Vector3, time: float, height: float) -> void:
+	_launching = true
+	var from := global_position
+	var had_gravity := gravity_enabled
+	gravity_enabled = false
+	velocity = Vector3.ZERO
+	var t := 0.0
+	while t < time:
+		await get_tree().physics_frame
+		if not is_instance_valid(self) or (health and health.is_dead):
+			break
+		t += get_physics_process_delta_time()
+		var k := minf(t / maxf(time, 0.01), 1.0)
+		var p := from.lerp(to, k)
+		p.y += sin(k * PI) * height
+		global_position = p
+		velocity = Vector3.ZERO
+	if is_instance_valid(self):
+		gravity_enabled = had_gravity
+		_launching = false
+
+func is_launching() -> bool:
+	return _launching
+
+## Chết ngay (vd. bị văng vào chỗ không có chỗ đứng): trừ hết máu → state Dead như bị giết.
+func kill(source: Node = null) -> void:
+	if health and not health.is_dead:
+		health.take_damage(health.current + 1.0, source)
+
 
 ## Đóng băng quái trong seconds giây thật: dừng mọi xử lý (di chuyển, FSM, animation, hiệu ứng).
 ## Gọi chồng nhau thì giữ tới mốc muộn nhất.

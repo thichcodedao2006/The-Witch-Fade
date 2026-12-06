@@ -1,30 +1,32 @@
-[gd_resource type="Resource" script_class="AreaSkillData" format=3 uid="uid://ggfkwyuprq7d"]
+[gd_resource type="Resource" script_class="ForestBurstSkillData" format=3 uid="uid://ggfkwyuprq7d"]
 
-[ext_resource type="PackedScene" uid="uid://b2hqsaunks1gx" path="res://scenes/skills/player/moc/skills/jungle_skill.tscn" id="1_0fejs"]
-[ext_resource type="Texture2D" uid="uid://hqgjlmi4ok1h" path="res://assets/vfx/moc/MOC-09/MOC-09_sheet.png" id="1_lk5rr"]
-[ext_resource type="Script" uid="uid://vpdaq2ifsgfh" path="res://scripts/skills/data/area/area_skill_data.gd" id="1_pgc85"]
+[ext_resource type="Script" uid="uid://clvq2ref108tn" path="res://scripts/skills/data/ultimate/forest_burst_skill_data.gd" id="1_data"]
+[ext_resource type="Texture2D" uid="uid://cdm22hemb3y8y" path="res://assets/vfx/moc/MOC-09/MOC-09_forest_sheet.png" id="1_ppdq0"]
+[ext_resource type="PackedScene" path="res://scenes/skills/player/moc/skills/forest_burst_skill.tscn" id="2_scene"]
+[ext_resource type="Resource" path="res://resources/combat/status/stun_forest.tres" id="4_stun"]
+[ext_resource type="Resource" path="res://resources/combat/status/poison_moc.tres" id="5_poison"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4lwc0"]
-atlas = ExtResource("1_lk5rr")
-region = Rect2(77.43857, 416.45392, 103.4592, 147.39392)
+atlas = ExtResource("1_ppdq0")
+region = Rect2(1156.92, 1195.0933, 223.52014, 183.18689)
 
 [resource]
-script = ExtResource("1_pgc85")
-control_duration = Array[float]([3.0, 3.0])
+script = ExtResource("1_data")
+stun_status = ExtResource("4_stun")
+poison_status = ExtResource("5_poison")
+control_duration = Array[float]([6.0, 7.0])
 id = &"MOC-09"
-display_name = "Rừng gai"
+display_name = "Rừng Gai Trỗi Dậy"
 element = 2
 category = 5
+description = "Quỳ áp hai tay xuống đất gọi linh thú thần rừng. Giữ phím để gồng 3 mức (3 / 4 / 5 m), nhả ra thì cả khu rừng gai trỗi dậy: 60 / 90 / 120 sát thương, Choáng tới khi rừng tan và 10 tầng Độc; quái bị hất văng ra ngoài, tường cây chặn quái và đạn trong 6 giây. Bị đánh lúc gồng thì bùng sớm. Sau khi thi triển, người chơi kiệt sức 2 giây."
 icon = SubResource("AtlasTexture_4lwc0")
-max_level = 1
-power = Array[float]([120.0])
-mana_cost = Array[float]([50.0])
-cooldown = Array[float]([5.0])
-knockback = Array[float]([12.0])
-knockup = Array[float]([15.0])
+power = Array[float]([120.0, 130.0])
+mana_cost = Array[float]([60.0, 60.0])
+cooldown = Array[float]([2.0, 75.0])
 area_shape = 1
-area_size = Array[Vector2]([Vector2(6, 0)])
+area_size = Array[Vector2]([Vector2(5, 0), Vector2(6, 0)])
 cast_mode = 1
-cast_lock = 4.0
-scene = ExtResource("1_0fejs")
-metadata/_custom_type_script = "uid://vpdaq2ifsgfh"
+cast_anim = &""
+scene = ExtResource("2_scene")
+metadata/_custom_type_script = "uid://clvq2ref108tn"

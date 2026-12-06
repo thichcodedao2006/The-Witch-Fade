@@ -30,7 +30,7 @@ Tên animation trong thư viện: `<anim>_<hướng>`, ví dụ `sprint_up_left`
 | Đòn thường Mộc | leaf_atk1 (7·14), leaf_atk2 (7·15), leaf_atk3_fan (9·15), leaf_atk4_heavy (13·14) |
 | Kỹ năng Mộc | cast_target (9·12), cast_ground (9·12), whip (9·14), root_kneel (13·16), seed_flick (12·16), spore_pray_start (6·16), spore_pray_loop (6·10·lặp), spore_pray_end (6·14), counter_stance (6·10·lặp), counter_burst (7·14) |
 | Kỹ năng Hỏa | channel_start (4·14), channel_loop (6·14·lặp), punch (10·16), charge (6·16) |
-| Tối thượng | ult_moc_charge (8·10·lặp), ult_moc_release (12·14), ult_hoa_charge (8·10·lặp), ult_hoa_release (13·14), exhausted (6·6·lặp) |
+| Tối thượng | ult_moc_ritual_start (6·14), ult_moc_ritual (6·10·lặp), ult_moc_gather (6·14·lặp), ult_moc_burst (8·14), ult_moc_exhausted (6·6·lặp), ult_moc_rise (6·12), ult_moc_charge (8·10·lặp, cũ), ult_moc_release (12·14, cũ), ult_hoa_charge (8·10·lặp), ult_hoa_release (13·14), exhausted (6·6·lặp) |
 | Khác | hurt (6·14), death (10·10) |
 
 Khung trúng đòn (để bật hitbox / hiệu ứng) nằm ở `impact_frame` trong `new_witch_anims.json`.
@@ -59,3 +59,4 @@ Nhân vật chạy tại chỗ: phần di chuyển do code đảm nhận.
 - **Không gộp thành một tấm spritesheet:** 29 anim × 8 hướng × 160 px cao tới 37 120 px, vượt giới hạn texture 16 384 px của Godot. Vì vậy mỗi animation trỏ tới sheet riêng qua track `Sprite3D:texture`.
 - **Nguồn dựng:** sprite được render từ mô hình 3D SDF, có khung xương 11 xương. Áo choàng mô phỏng vải Verlet trên lưới 9 × 10 hạt, có trọng lực, gió ngược hướng di chuyển và va chạm với thân, chân và đất. Camera nghiêng 35°, bảng màu 4 sắc độ.
 - **Bộ công cụ bake:** nằm ngoài dự án (hero3d.py, hero_rig.py, cloth.py, anims.py, retarget.py, portrait.py), nên không ảnh hưởng tới build game.
+- **MOC-09 Rừng Gai Trỗi Dậy (06/12/2026):** ult_moc_ritual_start (khung 4: hai bàn tay áp đất) → ult_moc_ritual (lặp, nghi thức) → ult_moc_gather (lặp, gồng) → ult_moc_burst (khung 2: bật người, rừng bùng; khung 7 đã khụy gối) → ult_moc_exhausted (lặp, khụy gối tay chống đùi) → ult_moc_rise (đứng dậy). Bake bằng rig dựng lại từ hero3d.py (áo choàng xoay theo thân, không chạy mô phỏng vải). ult_moc_charge / ult_moc_release cũ giữ nguyên, có thể xoá khi không còn dùng.

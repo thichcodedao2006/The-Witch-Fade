@@ -320,5 +320,47 @@
   "loop": false,
   "size": 160,
   "impact_frame": -1
+ },
+ "ult_moc_ritual_start": {
+  "frames": 6,
+  "fps": 14,
+  "loop": false,
+  "size": 160,
+  "impact_frame": 4
+ },
+ "ult_moc_ritual": {
+  "frames": 6,
+  "fps": 10,
+  "loop": true,
+  "size": 160,
+  "impact_frame": -1
+ },
+ "ult_moc_gather": {
+  "frames": 6,
+  "fps": 14,
+  "loop": true,
+  "size": 160,
+  "impact_frame": -1
+ },
+ "ult_moc_burst": {
+  "frames": 8,
+  "fps": 14,
+  "loop": false,
+  "size": 160,
+  "impact_frame": 2
+ },
+ "ult_moc_exhausted": {
+  "frames": 6,
+  "fps": 6,
+  "loop": true,
+  "size": 160,
+  "impact_frame": -1
+ },
+ "ult_moc_rise": {
+  "frames": 6,
+  "fps": 12,
+  "loop": false,
+  "size": 160,
+  "impact_frame": -1
  }
 }
