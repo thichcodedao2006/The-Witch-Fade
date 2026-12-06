@@ -1,6 +1,8 @@
 extends BaseCharacter
 class_name PlayerCharacter
 
+const LEVEL_UP_VFX := preload("res://scenes/effects/level_up_vfx.tscn")
+
 ## Thời gian bất tử sau khi trúng đòn (giây). Dài hơn state Hurt để quái áp sát không đánh liên tục.
 @export var hurt_invulnerable_time := 0.8
 ## Nhịp nhấp nháy khi bất tử (giây).
@@ -38,7 +40,13 @@ func _ready() -> void:
 	health.died.connect(_on_died)
 	if skill_caster:
 		skill_caster.skill_cast.connect(_on_skill_cast)
+	if experience:
+		experience.leveled_up.connect(_on_leveled_up)
 	dash.dash_finished.connect(func(): _last_dash_end = _now())
+
+func _on_leveled_up(_level: int, _points: int) -> void:
+	var vfx := LEVEL_UP_VFX.instantiate() as Node3D
+	add_child(vfx)
 		
 func _on_skill_cast(data: SkillData, _level: int) -> void:
 	if health and health.is_dead:
