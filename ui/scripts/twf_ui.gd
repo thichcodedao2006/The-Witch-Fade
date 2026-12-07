@@ -14,6 +14,15 @@ static func fit_control(c: Control, viewport_size: Vector2) -> void:
 	c.scale = Vector2(s, s)
 	c.position = Vector2.ZERO
 	c.size = viewport_size / s
+	
+## Giống fit_control nhưng giữ khung SCREEN 1920×1080 ở GIỮA màn hình
+## (phần dư chia đều 2 bên) — dùng cho các trang Sổ phù thủy có layout tọa độ cố định.
+static func fit_control_centered(c: Control, viewport_size: Vector2) -> void:
+	var s: float = minf(viewport_size.x / SCREEN.x, viewport_size.y / SCREEN.y)
+	c.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	c.scale = Vector2(s, s)
+	c.size = SCREEN
+	c.position = ((viewport_size - SCREEN * s) * 0.5).floor()
 
 ## Kích thước khung hiển thị: trong editor = khung đường xanh (viewport đặt trong Project Settings),
 ## khi chạy game = cửa sổ thật.

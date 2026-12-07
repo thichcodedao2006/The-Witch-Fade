@@ -64,6 +64,27 @@ func _ready() -> void:
 	_refresh_hints()
 	if enable_page_warp and not Engine.is_editor_hint():
 		_attach_page_warp.call_deferred()
+	set_process(not Engine.is_editor_hint())
+
+func _process(_dt: float) -> void:
+	if not is_visible_in_tree():
+		return
+	var vig := $Vignette as Control
+	if get_viewport() != get_tree().root:
+		# Đang bị chụp trong SubViewport lật trang → giữ Vignette về khung gốc 1920×1080
+		vig.position = Vector2.ZERO
+		vig.size = TWFUI.SCREEN
+		return
+	_cover_screen(vig)
+
+## Kéo một Control ra phủ kín vùng nhìn thấy của viewport, bất kể trang đang scale/căn giữa thế nào.
+func _cover_screen(c: Control) -> void:
+	var inv := c.get_parent().get_global_transform_with_canvas().affine_inverse() as Transform2D
+	var vr := get_viewport().get_visible_rect()
+	var tl: Vector2 = inv * vr.position
+	var br: Vector2 = inv * vr.end
+	c.position = tl
+	c.size = br - tl
 
 ## Bọc 2 vùng nội dung Left và Right/Detail của trang cha vào SubViewportContainer + SubViewport
 ## có shader uốn cong mặt giấy (giữ nguyên clip_children, tương tác chuột, kéo thả, và mọi @onready path).
