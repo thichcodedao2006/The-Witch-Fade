@@ -2,10 +2,11 @@
 
 [ext_resource type="Script" uid="uid://davqlx4c2v0on" path="res://scenes/player/player.gd" id="1_gmlin"]
 [ext_resource type="Shader" uid="uid://d3jxdmqjmfl5q" path="res://assets/shaders/enemy/hit_flash.gdshader" id="2_6cv16"]
-[ext_resource type="Texture2D" uid="uid://cd6kdg7xmw6pf" path="res://assets/characters/new_witch/spritesheets/new_witch_cast_target.png" id="3_bbmj2"]
+[ext_resource type="Texture2D" uid="uid://bi7h01j3372lv" path="res://assets/characters/new_witch/spritesheets/new_witch_cast_ground.png" id="3_8qxvo"]
 [ext_resource type="Script" uid="uid://bytwgpxy1wbb3" path="res://scenes/player/states/idle.gd" id="4_0owmy"]
 [ext_resource type="Script" uid="uid://coy8holsj103m" path="res://scripts/area/hurt_area_3d.gd" id="4_qek5x"]
 [ext_resource type="AnimationLibrary" uid="uid://chda6gep6k8pd" path="res://assets/characters/new_witch/animations/new_witch_animations.tres" id="5_5mf0n"]
+[ext_resource type="AnimationLibrary" uid="uid://q26h4rpbw5c0" path="res://assets/characters/new_witch/animations/new_witch_cutscene_animations.tres" id="5_5q8fn"]
 [ext_resource type="Script" uid="uid://h5klldt70rah" path="res://scripts/area/interactor.gd" id="5_cnsyf"]
 [ext_resource type="Script" uid="uid://kx1fr4p8vy0f" path="res://scenes/player/states/walk.gd" id="5_qek5x"]
 [ext_resource type="Script" uid="uid://nbx8cmf2agbf" path="res://scenes/player/states/dash.gd" id="7_0owmy"]
@@ -42,7 +43,7 @@
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_6cv16")
-shader_parameter/sprite_texture = ExtResource("3_bbmj2")
+shader_parameter/sprite_texture = ExtResource("3_8qxvo")
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_amount = 0.0
 
@@ -75,12 +76,13 @@ pixel_size = 0.0234375
 billboard = 1
 shaded = true
 texture_filter = 0
-texture = ExtResource("3_bbmj2")
+texture = ExtResource("3_8qxvo")
 hframes = 9
 vframes = 8
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=69861185]
 libraries/ = ExtResource("5_5mf0n")
+libraries/cutscene = ExtResource("5_5q8fn")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=612492034]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.004398, 0)

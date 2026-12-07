@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://b6pyuh51ao1lr"]
+
+[ext_resource type="Script" uid="uid://5u6jrp3qagk1" path="res://scripts/cutscene/cutscene.gd" id="1_2t88g"]
+[ext_resource type="Script" uid="uid://lfqgdab5jes2" path="res://scripts/cutscene/steps/fade_step.gd" id="2_w14cm"]
+[ext_resource type="Script" uid="uid://6vo2gy3oogqs" path="res://scripts/cutscene/steps/wait_step.gd" id="3_0js67"]
+[ext_resource type="Script" uid="uid://clve025c41h1i" path="res://scripts/cutscene/steps/dialog_step.gd" id="4_0js67"]
+
+[node name="OpeningCutscene" type="Node3D" unique_id=1992609552]
+script = ExtResource("1_2t88g")
+play_on_ready = true
+world_mode = 1
+
+[node name="Black" type="Node3D" parent="." unique_id=1911452652]
+script = ExtResource("2_w14cm")
+alpha = 1.0
+instant = true
+
+[node name="Hold" type="Node3D" parent="." unique_id=410769714]
+script = ExtResource("3_0js67")
+duration = 0.5
+
+[node name="FadeIn" type="Node3D" parent="." unique_id=765930623]
+script = ExtResource("2_w14cm")
+duration = 2.0
+
+[node name="Breath" type="Node3D" parent="." unique_id=819468430]
+script = ExtResource("3_0js67")
+duration = 0.5
+
+[node name="Dialog" type="Node3D" parent="." unique_id=429306665]
+script = ExtResource("4_0js67")
+timeline = "opening_escape"

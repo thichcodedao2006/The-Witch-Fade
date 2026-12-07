@@ -112,6 +112,11 @@ func _on_signal_event(argument: Variant) -> void:
 					QuestManager.set_objective_flag(quest_id, int(parts[3]))
 				_:
 					push_warning("DialogManager: quest chưa hỗ trợ: %s" % argument)
+		"player_anim":
+			# "player_anim:cutscene/kneel_rise" → Player chạy animation ngay giữa thoại (cutscene)
+			var pl := get_tree().get_first_node_in_group(Constants.Groups.PLAYER)
+			if pl and pl.has_method("play_anim"):
+				pl.play_anim(parts[1])
 		_:
 			push_warning("DialogManager: signal chưa hỗ trợ: %s" % argument)
 
