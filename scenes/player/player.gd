@@ -9,6 +9,24 @@ const LEVEL_UP_VFX := preload("res://scenes/effects/level_up_vfx.tscn")
 @export var blink_interval := 0.08
 @export var diagonal_release_grace := 0.08
 
+@export_group("Ledge Guard")
+## Tự động dò mặt sàn phía trước để chặn rơi xuống nước/vực mà vẫn cho đi sát mép bờ.
+@export var ledge_guard_enabled := true
+## Khoảng cách dò phía trước mũi chân (m). Nhỏ hơn -> đi sát mép bờ hơn.
+@export var ledge_probe_distance := 0.30
+## Độ cao bắt đầu tia raycast phía trên chân (để leo bậc thang / dốc mượt).
+@export var ledge_probe_up := 0.85
+## Độ sâu tối đa vẫn coi là bước/nhảy an toàn xuống bậc dưới (m).
+@export var ledge_max_drop := 2.2
+## Độ dốc mặt sàn tối thiểu (normal.y) để coi là đi được (loại bỏ vách đá dựng đứng).
+@export var ledge_min_floor_normal_y := 0.65
+## Cao độ tối thiểu an toàn (trên mực nước SeaWater y ≈ -0.12).
+@export var ledge_min_safe_y := 0.35
+## Ngưỡng Y nếu rơi xuống nước (do knockback) sẽ tự đưa lại mép bờ an toàn gần nhất.
+@export var water_respawn_y := -0.35
+## Layer va chạm mặt đất/cầu tĩnh.
+@export_flags_3d_physics var ledge_ground_mask := 1
+
 @onready var dash: DashComponent = $Dash
 @onready var hurt_area: HurtArea3D = $Direction/HurtArea3D
 @onready var hit_flash: HitFlash = get_node_or_null("HitFlash")
@@ -32,10 +50,14 @@ var _last_dash_end := -1000.0
 var _skill_blocks: Dictionary = {}
 ## Ai đang chặn lướt (nguồn → true).
 var _dash_blocks: Dictionary = {}
+var _last_safe_pos := Vector3.ZERO
+var _has_safe_pos := false
 
 func _ready() -> void:
 	fsm = FSM.new(self, $States, $States/Idle, true)
 	super._ready()
+	_last_safe_pos = global_position
+	_has_safe_pos = true
 	hurt_area.hit_received.connect(_on_hit_received)
 	health.died.connect(_on_died)
 	if skill_caster:
@@ -253,3 +275,59 @@ func face_input(input: Vector2) -> void:
 			return
 	_diag_left_at = -1.0
 	change_direction(dir)
+
+
+func _update_movement(delta: float) -> void:
+	if ledge_guard_enabled and not is_movement_locked() and not has_scripted_move():
+		_apply_ledge_guard(delta)
+	super._update_movement(delta)
+	if not ledge_guard_enabled:
+		return
+	if is_on_floor() and global_position.y >= ledge_min_safe_y:
+		_last_safe_pos = global_position
+		_has_safe_pos = true
+	elif _has_safe_pos and global_position.y < water_respawn_y:
+		global_position = _last_safe_pos + Vector3(0.0, 0.25, 0.0)
+		velocity = Vector3.ZERO
+
+
+func _apply_ledge_guard(delta: float) -> void:
+	if velocity.x * velocity.x + velocity.z * velocity.z < 0.0001:
+		return
+	var pos := global_position
+	if absf(velocity.x) > 0.001:
+		var probe_x := pos + Vector3(velocity.x * delta + signf(velocity.x) * ledge_probe_distance, 0.0, 0.0)
+		if not _has_safe_ground_at(probe_x):
+			velocity.x = 0.0
+	if absf(velocity.z) > 0.001:
+		var probe_z := pos + Vector3(0.0, 0.0, velocity.z * delta + signf(velocity.z) * ledge_probe_distance)
+		if not _has_safe_ground_at(probe_z):
+			velocity.z = 0.0
+	# Kiểm tra thêm hướng chéo khi cả X và Z đều còn vận tốc để không trượt lọt góc nhọn 90°
+	if absf(velocity.x) > 0.001 and absf(velocity.z) > 0.001:
+		var probe_xz := pos + Vector3(
+			velocity.x * delta + signf(velocity.x) * ledge_probe_distance,
+			0.0,
+			velocity.z * delta + signf(velocity.z) * ledge_probe_distance
+		)
+		if not _has_safe_ground_at(probe_xz):
+			if absf(velocity.x) < absf(velocity.z):
+				velocity.x = 0.0
+			else:
+				velocity.z = 0.0
+
+
+func _has_safe_ground_at(world_pos: Vector3) -> bool:
+	var space := get_world_3d().direct_space_state
+	if space == null:
+		return true
+	var from := world_pos + Vector3(0.0, ledge_probe_up, 0.0)
+	var to := world_pos - Vector3(0.0, ledge_max_drop, 0.0)
+	var query := PhysicsRayQueryParameters3D.create(from, to, ledge_ground_mask, [get_rid()])
+	query.collide_with_areas = false
+	var hit := space.intersect_ray(query)
+	if hit.is_empty():
+		return false
+	var hit_normal: Vector3 = hit["normal"]
+	var hit_pos: Vector3 = hit["position"]
+	return hit_normal.y >= ledge_min_floor_normal_y and hit_pos.y >= ledge_min_safe_y
