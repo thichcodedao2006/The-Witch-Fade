@@ -1,0 +1,58 @@
+class_name SummonCircleStep
+extends CutsceneStep
+
+## Mở / đóng vòng triệu hồi dưới chân Player. OPEN và CLOSE dùng chung circle_id.
+enum Mode { OPEN, CLOSE }
+const META_PREFIX := "_summon_circle_"
+## Chân nằm ở y = 136 trong ô 160 (mọi sheet new_witch).
+const FEET_RATIO := 136.0 / 160.0
+
+@export var mode := Mode.OPEN
+@export var circle_id := "opening"
+@export var radius := 1.6
+@export var color := Color(0.62, 0.42, 1.0)
+@export var duration := 0.8
+@export var wait := true
+
+func run() -> void:
+	var key := META_PREFIX + circle_id
+	if mode == Mode.OPEN:
+		var p := get_tree().get_first_node_in_group(Constants.Groups.PLAYER) as Node3D
+		if p == null:
+			push_warning("%s: không tìm thấy Player" % name)
+			return
+		var c := SummonCircle.new()
+		c.radius = radius
+		c.color = color
+		get_tree().current_scene.add_child(c)
+		c.global_position = _visual_feet(p)
+		CutsceneDirector.set_meta(key, c)
+		if wait: await c.open(duration)
+		else: c.open(duration)
+	else:
+		if not CutsceneDirector.has_meta(key):
+			return
+		var c = CutsceneDirector.get_meta(key)
+		CutsceneDirector.remove_meta(key)
+		if not is_instance_valid(c):
+			return
+		if wait: await c.close(duration)
+		else: c.close(duration)
+
+## Vị trí chân như người chơi THẤY trên màn hình. Sprite3D của Player đặt lệch khỏi gốc node
+## (z = 0.82), nên lấy điểm chân trên sprite rồi chiếu theo tia nhìn camera xuống mặt đất.
+func _visual_feet(p: Node3D) -> Vector3:
+	var spr := p.get_node_or_null("Sprite3D") as Sprite3D
+	var cam := get_viewport().get_camera_3d()
+	if spr == null or cam == null or spr.texture == null:
+		return p.global_position
+	var cell_h := float(spr.texture.get_height()) / spr.vframes
+	# Chân so với tâm sprite (Sprite3D centered), đơn vị pixel, trục y hướng lên.
+	var feet_px := cell_h * 0.5 - cell_h * FEET_RATIO + spr.offset.y
+	var up := cam.global_basis.y.normalized()        # billboard: sprite luôn quay theo camera
+	var feet := spr.global_position + up * feet_px * spr.pixel_size * spr.global_basis.y.length()
+	# Đi dọc tia nhìn của camera tới mặt phẳng ngang qua chân Player.
+	var fwd := -cam.global_basis.z.normalized()
+	if absf(fwd.y) < 0.01:
+		return p.global_position
+	return feet + fwd * ((p.global_position.y - feet.y) / fwd.y)

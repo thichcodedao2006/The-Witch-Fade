@@ -106,6 +106,8 @@ directories/dtl_directory={
 "merchant_moc03a_done": "res://dialog/timelines/merchant_moc03a_done.dtl",
 "merchant_thanks": "res://dialog/timelines/merchant_thanks.dtl",
 "new_witch_intro": "res://dialog/timelines/new_witch_intro.dtl",
+"opening_arrival": "res://dialog/timelines/opening_arrival.dtl",
+"opening_arrival_witch": "res://dialog/timelines/opening_arrival_witch.dtl",
 "opening_escape": "res://dialog/timelines/opening_escape.dtl",
 "opening_scout": "res://dialog/timelines/opening_scout.dtl",
 "save_village": "res://dialog/timelines/save_village.dtl",

@@ -4,29 +4,124 @@
 [ext_resource type="Script" uid="uid://lfqgdab5jes2" path="res://scripts/cutscene/steps/fade_step.gd" id="2_w14cm"]
 [ext_resource type="Script" uid="uid://6vo2gy3oogqs" path="res://scripts/cutscene/steps/wait_step.gd" id="3_0js67"]
 [ext_resource type="Script" uid="uid://clve025c41h1i" path="res://scripts/cutscene/steps/dialog_step.gd" id="4_0js67"]
+[ext_resource type="Script" uid="uid://b2k1lg1yx0e0d" path="res://scripts/cutscene/steps/hud_visibility_step.gd" id="5_hudvis"]
+[ext_resource type="Script" uid="uid://dhyhjpmdhuvyh" path="res://scripts/cutscene/steps/actor_fx_step.gd" id="6_actfx"]
+[ext_resource type="Script" uid="uid://cos77kevm7be4" path="res://scripts/cutscene/steps/camera_fov_step.gd" id="7_camfov"]
+[ext_resource type="Script" uid="uid://cb7dog5r6xuck" path="res://scripts/cutscene/steps/letterbox_step.gd" id="8_lbox"]
+[ext_resource type="Script" uid="uid://0ngp7e1oc0y3" path="res://scripts/cutscene/steps/summon_circle_step.gd" id="9_circle"]
+[ext_resource type="Script" uid="uid://d0mc5236kxff" path="res://scripts/cutscene/steps/player_anim_step.gd" id="10_panim"]
+[ext_resource type="Script" uid="uid://btodji0dpnxod" path="res://scripts/cutscene/steps/camera_focus_step.gd" id="11_camfocus"]
+[ext_resource type="Script" uid="uid://bmaeuxng42gic" path="res://scripts/cutscene/steps/camera_sweep_step.gd" id="12_sweep"]
 
 [node name="OpeningCutscene" type="Node3D" unique_id=1992609552]
 script = ExtResource("1_2t88g")
 play_on_ready = true
-world_mode = 1
 
 [node name="Black" type="Node3D" parent="." unique_id=1911452652]
 script = ExtResource("2_w14cm")
 alpha = 1.0
 instant = true
 
+[node name="HideHud" type="Node3D" parent="." unique_id=1203457001]
+script = ExtResource("5_hudvis")
+duration = 0.0
+
+[node name="HidePlayer" type="Node3D" parent="." unique_id=1203457002]
+script = ExtResource("6_actfx")
+mode = 0
+
+[node name="ZoomIn" type="Node3D" parent="." unique_id=1203457003]
+script = ExtResource("7_camfov")
+target_fov = 15.0
+duration = 0.01
+
+[node name="WaterCut" type="Node3D" parent="." unique_id=1203457018]
+script = ExtResource("11_camfocus")
+
 [node name="Hold" type="Node3D" parent="." unique_id=410769714]
 script = ExtResource("3_0js67")
-duration = 0.5
+duration = 0.8
 
 [node name="FadeIn" type="Node3D" parent="." unique_id=765930623]
 script = ExtResource("2_w14cm")
+
+[node name="BarsIn" type="Node3D" parent="." unique_id=1203457004]
+script = ExtResource("8_lbox")
+
+[node name="WaterHold" type="Node3D" parent="." unique_id=1203457019]
+script = ExtResource("3_0js67")
+duration = 0.8
+
+[node name="Sweep" type="Node3D" parent="." unique_id=1203457020]
+script = ExtResource("12_sweep")
+
+[node name="CircleOpen" type="Node3D" parent="." unique_id=1203457005]
+script = ExtResource("9_circle")
+duration = 1.0
+
+[node name="EntityAppear" type="Node3D" parent="." unique_id=1203457007]
+script = ExtResource("6_actfx")
+actor = 1
+wait = false
+
+[node name="PlayerAppear" type="Node3D" parent="." unique_id=1203457006]
+script = ExtResource("6_actfx")
+flash_strength = 0.4
+white_fade = 0.7
+
+[node name="Collapse" type="Node3D" parent="." unique_id=1203457008]
+script = ExtResource("10_panim")
+anim = "cutscene/collapse"
+face = "down"
+wait_time = -1.0
+
+[node name="Pant" type="Node3D" parent="." unique_id=1203457015]
+script = ExtResource("10_panim")
+anim = "cutscene/kneel_pant"
+wait_time = 1.0
+
+[node name="DialogEntity" type="Node3D" parent="." unique_id=429306665]
+script = ExtResource("4_0js67")
+timeline = "opening_arrival"
+auto_advance = true
+
+[node name="EntityVanish" type="Node3D" parent="." unique_id=1203457009]
+script = ExtResource("6_actfx")
+actor = 1
+mode = 2
+flash_strength = 0.4
+
+[node name="CircleClose" type="Node3D" parent="." unique_id=1203457010]
+script = ExtResource("9_circle")
+mode = 1
+wait = false
+
+[node name="Beat" type="Node3D" parent="." unique_id=1203457016]
+script = ExtResource("3_0js67")
+duration = 0.6
+
+[node name="DialogWitch" type="Node3D" parent="." unique_id=1203457017]
+script = ExtResource("4_0js67")
+timeline = "opening_arrival_witch"
+auto_advance = true
+
+[node name="StandIdle" type="Node3D" parent="." unique_id=1203457011]
+script = ExtResource("10_panim")
+anim = "idle"
+
+[node name="BarsOut" type="Node3D" parent="." unique_id=1203457012]
+script = ExtResource("8_lbox")
+bars_in = false
+duration = 1.2
+wait = false
+
+[node name="ZoomOut" type="Node3D" parent="." unique_id=1203457013]
+script = ExtResource("7_camfov")
+restore = true
 duration = 2.0
 
-[node name="Breath" type="Node3D" parent="." unique_id=819468430]
-script = ExtResource("3_0js67")
+[node name="ShowHud" type="Node3D" parent="." unique_id=1203457014]
+script = ExtResource("5_hudvis")
+hud_visible = true
 duration = 0.5
-
-[node name="Dialog" type="Node3D" parent="." unique_id=429306665]
-script = ExtResource("4_0js67")
-timeline = "opening_escape"
+wait = true

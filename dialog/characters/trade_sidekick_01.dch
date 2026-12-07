@@ -19,7 +19,7 @@
 &"portraits": {
 "default": {
 "export_overrides": {
-"image": "\"res://assets/characters/npc/NPC07_phu_thuong_1/dialog_portraits/phu_thuong_1_neutral.png\""
+"image": "\"res://assets/characters/npc_v1/NPC07_phu_thuong_1/dialog_portraits/phu_thuong_1_neutral.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),

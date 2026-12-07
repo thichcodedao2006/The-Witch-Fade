@@ -19,7 +19,7 @@
 &"portraits": {
 "funny": {
 "export_overrides": {
-"image": "\"res://assets/characters/npc/NPC13_dan_nam_tre/dialog_portraits/dan_nam_tre_funny.png\""
+"image": "\"res://assets/characters/npc_v1/NPC13_dan_nam_tre/dialog_portraits/dan_nam_tre_funny.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
