@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/market/crate_stack_medieval.tres" id="1_g5kjh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oim4g"]
+size = Vector3(2.133604, 2.0041018, 1.2125628)
+
+[node name="Crate_Stack_Medieval" type="StaticBody3D" unique_id=274404986]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=11515156]
+mesh = ExtResource("1_g5kjh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=581253220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0098798275, 1.058152, -0.026259422)
+shape = SubResource("BoxShape3D_oim4g")

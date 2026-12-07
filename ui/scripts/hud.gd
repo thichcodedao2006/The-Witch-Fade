@@ -24,10 +24,16 @@ const REACTION := preload("res://ui/scenes/hud/reaction_text.tscn")
 @onready var book: TWFWitchBook = get_node_or_null("WitchBook")
 @onready var pact_gold: TWFPactGold = $Root/PactGold
 @onready var fishing_ui: TWFFishingUI = get_node_or_null("Root/FishingMinigame")
+@onready var fish_discovery: TWFFishDiscoveryCard = get_node_or_null("Root/FishDiscoveryCard")
 @onready var consumable_slot: TWFConsumableSlot = get_node_or_null("Root/ConsumableSlot")
+@onready var book_button: TWFHudBookButton = get_node_or_null("Root/BookButton")
 ## Khi chạy game: khung Root phủ kín cửa sổ và thu phóng đồng đều sao cho vùng thiết kế
 ## luôn tối thiểu 1920×1080 → tỉ lệ giữa các thành phần giữ nguyên.
 @export var fit_viewport := true
+
+var _fishing_hud_hidden := false
+var _hud_fade_tween: Tween
+var _saved_hud_alphas: Dictionary = {}
 
 
 func _ready() -> void:
@@ -65,6 +71,42 @@ func set_gold(amount: int) -> void: player.set_gold(amount)
 # ---- Thông báo ----
 func toast(icon: Texture2D, text: String, sub_text := "", kind := "normal", lifetime := 3.5) -> void:
 	toasts.push(icon, text, sub_text, kind, lifetime)
+
+
+## Ẩn/hiện các thành phần HUD không cần thiết khi đang câu cá
+## (giữ LowHPVignette, BossBar và ToastStack để báo cá đã câu ngay trong phiên).
+func set_fishing_hud_hidden(hidden: bool, fade_time := 0.25) -> void:
+	if _fishing_hud_hidden == hidden:
+		return
+	_fishing_hud_hidden = hidden
+	if _hud_fade_tween:
+		_hud_fade_tween.kill()
+		_hud_fade_tween = null
+
+	var targets: Array[Control] = []
+	for c in [tracker, player, minimap, skills, consumable_slot, book_button, prompt, whisper_box]:
+		if c != null:
+			targets.append(c)
+
+	if targets.is_empty():
+		if not hidden:
+			_saved_hud_alphas.clear()
+		return
+
+	if hidden:
+		_saved_hud_alphas.clear()
+		for c in targets:
+			_saved_hud_alphas[c] = c.modulate.a
+
+	_hud_fade_tween = create_tween().set_parallel(true)
+	for c in targets:
+		var target_a: float = 0.0 if hidden else float(_saved_hud_alphas.get(c, 1.0))
+		_hud_fade_tween.tween_property(c, "modulate:a", target_a, fade_time)
+
+	if not hidden:
+		_saved_hud_alphas.clear()
+
+
 func show_area(sub_text: String, area_name: String, hold := -1.0) -> void:
 	area_banner.show_banner(area_name, sub_text, "", hold)
 	minimap.set_area_name(area_name)
@@ -74,7 +116,7 @@ func show_quest_banner(kind: String, title: String, sub_text := "", hold := -1.0
 func whisper(text: String, seconds := 3.0) -> void:
 	whisper_label.text = "“%s”" % text
 	whisper_box.visible = true
-	whisper_box.modulate.a = 1.0
+	whisper_box.modulate.a = 0.0 if _fishing_hud_hidden else 1.0
 	if seconds <= 0.0: return
 	var tw := create_tween()
 	tw.tween_interval(seconds)

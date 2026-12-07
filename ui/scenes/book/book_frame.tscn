@@ -1,310 +1,520 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cjqeiwq3pjafk"]
 
-[ext_resource type="Script" path="res://ui/scripts/book_frame.gd" id="1_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Vignette.png" id="2_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Base.png" id="3_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Ribbon.png" id="4_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Keycap.png" id="5_x"]
+[ext_resource type="Script" uid="uid://ctt8ayebs1pfs" path="res://ui/scripts/book_frame.gd" id="1_x"]
+[ext_resource type="Texture2D" uid="uid://sbaro470ikmq" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Vignette.png" id="2_x"]
+[ext_resource type="Texture2D" uid="uid://rdcu2l8b6luo" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Base.png" id="3_x"]
+[ext_resource type="Texture2D" uid="uid://bpc3t8u5bvvmr" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Ribbon.png" id="4_x"]
+[ext_resource type="Texture2D" uid="uid://b4a1orqfww7n4" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Keycap.png" id="5_x"]
+[ext_resource type="Texture2D" uid="uid://ca3xnwdtem7xm" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Title_Panel.png" id="6_x"]
+[ext_resource type="Texture2D" uid="uid://b32s1dmjeuj8u" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Bookmark_Amber.png" id="7_x"]
+[ext_resource type="Texture2D" uid="uid://xvnn2oogglf0" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Bookmark_Blue.png" id="8_x"]
+[ext_resource type="Texture2D" uid="uid://btvj2whk6hti7" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Bookmark_Green.png" id="9_x"]
+[ext_resource type="Texture2D" uid="uid://b0fvh28i8wgqw" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Bookmark_Purple.png" id="10_x"]
+[ext_resource type="Texture2D" uid="uid://cih16jpb3fot5" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Bookmark_Red.png" id="11_x"]
+[ext_resource type="Texture2D" uid="uid://dj84frgcvr2mc" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Icon_Bag.png" id="12_x"]
+[ext_resource type="Texture2D" uid="uid://cd4cktxuu8vxv" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Icon_Skill.png" id="13_x"]
+[ext_resource type="Texture2D" uid="uid://c2ak2br6rnsdc" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Icon_Quest.png" id="14_x"]
+[ext_resource type="Texture2D" uid="uid://cktjmb1w37c1w" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Icon_Map.png" id="15_x"]
+[ext_resource type="Texture2D" uid="uid://pfqwga15maxn" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Icon_Docs.png" id="16_x"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tab"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
+content_margin_left = 12.0
+content_margin_top = 2.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
 texture = ExtResource("5_x")
 texture_margin_left = 10.0
 texture_margin_top = 10.0
 texture_margin_right = 10.0
 texture_margin_bottom = 10.0
-content_margin_left = 12.0
-content_margin_right = 12.0
-content_margin_top = 2.0
-content_margin_bottom = 4.0
 
-[node name="BookFrame" type="Control"]
+[node name="BookFrame" type="Control" unique_id=636212909]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 1920.0
-offset_bottom = 1080.0
-mouse_filter = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_x")
 
-[node name="Dim" type="ColorRect" parent="."]
+[node name="Dim" type="ColorRect" parent="." unique_id=1262607145]
 layout_mode = 0
 offset_left = -1000.0
 offset_top = -1000.0
 offset_right = 2920.0
 offset_bottom = 2080.0
 mouse_filter = 2
-color = Color(0.0275, 0.0196, 0.0392, 0.7200)
+color = Color(0.0275, 0.0196, 0.0392, 0.72)
 
-[node name="Vignette" type="TextureRect" parent="."]
+[node name="Vignette" type="TextureRect" parent="." unique_id=1857590524]
+modulate = Color(1, 1, 1, 0.8)
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 1920.0
 offset_bottom = 1080.0
-expand_mode = 1
-stretch_mode = 0
 mouse_filter = 2
 texture = ExtResource("2_x")
-modulate = Color(1.0000, 1.0000, 1.0000, 0.8000)
+expand_mode = 1
 
-[node name="Base" type="TextureRect" parent="."]
+[node name="Tabs" type="VBoxContainer" parent="." unique_id=1830316761]
 layout_mode = 0
-offset_left = 140.0
-offset_top = 110.0
-offset_right = 1780.0
-offset_bottom = 1010.0
+offset_left = 1632.0
+offset_top = 192.0
+offset_right = 1814.0
+offset_bottom = 860.0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Tab1" type="Button" parent="Tabs" unique_id=745087667]
+custom_minimum_size = Vector2(174, 108)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_tab")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_tab")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_tab")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_tab")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_tab")
+toggle_mode = true
+metadata/tab_name = "Túi đồ"
+
+[node name="Visual" type="Control" parent="Tabs/Tab1" unique_id=1731320951]
+anchors_preset = 0
+offset_right = 168.0
+offset_bottom = 108.0
+mouse_filter = 2
+
+[node name="Ribbon" type="TextureRect" parent="Tabs/Tab1/Visual" unique_id=1882540745]
+layout_mode = 0
+offset_right = 168.0
+offset_bottom = 108.0
+mouse_filter = 2
+texture = ExtResource("7_x")
+
+[node name="Content" type="VBoxContainer" parent="Tabs/Tab1/Visual" unique_id=1742655463]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 16.0
+offset_right = 130.0
+offset_bottom = 92.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Tabs/Tab1/Visual/Content" unique_id=179308894]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("12_x")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Tabs/Tab1/Visual/Content" unique_id=833081842]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.9, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.07, 0.05, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Túi đồ"
+horizontal_alignment = 1
+
+[node name="Tab2" type="Button" parent="Tabs" unique_id=1322957664]
+custom_minimum_size = Vector2(174, 108)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_tab")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_tab")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_tab")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_tab")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_tab")
+toggle_mode = true
+metadata/tab_name = "Kỹ năng"
+
+[node name="Visual" type="Control" parent="Tabs/Tab2" unique_id=413764355]
+anchors_preset = 0
+offset_right = 168.0
+offset_bottom = 108.0
+mouse_filter = 2
+
+[node name="Ribbon" type="TextureRect" parent="Tabs/Tab2/Visual" unique_id=927570406]
+layout_mode = 0
+offset_right = 168.0
+offset_bottom = 108.0
+mouse_filter = 2
+texture = ExtResource("8_x")
+
+[node name="Content" type="VBoxContainer" parent="Tabs/Tab2/Visual" unique_id=1743389935]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 16.0
+offset_right = 130.0
+offset_bottom = 92.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Tabs/Tab2/Visual/Content" unique_id=748082528]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("13_x")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Tabs/Tab2/Visual/Content" unique_id=1627186697]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.9, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.07, 0.05, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Kỹ năng"
+horizontal_alignment = 1
+
+[node name="Tab3" type="Button" parent="Tabs" unique_id=1320017870]
+custom_minimum_size = Vector2(174, 108)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_tab")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_tab")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_tab")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_tab")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_tab")
+toggle_mode = true
+metadata/tab_name = "Nhiệm vụ"
+
+[node name="Visual" type="Control" parent="Tabs/Tab3" unique_id=1984928422]
+anchors_preset = 0
+offset_right = 168.0
+offset_bottom = 108.0
+mouse_filter = 2
+
+[node name="Ribbon" type="TextureRect" parent="Tabs/Tab3/Visual" unique_id=895476394]
+layout_mode = 0
+offset_right = 168.0
+offset_bottom = 108.0
+mouse_filter = 2
+texture = ExtResource("9_x")
+
+[node name="Content" type="VBoxContainer" parent="Tabs/Tab3/Visual" unique_id=167223244]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 16.0
+offset_right = 130.0
+offset_bottom = 92.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Tabs/Tab3/Visual/Content" unique_id=1839670842]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("14_x")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Tabs/Tab3/Visual/Content" unique_id=1278076704]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.9, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.07, 0.05, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Nhiệm vụ"
+horizontal_alignment = 1
+
+[node name="Tab4" type="Button" parent="Tabs" unique_id=1904202721]
+custom_minimum_size = Vector2(174, 108)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_tab")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_tab")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_tab")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_tab")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_tab")
+toggle_mode = true
+metadata/tab_name = "Bản đồ"
+
+[node name="Visual" type="Control" parent="Tabs/Tab4" unique_id=739212227]
+anchors_preset = 0
+offset_right = 168.0
+offset_bottom = 108.0
+mouse_filter = 2
+
+[node name="Ribbon" type="TextureRect" parent="Tabs/Tab4/Visual" unique_id=1277680773]
+layout_mode = 0
+offset_right = 168.0
+offset_bottom = 108.0
+mouse_filter = 2
+texture = ExtResource("10_x")
+
+[node name="Content" type="VBoxContainer" parent="Tabs/Tab4/Visual" unique_id=319344593]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 16.0
+offset_right = 130.0
+offset_bottom = 92.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Tabs/Tab4/Visual/Content" unique_id=130688727]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("15_x")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Tabs/Tab4/Visual/Content" unique_id=2089335643]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.9, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.07, 0.05, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Bản đồ"
+horizontal_alignment = 1
+
+[node name="Tab5" type="Button" parent="Tabs" unique_id=183608356]
+custom_minimum_size = Vector2(174, 108)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_tab")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_tab")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_tab")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_tab")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_tab")
+toggle_mode = true
+metadata/tab_name = "Tài liệu"
+
+[node name="Visual" type="Control" parent="Tabs/Tab5" unique_id=582188732]
+anchors_preset = 0
+offset_right = 168.0
+offset_bottom = 108.0
+mouse_filter = 2
+
+[node name="Ribbon" type="TextureRect" parent="Tabs/Tab5/Visual" unique_id=1179691293]
+layout_mode = 0
+offset_right = 168.0
+offset_bottom = 108.0
+mouse_filter = 2
+texture = ExtResource("11_x")
+
+[node name="Content" type="VBoxContainer" parent="Tabs/Tab5/Visual" unique_id=187609564]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 16.0
+offset_right = 130.0
+offset_bottom = 92.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Tabs/Tab5/Visual/Content" unique_id=1703703466]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("16_x")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Tabs/Tab5/Visual/Content" unique_id=1665288166]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.9, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.07, 0.05, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Tài liệu"
+horizontal_alignment = 1
+
+[node name="Base" type="TextureRect" parent="." unique_id=1877384646]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 112.0
+offset_right = 1648.0
+offset_bottom = 972.0
 mouse_filter = 2
 texture = ExtResource("3_x")
 
-[node name="Ribbon" type="TextureRect" parent="."]
+[node name="Ribbon" type="TextureRect" parent="." unique_id=213150209]
+visible = false
 layout_mode = 0
-offset_left = 1650.0
-offset_top = 160.0
-offset_right = 1682.0
-offset_bottom = 1040.0
+offset_left = 1522.0
+offset_top = 156.0
+offset_right = 1554.0
+offset_bottom = 996.0
 mouse_filter = 2
 texture = ExtResource("4_x")
-visible = false
 
-[node name="Title" type="Label" parent="."]
+[node name="TitlePanel" type="TextureRect" parent="." unique_id=1027324923]
 layout_mode = 0
-offset_left = 190.0
-offset_top = 48.0
-offset_right = 550.0
-offset_bottom = 112.0
+offset_left = 658.0
+offset_top = 20.0
+offset_right = 1138.0
+offset_bottom = 96.0
 mouse_filter = 2
+texture = ExtResource("6_x")
+
+[node name="Title" type="Label" parent="TitlePanel" unique_id=605727708]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_type_variation = &"BookTitle"
 text = "Sổ phù thủy"
-vertical_alignment = 1
-
-[node name="KeyQ" type="TextureRect" parent="."]
-layout_mode = 0
-offset_left = 491.0
-offset_top = 73.0
-offset_right = 529.0
-offset_bottom = 111.0
-mouse_filter = 2
-texture = ExtResource("5_x")
-
-[node name="Label" type="Label" parent="KeyQ"]
-layout_mode = 0
-offset_left = 2.0
-offset_top = 0.0
-offset_right = 36.0
-offset_bottom = 32.0
-mouse_filter = 2
-theme_type_variation = &"KeycapLabel"
-text = "Q"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Tabs" type="HBoxContainer" parent="."]
+[node name="Footer" type="HBoxContainer" parent="." unique_id=2096857752]
 layout_mode = 0
-offset_left = 560.0
-offset_top = 64.0
-offset_right = 1342.0
-offset_bottom = 122.0
+offset_left = 148.0
+offset_top = 998.0
+offset_right = 1648.0
+offset_bottom = 1044.0
 mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Tab1" type="Button" parent="Tabs"]
-layout_mode = 2
-custom_minimum_size = Vector2(150.0, 58.0)
-focus_mode = 0
-theme_type_variation = &"BookTab"
-toggle_mode = true
-text = "Túi đồ"
-
-[node name="Tab2" type="Button" parent="Tabs"]
-layout_mode = 2
-custom_minimum_size = Vector2(150.0, 58.0)
-focus_mode = 0
-theme_type_variation = &"BookTab"
-toggle_mode = true
-text = "Kỹ năng"
-
-[node name="Tab3" type="Button" parent="Tabs"]
-layout_mode = 2
-custom_minimum_size = Vector2(150.0, 58.0)
-focus_mode = 0
-theme_type_variation = &"BookTab"
-toggle_mode = true
-text = "Nhiệm vụ"
-
-[node name="Tab4" type="Button" parent="Tabs"]
-layout_mode = 2
-custom_minimum_size = Vector2(150.0, 58.0)
-focus_mode = 0
-theme_type_variation = &"BookTab"
-toggle_mode = true
-text = "Bản đồ"
-
-[node name="Tab5" type="Button" parent="Tabs"]
-layout_mode = 2
-custom_minimum_size = Vector2(150.0, 58.0)
-focus_mode = 0
-theme_type_variation = &"BookTab"
-toggle_mode = true
-text = "Tài liệu"
-
-[node name="KeyE" type="TextureRect" parent="."]
-layout_mode = 0
-offset_left = 1373.0
-offset_top = 73.0
-offset_right = 1411.0
-offset_bottom = 111.0
-mouse_filter = 2
-texture = ExtResource("5_x")
-
-[node name="Label" type="Label" parent="KeyE"]
-layout_mode = 0
-offset_left = 2.0
-offset_top = 0.0
-offset_right = 36.0
-offset_bottom = 32.0
-mouse_filter = 2
-theme_type_variation = &"KeycapLabel"
-text = "E"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Footer" type="HBoxContainer" parent="."]
-layout_mode = 0
-offset_left = 0.0
-offset_top = 1018.0
-offset_right = 1920.0
-offset_bottom = 1062.0
-mouse_filter = 2
-alignment = 1
 theme_override_constants/separation = 36
+alignment = 1
 
-[node name="Hint1" type="HBoxContainer" parent="Footer"]
+[node name="Hint1" type="HBoxContainer" parent="Footer" unique_id=192215777]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
 
-[node name="Key" type="PanelContainer" parent="Footer/Hint1"]
+[node name="Key" type="PanelContainer" parent="Footer/Hint1" unique_id=1995956715]
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_6")
 
-[node name="Label" type="Label" parent="Footer/Hint1/Key"]
+[node name="Label" type="Label" parent="Footer/Hint1/Key" unique_id=690761723]
 layout_mode = 2
 theme_type_variation = &"KeycapLabel"
 text = "Esc"
 horizontal_alignment = 1
 
-[node name="Text" type="Label" parent="Footer/Hint1"]
+[node name="Text" type="Label" parent="Footer/Hint1" unique_id=1005184651]
 layout_mode = 2
 theme_type_variation = &"HintLabel"
 text = "Đóng"
 
-[node name="Hint2" type="HBoxContainer" parent="Footer"]
+[node name="Hint2" type="HBoxContainer" parent="Footer" unique_id=229283666]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
 
-[node name="Key" type="PanelContainer" parent="Footer/Hint2"]
+[node name="Key" type="PanelContainer" parent="Footer/Hint2" unique_id=664108892]
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_6")
 
-[node name="Label" type="Label" parent="Footer/Hint2/Key"]
+[node name="Label" type="Label" parent="Footer/Hint2/Key" unique_id=826824758]
+layout_mode = 2
+theme_type_variation = &"KeycapLabel"
+text = "Q / E"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="Footer/Hint2" unique_id=736936136]
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "Lật trang"
+
+[node name="Hint3" type="HBoxContainer" parent="Footer" unique_id=1230703420]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Key" type="PanelContainer" parent="Footer/Hint3" unique_id=1661523463]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_6")
+
+[node name="Label" type="Label" parent="Footer/Hint3/Key" unique_id=948850161]
 layout_mode = 2
 theme_type_variation = &"KeycapLabel"
 text = "Esc"
 horizontal_alignment = 1
 
-[node name="Text" type="Label" parent="Footer/Hint2"]
+[node name="Text" type="Label" parent="Footer/Hint3" unique_id=1303532929]
 layout_mode = 2
 theme_type_variation = &"HintLabel"
 text = "Đóng"
 
-[node name="Hint3" type="HBoxContainer" parent="Footer"]
+[node name="Hint4" type="HBoxContainer" parent="Footer" unique_id=1903353841]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
 
-[node name="Key" type="PanelContainer" parent="Footer/Hint3"]
+[node name="Key" type="PanelContainer" parent="Footer/Hint4" unique_id=2136989930]
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_6")
 
-[node name="Label" type="Label" parent="Footer/Hint3/Key"]
+[node name="Label" type="Label" parent="Footer/Hint4/Key" unique_id=1087446001]
 layout_mode = 2
 theme_type_variation = &"KeycapLabel"
 text = "Esc"
 horizontal_alignment = 1
 
-[node name="Text" type="Label" parent="Footer/Hint3"]
+[node name="Text" type="Label" parent="Footer/Hint4" unique_id=711715004]
 layout_mode = 2
 theme_type_variation = &"HintLabel"
 text = "Đóng"
 
-[node name="Hint4" type="HBoxContainer" parent="Footer"]
+[node name="Hint5" type="HBoxContainer" parent="Footer" unique_id=1505931898]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
 
-[node name="Key" type="PanelContainer" parent="Footer/Hint4"]
+[node name="Key" type="PanelContainer" parent="Footer/Hint5" unique_id=23319711]
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_6")
 
-[node name="Label" type="Label" parent="Footer/Hint4/Key"]
+[node name="Label" type="Label" parent="Footer/Hint5/Key" unique_id=1859574531]
 layout_mode = 2
 theme_type_variation = &"KeycapLabel"
 text = "Esc"
 horizontal_alignment = 1
 
-[node name="Text" type="Label" parent="Footer/Hint4"]
+[node name="Text" type="Label" parent="Footer/Hint5" unique_id=107672573]
 layout_mode = 2
 theme_type_variation = &"HintLabel"
 text = "Đóng"
 
-[node name="Hint5" type="HBoxContainer" parent="Footer"]
+[node name="Hint6" type="HBoxContainer" parent="Footer" unique_id=55963884]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
 
-[node name="Key" type="PanelContainer" parent="Footer/Hint5"]
+[node name="Key" type="PanelContainer" parent="Footer/Hint6" unique_id=353169653]
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_6")
 
-[node name="Label" type="Label" parent="Footer/Hint5/Key"]
+[node name="Label" type="Label" parent="Footer/Hint6/Key" unique_id=1822000738]
 layout_mode = 2
 theme_type_variation = &"KeycapLabel"
 text = "Esc"
 horizontal_alignment = 1
 
-[node name="Text" type="Label" parent="Footer/Hint5"]
-layout_mode = 2
-theme_type_variation = &"HintLabel"
-text = "Đóng"
-
-[node name="Hint6" type="HBoxContainer" parent="Footer"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 10
-
-[node name="Key" type="PanelContainer" parent="Footer/Hint6"]
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_6")
-
-[node name="Label" type="Label" parent="Footer/Hint6/Key"]
-layout_mode = 2
-theme_type_variation = &"KeycapLabel"
-text = "Esc"
-horizontal_alignment = 1
-
-[node name="Text" type="Label" parent="Footer/Hint6"]
+[node name="Text" type="Label" parent="Footer/Hint6" unique_id=316555700]
 layout_mode = 2
 theme_type_variation = &"HintLabel"
 text = "Đóng"

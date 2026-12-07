@@ -14,6 +14,8 @@ class_name TWFEquipmentScreen
 signal equip_requested(item_id: String)
 signal unequip_requested(slot_key: String)
 signal lock_toggled(item_id: String)
+signal use_requested(item_id: String)
+signal item_interacted(item_id: String)
 signal tab_changed(tab_name: String)
 signal closed
 
@@ -41,8 +43,8 @@ var _equip_slots := {}     # slot_key -> TWFItemSlot
 var _stat_rows := {}       # stat_key -> TWFStatRow
 
 func _ready() -> void:
-	TWFUI.fit_control(self, TWFUI.screen_size(self))
-	get_viewport().size_changed.connect(func(): TWFUI.fit_control(self, TWFUI.screen_size(self)))
+	TWFUI.fit_control_centered(self, TWFUI.screen_size(self))
+	get_viewport().size_changed.connect(func(): TWFUI.fit_control_centered(self, TWFUI.screen_size(self)))
 	book.tab_pressed.connect(func(t: String): tab_changed.emit(t))
 	for k in SLOT_KEYS:
 		var s: TWFItemSlot = get_node("Left/Slots/" + k)
@@ -52,7 +54,8 @@ func _ready() -> void:
 	for k in STAT_KEYS:
 		_stat_rows[k] = get_node("Left/Stats/" + k)
 	for b in filters.get_children():
-		b.pressed.connect(_on_filter.bind(String(b.get_meta("slot"))))
+		var fkey := String(b.get_meta("filter", b.get_meta("slot", "")))
+		b.pressed.connect(_on_filter.bind(fkey))
 	sort_button.item_selected.connect(func(_i): _rebuild_grid())
 	$Left/Resist/More.pressed.connect(func(): popover.visible = not popover.visible)
 	popover.visible = false
@@ -83,19 +86,45 @@ func set_data(d: Dictionary) -> void:
 		_equip_slots[k].setup(eq.get(k, {}))
 	_rebuild_grid()
 
-func _on_filter(slot_key: String) -> void:
-	_slot_filter = slot_key
+func _on_filter(filter_key: String) -> void:
+	_slot_filter = filter_key
 	for b in filters.get_children():
-		b.set_pressed_no_signal(String(b.get_meta("slot")) == slot_key)
+		var fkey := String(b.get_meta("filter", b.get_meta("slot", "")))
+		b.set_pressed_no_signal(fkey == filter_key)
 	_rebuild_grid()
 
+func _match_filter(it: Dictionary) -> bool:
+	if _slot_filter == "":
+		return true
+	var cat: String = it.get("category", "equipment" if it.get("is_equipment", true) else "material")
+	if _slot_filter == "quest":
+		return cat == "quest" or cat == "key"
+	return cat == _slot_filter
+
 func _sorted_items() -> Array:
-	var items: Array = (_data.get("items", []) as Array).filter(func(it): return _slot_filter == "" or it.get("slot", "") == _slot_filter)
-	var order := {"legendary": 0, "epic": 1, "rare": 2, "common": 3}
+	var items: Array = (_data.get("items", []) as Array).filter(_match_filter)
+	var cat_order := {"equipment": 0, "consumable": 1, "quest": 2, "key": 2, "material": 3}
+	var rarity_order := {"legendary": 0, "epic": 1, "rare": 2, "common": 3}
 	match sort_button.selected:
-		0: items.sort_custom(func(a, b): return order.get(a.rarity, 9) < order.get(b.rarity, 9))
-		1: items.sort_custom(func(a, b): return a.get("level", 0) > b.get("level", 0))
-		2: items.sort_custom(func(a, b): return a.get("new", false) and not b.get("new", false))
+		0: # Loại: Trang bị -> Tiêu hao -> Nhiệm vụ -> Nguyên liệu
+			items.sort_custom(func(a, b):
+				var ca: int = cat_order.get(a.get("category", "material"), 9)
+				var cb: int = cat_order.get(b.get("category", "material"), 9)
+				if ca != cb:
+					return ca < cb
+				var ra: int = rarity_order.get(a.get("rarity", "common"), 9)
+				var rb: int = rarity_order.get(b.get("rarity", "common"), 9)
+				return ra < rb if ra != rb else String(a.get("name", "")) < String(b.get("name", "")))
+		1: # Độ hiếm
+			items.sort_custom(func(a, b):
+				var ra: int = rarity_order.get(a.get("rarity", "common"), 9)
+				var rb: int = rarity_order.get(b.get("rarity", "common"), 9)
+				return ra < rb if ra != rb else String(a.get("name", "")) < String(b.get("name", "")))
+		2: # Số lượng giảm dần
+			items.sort_custom(func(a, b):
+				var qa: int = int(a.get("count", 1))
+				var qb: int = int(b.get("count", 1))
+				return qa > qb if qa != qb else String(a.get("name", "")) < String(b.get("name", "")))
 	return items
 
 func _rebuild_grid() -> void:
@@ -117,41 +146,49 @@ func _rebuild_grid() -> void:
 func _on_item_clicked(s: TWFItemSlot, button: MouseButton) -> void:
 	if s.item.is_empty():
 		return
-	if button == MOUSE_BUTTON_RIGHT:
-		lock_toggled.emit(String(s.item.id))
-	elif s.item.get("equipped", false):
-		unequip_requested.emit(String(s.item.slot))
-	else:
-		equip_requested.emit(String(s.item.id))
+	var id := String(s.item.id)
+	item_interacted.emit(id)
+	if s.item.get("is_equipment", true):
+		if button == MOUSE_BUTTON_RIGHT:
+			lock_toggled.emit(id)
+		elif s.item.get("equipped", false):
+			unequip_requested.emit(String(s.item.slot))
+		else:
+			equip_requested.emit(id)
+	elif button == MOUSE_BUTTON_LEFT and s.item.get("category", "") == "consumable":
+		use_requested.emit(id)
 
 func _on_equipped_clicked(s: TWFItemSlot, button: MouseButton) -> void:
 	if not s.item.is_empty() and button == MOUSE_BUTTON_LEFT:
 		unequip_requested.emit(String(s.item.slot))
 
-## Rê chuột: hiện tooltip và xem trước thay đổi chỉ số so với món đang mặc cùng ô.
+## Rê chuột: hiện tooltip và xem trước thay đổi chỉ số (nếu là trang bị).
 func _on_hover(s: TWFItemSlot, on: bool) -> void:
 	for k in STAT_KEYS: _stat_rows[k].clear_preview()
 	if not on or s.item.is_empty():
 		tooltip.visible = false
 		return
 	var item := s.item
-	var cur: Dictionary = (_data.get("equipped", {}) as Dictionary).get(item.slot, {})
+	var cur: Dictionary = {}
 	var cmp: Array = []
-	if not item.get("equipped", false):
-		var stats: Dictionary = _data.get("stats", {})
-		var keys := {}
-		for k in (item.get("mods", {}) as Dictionary): keys[k] = true
-		for k in (cur.get("mods", {}) as Dictionary): keys[k] = true
-		for k in keys:
-			var dv: float = float(item.get("mods", {}).get(k, 0.0)) - float(cur.get("mods", {}).get(k, 0.0))
-			if is_zero_approx(dv) or not _stat_rows.has(k):
-				continue
-			var ref: float = maxf(1.0, float(stats.get(k, {}).get("raw", 0.0)) / maxf(0.01, float(stats.get(k, {}).get("frac", 1.0))))
-			var row: TWFStatRow = _stat_rows[k]
-			var txt := ("+%s" if dv > 0 else "−%s") % _num(absf(dv))
-			row.set_preview(txt, dv / ref)
-			cmp.append(["%s %s" % [row.stat_name, txt], dv > 0])
-	tooltip.show_item(item, _data.get("level", 1), cur.get("name", ""), cmp, s.global_position * (Vector2.ONE / scale) - global_position / scale + Vector2(s.size.x * s.scale.x + 26, -12))
+	if item.get("is_equipment", true):
+		cur = (_data.get("equipped", {}) as Dictionary).get(item.get("slot", ""), {})
+		if not item.get("equipped", false):
+			var stats: Dictionary = _data.get("stats", {})
+			var keys := {}
+			for k in (item.get("mods", {}) as Dictionary): keys[k] = true
+			for k in (cur.get("mods", {}) as Dictionary): keys[k] = true
+			for k in keys:
+				var dv: float = float(item.get("mods", {}).get(k, 0.0)) - float(cur.get("mods", {}).get(k, 0.0))
+				if is_zero_approx(dv) or not _stat_rows.has(k):
+					continue
+				var ref: float = maxf(1.0, float(stats.get(k, {}).get("raw", 0.0)) / maxf(0.01, float(stats.get(k, {}).get("frac", 1.0))))
+				var row: TWFStatRow = _stat_rows[k]
+				var txt := ("+%s" if dv > 0 else "−%s") % _num(absf(dv))
+				row.set_preview(txt, dv / ref)
+				cmp.append(["%s %s" % [row.stat_name, txt], dv > 0])
+	var slot_w := book.control_width_in_page(s, self)
+	tooltip.show_item(item, _data.get("level", 1), cur.get("name", ""), cmp, book.control_to_page_local(s, self) + Vector2(slot_w + 22.0, -12.0))
 
 func _num(v: float) -> String:
 	return str(roundi(v)) if is_equal_approx(v, roundf(v)) else "%.1f" % v

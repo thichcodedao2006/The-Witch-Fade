@@ -38,6 +38,7 @@
 [ext_resource type="PackedScene" uid="uid://cc2mtjhwoew2p" path="res://scenes/skills/player/moc/skills/root_bind_skill.tscn" id="29_bbmj2"]
 [ext_resource type="PackedScene" uid="uid://6fm653emr583" path="res://scenes/skills/player/moc/skills/spike_trap_skill.tscn" id="30_bbmj2"]
 [ext_resource type="PackedScene" path="res://scenes/skills/player/moc/skills/forest_burst_skill.tscn" id="33_8qxvo"]
+[ext_resource type="Script" uid="uid://ood1otiv0faj" path="res://scripts/inventory/equipment_component.gd" id="28_equip"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tffgl"]
 resource_local_to_scene = true
@@ -197,6 +198,11 @@ script = ExtResource("19_lgqa7")
 
 [node name="ItemInventory" type="Node" parent="." unique_id=788117328]
 script = ExtResource("24_6cv16")
+
+[node name="EquipmentComponent" type="Node" parent="." node_paths=PackedStringArray("stats", "inventory")]
+script = ExtResource("28_equip")
+stats = NodePath("../StatsComponent")
+inventory = NodePath("../ItemInventory")
 
 [node name="HitFlash" type="Node" parent="." unique_id=1373544323 node_paths=PackedStringArray("sprite")]
 script = ExtResource("25_007i1")
