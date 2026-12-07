@@ -18,15 +18,18 @@ const STAT_OF := {
 var _player: PlayerCharacter
 var _equipment: EquipmentComponent
 var _inventory: ItemInventory
+var _was_shown_in_book := false
 
 func _ready() -> void:
 	if screen == null:
 		screen = get_parent() as TWFEquipmentScreen
 	assert(screen != null, "EquipmentBinder: phải là con của Equipment hoặc gán 'screen'")
-	screen.visibility_changed.connect(_refresh_if_open)
+	screen.visibility_changed.connect(_on_visibility_changed)
 	screen.equip_requested.connect(_on_equip)
 	screen.unequip_requested.connect(_on_unequip)
 	screen.lock_toggled.connect(_on_lock)
+	screen.use_requested.connect(_on_use_item)
+	screen.item_interacted.connect(_on_item_interacted)
 
 func _find_player() -> bool:
 	if _player and is_instance_valid(_player):
@@ -36,16 +39,40 @@ func _find_player() -> bool:
 		push_warning("EquipmentBinder: không tìm thấy Player")
 		return false
 	_inventory = _player.get_node_or_null("ItemInventory") as ItemInventory
+	if _inventory and not _inventory.item_changed.is_connected(_on_inventory_changed):
+		_inventory.item_changed.connect(_on_inventory_changed)
 	_equipment = _player.get_node_or_null("EquipmentComponent") as EquipmentComponent
 	if _equipment == null:
 		push_warning("EquipmentBinder: Player chưa có node EquipmentComponent – 6 ô trang bị sẽ trống")
-	else:
-		_equipment.equipment_changed.connect(_refresh_if_open.unbind(2))
+	elif not _equipment.equipment_changed.is_connected(_on_equipment_changed):
+		_equipment.equipment_changed.connect(_on_equipment_changed)
 	return true
+
+func _on_inventory_changed(_data: ItemData, _total: int, _delta: int) -> void:
+	_refresh_if_open()
+
+func _on_equipment_changed(_slot: EquipmentData.Slot, _item: EquipmentData) -> void:
+	_refresh_if_open()
+
+func _on_visibility_changed() -> void:
+	var in_book := screen.get_parent() is TWFWitchBook
+	if screen.is_visible_in_tree():
+		if in_book:
+			_was_shown_in_book = true
+		_refresh_if_open()
+	elif _was_shown_in_book and in_book:
+		_was_shown_in_book = false
+		if _inventory:
+			_inventory.mark_all_seen()
 
 func _refresh_if_open() -> void:
 	if screen.is_visible_in_tree() and _find_player():
 		screen.set_data(_build())
+
+func _on_item_interacted(item_id: String) -> void:
+	if _inventory and _inventory.is_new(StringName(item_id)):
+		_inventory.mark_seen(StringName(item_id))
+		_refresh_if_open()
 
 func _on_equip(item_id: String) -> void:
 	if _equipment == null:
@@ -68,6 +95,16 @@ func _on_unequip(slot_key: String) -> void:
 func _on_lock(item_id: String) -> void:
 	var f := "equip.lock." + item_id
 	WorldState.set_flag(f, not WorldState.is_set(f))
+	_refresh_if_open()
+
+func _on_use_item(item_id: String) -> void:
+	if _inventory == null or not _inventory.has(StringName(item_id)):
+		return
+	match StringName(item_id):
+		&"thuoc_mo_khang_ong":
+			DialogManager.use_queen_resist_ointment()
+		_:
+			push_warning("EquipmentBinder: vật phẩm tiêu hao '%s' chưa có hành động sử dụng" % item_id)
 	_refresh_if_open()
 
 func _build() -> Dictionary:
@@ -95,18 +132,22 @@ func _build() -> Dictionary:
 	var items: Array = []
 	if _inventory:
 		for entry in _inventory.get_entries():
-			var data := entry.data as EquipmentData
-			if data == null:
+			var raw_data: ItemData = entry.data
+			var cnt: int = int(entry.count)
+			if raw_data == null or cnt <= 0:
 				continue
-			var it := _item_dict(data)
-			items.append(it)
-			if it.equipped:
-				eq[it.slot] = it
+			if raw_data is EquipmentData:
+				var it := _item_dict(raw_data as EquipmentData, cnt)
+				items.append(it)
+				if it.equipped:
+					eq[it.slot] = it
+			else:
+				items.append(_normal_item_dict(raw_data, cnt))
 	d["equipped"] = eq
 	d["items"] = items
 	return d
 
-func _item_dict(data: EquipmentData) -> Dictionary:
+func _item_dict(data: EquipmentData, count: int) -> Dictionary:
 	var lines: Array = []
 	var mods := {}
 	for m in data.modifiers:
@@ -121,12 +162,33 @@ func _item_dict(data: EquipmentData) -> Dictionary:
 		if key != "" and not pct:
 			mods[key] = float(mods.get(key, 0.0)) + m.value
 	return {
-		"id": String(data.id), "name": data.display_name, "slot": data.slot_key(), "rarity": data.rarity_key(),
+		"id": String(data.id), "name": data.display_name, "is_equipment": true, "category": "equipment",
+		"slot": data.slot_key(), "rarity": data.rarity_key(), "count": count,
 		"level": data.item_level, "req_level": data.required_level, "upgrade": data.upgrade, "icon": data.icon,
 		"equipped": _equipment != null and _equipment.is_equipped(data.id),
-		"locked": WorldState.is_set("equip.lock." + String(data.id)), "new": false,
+		"locked": WorldState.is_set("equip.lock." + String(data.id)),
+		"new": _inventory != null and _inventory.is_new(data.id),
 		"lines": lines, "mods": mods, "lore": data.description,
 	}
+
+func _normal_item_dict(data: ItemData, count: int) -> Dictionary:
+	var cat := _category_key(data.category)
+	return {
+		"id": String(data.id), "name": data.display_name, "is_equipment": false, "category": cat,
+		"rarity": "rare" if data.is_quest_item() else "common", "count": count,
+		"icon": data.icon, "value": data.value, "is_quest": data.is_quest_item(),
+		"equipped": false, "locked": false,
+		"new": _inventory != null and _inventory.is_new(data.id),
+		"lines": [], "mods": {}, "lore": data.description,
+	}
+
+func _category_key(cat: ItemData.Category) -> String:
+	match cat:
+		ItemData.Category.CONSUMABLE: return "consumable"
+		ItemData.Category.QUEST: return "quest"
+		ItemData.Category.KEY: return "key"
+		ItemData.Category.EQUIPMENT: return "equipment"
+		_: return "material"
 
 func _stat_key(stat: Constants.Stat) -> String:
 	for k in STAT_OF:

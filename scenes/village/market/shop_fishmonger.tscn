@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/market/shop_fishmonger.tres" id="1_kp2qg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4xgj"]
+size = Vector3(3.9424005, 2.9924998, 2.3267999)
+
+[node name="Shop_Fishmonger" type="StaticBody3D" unique_id=1602391204]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1175769876]
+mesh = ExtResource("1_kp2qg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1441299300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025000334, 1.5749999, 0.049999952)
+shape = SubResource("BoxShape3D_g4xgj")
+
+[node name="InteractPoint" type="Marker3D" parent="." unique_id=1107060797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.8)

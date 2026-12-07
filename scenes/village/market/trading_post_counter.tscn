@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/market/trading_post_counter.tres" id="1_aa7py"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qiptd"]
+size = Vector3(3.5640001, 2.9734998, 2.2175999)
+
+[node name="TradingPost_Counter" type="StaticBody3D" unique_id=725907561]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=888745520]
+mesh = ExtResource("1_aa7py")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=887757733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5649998, 0)
+shape = SubResource("BoxShape3D_qiptd")

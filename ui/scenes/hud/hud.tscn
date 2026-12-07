@@ -17,6 +17,8 @@
 [ext_resource type="Script" uid="uid://dqo648jmajrrv" path="res://ui/scripts/hud_binder.gd" id="15_x"]
 [ext_resource type="PackedScene" path="res://ui/scenes/hud/fishing_minigame.tscn" id="16_fishing"]
 [ext_resource type="PackedScene" path="res://ui/scenes/hud/consumable_slot.tscn" id="17_consumable"]
+[ext_resource type="PackedScene" path="res://ui/scenes/hud/fish_discovery_card.tscn" id="18_discovery"]
+[ext_resource type="PackedScene" path="res://ui/scenes/hud/book_button.tscn" id="19_book_btn"]
 
 [node name="HUD" type="CanvasLayer" unique_id=2012168031]
 script = ExtResource("1_x")
@@ -202,17 +204,28 @@ layout_mode = 0
 
 [node name="FishingMinigame" parent="Root" instance=ExtResource("16_fishing")]
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -340.0
-offset_top = -390.0
-offset_right = 340.0
-offset_bottom = -205.0
-grow_horizontal = 2
-grow_vertical = 0
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 80.0
+offset_top = -205.0
+offset_right = 400.0
+offset_bottom = 205.0
+grow_vertical = 2
+
+[node name="FishDiscoveryCard" parent="Root" instance=ExtResource("18_discovery")]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -290.0
+offset_right = -60.0
+offset_bottom = 290.0
+grow_horizontal = 0
+grow_vertical = 2
 
 [node name="ConsumableSlot" parent="Root" instance=ExtResource("17_consumable")]
 layout_mode = 1
@@ -226,6 +239,20 @@ offset_top = -126.0
 offset_right = 590.0
 offset_bottom = -58.0
 grow_horizontal = 2
+grow_vertical = 0
+
+[node name="BookButton" parent="Root" instance=ExtResource("19_book_btn")]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -176.0
+offset_top = -176.0
+offset_right = -32.0
+offset_bottom = -32.0
+grow_horizontal = 0
 grow_vertical = 0
 
 [node name="WitchBook" parent="." unique_id=59070066 instance=ExtResource("14_x")]

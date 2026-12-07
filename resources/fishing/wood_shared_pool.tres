@@ -7,34 +7,22 @@
 script = ExtResource("2_entry")
 item_id = &"ca_ro_suoi"
 weight = 42.0
-bite_window = 1.35
-zone_width = 0.26
-cursor_speed = 0.8
 
 [sub_resource type="Resource" id="FishEntry_chep_rung"]
 script = ExtResource("2_entry")
 item_id = &"ca_chep_rung"
 weight = 28.0
-bite_window = 1.3
 
 [sub_resource type="Resource" id="FishEntry_loc_bac"]
 script = ExtResource("2_entry")
 item_id = &"ca_loc_bac"
 rarity = 1
-bite_window = 1.05
-reel_hits_required = 2
-zone_width = 0.18
-cursor_speed = 1.12
 
 [sub_resource type="Resource" id="FishEntry_moc_linh"]
 script = ExtResource("2_entry")
 item_id = &"ca_moc_linh"
 rarity = 2
 weight = 10.0
-bite_window = 0.85
-reel_hits_required = 3
-zone_width = 0.14
-cursor_speed = 1.35
 
 [resource]
 script = ExtResource("1_pool")

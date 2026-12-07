@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/market/market_stall_fruit.tres" id="1_4hfkg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fmsd1"]
+size = Vector3(3.251298, 2.5745, 2.0328)
+
+[node name="MarketStall_Fruit" type="StaticBody3D" unique_id=2119079450]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=420351305]
+mesh = ExtResource("1_4hfkg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=953365126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.022328377, 1.355, 0.09000003)
+shape = SubResource("BoxShape3D_fmsd1")
+
+[node name="InteractPoint" type="Marker3D" parent="." unique_id=1391361834]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.6)

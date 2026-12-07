@@ -44,14 +44,15 @@ texture_filter = 2
 
 [node name="Book" parent="." instance=ExtResource("3_x")]
 active_tab = "Kỹ năng"
-hints = PackedStringArray("Esc|Đóng", "Q / E|Đổi tab", "Chuột trái|Chọn hệ", "Giữ chuột trái|Mở khóa", "Kéo thả|Gắn kỹ năng", "Chuột phải|Gỡ khỏi ô")
+hints = PackedStringArray("Esc|Đóng", "Q / E|Lật trang", "Chuột trái|Chọn hệ", "Giữ chuột trái|Mở khóa", "Kéo thả|Gắn kỹ năng", "Chuột phải|Gỡ khỏi ô")
 
 [node name="Left" type="Control" parent="."]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 1920.0
-offset_bottom = 1080.0
+offset_left = 94.0
+offset_top = 72.0
+offset_right = 2014.0
+offset_bottom = 1152.0
+scale = Vector2(0.8, 0.8)
 mouse_filter = 2
 
 [node name="DropCap" type="Label" parent="Left"]
@@ -266,10 +267,11 @@ vertical_alignment = 1
 
 [node name="Right" type="Control" parent="."]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 1920.0
-offset_bottom = 1080.0
+offset_left = 162.0
+offset_top = 72.0
+offset_right = 2082.0
+offset_bottom = 1152.0
+scale = Vector2(0.8, 0.8)
 mouse_filter = 2
 
 [node name="Title" type="Label" parent="Right"]

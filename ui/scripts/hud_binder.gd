@@ -22,6 +22,7 @@ extends Node
 var _player: PlayerCharacter
 var _inventory: ItemInventory
 var _boss: EnemyCharacter = null
+var _suppress_fish_toast: StringName = &""
 	
 func _ready() -> void:
 	if hud == null:
@@ -52,7 +53,10 @@ func _ready() -> void:
 		hud.consumable_slot.use_requested.connect(_try_use_ointment)
 	EventBus.reaction_triggered.connect(_on_reaction_triggered)
 
-	await get_tree().process_frame            # chờ Player và các component _ready xong
+	await get_tree().process_frame            # chờ Player, HUD @onready và các component _ready xong
+	if hud.book and hud.book_button:
+		hud.book.set_dock_control(hud.book_button)
+		hud.book_button.pressed.connect(func(): hud.book.toggle("Túi đồ"))
 	bind_player(get_tree().get_first_node_in_group(Constants.Groups.PLAYER) as PlayerCharacter)
 	_redraw_tracker()
 	_refresh_consumable_slot()
@@ -84,6 +88,15 @@ func bind_player(p: PlayerCharacter) -> void:
 		hud.bind_skills(p.skill_caster)
 	if _inventory:
 		hud.set_gold(_inventory.gold)
+		if not _inventory.new_items_changed.is_connected(_on_new_items_changed):
+			_inventory.new_items_changed.connect(_on_new_items_changed)
+		_on_new_items_changed(_inventory.has_new_items())
+
+func _on_new_items_changed(has_new: bool) -> void:
+	if hud.book_button:
+		hud.book_button.set_has_new(has_new)
+	if hud.book:
+		hud.book.set_tab_new("Túi đồ", has_new)
 
 func _process(_delta: float) -> void:
 	if _player and is_instance_valid(_player):
@@ -124,6 +137,9 @@ func _on_item_changed(inventory: Node, item_id: StringName, _total: int, delta: 
 	if item_id == &"thuoc_mo_khang_ong":
 		_refresh_consumable_slot()
 	if delta <= 0:
+		return
+	if item_id == _suppress_fish_toast:
+		_suppress_fish_toast = &""
 		return
 	var data := ItemDB.get_item(item_id)
 	if data:
@@ -231,6 +247,25 @@ func _on_toast_requested(icon: Texture2D, text: String, sub_text: String, kind: 
 
 
 func _on_fishing_state_changed(state: StringName, payload: Dictionary) -> void:
+	match state:
+		&"casting":
+			hud.set_fishing_hud_hidden(true)
+		&"result":
+			var suppress_id := StringName(payload.get("suppress_toast_id", &""))
+			if suppress_id != &"":
+				_suppress_fish_toast = suppress_id
+		&"discovery":
+			if hud.fish_discovery:
+				hud.fish_discovery.show_discovery(payload)
+		&"discovery_closed":
+			if hud.fish_discovery:
+				hud.fish_discovery.dismiss()
+		&"closed":
+			_suppress_fish_toast = &""
+			if hud.fish_discovery:
+				hud.fish_discovery.dismiss()
+			hud.set_fishing_hud_hidden(false)
+
 	if hud.fishing_ui:
 		hud.fishing_ui.show_state(state, payload)
 
