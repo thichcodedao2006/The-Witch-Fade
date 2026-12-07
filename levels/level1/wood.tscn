@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dcyql2djk0qf1" path="res://scenes/npc/moc/companion.tscn" id="4_6252v"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="4_xghvy"]
 [ext_resource type="Shader" uid="uid://cgnb5ur7cswd1" path="res://assets/shaders/stylized_sky.gdshader" id="5_tdyr3"]
-[ext_resource type="MeshLibrary" uid="uid://csm6ioxlcrpy0" path="res://assets/meshes/map_object_library.meshlib" id="7_2a27j"]
+[ext_resource type="MeshLibrary" uid="uid://bb2j4sswll752" path="res://assets/meshes/map_object_library.meshlib" id="7_2a27j"]
 [ext_resource type="Shader" uid="uid://d3jxdmqjmfl5q" path="res://assets/shaders/enemy/hit_flash.gdshader" id="7_swhve"]
 [ext_resource type="Texture2D" uid="uid://cd6kdg7xmw6pf" path="res://assets/characters/new_witch/spritesheets/new_witch_cast_target.png" id="8_4utn3"]
 [ext_resource type="PackedScene" uid="uid://b0s74132jvx2x" path="res://ui/scenes/hud/hud.tscn" id="13_f8gpv"]
@@ -78,7 +78,9 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/interactables/herb_bush.tscn" id="85_herb_pickup"]
 [ext_resource type="PackedScene" path="res://scenes/npc/moc/merchant.tscn" id="86_merchant"]
 [ext_resource type="PackedScene" path="res://scenes/objects/interactables/disturbed_hive_khu1.tscn" id="87_disturbed_hive"]
+[ext_resource type="PackedScene" path="res://scenes/objects/village_fountain/village_fountain.tscn" id="88_4utn3"]
 [ext_resource type="PackedScene" path="res://scenes/objects/interactables/aromatic_herb_bush.tscn" id="88_aromatic_herb"]
+[ext_resource type="PackedScene" path="res://scenes/village/village_notice_board.tscn" id="89_52xty"]
 [ext_resource type="PackedScene" path="res://scenes/objects/drawbridge/castle_drawbridge.tscn" id="89_drawbridge"]
 [ext_resource type="Script" uid="uid://cjhtswoirq1y1" path="res://scenes/effects/cloud_shadow_overlay.gd" id="cloud_shadow_overlay_script"]
 [ext_resource type="Shader" uid="uid://bocttgdbtfvv0" path="res://assets/shaders/cloud_shadow_overlay.gdshader" id="cloud_shadow_overlay_shader"]
@@ -122,7 +124,7 @@ near = 1.0
 far = 300.0
 metadata/_custom_type_script = "uid://b8hhnqsugykly"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_swhve"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_52xty"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("7_swhve")
@@ -190,7 +192,7 @@ shader_parameter/wind_direction = Vector2(1, 0.35)
 shader_parameter/box_half_extents = Vector3(80, 40, 80)
 shader_parameter/edge_fade = 12.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_4utn3"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r01y3"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -219,46 +221,6 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_leaf_life"]
 gradient = SubResource("Gradient_leaf_life")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_52xty"]
-resource_local_to_scene = true
-lifetime_randomness = 0.25
-emission_shape = 3
-emission_box_extents = Vector3(14, 3.5, 10)
-angle_max = 360.0
-direction = Vector3(0.45, -1, 0.2)
-spread = 35.0
-initial_velocity_min = 0.6
-initial_velocity_max = 1.4
-gravity = Vector3(0.35, -0.85, 0.12)
-damping_min = 0.2
-damping_max = 0.5
-scale_min = 0.75
-scale_max = 1.25
-color_ramp = SubResource("GradientTexture1D_leaf_life")
-anim_offset_max = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_r01y3"]
-resource_local_to_scene = true
-render_priority = 0
-shader = ExtResource("18_lft7l")
-shader_parameter/leaf_atlas = ExtResource("19_ktwwm")
-shader_parameter/zone_palette = 0
-shader_parameter/leaf_size_scale = 1.0
-shader_parameter/alpha_cutoff = 0.35
-shader_parameter/color_tint_a = Color(1, 1, 1, 1)
-shader_parameter/color_tint_b = Color(0.86, 0.98, 0.76, 1)
-shader_parameter/tint_strength = 0.35
-shader_parameter/brightness_variation = 0.14
-shader_parameter/tumble_speed = 2.2
-shader_parameter/sway_amplitude = 0.28
-shader_parameter/sway_frequency = 1.8
-shader_parameter/flutter_bend = 0.16
-shader_parameter/wind_direction = Vector2(1, 0.35)
-shader_parameter/rim_color = Color(1, 0.95, 0.78, 1)
-shader_parameter/rim_strength = 0.25
-shader_parameter/rim_power = 2.5
-shader_parameter/backlight_transmission = 0.2
-
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vyuyb"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
@@ -282,7 +244,7 @@ resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
 shader_parameter/leaf_atlas = ExtResource("19_ktwwm")
-shader_parameter/zone_palette = 1
+shader_parameter/zone_palette = 0
 shader_parameter/leaf_size_scale = 1.0
 shader_parameter/alpha_cutoff = 0.35
 shader_parameter/color_tint_a = Color(1, 1, 1, 1)
@@ -300,6 +262,46 @@ shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_s01d2"]
+resource_local_to_scene = true
+lifetime_randomness = 0.25
+emission_shape = 3
+emission_box_extents = Vector3(14, 3.5, 10)
+angle_max = 360.0
+direction = Vector3(0.45, -1, 0.2)
+spread = 35.0
+initial_velocity_min = 0.6
+initial_velocity_max = 1.4
+gravity = Vector3(0.35, -0.85, 0.12)
+damping_min = 0.2
+damping_max = 0.5
+scale_min = 0.75
+scale_max = 1.25
+color_ramp = SubResource("GradientTexture1D_leaf_life")
+anim_offset_max = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qu1v4"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("18_lft7l")
+shader_parameter/leaf_atlas = ExtResource("19_ktwwm")
+shader_parameter/zone_palette = 1
+shader_parameter/leaf_size_scale = 1.0
+shader_parameter/alpha_cutoff = 0.35
+shader_parameter/color_tint_a = Color(1, 1, 1, 1)
+shader_parameter/color_tint_b = Color(0.86, 0.98, 0.76, 1)
+shader_parameter/tint_strength = 0.35
+shader_parameter/brightness_variation = 0.14
+shader_parameter/tumble_speed = 2.2
+shader_parameter/sway_amplitude = 0.28
+shader_parameter/sway_frequency = 1.8
+shader_parameter/flutter_bend = 0.16
+shader_parameter/wind_direction = Vector2(1, 0.35)
+shader_parameter/rim_color = Color(1, 0.95, 0.78, 1)
+shader_parameter/rim_strength = 0.25
+shader_parameter/rim_power = 2.5
+shader_parameter/backlight_transmission = 0.2
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8ejei"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -371,7 +373,7 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 373.65295, 7.3310776, 33.056503)
 
 [node name="Sprite3D" parent="Player" index="0" unique_id=604982565]
-material_override = SubResource("ShaderMaterial_swhve")
+material_override = SubResource("ShaderMaterial_52xty")
 
 [node name="Companion" parent="." unique_id=667874076 instance=ExtResource("4_6252v")]
 collision_layer = 1
@@ -422,7 +424,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh_library = ExtResource("7_2a27j")
 cell_center_y = false
 data = {
-"cells": PackedInt32Array(167, 23, 655378, 170, 29, 14, 167, 32, 16, 172, 34, 21, 113, 36, 655375, 119, 36, 655382, 163, 36, 1441819, 109, 37, 1441818, 127, 37, 1048601, 174, 37, 655379, 170, 38, 27, 99, 39, 1441807, 165, 40, 655373, 173, 42, 20, 106, 43, 655382, 102, 45, 1441805, 168, 45, 23, 78, 47, 1048598, 85, 47, 1441806, 92, 47, 1441814, 164, 47, 1441805, 96, 48, 1441817, 167, 50, 21, 91, 51, 16, 81, 52, 655381, 87, 53, 1048601, 162, 53, 21, 78, 55, 1048601, 91, 55, 1048589, 67, 57, 14, 72, 58, 20, 82, 58, 655388, 160, 58, 1441815, 79, 59, 23, 95, 59, 26, 47, 60, 1441800, 18, 61, 1048580, 76, 61, 1441805, 21, 62, 1048580, 31, 62, 1441795, 83, 62, 22, 25, 63, 2, 28, 63, 655362, 161, 63, 1048592, 31, 65, 655362, 79, 67, 655386, 66, 68, 1441818, 162, 68, 13, 38, 70, 655360, 41, 71, 15, 64, 71, 23, 41, 74, 1441810, 180, 76, 655387, 186, 77, 1048598, 152, 79, 21, 181, 80, 1441806, 148, 81, 655386, 187, 82, 23, 183, 84, 1441816, 157, 86, 1048597, 178, 86, 24, 149, 87, 655385, 153, 87, 655384, 188, 88, 655376, 113, 96, 1441816, 126, 97, 1048592, 115, 100, 13, 129, 102, 1048598, 120, 104, 26, 140, 104, 655376, 133, 105, 23, 147, 105, 1441819, 111, 106, 16, 143, 106, 1441813, 115, 108, 1441805, 119, 108, 13, 125, 108, 1441808, 129, 109, 1048592, 138, 109, 1441813, 145, 109, 1048597, 133, 111, 655380, 141, 111, 19, 65711, 12, 655367, 65711, 16, 9, 65712, 19, 1048583, 65709, 22, 8, 65713, 24, 1048597, 65710, 26, 1048589, 65712, 29, 1441817, 65716, 29, 1048592, 65713, 34, 655379, 65717, 36, 22, 65694, 42, 1048602, 65694, 48, 1441816, 65731, 85, 1048592, 65735, 86, 26, 65719, 88, 1048595, 65729, 88, 19, 65696, 89, 1441819, 65700, 90, 1441814, 65727, 92, 1048597, 65733, 92, 1441813, 65718, 93, 655379, 65690, 94, 1441814, 65697, 94, 25, 65722, 94, 26, 65726, 96, 655383, 65730, 96, 1048595, 65720, 99, 1048592, 65645, 102, 1048600, 65692, 102, 1441817, 65717, 107, 1441805, 65688, 108, 21, 65707, 108, 21, 65700, 109, 655381, 65713, 109, 23, 65696, 111, 23, 65703, 111, 27, 131251, 12, 1048585, 131254, 14, 655360, 131252, 16, 1441810, 131254, 22, 655380, 131257, 28, 1048601, 131260, 32, 26, 131260, 37, 1048599, 131273, 76, 1048592, 131272, 80, 1441811, 131260, 101, 1441811, 196794, 14, 1441814, 196796, 17, 655378, 196800, 18, 655373, 196800, 22, 655382, 196796, 24, 1048602, 196804, 24, 1048597, 196798, 28, 1441813, 196804, 28, 21, 196800, 34, 14, 196804, 34, 25, 196803, 38, 655379, 196808, 39, 1048599, 196803, 42, 1441816, 196806, 45, 1048593, 196809, 47, 655379, 196807, 51, 22, 196809, 58, 19, 196810, 62, 1048599, 196810, 66, 655382, 65669, 57, 1441821, 65567, 50, 2, 524310, 49, 2, 393246, 48, 2, 458764, 45, 2, 262165, 52, 1, 589839, 46, 1, 589851, 48, 1, 589858, 46, 1, 589855, 47, 1, 327841, 11, 1048576, 65684, 15, 1048577, 65680, 15, 1048577, 145, 19, 1048577, 150, 3, 1048577, 721046, 8, 1048599, 721043, 11, 1048599, 721052, 9, 1048599, 721052, 7, 1048599, 721049, 6, 1048599, 589976, 6, 1048576, 458900, 12, 1048576, 65606, 39, 655361, 65613, 36, 655361, 65620, 30, 655364, 262213, 26, 655365, 327748, 31, 655361, 589893, 8, 655360, 589903, 12, 655360, 589882, 27, 655360, 720939, 38, 655362, 720942, 39, 655362, 720942, 26, 655362, 720939, 27, 655362, 1048590, 28, 655362, 1048593, 24, 655362, 1048597, 41, 655362, 1048610, 42, 655362, 65570, 69, 655360, 65624, 48, 1048593, 65636, 48, 1048593, 65631, 48, 1048593, 44, 69, 655360, 47, 69, 655360, 49, 67, 655360, 50, 63, 655360, 55, 61, 655360, 52, 62, 2, 180, 43, 655397, 193, 52, 1048613, 192, 46, 1048614, 188, 43, 39, 195, 61, 1441829, 166, 66, 1048613, 168, 51, 1048612, 181, 56, 1048607, 186, 50, 1048608, 186, 57, 1048608, 180, 54, 1048593, 167, 59, 1048606, 185, 68, 655390, 191, 68, 37, 79, 99, 1048606, 79, 84, 1048613, 86, 76, 36, 92, 104, 655396, 99, 77, 36, 101, 102, 1048612, 102, 102, 1441818, 85, 103, 39, 91, 75, 17, 76, 92, 17, 77, 89, 17, 79, 80, 22, 80, 101, 22, 74, 106, 13, 79, 106, 13, 83, 72, 13, 98, 69, 13, 75, 76, 13, 65598, 100, 13, 65600, 103, 13, 65589, 97, 13, 65581, 78, 13, 65600, 97, 21, 65604, 94, 21, 65604, 99, 21, 65607, 91, 21, 65608, 86, 21, 65608, 93, 21, 65596, 96, 16, 65599, 94, 16, 65603, 97, 16, 65605, 91, 16, 65606, 96, 16, 65609, 90, 16, 65610, 87, 16, 65608, 80, 16, 80, 94, 1048608, 80, 93, 1048608, 80, 92, 1048608, 90, 90, 1048607, 91, 80, 32, 65586, 73, 16, 65600, 59, 1441806, 65607, 75, 16, 65624, 60, 1048589, 58, 60, 6, 60, 57, 6, 63, 56, 6, 66, 55, 6, 68, 54, 6, 71, 52, 1441798, 73, 49, 1441792, 74, 47, 1441792, 82, 42, 1441792, 87, 41, 1441792, 91, 40, 1441792, 90, 35, 1441792, 95, 40, 1441792, 102, 38, 1441792, 107, 36, 1441792, 111, 36, 1441792, 109, 36, 655375, 120, 39, 655375, 117, 36, 655375, 122, 30, 655362, 134, 29, 655362, 128, 21, 655362, 92, 28, 655362, 116, 28, 655362, 65630, 12, 655362, 65645, 10, 655362, 65673, 8, 655362, 65656, 7, 655362, 65629, 7, 655362, 65621, 42, 655362, 65625, 42, 655375, 65629, 41, 655375, 65641, 37, 655375)
+"cells": PackedInt32Array(167, 23, 655378, 170, 29, 14, 167, 32, 16, 172, 34, 21, 113, 36, 655375, 119, 36, 655382, 163, 36, 1441819, 109, 37, 1441818, 127, 37, 1048601, 174, 37, 655379, 170, 38, 27, 99, 39, 1441807, 165, 40, 655373, 173, 42, 20, 106, 43, 655382, 102, 45, 1441805, 168, 45, 23, 78, 47, 1048598, 85, 47, 1441806, 92, 47, 1441814, 164, 47, 1441805, 96, 48, 1441817, 167, 50, 21, 91, 51, 16, 81, 52, 655381, 87, 53, 1048601, 162, 53, 21, 78, 55, 1048601, 91, 55, 1048589, 67, 57, 14, 72, 58, 20, 82, 58, 655388, 160, 58, 1441815, 79, 59, 23, 95, 59, 26, 47, 60, 1441800, 18, 61, 1048580, 76, 61, 1441805, 21, 62, 1048580, 31, 62, 1441795, 83, 62, 22, 25, 63, 2, 28, 63, 655362, 161, 63, 1048592, 31, 65, 655362, 79, 67, 655386, 66, 68, 1441818, 162, 68, 13, 38, 70, 655360, 41, 71, 15, 64, 71, 23, 41, 74, 1441810, 180, 76, 655387, 186, 77, 1048598, 152, 79, 21, 181, 80, 1441806, 148, 81, 655386, 187, 82, 23, 183, 84, 1441816, 157, 86, 1048597, 178, 86, 24, 149, 87, 655385, 153, 87, 655384, 188, 88, 655376, 113, 96, 1441816, 126, 97, 1048592, 115, 100, 13, 129, 102, 1048598, 120, 104, 26, 140, 104, 655376, 133, 105, 23, 147, 105, 1441819, 111, 106, 16, 143, 106, 1441813, 115, 108, 1441805, 119, 108, 13, 125, 108, 1441808, 129, 109, 1048592, 138, 109, 1441813, 145, 109, 1048597, 133, 111, 655380, 141, 111, 19, 65711, 12, 655367, 65711, 16, 9, 65712, 19, 1048583, 65709, 22, 8, 65713, 24, 1048597, 65710, 26, 1048589, 65712, 29, 1441817, 65716, 29, 1048592, 65713, 34, 655379, 65717, 36, 22, 65694, 42, 1048602, 65694, 48, 1441816, 65731, 85, 1048592, 65735, 86, 26, 65719, 88, 1048595, 65729, 88, 19, 65696, 89, 1441819, 65700, 90, 1441814, 65727, 92, 1048597, 65733, 92, 1441813, 65718, 93, 655379, 65690, 94, 1441814, 65697, 94, 25, 65722, 94, 26, 65726, 96, 655383, 65730, 96, 1048595, 65720, 99, 1048592, 65645, 102, 1048600, 65692, 102, 1441817, 65717, 107, 1441805, 65688, 108, 21, 65707, 108, 21, 65700, 109, 655381, 65713, 109, 23, 65696, 111, 23, 65703, 111, 27, 131251, 12, 1048585, 131254, 14, 655360, 131252, 16, 1441810, 131254, 22, 655380, 131257, 28, 1048601, 131260, 32, 26, 131260, 37, 1048599, 131273, 76, 1048592, 131272, 80, 1441811, 131260, 101, 1441811, 196794, 14, 1441814, 196796, 17, 655378, 196800, 18, 655373, 196800, 22, 655382, 196796, 24, 1048602, 196804, 24, 1048597, 196798, 28, 1441813, 196804, 28, 21, 196800, 34, 14, 196804, 34, 25, 196803, 38, 655379, 196808, 39, 1048599, 196803, 42, 1441816, 196806, 45, 1048593, 196809, 47, 655379, 196807, 51, 22, 196809, 58, 19, 196810, 62, 1048599, 196810, 66, 655382, 65669, 57, 1441821, 65567, 50, 2, 524310, 49, 2, 393246, 48, 2, 458764, 45, 2, 262165, 52, 1, 589839, 46, 1, 589851, 48, 1, 589858, 46, 1, 589855, 47, 1, 327841, 11, 1048576, 65684, 15, 1048577, 65680, 15, 1048577, 145, 19, 1048577, 150, 3, 1048577, 721046, 8, 1048599, 721043, 11, 1048599, 721052, 9, 1048599, 721052, 7, 1048599, 721049, 6, 1048599, 589976, 6, 1048576, 458900, 12, 1048576, 65606, 39, 655361, 65613, 36, 655361, 65620, 30, 655364, 262213, 26, 655365, 327748, 31, 655361, 589893, 8, 655360, 589903, 12, 655360, 589882, 27, 655360, 720939, 38, 655362, 720942, 39, 655362, 720942, 26, 655362, 720939, 27, 655362, 1048590, 28, 655362, 1048593, 24, 655362, 1048597, 41, 655362, 1048610, 42, 655362, 65570, 69, 655360, 65624, 48, 1048593, 65636, 48, 1048593, 65631, 48, 1048593, 44, 69, 655360, 47, 69, 655360, 49, 67, 655360, 50, 63, 655360, 55, 61, 655360, 52, 62, 2, 180, 43, 655397, 193, 52, 1048613, 192, 46, 1048614, 188, 43, 39, 195, 61, 1441829, 166, 66, 1048613, 168, 51, 1048612, 181, 56, 1048607, 186, 50, 1048608, 186, 57, 1048608, 180, 54, 1048593, 167, 59, 1048606, 185, 68, 655390, 191, 68, 37, 79, 99, 1048606, 79, 84, 1048613, 86, 76, 36, 92, 104, 655396, 99, 77, 36, 101, 102, 1048612, 102, 102, 1441818, 85, 103, 39, 91, 75, 17, 76, 92, 17, 77, 89, 17, 79, 80, 22, 80, 101, 22, 74, 106, 13, 79, 106, 13, 83, 72, 13, 98, 69, 13, 75, 76, 13, 65598, 100, 13, 65600, 103, 13, 65589, 97, 13, 65581, 78, 13, 65600, 97, 21, 65604, 94, 21, 65604, 99, 21, 65607, 91, 21, 65608, 86, 21, 65608, 93, 21, 65596, 96, 16, 65599, 94, 16, 65603, 97, 16, 65605, 91, 16, 65606, 96, 16, 65609, 90, 16, 65610, 87, 16, 65608, 80, 16, 65586, 73, 16, 65600, 59, 1441806, 65607, 75, 16, 65624, 60, 1048589, 58, 60, 6, 60, 57, 6, 63, 56, 6, 66, 55, 6, 68, 54, 6, 71, 52, 1441798, 73, 49, 1441792, 74, 47, 1441792, 82, 42, 1441792, 87, 41, 1441792, 91, 40, 1441792, 90, 35, 1441792, 95, 40, 1441792, 102, 38, 1441792, 107, 36, 1441792, 111, 36, 1441792, 109, 36, 655375, 120, 39, 655375, 117, 36, 655375, 122, 30, 655362, 134, 29, 655362, 128, 21, 655362, 92, 28, 655362, 116, 28, 655362, 65630, 12, 655362, 65645, 10, 655362, 65673, 8, 655362, 65656, 7, 655362, 65629, 7, 655362, 65621, 42, 655362, 65625, 42, 655375, 65629, 41, 655375, 65641, 37, 655375, 80, 91, 29, 94, 82, 52, 85, 80, 51, 90, 82, 50, 88, 78, 48, 97, 79, 48, 101, 79, 1441836, 89, 82, 1441836, 83, 87, 1048625, 96, 98, 655413, 90, 98, 655414, 83, 97, 655415, 184, 46, 55, 186, 44, 44, 171, 45, 44, 178, 45, 45, 191, 54, 48, 193, 48, 46, 192, 48, 655404, 169, 54, 655404, 169, 56, 1048625)
 }
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
@@ -538,22 +540,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 346, 3, 197)
 
 [node name="FallingLeaves" parent="Leaves" unique_id=224373069 instance=ExtResource("17_84jg4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 240.13065, 14.790894, 48.789673)
-material_override = SubResource("ShaderMaterial_4utn3")
-speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_52xty")
-
-[node name="FallingLeaves3" parent="Leaves" unique_id=1538924119 instance=ExtResource("17_84jg4")]
-transform = Transform3D(4.5, 0, 0, 0, 1.5, 0, 0, 0, 3, 96.16794, 33.184937, 52.37142)
 material_override = SubResource("ShaderMaterial_r01y3")
 speed_scale = 0.8
 process_material = SubResource("ParticleProcessMaterial_vyuyb")
 
-[node name="FallingLeaves2" parent="Leaves" unique_id=311733118 instance=ExtResource("17_84jg4")]
-transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 353.9499, 14.791, 98.17208)
+[node name="FallingLeaves3" parent="Leaves" unique_id=1538924119 instance=ExtResource("17_84jg4")]
+transform = Transform3D(4.5, 0, 0, 0, 1.5, 0, 0, 0, 3, 96.16794, 33.184937, 52.37142)
 material_override = SubResource("ShaderMaterial_o2jeo")
-lifetime = 20.0
 speed_scale = 0.8
 process_material = SubResource("ParticleProcessMaterial_s01d2")
+
+[node name="FallingLeaves2" parent="Leaves" unique_id=311733118 instance=ExtResource("17_84jg4")]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 353.9499, 14.791, 98.17208)
+material_override = SubResource("ShaderMaterial_qu1v4")
+lifetime = 20.0
+speed_scale = 0.8
+process_material = SubResource("ParticleProcessMaterial_8ejei")
 
 [node name="HUD" parent="." unique_id=238904527 instance=ExtResource("13_f8gpv")]
 
@@ -599,7 +601,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 109.82379, 7.800193, 4.436607
 [node name="NPCs" type="Node3D" parent="." unique_id=1763810701]
 
 [node name="VillageChief" parent="NPCs" unique_id=1694575655 instance=ExtResource("30_ejn1j")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175.78949, 1.1917512, 174.86842)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 166.25775, 1.1917512, 183.06783)
 avoid_obstacles = true
 probe_length = 1.2
 probe_height = 0.6
@@ -696,7 +698,7 @@ check_ledge = false
 detour_hold = 0.4
 
 [node name="Craftsman" parent="NPCs" unique_id=1508456955 instance=ExtResource("82_craftsman")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 182, 1.25, 181)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 179.86685, 1.25, 167.1059)
 avoid_obstacles = true
 probe_length = 1.2
 probe_height = 0.6
@@ -706,7 +708,7 @@ check_ledge = false
 detour_hold = 0.4
 
 [node name="VillageScout" parent="NPCs" unique_id=62636492 instance=ExtResource("83_village_scout")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 196, 1.25, 174)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 191.18135, 1.25, 166.70203)
 avoid_obstacles = true
 probe_length = 1.2
 probe_height = 0.6
@@ -716,7 +718,7 @@ check_ledge = false
 detour_hold = 0.4
 
 [node name="Carpenter" parent="NPCs" unique_id=1883965304 instance=ExtResource("84_carpenter")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168, 1.25, 168)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168, 1.25, 164.91504)
 avoid_obstacles = true
 probe_length = 1.2
 probe_height = 0.6
@@ -726,7 +728,7 @@ check_ledge = false
 detour_hold = 0.4
 
 [node name="Merchant" parent="NPCs" unique_id=1122702699 instance=ExtResource("86_merchant")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 184, 1.25, 172)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199.05591, 1.25, 167.75546)
 avoid_obstacles = true
 probe_length = 1.2
 probe_height = 0.6
@@ -1298,6 +1300,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 3.5, 174)
 
 [node name="Khu1Bee4" parent="MQ_MOC_03B/Khu1BeePatrol" unique_id=1798645992 instance=ExtResource("21_f566a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 136, 3.5, 180)
+
+[node name="VillageFountain" parent="." unique_id=49619703 instance=ExtResource("88_4utn3")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 182.169, 1, 179.907)
+
+[node name="VillageNoticeBoard" parent="." unique_id=103930213 instance=ExtResource("89_52xty")]
+transform = Transform3D(0.7626737, 0, -0.6467835, 0, 1, 0, 0.6467835, 0, 0.7626737, 205.02917, 0.99609375, 169.14206)
 
 [editable path="GameCamera"]
 [editable path="Player"]
