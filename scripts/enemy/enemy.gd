@@ -69,8 +69,14 @@ var _held_anim := ""
 var _held_anim_pos := 0.0
 var _held_anim_loops := true
 var _launching := false
+var _spawn_sprite_pos := Vector3.ZERO
+var _spawn_gravity := true
+## Tween chìm xác của state Dead. Reset thì phải dừng.
+var death_tween: Tween
 
 func _ready() -> void:
+	_spawn_sprite_pos = sprite.position if sprite else Vector3.ZERO
+	_spawn_gravity = gravity_enabled
 	add_to_group(Constants.Groups.ENEMY)
 	home_position = global_position
 	_init_detect_player_area()
@@ -470,4 +476,58 @@ func freeze(seconds: float) -> void:
 		if not is_instance_valid(self):
 			return
 	if not _held:                                # cutscene đang giữ thì để set_held(false) nhả
+		process_mode = Node.PROCESS_MODE_INHERIT
+
+# =================== Sinh lại (Pool / EnemyGroup) ===================
+
+func _on_pool_acquire() -> void:
+	reset_for_spawn()
+
+func _on_pool_release() -> void:
+	target = null
+	found_player = null
+	velocity = Vector3.ZERO
+
+## Đưa quái về như vừa sinh tại vị trí hiện tại: đầy máu, hết hiệu ứng, không mục tiêu, state Idle.
+func reset_for_spawn() -> void:
+	if death_tween and death_tween.is_valid():
+		death_tween.kill()
+	death_tween = null
+	home_position = global_position
+	velocity = Vector3.ZERO
+	target = null
+	found_player = null
+	is_hostile = data == null or data.aggression == EnemyData.Aggression.AGGRESSIVE
+	phase = 0
+	patrol_index = 0
+	_pursue_until = 0.0
+	_leash_bonus = 0.0
+	_launching = false
+	_freeze_until = 0.0
+	gravity_enabled = _spawn_gravity
+	unlock_movement()
+	clear_overlay_animation()
+	if status:
+		status.clear()
+	if stats:
+		stats.remove_by_source(&"enemy:phase")
+		stats.clear_timed_modifiers()
+	if health:
+		health.reset()
+	if sprite:
+		sprite.position = _spawn_sprite_pos
+	if hit_flash:
+		hit_flash.reset()
+	if hurt_area:
+		hurt_area.set_deferred("monitorable", true)
+	enable_check_player_in_sight()
+	var body_shape := get_node_or_null("CollisionShape3D") as CollisionShape3D
+	if body_shape:
+		body_shape.set_deferred("disabled", false)
+	if fsm:
+		fsm.change_state(fsm.default_state)
+	var world_held := CutsceneDirector.is_world_held()
+	if _held != world_held:
+		set_held(world_held)
+	elif not _held:
 		process_mode = Node.PROCESS_MODE_INHERIT

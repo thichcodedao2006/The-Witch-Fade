@@ -3,7 +3,21 @@ extends Node3D
 
 ## Một nhóm quái đặt sẵn trong map, tính theo NHÓM chứ không theo loài:
 ## "bầy Ong đang vây thương đội" khác với "5 con Ong bất kỳ".
-## Thả quái làm con của node này.
+## Thả quái làm con của node này. Mỗi con đặt sẵn = 1 "chỗ" (slot): vị trí + điểm tuần.
+## Quái hồi lại luôn sinh đúng chỗ của con đã chết, lấy từ PoolManager.
+
+enum Respawn {
+	NONE,      ## Chết là hết. Nạp lại khu vực thì có lại đủ (quái thường).
+	QUEST,     ## Không tự hồi. Chưa dọn xong mà người chơi chết / nạp lại khu → hiện đủ, đếm lại từ 0.
+	INTERVAL,  ## Chết sau respawn_interval giây thì sinh lại, chỉ khi chỗ sinh nằm ngoài màn hình.
+}
+
+class Slot:
+	var scene: PackedScene
+	var pos: Vector3
+	var patrol_points: Array[Node3D] = []
+	var enemy: EnemyCharacter = null
+	var timer := -1.0                    # < 0: không chờ hồi
 
 ## Counter cộng mỗi lần một con trong nhóm chết. Nhật ký đọc để hiện 3/5.
 @export var progress_counter := ""
@@ -13,36 +27,210 @@ extends Node3D
 @export_group("Đàn")
 ## Một con phát hiện người chơi (hoặc bị đánh) thì cả nhóm cùng đuổi.
 @export var shared_aggro := false
-## Mọi con lấy vị trí node này làm nhà: cùng bay lòng vòng trong một vùng,
-## cùng giới hạn leash, cùng quay về một chỗ. Bán kính lấy từ EnemyData.wander_radius.
+## Mọi con lấy vị trí node này làm nhà. Bán kính lấy từ EnemyData.wander_radius.
 @export var shared_home := false
 
 @export_group("Quấy phá")
 ## Dân làng mà đàn này đuổi khi chưa thấy người chơi. Kéo các NPC vào. Trống = tắt.
 @export var harass_targets: Array[Node3D] = []
 ## Bao lâu chia mục tiêu một lần (giây).
-@export var harass_interval := 1.5	
+@export var harass_interval := 1.5
+
+@export_group("Hồi sinh")
+@export var respawn_mode := Respawn.NONE
+## QUEST: quest này đã trả (quest.<id>.done) thì bỏ nhóm. Trống: chỉ dựa vào cleared_flag.
+@export var quest_id: StringName = &""
+## QUEST: người chơi chết khi nhóm chưa sạch → hiện lại đủ quái, progress_counter về 0.
+@export var reset_on_player_death := true
+## INTERVAL: số giây từ lúc chết tới lúc được sinh lại (± jitter).
+@export var respawn_interval := 60.0
+@export var respawn_jitter := 10.0
+## INTERVAL: tới giờ mà chưa sinh được (đang trong màn hình, người chơi gần…) thì thử lại sau chừng này giây.
+@export var retry_interval := 2.0
+## INTERVAL: người chơi đứng gần hơn khoảng này (mét) thì chưa sinh.
+@export var min_player_distance := 12.0
+## INTERVAL: lề quanh chỗ sinh khi kiểm tra trong màn hình (mét): sprite cao / rộng.
+@export var screen_margin := 2.0
+## INTERVAL: tổng số lần sinh lại tối đa của nhóm. -1 = vô hạn.
+@export var max_respawns := -1
+## Chỉ sinh lại khi MỌI cờ này đã bật. Vd. "moc.miniboss.defeated": Ong chúa chết rồi mới có ong mới.
+@export var require_flags: Array[String] = []
+## Không sinh lại khi BẤT KỲ cờ nào bật.
+@export var block_flags: Array[String] = []
+## Kho pool. Quái của nhóm bị chỉnh khác scene gốc trong Inspector (data riêng…) thì đặt tag riêng
+## để không trộn với quái cùng scene của nhóm khác.
+@export var pool_tag: StringName = &""
 
 var _alive: Array[Node] = []
+var _slots: Array[Slot] = []
 var _harass_timer := 0.0
+var _respawned := 0
 
 func _ready() -> void:
-	if cleared_flag != "" and WorldState.is_set(cleared_flag):
-		queue_free()                     # ván trước đã dọn sạch nhóm này
+	if _is_finished():
+		queue_free()                     # đã dọn sạch / quest đã xong
 		return
 	for child in find_children("*", "EnemyCharacter", true, false):
-		_alive.append(child)
-	for n in _alive:
-		var e := n as EnemyCharacter
-		if shared_home:
-			e.home_position = global_position   # _ready() của con đã chạy trước, ghi đè ở đây
-		if shared_aggro:
-			e.alerted.connect(_on_member_alerted)
+		var e := child as EnemyCharacter
+		var slot := Slot.new()
+		slot.pos = e.global_position
+		slot.patrol_points = e.patrol_points
+		if e.scene_file_path != "":
+			slot.scene = load(e.scene_file_path) as PackedScene
+			PoolManager.adopt(e, slot.scene, pool_tag)   # chết thì về kho, hồi thì lấy lại chính nó
+		else:
+			push_warning("%s: %s không phải instance của scene, không hồi được" % [name, e.name])
+		_slots.append(slot)
+		_bind(e, slot)
 	EventBus.entity_died.connect(_on_entity_died)
+	# Quest chưa xong: nạp khu là có đủ quái → đếm lại từ 0 cho khớp
+	if respawn_mode == Respawn.QUEST and progress_counter != "" \
+			and int(WorldState.get_flag(progress_counter, 0)) != 0:
+		WorldState.set_flag(progress_counter, 0)
 	if _alive.is_empty():
 		_clear()
-		
+
 func _physics_process(delta: float) -> void:
+	if respawn_mode == Respawn.INTERVAL:
+		_tick_respawns(delta)
+	_tick_harass(delta)
+
+# =================== Thành viên ===================
+
+func _bind(e: EnemyCharacter, slot: Slot) -> void:
+	slot.enemy = e
+	slot.timer = -1.0
+	_alive.append(e)
+	if shared_home:
+		e.home_position = global_position
+	if shared_aggro and not e.alerted.is_connected(_on_member_alerted):
+		e.alerted.connect(_on_member_alerted)
+
+## Cắt quan hệ với nhóm (con này có thể được nhóm khác lấy lại từ pool).
+func _unbind(e: Node) -> void:
+	_alive.erase(e)
+	var ec := e as EnemyCharacter
+	if ec and ec.alerted.is_connected(_on_member_alerted):
+		ec.alerted.disconnect(_on_member_alerted)
+
+func _slot_of(e: Node) -> Slot:
+	for s in _slots:
+		if s.enemy == e:
+			return s
+	return null
+
+func _on_entity_died(entity: Node, _killer: Node) -> void:
+	if entity.is_in_group(Constants.Groups.PLAYER):
+		_on_player_died()
+		return
+	if not _alive.has(entity):
+		return                           # quái của nhóm khác
+	_unbind(entity)
+	var slot := _slot_of(entity)
+	if slot:
+		slot.enemy = null
+		if respawn_mode == Respawn.INTERVAL and slot.scene:
+			slot.timer = maxf(respawn_interval + randf_range(-respawn_jitter, respawn_jitter), 1.0)
+	if progress_counter != "":
+		WorldState.add_counter(progress_counter)
+	if _alive.is_empty():
+		_clear()
+
+func _clear() -> void:
+	if cleared_flag != "":
+		WorldState.set_flag(cleared_flag, true)
+
+func _is_finished() -> bool:
+	if respawn_mode == Respawn.INTERVAL:
+		return false                     # nhóm hồi theo giờ không bao giờ "xong"
+	if cleared_flag != "" and WorldState.is_set(cleared_flag):
+		return true
+	return respawn_mode == Respawn.QUEST and quest_id != &"" and QuestManager.is_done(quest_id)
+
+# =================== QUEST: reset khi người chơi chết ===================
+
+func _on_player_died() -> void:
+	if respawn_mode != Respawn.QUEST or not reset_on_player_death or _is_finished():
+		return
+	reset_group.call_deferred()
+
+## Đưa nhóm về đủ quái như lúc mới nạp khu vực; progress_counter về 0.
+## Con còn sống: về chỗ cũ, hồi đầy, bỏ mục tiêu. Chỗ trống: lấy quái từ pool.
+func reset_group() -> void:
+	for slot in _slots:
+		var e := slot.enemy
+		if is_instance_valid(e) and e.health and not e.health.is_dead:
+			e.global_position = slot.pos
+			e.reset_for_spawn()
+			if shared_home:
+				e.home_position = global_position
+		else:
+			slot.enemy = null
+			_spawn(slot)
+	if progress_counter != "":
+		WorldState.set_flag(progress_counter, 0)
+
+# =================== INTERVAL: hồi theo giờ ===================
+
+func _tick_respawns(delta: float) -> void:
+	for slot in _slots:
+		if slot.timer < 0.0:
+			continue
+		slot.timer -= delta
+		if slot.timer > 0.0:
+			continue
+		if max_respawns >= 0 and _respawned >= max_respawns:
+			slot.timer = -1.0            # hết lượt hồi
+			continue
+		if _can_respawn(slot) and _spawn(slot):
+			_respawned += 1
+		else:
+			slot.timer = retry_interval
+
+func _can_respawn(slot: Slot) -> bool:
+	if not _flags_allow():
+		return false
+	if CutsceneDirector.is_world_held():
+		return false
+	var player := get_tree().get_first_node_in_group(Constants.Groups.PLAYER) as Node3D
+	if player and player.global_position.distance_to(slot.pos) < min_player_distance:
+		return false
+	return not _is_on_screen(slot.pos)
+
+func _flags_allow() -> bool:
+	for f in require_flags:
+		if not WorldState.is_set(f):
+			return false
+	for f in block_flags:
+		if WorldState.is_set(f):
+			return false
+	return true
+
+## Chỗ sinh (kể cả lề quanh nó) có lọt vào khung hình camera không.
+func _is_on_screen(pos: Vector3) -> bool:
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		return false
+	var m := screen_margin
+	for off in [Vector3.ZERO, Vector3(m, 0, 0), Vector3(-m, 0, 0),
+			Vector3(0, 0, m), Vector3(0, 0, -m), Vector3(0, m, 0)]:
+		if cam.is_position_in_frustum(pos + off):
+			return true
+	return false
+
+func _spawn(slot: Slot) -> bool:
+	if slot.scene == null:
+		return false
+	var e := PoolManager.acquire(slot.scene, self, slot.pos, Callable(), pool_tag) as EnemyCharacter
+	if e == null:
+		return false
+	e.patrol_points = slot.patrol_points
+	_bind(e, slot)
+	return true
+
+# =================== Đàn / quấy phá ===================
+
+func _tick_harass(delta: float) -> void:
 	if harass_targets.is_empty() or _alive.is_empty():
 		return
 	_harass_timer -= delta
@@ -56,19 +244,6 @@ func _physics_process(delta: float) -> void:
 		if is_instance_valid(n):
 			(n as EnemyCharacter).harass(pool.pick_random())
 
-func _on_entity_died(entity: Node, _killer: Node) -> void:
-	if not _alive.has(entity):
-		return                           # quái của nhóm khác, hoặc Player
-	_alive.erase(entity)
-	if progress_counter != "":
-		WorldState.add_counter(progress_counter)
-	if _alive.is_empty():
-		_clear()
-
-func _clear() -> void:
-	if cleared_flag != "":
-		WorldState.set_flag(cleared_flag, true)
-		
 func _on_member_alerted(new_target: Node3D) -> void:
 	for n in _alive:
 		if is_instance_valid(n):

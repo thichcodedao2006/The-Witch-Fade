@@ -19,6 +19,9 @@ extends Node3D
 @export var jitter := 0.12
 ## Lùi đốm bụi về phía sau theo hướng di chuyển (mét).
 @export var trail_back := 0.15
+## Số đốm bụi / vòng bụi dựng sẵn trong pool.
+@export var prewarm_puffs := 12
+@export var prewarm_rings := 2
 
 var _last_anim := &""
 var _last_u := 0.0
@@ -34,6 +37,11 @@ func _ready() -> void:
 	if anim_player == null and body:
 		anim_player = body.get_node_or_null("AnimationPlayer") as AnimationPlayer
 	_build_materials()
+	if puff_scene:
+		PoolManager.prewarm(puff_scene, prewarm_puffs)
+	for t in tiers:
+		if t and t.scene:
+			PoolManager.prewarm(t.scene, prewarm_rings)
 
 func _physics_process(_delta: float) -> void:
 	if anim_player == null or puff_scene == null:
@@ -99,13 +107,6 @@ func _build_materials() -> void:
 
 func _spawn(tier: DustTier) -> void:
 	var scene := tier.scene if tier.scene else puff_scene
-	var puff := scene.instantiate() as GPUParticles3D
-	if puff == null:
-		return
-	if not _materials.is_empty():
-		puff.material_override = _materials.pick_random()
-	get_tree().current_scene.add_child(puff)
-
 	var j := 0.0 if tier.scene else jitter
 	var pos := global_position + Vector3(
 		randf_range(-j, j), 0.0, randf_range(-j, j))
@@ -113,13 +114,18 @@ func _spawn(tier: DustTier) -> void:
 		var v := Vector3(body.velocity.x, 0.0, body.velocity.z)
 		if v.length() > 0.1:
 			pos -= v.normalized() * trail_back
-	puff.global_position = pos
+
+	var puff := PoolManager.acquire(scene, get_tree().current_scene, pos) as GPUParticles3D
+	if puff == null:
+		return
+	if not _materials.is_empty():
+		puff.material_override = _materials.pick_random()
 	puff.scale = Vector3.ONE * tier.size
 	puff.amount_ratio = tier.amount
 	puff.speed_scale = tier.speed
 	puff.one_shot = true
-	puff.emitting = true
-	puff.finished.connect(puff.queue_free)
+	PoolManager.release_on(puff, &"finished")
+	puff.restart()
 
 func _default_tiers() -> Array[DustTier]:
 	var list: Array[DustTier] = []

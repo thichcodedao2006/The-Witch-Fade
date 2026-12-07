@@ -28,13 +28,16 @@ func _enter() -> void:
 	EventBus.entity_died.emit(e, null)
 	
 
-	# Giữ frame chết, chìm xuống đất, rồi tự xóa
+	# Giữ frame chết, chìm xuống đất, rồi trả về pool (quái không thuộc pool vẫn queue_free)
 	var tween := e.create_tween()
+	e.death_tween = tween
 	tween.tween_interval(hold_time)
 	if e.sprite:
 		tween.tween_property(e.sprite, "position:y", e.sprite.position.y - sink_depth, sink_time) \
 			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tween.tween_callback(e.queue_free)
+	tween.tween_callback(func() -> void:
+		if is_instance_valid(e) and e.health and e.health.is_dead:
+			PoolManager.release(e))
 
 func take_hit(_result: DamageResult) -> void:
 	pass                                                   # đã chết thì bỏ qua mọi đòn

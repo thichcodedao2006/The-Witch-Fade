@@ -50,3 +50,10 @@ func flash() -> void:
 	_tween.tween_method(
 		func(v: float): _material.set_shader_parameter("flash_amount", v),
 		1.0, 0.0, duration)
+
+## Tắt chớp trắng ngay (quái được sinh lại).
+func reset() -> void:
+	if _tween and _tween.is_valid():
+		_tween.kill()
+	if _material:
+		_material.set_shader_parameter("flash_amount", 0.0)

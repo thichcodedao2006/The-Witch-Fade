@@ -1,9 +1,12 @@
 villager_hang_rau: Ơ... im hẳn rồi. Bầy Ong... đi hết thật rồi sao?
-villager_tieu_phu: Tôi thấy tận mắt! Có người đánh tan cả đàn, ngoài cổng lẫn trong làng.
+villager_tieu_phu: Hình như tôi đã thấy tận mắt! Có người đánh tan cả đàn, ngoài cổng lẫn trong làng.
 villager_hai_nam: Là ai vậy? Đâu phải người làng mình...
-villager_hang_rau: Áo choàng đen kìa... trông như một phù thủy.
-villager_tieu_phu: Phù thủy hay gì thì cũng vừa cứu mạng cả làng này đấy.
+villager_hang_rau: Chiếc áo choàng kia... Vị sứ giả đó là ai vậy?
+villager_tieu_phu: Dù là ai đi chăng nữa thì chính người đó vừa cứu mạng chúng ta đấy, biết ơn xíu đi.
 villager_hai_nam: Suỵt! Người ta đang nhìn qua đây kìa!
 witch: ...Mọi người không sao chứ?
-villager_hang_rau: D-dạ không sao! Cảm ơn cô, cảm ơn cô nhiều lắm!
+villager_hang_rau: D-dạ không sao! Chúng tôi cảm ơn cậu nhiều lắm chàng trai trẻ.
+villager_tieu_phu: Đúng vậy, nếu không có cậu, chắc ngày ăn giỗ của dân làng tụi tôi chung 1 ngày quá.
+witch: Mọi người khách sáo quá. Cứu người là lẽ đương nhiên mà.
+villager_hang_rau: (Phải đi báo cho người ở các làng bên mới được)
 [signal arg="quest:objective:mq_moc_01:2"]

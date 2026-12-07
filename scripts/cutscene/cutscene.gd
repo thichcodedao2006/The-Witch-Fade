@@ -19,11 +19,13 @@ enum WorldMode {
 ## Chỉ chiếu một lần, kể cả sau khi load lại checkpoint đã qua cảnh này.
 @export var once := true
 @export var world_mode := WorldMode.FREEZE
+## Tên cờ "đã chiếu" cố định (vd. "moc_village_siege"). Trống: dùng đường dẫn node (đổi tên node là mất).
+@export var save_id := ""
 
 var _seen_flag := ""
 
 func _ready() -> void:
-	_seen_flag = "cutscene." + String(get_path()).md5_text().left(12)
+	_seen_flag = "cutscene." + (save_id if save_id != "" else String(get_path()).md5_text().left(12))
 	if once and WorldState.is_set(_seen_flag):
 		queue_free()
 		return
