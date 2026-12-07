@@ -1,0 +1,115 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://c2q7ffw0kkbyb" path="res://scenes/skills/player/moc/instances/leaf_arc.gd" id="1_tctsr"]
+[ext_resource type="PackedScene" path="res://scenes/skills/player/moc/effects/leaf_hit_effect.tscn" id="2_e0xxa"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-00/MOC-00_leaf_frames.tres" id="2_tctsr"]
+[ext_resource type="Texture2D" uid="uid://s43fv6fvvoji" path="res://assets/vfx/moc/MOC-00/leaf_particle_0.png" id="4_isvap"]
+[ext_resource type="Texture2D" uid="uid://cwe5n1cfjg1wm" path="res://assets/vfx/moc/MOC-00/leaf_particle_3.png" id="5_hbtk1"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_tctsr"]
+radius = 0.46
+
+[sub_resource type="Gradient" id="Gradient_hbtk1"]
+colors = PackedColorArray(1, 1, 1, 0.9, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_evqjq"]
+gradient = SubResource("Gradient_hbtk1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_01hw1"]
+lifetime_randomness = 0.3
+angle_max = 360.0
+direction = Vector3(0, 0, 0)
+initial_velocity_min = 0.1
+initial_velocity_max = 0.4
+gravity = Vector3(0, -0.8, 0)
+scale_min = 0.8
+scale_max = 1.2
+color_ramp = SubResource("GradientTexture1D_evqjq")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_blnyb"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("4_isvap")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_4pcoy"]
+material = SubResource("StandardMaterial3D_blnyb")
+size = Vector2(0.45, 0.45)
+
+[sub_resource type="Gradient" id="Gradient_sjodw"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_uatsq"]
+gradient = SubResource("Gradient_sjodw")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_evqjq"]
+lifetime_randomness = 0.3
+direction = Vector3(0, 0, 0)
+initial_velocity_min = 0.05
+initial_velocity_max = 0.2
+gravity = Vector3(0, 0, 0)
+scale_min = 0.8
+scale_max = 1.2
+color_ramp = SubResource("GradientTexture1D_uatsq")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_01hw1"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("5_hbtk1")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_blnyb"]
+material = SubResource("StandardMaterial3D_01hw1")
+size = Vector2(0.45, 0.45)
+
+[node name="LeafArc" type="Area3D" node_paths=PackedStringArray("visual")]
+script = ExtResource("1_tctsr")
+visual = NodePath("Visual")
+hit_effect = ExtResource("2_e0xxa")
+
+[node name="Visual" type="Node3D" parent="."]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 0, 0)
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="Visual"]
+pixel_size = 0.03
+alpha_cut = 1
+texture_filter = 0
+render_priority = 1
+sprite_frames = ExtResource("2_tctsr")
+animation = &"fly"
+autoplay = "fly"
+
+[node name="Trail" type="AnimatedSprite3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6109843, -0.013193488, -0.11686796)
+pixel_size = 0.03
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = ExtResource("2_tctsr")
+animation = &"trail"
+autoplay = "trail"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13920659, 0.15, 0)
+shape = SubResource("SphereShape3D_tctsr")
+
+[node name="TrailParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+amount = 10
+lifetime = 0.25
+process_material = SubResource("ParticleProcessMaterial_01hw1")
+draw_pass_1 = SubResource("QuadMesh_4pcoy")
+
+[node name="SparkleParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+amount = 6
+lifetime = 0.2
+process_material = SubResource("ParticleProcessMaterial_evqjq")
+draw_pass_1 = SubResource("QuadMesh_blnyb")

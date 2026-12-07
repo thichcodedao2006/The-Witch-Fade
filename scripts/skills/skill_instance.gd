@@ -11,6 +11,13 @@ extends Node
 ## Hiệu ứng tại điểm thi triển lúc vừa bấm (tùy chọn). Hiện trước khi skill chạy.
 @export var cast_effect: PackedScene
 
+@export_group("Chân sprite người dùng")
+## Đặt VFX theo chỗ chân nhân vật HIỆN trên màn hình thay vì gốc node
+## (Sprite3D của player được đẩy lên trước nên hai điểm này lệch nhau). Dùng qua _visual_feet_offset().
+@export var follow_sprite_feet := true
+## Hàng pixel của bàn chân trong ô sprite người dùng (ô 160, chân ở hàng 136).
+@export var sprite_feet_row := 136.0
+
 var data: SkillData
 var caster: BaseCharacter
 ## Skill AIM_RELEASE: số giây người chơi đã giữ phím trước khi thả. SkillCaster gán ngay trước
@@ -50,6 +57,19 @@ func get_cooldown_delay() -> float:
 ## SkillCaster bỏ qua lần nhấn này (không nhắm, không báo hồi chiêu).
 func on_recast_pressed() -> bool:
 	return false
+	
+## Mana cho lần thi triển kế tiếp. Lớp con ghi đè (vd. Bãi Gai: hạt ném tiếp trong combo miễn phí).
+func get_mana_cost(level: int) -> float:
+	return data.get_mana_cost(level) if data else 0.0
+
+## SkillCaster có đặt hồi chiêu ngay sau lần thi triển vừa rồi không.
+## false: skill tự gọi SkillCaster.start_cooldown() khi xong (vd. Bãi Gai hết combo).
+func starts_cooldown_on_cast() -> bool:
+	return true
+
+## Phần còn lại của cửa sổ combo (1 → 0). > 0: HUD vẽ vòng xanh quanh ô skill.
+func get_combo_ratio() -> float:
+	return 0.0
 
 ## Skill AIM_RELEASE: SkillCaster gọi lúc bắt đầu giữ phím, mỗi frame khi đang giữ (held = số giây
 ## đã giữ), và khi thả / hủy (casted = đã thi triển chưa). Lớp con ghi đè để làm hiệu ứng tụ lực.
@@ -114,3 +134,29 @@ func spawn_entity(scene: PackedScene, pos: Vector3, level: int, dir: Vector3,
 		before_add.call(e)
 	world().add_child(e)
 	return e
+
+## Điểm trên mặt đất mà camera thấy trùng với bàn chân trong sprite người dùng, tính từ gốc nhân vật.
+## Sprite3D billboard: chân nằm dưới tâm hình theo trục "lên" của camera; chiếu điểm đó dọc
+## hướng nhìn của camera xuống mặt đất. Không có Sprite3D / camera thì trả về 0.
+## Dùng chung cho Rễ Trói (vòng xanh), Hỏa Ngục (vòng, cầu), Bãi Gai (vòng Vững).
+func _visual_feet_offset() -> Vector3:
+	if not follow_sprite_feet or not is_instance_valid(caster):
+		return Vector3.ZERO
+	var spr := caster.get_node_or_null(^"Sprite3D") as Sprite3D
+	var cam := get_viewport().get_camera_3d()
+	if spr == null or cam == null:
+		return Vector3.ZERO
+	var cell_h := 160.0
+	if spr.texture:
+		cell_h = spr.texture.get_height() / float(maxi(spr.vframes, 1))
+	var below_px := sprite_feet_row - cell_h * 0.5 - spr.offset.y
+	var cb := cam.global_transform.basis
+	var feet := spr.global_position - cb.y.normalized() * below_px * spr.pixel_size
+	var view := -cb.z.normalized()
+	var ground_y := caster.global_position.y
+	if absf(view.y) < 0.01:
+		return Vector3.ZERO
+	var hit := feet + view * ((ground_y - feet.y) / view.y)
+	var off := hit - caster.global_position
+	off.y = 0.0
+	return off

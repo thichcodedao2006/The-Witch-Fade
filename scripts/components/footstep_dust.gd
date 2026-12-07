@@ -9,6 +9,8 @@ extends Node3D
 @export var anim_player: AnimationPlayer
 ## Scene đốm bụi (GPUParticles3D, One Shot).
 @export var puff_scene: PackedScene
+## Vòng bụi khi tiếp đất (dust_ring.tscn). Dùng cho mức "land" mặc định.
+@export var ring_scene: PackedScene
 ## Các kiểu bụi. Mỗi đốm chọn ngẫu nhiên 1 texture. Để trống: dùng texture có sẵn trong puff_scene.
 @export var textures: Array[Texture2D] = []
 ## Các mức bụi. Để trống: dùng mặc định walk / sprint / dash_roll.
@@ -96,15 +98,17 @@ func _build_materials() -> void:
 		_materials.append(m)
 
 func _spawn(tier: DustTier) -> void:
-	var puff := puff_scene.instantiate() as GPUParticles3D
+	var scene := tier.scene if tier.scene else puff_scene
+	var puff := scene.instantiate() as GPUParticles3D
 	if puff == null:
 		return
 	if not _materials.is_empty():
 		puff.material_override = _materials.pick_random()
 	get_tree().current_scene.add_child(puff)
 
+	var j := 0.0 if tier.scene else jitter
 	var pos := global_position + Vector3(
-		randf_range(-jitter, jitter), 0.0, randf_range(-jitter, jitter))
+		randf_range(-j, j), 0.0, randf_range(-j, j))
 	if body:
 		var v := Vector3(body.velocity.x, 0.0, body.velocity.z)
 		if v.length() > 0.1:
@@ -123,4 +127,9 @@ func _default_tiers() -> Array[DustTier]:
 	list.append(DustTier.make("sprint", PackedFloat32Array([0.0, 0.5]), 1.0, 0.6, 1.1))
 	# Lộn: lao xuống (khung 2), lăn trên đất (khung 5), đứng dậy (khung 8) / 12 khung
 	list.append(DustTier.make("dash_roll", PackedFloat32Array([0.15, 0.42, 0.68]), 1.35, 1.0))
+		# Tiếp đất: gối chạm đất ở khung 2 / 12 → một vòng bụi toả ra
+	if ring_scene:
+		var land := DustTier.make("land", PackedFloat32Array([0.17]), 1.0, 1.0)
+		land.scene = ring_scene
+		list.append(land)
 	return list

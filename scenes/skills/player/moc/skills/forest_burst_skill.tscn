@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://dhrufeod6qowe" path="res://scenes/skills/player/moc/skills/forest_burst_skill.gd" id="1_skill"]
+[ext_resource type="PackedScene" path="res://scenes/skills/player/moc/instances/forest_field.tscn" id="2_field"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-09/MOC-09_fx_frames.tres" id="3_fx"]
+
+[node name="ForestBurstSkill" type="Node"]
+script = ExtResource("1_skill")
+field_scene = ExtResource("2_field")
+fx_frames = ExtResource("3_fx")
+skill_id = &"MOC-09"

@@ -21,6 +21,10 @@ func _ready() -> void:
 	if health == null:
 		push_warning("%s: không tìm thấy HealthComponent trên %s" % [name, owner.name])
 
+## Chủ của vùng nhận đòn đang bay (không giẫm lên vùng trên mặt đất).
+func is_flying() -> bool:
+	return owner != null and owner.has_method(&"is_flying") and owner.call(&"is_flying")
+
 func receive_hit(packet: DamagePacket) -> void:
 	if owner and owner.is_in_group(Constants.Groups.PLAYER) and CutsceneDirector.is_player_protected():
 		return
@@ -29,6 +33,8 @@ func receive_hit(packet: DamagePacket) -> void:
 	var before := health.current
 	var result := DamageCalculator.calculate(packet, stats, element, damage_multiplier)
 	var dealt := health.take_damage(result.amount, packet.source)
+	if status and dealt > 0.0 and not packet.tags.has(&"dot"):
+		status.break_on_hit()                    # Ngủ: trúng đòn trực tiếp thì tỉnh (trước khi state xử lý)
 	print("%s | tính ra %.1f | trừ thật %.1f | máu %.1f → %.1f" % [
 	owner.name, result.amount, dealt, before, health.current])
 	hit_received.emit(result, dealt)

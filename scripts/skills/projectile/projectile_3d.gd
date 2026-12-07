@@ -2,6 +2,9 @@
 class_name Projectile3D
 extends HitArea3D
 
+## Mọi viên đạn vào nhóm này (vùng chặn đạn như sương MOC-07 tìm theo nhóm).
+const GROUP := &"projectile"
+
 ## Script gốc của scene đạn. Bay thẳng trên mặt phẳng XZ, trúng HurtArea đầu tiên
 ## thì hiện hiệu ứng trúng và tự hủy. ProjectileSkill gán dữ liệu lúc chạy trước add_child().
 
@@ -43,6 +46,7 @@ func _ready() -> void:
 	auto_hit_on_enter = true
 	collision_layer = 0
 	super._ready()
+	add_to_group(GROUP)
 	CutsceneDirector.join_world_hold(self)
 	hitted.connect(_on_hitted)
 	_velocity = direction.normalized() * speed
@@ -75,6 +79,12 @@ func _physics_process(delta: float) -> void:
 func _on_reach_max_distance() -> void:
 	_done = true
 	queue_free()
+
+## Bị chặn giữa đường (vd. sương MOC-07): biến mất tại chỗ, có hit_effect như khi trúng.
+func block() -> void:
+	if _done:
+		return
+	_finish(global_position)
 
 func hit(hurt_area: Area3D) -> bool:
 	if _done:

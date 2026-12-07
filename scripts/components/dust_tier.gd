@@ -12,6 +12,8 @@ extends Resource
 @export_range(0.0, 1.0, 0.05) var amount := 0.5
 ## Tốc độ chạy hạt: lớn thì bung nhanh, tan nhanh.
 @export var speed := 1.0
+## Scene bụi riêng cho mức này (vd. vòng bụi tiếp đất). Để trống: dùng puff_scene của FootstepDust.
+@export var scene: PackedScene
 
 static func make(p_anim: String, p_phases: PackedFloat32Array, p_size: float,
 		p_amount: float, p_speed := 1.0) -> DustTier:

@@ -1,0 +1,224 @@
+{
+ "code": "NPC02",
+ "folder": "NPC02_chu_thanh",
+ "frame_size": 160,
+ "hframes": 16,
+ "vframes": 38,
+ "frame_count": 608,
+ "direction_order": [
+  "down",
+  "down_right",
+  "right",
+  "up_right",
+  "up",
+  "up_left",
+  "left",
+  "down_left"
+ ],
+ "ground_y": 136,
+ "name": "Chủ thành",
+ "age": "~45",
+ "height_cm": 181,
+ "height_px": 99,
+ "pixel_size": 0.0182,
+ "offset": [
+  0,
+  56
+ ],
+ "style": "v6 (cùng kiểu new_witch)",
+ "layout": "khung đánh số liên tục theo hàng (hframes = 16); mỗi anim x hướng là một dải liên tục bắt đầu ở first_frame[hướng]",
+ "animations": {
+  "idle": {
+   "frames": 6,
+   "fps": 3,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 0,
+    "down_right": 6,
+    "right": 12,
+    "up_right": 18,
+    "up": 24,
+    "up_left": 30,
+    "left": 36,
+    "down_left": 42
+   }
+  },
+  "walk": {
+   "frames": 8,
+   "fps": 7,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 48,
+    "down_right": 56,
+    "right": 64,
+    "up_right": 72,
+    "up": 80,
+    "up_left": 88,
+    "left": 96,
+    "down_left": 104
+   }
+  },
+  "talk": {
+   "frames": 6,
+   "fps": 6,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 112,
+    "down_right": 118,
+    "right": 124,
+    "up_right": 130,
+    "up": 136,
+    "up_left": 142,
+    "left": 148,
+    "down_left": 154
+   }
+  },
+  "brood": {
+   "frames": 8,
+   "fps": 5,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 160,
+    "down_right": 168,
+    "right": 176,
+    "up_right": 184,
+    "up": 192,
+    "up_left": 200,
+    "left": 208,
+    "down_left": 216
+   }
+  },
+  "read_letter": {
+   "frames": 6,
+   "fps": 5,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 224,
+    "down_right": 230,
+    "right": 236,
+    "up_right": 242,
+    "up": 248,
+    "up_left": 254,
+    "left": 260,
+    "down_left": 266
+   }
+  },
+  "point": {
+   "frames": 6,
+   "fps": 7,
+   "loop": false,
+   "size": 160,
+   "first_frame": {
+    "down": 272,
+    "down_right": 278,
+    "right": 284,
+    "up_right": 290,
+    "up": 296,
+    "up_left": 302,
+    "left": 308,
+    "down_left": 314
+   }
+  },
+  "listen": {
+   "frames": 6,
+   "fps": 5,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 320,
+    "down_right": 326,
+    "right": 332,
+    "up_right": 338,
+    "up": 344,
+    "up_left": 350,
+    "left": 356,
+    "down_left": 362
+   }
+  },
+  "drink": {
+   "frames": 6,
+   "fps": 6,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 368,
+    "down_right": 374,
+    "right": 380,
+    "up_right": 386,
+    "up": 392,
+    "up_left": 398,
+    "left": 404,
+    "down_left": 410
+   }
+  },
+  "sit": {
+   "frames": 6,
+   "fps": 4,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 416,
+    "down_right": 422,
+    "right": 428,
+    "up_right": 434,
+    "up": 440,
+    "up_left": 446,
+    "left": 452,
+    "down_left": 458
+   }
+  },
+  "command": {
+   "frames": 6,
+   "fps": 8,
+   "loop": false,
+   "size": 160,
+   "first_frame": {
+    "down": 464,
+    "down_right": 470,
+    "right": 476,
+    "up_right": 482,
+    "up": 488,
+    "up_left": 494,
+    "left": 500,
+    "down_left": 506
+   }
+  },
+  "retreat": {
+   "frames": 8,
+   "fps": 7,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 512,
+    "down_right": 520,
+    "right": 528,
+    "up_right": 536,
+    "up": 544,
+    "up_left": 552,
+    "left": 560,
+    "down_left": 568
+   }
+  },
+  "scared": {
+   "frames": 4,
+   "fps": 10,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 576,
+    "down_right": 580,
+    "right": 584,
+    "up_right": 588,
+    "up": 592,
+    "up_left": 596,
+    "left": 600,
+    "down_left": 604
+   }
+  }
+ }
+}

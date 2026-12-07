@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://c28rm0qgxnquh" path="res://scripts/vfx/one_shot_effect.gd" id="1_fx"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-02/MOC-02_ground_frames.tres" id="2_frames"]
+[ext_resource type="Texture2D" uid="uid://ctwiotpxgpuew" path="res://assets/vfx/moc/MOC-02/particle_1.png" id="3_dirt"]
+[ext_resource type="Texture2D" uid="uid://b5ggg1od2py30" path="res://assets/vfx/moc/MOC-02/particle_3.png" id="4_sprout"]
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fade"]
+gradient = SubResource("Gradient_fade")
+
+[sub_resource type="ParticleProcessMaterial" id="PPM_dirt"]
+lifetime_randomness = 0.4
+emission_shape = 1
+emission_sphere_radius = 0.15
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+spread = 70.0
+initial_velocity_min = 1.5
+initial_velocity_max = 3.0
+gravity = Vector3(0, -8, 0)
+damping_min = 1.0
+damping_max = 2.5
+scale_min = 0.6
+scale_max = 1.0
+color_ramp = SubResource("GradientTexture1D_fade")
+
+[sub_resource type="StandardMaterial3D" id="Mat_dirt"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("3_dirt")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="Quad_dirt"]
+material = SubResource("Mat_dirt")
+size = Vector2(0.45, 0.45)
+
+[sub_resource type="ParticleProcessMaterial" id="PPM_sprout"]
+lifetime_randomness = 0.3
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.05
+emission_ring_radius = 0.9
+emission_ring_inner_radius = 0.6
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+spread = 20.0
+initial_velocity_min = 0.6
+initial_velocity_max = 1.4
+gravity = Vector3(0, -1, 0)
+scale_min = 0.7
+scale_max = 1.1
+color_ramp = SubResource("GradientTexture1D_fade")
+
+[sub_resource type="StandardMaterial3D" id="Mat_sprout"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("4_sprout")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="Quad_sprout"]
+material = SubResource("Mat_sprout")
+size = Vector2(0.4, 0.4)
+
+[node name="RootCastRing" type="Node3D"]
+script = ExtResource("1_fx")
+lifetime = 0.55
+
+[node name="Ring" type="AnimatedSprite3D" parent="."]
+pixel_size = 0.03125
+axis = 1
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = ExtResource("2_frames")
+animation = &"cast_ring"
+
+[node name="DirtPuff" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 10
+lifetime = 0.45
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("PPM_dirt")
+draw_pass_1 = SubResource("Quad_dirt")
+
+[node name="Sprouts" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 8
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.8
+process_material = SubResource("PPM_sprout")
+draw_pass_1 = SubResource("Quad_sprout")

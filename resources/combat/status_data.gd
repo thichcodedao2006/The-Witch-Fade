@@ -25,6 +25,8 @@ enum VfxAnchor { FEET, CENTER, HEAD }
 @export var modifiers_scale_with_stacks := false
 ## Mục tiêu không di chuyển được (Trói). Vẫn tấn công tại chỗ.
 @export var blocks_movement := false
+## Mục tiêu không di chuyển và không ra đòn (Choáng, Ngủ). Tự tính là khóa di chuyển.
+@export var blocks_actions := false
 ## Sát thương mỗi giây, mỗi tầng (Ký Sinh 8, Thiêu đốt 6).
 @export var damage_per_second := 0.0
 @export var tick_interval := 1.0
@@ -32,11 +34,16 @@ enum VfxAnchor { FEET, CENTER, HEAD }
 @export var heal_source_ratio := 0.0
 ## Sau khi hết, mục tiêu miễn hiệu ứng này trong N giây (Trói: 3 s).
 @export var immunity_after := 0.0
+## Trúng sát thương trực tiếp (không phải DoT Độc / Cháy) thì mất hiệu ứng ngay (Ngủ: tỉnh dậy).
+@export var break_on_direct_hit := false
 
 @export_group("Boss")
 @export var boss_rule: Constants.BossRule = Constants.BossRule.NORMAL
 ## Dùng khi boss_rule = CONVERT_TO_SLOW (Trói → Chậm 30%).
 @export var boss_replacement: StatusData
+## Nhân thời gian hiệu ứng trên boss / mini-boss (Ngủ 3 s: boss × 0,333 = 1 s, mini-boss × 0,5 = 1,5 s).
+@export var boss_duration_mult := 1.0
+@export var miniboss_duration_mult := 1.0
 
 @export_group("VFX")
 ## Scene VFX gắn lên mục tiêu suốt thời gian hiệu ứng (ưu tiên hơn vfx_frames).
