@@ -261,9 +261,15 @@ func _setup_flip_rig() -> void:
 func _fit_flip_layer() -> void:
 	var scr := TWFUI.screen_size(self)
 	if _flip_layer and is_instance_valid(_flip_layer):
-		TWFUI.fit_control(_flip_layer, scr)
+		TWFUI.fit_control_centered(_flip_layer, scr)
+		# Ảnh chụp màn hình có kích thước = cả cửa sổ → HoldFrame phải phủ kín cả cửa sổ,
+		# không phải chỉ khung 1920×1080 (nếu không ảnh bị nén ngang khi màn hình khác 16:9).
+		if _hold_frame and is_instance_valid(_hold_frame):
+			var s := _flip_layer.scale.x
+			_hold_frame.position = -_flip_layer.position / s
+			_hold_frame.size = scr / s
 	if _trans_layer and is_instance_valid(_trans_layer):
-		TWFUI.fit_control(_trans_layer, scr)
+		TWFUI.fit_control_centered(_trans_layer, scr)
 
 func is_open() -> bool:
 	return visible
@@ -359,7 +365,7 @@ func _play_open_sequence(page_name: String) -> void:
 	_trans_layer.visible = false
 	_opening = false
 	page.pivot_offset = Vector2.ZERO
-	TWFUI.fit_control(page, TWFUI.screen_size(page))
+	TWFUI.fit_control_centered(page, TWFUI.screen_size(page))
 
 	# Chạy tiếp 1 nhịp lật trang 3D Realistic Curl nhanh để mở vào trang đích
 	if not to_halves.is_empty():
@@ -436,7 +442,7 @@ func _finish_close_immediate() -> void:
 		p.visible = false
 		p.modulate.a = 1.0
 		p.pivot_offset = Vector2.ZERO
-		TWFUI.fit_control(p, TWFUI.screen_size(p))
+		TWFUI.fit_control_centered(p, TWFUI.screen_size(p))
 	_set_dock_visible(true)
 	visible = false
 	current = ""
@@ -455,7 +461,7 @@ func _cancel_transition() -> void:
 	for p in pages.values():
 		p.modulate.a = 1.0
 		p.pivot_offset = Vector2.ZERO
-		TWFUI.fit_control(p, TWFUI.screen_size(p))
+		TWFUI.fit_control_centered(p, TWFUI.screen_size(p))
 
 func toggle(page_name: String) -> void:
 	if visible and current == page_name:
@@ -674,7 +680,7 @@ func _restore_captured_page() -> void:
 		p.reparent(self, false)
 		move_child(p, mini(_captured_index, get_child_count() - 1))
 		p.set_block_signals(false)
-	TWFUI.fit_control(p, TWFUI.screen_size(p))
+	TWFUI.fit_control_centered(p, TWFUI.screen_size(p))
 
 func _hide_page_tooltip(page: Control) -> void:
 	var tt := page.get_node_or_null("Tooltip") as Control

@@ -45,9 +45,9 @@ var _selected := ""
 
 func _ready() -> void:
 	# phủ kín khung hiển thị và giữ tỉ lệ
-	TWFUI.fit_control(self, TWFUI.screen_size(self))
+	TWFUI.fit_control_centered(self, TWFUI.screen_size(self))
 	if Engine.is_editor_hint(): return
-	get_viewport().size_changed.connect(func(): TWFUI.fit_control(self, TWFUI.screen_size(self)))
+	get_viewport().size_changed.connect(func(): TWFUI.fit_control_centered(self, TWFUI.screen_size(self)))
 	for b in filters.get_children():
 		b.pressed.connect(_on_filter.bind(String(b.get_meta("filter"))))
 	book.tab_pressed.connect(func(t: String): tab_changed.emit(t))

@@ -19,7 +19,7 @@
 &"portraits": {
 "default": {
 "export_overrides": {
-"image": "\"res://assets/characters/npc/NPC06_chu_thuong/dialog_portraits/chu_thuong_neutral.png\""
+"image": "\"res://assets/characters/npc_v1/NPC06_chu_thuong/dialog_portraits/chu_thuong_neutral.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -28,7 +28,7 @@
 },
 "sad": {
 "export_overrides": {
-"image": "\"res://assets/characters/npc/NPC06_chu_thuong/dialog_portraits/chu_thuong_sad.png\""
+"image": "\"res://assets/characters/npc_v1/NPC06_chu_thuong/dialog_portraits/chu_thuong_sad.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),

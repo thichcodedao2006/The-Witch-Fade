@@ -4,12 +4,11 @@
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_4hgso"]
 [ext_resource type="Shader" uid="uid://dpb5eo32g50ae" path="res://assets/shaders/post/depth_haze.gdshader" id="2_8cxpy"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_ejn1j"]
-[ext_resource type="PackedScene" uid="uid://dcyql2djk0qf1" path="res://scenes/npc/moc/companion.tscn" id="4_6252v"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="4_xghvy"]
 [ext_resource type="Shader" uid="uid://cgnb5ur7cswd1" path="res://assets/shaders/stylized_sky.gdshader" id="5_tdyr3"]
 [ext_resource type="MeshLibrary" uid="uid://bb2j4sswll752" path="res://assets/meshes/map_object_library.meshlib" id="7_2a27j"]
 [ext_resource type="Shader" uid="uid://d3jxdmqjmfl5q" path="res://assets/shaders/enemy/hit_flash.gdshader" id="7_swhve"]
-[ext_resource type="Texture2D" uid="uid://cd6kdg7xmw6pf" path="res://assets/characters/new_witch/spritesheets/new_witch_cast_target.png" id="8_4utn3"]
+[ext_resource type="Texture2D" uid="uid://bi7h01j3372lv" path="res://assets/characters/new_witch/spritesheets/new_witch_cast_ground.png" id="8_swhve"]
 [ext_resource type="PackedScene" uid="uid://b0s74132jvx2x" path="res://ui/scenes/hud/hud.tscn" id="13_f8gpv"]
 [ext_resource type="Script" uid="uid://c1rvafamyl7fi" path="res://scripts/utils/tile_seam_fix.gd" id="13_n7tmx"]
 [ext_resource type="MeshLibrary" uid="uid://d2rox15qvxcc8" path="res://assets/meshes/HeMoc_DiaHinh_v2/HeMoc_DiaHinh_v2.meshlib" id="15_fcgcq"]
@@ -59,7 +58,6 @@
 [ext_resource type="Resource" uid="uid://dlyvipqxofyqn" path="res://resources/npc/moc/villagers/villager_male_npc_6.tres" id="52_fj8i2"]
 [ext_resource type="Script" uid="uid://cos77kevm7be4" path="res://scripts/cutscene/steps/camera_fov_step.gd" id="56_pwwxk"]
 [ext_resource type="PackedScene" uid="uid://b6pyuh51ao1lr" path="res://scenes/cutscenes/opening_cutscene.tscn" id="65_gatjw"]
-[ext_resource type="PackedScene" uid="uid://c4dbmdvx0qvd8" path="res://scenes/zones/scout_zone.tscn" id="66_74hrj"]
 [ext_resource type="PackedScene" path="res://scenes/objects/fallen_tree/fallen_dead_tree.tscn" id="67_fallen_tree"]
 [ext_resource type="PackedScene" path="res://scenes/objects/interactables/small_hive_cluster.tscn" id="69_small_hive"]
 [ext_resource type="PackedScene" path="res://scenes/objects/interactables/inspectable_wrecked_cart.tscn" id="72_cart"]
@@ -68,6 +66,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ambient/butterfly.tscn" id="75_butterfly"]
 [ext_resource type="PackedScene" path="res://scenes/ambient/bird.tscn" id="76_bird"]
 [ext_resource type="PackedScene" path="res://scenes/ambient/frog.tscn" id="77_frog"]
+[ext_resource type="Script" uid="uid://tpa6ldsce4ls" path="res://scripts/cutscene/steps/camera_dolly_step.gd" id="77_wpanw"]
 [ext_resource type="PackedScene" path="res://scenes/ambient/fish_shadow.tscn" id="78_fish_shadow"]
 [ext_resource type="PackedScene" path="res://scenes/ambient/fireflies.tscn" id="79_fireflies"]
 [ext_resource type="PackedScene" path="res://scenes/objects/fishing/fishing_spot.tscn" id="80_fishing_spot"]
@@ -124,11 +123,16 @@ near = 1.0
 far = 300.0
 metadata/_custom_type_script = "uid://b8hhnqsugykly"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_52xty"]
+[sub_resource type="Resource" id="Resource_0hgts"]
+script = ExtResource("4_xghvy")
+fov = 35.0
+metadata/_custom_type_script = "uid://b8hhnqsugykly"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d4wcs"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("7_swhve")
-shader_parameter/sprite_texture = ExtResource("8_4utn3")
+shader_parameter/sprite_texture = ExtResource("8_swhve")
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_amount = 0.0
 
@@ -192,7 +196,7 @@ shader_parameter/wind_direction = Vector2(1, 0.35)
 shader_parameter/box_half_extents = Vector3(80, 40, 80)
 shader_parameter/edge_fade = 12.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_r01y3"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wpanw"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -221,7 +225,7 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_leaf_life"]
 gradient = SubResource("Gradient_leaf_life")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vyuyb"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_swhve"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -239,7 +243,7 @@ scale_max = 1.25
 color_ramp = SubResource("GradientTexture1D_leaf_life")
 anim_offset_max = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_o2jeo"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4utn3"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -261,7 +265,7 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_s01d2"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_52xty"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -279,7 +283,7 @@ scale_max = 1.25
 color_ramp = SubResource("GradientTexture1D_leaf_life")
 anim_offset_max = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_qu1v4"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r01y3"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -301,7 +305,7 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8ejei"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vyuyb"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -330,9 +334,6 @@ radius = 13.020208
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_castle_gate"]
 size = Vector3(1.6, 6, 9.5)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_ql73s"]
-size = Vector3(61.921688, 8.082031, 1)
 
 [node name="Stage" type="Node3D" unique_id=1819913609]
 
@@ -369,14 +370,20 @@ tween_resource = SubResource("Resource_1o1v2")
 camera_3d_resource = SubResource("Resource_v0s4m")
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
+[node name="WaterCamera" type="Node3D" parent="PhantomCamera" unique_id=91671595]
+transform = Transform3D(1, 0, 0, 0, 0.22059423, 0.97536564, 0, -0.97536564, 0.22059423, 426.256, 9.119532, 194.13696)
+script = ExtResource("2_4hgso")
+camera_3d_resource = SubResource("Resource_0hgts")
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="WaterCameraEnd" type="Marker3D" parent="PhantomCamera" unique_id=1579773279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 430.4657, 9.119532, 122.36685)
+
 [node name="Player" parent="." unique_id=1928380781 instance=ExtResource("player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 373.65295, 7.3310776, 33.056503)
 
 [node name="Sprite3D" parent="Player" index="0" unique_id=604982565]
-material_override = SubResource("ShaderMaterial_52xty")
-
-[node name="Companion" parent="." unique_id=667874076 instance=ExtResource("4_6252v")]
-collision_layer = 1
+material_override = SubResource("ShaderMaterial_d4wcs")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=542862913 groups=["sun"]]
 transform = Transform3D(0.819, 0.329, -0.469, 0, 0.819, 0.574, 0.573, -0.47, 0.671, 0, 11, 0)
@@ -540,22 +547,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 346, 3, 197)
 
 [node name="FallingLeaves" parent="Leaves" unique_id=224373069 instance=ExtResource("17_84jg4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 240.13065, 14.790894, 48.789673)
-material_override = SubResource("ShaderMaterial_r01y3")
+material_override = SubResource("ShaderMaterial_wpanw")
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_vyuyb")
+process_material = SubResource("ParticleProcessMaterial_swhve")
 
 [node name="FallingLeaves3" parent="Leaves" unique_id=1538924119 instance=ExtResource("17_84jg4")]
 transform = Transform3D(4.5, 0, 0, 0, 1.5, 0, 0, 0, 3, 96.16794, 33.184937, 52.37142)
-material_override = SubResource("ShaderMaterial_o2jeo")
+material_override = SubResource("ShaderMaterial_4utn3")
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_s01d2")
+process_material = SubResource("ParticleProcessMaterial_52xty")
 
 [node name="FallingLeaves2" parent="Leaves" unique_id=311733118 instance=ExtResource("17_84jg4")]
 transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 353.9499, 14.791, 98.17208)
-material_override = SubResource("ShaderMaterial_qu1v4")
+material_override = SubResource("ShaderMaterial_r01y3")
 lifetime = 20.0
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_8ejei")
+process_material = SubResource("ParticleProcessMaterial_vyuyb")
 
 [node name="HUD" parent="." unique_id=238904527 instance=ExtResource("13_f8gpv")]
 
@@ -1040,19 +1047,23 @@ state_flag = "moc.khu1.small_hive_south"
 
 [node name="OpeningCutscene" parent="." unique_id=1992609552 instance=ExtResource("65_gatjw")]
 
-[node name="Zones" type="Node3D" parent="." unique_id=651477081]
+[node name="WaterCut" parent="OpeningCutscene" index="4" unique_id=1203457018 node_paths=PackedStringArray("pcam")]
+pcam = NodePath("../../PhantomCamera/WaterCamera")
 
-[node name="ScoutZone" parent="Zones" unique_id=355146220 instance=ExtResource("66_74hrj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 375.4221, 7.6929607, 42.208145)
-collision_layer = 0
-collision_mask = 2
-monitorable = false
-flag = "moc.opening.scouted"
-timeline = "opening_scout"
+[node name="FadeIn" parent="OpeningCutscene" index="6" unique_id=765930623]
+wait = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Zones/ScoutZone" unique_id=844775720]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.540039, -3.5410156, 0)
-shape = SubResource("BoxShape3D_ql73s")
+[node name="BarsIn" parent="OpeningCutscene" index="7" unique_id=1203457004]
+wait = false
+
+[node name="WaterHold" parent="OpeningCutscene" index="8" unique_id=1203457019 node_paths=PackedStringArray("pcam", "to_point")]
+script = ExtResource("77_wpanw")
+pcam = NodePath("../../PhantomCamera/WaterCamera")
+to_point = NodePath("../../PhantomCamera/WaterCameraEnd")
+duration = 3.5
+transition = 1
+ease_type = 2
+wait = true
 
 [node name="MQ_MOC_02" type="Node3D" parent="." unique_id=1861382418]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 193.04529, 0, 175.6701)
@@ -1310,4 +1321,4 @@ transform = Transform3D(0.7626737, 0, -0.6467835, 0, 1, 0, 0.6467835, 0, 0.76267
 
 [editable path="GameCamera"]
 [editable path="Player"]
-[editable path="Zones/ScoutZone"]
+[editable path="OpeningCutscene"]

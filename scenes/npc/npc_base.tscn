@@ -44,8 +44,8 @@ monitorable = false
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1921030827]
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=680664117]
-offset = Vector2(0, 42)
-pixel_size = 0.03125
+offset = Vector2(0, 57)
+pixel_size = 0.0234375
 billboard = 1
 shaded = true
 alpha_cut = 1

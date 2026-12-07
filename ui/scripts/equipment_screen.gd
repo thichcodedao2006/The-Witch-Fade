@@ -43,8 +43,8 @@ var _equip_slots := {}     # slot_key -> TWFItemSlot
 var _stat_rows := {}       # stat_key -> TWFStatRow
 
 func _ready() -> void:
-	TWFUI.fit_control(self, TWFUI.screen_size(self))
-	get_viewport().size_changed.connect(func(): TWFUI.fit_control(self, TWFUI.screen_size(self)))
+	TWFUI.fit_control_centered(self, TWFUI.screen_size(self))
+	get_viewport().size_changed.connect(func(): TWFUI.fit_control_centered(self, TWFUI.screen_size(self)))
 	book.tab_pressed.connect(func(t: String): tab_changed.emit(t))
 	for k in SLOT_KEYS:
 		var s: TWFItemSlot = get_node("Left/Slots/" + k)
