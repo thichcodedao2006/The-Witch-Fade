@@ -13,6 +13,8 @@ signal interacted(by: Node3D)
 @export var enabled := true
 
 var base: BaseCharacter
+## Điều kiện riêng của vật chứa (vd. NPC: đang yên, có thoại mở khóa). Trống = luôn được.
+var condition: Callable = Callable()
 
 func _ready() -> void:
 	var root = owner
@@ -32,6 +34,15 @@ func show_interact() -> void:
 func hide_interact() -> void:
 	EventBus.interact_prompt_hidden.emit()
 
+## Lúc này có cho tương tác không. Interactor hỏi mỗi frame vật lý để hiện / ẩn gợi ý.
+## Chung cho mọi vật: không tương tác khi đang chiếu cutscene, đang thoại hoặc đang chuyển khu vực.
+func can_interact() -> bool:
+	if not enabled:
+		return false
+	if CutsceneDirector.is_playing() or DialogManager.is_running() or GameManager.is_changing_area():
+		return false
+	return not condition.is_valid() or bool(condition.call())
+
 func interact(by: Node3D) -> void:
-	if enabled:
+	if can_interact():
 		interacted.emit(by)

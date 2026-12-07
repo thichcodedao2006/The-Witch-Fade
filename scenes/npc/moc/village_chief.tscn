@@ -42,7 +42,6 @@ libraries/ = ExtResource("4_1ort8")
 
 [node name="Sprite3D" parent="." index="4" unique_id=680664117]
 offset = Vector2(0, 56)
-pixel_size = 0.0182
 texture = ExtResource("5_y76s7")
 hframes = 16
 vframes = 36

@@ -2,6 +2,19 @@
 
 [ext_resource type="Shader" uid="uid://cx176pbgfyhyb" path="res://assets/shaders/sea_water.gdshader" id="1_sea"]
 
+[sub_resource type="FastNoiseLite" id="Noise_caustics"]
+noise_type = 3
+seed = 53
+frequency = 0.042
+fractal_octaves = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTex_caustics"]
+width = 256
+height = 256
+noise = SubResource("Noise_caustics")
+seamless = true
+seamless_blend_skirt = 0.25
+
 [sub_resource type="FastNoiseLite" id="Noise_normal_a"]
 noise_type = 3
 seed = 11
@@ -12,11 +25,11 @@ fractal_gain = 0.42
 [sub_resource type="NoiseTexture2D" id="NoiseTex_normal_a"]
 width = 256
 height = 256
-seamless = true
-seamless_blend_skirt = 0.25
-as_normal_map = true
-bump_strength = 6.5
 noise = SubResource("Noise_normal_a")
+seamless = true
+as_normal_map = true
+seamless_blend_skirt = 0.25
+bump_strength = 6.5
 
 [sub_resource type="FastNoiseLite" id="Noise_normal_b"]
 noise_type = 3
@@ -28,24 +41,11 @@ fractal_gain = 0.42
 [sub_resource type="NoiseTexture2D" id="NoiseTex_normal_b"]
 width = 256
 height = 256
-seamless = true
-seamless_blend_skirt = 0.25
-as_normal_map = true
-bump_strength = 5.5
 noise = SubResource("Noise_normal_b")
-
-[sub_resource type="FastNoiseLite" id="Noise_caustics"]
-noise_type = 3
-seed = 53
-frequency = 0.042
-fractal_octaves = 2
-
-[sub_resource type="NoiseTexture2D" id="NoiseTex_caustics"]
-width = 256
-height = 256
 seamless = true
+as_normal_map = true
 seamless_blend_skirt = 0.25
-noise = SubResource("Noise_caustics")
+bump_strength = 5.5
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sea"]
 render_priority = 20
@@ -95,7 +95,7 @@ shader_parameter/wave_c = Vector4(0.3, -1, 0.09, 15)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_sea"]
 material = SubResource("ShaderMaterial_sea")
-size = Vector2(500, 340)
+size = Vector2(600, 340)
 subdivide_width = 249
 subdivide_depth = 169
 

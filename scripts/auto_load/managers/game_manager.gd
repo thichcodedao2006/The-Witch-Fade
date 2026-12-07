@@ -1,6 +1,13 @@
 extends Node
 
 const FADE_TIME := 0.3
+## Cờ WorldState của điểm hồi sinh (lưu cùng save).
+const F_CP_AREA := "player.checkpoint.area"
+const F_CP_POS := "player.checkpoint.pos"
+const F_CP_ID := "player.checkpoint.id"
+## Chỗ người chơi được đưa tới gần nhất (dùng khi chưa có checkpoint).
+const F_ARRIVAL_AREA := "player.arrival.area"
+const F_ARRIVAL_POS := "player.arrival.pos"
 
 var state: Constants.GameState = Constants.GameState.PLAYING
 var current_area_path: String = ""
@@ -12,10 +19,13 @@ var _current_area: Node
 var _is_changing := false
 var _fade_rect: ColorRect
 var _fade_tween: Tween
+var _respawning := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS     # vẫn chạy khi game tạm dừng
 	_create_fade_layer()
+	EventBus.entity_died.connect(_on_entity_died)
+	_init_boot_area()
 
 ## Main gọi hàm này trong _ready() để GameManager biết World và Player nằm đâu.
 func register_main(world: Node3D, player: Node3D) -> void:
@@ -84,10 +94,20 @@ func change_area(area_path: String, spawn_id: String = "Default", options: Dicti
 		current_area_path = area_path
 		current_spawn_id = spawn_id
 		var spawn_marker := _find_spawn_marker(_current_area, spawn_id)
-		_place_player_at_marker(_player, spawn_marker)
+		if options.has("position"):
+			spawn_marker = null
+			_place_player_at_position(_player, options["position"])
+		else:
+			_place_player_at_marker(_player, spawn_marker)
+		if options.get("full_heal", false):
+			heal_player_full(_player)
+		if _player != null:
+			_record_arrival(_player.global_position)
 		_snap_camera_to_player(_current_area, _player)
 
 		await get_tree().physics_frame
+		await get_tree().physics_frame
+		await ShaderPrewarm.warm_area(_current_area as Node3D, _player.global_position if _player else Vector3.ZERO)
 		await _finish_arrival(_player, spawn_marker, fade_in_time, arrival_walk_speed, arrival_walk_duration)
 	else:
 		var err: Error = get_tree().change_scene_to_file(area_path)
@@ -113,7 +133,11 @@ func change_area(area_path: String, spawn_id: String = "Default", options: Dicti
 			CutsceneDirector.protect_player(self)
 
 		var spawn_marker := _find_spawn_marker(_current_area, spawn_id)
-		_place_player_at_marker(_player, spawn_marker)
+		if options.has("position"):
+			spawn_marker = null                   # hồi sinh / load: đứng đúng chỗ, không đi tới WalkTarget
+			_place_player_at_position(_player, options["position"])
+		else:
+			_place_player_at_marker(_player, spawn_marker)
 		_snap_companion_to_player(_current_area, _player)
 		_snap_camera_to_player(_current_area, _player)
 
@@ -121,8 +145,16 @@ func change_area(area_path: String, spawn_id: String = "Default", options: Dicti
 		await get_tree().physics_frame
 		await get_tree().process_frame
 
-		_restore_player_state(_player, player_snapshot)
+		if not options.get("fresh_player", false):
+			_restore_player_state(_player, player_snapshot)
+		if options.get("full_heal", false):
+			heal_player_full(_player)
+		if _player != null:
+			_record_arrival(_player.global_position)
 		_snap_camera_to_player(_current_area, _player)
+
+		if _player != null:
+			await ShaderPrewarm.warm_area(_current_area as Node3D, _player.global_position)
 
 		await _finish_arrival(_player, spawn_marker, fade_in_time, arrival_walk_speed, arrival_walk_duration)
 
@@ -183,6 +215,14 @@ func _place_player_at_marker(player: Node3D, marker: Node3D) -> void:
 	if player.has_method("reset_physics_interpolation"):
 		player.reset_physics_interpolation()
 
+func _place_player_at_position(player: Node3D, pos: Vector3) -> void:
+	if player == null:
+		return
+	player.global_position = pos
+	if player is CharacterBody3D:
+		(player as CharacterBody3D).velocity = Vector3.ZERO
+	if player.has_method("reset_physics_interpolation"):
+		player.reset_physics_interpolation()
 
 func _snap_companion_to_player(scene_root: Node, player: Node3D) -> void:
 	if scene_root == null or player == null:
@@ -301,6 +341,137 @@ func _restore_player_state(player: Node3D, snap: Dictionary) -> void:
 		stamina.current = clampf(float(snap["stamina"]), 0.0, max_s)
 		stamina.stamina_changed.emit(stamina.current, stamina.max_stamina)
 
+# ---------- Điểm hồi sinh ----------
+
+## Mở game thẳng vào một khu (main scene = wood.tscn, chưa qua change_area):
+## ghi nhận khu hiện tại và lấy chỗ đứng ban đầu của Player làm điểm hồi sinh mặc định.
+func _init_boot_area() -> void:
+	await get_tree().process_frame
+	if current_area_path != "":
+		return
+	var scene := get_tree().current_scene
+	if scene == null:
+		return
+	current_area_path = scene.scene_file_path
+	current_spawn_id = "Default"
+	_player = get_tree().get_first_node_in_group(Constants.Groups.PLAYER) as Node3D
+	if _player != null and not WorldState.get_flag(F_ARRIVAL_AREA, "") == current_area_path:
+		_record_arrival(_player.global_position)
+
+func _record_arrival(pos: Vector3) -> void:
+	WorldState.set_flag(F_ARRIVAL_AREA, current_area_path)
+	WorldState.set_flag(F_ARRIVAL_POS, [pos.x, pos.y, pos.z])
+
+## RestPoint gọi: điểm hồi sinh = pos trong khu vực hiện tại.
+func set_checkpoint(id: String, pos: Vector3) -> void:
+	WorldState.set_flag(F_CP_ID, id)
+	WorldState.set_flag(F_CP_AREA, current_area_path)
+	WorldState.set_flag(F_CP_POS, [pos.x, pos.y, pos.z])
+
+## Nơi hồi sinh / tiếp tục chơi: checkpoint đã nghỉ, chưa có thì chỗ được đưa tới gần nhất.
+## Trả về { area, spawn, options } để truyền thẳng vào change_area().
+func get_respawn_target() -> Dictionary:
+	var area := String(WorldState.get_flag(F_CP_AREA, ""))
+	var pos: Variant = _to_vec3(WorldState.get_flag(F_CP_POS, null))
+	if area == "" or not ResourceLoader.exists(area) or pos == null:
+		area = String(WorldState.get_flag(F_ARRIVAL_AREA, current_area_path))
+		pos = _to_vec3(WorldState.get_flag(F_ARRIVAL_POS, null))
+	var options := {}
+	if pos != null:
+		options["position"] = pos
+	return { "area": area, "spawn": "Default", "options": options }
+
+func _to_vec3(v: Variant) -> Variant:
+	if v is Array and (v as Array).size() >= 3:
+		return Vector3(float(v[0]), float(v[1]), float(v[2]))
+	return null
+
+# ---------- Hồi sinh ----------
+
+func _on_entity_died(entity: Node, _killer: Node) -> void:
+	if entity.is_in_group(Constants.Groups.PLAYER):
+		respawn_player()
+
+## Player chìm hẳn (state Dead phát entity_died) → nạp lại khu của điểm hồi sinh, hồi đầy.
+## Nạp lại khu vực nên nhóm quái QUEST chưa xong tự hiện đủ, quái thường cũng có lại.
+func respawn_player() -> void:
+	if _respawning:
+		return
+	_respawning = true	
+	var t := get_respawn_target()
+	var options: Dictionary = t.options
+	options["full_heal"] = true
+	await change_area(t.area, t.spawn, options)
+	_respawning = false
+
+func heal_player_full(player: Node3D = null) -> void:
+	var p := player if player != null else _find_player()
+	if p == null:
+		return
+	var health := p.get_node_or_null("HealthComponent") as HealthComponent
+	if health:
+		health.reset()
+	var mana := p.get_node_or_null("ManaComponent") as ManaComponent
+	if mana:
+		mana.restore(mana.max_mana)
+	var stamina := p.get_node_or_null("StaminaComponent") as StaminaComponent
+	if stamina:
+		stamina.restore(stamina.max_stamina)
+
+func _find_player() -> Node3D:
+	if _player != null and is_instance_valid(_player):
+		return _player
+	return get_tree().get_first_node_in_group(Constants.Groups.PLAYER) as Node3D
+
+# ---------- Dữ liệu Player trong save ----------
+
+## Máu và 4 ô skill. Mana / stamina không lưu: chơi tiếp là đầy.
+func get_player_save_data() -> Dictionary:
+	var p := _find_player()
+	if p == null:
+		return {}
+	var out := {}
+	var health := p.get_node_or_null("HealthComponent") as HealthComponent
+	if health:
+		out["hp"] = health.current
+	var caster := p.get_node_or_null("SkillCaster") as SkillCaster
+	if caster:
+		var loadout: Array = []
+		for inst in caster.equipped:
+			loadout.append(String(inst.data.id) if inst != null and inst.data != null else "")
+		out["loadout"] = loadout
+	return out
+
+## Gọi SAU khi các node saveable đã load (SkillInventory phải có skill thì mới equip được).
+func apply_player_save_data(d: Dictionary) -> void:
+	var p := _find_player()
+	if p == null:
+		return
+	var caster := p.get_node_or_null("SkillCaster") as SkillCaster
+	if caster and d.has("loadout"):
+		var loadout: Array = d["loadout"]
+		for i in mini(loadout.size(), caster.equipped.size()):
+			var wanted := StringName(loadout[i])
+			var cur: SkillInstance = caster.equipped[i]
+			var cur_id: StringName = cur.data.id if cur != null and cur.data != null else &""
+			if wanted == cur_id:
+				continue
+			if wanted == &"":
+				caster.unequip(i)
+			else:
+				caster.equip(i, wanted)
+	var health := p.get_node_or_null("HealthComponent") as HealthComponent
+	if health and d.has("hp"):
+		health.is_dead = false
+		health.current = clampf(float(d["hp"]), 1.0, health.max_health)
+		health.health_changed.emit(health.current, health.max_health)
+	var mana := p.get_node_or_null("ManaComponent") as ManaComponent
+	if mana:
+		mana.restore(mana.max_mana)
+	var stamina := p.get_node_or_null("StaminaComponent") as StaminaComponent
+	if stamina:
+		stamina.restore(stamina.max_stamina)
+
 
 # ---------- Màn mờ ----------
 
@@ -351,3 +522,5 @@ func _unhandled_key_input(e: InputEvent) -> void:
 		KEY_F2: WorldState.add_counter("moc.gate.killed")            # giả lập 1 con Ong chết
 		KEY_F3: WorldState.set_flag("moc.gate.cleared", true)        # giả lập dọn sạch nhóm
 		KEY_F4: QuestManager.set_objective_flag(&"mq_moc_01", 1)     # giả lập nói chuyện xong
+		KEY_F5: SaveManager.save_game()                               # lưu nhanh
+		KEY_F9: SaveManager.load_game()                               # tải lại save

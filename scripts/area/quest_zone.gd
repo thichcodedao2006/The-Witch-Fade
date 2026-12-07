@@ -15,6 +15,8 @@ extends Area3D
 ## Chỉ ăn khi MỌI cờ này đã bật. Nếu người chơi đang đứng sẵn trong vùng
 ## lúc cờ cuối cùng bật thì cũng tính luôn, không cần bước ra rồi vào lại.
 @export var require_flags: Array[String] = []
+## Tên cờ "đã ăn" cố định. Trống: dùng đường dẫn node.
+@export var save_id := ""
 
 @export_group("Hội thoại")
 ## Timeline Dialogic mở khi vùng ăn. Vùng chỉ tính là "đã ăn" khi thoại KẾT THÚC,
@@ -28,8 +30,9 @@ var _zone_flag := ""
 ## Chặn bắn hai lần (body_entered + flag_changed cùng frame, hoặc đang chờ thoại).
 var _fired := false
 
+
 func _ready() -> void:
-	_zone_flag = "zone." + String(get_path()).md5_text().left(12)
+	_zone_flag = "zone." + (save_id if save_id != "" else String(get_path()).md5_text().left(12))
 	if once and WorldState.is_set(_zone_flag):
 		queue_free()
 		return

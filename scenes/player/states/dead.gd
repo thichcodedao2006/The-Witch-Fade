@@ -2,26 +2,23 @@
 extends PlayerState
 
 ## Player chết:
-## 1. Dừng mọi điều khiển, bất tử, chạy animation chết.
-## 2. Animation xong (cộng sink_delay): sprite chìm dần xuống đất.
-## 3. Chìm đủ sâu: ẩn sprite, báo đã chết (GameManager lo hồi sinh / màn thua).
+## 1. Dừng mọi điều khiển, bất tử, chạy animation chết (không lặp → tự dừng ở frame cuối).
+## 2. Giữ frame cuối thêm hold_time giây.
+## 3. Báo đã chết (entity_died) → GameManager mờ đen màn hình và hồi sinh ở checkpoint.
 ## _exit() trả mọi thứ về như cũ để dùng lại khi hồi sinh.
 
 signal finished
 
-## Chờ thêm sau khi animation chết chạy xong rồi mới chìm (giây).
-@export var sink_delay := 0.3
-## Chìm sâu bao nhiêu (mét) thì ẩn đi.
-@export var sink_depth := 0.6
-## Tốc độ chìm (mét / giây).
-@export var sink_speed := 0.8
+## Tên animation chết trong thư viện của Player (death_down, death_left…).
+@export var anim := "death"
+## Giữ frame cuối bao lâu rồi mới báo chết (giây).
+@export var hold_time := 1.0
 
-enum Phase { ANIMATING, SINKING, DONE }
+enum Phase { ANIMATING, DONE }
 
 var _phase := Phase.ANIMATING
 var _wait := 0.0
-var _sprite: Node3D
-var _sprite_y := 0.0
+var _measured := false
 
 func _enter() -> void:
 	var p := _player()
@@ -36,45 +33,35 @@ func _enter() -> void:
 	if p.dash:
 		p.dash.cancel()
 
-	p.change_animation(Constants.Anim.DEAD)
-
-	_sprite = p.get_node_or_null("Sprite3D") as Node3D
-	_sprite_y = _sprite.position.y if _sprite else 0.0
+	p.clear_overlay_animation()
+	p.change_animation(anim)
 	_phase = Phase.ANIMATING
-	_wait = _animation_length(p) + sink_delay
+	_measured = false
+	_wait = 0.0
 
 func _update(delta: float) -> void:
 	obj.velocity.x = 0.0
 	obj.velocity.z = 0.0
-
-	match _phase:
-		Phase.ANIMATING:
-			_wait -= delta
-			if _wait <= 0.0:
-				_phase = Phase.SINKING
-
-		Phase.SINKING:
-			if _sprite == null:
-				_finish()
-				return
-			_sprite.position.y -= sink_speed * delta
-			if _sprite_y - _sprite.position.y >= sink_depth:
-				_finish()
+	if _phase == Phase.DONE:
+		return
+	# change_animation() chỉ có hiệu lực ở frame vật lý sau: đo độ dài khi animation đã chạy
+	if not _measured:
+		_measured = true
+		_wait = _animation_length(_player()) + hold_time
+		return
+	_wait -= delta
+	if _wait <= 0.0:
+		_finish()
 
 func _exit() -> void:
-	# Hồi sinh: trả sprite, điều khiển, bất tử về như cũ
+	# Hồi sinh: trả điều khiển, bất tử về như cũ
 	var p := _player()
-	if _sprite:
-		_sprite.position.y = _sprite_y
-		_sprite.visible = true
 	if p.skill_caster:
 		p.skill_caster.input_enabled = true
 	p.set_invulnerable(false)
 
 func _finish() -> void:
 	_phase = Phase.DONE
-	if _sprite:
-		_sprite.visible = false
 	finished.emit()
 	EventBus.entity_died.emit(obj, null)
 

@@ -19,6 +19,13 @@ signal left_scene
 ## Còn sợ (state Scared) cho tới khi cờ này bật, vd. "moc.ambush.cleared". Trống = không dùng.
 @export var scared_until_flag := ""
 
+@export_group("Nói chuyện")
+## State cho phép nói chuyện (tên node trong States, chữ thường). Ngoài các state này: không hiện nút.
+## Mặc định: đứng yên, đi dạo, đứng sợ tại chỗ (thoại "cứu với"), đi theo người chơi.
+@export var talk_states: PackedStringArray = ["idle", "wander", "scared", "follow"]
+## Cần MỌI cờ này mới nói chuyện được (vd. chỉ mở lời sau một sự kiện). Trống = không cần.
+@export var talk_require_flags: Array[String] = []
+
 @export_group("Tên animation")
 @export var anim_idle: String = Constants.Anim.IDLE
 @export var anim_walk: String = Constants.Anim.RUN
@@ -29,6 +36,11 @@ signal left_scene
 @export var interactable: Interactable
 @export var threat_area: Area3D
 
+@export_group("Hướng mặt")
+## Hướng mới phải giữ liên tục chừng này giây mới quay theo (giây).
+## Đi thẳng tới đích: quay gần như ngay. Hướng dao động qua lại ở ranh giới: không quay → hết giật.
+@export var face_settle_time := 0.12
+
 var follow_target: Node3D = null
 var home_position := Vector3.ZERO
 var patrol_index := 0
@@ -37,6 +49,8 @@ var leave_point := Vector3.ZERO
 
 var _threats: Array[Node3D] = []
 var _my_timeline := ""
+var _pending_face := ""
+var _pending_since := 0.0
 
 func _ready() -> void:
 	if despawn_flag != "" and WorldState.is_set(despawn_flag):
@@ -48,6 +62,7 @@ func _ready() -> void:
 		threat_area.body_exited.connect(_on_threat_exited)
 	if interactable:
 		interactable.interacted.connect(_on_interacted)
+		interactable.condition = can_talk
 	DialogManager.dialog_ended.connect(_on_dialog_ended)
 	if fsm == null and has_node("States/Idle"):
 		fsm = FSM.new(self, $States, $States/Idle, true)
@@ -56,7 +71,7 @@ func _ready() -> void:
 # =================== Nói chuyện ===================
 
 func _on_interacted(by: Node3D) -> void:
-	if fsm == null or not fsm.states.has("talk"):
+	if fsm == null or not fsm.states.has("talk") or not can_talk():
 		return
 	if fsm.current_state == fsm.states.get("flee"):
 		return                                   # đang sợ, không nói chuyện
@@ -74,6 +89,24 @@ func _on_dialog_ended(timeline: String) -> void:
 		return                                   # hội thoại của NPC khác
 	_my_timeline = ""
 	end_talk()
+
+## Có nói chuyện được lúc này không:
+## - đang ở state yên bình (talk_states), không chạy loạn / về nhà / rời đi / bị cutscene điều khiển;
+## - không có quái trong tầm (trừ khi đang đứng sợ tại chỗ: thoại kêu cứu);
+## - đủ cờ talk_require_flags;
+## - có ít nhất một hội thoại đang thỏa điều kiện cờ (chưa mở khóa thì không hiện nút).
+func can_talk() -> bool:
+	if fsm == null or fsm.current_state == null or not fsm.states.has("talk"):
+		return false
+	var state := fsm.current_state
+	if not (String(state.name).to_lower() in talk_states):
+		return false
+	if has_threat() and state != fsm.states.get("scared"):
+		return false
+	for f in talk_require_flags:
+		if not WorldState.is_set(f):
+			return false
+	return pick_dialog() != null
 
 ## Hội thoại ưu tiên cao nhất đang thỏa điều kiện cờ WorldState.
 func pick_dialog() -> NPCDialog:
@@ -203,10 +236,28 @@ func stop_moving() -> void:
 func is_path_blocked() -> bool:
 	return is_on_wall()
 
-func face_direction(dir: Vector3) -> void:
+## Quay mặt theo hướng dir. Hướng mới phải ổn định face_settle_time giây mới đổi,
+## để không lắc giữa hai hướng kề nhau. force = true: quay ngay (nói chuyện, cutscene…).
+func face_direction(dir: Vector3, force := false) -> void:
 	dir.y = 0.0
-	if dir.length() > 0.01:
-		change_direction(BaseCharacter.direction_to(global_position, global_position + dir))
+	if dir.length() <= 0.01:
+		return
+	var want := BaseCharacter.direction_to(global_position, global_position + dir, use_8_directions)
+	if want == direction:
+		_pending_face = ""
+		return
+	if force or face_settle_time <= 0.0:
+		_pending_face = ""
+		change_direction(want)
+		return
+	var now := Time.get_ticks_msec() / 1000.0
+	if want != _pending_face:
+		_pending_face = want                     # hướng mới vừa xuất hiện: bắt đầu đếm
+		_pending_since = now
+		return
+	if now - _pending_since >= face_settle_time:
+		_pending_face = ""
+		change_direction(want)
 
 func flat_distance(to: Vector3) -> float:
 	var d := to - global_position
