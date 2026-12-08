@@ -191,8 +191,15 @@ func _find_spawn_marker(scene_root: Node, spawn_id: String) -> Node3D:
 	var marker := scene_root.get_node_or_null("SpawnPoints/" + spawn_id) as Node3D
 	if marker != null:
 		return marker
+	var nested_marker := scene_root.find_child(spawn_id, true, false) as Marker3D
+	if nested_marker != null and nested_marker.get_parent() != null and nested_marker.get_parent().name == "SpawnPoints":
+		return nested_marker
 	if spawn_id == "FromBeehive":
 		marker = scene_root.get_node_or_null("BeehiveMound/ExitSpawnPoint") as Node3D
+		if marker == null:
+			var beehive := scene_root.find_child("BeehiveMound", true, false)
+			if beehive != null:
+				marker = beehive.get_node_or_null("ExitSpawnPoint") as Node3D
 		if marker != null:
 			return marker
 	marker = scene_root.get_node_or_null("SpawnPoints/Default") as Node3D
