@@ -1,0 +1,458 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://ui/scripts/settings/settings_page.gd" id="1_s"]
+[ext_resource type="Theme" path="res://ui/theme/twf_theme.tres" id="2_s"]
+[ext_resource type="PackedScene" path="res://ui/scenes/book/book_frame.tscn" id="3_s"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Ink_Rule.png" id="4_s"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Bar_Track.png" id="5_s"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Fill_atk.png" id="6_s"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Seal.png" id="7_s"]
+
+[sub_resource type="StyleBoxTexture" id="Track"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+texture = ExtResource("5_s")
+texture_margin_left = 6.0
+texture_margin_top = 5.0
+texture_margin_right = 6.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="Fill"]
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+texture = ExtResource("6_s")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="Theme" id="SliderTheme"]
+HSlider/icons/grabber = ExtResource("7_s")
+HSlider/icons/grabber_highlight = ExtResource("7_s")
+HSlider/icons/grabber_disabled = ExtResource("7_s")
+HSlider/styles/slider = SubResource("Track")
+HSlider/styles/grabber_area = SubResource("Fill")
+HSlider/styles/grabber_area_highlight = SubResource("Fill")
+
+[node name="SettingsPage" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(0.25, 0.25)
+mouse_filter = 0
+texture_filter = 2
+theme = ExtResource("2_s")
+script = ExtResource("1_s")
+
+[node name="Book" parent="." instance=ExtResource("3_s")]
+active_tab = ""
+hints = PackedStringArray("Esc|Đóng", "Chuột trái|Chọn")
+enable_page_warp = false
+
+[node name="Left" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="DropCap" type="Label" parent="Left"]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 160.0
+offset_right = 370.0
+offset_bottom = 260.0
+mouse_filter = 2
+theme_type_variation = &"DropCap"
+text = "H"
+vertical_alignment = 1
+
+[node name="TitleRest" type="Label" parent="Left"]
+layout_mode = 0
+offset_left = 352.0
+offset_top = 180.0
+offset_right = 846.0
+offset_bottom = 244.0
+mouse_filter = 2
+theme_type_variation = &"InkTitle"
+text = "ình ảnh"
+vertical_alignment = 1
+
+[node name="Rule" type="TextureRect" parent="Left"]
+layout_mode = 0
+offset_left = 306.0
+offset_top = 245.0
+offset_right = 846.0
+offset_bottom = 259.0
+mouse_filter = 2
+texture = ExtResource("4_s")
+expand_mode = 1
+
+[node name="Rows" type="VBoxContainer" parent="Left"]
+layout_mode = 0
+offset_left = 306.0
+offset_top = 292.0
+offset_right = 806.0
+offset_bottom = 760.0
+theme_override_constants/separation = 20
+
+[node name="WindowMode" type="HBoxContainer" parent="Left/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Left/Rows/WindowMode"]
+custom_minimum_size = Vector2(215, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"InkLabel"
+text = "Chế độ hiển thị"
+autowrap_mode = 3
+
+[node name="Control" type="OptionButton" parent="Left/Rows/WindowMode"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+clip_text = true
+fit_to_longest_item = false
+
+[node name="Resolution" type="HBoxContainer" parent="Left/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Left/Rows/Resolution"]
+custom_minimum_size = Vector2(215, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"InkLabel"
+text = "Độ phân giải"
+autowrap_mode = 3
+
+[node name="Control" type="OptionButton" parent="Left/Rows/Resolution"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+clip_text = true
+fit_to_longest_item = false
+
+[node name="VSync" type="HBoxContainer" parent="Left/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Left/Rows/VSync"]
+custom_minimum_size = Vector2(215, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"InkLabel"
+text = "Đồng bộ dọc (V-Sync)"
+autowrap_mode = 3
+
+[node name="Control" type="CheckBox" parent="Left/Rows/VSync"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = "Bật"
+
+[node name="FpsLimit" type="HBoxContainer" parent="Left/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Left/Rows/FpsLimit"]
+custom_minimum_size = Vector2(215, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"InkLabel"
+text = "Giới hạn khung hình"
+autowrap_mode = 3
+
+[node name="Control" type="OptionButton" parent="Left/Rows/FpsLimit"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+clip_text = true
+fit_to_longest_item = false
+
+[node name="Brightness" type="HBoxContainer" parent="Left/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Left/Rows/Brightness"]
+custom_minimum_size = Vector2(215, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"InkLabel"
+text = "Độ sáng"
+autowrap_mode = 3
+
+[node name="Control" type="HBoxContainer" parent="Left/Rows/Brightness"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Slider" type="HSlider" parent="Left/Rows/Brightness/Control"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = SubResource("SliderTheme")
+min_value = 0.5
+max_value = 1.5
+step = 0.05
+value = 1.5
+
+[node name="Value" type="Label" parent="Left/Rows/Brightness/Control"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"InkBodyBold"
+text = "100"
+horizontal_alignment = 2
+
+[node name="ScreenShake" type="HBoxContainer" parent="Left/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Left/Rows/ScreenShake"]
+custom_minimum_size = Vector2(215, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"InkLabel"
+text = "Rung màn hình"
+autowrap_mode = 3
+
+[node name="Control" type="CheckBox" parent="Left/Rows/ScreenShake"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = "Bật"
+
+[node name="Right" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="DropCap" type="Label" parent="Right"]
+layout_mode = 0
+offset_left = 952.0
+offset_top = 160.0
+offset_right = 1022.0
+offset_bottom = 260.0
+mouse_filter = 2
+theme_type_variation = &"DropCap"
+text = "Â"
+vertical_alignment = 1
+
+[node name="TitleRest" type="Label" parent="Right"]
+layout_mode = 0
+offset_left = 1004.0
+offset_top = 180.0
+offset_right = 1498.0
+offset_bottom = 244.0
+mouse_filter = 2
+theme_type_variation = &"InkTitle"
+text = "m thanh"
+vertical_alignment = 1
+
+[node name="Rule" type="TextureRect" parent="Right"]
+layout_mode = 0
+offset_left = 958.0
+offset_top = 245.0
+offset_right = 1498.0
+offset_bottom = 259.0
+mouse_filter = 2
+texture = ExtResource("4_s")
+expand_mode = 1
+
+[node name="Rows" type="VBoxContainer" parent="Right"]
+layout_mode = 0
+offset_left = 958.0
+offset_top = 292.0
+offset_right = 1458.0
+offset_bottom = 760.0
+theme_override_constants/separation = 20
+
+[node name="Master" type="HBoxContainer" parent="Right/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Right/Rows/Master"]
+custom_minimum_size = Vector2(215, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"InkLabel"
+text = "Âm lượng tổng"
+autowrap_mode = 3
+
+[node name="Control" type="HBoxContainer" parent="Right/Rows/Master"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Slider" type="HSlider" parent="Right/Rows/Master/Control"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = SubResource("SliderTheme")
+min_value = 0
+max_value = 100
+step = 1
+value = 100
+
+[node name="Value" type="Label" parent="Right/Rows/Master/Control"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"InkBodyBold"
+text = "100"
+horizontal_alignment = 2
+
+[node name="Music" type="HBoxContainer" parent="Right/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Right/Rows/Music"]
+custom_minimum_size = Vector2(215, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"InkLabel"
+text = "Nhạc nền"
+autowrap_mode = 3
+
+[node name="Control" type="HBoxContainer" parent="Right/Rows/Music"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Slider" type="HSlider" parent="Right/Rows/Music/Control"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = SubResource("SliderTheme")
+min_value = 0
+max_value = 100
+step = 1
+value = 100
+
+[node name="Value" type="Label" parent="Right/Rows/Music/Control"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"InkBodyBold"
+text = "100"
+horizontal_alignment = 2
+
+[node name="Sfx" type="HBoxContainer" parent="Right/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Right/Rows/Sfx"]
+custom_minimum_size = Vector2(215, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"InkLabel"
+text = "Hiệu ứng"
+autowrap_mode = 3
+
+[node name="Control" type="HBoxContainer" parent="Right/Rows/Sfx"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Slider" type="HSlider" parent="Right/Rows/Sfx/Control"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = SubResource("SliderTheme")
+min_value = 0
+max_value = 100
+step = 1
+value = 100
+
+[node name="Value" type="Label" parent="Right/Rows/Sfx/Control"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"InkBodyBold"
+text = "100"
+horizontal_alignment = 2
+
+[node name="Voice" type="HBoxContainer" parent="Right/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Right/Rows/Voice"]
+custom_minimum_size = Vector2(215, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"InkLabel"
+text = "Lời thoại"
+autowrap_mode = 3
+
+[node name="Control" type="HBoxContainer" parent="Right/Rows/Voice"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Slider" type="HSlider" parent="Right/Rows/Voice/Control"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = SubResource("SliderTheme")
+min_value = 0
+max_value = 100
+step = 1
+value = 100
+
+[node name="Value" type="Label" parent="Right/Rows/Voice/Control"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"InkBodyBold"
+text = "100"
+horizontal_alignment = 2
+
+[node name="MuteUnfocused" type="HBoxContainer" parent="Right/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Right/Rows/MuteUnfocused"]
+custom_minimum_size = Vector2(215, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"InkLabel"
+text = "Tắt tiếng khi rời cửa sổ"
+autowrap_mode = 3
+
+[node name="Control" type="CheckBox" parent="Right/Rows/MuteUnfocused"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = "Bật"
+
+[node name="Buttons" type="HBoxContainer" parent="Right"]
+layout_mode = 0
+offset_left = 958.0
+offset_top = 792.0
+offset_right = 1458.0
+offset_bottom = 852.0
+theme_override_constants/separation = 18
+alignment = 2
+
+[node name="Defaults" type="Button" parent="Right/Buttons"]
+custom_minimum_size = Vector2(200, 56)
+layout_mode = 2
+theme_type_variation = &"PaperButton"
+text = "Mặc định"
+
+[node name="Done" type="Button" parent="Right/Buttons"]
+custom_minimum_size = Vector2(200, 56)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Xong"

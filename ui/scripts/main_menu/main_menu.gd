@@ -1,0 +1,162 @@
+## Màn hình chính (Main Menu): nền khu rừng Mộc làm mờ lay theo gió, nhân vật chính giữ quả cầu lửa ở góc phải,
+## tên game + 3 nút (Bắt đầu chơi / Cài đặt / Thoát) ở bên trái. Cài đặt mở trang sách TWFSettingsPage.
+##
+## Cấu trúc: MainMenu (Control phủ cửa sổ, không scale)
+##   ├─ Screen   (khung thiết kế 1920×1080, được TWFUI.fit_control thu về viewport 480×270 – đường viền xanh trong editor)
+##   ├─ Settings (trang sách Cài đặt, tự fit_control_centered)
+##   └─ Fade     (màn đen chuyển cảnh)
+extends Control
+class_name TWFMainMenu
+
+## Scene bắt đầu khi bấm "Bắt đầu chơi".
+@export_file("*.tscn") var start_scene := "res://levels/level1/wood.tscn"
+## Nhạc nền menu (tuỳ chọn) – phát qua bus "Music".
+@export var menu_music: AudioStream
+## Âm thanh khi rê/bấm nút (tuỳ chọn) – phát qua bus "SFX".
+@export var hover_sound: AudioStream
+@export var click_sound: AudioStream
+
+@onready var screen: Control = $Screen
+@onready var buttons: VBoxContainer = $Screen/Menu/Buttons
+@onready var btn_start: Button = $Screen/Menu/Buttons/Start
+@onready var btn_settings: Button = $Screen/Menu/Buttons/Settings
+@onready var btn_quit: Button = $Screen/Menu/Buttons/Quit
+@onready var menu: Control = $Screen/Menu
+@onready var confirm: Control = $Screen/QuitConfirm
+@onready var settings: TWFSettingsPage = $Settings
+@onready var fade: ColorRect = $Fade
+@onready var bg_back: Control = $Screen/Background/Back
+@onready var bg_front: Control = $Screen/Background/Front
+@onready var rays: CanvasItem = $Screen/Background/LightRays
+@onready var music: AudioStreamPlayer = $Music
+@onready var sfx: AudioStreamPlayer = $Sfx
+
+var _busy := false
+var _btn_tweens: Dictionary = {}
+var _t := 0.0
+
+func _ready() -> void:
+	TWFUI.fit_control(screen, TWFUI.screen_size(self))
+	if Engine.is_editor_hint():
+		return
+	get_viewport().size_changed.connect(func(): TWFUI.fit_control(screen, TWFUI.screen_size(self)))
+	TWFSettings.ensure_loaded(get_tree())
+	get_tree().paused = false
+	settings.visible = false
+	confirm.visible = false
+	settings.closed.connect(_on_settings_closed)
+	for b in buttons.get_children():
+		var btn := b as Button
+		btn.mouse_entered.connect(func(): btn.grab_focus())
+		btn.focus_entered.connect(_on_btn_focus.bind(btn, true))
+		btn.focus_exited.connect(_on_btn_focus.bind(btn, false))
+		_on_btn_focus(btn, false, true)
+	btn_start.pressed.connect(_on_start)
+	btn_settings.pressed.connect(_on_settings)
+	btn_quit.pressed.connect(_on_quit)
+	($Screen/QuitConfirm/Panel/Box/Buttons/Yes as Button).pressed.connect(func(): _click(); get_tree().quit())
+	($Screen/QuitConfirm/Panel/Box/Buttons/No as Button).pressed.connect(_close_confirm)
+	music.bus = "Music"
+	sfx.bus = "SFX"
+	if menu_music:
+		music.stream = menu_music
+		music.play()
+	_intro()
+
+func _process(dt: float) -> void:
+	_t += dt
+	# nền "thở" nhẹ + trôi chậm (parallax giữa 2 lớp)
+	var s := 1.04 + 0.012 * sin(_t * 0.21)
+	bg_back.pivot_offset = bg_back.size * 0.5
+	bg_front.pivot_offset = bg_front.size * 0.5
+	rays.modulate.a = 0.18 + 0.06 * sin(_t * 0.7) + 0.03 * sin(_t * 1.9)
+	bg_back.scale = Vector2(s, s)
+	bg_back.position = Vector2(sin(_t * 0.13) * 10.0, cos(_t * 0.11) * 5.0)
+	bg_front.scale = Vector2(s + 0.02, s + 0.02)
+	bg_front.position = Vector2(sin(_t * 0.13) * 22.0, cos(_t * 0.11) * 9.0)
+	screen.modulate = Color.WHITE * clampf(float(TWFSettings.get_value("video", "brightness")), 0.5, 1.5)
+	screen.modulate.a = 1.0
+
+# ---------------------------------------------------------------- xuất hiện
+func _intro() -> void:
+	fade.visible = true
+	fade.modulate.a = 1.0
+	menu.modulate.a = 0.0
+	menu.position.x -= 40.0
+	var tw := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(fade, "modulate:a", 0.0, 1.2)
+	tw.parallel().tween_property(menu, "modulate:a", 1.0, 1.0).set_delay(0.5)
+	tw.parallel().tween_property(menu, "position:x", menu.position.x + 40.0, 1.0).set_delay(0.5)
+	tw.tween_callback(func(): fade.visible = false; btn_start.grab_focus())
+
+# ---------------------------------------------------------------- nút
+func _on_btn_focus(btn: Button, on: bool, immediate := false) -> void:
+	var glow := btn.get_node("Glow") as CanvasItem
+	var marker := btn.get_node("Marker") as CanvasItem
+	var label := btn.get_node("Label") as Control
+	if _btn_tweens.has(btn) and is_instance_valid(_btn_tweens[btn]):
+		(_btn_tweens[btn] as Tween).kill()
+	var col := Color("#FFE7B0") if on else Color("#E4D6A9")
+	if immediate:
+		glow.modulate.a = 1.0 if on else 0.0
+		marker.modulate.a = 1.0 if on else 0.0
+		label.position.x = 72.0 if on else 56.0
+		label.add_theme_color_override("font_color", col)
+		return
+	if on and not _busy:
+		_play(hover_sound)
+	var tw := create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(glow, "modulate:a", 1.0 if on else 0.0, 0.18)
+	tw.tween_property(marker, "modulate:a", 1.0 if on else 0.0, 0.18)
+	tw.tween_property(label, "position:x", 72.0 if on else 56.0, 0.18)
+	label.add_theme_color_override("font_color", col)
+	_btn_tweens[btn] = tw
+
+func _on_start() -> void:
+	if _busy: return
+	_busy = true
+	_click()
+	fade.visible = true
+	var tw := create_tween()
+	tw.tween_property(fade, "modulate:a", 1.0, 0.8)
+	if music.playing:
+		tw.parallel().tween_property(music, "volume_db", -40.0, 0.8)
+	tw.tween_callback(func(): get_tree().change_scene_to_file(start_scene))
+
+func _on_settings() -> void:
+	if _busy: return
+	_click()
+	settings.open()
+
+func _on_settings_closed() -> void:
+	btn_settings.grab_focus()
+
+func _on_quit() -> void:
+	if _busy: return
+	_click()
+	confirm.visible = true
+	confirm.modulate.a = 0.0
+	create_tween().tween_property(confirm, "modulate:a", 1.0, 0.18)
+	($Screen/QuitConfirm/Panel/Box/Buttons/No as Button).grab_focus()
+
+func _close_confirm() -> void:
+	_click()
+	confirm.visible = false
+	btn_quit.grab_focus()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("ui_cancel") or _busy or settings.visible:
+		return
+	get_viewport().set_input_as_handled()
+	if confirm.visible:
+		_close_confirm()
+	else:
+		_on_quit()
+
+func _click() -> void:
+	_play(click_sound)
+
+func _play(s: AudioStream) -> void:
+	if s == null: return
+	sfx.stream = s
+	sfx.play()
