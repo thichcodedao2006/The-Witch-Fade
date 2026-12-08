@@ -82,6 +82,7 @@ func _on_interacted(by: Node3D) -> void:
 	fsm.change_state(fsm.states.talk)
 	_my_timeline = d.timeline
 	talk_started.emit(by)
+	DialogManager.speaker_npc = self
 	DialogManager.start(d.timeline)
 
 func _on_dialog_ended(timeline: String) -> void:
@@ -267,3 +268,13 @@ func flat_distance(to: Vector3) -> float:
 func play(anim: String) -> void:
 	if anim != "":
 		change_animation(anim)
+
+## Chạy animation "phủ" giữa lúc thoại (signal "npc_anim"), theo hướng đang nhìn người chơi.
+## seconds <= 0 → lấy độ dài animation. Trả về số giây thực chạy (0 nếu không có animation).
+func play_dialog_anim(anim: String, seconds := 0.0) -> float:
+	if seconds <= 0.0:
+		seconds = get_animation_length(anim)
+	if seconds <= 0.0:
+		return 0.0
+	play_overlay_animation(anim, seconds)
+	return seconds

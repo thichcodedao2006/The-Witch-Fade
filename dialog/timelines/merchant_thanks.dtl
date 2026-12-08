@@ -1,4 +1,13 @@
-trade_chief: Đi... Đi hết chưa vậy...
-trade_chief: Cảm ơn cậu nhiều lắm chàng trai trẻ. Chúng tôi là thương đội đến từ làng Giao Thương. Chúng tôi vừa đi trao đổi tại một ngôi làng gần đây thì bị tấn công.
-trade_chief: Nếu được hãy đến làng Giao Thương ở phía Tây, chúng tôi sẽ đợi cậu ở đó. Còn giờ chúng tôi phải đi đây.
+trade_chief (sad): Đi... Đi hết chưa vậy...
+witch: Ông là ai, sao lại bị lũ ong tấn công thế này?
+trade_chief: Chúng tôi là thương đội đến từ làng Giao Thương, một ngôi làng nhỏ nằm ở phía Tây, bên kia cây cầu. Bọn tôi thay mặt làng đi trao đổi hàng hóa với các làng khác.
+trade_chief: Trên chuyến đi, bọn tôi có ghé ngang làng Tân Thủ. Chẳng hiểu sao vừa tới gần khu này thì bị cả bầy ong hung tợn phục kích.
+witch: Sao chúng lại đông và dữ tợn đến vậy?
+trade_chief: Tôi cũng không chắc. Chỉ biết từ khi vị vua mới lên ngôi, có rất nhiều thay đổi giáng xuống vùng đất này.
+witch: (Ilvaran... tên khốn kiếp!)
+trade_chief: Một kẻ buôn bán như tôi cũng chỉ biết được từng đó thôi. Nếu được, cậu hãy đến làng Giao Thương thưa chuyện với trưởng làng.
+trade_chief: Tuy không nhiều, nhưng vì lòng dũng cảm của cậu, tôi xin gửi cậu vài đồng.
+[signal arg="npc_anim:count_coins:1.5"]
+[signal arg="npc_anim:hand_over"]
 [signal arg="quest:objective:sq_moc_01:1"]
+trade_chief: Chúc cậu bình an trên con đường sắp tới. Còn giờ chúng tôi phải đi đây.

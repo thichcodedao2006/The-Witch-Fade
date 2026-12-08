@@ -1,12 +1,14 @@
 villager_hang_rau: Ơ... im hẳn rồi. Bầy Ong... đi hết thật rồi sao?
-villager_tieu_phu: Hình như tôi đã thấy tận mắt! Có người đánh tan cả đàn, ngoài cổng lẫn trong làng.
+villager_tieu_phu: Tôi thấy tận mắt đấy! Có người đánh tan cả đàn, từ ngoài cổng vào tới trong làng.
 villager_hai_nam: Là ai vậy? Đâu phải người làng mình...
-villager_hang_rau: Chiếc áo choàng kia... Vị sứ giả đó là ai vậy?
-villager_tieu_phu: Dù là ai đi chăng nữa thì chính người đó vừa cứu mạng chúng ta đấy, biết ơn xíu đi.
+villager_hang_rau: Chiếc áo choàng kia... chẳng lẽ là một vị anh hùng phiêu bạt?
+villager_tieu_phu: Ai thì ai, người đó vừa cứu mạng cả làng mình đấy, biết ơn xíu đi.
 villager_hai_nam: Suỵt! Người ta đang nhìn qua đây kìa!
 witch: ...Mọi người không sao chứ?
-villager_hang_rau: D-dạ không sao! Chúng tôi cảm ơn cậu nhiều lắm chàng trai trẻ.
-villager_tieu_phu: Đúng vậy, nếu không có cậu, chắc ngày ăn giỗ của dân làng tụi tôi chung 1 ngày quá.
+villager_hang_rau: D-dạ không sao! Chúng tôi cảm ơn cậu nhiều lắm, chàng trai trẻ!
+villager_tieu_phu: Đúng đó! Không có cậu, chắc cả làng tụi tôi phải làm giỗ chung một ngày rồi.
+villager_hai_nam: Hoan hô vị anh hùng của làng Tân Thủ!
 witch: Mọi người khách sáo quá. Cứu người là lẽ đương nhiên mà.
-villager_hang_rau: (Phải đi báo cho người ở các làng bên mới được)
-[signal arg="quest:objective:mq_moc_01:2"]
+villager_hang_rau: À phải rồi! Cậu nên gặp trưởng làng ở đây, bà ấy ắt hẳn sẽ quý cậu lắm.
+villager_tieu_phu: Chúng tôi phải đi báo tin cho cả làng đây
+[signal arg="flag:moc.village.celebrated"]

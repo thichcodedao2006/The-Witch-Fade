@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dge14eyrpj0xs"]
+
+[ext_resource type="PackedScene" uid="uid://b3r8bwpvfeod3" path="res://scenes/npc/npc_base.tscn" id="1_1sy6a"]
+[ext_resource type="AnimationLibrary" uid="uid://6b5ktlxvq4f" path="res://assets/characters/npc_v1/NPC22_dan_ba_gia/animations/dan_ba_gia_animations.tres" id="2_4l0xb"]
+[ext_resource type="Texture2D" uid="uid://bkgfknmmx6fad" path="res://assets/characters/npc_v1/NPC22_dan_ba_gia/spritesheets/dan_ba_gia_spritesheet.png" id="3_fck1a"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ywud4"]
+height = 1.7392578
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kgxfq"]
+size = Vector3(0.5835571, 1.0712891, 0.73913574)
+
+[node name="OldHag" unique_id=667874076 node_paths=PackedStringArray("interactable") instance=ExtResource("1_1sy6a")]
+interactable = NodePath("Direction/Interactable")
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=692653151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7694553, 0)
+shape = SubResource("CapsuleShape3D_ywud4")
+
+[node name="CollisionShape3D" parent="Direction/Interactable" parent_id_path=PackedInt32Array(827355837) index="0" unique_id=559674431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.014007568, 0.6213292, 0.34611928)
+shape = SubResource("BoxShape3D_kgxfq")
+
+[node name="AnimationPlayer" parent="." index="3" unique_id=1921030827]
+libraries/ = ExtResource("2_4l0xb")
+
+[node name="Sprite3D" parent="." index="4" unique_id=680664117]
+offset = Vector2(0, 56)
+texture = ExtResource("3_fck1a")
+hframes = 16
+vframes = 37
+frame = 0
+
+[node name="PromptPoint" parent="." index="5" unique_id=1157142945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9490627, 0)

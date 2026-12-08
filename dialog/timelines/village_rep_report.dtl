@@ -1,0 +1,9 @@
+old_hag: Chào vị anh hùng dũng cảm! Tôi không biết nói sao cho hết lòng biết ơn về những gì cậu đã làm cho làng chúng tôi.
+old_hag: Thay mặt cho cả làng, tôi xin gửi cậu chút lòng thành.
+[signal arg="quest:objective:mq_moc_01:2"]
+witch: Không có gì đâu, đó là chuyện tôi phải làm mà. Bà có biết vì sao làng mình lại bị ong tấn công không?
+old_hag: Làng chúng tôi vốn dĩ rất nhỏ, lại không có người bảo vệ, chỉ có những cư dân bình thường sinh sống. Không đánh lại chúng cũng chẳng có gì lạ.
+old_hag: Nhưng trước đây chưa từng có chuyện ong kéo đến đông như vậy. Có lẽ từ lúc năng lượng của vùng đất này bị xáo trộn, chúng đã tìm được một nơi để làm tổ và sinh sôi từ đó.
+witch: Vậy bà có biết chúng đến từ đâu không?
+old_hag: Tôi không rõ lắm. Công việc của tôi là quản lý làng nên không thường xuyên ra khỏi đây.
+old_hag: Cậu thử hỏi người dân xung quanh xem, biết đâu có ai từng thấy gì đó.

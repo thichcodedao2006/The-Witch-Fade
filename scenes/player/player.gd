@@ -10,22 +10,24 @@ const LEVEL_UP_VFX := preload("res://scenes/effects/level_up_vfx.tscn")
 @export var diagonal_release_grace := 0.08
 
 @export_group("Ledge Guard")
-## Tự động dò mặt sàn phía trước để chặn rơi xuống nước/vực mà vẫn cho đi sát mép bờ.
+## Chặn đi xuống NƯỚC / VỰC KHÔNG ĐÁY. Mép đồi cao vẫn rơi xuống tự do.
 @export var ledge_guard_enabled := true
 ## Khoảng cách dò phía trước mũi chân (m). Nhỏ hơn -> đi sát mép bờ hơn.
 @export var ledge_probe_distance := 0.30
-## Độ cao bắt đầu tia raycast phía trên chân (để leo bậc thang / dốc mượt).
+## Độ cao bắt đầu tia raycast phía trên chân.
 @export var ledge_probe_up := 0.85
-## Độ sâu tối đa vẫn coi là bước/nhảy an toàn xuống bậc dưới (m).
-@export var ledge_max_drop := 2.2
-## Độ dốc mặt sàn tối thiểu (normal.y) để coi là đi được (loại bỏ vách đá dựng đứng).
-@export var ledge_min_floor_normal_y := 0.65
+## Độ sâu tia dò (m) — đủ chạm sàn dưới chân vách cao nhất trong map.
+@export var ledge_probe_depth := 40.0
+## Chặn nếu cú rơi sâu hơn giá trị này (m). -1 = cho rơi mọi độ cao (chỉ chặn nước / vực).
+@export var ledge_block_drop := -1.0
 ## Cao độ tối thiểu an toàn (trên mực nước SeaWater y ≈ -0.12).
 @export var ledge_min_safe_y := 0.35
 ## Ngưỡng Y nếu rơi xuống nước (do knockback) sẽ tự đưa lại mép bờ an toàn gần nhất.
 @export var water_respawn_y := -0.35
-## Layer va chạm mặt đất/cầu tĩnh.
+## Layer va chạm mặt đất / cầu tĩnh.
 @export_flags_3d_physics var ledge_ground_mask := 1
+## Layer của Area3D mặt nước (hồ / suối trên cao). 0 = chỉ dùng ngưỡng ledge_min_safe_y.
+@export_flags_3d_physics var ledge_water_mask := 0
 
 @onready var dash: DashComponent = $Dash
 @onready var hurt_area: HurtArea3D = $Direction/HurtArea3D
@@ -334,12 +336,23 @@ func _has_safe_ground_at(world_pos: Vector3) -> bool:
 	if space == null:
 		return true
 	var from := world_pos + Vector3(0.0, ledge_probe_up, 0.0)
-	var to := world_pos - Vector3(0.0, ledge_max_drop, 0.0)
+	var to := world_pos - Vector3(0.0, ledge_probe_depth, 0.0)
 	var query := PhysicsRayQueryParameters3D.create(from, to, ledge_ground_mask, [get_rid()])
 	query.collide_with_areas = false
 	var hit := space.intersect_ray(query)
 	if hit.is_empty():
-		return false
-	var hit_normal: Vector3 = hit["normal"]
-	var hit_pos: Vector3 = hit["position"]
-	return hit_normal.y >= ledge_min_floor_normal_y and hit_pos.y >= ledge_min_safe_y
+		return false # vực không đáy / biển không có đáy
+	var ground_y: float = (hit["position"] as Vector3).y
+	if ground_y < ledge_min_safe_y:
+		return false # đáy nằm dưới mực nước biển
+	if ledge_block_drop >= 0.0 and global_position.y - ground_y > ledge_block_drop:
+		return false # tùy chọn: giới hạn độ cao được nhảy xuống
+	if ledge_water_mask != 0:
+		# Có mặt nước (Area3D) phủ trên sàn → coi là nước, chặn
+		var wq := PhysicsRayQueryParameters3D.create(
+			from, Vector3(to.x, ground_y - 0.05, to.z), ledge_water_mask, [get_rid()])
+		wq.collide_with_areas = true
+		wq.collide_with_bodies = false
+		if not space.intersect_ray(wq).is_empty():
+			return false
+	return true

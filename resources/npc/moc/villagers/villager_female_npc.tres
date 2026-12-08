@@ -3,18 +3,11 @@
 [ext_resource type="Script" uid="uid://cxvugdvgnuagx" path="res://scripts/npc/data/npc_data.gd" id="1_npc"]
 [ext_resource type="Script" uid="uid://cjapja56xd75c" path="res://scripts/dialog/data/npc_dialog.gd" id="2_dlg"]
 
-[sub_resource type="Resource" id="Resource_thanks"]
+[sub_resource type="Resource" id="Resource_after"]
 script = ExtResource("2_dlg")
-timeline = "villager_thanks"
-require_flags = Array[String](["moc.village.cleared"])
-priority = 20
-metadata/_custom_type_script = "uid://cjapja56xd75c"
-
-[sub_resource type="Resource" id="Resource_scared"]
-script = ExtResource("2_dlg")
-timeline = "villager_scared"
-forbid_flags = Array[String](["moc.village.cleared"])
-priority = 10
+timeline = "villager_hang_rau_after"
+require_flags = Array[String](["quest.mq_moc_01.done"])
+priority = 30
 metadata/_custom_type_script = "uid://cjapja56xd75c"
 
 [resource]
@@ -30,5 +23,5 @@ wait_max = 5.5
 can_flee = true
 flee_safe_distance = 10.0
 calm_time = 2.5
-dialogs = Array[ExtResource("2_dlg")]([SubResource("Resource_thanks"), SubResource("Resource_scared")])
+dialogs = Array[ExtResource("2_dlg")]([SubResource("Resource_after")])
 metadata/_custom_type_script = "uid://cxvugdvgnuagx"
