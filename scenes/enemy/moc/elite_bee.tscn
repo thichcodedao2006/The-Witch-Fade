@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://d36vt1p0tdpbg" path="res://scenes/enemy/enemy_base.tscn" id="1_base"]
+[ext_resource type="Shader" uid="uid://d3jxdmqjmfl5q" path="res://assets/shaders/enemy/hit_flash.gdshader" id="2_shader"]
+[ext_resource type="Script" uid="uid://dtqkgyuqllfk4" path="res://scenes/enemy/moc/bee.gd" id="3_bee"]
+[ext_resource type="Resource" path="res://resources/enemy/moc/elite_bee.tres" id="4_data"]
+[ext_resource type="Texture2D" uid="uid://qouyom2dmptu" path="res://assets/monsters/moc/bee/spritesheets/bee_spritesheet.png" id="5_tex"]
+[ext_resource type="AnimationLibrary" uid="uid://biuno53o6xvak" path="res://assets/monsters/moc/bee/animations/bee_animations.tres" id="6_anim"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_elite"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_shader")
+shader_parameter/sprite_texture = ExtResource("5_tex")
+shader_parameter/flash_color = Color(1, 0.92, 1, 1)
+shader_parameter/flash_amount = 0.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.65
+height = 2.75
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_detect"]
+radius = 10.5
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hurt"]
+radius = 1.08
+height = 2.85
+
+[node name="EliteBee" instance=ExtResource("1_base")]
+script = ExtResource("3_bee")
+hover_height = 0.25
+height_follow = 6.0
+max_vertical_speed = 8.5
+level_height = 2.0
+max_climb_levels = 1
+climb_hold = 0.6
+climb_on_patrol = false
+match_target_height_range = 7.0
+acceleration = 14.0
+stuck_time_limit = 0.8
+separation_radius = 1.65
+separation_strength = 0.85
+data = ExtResource("4_data")
+anim_run = "move"
+anim_chase = "strafe"
+anim_chase_still = "strafe"
+anim_attack = "sting"
+anim_die = "death"
+gravity = 0.0
+use_8_directions = true
+
+[node name="Sprite3D" parent="." index="0"]
+material_override = SubResource("ShaderMaterial_elite")
+modulate = Color(0.82, 0.52, 1, 1)
+offset = Vector2(0, 44)
+pixel_size = 0.045
+texture = ExtResource("5_tex")
+hframes = 8
+vframes = 56
+frame = 354
+
+[node name="AnimationPlayer" parent="." index="1"]
+libraries/ = ExtResource("6_anim")
+
+[node name="CollisionShape3D" parent="." index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.45, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="FrontRayCast3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590) index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.25)
+target_position = Vector3(0, 0, 1.8)
+
+[node name="DownRayCast3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590) index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+target_position = Vector3(0, -6.5, 0)
+
+[node name="CollisionShape3D" parent="Direction/DetectPlayerArea3D" parent_id_path=PackedInt32Array(791235397) index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+shape = SubResource("SphereShape3D_detect")
+
+[node name="CollisionShape3D" parent="Direction/HurtArea3D" parent_id_path=PackedInt32Array(687628246) index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.5, 0)
+shape = SubResource("CapsuleShape3D_hurt")
+
+[node name="CastPoint" type="Marker3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590)]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0.85)
+
+[node name="CorruptAuraLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+light_color = Color(0.76, 0.34, 0.98, 1)
+light_energy = 1.05
+omni_range = 3.2
+shadow_enabled = false
+
+[node name="HitFlash" parent="." index="8"]
+duration = 0.5
+
+[node name="HeadPoint" parent="." index="10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.95, 0)
+
+[node name="CenterPoint" parent="." index="11"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
