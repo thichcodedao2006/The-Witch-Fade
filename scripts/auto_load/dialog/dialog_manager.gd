@@ -79,6 +79,8 @@ func _on_signal_event(argument: Variant) -> void:
 			WorldState.set_flag(parts[1], true)
 		"unflag":
 			WorldState.set_flag(parts[1], false)
+		"counter":
+			WorldState.add_counter(parts[1])
 		"item":
 			# "item:give:thanh_diep:3"  |  "item:take:thu_gioi_thieu:1"
 			var inv := ItemInventory.of_player(get_tree())

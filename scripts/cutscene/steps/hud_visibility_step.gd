@@ -8,6 +8,9 @@ extends CutsceneStep
 @export var wait := false
 
 func run() -> void:
+	# CutsceneDirector quản lý ẩn/hiện HUD tập trung: không bật HUD sớm giữa lúc cutscene đang chạy.
+	if hud_visible and CutsceneDirector.is_hud_hidden():
+		return
 	var hud := _find_hud()
 	if hud == null:
 		push_warning("%s: không tìm thấy HUD" % name)
