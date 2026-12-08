@@ -8,6 +8,8 @@ signal died
 
 @export var max_health: float = 100.0:
 	set = set_max_health
+## Sàn máu tối thiểu (> 0 sẽ không thể chết, dùng cho kẻ địch cần sống tới cutscene rút lui).
+@export var min_health: float = 0.0
 
 var current: float
 var is_dead := false
@@ -15,15 +17,18 @@ var is_dead := false
 func _ready() -> void:
 	current = max_health
 
-## Trả về lượng máu thực sự bị trừ (không vượt quá máu đang có).
+## Trả về lượng máu thực sự bị trừ (không vượt quá máu đang có, tôn trọng min_health).
 func take_damage(amount: float, source: Node = null) -> float:
 	if is_dead or amount <= 0.0:
 		return 0.0
-	var dealt := minf(amount, current)
+	var max_dealt := maxf(current - min_health, 0.0) if min_health > 0.0 else current
+	var dealt := minf(amount, max_dealt)
+	if dealt <= 0.0:
+		return 0.0
 	current -= dealt
 	damaged.emit(dealt, source)
 	health_changed.emit(current, max_health)
-	if current <= 0.0:
+	if current <= 0.0 and min_health <= 0.0:
 		is_dead = true
 		died.emit()
 	return dealt

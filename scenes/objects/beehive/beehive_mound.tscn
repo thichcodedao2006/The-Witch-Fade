@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="8_8xwj1"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="9_rtaqq"]
 [ext_resource type="Script" uid="uid://bo2po3pv1nn58" path="res://scripts/area/quest_zone.gd" id="10_qzone"]
+[ext_resource type="Script" path="res://scripts/objects/beehive_mound.gd" id="11_mound"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_o4spo"]
 height = 11.0
@@ -31,16 +32,21 @@ size = Vector3(22, 6.5, 17.5)
 
 [sub_resource type="Resource" id="Resource_e88eo"]
 script = ExtResource("9_rtaqq")
-duration = 1.05
+duration = 0.75
 transition = 7
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_j8fm1"]
-size = Vector3(2.7, 2.9, 2.3)
+size = Vector3(2.9, 2.9, 2.4)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_y1vjy"]
 radius = 8.5
 
-[node name="BeehiveMound" type="Node3D" unique_id=1736675335]
+[node name="BeehiveMound" type="Node3D" unique_id=1736675335 node_paths=PackedStringArray("entrance_cam", "entrance_cam_start", "exit_arrival_cam", "exit_arrival_point")]
+script = ExtResource("11_mound")
+entrance_cam = NodePath("EntranceCam")
+entrance_cam_start = NodePath("EntranceCamStart")
+exit_arrival_cam = NodePath("ExitArrivalCam")
+exit_arrival_point = NodePath("ExitArrivalCamPoint")
 
 [node name="Visuals" type="Node3D" parent="." unique_id=1876672734]
 
@@ -112,19 +118,47 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25, -14.5)
 shape = SubResource("BoxShape3D_tye04")
 
 [node name="WalkInTarget" type="Marker3D" parent="." unique_id=639099299]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 6.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 5.8)
 
-[node name="EntranceCam" type="Node3D" parent="." unique_id=1028633279 node_paths=PackedStringArray("follow_target")]
-transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 1, 9.45, 23.3)
+[node name="RepelPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 12.8)
+
+[node name="EntranceCamStart" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9877, 0.1564, 0, -0.1564, 0.9877, 0, 3.1, 15.8)
+
+[node name="EntranceCamEnd" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9877, 0.1564, 0, -0.1564, 0.9877, 0, 2.55, 11.4)
+
+[node name="ExitArrivalCamPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9877, 0.1564, 0, -0.1564, 0.9877, 0, 3.2, 18.2)
+
+[node name="EliteApproachPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 13.5)
+
+[node name="EliteInsidePoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 4.2)
+
+[node name="CaveMouthLookPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 7.6)
+
+[node name="EliteCamFinalPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9877, 0.1564, 0, -0.1564, 0.9877, 0, 3.0, 16.5)
+
+[node name="EntranceCam" type="Node3D" parent="." unique_id=1028633279]
+transform = Transform3D(1, 0, 0, 0, 0.9877, 0.1564, 0, -0.1564, 0.9877, 0, 3.1, 15.8)
 top_level = true
 script = ExtResource("8_8xwj1")
-follow_mode = 2
-follow_target = NodePath("../Visuals/CaveGlowLight")
 tween_resource = SubResource("Resource_e88eo")
-follow_offset = Vector3(1, 8, 15.5)
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
-[node name="EntranceTransition" type="Area3D" parent="." unique_id=1027356567 node_paths=PackedStringArray("focus_camera", "walk_target", "disable_collider_on_walk")]
+[node name="ExitArrivalCam" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9877, 0.1564, 0, -0.1564, 0.9877, 0, 3.2, 18.2)
+top_level = true
+script = ExtResource("8_8xwj1")
+tween_resource = SubResource("Resource_e88eo")
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="EntranceTransition" type="Area3D" parent="." unique_id=1027356567 node_paths=PackedStringArray("focus_camera", "camera_start_point", "camera_end_point", "walk_target", "disable_collider_on_walk", "locked_repel_point")]
 collision_layer = 0
 collision_mask = 2
 monitorable = false
@@ -134,16 +168,26 @@ target_spawn_id = "FromExterior"
 required_flag = "moc.hive.unlocked"
 play_transition_cutscene = true
 focus_camera = NodePath("../EntranceCam")
+camera_start_point = NodePath("../EntranceCamStart")
+camera_end_point = NodePath("../EntranceCamEnd")
+camera_dolly_duration = 1.1
 walk_target = NodePath("../WalkInTarget")
 walk_speed_scale = 0.65
-walk_duration = 1.2
-fade_delay = 0.4
-fade_out_time = 0.55
-fade_in_time = 0.55
+walk_duration = 1.35
+fade_delay = 0.65
+fade_color = Color(1, 1, 1, 1)
+fade_out_time = 0.6
+fade_in_time = 0.6
+arrival_camera_name = "EnterArrivalCam"
+arrival_camera_hold = 0.15
 disable_collider_on_walk = NodePath("../Collisions/TunnelBackCollider")
 pre_enter_item = &"thuoc_mo_khang_ong"
 pre_enter_skip_flag = "moc.buff.queen_resist"
 pre_enter_timeline = "beehive_confirm_ointment"
+locked_repel_flag = "moc.hive.found"
+locked_repel_timeline = "beehive_locked_repel"
+locked_repel_point = NodePath("../RepelPoint")
+enter_flag = "moc.hive.entered"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="EntranceTransition" unique_id=47940449]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 8.2)
@@ -162,6 +206,7 @@ collision_mask = 2
 monitorable = false
 script = ExtResource("10_qzone")
 flag = "moc.hive.found"
+require_flags = Array[String](["moc.khu1.t3_elite_retreated"])
 metadata/_custom_type_script = "uid://bo2po3pv1nn58"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HiveFoundZone" unique_id=1311516270]

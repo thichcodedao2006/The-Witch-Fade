@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://ll11ktmqhsuy"]
+
+[ext_resource type="Script" uid="uid://dbdhpf6wia4xe" path="res://scripts/enemy/data/enemy_attack.gd" id="1_atk"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/elite_bee_sting.tres" id="2_sting"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/elite_bee_spit.tres" id="3_spit"]
+[ext_resource type="Script" uid="uid://bf8c01vytth2w" path="res://scripts/enemy/data/enemy_data.gd" id="4_data"]
+[ext_resource type="Script" uid="uid://chvgrbydp4o5k" path="res://scripts/enemy/data/enemy_phase.gd" id="4_dpwiu"]
+
+[sub_resource type="Resource" id="Resource_sting"]
+script = ExtResource("1_atk")
+skill = ExtResource("2_sting")
+anim = "sting"
+weight = 1.4
+windup = 0.26
+recover = 0.55
+metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
+
+[sub_resource type="Resource" id="Resource_spit"]
+script = ExtResource("1_atk")
+skill = ExtResource("3_spit")
+anim = "sting"
+min_range = 3.0
+max_range = 10.5
+weight = 1.15
+windup = 0.34
+recover = 0.65
+metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
+
+[resource]
+script = ExtResource("4_data")
+id = &"elite_bee"
+display_name = "Ong Tinh Anh"
+element = 2
+max_health = 210.0
+defense = 3.0
+move_speed = 6.2
+lose_range = 24.0
+leash_range = 28.0
+patrol_wait = 0.4
+wander_radius = 6.5
+attacks = Array[ExtResource("1_atk")]([SubResource("Resource_sting"), SubResource("Resource_spit")])
+hold_at_attack_range = true
+rest_after_attack = 0.55
+xp = 24
+is_flying = true
+metadata/_custom_type_script = "uid://bf8c01vytth2w"

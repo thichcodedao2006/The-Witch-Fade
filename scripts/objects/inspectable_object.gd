@@ -24,6 +24,9 @@ signal inspected(obj: InspectableObject)
 ## Cờ thưởng / dấu vết tùy chọn được bật sau khi đọc xong.
 @export var reward_flag: String = ""
 @export var reward_as_counter: bool = false
+## Cờ kích hoạt sự kiện / cutscene tùy chọn (chỉ bật nếu require_quest_active rỗng hoặc đang active).
+@export var event_trigger_flag: String = ""
+@export var require_quest_active: StringName = &""
 
 var _resolved_flag: String = ""
 var _busy: bool = false
@@ -73,6 +76,10 @@ func _on_interacted(_by: Node3D) -> void:
 				WorldState.add_counter(reward_flag)
 			else:
 				WorldState.set_flag(reward_flag, true)
+
+	if event_trigger_flag != "" and not WorldState.is_set(event_trigger_flag):
+		if require_quest_active == &"" or QuestManager.is_active(require_quest_active):
+			WorldState.set_flag(event_trigger_flag, true)
 
 	inspected.emit(self)
 

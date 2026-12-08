@@ -208,6 +208,18 @@ func _on_entity_died(entity: Node, _killer: Node) -> void:
 		var inv := inventory()
 		if inv and inv.amount(&"sap_ong_cung") < 4:
 			inv.add(&"sap_ong_cung", 1)
+	# Ong Tinh Anh luôn thưởng thêm 1 Sáp Ong Cứng khi chưa hoàn thành chuẩn bị (03A/03B)
+	if enemy.data.id == &"elite_bee" and not is_done(&"mq_moc_03b"):
+		var inv_e := inventory()
+		if inv_e:
+			inv_e.add(&"sap_ong_cung", 1)
+			var wax_data := ItemDB.get_item(&"sap_ong_cung")
+			EventBus.toast_requested.emit(
+				wax_data.icon if wax_data else null,
+				"Nhận Sáp Ong Cứng",
+				"Thu từ Ong Tinh Anh (+1)",
+				"normal"
+			)
 	# Hết trận Ong Chúa thì tắt buff kháng Ong Chúa
 	if enemy.data.id == &"queen_bee" and WorldState.is_set("moc.buff.queen_resist"):
 		WorldState.set_flag("moc.buff.queen_resist", false)

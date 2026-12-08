@@ -67,6 +67,7 @@ directories/dch_directory={
 }
 directories/dtl_directory={
 "beehive_confirm_ointment": "res://dialog/timelines/beehive_confirm_ointment.dtl",
+"beehive_locked_repel": "res://dialog/timelines/beehive_locked_repel.dtl",
 "caravan_help": "res://dialog/timelines/caravan_help.dtl",
 "carpenter_sq05_before": "res://dialog/timelines/carpenter_sq05_before.dtl",
 "carpenter_sq05_done": "res://dialog/timelines/carpenter_sq05_done.dtl",
@@ -89,6 +90,7 @@ directories/dtl_directory={
 "city_lord_intro": "res://dialog/timelines/city_lord_intro.dtl",
 "city_lord_mq03_main": "res://dialog/timelines/city_lord_mq03_main.dtl",
 "clue_hive_cart": "res://dialog/timelines/clue_hive_cart.dtl",
+"clue_hive_decoy_t2": "res://dialog/timelines/clue_hive_decoy_t2.dtl",
 "clue_hive_disturbed": "res://dialog/timelines/clue_hive_disturbed.dtl",
 "clue_hive_trail_repeat": "res://dialog/timelines/clue_hive_trail_repeat.dtl",
 "clue_hive_wax": "res://dialog/timelines/clue_hive_wax.dtl",
@@ -100,6 +102,8 @@ directories/dtl_directory={
 "craftsman_sq03_offer": "res://dialog/timelines/craftsman_sq03_offer.dtl",
 "craftsman_sq03_progress": "res://dialog/timelines/craftsman_sq03_progress.dtl",
 "craftsman_sq03_turnin": "res://dialog/timelines/craftsman_sq03_turnin.dtl",
+"cutscene_cart_ambush": "res://dialog/timelines/cutscene_cart_ambush.dtl",
+"cutscene_elite_retreat": "res://dialog/timelines/cutscene_elite_retreat.dtl",
 "fisherman_done": "res://dialog/timelines/fisherman_done.dtl",
 "fisherman_offer": "res://dialog/timelines/fisherman_offer.dtl",
 "fisherman_progress": "res://dialog/timelines/fisherman_progress.dtl",
@@ -108,6 +112,7 @@ directories/dtl_directory={
 "guard_gate_blocked": "res://dialog/timelines/guard_gate_blocked.dtl",
 "guard_gate_entered_idle": "res://dialog/timelines/guard_gate_entered_idle.dtl",
 "guard_gate_letter": "res://dialog/timelines/guard_gate_letter.dtl",
+"khu1_t1_ambush_cleared": "res://dialog/timelines/khu1_t1_ambush_cleared.dtl",
 "merchant_idle": "res://dialog/timelines/merchant_idle.dtl",
 "merchant_moc03a": "res://dialog/timelines/merchant_moc03a.dtl",
 "merchant_moc03a_done": "res://dialog/timelines/merchant_moc03a_done.dtl",
@@ -142,7 +147,10 @@ directories/dtl_directory={
 "villager_hai_nam_after": "res://dialog/timelines/villager_hai_nam_after.dtl",
 "villager_hang_rau_after": "res://dialog/timelines/villager_hang_rau_after.dtl",
 "villager_tho_ren_after": "res://dialog/timelines/villager_tho_ren_after.dtl",
-"villager_tieu_phu_after": "res://dialog/timelines/villager_tieu_phu_after.dtl"
+"villager_tieu_phu_after": "res://dialog/timelines/villager_tieu_phu_after.dtl",
+"woodcutter_t2_done": "res://dialog/timelines/woodcutter_t2_done.dtl",
+"woodcutter_t2_rescued": "res://dialog/timelines/woodcutter_t2_rescued.dtl",
+"woodcutter_t2_scared": "res://dialog/timelines/woodcutter_t2_scared.dtl"
 }
 layout/style_directory={
 "": "res://dialog/styles/ui_style.tres",
