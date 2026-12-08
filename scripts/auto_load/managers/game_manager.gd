@@ -69,15 +69,22 @@ func change_area(area_path: String, spawn_id: String = "Default", options: Dicti
 	var skip_fade_out: bool = bool(options.get("skip_fade_out", false))
 	var fade_out_time: float = float(options.get("fade_out_time", FADE_TIME))
 	var fade_in_time: float = float(options.get("fade_in_time", 0.5))
+	var fade_color: Color = options.get("fade_color", Color.BLACK)
 	var arrival_walk_speed: float = float(options.get("arrival_walk_speed", 0.68))
 	var arrival_walk_duration: float = float(options.get("arrival_walk_duration", 1.25))
+	var arrival_camera_name: String = String(options.get("arrival_camera", ""))
+	var arrival_camera_hold: float = float(options.get("arrival_camera_hold", 0.0))
+	var hide_hud_during_transition: bool = bool(options.get("hide_hud", false)) or arrival_camera_name != ""
 
 	_is_changing = true
+	if hide_hud_during_transition:
+		CutsceneDirector.hide_hud(self)
 	set_state(Constants.GameState.LOADING)
 	EventBus.area_change_started.emit(area_path)
 
 	var player_snapshot: Dictionary = _capture_player_state()
 
+	set_fade_color(fade_color)
 	if not skip_fade_out:
 		await fade_to(1.0, fade_out_time)
 	else:
@@ -108,13 +115,19 @@ func change_area(area_path: String, spawn_id: String = "Default", options: Dicti
 		await get_tree().physics_frame
 		await get_tree().physics_frame
 		await ShaderPrewarm.warm_area(_current_area as Node3D, _player.global_position if _player else Vector3.ZERO)
-		await _finish_arrival(_player, spawn_marker, fade_in_time, arrival_walk_speed, arrival_walk_duration)
+		await _finish_arrival(
+			_current_area, _player, spawn_marker, fade_in_time,
+			arrival_walk_speed, arrival_walk_duration, arrival_camera_name, arrival_camera_hold
+		)
 	else:
 		var err: Error = get_tree().change_scene_to_file(area_path)
 		if err != OK:
 			push_error("GameManager.change_area: lỗi đổi scene '%s' (%d)" % [area_path, err])
 			await fade_to(0.0, fade_in_time)
+			set_fade_color(Color.BLACK)
 			set_state(Constants.GameState.PLAYING)
+			if hide_hud_during_transition:
+				CutsceneDirector.show_hud(self)
 			_is_changing = false
 			return
 
@@ -156,24 +169,45 @@ func change_area(area_path: String, spawn_id: String = "Default", options: Dicti
 		if _player != null:
 			await ShaderPrewarm.warm_area(_current_area as Node3D, _player.global_position)
 
-		await _finish_arrival(_player, spawn_marker, fade_in_time, arrival_walk_speed, arrival_walk_duration)
+		await _finish_arrival(
+			_current_area, _player, spawn_marker, fade_in_time,
+			arrival_walk_speed, arrival_walk_duration, arrival_camera_name, arrival_camera_hold
+		)
 
 		if _player != null and is_instance_valid(_player) and _player.has_method("set_controls_enabled"):
 			_player.set_controls_enabled(true)
 		CutsceneDirector.unprotect_player(self)
 
+	set_fade_color(Color.BLACK)
 	set_state(Constants.GameState.PLAYING)
+	if hide_hud_during_transition:
+		CutsceneDirector.show_hud(self)
 	EventBus.area_change_finished.emit(area_path)
 	_is_changing = false
 
 
 func _finish_arrival(
+	scene_root: Node,
 	player: Node3D,
 	spawn_marker: Node3D,
 	fade_in_time: float,
 	walk_speed_scale: float,
-	walk_duration: float
+	walk_duration: float,
+	arrival_camera_name: String = "",
+	arrival_camera_hold: float = 0.0
 ) -> void:
+	var arrival_pcam: PhantomCamera3D = null
+	if arrival_camera_name != "" and scene_root != null:
+		arrival_pcam = scene_root.find_child(arrival_camera_name, true, false) as PhantomCamera3D
+		if arrival_pcam != null:
+			arrival_pcam.priority = CutsceneDirector.CUTSCENE_PRIORITY
+			var cam3d := scene_root.get_node_or_null("GameCamera/Camera3D") as Camera3D
+			if cam3d != null:
+				cam3d.global_transform = arrival_pcam.global_transform
+				if cam3d.has_method("reset_physics_interpolation"):
+					cam3d.reset_physics_interpolation()
+			await get_tree().process_frame
+
 	var walk_target := spawn_marker.get_node_or_null("WalkTarget") as Node3D if spawn_marker != null else null
 	if walk_target != null and player != null and is_instance_valid(player) and player.has_method("walk_to_point"):
 		# Vừa fade sáng màn hình vừa cho nhân vật bước tiếp vài bước khỏi miệng hang
@@ -184,6 +218,16 @@ func _finish_arrival(
 	else:
 		await fade_to(0.0, fade_in_time)
 
+	if arrival_pcam != null and is_instance_valid(arrival_pcam):
+		if arrival_camera_hold > 0.0:
+			await get_tree().create_timer(arrival_camera_hold).timeout
+		arrival_pcam.priority = 0
+		await get_tree().process_frame
+		var player_pcam := scene_root.get_node_or_null("GameCamera/PlayerPCamera") as PhantomCamera3D if scene_root != null else null
+		var return_time := player_pcam.get_tween_duration() if player_pcam != null else 0.6
+		if return_time > 0.0:
+			await get_tree().create_timer(return_time).timeout
+
 
 func _find_spawn_marker(scene_root: Node, spawn_id: String) -> Node3D:
 	if scene_root == null:
@@ -191,8 +235,15 @@ func _find_spawn_marker(scene_root: Node, spawn_id: String) -> Node3D:
 	var marker := scene_root.get_node_or_null("SpawnPoints/" + spawn_id) as Node3D
 	if marker != null:
 		return marker
+	var nested_marker := scene_root.find_child(spawn_id, true, false) as Marker3D
+	if nested_marker != null and nested_marker.get_parent() != null and nested_marker.get_parent().name == "SpawnPoints":
+		return nested_marker
 	if spawn_id == "FromBeehive":
 		marker = scene_root.get_node_or_null("BeehiveMound/ExitSpawnPoint") as Node3D
+		if marker == null:
+			var beehive := scene_root.find_child("BeehiveMound", true, false)
+			if beehive != null:
+				marker = beehive.get_node_or_null("ExitSpawnPoint") as Node3D
 		if marker != null:
 			return marker
 	marker = scene_root.get_node_or_null("SpawnPoints/Default") as Node3D
@@ -501,7 +552,14 @@ func _start_fade_tween(alpha: float, duration: float = FADE_TIME) -> Tween:
 	return _fade_tween
 
 
-func fade_to(alpha: float, duration: float = FADE_TIME) -> void:
+func set_fade_color(color: Color) -> void:
+	if _fade_rect != null:
+		_fade_rect.color = Color(color.r, color.g, color.b, 1.0)
+
+
+func fade_to(alpha: float, duration: float = FADE_TIME, color: Variant = null) -> void:
+	if color is Color:
+		set_fade_color(color)
 	var tw := _start_fade_tween(alpha, duration)
 	await tw.finished
 

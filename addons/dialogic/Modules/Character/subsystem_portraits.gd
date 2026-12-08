@@ -260,6 +260,13 @@ func _update_portrait_transform(portrait_node: Node, time:float = 0.0) -> void:
 ## Animates the node with the given animation.
 ## Is used both on the character node (most animations) and the portrait nodes (cross-fade animations)
 func _animate_node(node: Node, animation_path: String, length: float, repeats := 1, is_reversed := false, repeat_forever := false) -> DialogicAnimation:
+	if not is_instance_valid(node) or not node.is_inside_tree() or node.is_queued_for_deletion():
+		var dummy := DialogicAnimation.new()
+		add_child(dummy)
+		dummy.finished.emit.call_deferred()
+		dummy.queue_free.call_deferred()
+		return dummy
+
 	if node.has_meta('animation_node') and is_instance_valid(node.get_meta('animation_node')):
 		node.get_meta('animation_node').queue_free()
 
@@ -652,8 +659,12 @@ func get_character_info(character:DialogicCharacter) -> Dictionary:
 ## Updates all portrait containers set to SPEAKER.
 func change_speaker(speaker: DialogicCharacter = null, portrait := "") -> void:
 	for container: Node in get_tree().get_nodes_in_group('dialogic_portrait_con_speaker'):
+		if not is_instance_valid(container) or not container.is_inside_tree():
+			continue
 		var just_joined := true
 		for character_node: Node in container.get_children():
+			if not is_instance_valid(character_node) or not character_node.is_inside_tree() or character_node.is_queued_for_deletion():
+				continue
 			if not character_node.get_meta('character') == speaker:
 				var leave_animation: String = ProjectSettings.get_setting('dialogic/animations/leave_default', "Fade Out")
 				leave_animation = DialogicPortraitAnimationUtil.guess_animation(leave_animation, DialogicPortraitAnimationUtil.AnimationType.OUT)
@@ -662,12 +673,17 @@ func change_speaker(speaker: DialogicCharacter = null, portrait := "") -> void:
 				if leave_animation and leave_animation_length:
 					var animate_out := _animate_node(character_node, leave_animation, leave_animation_length, 1, true)
 					await animate_out.finished
-					character_node.queue_free()
+					if is_instance_valid(character_node):
+						character_node.queue_free()
 				else:
-					character_node.get_parent().remove_child(character_node)
+					if character_node.get_parent():
+						character_node.get_parent().remove_child(character_node)
 					character_node.queue_free()
 			else:
 				just_joined = false
+
+		if not is_instance_valid(container) or not container.is_inside_tree():
+			continue
 
 		if speaker == null or speaker.portraits.is_empty():
 			continue
@@ -683,7 +699,11 @@ func change_speaker(speaker: DialogicCharacter = null, portrait := "") -> void:
 		if portrait.is_empty():
 			portrait = speaker.default_portrait
 
+		if container.get_child_count() == 0:
+			continue
 		var character_node := container.get_child(-1)
+		if not is_instance_valid(character_node) or not character_node.is_inside_tree() or character_node.is_queued_for_deletion():
+			continue
 
 		var fade_animation: String = ProjectSettings.get_setting('dialogic/animations/cross_fade_default', "Fade Cross")
 		var fade_length: float = ProjectSettings.get_setting('dialogic/animations/cross_fade_default_length', 0.5)
@@ -694,6 +714,9 @@ func change_speaker(speaker: DialogicCharacter = null, portrait := "") -> void:
 			portrait = container.portrait_prefix + portrait
 
 		await _change_portrait(character_node, portrait, fade_animation, fade_length)
+
+		if not is_instance_valid(character_node) or not character_node.is_inside_tree() or character_node.is_queued_for_deletion():
+			continue
 
 		# if the character has no portraits _change_portrait won't actually add a child node
 		if character_node.get_child_count() == 0:
@@ -709,7 +732,7 @@ func change_speaker(speaker: DialogicCharacter = null, portrait := "") -> void:
 
 			# There is chance that the style changed (due to a speaker style) and thus the character node is gone now.
 			# In that case, just give up.
-			if not is_instance_valid(character_node):
+			if not is_instance_valid(character_node) or not character_node.is_inside_tree() or character_node.is_queued_for_deletion():
 				return
 			character_node.show()
 			var join_animation: String = ProjectSettings.get_setting('dialogic/animations/join_default', "Fade In Up")
@@ -719,7 +742,8 @@ func change_speaker(speaker: DialogicCharacter = null, portrait := "") -> void:
 			if join_animation and join_animation_length:
 				await _animate_node(character_node, join_animation, join_animation_length).finished
 
-		_change_portrait_mirror(character_node)
+		if is_instance_valid(character_node) and character_node.is_inside_tree():
+			_change_portrait_mirror(character_node)
 
 	var prev_speaker: DialogicCharacter = dialogic.Text.get_current_speaker()
 	if speaker != prev_speaker:

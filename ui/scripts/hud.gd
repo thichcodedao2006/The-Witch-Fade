@@ -34,13 +34,55 @@ const REACTION := preload("res://ui/scenes/hud/reaction_text.tscn")
 var _fishing_hud_hidden := false
 var _hud_fade_tween: Tween
 var _saved_hud_alphas: Dictionary = {}
+var _cutscene_hud_hidden := false
+var _cutscene_hud_tween: Tween
 
 
 func _ready() -> void:
-	if not fit_viewport: return
-	_fit()
+	if fit_viewport:
+		_fit()
 	if not Engine.is_editor_hint():
-		get_viewport().size_changed.connect(_fit)
+		if fit_viewport:
+			get_viewport().size_changed.connect(_fit)
+		CutsceneDirector.hud_hidden_changed.connect(_on_cutscene_hud_hidden_changed)
+		if CutsceneDirector.is_hud_hidden():
+			_apply_cutscene_hud_hidden(true, true)
+
+
+func _on_cutscene_hud_hidden_changed(hidden: bool) -> void:
+	_apply_cutscene_hud_hidden(hidden, false)
+
+
+func _apply_cutscene_hud_hidden(hidden: bool, instant: bool) -> void:
+	if _cutscene_hud_hidden == hidden and not instant:
+		return
+	_cutscene_hud_hidden = hidden
+	if _cutscene_hud_tween and _cutscene_hud_tween.is_valid():
+		_cutscene_hud_tween.kill()
+		_cutscene_hud_tween = null
+
+	var root := get_node_or_null("Root") as CanvasItem
+	if hidden and prompt != null:
+		prompt.visible = false
+
+	if root == null or instant:
+		if root:
+			root.modulate.a = 0.0 if hidden else 1.0
+		visible = not hidden
+		return
+
+	if hidden:
+		visible = true
+		_cutscene_hud_tween = create_tween()
+		_cutscene_hud_tween.tween_property(root, "modulate:a", 0.0, 0.2)
+		_cutscene_hud_tween.tween_callback(func():
+			if _cutscene_hud_hidden:
+				visible = false
+		)
+	else:
+		visible = true
+		_cutscene_hud_tween = create_tween()
+		_cutscene_hud_tween.tween_property(root, "modulate:a", 1.0, 0.28)
 
 
 ## Gọi lại khi Player được tạo mới (chuyển khu, hồi sinh).

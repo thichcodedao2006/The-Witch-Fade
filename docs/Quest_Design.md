@@ -93,26 +93,32 @@ Tài liệu mô tả toàn bộ tuyến nhiệm vụ tại khu vực khởi đ�
 - **`SQ-MOC-04` – Dọn dẹp khu vực:** Nhận yêu cầu từ NPC tại Khu E → tiêu diệt nhóm quái chỉ định → báo cáo lại.
 - **`SQ-MOC-05` – Phá hủy vật cản:** Nhận yêu cầu dọn vật cản → phá hủy các vật thể được đánh dấu (thùng hàng / thân cây đổ / tổ ong nhỏ) → báo cáo lại.
 
-### 4.6. `MQ-MOC-03A` – Điều tra nguyên nhân bầy Ong tấn công
-- **Vị trí:** 3 – Làng Giao Thương và 4 – Khu rừng 1.
+### 4.6. `MQ-MOC-03A` – Điều tra nguyên nhân bầy Ong tấn công *(Cập nhật địa hình 3 tầng)*
+- **Vị trí:** 3 – Làng Giao Thương và 4 – Khu rừng 1 (Rừng Mật Tây, gồm 3 tầng: Tầng 1 độ cao 3m, Tầng 2 độ cao 5m, Tầng 3 độ cao 7m).
 - **NPC nhận / trả:** Trưởng làng Giao Thương.
 - **Điều kiện mở khóa:** Hoàn thành `MQ-MOC-02 – Chứng minh năng lực`.
-- **Mục tiêu:** Hỏi thăm **Thương nhân** (`Merchant`) và **Tráng Đinh Làng** (`VillageScout`) tại Làng Giao Thương → vào Khu rừng 1 kiểm tra 3 dấu vết (`WreckedCart_Khu1`, `WaxTrail_Approach`, `DisturbedHive_Khu1` – chung counter `moc.clues.khu1`) → quay về báo cáo Trưởng làng.
+- **Mục tiêu (`sequential = true`):**
+  1. **Hỏi tin tại Làng (`moc.clue.village_info = 2`):** Hỏi thăm **Thương nhân** (`Merchant`) và **Tráng Đinh Làng** (`VillageScout`).
+  2. **Tầng 1 – Xe đẩy hàng & Phục kích (`moc.khu1.t1_ambush_cleared`):** Tiến vào tầng 1 kiểm tra `WreckedCart_Khu1` (hoặc đi qua vùng chân cầu thang lên tầng 2 `T1_CartBypassZone`) → chạy **Cutscene Xe đẩy hàng** kèm bầy 5 Ong rừng từ rìa tầng 2 lao xuống → đánh bại nhóm phục kích, Entity chỉ hướng lên tầng 2.
+  3. **Tầng 2 – Tổ giả (`moc.khu1.t2_decoy_checked`):** Lên tầng 2 kiểm tra cụm tổ ong nghi vấn `DecoyHive_T2` → phát hiện chỉ là tổ tiền tiêu bỏ hoang.
+  4. **Tầng 2 – Giải cứu Tiều phu (`moc.khu1.t2_rescued`):** Đánh đuổi 4 Ong rừng vây `T2_ForestWoodcutter` → anh Tiều phu chỉ đường cầu thang lên tầng 3 (bị thân cây đổ chặn, dùng phép Hỏa đốt) và cảnh báo về lũ **Ong Tinh Anh** trên đỉnh.
+  5. **Tầng 3 – 2 Dấu vết quanh tán cây vàng (`moc.clues.t3 = 2`):** Kiểm tra vệt sáp `WaxTrail_Approach` và rễ cây bị cày xới `DisturbedHive_Khu1`.
+  6. **Tầng 3 – Đánh đội Ong Tinh Anh & Cutscene rút vào hang (`moc.hive.found`):** Đối đầu **2 Ong Tinh Anh + 3 Ong thường** (`T3_EliteGuards`). Khi hạ 1 Ong Tinh Anh và đánh con Tinh Anh cuối cùng xuống `≤ 25% HP` (tự giữ sống ở 1 HP), chạy **Cutscene Ong Tinh Anh rút vào hang**: con Ong Tinh Anh cuối hoảng loạn bay chui vào `BeehiveMound` ngụy trang dưới tán cây vàng, camera xoay bám theo rồi hạ thấp nhìn chính diện mặt trước cửa hang (tránh bị cây che). Witch & Entity phát hiện luồng khí nọc đậm đặc không thể vào tay không → quay về báo Trưởng làng. *(Nếu cố tiến sát cửa hang trước khi mở `moc.hive.unlocked`, người chơi sẽ bị luồng khí nọc đẩy lùi kèm thoại nhắc.)*
 - **Phần thưởng / mở khóa:** 60 Vàng, 120 XP, cờ `bee_clues_complete`, mở khóa `MQ-MOC-03B`.
 
 ### 4.7. `MQ-MOC-03B` – Chuẩn bị đối phó bầy Ong
 - **Vị trí:** 3 – Làng Giao Thương và 4 – Khu rừng 1.
 - **NPC nhận / trả:** Trưởng làng Giao Thương (chế tạo tại **Thợ Thủ Công** `Craftsman`).
 - **Điều kiện mở khóa:** Hoàn thành `MQ-MOC-03A`.
-- **Mục tiêu:** Thu thập **3 Thảo Dược Đậm Mùi** (`thao_duoc_dam_mui`) và **4 Sáp Ong Cứng** (`sap_ong_cung`, từ các tổ ong nhỏ hoặc ong tuần tra Khu rừng 1) → mang tới Thợ Thủ Công chế thành **Thuốc Mỡ Sáp Thảo Dược** (`thuoc_mo_khang_ong`) → quay về báo cáo Trưởng làng.
+- **Mục tiêu:** Thu thập **3 Thảo Dược Đậm Mùi** (`thao_duoc_dam_mui`, đặt trên Tầng 2) và **4 Sáp Ong Cứng** (`sap_ong_cung`, từ các tổ ong nhỏ, ong tuần tra hoặc phần thưởng từ Ong Tinh Anh) — cho phép gom sẵn trong lúc leo 3 tầng ở `03A` → mang tới Thợ Thủ Công chế thành **Thuốc Mỡ Sáp Thảo Dược** (`thuoc_mo_khang_ong`) → quay về báo cáo Trưởng làng.
 - **Cơ chế hỗ trợ chiến đấu:** Khi dùng **Thuốc Mỡ Sáp Thảo Dược** (bấm phím `[F]` trên HUD hoặc dùng ngay tại hộp thoại xác nhận trước cửa `BeehiveMound`), người chơi nhận buff `moc.buff.queen_resist` giúp **giảm 20% sát thương từ Ong Chúa** trong suốt trận đấu (tự tắt khi Ong Chúa bị tiêu diệt).
 - **Phần thưởng / mở khóa:** 80 Vàng, 150 XP, cờ `bee_preparation_complete` và `moc.hive.unlocked` (mở khóa trực tiếp lối vào Dungeon tổ Ong cho `MQ-MOC-04`).
 
 ### 4.8. `MQ-MOC-04` – Tiêu diệt Ong chúa
-- **Vị trí:** F – Dungeon tổ Ong chúa (thuộc Khu rừng 1).
+- **Vị trí:** F – Dungeon tổ Ong chúa (đỉnh Tầng 3 Khu rừng 1).
 - **NPC nhận / trả:** Trưởng làng Giao Thương.
 - **Điều kiện mở khóa:** Hoàn thành `MQ-MOC-03A` và `MQ-MOC-03B` (Trưởng làng trực tiếp mở khóa cửa Hang Ong sau khi báo cáo `03B`).
-- **Mục tiêu:** Tiếp cận cửa Hang Ong `BeehiveMound` (có hộp thoại nhắc bôi **Thuốc Mỡ Sáp Thảo Dược** nếu chưa dùng) → vượt các khoang tổ (Ong thường, Ong Elite) → đánh bại **Ong Chúa** tại phòng cuối.
+- **Mục tiêu:** Quay lại cửa Hang Ong `BeehiveMound` trên đỉnh Tầng 3 và bước vào hang (`moc.hive.entered`, có hộp thoại nhắc bôi **Thuốc Mỡ Sáp Thảo Dược**; camera hạ thấp sau lưng hướng mặt trước cửa hang và sáng trắng màn hình) → vượt 4 khoang tổ có **6 Ong Tinh Anh + Ong thường** → đánh bại **Ong Chúa** tại phòng cuối.
 - **Phần thưởng / mở khóa:** 50 Vàng, 150 XP, tự động mở `MQ-MOC-05`.
 
 ### 4.9. `MQ-MOC-05` – Báo cáo và nhận thư giới thiệu
