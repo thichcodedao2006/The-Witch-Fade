@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="NPCData" format=3 uid="uid://daq44c4rs4fcu"]
+
+[ext_resource type="Script" uid="uid://cxvugdvgnuagx" path="res://scripts/npc/data/npc_data.gd" id="1_npc"]
+[ext_resource type="Script" uid="uid://cjapja56xd75c" path="res://scripts/dialog/data/npc_dialog.gd" id="2_dlg"]
+
+[sub_resource type="Resource" id="Dlg_done"]
+script = ExtResource("2_dlg")
+timeline = "woodcutter_t2_done"
+require_flags = Array[String](["moc.khu1.t2_rescued"])
+priority = 30
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Dlg_rescued"]
+script = ExtResource("2_dlg")
+timeline = "woodcutter_t2_rescued"
+require_flags = Array[String](["moc.khu1.t2_rescue_cleared"])
+forbid_flags = Array[String](["moc.khu1.t2_rescued"])
+priority = 20
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Dlg_scared"]
+script = ExtResource("2_dlg")
+timeline = "woodcutter_t2_scared"
+forbid_flags = Array[String](["moc.khu1.t2_rescue_cleared"])
+priority = 10
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[resource]
+script = ExtResource("1_npc")
+npc_id = &"forest_woodcutter"
+display_name = "Anh Tiều phu"
+walk_speed = 1.6
+run_speed = 4.0
+wander_radius = 1.5
+wait_min = 2.0
+wait_max = 5.0
+can_flee = true
+dialogs = Array[ExtResource("2_dlg")]([SubResource("Dlg_done"), SubResource("Dlg_rescued"), SubResource("Dlg_scared")])
+metadata/_custom_type_script = "uid://cxvugdvgnuagx"

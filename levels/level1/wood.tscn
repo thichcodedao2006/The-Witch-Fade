@@ -81,6 +81,14 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/interactables/aromatic_herb_bush.tscn" id="88_aromatic_herb"]
 [ext_resource type="PackedScene" path="res://scenes/village/village_notice_board.tscn" id="89_52xty"]
 [ext_resource type="PackedScene" path="res://scenes/objects/drawbridge/castle_drawbridge.tscn" id="89_drawbridge"]
+[ext_resource type="PackedScene" path="res://scenes/enemy/moc/elite_bee.tscn" id="90_elite_bee"]
+[ext_resource type="PackedScene" path="res://scenes/objects/interactables/decoy_hive_t2.tscn" id="91_decoy_hive"]
+[ext_resource type="Resource" uid="uid://daq44c4rs4fcu" path="res://resources/npc/moc/forest_woodcutter.tres" id="92_woodcutter_data"]
+[ext_resource type="Script" uid="uid://bcvnnqeh1nq30" path="res://scripts/quests/moc/khu1_ambush_controller.gd" id="93_ambush_ctrl"]
+[ext_resource type="Script" uid="uid://ce50h2t7h2iwe" path="res://scripts/cutscene/steps/ambush_swoop_step.gd" id="94_ambush_step"]
+[ext_resource type="Script" uid="uid://bf6kepc4e7m5q" path="res://scripts/quests/moc/elite_bee_guard_controller.gd" id="95_elite_ctrl"]
+[ext_resource type="Script" uid="uid://b67i0pg6h44s0" path="res://scripts/cutscene/steps/elite_retreat_step.gd" id="96_elite_retreat"]
+[ext_resource type="Script" uid="uid://cb7dog5r6xuck" path="res://scripts/cutscene/steps/letterbox_step.gd" id="97_letterbox_step"]
 [ext_resource type="Script" uid="uid://cjhtswoirq1y1" path="res://scenes/effects/cloud_shadow_overlay.gd" id="cloud_shadow_overlay_script"]
 [ext_resource type="Shader" uid="uid://bocttgdbtfvv0" path="res://assets/shaders/cloud_shadow_overlay.gdshader" id="cloud_shadow_overlay_shader"]
 [ext_resource type="MeshLibrary" uid="uid://bq00wumq6dk4w" path="res://assets/meshes/foliage_library.meshlib" id="foliage_lib"]
@@ -131,7 +139,7 @@ script = ExtResource("4_xghvy")
 fov = 35.0
 metadata/_custom_type_script = "uid://b8hhnqsugykly"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_4utn3"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6oo4r"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("7_swhve")
@@ -199,7 +207,7 @@ shader_parameter/wind_direction = Vector2(1, 0.35)
 shader_parameter/box_half_extents = Vector3(80, 40, 80)
 shader_parameter/edge_fade = 12.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_52xty"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_svrke"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -228,7 +236,7 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_leaf_life"]
 gradient = SubResource("Gradient_leaf_life")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_r01y3"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_u6mvh"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -246,7 +254,7 @@ scale_max = 1.25
 color_ramp = SubResource("GradientTexture1D_leaf_life")
 anim_offset_max = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_vyuyb"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p8amr"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -268,7 +276,7 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_o2jeo"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xfetc"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -286,7 +294,7 @@ scale_max = 1.25
 color_ramp = SubResource("GradientTexture1D_leaf_life")
 anim_offset_max = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_s01d2"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0w5mx"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -308,7 +316,7 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qu1v4"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qu30k"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -337,6 +345,14 @@ radius = 13.020208
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_castle_gate"]
 size = Vector3(1.6, 6, 9.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_khu1_cart_bypass"]
+size = Vector3(18, 5, 6)
+
+[sub_resource type="Resource" id="Resource_khu1_cam_tween"]
+script = ExtResource("3_ejn1j")
+duration = 0.7
+transition = 7
 
 [node name="Stage" type="Node3D" unique_id=1819913609]
 
@@ -387,7 +403,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 447.90695, 9.119532, 111.3511
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 373.65295, 7.3310776, 33.056503)
 
 [node name="Sprite3D" parent="Player" index="0" unique_id=604982565]
-material_override = SubResource("ShaderMaterial_4utn3")
+material_override = SubResource("ShaderMaterial_6oo4r")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=542862913 groups=["sun"]]
 transform = Transform3D(0.819, 0.329, -0.469, 0, 0.819, 0.574, 0.573, -0.47, 0.671, 0, 11, 0)
@@ -437,9 +453,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh_library = ExtResource("7_2a27j")
 cell_center_y = false
 data = {
-"cells": PackedInt32Array(167, 23, 655378, 170, 29, 14, 167, 32, 16, 172, 34, 21, 113, 36, 655375, 119, 36, 655382, 163, 36, 1441819, 109, 37, 1441818, 127, 37, 1048601, 174, 37, 655379, 170, 38, 27, 99, 39, 1441807, 165, 40, 655373, 173, 42, 20, 106, 43, 655382, 102, 45, 1441805, 168, 45, 23, 78, 47, 1048598, 85, 47, 1441806, 92, 47, 1441814, 164, 47, 1441805, 96, 48, 1441817, 167, 50, 21, 91, 51, 16, 81, 52, 655381, 87, 53, 1048601, 162, 53, 21, 78, 55, 1048601, 91, 55, 1048589, 67, 57, 14, 72, 58, 20, 82, 58, 655388, 160, 58, 1441815, 79, 59, 23, 95, 59, 26, 47, 60, 1441800, 18, 61, 1048580, 76, 61, 1441805, 21, 62, 1048580, 31, 62, 1441795, 83, 62, 22, 25, 63, 2, 28, 63, 655362, 161, 63, 1048592, 31, 65, 655362, 79, 67, 655386, 162, 68, 13, 38, 70, 655360, 41, 71, 15, 41, 74, 1441810, 180, 76, 655387, 186, 77, 1048598, 152, 79, 21, 181, 80, 1441806, 148, 81, 655386, 187, 82, 23, 183, 84, 1441816, 157, 86, 1048597, 178, 86, 24, 149, 87, 655385, 153, 87, 655384, 188, 88, 655376, 113, 96, 1441816, 126, 97, 1048592, 115, 100, 13, 129, 102, 1048598, 120, 104, 26, 140, 104, 655376, 133, 105, 23, 147, 105, 1441819, 111, 106, 16, 143, 106, 1441813, 115, 108, 1441805, 119, 108, 13, 125, 108, 1441808, 129, 109, 1048592, 138, 109, 1441813, 145, 109, 1048597, 133, 111, 655380, 141, 111, 19, 65711, 12, 655367, 65711, 16, 9, 65712, 19, 1048583, 65709, 22, 8, 65713, 24, 1048597, 65710, 26, 1048589, 65712, 29, 1441817, 65716, 29, 1048592, 65713, 34, 655379, 65717, 36, 22, 65694, 42, 1048602, 65694, 48, 1441816, 65731, 85, 1048592, 65735, 86, 26, 65719, 88, 1048595, 65729, 88, 19, 65696, 89, 1441819, 65700, 90, 1441814, 65727, 92, 1048597, 65733, 92, 1441813, 65718, 93, 655379, 65690, 94, 1441814, 65697, 94, 25, 65722, 94, 26, 65726, 96, 655383, 65730, 96, 1048595, 65720, 99, 1048592, 65645, 102, 1048600, 65692, 102, 1441817, 65717, 107, 1441805, 65688, 108, 21, 65707, 108, 21, 65700, 109, 655381, 65713, 109, 23, 65696, 111, 23, 65703, 111, 27, 131251, 12, 1048585, 131254, 14, 655360, 131252, 16, 1441810, 131254, 22, 655380, 131257, 28, 1048601, 131260, 32, 26, 131260, 37, 1048599, 131273, 76, 1048592, 131272, 80, 1441811, 131260, 101, 1441811, 196794, 14, 1441814, 196796, 17, 655378, 196800, 18, 655373, 196800, 22, 655382, 196796, 24, 1048602, 196804, 24, 1048597, 196798, 28, 1441813, 196804, 28, 21, 196800, 34, 14, 196804, 34, 25, 196803, 38, 655379, 196808, 39, 1048599, 196803, 42, 1441816, 196806, 45, 1048593, 196809, 47, 655379, 196807, 51, 22, 196809, 58, 19, 196810, 62, 1048599, 196810, 66, 655382, 65669, 57, 1441821, 65567, 50, 2, 524310, 49, 2, 393246, 48, 2, 458764, 45, 2, 262165, 52, 1, 589839, 46, 1, 589851, 48, 1, 589858, 46, 1, 589855, 47, 1, 327841, 11, 1048576, 65684, 15, 1048577, 65680, 15, 1048577, 145, 19, 1048577, 150, 3, 1048577, 721046, 8, 1048599, 721043, 11, 1048599, 721052, 9, 1048599, 721052, 7, 1048599, 721049, 6, 1048599, 589976, 6, 1048576, 458900, 12, 1048576, 65606, 39, 655361, 65613, 36, 655361, 65620, 30, 655364, 262213, 26, 655365, 327748, 31, 655361, 589893, 8, 655360, 589903, 12, 655360, 589882, 27, 655360, 720939, 38, 655362, 720942, 39, 655362, 720942, 26, 655362, 720939, 27, 655362, 1048590, 28, 655362, 1048593, 24, 655362, 1048597, 41, 655362, 1048610, 42, 655362, 65570, 69, 655360, 65624, 48, 1048593, 65636, 48, 1048593, 65631, 48, 1048593, 44, 69, 655360, 47, 69, 655360, 49, 67, 655360, 50, 63, 655360, 55, 61, 655360, 52, 62, 2, 180, 43, 655397, 193, 52, 1048613, 192, 46, 1048614, 188, 43, 39, 195, 61, 1441829, 166, 66, 1048613, 168, 51, 1048612, 181, 56, 1048607, 186, 50, 1048608, 186, 57, 1048608, 180, 54, 1048593, 167, 59, 1048606, 185, 68, 655390, 191, 68, 37, 79, 99, 1048606, 79, 84, 1048613, 86, 76, 36, 92, 104, 655396, 99, 77, 36, 101, 102, 1048612, 102, 102, 1441818, 85, 103, 39, 91, 75, 17, 76, 92, 17, 77, 89, 17, 79, 80, 22, 80, 101, 22, 74, 106, 13, 79, 106, 13, 83, 72, 13, 98, 69, 13, 75, 76, 13, 65608, 80, 16, 65600, 59, 1441806, 65607, 75, 16, 65624, 60, 1048589, 58, 60, 6, 60, 57, 6, 63, 56, 6, 66, 55, 6, 68, 54, 6, 71, 52, 1441798, 73, 49, 1441792, 74, 47, 1441792, 82, 42, 1441792, 87, 41, 1441792, 91, 40, 1441792, 90, 35, 1441792, 95, 40, 1441792, 102, 38, 1441792, 107, 36, 1441792, 111, 36, 1441792, 109, 36, 655375, 120, 39, 655375, 117, 36, 655375, 122, 30, 655362, 134, 29, 655362, 128, 21, 655362, 92, 28, 655362, 116, 28, 655362, 65630, 12, 655362, 65645, 10, 655362, 65673, 8, 655362, 65656, 7, 655362, 65629, 7, 655362, 65621, 42, 655362, 65625, 42, 655375, 65629, 41, 655375, 65641, 37, 655375, 80, 91, 29, 94, 82, 52, 85, 80, 51, 90, 82, 50, 88, 78, 48, 97, 79, 48, 101, 79, 1441836, 89, 82, 1441836, 83, 87, 1048625, 96, 98, 655413, 90, 98, 655414, 83, 97, 655415, 184, 46, 55, 186, 44, 44, 171, 45, 44, 178, 45, 45, 191, 54, 48, 193, 48, 46, 192, 48, 655404, 169, 54, 655404, 169, 56, 1048625, 262190, 92, 196621, 262191, 89, 196621, 131121, 87, 1048589, 131117, 86, 1048589, 131116, 84, 1048589, 131118, 84, 1048589, 65582, 90, 1048605, 65582, 93, 1048590, 65584, 95, 1048590, 131119, 88, 1048590, 262194, 95, 1048599, 262196, 96, 1048599, 262197, 98, 1048599, 262199, 99, 1048599, 196662, 97, 1441805, 196664, 95, 1441805, 196665, 92, 655373, 196665, 90, 655383, 196664, 93, 655383, 196663, 96, 655383, 196653, 82, 655383, 196653, 79, 655383, 196662, 85, 655382, 196665, 88, 655382, 196665, 86, 655383, 196654, 80, 655376, 196664, 87, 655376, 196664, 90, 655374, 196658, 97, 655374, 196684, 87, 655383, 131118, 76, 14, 131124, 81, 14, 131130, 88, 14, 131130, 92, 1441806, 131129, 100, 1441806, 131132, 101, 1441816, 131135, 101, 1441816, 131129, 98, 1441816, 131131, 90, 1441816, 131130, 96, 1441816, 131128, 84, 1048600, 131123, 79, 1048600, 131134, 97, 1048600, 131131, 80, 1048600, 131135, 88, 1048600, 131138, 87, 1048600, 131137, 95, 1048590, 131136, 98, 1048590, 131135, 83, 1048590, 131131, 99, 1048590, 65603, 97, 1048590, 65605, 101, 1048590, 65610, 92, 1048590, 65603, 92, 1048590, 65600, 78, 1048590, 65606, 99, 1048598, 65607, 95, 1048598, 65603, 83, 1048598)
+"cells": PackedInt32Array(167, 23, 655378, 170, 29, 14, 167, 32, 16, 172, 34, 21, 113, 36, 655375, 119, 36, 655382, 163, 36, 1441819, 109, 37, 1441818, 127, 37, 1048601, 174, 37, 655379, 170, 38, 27, 99, 39, 1441807, 165, 40, 655373, 173, 42, 20, 106, 43, 655382, 102, 45, 1441805, 168, 45, 23, 78, 47, 1048598, 85, 47, 1441806, 92, 47, 1441814, 164, 47, 1441805, 96, 48, 1441817, 167, 50, 21, 91, 51, 16, 81, 52, 655381, 87, 53, 1048601, 162, 53, 21, 78, 55, 1048601, 67, 57, 14, 72, 58, 20, 82, 58, 655388, 160, 58, 1441815, 79, 59, 23, 95, 59, 26, 47, 60, 1441800, 18, 61, 1048580, 76, 61, 1441805, 21, 62, 1048580, 31, 62, 1441795, 83, 62, 22, 25, 63, 2, 28, 63, 655362, 161, 63, 1048592, 31, 65, 655362, 79, 67, 655386, 162, 68, 13, 38, 70, 655360, 41, 71, 15, 41, 74, 1441810, 180, 76, 655387, 186, 77, 1048598, 152, 79, 21, 181, 80, 1441806, 148, 81, 655386, 187, 82, 23, 183, 84, 1441816, 157, 86, 1048597, 178, 86, 24, 149, 87, 655385, 153, 87, 655384, 188, 88, 655376, 113, 96, 1441816, 126, 97, 1048592, 115, 100, 13, 129, 102, 1048598, 120, 104, 26, 140, 104, 655376, 133, 105, 23, 147, 105, 1441819, 111, 106, 16, 143, 106, 1441813, 115, 108, 1441805, 119, 108, 13, 125, 108, 1441808, 129, 109, 1048592, 138, 109, 1441813, 145, 109, 1048597, 133, 111, 655380, 141, 111, 19, 65711, 12, 655367, 65711, 16, 9, 65712, 19, 1048583, 65709, 22, 8, 65713, 24, 1048597, 65710, 26, 1048589, 65712, 29, 1441817, 65716, 29, 1048592, 65713, 34, 655379, 65717, 36, 22, 65694, 42, 1048602, 65694, 48, 1441816, 65731, 85, 1048592, 65735, 86, 26, 65719, 88, 1048595, 65729, 88, 19, 65696, 89, 1441819, 65700, 90, 1441814, 65727, 92, 1048597, 65733, 92, 1441813, 65718, 93, 655379, 65690, 94, 1441814, 65697, 94, 25, 65722, 94, 26, 65726, 96, 655383, 65730, 96, 1048595, 65720, 99, 1048592, 65645, 102, 1048600, 65692, 102, 1441817, 65717, 107, 1441805, 65688, 108, 21, 65707, 108, 21, 65700, 109, 655381, 65713, 109, 23, 65696, 111, 23, 65703, 111, 27, 131251, 12, 1048585, 131254, 14, 655360, 131252, 16, 1441810, 131254, 22, 655380, 131257, 28, 1048601, 131260, 32, 26, 131260, 37, 1048599, 131273, 76, 1048592, 131272, 80, 1441811, 131260, 101, 1441811, 196794, 14, 1441814, 196796, 17, 655378, 196800, 18, 655373, 196800, 22, 655382, 196796, 24, 1048602, 196804, 24, 1048597, 196798, 28, 1441813, 196804, 28, 21, 196800, 34, 14, 196804, 34, 25, 196803, 38, 655379, 196808, 39, 1048599, 196803, 42, 1441816, 196806, 45, 1048593, 196809, 47, 655379, 196807, 51, 22, 196809, 58, 19, 196810, 62, 1048599, 196810, 66, 655382, 65669, 57, 1441821, 65567, 50, 2, 524310, 49, 2, 393246, 48, 2, 458764, 45, 2, 262165, 52, 1, 589839, 46, 1, 589851, 48, 1, 589858, 46, 1, 589855, 47, 1, 327841, 11, 1048576, 65684, 15, 1048577, 65680, 15, 1048577, 145, 19, 1048577, 150, 3, 1048577, 721046, 8, 1048599, 721043, 11, 1048599, 721052, 9, 1048599, 721052, 7, 1048599, 721049, 6, 1048599, 589976, 6, 1048576, 458900, 12, 1048576, 65606, 39, 655361, 65613, 36, 655361, 65620, 30, 655364, 262213, 26, 655365, 327748, 31, 655361, 589893, 8, 655360, 589903, 12, 655360, 589882, 27, 655360, 720939, 38, 655362, 720942, 39, 655362, 720942, 26, 655362, 720939, 27, 655362, 1048590, 28, 655362, 1048593, 24, 655362, 1048597, 41, 655362, 1048610, 42, 655362, 65570, 69, 655360, 65624, 48, 1048593, 65636, 48, 1048593, 65631, 48, 1048593, 44, 69, 655360, 47, 69, 655360, 49, 67, 655360, 50, 63, 655360, 55, 61, 655360, 52, 62, 2, 180, 43, 655397, 193, 52, 1048613, 192, 46, 1048614, 188, 43, 39, 195, 61, 1441829, 166, 66, 1048613, 168, 51, 1048612, 181, 56, 1048607, 186, 50, 1048608, 186, 57, 1048608, 180, 54, 1048593, 167, 59, 1048606, 185, 68, 655390, 191, 68, 37, 79, 99, 1048606, 79, 84, 1048613, 86, 76, 36, 92, 104, 655396, 99, 77, 36, 101, 102, 1048612, 102, 102, 1441818, 85, 103, 39, 91, 75, 17, 77, 89, 17, 79, 80, 22, 80, 101, 22, 74, 106, 13, 79, 106, 13, 98, 69, 13, 75, 76, 13, 65608, 80, 16, 65600, 59, 1441806, 65607, 75, 16, 65624, 60, 1048589, 58, 60, 6, 60, 57, 6, 63, 56, 6, 66, 55, 6, 68, 54, 6, 71, 52, 1441798, 73, 49, 1441792, 74, 47, 1441792, 82, 42, 1441792, 87, 41, 1441792, 91, 40, 1441792, 90, 35, 1441792, 95, 40, 1441792, 102, 38, 1441792, 107, 36, 1441792, 111, 36, 1441792, 109, 36, 655375, 120, 39, 655375, 117, 36, 655375, 122, 30, 655362, 134, 29, 655362, 128, 21, 655362, 92, 28, 655362, 116, 28, 655362, 65630, 12, 655362, 65645, 10, 655362, 65673, 8, 655362, 65656, 7, 655362, 65629, 7, 655362, 65621, 42, 655362, 65625, 42, 655375, 65629, 41, 655375, 65641, 37, 655375, 94, 82, 52, 85, 80, 51, 90, 82, 50, 88, 78, 48, 97, 79, 48, 101, 79, 1441836, 89, 82, 1441836, 83, 87, 1048625, 96, 98, 655413, 90, 98, 655414, 83, 97, 655415, 184, 46, 55, 186, 44, 44, 171, 45, 44, 178, 45, 45, 191, 54, 48, 193, 48, 46, 192, 48, 655404, 169, 54, 655404, 169, 56, 1048625, 262190, 92, 196621, 262191, 89, 196621, 131121, 87, 1048589, 131117, 86, 1048589, 65582, 90, 1048605, 65582, 93, 1048590, 65584, 95, 1048590, 131119, 88, 1048590, 262194, 95, 1048599, 262196, 96, 1048599, 262197, 98, 1048599, 262199, 99, 1048599, 196665, 90, 655383, 196664, 93, 655383, 196663, 96, 655383, 196653, 82, 655383, 196653, 79, 655383, 196662, 85, 655382, 196665, 88, 655382, 196665, 86, 655383, 196654, 80, 655376, 196684, 87, 655383, 131118, 76, 14, 131124, 81, 14, 131130, 88, 14, 131130, 92, 1441806, 131132, 101, 1441816, 131135, 101, 1441816, 131129, 98, 1441816, 131131, 90, 1441816, 131130, 96, 1441816, 131128, 84, 1048600, 131123, 79, 1048600, 131134, 97, 1048600, 131131, 80, 1048600, 131135, 88, 1048600, 131138, 87, 1048600, 131136, 98, 1048590, 131131, 99, 1048590, 65603, 97, 1048590, 65605, 101, 1048590, 65610, 92, 1048590, 65603, 92, 1048590, 65600, 78, 1048590, 65606, 99, 1048598, 65607, 95, 1048598, 65603, 83, 1048598)
 }
-metadata/_editor_floor_ = Vector3(0, 1, 0)
+metadata/_editor_floor_ = Vector3(0, 0, 0)
 
 [node name="village_ground" type="GridMap" parent="GridMap" unique_id=1201949355]
 mesh_library = ExtResource("village_lib")
@@ -558,22 +574,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 346, 3, 197)
 
 [node name="FallingLeaves" parent="Leaves" unique_id=224373069 instance=ExtResource("17_84jg4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 240.13065, 14.790894, 48.789673)
-material_override = SubResource("ShaderMaterial_52xty")
+material_override = SubResource("ShaderMaterial_svrke")
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_r01y3")
+process_material = SubResource("ParticleProcessMaterial_u6mvh")
 
 [node name="FallingLeaves3" parent="Leaves" unique_id=1538924119 instance=ExtResource("17_84jg4")]
 transform = Transform3D(4.5, 0, 0, 0, 1.5, 0, 0, 0, 3, 96.16794, 33.184937, 52.37142)
-material_override = SubResource("ShaderMaterial_vyuyb")
+material_override = SubResource("ShaderMaterial_p8amr")
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_o2jeo")
+process_material = SubResource("ParticleProcessMaterial_xfetc")
 
 [node name="FallingLeaves2" parent="Leaves" unique_id=311733118 instance=ExtResource("17_84jg4")]
 transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 353.9499, 14.791, 98.17208)
-material_override = SubResource("ShaderMaterial_s01d2")
+material_override = SubResource("ShaderMaterial_0w5mx")
 lifetime = 20.0
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_qu1v4")
+process_material = SubResource("ParticleProcessMaterial_qu30k")
 
 [node name="HUD" parent="." unique_id=238904527 instance=ExtResource("13_f8gpv")]
 
@@ -1005,8 +1021,11 @@ state_flag = "moc.khu1.small_hive_north"
 [node name="WreckedCart_Khu1" parent="Khu1Interactables" unique_id=240673014 instance=ExtResource("72_cart")]
 transform = Transform3D(0.81915206, 0, 0.57357645, 0, 1, 0, -0.57357645, 0, 0.81915206, 134.37033, 3, 157.9633)
 inspected_flag = "moc.khu1.clue_cart"
-reward_flag = "moc.clues.khu1"
-reward_as_counter = true
+event_trigger_flag = "moc.khu1.cart_ambush_trigger"
+require_quest_active = &"mq_moc_03a"
+
+[node name="DecoyHive_T2" parent="Khu1Interactables" unique_id=1781155457 instance=ExtResource("91_decoy_hive")]
+transform = Transform3D(0.92, 0, 0.39, 0, 1, 0, -0.39, 0, 0.92, 117, 5, 165)
 
 [node name="SmallHive_MidTrail" parent="Khu1Interactables" unique_id=470638256 instance=ExtResource("69_small_hive")]
 transform = Transform3D(0.5, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, 0.5, 113.72121, 5, 169.74535)
@@ -1015,12 +1034,13 @@ state_flag = "moc.khu1.small_hive_mid"
 [node name="WaxTrail_Approach" parent="Khu1Interactables" unique_id=1047447605 instance=ExtResource("73_wax_trail")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 102.078575, 7, 174.41843)
 inspected_flag = "moc.khu1.clue_wax_approach"
-reward_flag = "moc.clues.khu1"
+reward_flag = "moc.clues.t3"
 reward_as_counter = true
 
 [node name="DisturbedHive_Khu1" parent="Khu1Interactables" unique_id=656069606 instance=ExtResource("87_disturbed_hive")]
 transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 97.71614, 7, 167.877)
 inspected_flag = "moc.khu1.clue_disturbed_hive"
+reward_flag = "moc.clues.t3"
 
 [node name="FallenTree_HiveApproach" parent="Khu1Interactables" unique_id=603990103 instance=ExtResource("67_fallen_tree")]
 transform = Transform3D(0.48991096, 0, 0.8717724, 0, 1, 0, -0.8717724, 0, 0.48991096, 101.28723, 7.171875, 183.8931)
@@ -1108,13 +1128,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23851013, 0, 0)
 transform = Transform3D(0.83914804, 0, -0.5439034, 0, 1, 0, 0.5439034, 0, 0.83914804, -24.045288, 1.1751709, -14.607666)
 state_flag = "moc.trial.obstacle_1"
 counter_flag = "moc.trial.obstacles_cleared"
-accept_any_element = true
 
 [node name="TrialLog2" parent="MQ_MOC_02/SQ05_Obstacles" unique_id=1394445186 instance=ExtResource("67_fallen_tree")]
 transform = Transform3D(-0.5290755, 0, -0.84857476, 0, 1, 0, 0.84857476, 0, -0.5290755, -15.784714, 1.1563721, -16.747437)
 state_flag = "moc.trial.obstacle_3"
 counter_flag = "moc.trial.obstacles_cleared"
-accept_any_element = true
 
 [node name="FishingSpots" type="Node3D" parent="." unique_id=1052484278]
 
@@ -1293,19 +1311,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 118.15448, 5, 198.15556)
 pickup_flag = "moc.khu1.aromatic_herb_3"
 
 [node name="Khu1BeePatrol" type="Node3D" parent="MQ_MOC_03B" unique_id=363298852]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140.3563, 1643.8756, 164.33145)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122, 5.4, 174)
 
 [node name="Khu1Bee1" parent="MQ_MOC_03B/Khu1BeePatrol" unique_id=696090885 instance=ExtResource("21_f566a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5905304, 0, -1.1027832)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -1.5)
 
 [node name="Khu1Bee2" parent="MQ_MOC_03B/Khu1BeePatrol" unique_id=1102955999 instance=ExtResource("21_f566a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7268143, 0, -5.8325653)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -4.5)
 
 [node name="Khu1Bee3" parent="MQ_MOC_03B/Khu1BeePatrol" unique_id=2043700957 instance=ExtResource("21_f566a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.828583, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0, 3.2)
 
 [node name="Khu1Bee4" parent="MQ_MOC_03B/Khu1BeePatrol" unique_id=1798645992 instance=ExtResource("21_f566a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.6695557)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 4.8)
 
 [node name="VillageFountain" parent="." unique_id=49619703 instance=ExtResource("88_4utn3")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 182.169, 1, 179.907)
@@ -1326,6 +1344,176 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 11.2)
 
 [node name="WalkTarget" type="Marker3D" parent="MQ_MOC_03A/BeehiveMound/SpawnPoints/FromBeehive" unique_id=1592764774]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.8)
+
+[node name="Khu1Events" type="Node3D" parent="." unique_id=542088120]
+
+[node name="T1_CartBypassZone" type="Area3D" parent="Khu1Events" unique_id=831936397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137, 3.8, 170.5)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("21_84jg4")
+flag = "moc.khu1.cart_ambush_trigger"
+require_flags = Array[String](["quest.mq_moc_03a.active"])
+save_id = "khu1_cart_bypass"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Khu1Events/T1_CartBypassZone" unique_id=755216841]
+shape = SubResource("BoxShape3D_khu1_cart_bypass")
+
+[node name="T1_AmbushController" type="Node3D" parent="Khu1Events" unique_id=152267652 node_paths=PackedStringArray("spawn_points", "landing_points")]
+script = ExtResource("93_ambush_ctrl")
+enemy_scene = ExtResource("21_f566a")
+spawn_points = [NodePath("Spawn1"), NodePath("Spawn2"), NodePath("Spawn3"), NodePath("Spawn4"), NodePath("Spawn5")]
+landing_points = [NodePath("Land1"), NodePath("Land2"), NodePath("Land3"), NodePath("Land4"), NodePath("Land5")]
+
+[node name="Spawn1" type="Marker3D" parent="Khu1Events/T1_AmbushController" unique_id=1949318095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 126, 6.2, 156)
+
+[node name="Spawn2" type="Marker3D" parent="Khu1Events/T1_AmbushController" unique_id=360629792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 127, 6.5, 160)
+
+[node name="Spawn3" type="Marker3D" parent="Khu1Events/T1_AmbushController" unique_id=435370352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 126, 6.3, 165)
+
+[node name="Spawn4" type="Marker3D" parent="Khu1Events/T1_AmbushController" unique_id=1649890621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 129, 6.4, 168)
+
+[node name="Spawn5" type="Marker3D" parent="Khu1Events/T1_AmbushController" unique_id=879887403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, 6.2, 162)
+
+[node name="Land1" type="Marker3D" parent="Khu1Events/T1_AmbushController" unique_id=319069217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131.5, 3.4, 154.5)
+
+[node name="Land2" type="Marker3D" parent="Khu1Events/T1_AmbushController" unique_id=1191843539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137.5, 3.4, 155.5)
+
+[node name="Land3" type="Marker3D" parent="Khu1Events/T1_AmbushController" unique_id=66955985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133, 3.4, 163.5)
+
+[node name="Land4" type="Marker3D" parent="Khu1Events/T1_AmbushController" unique_id=1404458469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138.5, 3.4, 164.5)
+
+[node name="Land5" type="Marker3D" parent="Khu1Events/T1_AmbushController" unique_id=1584894979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135.5, 3.4, 168)
+
+[node name="CartAmbushCam" type="Node3D" parent="Khu1Events" unique_id=1591473878]
+transform = Transform3D(0.2425, -0.3881, 0.8889, 0, 0.9165, 0.4, -0.9701, -0.097, 0.2222, 144, 10.2, 164)
+top_level = true
+script = ExtResource("2_4hgso")
+tween_resource = SubResource("Resource_khu1_cam_tween")
+
+[node name="CartAmbushCutScene" type="Node3D" parent="Khu1Events" unique_id=991107667]
+script = ExtResource("22_disul")
+trigger_flag = "moc.khu1.cart_ambush_trigger"
+save_id = "khu1_cart_ambush"
+
+[node name="BarsIn" type="Node3D" parent="Khu1Events/CartAmbushCutScene" unique_id=1477701086]
+script = ExtResource("97_letterbox_step")
+ratio = 0.11
+duration = 0.4
+wait = false
+
+[node name="FocusAmbush" type="Node3D" parent="Khu1Events/CartAmbushCutScene" unique_id=2141180959 node_paths=PackedStringArray("pcam")]
+script = ExtResource("23_h5udd")
+pcam = NodePath("../../CartAmbushCam")
+
+[node name="SwoopBees" type="Node3D" parent="Khu1Events/CartAmbushCutScene" unique_id=303413149 node_paths=PackedStringArray("controller")]
+script = ExtResource("94_ambush_step")
+controller = NodePath("../../T1_AmbushController")
+
+[node name="AmbushDialog" type="Node3D" parent="Khu1Events/CartAmbushCutScene" unique_id=5515808]
+script = ExtResource("25_4hgso")
+timeline = "cutscene_cart_ambush"
+
+[node name="BarsOut" type="Node3D" parent="Khu1Events/CartAmbushCutScene" unique_id=576503603]
+script = ExtResource("97_letterbox_step")
+bars_in = false
+duration = 0.4
+wait = false
+
+[node name="ReturnPlayer" type="Node3D" parent="Khu1Events/CartAmbushCutScene" unique_id=1707606617]
+script = ExtResource("23_h5udd")
+
+[node name="T2_ForestWoodcutter" parent="Khu1Events" unique_id=956249878 instance=ExtResource("37_3m0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 123, 5, 186)
+data = ExtResource("92_woodcutter_data")
+
+[node name="T2_RescueSwarm" type="Node3D" parent="Khu1Events" unique_id=1160081039 node_paths=PackedStringArray("harass_targets")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 123, 5.4, 186)
+script = ExtResource("20_3ewpd")
+cleared_flag = "moc.khu1.t2_rescue_cleared"
+shared_aggro = true
+shared_home = true
+harass_targets = [NodePath("../T2_ForestWoodcutter")]
+respawn_mode = 1
+quest_id = &"mq_moc_03a"
+
+[node name="RescueBee1" parent="Khu1Events/T2_RescueSwarm" unique_id=2107066905 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0.4, -2.2)
+
+[node name="RescueBee2" parent="Khu1Events/T2_RescueSwarm" unique_id=1812973793 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0.4, -2)
+
+[node name="RescueBee3" parent="Khu1Events/T2_RescueSwarm" unique_id=1944791917 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.4, 2.4)
+
+[node name="RescueBee4" parent="Khu1Events/T2_RescueSwarm" unique_id=724001864 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.4, 2.2)
+
+[node name="T3_EliteGuards" type="Node3D" parent="Khu1Events" unique_id=106005355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104.5, 7.2, 174)
+script = ExtResource("95_elite_ctrl")
+
+[node name="EliteGuard1" parent="Khu1Events/T3_EliteGuards" unique_id=1460274599 instance=ExtResource("90_elite_bee")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.277771, 0.4000001, -5.918457)
+
+[node name="EliteGuard2" parent="Khu1Events/T3_EliteGuards" unique_id=80769861 instance=ExtResource("90_elite_bee")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.772903, 0.4000001, -4.270523)
+
+[node name="EscortBee1" parent="Khu1Events/T3_EliteGuards" unique_id=2001953713 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.535843, 0.4000001, -8.504669)
+
+[node name="EscortBee2" parent="Khu1Events/T3_EliteGuards" unique_id=1753830194 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.2391205, 0.4000001, -9.591614)
+
+[node name="EscortBee3" parent="Khu1Events/T3_EliteGuards" unique_id=556689101 instance=ExtResource("21_f566a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.26371, 0.4000001, -10.462021)
+
+[node name="EliteRetreatCam" type="Node3D" parent="Khu1Events" unique_id=1633746029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105.5, 9.5, 185.6)
+top_level = true
+script = ExtResource("2_4hgso")
+tween_resource = SubResource("Resource_khu1_cam_tween")
+
+[node name="EliteRetreatCutScene" type="Node3D" parent="Khu1Events" unique_id=455438001]
+script = ExtResource("22_disul")
+trigger_flag = "moc.khu1.t3_elite_retreat_trigger"
+save_id = "khu1_elite_retreat"
+
+[node name="BarsIn" type="Node3D" parent="Khu1Events/EliteRetreatCutScene" unique_id=1055406822]
+script = ExtResource("97_letterbox_step")
+ratio = 0.11
+duration = 0.45
+wait = false
+
+[node name="EliteRetreat" type="Node3D" parent="Khu1Events/EliteRetreatCutScene" unique_id=1991919078 node_paths=PackedStringArray("controller", "beehive_mound", "retreat_pcam")]
+script = ExtResource("96_elite_retreat")
+controller = NodePath("../../T3_EliteGuards")
+beehive_mound = NodePath("../../../MQ_MOC_03A/BeehiveMound")
+retreat_pcam = NodePath("../../EliteRetreatCam")
+
+[node name="RetreatDialog" type="Node3D" parent="Khu1Events/EliteRetreatCutScene" unique_id=1357999103]
+script = ExtResource("25_4hgso")
+timeline = "cutscene_elite_retreat"
+
+[node name="BarsOut" type="Node3D" parent="Khu1Events/EliteRetreatCutScene" unique_id=1495423172]
+script = ExtResource("97_letterbox_step")
+bars_in = false
+duration = 0.45
+wait = false
+
+[node name="ReturnPlayer" type="Node3D" parent="Khu1Events/EliteRetreatCutScene" unique_id=1717672071]
+script = ExtResource("23_h5udd")
 
 [editable path="GameCamera"]
 [editable path="Player"]

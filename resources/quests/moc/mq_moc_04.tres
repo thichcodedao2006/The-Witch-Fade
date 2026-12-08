@@ -4,24 +4,24 @@
 [ext_resource type="Script" uid="uid://bjjm27e3cg61e" path="res://scripts/quests/data/flag_objective.gd" id="2_flag"]
 [ext_resource type="Script" uid="uid://boc5lo5v53qj5" path="res://scripts/quests/data/quest_data.gd" id="3_quest"]
 
-[sub_resource type="Resource" id="Resource_find_hive"]
+[sub_resource type="Resource" id="Resource_enter_hive"]
 script = ExtResource("2_flag")
-flag = "moc.hive.found"
-description = "Tìm thấy lối vào Dungeon tổ Ong rừng"
+flag = "moc.hive.entered"
+description = "Quay lại đỉnh Rừng Mật Tây (tầng 3) và tiến vào cửa Tổ Ong"
 metadata/_custom_type_script = "uid://bjjm27e3cg61e"
 
 [sub_resource type="Resource" id="Resource_kill_queen"]
 script = ExtResource("2_flag")
 flag = "moc.miniboss.defeated"
-description = "Tiến vào tổ và đánh bại Ong Chúa"
+description = "Vượt các khoang tổ và đánh bại Ong Chúa"
 metadata/_custom_type_script = "uid://bjjm27e3cg61e"
 
 [resource]
 script = ExtResource("3_quest")
 id = &"mq_moc_04"
 title = "Tiêu diệt Ong chúa"
-summary = "Trưởng làng Giao Thương nhờ cô tiến vào Dungeon tổ Ong trong Rừng Mật Tây và đánh bại con Ong Chúa đang chỉ huy đàn ong hung hãn."
-objectives = Array[ExtResource("1_obj")]([SubResource("Resource_find_hive"), SubResource("Resource_kill_queen")])
+summary = "Với Thuốc Mỡ Sáp Thảo Dược trong tay, cô đã sẵn sàng quay lại cửa Tổ Ong dưới tán cây vàng ở đỉnh tầng 3 Rừng Mật Tây, vượt qua đàn Ong Tinh Anh bên trong và đánh bại Ong Chúa."
+objectives = Array[ExtResource("1_obj")]([SubResource("Resource_enter_hive"), SubResource("Resource_kill_queen")])
 require_flags = Array[String](["quest.mq_moc_03a.done", "quest.mq_moc_03b.done"])
 auto_complete = true
 reward_gold = 50
