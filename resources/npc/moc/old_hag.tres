@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="NPCData" format=3 uid="uid://qcpxn8hxhms6"]
+
+[ext_resource type="Script" uid="uid://cxvugdvgnuagx" path="res://scripts/npc/data/npc_data.gd" id="1_npc"]
+[ext_resource type="Script" uid="uid://cjapja56xd75c" path="res://scripts/dialog/data/npc_dialog.gd" id="2_dlg"]
+
+[sub_resource type="Resource" id="Resource_report"]
+script = ExtResource("2_dlg")
+timeline = "village_rep_report"
+require_flags = Array[String](["quest.mq_moc_01.active", "moc.gate.cleared", "moc.village.cleared"])
+priority = 30
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Resource_idle"]
+script = ExtResource("2_dlg")
+timeline = "village_rep_idle"
+require_flags = Array[String](["quest.mq_moc_01.done"])
+priority = 20
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[resource]
+script = ExtResource("1_npc")
+npc_id = &"old_hag"
+display_name = "Trưởng lão"
+walk_speed = 1.0
+run_speed = 2.5
+can_flee = true
+flee_safe_distance = 8.0
+calm_time = 2.5
+dialogs = Array[ExtResource("2_dlg")]([SubResource("Resource_report"), SubResource("Resource_idle")])
+metadata/_custom_type_script = "uid://cxvugdvgnuagx"
