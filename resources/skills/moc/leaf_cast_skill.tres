@@ -4,8 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://chh7wfk88x6qm" path="res://assets/vfx/moc/MOC-00/MOC-00_sheet.png" id="1_qcvel"]
 [ext_resource type="Script" uid="uid://bo8xuyyxsmcah" path="res://scripts/skills/data/projectile/leaf/leaf_skill_data.gd" id="2_data"]
 [ext_resource type="Script" uid="uid://dkncxtiun4p0x" path="res://scripts/skills/data/projectile/leaf/leaf_combo_step.gd" id="3_step"]
-[ext_resource type="Resource" path="res://resources/combat/status/poison_moc.tres" id="4_poison"]
-[ext_resource type="Resource" path="res://resources/combat/status/stun.tres" id="5_stun"]
+[ext_resource type="Resource" uid="uid://dpbtgr446cfx3" path="res://resources/combat/status/poison_moc.tres" id="4_poison"]
+[ext_resource type="Resource" uid="uid://dbrmm04qg50p8" path="res://resources/combat/status/stun.tres" id="5_stun"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lk5rr"]
 atlas = ExtResource("1_qcvel")
@@ -14,23 +14,15 @@ region = Rect2(160.82019, 58.703854, 46.88205, 48.081264)
 [sub_resource type="Resource" id="Step_1"]
 script = ExtResource("3_step")
 label = "Quạt lá 1"
-kind = 0
-power = Array[float]([9.0, 11.0])
-poison_stacks = 1
 anim = &"leaf_atk1"
 fire_delay = 0.214
-roots_caster = false
 metadata/_custom_type_script = "uid://dkncxtiun4p0x"
 
 [sub_resource type="Resource" id="Step_2"]
 script = ExtResource("3_step")
 label = "Quạt lá 2"
-kind = 0
-power = Array[float]([9.0, 11.0])
-poison_stacks = 1
 anim = &"leaf_atk2"
 fire_delay = 0.2
-roots_caster = false
 metadata/_custom_type_script = "uid://dkncxtiun4p0x"
 
 [sub_resource type="Resource" id="Step_3"]
@@ -38,7 +30,6 @@ script = ExtResource("3_step")
 label = "Vòng cung"
 kind = 1
 power = Array[float]([14.0, 16.0])
-poison_stacks = 1
 anim = &"leaf_atk3_fan"
 fire_delay = 0.267
 roots_caster = true
@@ -49,7 +40,6 @@ script = ExtResource("3_step")
 label = "Lốc lá"
 kind = 2
 power = Array[float]([8.0, 9.0])
-poison_stacks = 1
 anim = &"leaf_atk4_heavy"
 fire_delay = 0.357
 roots_caster = true
@@ -58,12 +48,10 @@ metadata/_custom_type_script = "uid://dkncxtiun4p0x"
 [resource]
 script = ExtResource("2_data")
 steps = Array[ExtResource("3_step")]([SubResource("Step_1"), SubResource("Step_2"), SubResource("Step_3"), SubResource("Step_4")])
-combo_window = 1.0
 poison_status = ExtResource("4_poison")
 stun_status = ExtResource("5_stun")
 projectile_count = Array[int]([3, 4])
 spread_degrees = 15.0
-range_m = Array[float]([7.0, 7.0])
 id = &"MOC-00"
 display_name = "Lá phi đao"
 element = 2

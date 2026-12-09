@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="ItemData" format=3]
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dekkwq2p2gltq"]
 
-[ext_resource type="Script" path="res://scripts/items/data/item_data.gd" id="1_item"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_04_KyNang/05_Icon/Icon_Power_1.png" id="2_icon"]
+[ext_resource type="Script" uid="uid://bv6gs7h0rd4qg" path="res://scripts/items/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" uid="uid://pciegm0l6ov1" path="res://assets/ui/Man_04_KyNang/05_Icon/Icon_Power_1.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_item")
@@ -10,6 +10,4 @@ display_name = "Mật Ong Rừng"
 description = "Giọt mật vàng sóng sánh thu được từ các cụm tổ ong rừng, tỏa mùi hương ngọt đậm giàu sinh khí."
 icon = ExtResource("2_icon")
 category = 1
-max_stack = 99
 value = 20
-can_discard = true

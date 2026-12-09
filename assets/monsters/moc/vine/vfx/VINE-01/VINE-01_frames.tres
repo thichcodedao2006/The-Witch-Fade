@@ -1,6 +1,22 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://yv3c44n7w460"]
 
 [ext_resource type="Texture2D" uid="uid://bj4if0b8g20rt" path="res://assets/monsters/moc/vine/vfx/VINE-01/VINE-01_sheet.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="At_6"]
+atlas = ExtResource("1_sheet")
+region = Rect2(4, 56, 32, 32)
+
+[sub_resource type="AtlasTexture" id="At_7"]
+atlas = ExtResource("1_sheet")
+region = Rect2(40, 56, 32, 32)
+
+[sub_resource type="AtlasTexture" id="At_8"]
+atlas = ExtResource("1_sheet")
+region = Rect2(76, 56, 32, 32)
+
+[sub_resource type="AtlasTexture" id="At_9"]
+atlas = ExtResource("1_sheet")
+region = Rect2(112, 56, 32, 32)
 
 [sub_resource type="AtlasTexture" id="At_1"]
 atlas = ExtResource("1_sheet")
@@ -21,22 +37,6 @@ region = Rect2(304, 4, 96, 48)
 [sub_resource type="AtlasTexture" id="At_5"]
 atlas = ExtResource("1_sheet")
 region = Rect2(404, 4, 96, 48)
-
-[sub_resource type="AtlasTexture" id="At_6"]
-atlas = ExtResource("1_sheet")
-region = Rect2(4, 56, 32, 32)
-
-[sub_resource type="AtlasTexture" id="At_7"]
-atlas = ExtResource("1_sheet")
-region = Rect2(40, 56, 32, 32)
-
-[sub_resource type="AtlasTexture" id="At_8"]
-atlas = ExtResource("1_sheet")
-region = Rect2(76, 56, 32, 32)
-
-[sub_resource type="AtlasTexture" id="At_9"]
-atlas = ExtResource("1_sheet")
-region = Rect2(112, 56, 32, 32)
 
 [resource]
 animations = [{

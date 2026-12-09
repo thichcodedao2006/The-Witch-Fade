@@ -8,10 +8,10 @@
 [ext_resource type="AnimationLibrary" uid="uid://clq8etpus1hm3" path="res://assets/monsters/moc/queen_bee/animations/queen_bee_animations.tres" id="6_cvkvo"]
 [ext_resource type="AnimationLibrary" uid="uid://cd3fyaxyr5c3b" path="res://assets/monsters/moc/queen_bee/animations/queen_bee_phase2_animations.tres" id="7_mn83e"]
 [ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="8_kkvd7"]
-[ext_resource type="SpriteFrames" path="res://assets/monsters/moc/queen_bee/vfx/QBEE-04/QBEE-04_frames.tres" id="9_r1ak5"]
-[ext_resource type="Script" path="res://scenes/enemy/states/queen_attack.gd" id="10_qatk"]
+[ext_resource type="SpriteFrames" uid="uid://bi356uoaaeqrk" path="res://assets/monsters/moc/queen_bee/vfx/QBEE-04/QBEE-04_frames.tres" id="9_r1ak5"]
+[ext_resource type="Script" uid="uid://ccj4vi2jdxp5e" path="res://scenes/enemy/states/queen_attack.gd" id="10_qatk"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_y17oe"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qv7bn"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("3_j27cw")
@@ -46,6 +46,13 @@ aura_front = NodePath("VfxFront/AuraFront")
 enrage_burst = NodePath("VfxFront/EnrageBurst")
 phase2_shake_strength = 0.3
 phase2_shake_duration = 0.35
+summon_max_alive = 3
+summon_below_health_ratio = 0.85
+phase1_extra_cooldowns = {
+&"QBEE-01": 1.5,
+&"QBEE-02": 1.5,
+&"QBEE-03": 5.0
+}
 wait_for_intro = false
 intro_done_flag = ""
 intro_anim = "summon"
@@ -56,9 +63,14 @@ intro_shake_strength = 0.35
 intro_shake_duration = 0.45
 hover_height = 0.2
 height_follow = 6.0
-ground_probe = 8.0
-ground_mask = 1
+max_vertical_speed = 8.0
+level_height = 2.0
+max_climb_levels = 1
+climb_hold = 0.6
+climb_on_patrol = false
+match_target_height_range = 6.0
 acceleration = 14.0
+stuck_time_limit = 0.8
 separation_radius = 2.0
 separation_strength = 0.5
 data = ExtResource("3_wi4xi")
@@ -70,7 +82,7 @@ gravity = 0.0
 use_8_directions = true
 
 [node name="Sprite3D" parent="." index="0" unique_id=144102049]
-material_override = SubResource("ShaderMaterial_y17oe")
+material_override = SubResource("ShaderMaterial_qv7bn")
 offset = Vector2(0, 86)
 pixel_size = 0.03125
 texture = ExtResource("5_qv7bn")
@@ -110,7 +122,7 @@ knockback_force = 8.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("CapsuleShape3D_htemk")
 
-[node name="DashHitArea3D" type="Area3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590) index="6"]
+[node name="DashHitArea3D" type="Area3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590) index="6" unique_id=1637350475]
 collision_layer = 0
 collision_mask = 4
 monitorable = false
@@ -120,7 +132,7 @@ element = 2
 knockback_force = 10.0
 auto_hit_on_enter = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/DashHitArea3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/DashHitArea3D" index="0" unique_id=1168219610]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0.35)
 shape = SubResource("CapsuleShape3D_dash")
 
@@ -129,6 +141,12 @@ duration = 0.5
 
 [node name="Attack" parent="States" parent_id_path=PackedInt32Array(761140750) index="4" unique_id=1617929442]
 script = ExtResource("10_qatk")
+enrage_anim = "enrage"
+enrage_duration = 0.9
+phase2_recover_mult = 0.75
+combo_source_skill_id = &"QBEE-01"
+combo_followup_skill_id = &"QBEE-02"
+combo_gap_time = 0.12
 
 [node name="HeadPoint" parent="." index="10" unique_id=1151875831]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)

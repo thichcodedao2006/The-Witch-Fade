@@ -53,7 +53,6 @@ func _ready() -> void:
 	if visual:
 		_visual_scale = visual.scale
 		_orient_visual()
-		print("đạn bắt đầu ở Y = %.2f | hình ở Y = %.2f" % [global_position.y, visual.global_position.y])
 	
 
 ## Skill gọi để viên này mang thêm hiệu ứng đặc biệt.

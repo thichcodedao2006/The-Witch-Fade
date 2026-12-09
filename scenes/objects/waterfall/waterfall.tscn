@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://caekppkxeoiay"]
 
 [ext_resource type="Shader" uid="uid://bloce1vla82is" path="res://assets/shaders/world/waterfall.gdshader" id="1_o7v3x"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/waterfall_mesh.tres" id="2_an25g"]
+[ext_resource type="ArrayMesh" uid="uid://p0aegoghqmlr" path="res://assets/meshes/waterfall_mesh.tres" id="2_an25g"]
 [ext_resource type="Shader" uid="uid://crio46y3pntt6" path="res://assets/shaders/world/waterfall_foam_ring.gdshader" id="3_tfrkp"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_hh751"]

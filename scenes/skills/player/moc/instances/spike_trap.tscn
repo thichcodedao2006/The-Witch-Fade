@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="1_xl2x0"]
 [ext_resource type="Resource" uid="uid://l07bxv313heb" path="res://resources/combat/status/slow_spikes.tres" id="2_0d2yu"]
 [ext_resource type="Resource" uid="uid://dro653s2iduk8" path="res://resources/combat/status/thorn.tres" id="3_b3a7q"]
-[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-04/MOC-04_thorn_frames.tres" id="4_thorn"]
-[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-04/MOC-04_ground_frames.tres" id="5_ground"]
+[ext_resource type="SpriteFrames" uid="uid://dkeeba7djj8ar" path="res://assets/vfx/moc/MOC-04/MOC-04_thorn_frames.tres" id="4_thorn"]
+[ext_resource type="SpriteFrames" uid="uid://c6r5vyxv8c5d6" path="res://assets/vfx/moc/MOC-04/MOC-04_ground_frames.tres" id="5_ground"]
 [ext_resource type="Texture2D" uid="uid://ph8f14ju7hlr" path="res://assets/vfx/moc/MOC-04/particle_2.png" id="8_1ba44"]
 [ext_resource type="Texture2D" uid="uid://etcygyeebgal" path="res://assets/vfx/moc/MOC-04/particle_1.png" id="9_0rqfp"]
 
@@ -104,7 +104,7 @@ metadata/_custom_type_script = "uid://bvv36o7f0oebf"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("CylinderShape3D_xl2x0")
 
-[node name="Bed" type="AnimatedSprite3D" parent="."]
+[node name="Bed" type="AnimatedSprite3D" parent="." unique_id=110484092]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
 pixel_size = 0.03125
 axis = 1
@@ -112,9 +112,9 @@ texture_filter = 0
 sprite_frames = ExtResource("5_ground")
 animation = &"sprout"
 
-[node name="Spikes" type="Node3D" parent="."]
+[node name="Spikes" type="Node3D" parent="." unique_id=781743386]
 
-[node name="Column" type="AnimatedSprite3D" parent="."]
+[node name="Column" type="AnimatedSprite3D" parent="." unique_id=118333298]
 visible = false
 offset = Vector2(0, 44)
 pixel_size = 0.025
@@ -124,7 +124,7 @@ texture_filter = 0
 sprite_frames = ExtResource("4_thorn")
 animation = &"burst"
 
-[node name="Impact" type="AnimatedSprite3D" parent="."]
+[node name="Impact" type="AnimatedSprite3D" parent="." unique_id=564465166]
 visible = false
 offset = Vector2(0, 16)
 pixel_size = 0.025

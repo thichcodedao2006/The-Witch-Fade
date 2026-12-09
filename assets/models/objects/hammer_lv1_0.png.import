@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmx6js3tqv15q"
-path="res://.godot/imported/hammer_lv1_0.png-1376d408f1db4cdaa56fa42455bd4b2a.ctex"
+path.bptc="res://.godot/imported/hammer_lv1_0.png-1376d408f1db4cdaa56fa42455bd4b2a.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e40c4e6ac1374b57d62a91339b950f20"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/objects/hammer_lv1_0.png"
-dest_files=["res://.godot/imported/hammer_lv1_0.png-1376d408f1db4cdaa56fa42455bd4b2a.ctex"]
+dest_files=["res://.godot/imported/hammer_lv1_0.png-1376d408f1db4cdaa56fa42455bd4b2a.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

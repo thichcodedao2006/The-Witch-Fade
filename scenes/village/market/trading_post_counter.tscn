@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://r5mgimtpit83"]
 
 [ext_resource type="ArrayMesh" path="res://assets/meshes/market/trading_post_counter.tres" id="1_aa7py"]
 

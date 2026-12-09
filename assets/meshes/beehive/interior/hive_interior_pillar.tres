@@ -1,6 +1,6 @@
-[gd_resource type="ArrayMesh" format=4]
+[gd_resource type="ArrayMesh" format=4 uid="uid://40h6anl8ieqr"]
 
-[ext_resource type="Texture2D" path="res://assets/meshes/beehive/tex_hive_comb.png" id="1_obouu"]
+[ext_resource type="Texture2D" uid="uid://t5i4yc5a8dl7" path="res://assets/meshes/beehive/tex_hive_comb.png" id="1_obouu"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e2h82"]
 vertex_color_use_as_albedo = true

@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://ll11ktmqhsuy"]
 
 [ext_resource type="Script" uid="uid://dbdhpf6wia4xe" path="res://scripts/enemy/data/enemy_attack.gd" id="1_atk"]
-[ext_resource type="Resource" path="res://resources/enemy/attack/elite_bee_sting.tres" id="2_sting"]
-[ext_resource type="Resource" path="res://resources/enemy/attack/elite_bee_spit.tres" id="3_spit"]
+[ext_resource type="Resource" uid="uid://1rv0gop0ah8x" path="res://resources/enemy/attack/elite_bee_sting.tres" id="2_sting"]
+[ext_resource type="Resource" uid="uid://c3qq362i5xw32" path="res://resources/enemy/attack/elite_bee_spit.tres" id="3_spit"]
 [ext_resource type="Script" uid="uid://bf8c01vytth2w" path="res://scripts/enemy/data/enemy_data.gd" id="4_data"]
 [ext_resource type="Script" uid="uid://chvgrbydp4o5k" path="res://scripts/enemy/data/enemy_phase.gd" id="4_dpwiu"]
 

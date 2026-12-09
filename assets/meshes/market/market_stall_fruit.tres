@@ -1,7 +1,7 @@
-[gd_resource type="ArrayMesh" format=4]
+[gd_resource type="ArrayMesh" format=4 uid="uid://bs5u7tba6ta8h"]
 
-[ext_resource type="Texture2D" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_WoodTrim_BaseColor.png" id="1_0vtkv"]
-[ext_resource type="Texture2D" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_WoodTrim_Normal.png" id="2_lqruc"]
+[ext_resource type="Texture2D" uid="uid://b11m7ix1n2by6" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_WoodTrim_BaseColor.png" id="1_0vtkv"]
+[ext_resource type="Texture2D" uid="uid://sw8qf11fmllp" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_WoodTrim_Normal.png" id="2_lqruc"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w1kbb"]
 resource_name = "Shop_Wood"

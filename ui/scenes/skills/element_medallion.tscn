@@ -1,37 +1,31 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://08joc5ppjhqs"]
 
-[ext_resource type="Script" path="res://ui/scripts/element_medallion.gd" id="1_x"]
+[ext_resource type="Script" uid="uid://c67lohls44von" path="res://ui/scripts/element_medallion.gd" id="1_x"]
 [ext_resource type="PackedScene" path="res://ui/scenes/skills/unlock_vfx_element.tscn" id="2_x"]
 
-[node name="ElementMedallion" type="Control"]
+[node name="ElementMedallion" type="Control" unique_id=1852681077]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 172.0
 offset_bottom = 172.0
-mouse_filter = 0
 script = ExtResource("1_x")
 
-[node name="Hover" type="TextureRect" parent="."]
+[node name="Hover" type="TextureRect" parent="." unique_id=1237505805]
+modulate = Color(1, 1, 1, 0.7)
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 172.0
-offset_bottom = 172.0
-mouse_filter = 2
-modulate = Color(1.0000, 1.0000, 1.0000, 0.7000)
-
-[node name="Art" type="TextureRect" parent="."]
-layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 172.0
 offset_bottom = 172.0
 mouse_filter = 2
 
-[node name="VFX" parent="." instance=ExtResource("2_x")]
+[node name="Art" type="TextureRect" parent="." unique_id=542310734]
+layout_mode = 0
+offset_right = 172.0
+offset_bottom = 172.0
+mouse_filter = 2
+
+[node name="VFX" parent="." unique_id=1967847336 instance=ExtResource("2_x")]
 layout_mode = 0
 offset_left = -134.0
 offset_top = -134.0
 offset_right = 306.0
 offset_bottom = 306.0
-mouse_filter = 2

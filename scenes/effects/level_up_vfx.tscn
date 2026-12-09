@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c7yarwfthk2a6"]
 
-[ext_resource type="Script" path="res://scenes/effects/level_up_vfx.gd" id="1_vfx"]
+[ext_resource type="Script" uid="uid://c0wrchkroaafo" path="res://scenes/effects/level_up_vfx.gd" id="1_vfx"]
 
-[node name="LevelUpVfx" type="Node3D"]
+[node name="LevelUpVfx" type="Node3D" unique_id=760750201]
 script = ExtResource("1_vfx")

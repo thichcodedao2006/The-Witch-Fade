@@ -1,18 +1,18 @@
 [gd_scene format=3 uid="uid://yhs6c5vu2h65"]
 
-[ext_resource type="Script" path="res://ui/scripts/banner.gd" id="1_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/05_ThongBao/BN_Area.png" id="2_x"]
+[ext_resource type="Script" uid="uid://bcbeie8j3fsr5" path="res://ui/scripts/banner.gd" id="1_x"]
+[ext_resource type="Texture2D" uid="uid://cpwexwbtqus5l" path="res://assets/ui/Man_01_HUD/05_ThongBao/BN_Area.png" id="2_x"]
 
-[node name="AreaBanner" type="Control"]
+[node name="AreaBanner" type="Control" unique_id=85317056]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 760.0
 offset_bottom = 132.0
 mouse_filter = 2
 script = ExtResource("1_x")
-visible = false
 
-[node name="Plate" type="TextureRect" parent="."]
+[node name="Plate" type="TextureRect" parent="." unique_id=895011351]
 layout_mode = 0
 offset_left = -8.0
 offset_top = -8.0
@@ -21,25 +21,23 @@ offset_bottom = 140.0
 mouse_filter = 2
 texture = ExtResource("2_x")
 
-[node name="Title" type="Label" parent="."]
+[node name="Title" type="Label" parent="." unique_id=1741359292]
 layout_mode = 0
 offset_left = 60.0
 offset_top = 14.0
 offset_right = 700.0
 offset_bottom = 80.0
-mouse_filter = 2
 theme_type_variation = &"BannerTitle"
 text = "Tên khu vực"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Sub" type="Label" parent="."]
+[node name="Sub" type="Label" parent="." unique_id=302828166]
 layout_mode = 0
 offset_left = 60.0
 offset_top = 76.0
 offset_right = 700.0
 offset_bottom = 112.0
-mouse_filter = 2
 theme_type_variation = &"BannerSub"
 text = "KHU VỰC MỚI"
 horizontal_alignment = 1

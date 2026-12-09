@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://il0cqfj5c0sb"]
 
-[ext_resource type="Script" path="res://scripts/objects/inspectable_object.gd" id="1_insp"]
-[ext_resource type="Script" path="res://scripts/area/interactable.gd" id="2_inter"]
-[ext_resource type="PackedScene" path="res://assets/models/village/cart.glb" id="3_cart"]
-[ext_resource type="Texture2D" path="res://assets/meshes/beehive/tex_hive_comb.png" id="4_comb"]
+[ext_resource type="Script" uid="uid://c4hohg4c7jmmf" path="res://scripts/objects/inspectable_object.gd" id="1_insp"]
+[ext_resource type="Script" uid="uid://xs2yagvwkapl" path="res://scripts/area/interactable.gd" id="2_inter"]
+[ext_resource type="PackedScene" uid="uid://c6r0gvbbseflw" path="res://assets/models/village/cart.glb" id="3_cart"]
+[ext_resource type="Texture2D" uid="uid://t5i4yc5a8dl7" path="res://assets/meshes/beehive/tex_hive_comb.png" id="4_comb"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wax"]
 albedo_color = Color(1.05, 0.94, 0.78, 1)
@@ -24,7 +24,7 @@ size = Vector3(2.6, 1.4, 1.55)
 [sub_resource type="SphereShape3D" id="SphereShape3D_inter"]
 radius = 2.8
 
-[node name="InspectableWreckedCart" type="Node3D" node_paths=PackedStringArray("interactable", "visuals")]
+[node name="InspectableWreckedCart" type="Node3D" unique_id=941039971 node_paths=PackedStringArray("interactable", "visuals")]
 script = ExtResource("1_insp")
 interactable = NodePath("Interactable")
 visuals = NodePath("Visuals")
@@ -32,37 +32,36 @@ prompt_text = "Kiểm tra xe hàng"
 timeline = "clue_hive_cart"
 repeat_timeline = "clue_hive_trail_repeat"
 
-[node name="Visuals" type="Node3D" parent="."]
+[node name="Visuals" type="Node3D" parent="." unique_id=1104616246]
 
-[node name="CartModel" parent="Visuals" instance=ExtResource("3_cart")]
+[node name="CartModel" parent="Visuals" unique_id=1944011932 instance=ExtResource("3_cart")]
 transform = Transform3D(0.9702957, 0.2419219, 0, -0.24059582, 0.96497715, -0.104528464, -0.025287725, 0.10142352, 0.9945219, 0, 1.05, 0)
 
-[node name="WaxPatch1" type="MeshInstance3D" parent="Visuals"]
-transform = Transform3D(1.15, 0, 0, 0, 0.65, 0, 0, 0, 1.0, 0.95, 0.2, 0.65)
+[node name="WaxPatch1" type="MeshInstance3D" parent="Visuals" unique_id=760683830]
+transform = Transform3D(1.15, 0, 0, 0, 0.65, 0, 0, 0, 1, 0.95, 0.2, 0.65)
 mesh = SubResource("SphereMesh_wax")
 
-[node name="WaxPatch2" type="MeshInstance3D" parent="Visuals"]
+[node name="WaxPatch2" type="MeshInstance3D" parent="Visuals" unique_id=2115336800]
 transform = Transform3D(0.85, 0, 0, 0, 0.55, 0, 0, 0, 0.85, -0.8, 0.18, 0.82)
 mesh = SubResource("SphereMesh_wax")
 
-[node name="BlockerBody" type="StaticBody3D" parent="."]
-collision_layer = 1
+[node name="BlockerBody" type="StaticBody3D" parent="." unique_id=33076641]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="BlockerBody"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BlockerBody" unique_id=439954047]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("BoxShape3D_block")
 
-[node name="PromptPoint" type="Marker3D" parent="."]
+[node name="PromptPoint" type="Marker3D" parent="." unique_id=359460821]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 
-[node name="Interactable" type="Area3D" parent="." node_paths=PackedStringArray("prompt_marker")]
+[node name="Interactable" type="Area3D" parent="." unique_id=1079843899 node_paths=PackedStringArray("prompt_marker")]
 collision_layer = 64
 collision_mask = 0
 script = ExtResource("2_inter")
 prompt_text = "Kiểm tra xe hàng"
 prompt_marker = NodePath("../PromptPoint")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable" unique_id=1752996381]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 shape = SubResource("SphereShape3D_inter")

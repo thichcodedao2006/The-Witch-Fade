@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c1l11c1jre1iv"
-path="res://.godot/imported/benchwood_benchwood_color.png-beb6c5fdcd9fe9ef93a3277bc8fb9c7f.ctex"
+path.bptc="res://.godot/imported/benchwood_benchwood_color.png-beb6c5fdcd9fe9ef93a3277bc8fb9c7f.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2b7f836afd37c5574c277dd8cea2eac3"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/village/benchwood_benchwood_color.png"
-dest_files=["res://.godot/imported/benchwood_benchwood_color.png-beb6c5fdcd9fe9ef93a3277bc8fb9c7f.ctex"]
+dest_files=["res://.godot/imported/benchwood_benchwood_color.png-beb6c5fdcd9fe9ef93a3277bc8fb9c7f.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

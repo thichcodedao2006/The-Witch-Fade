@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="QuestData" format=3]
+[gd_resource type="Resource" script_class="QuestData" format=3 uid="uid://dyo8jru1rmbyc"]
 
 [ext_resource type="Script" uid="uid://bsx6h2wfc6eur" path="res://scripts/quests/data/quest_objective.gd" id="1_obj"]
 [ext_resource type="Script" uid="uid://bjjm27e3cg61e" path="res://scripts/quests/data/flag_objective.gd" id="2_flag"]
@@ -16,12 +16,8 @@ script = ExtResource("3_quest")
 id = &"mq_moc_02"
 title = "Chứng minh năng lực tại Làng Giao Thương"
 summary = "Trưởng làng Giao Thương cần thấy năng lực thực sự của cậu trước khi giao việc trọng đại. Hãy hoàn thành ít nhất 2 trong 3 nhiệm vụ phụ quanh làng (Thợ Thủ Công, Tráng Đinh hoặc Thợ Mộc) rồi quay lại báo cáo."
-type = 0
 objectives = Array[ExtResource("1_obj")]([SubResource("Obj_trials")])
-sequential = true
 require_flags = Array[String](["quest.mq_moc_01.done"])
-auto_start = false
-auto_complete = false
 reward_gold = 80
 reward_xp = 150
 reward_flags = Array[String](["village_trust_earned"])

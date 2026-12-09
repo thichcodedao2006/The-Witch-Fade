@@ -1,4 +1,4 @@
-[gd_resource type="ArrayMesh" format=4]
+[gd_resource type="ArrayMesh" format=4 uid="uid://ccthxpd04wogb"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ji2og"]
 albedo_color = Color(0.56, 0.22, 0.86, 1)

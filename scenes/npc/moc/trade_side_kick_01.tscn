@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://b3r8bwpvfeod3" path="res://scenes/npc/npc_base.tscn" id="1_qmanj"]
 [ext_resource type="Resource" uid="uid://c8hd65abwy63o" path="res://resources/npc/moc/trade_sidekick_01.tres" id="2_mw52w"]
-[ext_resource type="AnimationLibrary" uid="uid://op24j12bgjf3" path="res://assets/characters/npc_v1/NPC07_phu_thuong_1/animations/phu_thuong_1_animations.tres" id="3_1xt14"]
+[ext_resource type="AnimationLibrary" uid="uid://3ndgj3r186hn" path="res://assets/characters/npc_v1/NPC07_phu_thuong_1/animations/phu_thuong_1_animations.tres" id="3_1xt14"]
 [ext_resource type="Texture2D" uid="uid://dv0eyer46jg3p" path="res://assets/characters/npc_v1/NPC07_phu_thuong_1/spritesheets/phu_thuong_1_spritesheet.png" id="4_mw52w"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4vnd1"]

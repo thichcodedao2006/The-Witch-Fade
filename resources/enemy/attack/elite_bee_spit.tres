@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="SkillData" format=3]
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://c3qq362i5xw32"]
 
 [ext_resource type="Script" uid="uid://b2jqmk6qhx35o" path="res://scripts/skills/data/skill_data.gd" id="1_skill"]
-[ext_resource type="PackedScene" path="res://scenes/skills/enemy/moc/skills/elite_spit_skill.tscn" id="2_scene"]
+[ext_resource type="PackedScene" uid="uid://dy043ct3gqwvw" path="res://scenes/skills/enemy/moc/skills/elite_spit_skill.tscn" id="2_scene"]
 
 [resource]
 script = ExtResource("1_skill")
@@ -13,6 +13,5 @@ cooldown = Array[float]([4.2, 4.2])
 knockback = Array[float]([2.5, 2.5])
 area_shape = 1
 area_size = Array[Vector2]([Vector2(1.45, 0), Vector2(1.45, 0)])
-cast_point = &"CastPoint"
 scene = ExtResource("2_scene")
 metadata/_custom_type_script = "uid://b2jqmk6qhx35o"

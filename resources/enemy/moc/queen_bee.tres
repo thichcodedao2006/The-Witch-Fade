@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://dbdhpf6wia4xe" path="res://scripts/enemy/data/enemy_attack.gd" id="1_gbksy"]
 [ext_resource type="Script" uid="uid://chvgrbydp4o5k" path="res://scripts/enemy/data/enemy_phase.gd" id="2_cwll4"]
 [ext_resource type="Script" uid="uid://bf8c01vytth2w" path="res://scripts/enemy/data/enemy_data.gd" id="3_jbb5h"]
-[ext_resource type="Resource" path="res://resources/enemy/attack/queen_dash.tres" id="4_dash"]
-[ext_resource type="Resource" path="res://resources/enemy/attack/queen_spit.tres" id="5_spit"]
-[ext_resource type="Resource" path="res://resources/enemy/attack/queen_summon.tres" id="6_summon"]
+[ext_resource type="Resource" uid="uid://0imu3037mvkh" path="res://resources/enemy/attack/queen_dash.tres" id="4_dash"]
+[ext_resource type="Resource" uid="uid://djo246p0y55uc" path="res://resources/enemy/attack/queen_spit.tres" id="5_spit"]
+[ext_resource type="Resource" uid="uid://c47x2mndbg0q6" path="res://resources/enemy/attack/queen_summon.tres" id="6_summon"]
 
 [sub_resource type="Resource" id="Resource_atk_dash"]
 script = ExtResource("1_gbksy")

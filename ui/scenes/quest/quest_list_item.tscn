@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://oexfdmy56v5h"]
 
-[ext_resource type="Script" path="res://ui/scripts/quest_list_item.gd" id="1_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_02_SoNhiemVu/QJ_Icon_Main.png" id="2_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_02_SoNhiemVu/QJ_Tag_New.png" id="3_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_02_SoNhiemVu/QJ_Icon_Tracked.png" id="4_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_02_SoNhiemVu/QJ_Row_Divider.png" id="5_x"]
+[ext_resource type="Script" uid="uid://cswyxreamamk3" path="res://ui/scripts/quest_list_item.gd" id="1_x"]
+[ext_resource type="Texture2D" uid="uid://d3a4f1xirahpi" path="res://assets/ui/Man_02_SoNhiemVu/QJ_Icon_Main.png" id="2_x"]
+[ext_resource type="Texture2D" uid="uid://4t077ntnvaqq" path="res://assets/ui/Man_02_SoNhiemVu/QJ_Tag_New.png" id="3_x"]
+[ext_resource type="Texture2D" uid="uid://djs7jd2y36g5h" path="res://assets/ui/Man_02_SoNhiemVu/QJ_Icon_Tracked.png" id="4_x"]
+[ext_resource type="Texture2D" uid="uid://cgdwtrpb131fl" path="res://assets/ui/Man_02_SoNhiemVu/QJ_Row_Divider.png" id="5_x"]
 
-[node name="QuestListItem" type="Button"]
-custom_minimum_size = Vector2(674.0, 92.0)
+[node name="QuestListItem" type="Button" unique_id=1547787765]
+custom_minimum_size = Vector2(674, 92)
 offset_right = 674.0
 offset_bottom = 92.0
 focus_mode = 0
@@ -15,7 +15,7 @@ theme_type_variation = &"QuestListItem"
 toggle_mode = true
 script = ExtResource("1_x")
 
-[node name="Icon" type="TextureRect" parent="."]
+[node name="Icon" type="TextureRect" parent="." unique_id=448809629]
 layout_mode = 0
 offset_left = 24.0
 offset_top = 18.0
@@ -24,53 +24,51 @@ offset_bottom = 50.0
 mouse_filter = 2
 texture = ExtResource("2_x")
 
-[node name="Title" type="Label" parent="."]
+[node name="Title" type="Label" parent="." unique_id=809780058]
 layout_mode = 0
 offset_left = 66.0
 offset_top = 4.0
 offset_right = 536.0
 offset_bottom = 52.0
-mouse_filter = 2
 theme_type_variation = &"InkBodyL"
 text = "Tên nhiệm vụ"
 vertical_alignment = 1
 text_overrun_behavior = 3
 
-[node name="Strike" type="ColorRect" parent="."]
+[node name="Strike" type="ColorRect" parent="." unique_id=723574977]
+visible = false
 layout_mode = 0
 offset_left = 64.0
 offset_top = 30.0
 offset_right = 164.0
 offset_bottom = 32.0
 mouse_filter = 2
-color = Color(0.4157, 0.3529, 0.2824, 1.0000)
-visible = false
+color = Color(0.4157, 0.3529, 0.2824, 1)
 
-[node name="Sub" type="Label" parent="."]
+[node name="Sub" type="Label" parent="." unique_id=595582278]
 layout_mode = 0
 offset_left = 66.0
 offset_top = 48.0
 offset_right = 466.0
 offset_bottom = 82.0
-mouse_filter = 2
 theme_type_variation = &"InkItalic"
 text = "Nhiệm vụ chính"
 vertical_alignment = 1
 
-[node name="State" type="Label" parent="."]
+[node name="State" type="Label" parent="." unique_id=326831591]
 layout_mode = 0
 offset_left = 420.0
 offset_top = 12.0
 offset_right = 660.0
 offset_bottom = 52.0
-mouse_filter = 2
 theme_type_variation = &"InkLabel"
+theme_override_font_sizes/font_size = 22
 text = "Đang làm"
 horizontal_alignment = 2
 vertical_alignment = 1
-theme_override_font_sizes/font_size = 22
 
-[node name="TagNew" type="TextureRect" parent="."]
+[node name="TagNew" type="TextureRect" parent="." unique_id=2043553950]
+visible = false
 layout_mode = 0
 offset_left = 584.0
 offset_top = 16.0
@@ -78,47 +76,43 @@ offset_right = 660.0
 offset_bottom = 48.0
 mouse_filter = 2
 texture = ExtResource("3_x")
-visible = false
 
-[node name="Label" type="Label" parent="TagNew"]
+[node name="Label" type="Label" parent="TagNew" unique_id=1244182865]
 layout_mode = 0
 offset_left = 8.0
-offset_top = 0.0
 offset_right = 76.0
 offset_bottom = 32.0
-mouse_filter = 2
 theme_type_variation = &"TagNewLabel"
 text = "Mới"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Tracked" type="HBoxContainer" parent="."]
+[node name="Tracked" type="HBoxContainer" parent="." unique_id=1334475817]
+visible = false
 layout_mode = 0
 offset_left = 470.0
 offset_top = 50.0
 offset_right = 660.0
 offset_bottom = 82.0
 mouse_filter = 2
-alignment = 2
-visible = false
 theme_override_constants/separation = 6
+alignment = 2
 
-[node name="Label" type="Label" parent="Tracked"]
+[node name="Label" type="Label" parent="Tracked" unique_id=510763209]
 layout_mode = 2
 theme_type_variation = &"InkItalic"
-theme_override_colors/font_color = Color(0.5569, 0.1216, 0.1333, 1.0000)
+theme_override_colors/font_color = Color(0.5569, 0.1216, 0.1333, 1)
 theme_override_font_sizes/font_size = 18
 text = "Theo dõi"
 
-[node name="Eye" type="TextureRect" parent="Tracked"]
+[node name="Eye" type="TextureRect" parent="Tracked" unique_id=1731497733]
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
-custom_minimum_size = Vector2(32.0, 32.0)
 mouse_filter = 2
 texture = ExtResource("4_x")
 
-[node name="Divider" type="TextureRect" parent="."]
+[node name="Divider" type="TextureRect" parent="." unique_id=1055982266]
 layout_mode = 0
-offset_left = 0.0
 offset_top = 88.0
 offset_right = 674.0
 offset_bottom = 92.0

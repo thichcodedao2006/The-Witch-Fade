@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://7babxwpa0bdb" path="res://scenes/skills/player/moc/instances/vine_whip.gd" id="1_vine"]
 [ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="2_hit"]
-[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-01/MOC-01_vine_frames.tres" id="3_frames"]
+[ext_resource type="SpriteFrames" uid="uid://csa3rydnasopy" path="res://assets/vfx/moc/MOC-01/MOC-01_vine_frames.tres" id="3_frames"]
 [ext_resource type="Resource" path="res://resources/combat/status/vine_bind.tres" id="4_bind"]
-[ext_resource type="Resource" path="res://resources/combat/status/entangle.tres" id="5_entangle"]
-[ext_resource type="PackedScene" path="res://scenes/skills/player/moc/effects/vine_hit_effect.tscn" id="6_hitfx"]
+[ext_resource type="Resource" uid="uid://ck55yroy8rfbu" path="res://resources/combat/status/entangle.tres" id="5_entangle"]
+[ext_resource type="PackedScene" uid="uid://erf2p74vixcw" path="res://scenes/skills/player/moc/effects/vine_hit_effect.tscn" id="6_hitfx"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vine"]
 size = Vector3(0.05, 1.6, 1.2)

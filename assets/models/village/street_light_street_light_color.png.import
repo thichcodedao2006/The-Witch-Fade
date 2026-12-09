@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dk4uhb2f10t25"
-path="res://.godot/imported/street_light_street_light_color.png-1ed334236367a57997f9e1faa1bb1b01.ctex"
+path.bptc="res://.godot/imported/street_light_street_light_color.png-1ed334236367a57997f9e1faa1bb1b01.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d4d8ed5deca1372dd6571e531d04ed4d"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/village/street_light_street_light_color.png"
-dest_files=["res://.godot/imported/street_light_street_light_color.png-1ed334236367a57997f9e1faa1bb1b01.ctex"]
+dest_files=["res://.godot/imported/street_light_street_light_color.png-1ed334236367a57997f9e1faa1bb1b01.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

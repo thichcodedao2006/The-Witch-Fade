@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="ItemData" format=3]
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dc668k7ohboa8"]
 
-[ext_resource type="Script" path="res://scripts/items/data/item_data.gd" id="1_item"]
+[ext_resource type="Script" uid="uid://bv6gs7h0rd4qg" path="res://scripts/items/data/item_data.gd" id="1_item"]
 
 [resource]
 script = ExtResource("1_item")
@@ -9,5 +9,4 @@ display_name = "Thư giới thiệu"
 description = "Bức thư do Trưởng làng Giao Thương viết gửi Chủ thành Mộc Thành, chứng nhận công lao tiêu diệt Ong Chúa và xin phép cho người mang thư diện kiến."
 category = 2
 max_stack = 1
-value = 0
 can_discard = false

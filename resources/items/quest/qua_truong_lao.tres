@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b5kjklhnro8wt"]
+
+[ext_resource type="Script" uid="uid://bv6gs7h0rd4qg" path="res://scripts/items/data/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"qua_truong_lao"
+display_name = "Bọc quà của Trưởng lão"
+description = "Một bọc vải nhỏ thắt nút cẩn thận, bên trong là trà lá ổi phơi khô và lá thư tay của Trưởng lão làng Tân Thủ gửi Trưởng làng Giao Thương."
+category = 2
+max_stack = 1
+can_discard = false

@@ -1,13 +1,13 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://cqhq8vffft6ru"]
 
-[ext_resource type="Texture2D" path="res://assets/nature_pack/Leaves_TwistedTree_C.png" id="1_mglu7"]
-[ext_resource type="Shader" path="res://assets/shaders/world/see_through_env.gdshader" id="1_r4hxx"]
-[ext_resource type="Texture2D" path="res://assets/nature_pack/Leaves_NormalTree_C.png" id="2_r4hxx"]
-[ext_resource type="Texture2D" path="res://assets/nature_pack/Flowers.png" id="3_cihq2"]
-[ext_resource type="Texture2D" path="res://assets/nature_pack/Leaves.png" id="4_s5ype"]
-[ext_resource type="Texture2D" path="res://assets/nature_pack/Grass.png" id="5_8hdtx"]
-[ext_resource type="Texture2D" path="res://assets/nature_pack/Mushrooms.png" id="6_5nmcl"]
-[ext_resource type="Texture2D" path="res://assets/nature_pack/PathRocks_Diffuse.png" id="7_c67xn"]
+[ext_resource type="Texture2D" uid="uid://c80mhhl7jsmfb" path="res://assets/nature_pack/Leaves_TwistedTree_C.png" id="1_mglu7"]
+[ext_resource type="Shader" uid="uid://cyh1hmdniq24" path="res://assets/shaders/world/see_through_env.gdshader" id="1_r4hxx"]
+[ext_resource type="Texture2D" uid="uid://dr6uxue4l1t8q" path="res://assets/nature_pack/Leaves_NormalTree_C.png" id="2_r4hxx"]
+[ext_resource type="Texture2D" uid="uid://b4wwb1grbid8h" path="res://assets/nature_pack/Flowers.png" id="3_cihq2"]
+[ext_resource type="Texture2D" uid="uid://b044bbh8t3sm4" path="res://assets/nature_pack/Leaves.png" id="4_s5ype"]
+[ext_resource type="Texture2D" uid="uid://ktplttk0fx3o" path="res://assets/nature_pack/Grass.png" id="5_8hdtx"]
+[ext_resource type="Texture2D" uid="uid://bsmcax7npg1r0" path="res://assets/nature_pack/Mushrooms.png" id="6_5nmcl"]
+[ext_resource type="Texture2D" uid="uid://t6bsgph4vup6" path="res://assets/nature_pack/PathRocks_Diffuse.png" id="7_c67xn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_csb8y"]
 resource_name = "Leaves_TwistedTree"
@@ -19,11 +19,17 @@ shader_parameter/use_vertex_color = false
 shader_parameter/alpha_scissor = 0.2
 shader_parameter/uv1_scale = Vector3(1, 1, 1)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
-shader_parameter/cutout_radius = 0.0
-shader_parameter/cutout_softness = 0.06
-shader_parameter/min_opacity = 1.0
-shader_parameter/ground_margin = 0.25
-shader_parameter/depth_margin = 0.3
+shader_parameter/fade_opacity = 0.35
+shader_parameter/fade_shadow = false
+shader_parameter/auto_fade = true
+shader_parameter/occluder_bottom = 1.0
+shader_parameter/occluder_top = 3.0
+shader_parameter/occluder_radius = 1.2
+shader_parameter/occluder_center = Vector2(0, 0)
+shader_parameter/fade_corridor = false
+shader_parameter/player_height = 1.6
+shader_parameter/view_slope = 1.0
+shader_parameter/debug_fade = false
 shader_parameter/wind_strength = 0.08
 shader_parameter/wind_speed = 1.6
 shader_parameter/wind_height_start = 0.1
@@ -76,11 +82,17 @@ shader_parameter/use_vertex_color = false
 shader_parameter/alpha_scissor = 0.2
 shader_parameter/uv1_scale = Vector3(1, 1, 1)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
-shader_parameter/cutout_radius = 0.0
-shader_parameter/cutout_softness = 0.06
-shader_parameter/min_opacity = 1.0
-shader_parameter/ground_margin = 0.25
-shader_parameter/depth_margin = 0.3
+shader_parameter/fade_opacity = 0.35
+shader_parameter/fade_shadow = false
+shader_parameter/auto_fade = true
+shader_parameter/occluder_bottom = 1.0
+shader_parameter/occluder_top = 3.0
+shader_parameter/occluder_radius = 1.2
+shader_parameter/occluder_center = Vector2(0, 0)
+shader_parameter/fade_corridor = false
+shader_parameter/player_height = 1.6
+shader_parameter/view_slope = 1.0
+shader_parameter/debug_fade = false
 shader_parameter/wind_strength = 0.08
 shader_parameter/wind_speed = 1.6
 shader_parameter/wind_height_start = 0.1
@@ -99,11 +111,17 @@ shader_parameter/use_vertex_color = true
 shader_parameter/alpha_scissor = 0.2
 shader_parameter/uv1_scale = Vector3(1, 1, 1)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
-shader_parameter/cutout_radius = 0.0
-shader_parameter/cutout_softness = 0.06
-shader_parameter/min_opacity = 1.0
-shader_parameter/ground_margin = 0.25
-shader_parameter/depth_margin = 0.3
+shader_parameter/fade_opacity = 0.35
+shader_parameter/fade_shadow = false
+shader_parameter/auto_fade = true
+shader_parameter/occluder_bottom = 1.0
+shader_parameter/occluder_top = 3.0
+shader_parameter/occluder_radius = 1.2
+shader_parameter/occluder_center = Vector2(0, 0)
+shader_parameter/fade_corridor = false
+shader_parameter/player_height = 1.6
+shader_parameter/view_slope = 1.0
+shader_parameter/debug_fade = false
 shader_parameter/wind_strength = 0.08
 shader_parameter/wind_speed = 1.6
 shader_parameter/wind_height_start = 0.1
@@ -178,11 +196,17 @@ shader_parameter/use_vertex_color = false
 shader_parameter/alpha_scissor = 0.2
 shader_parameter/uv1_scale = Vector3(1, 1, 1)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
-shader_parameter/cutout_radius = 0.0
-shader_parameter/cutout_softness = 0.06
-shader_parameter/min_opacity = 1.0
-shader_parameter/ground_margin = 0.25
-shader_parameter/depth_margin = 0.3
+shader_parameter/fade_opacity = 0.35
+shader_parameter/fade_shadow = false
+shader_parameter/auto_fade = true
+shader_parameter/occluder_bottom = 1.0
+shader_parameter/occluder_top = 3.0
+shader_parameter/occluder_radius = 1.2
+shader_parameter/occluder_center = Vector2(0, 0)
+shader_parameter/fade_corridor = false
+shader_parameter/player_height = 1.6
+shader_parameter/view_slope = 1.0
+shader_parameter/debug_fade = false
 shader_parameter/wind_strength = 0.08
 shader_parameter/wind_speed = 1.6
 shader_parameter/wind_height_start = 0.05
@@ -303,11 +327,17 @@ shader_parameter/use_vertex_color = false
 shader_parameter/alpha_scissor = 0.2
 shader_parameter/uv1_scale = Vector3(1, 1, 1)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
-shader_parameter/cutout_radius = 0.0
-shader_parameter/cutout_softness = 0.06
-shader_parameter/min_opacity = 1.0
-shader_parameter/ground_margin = 0.25
-shader_parameter/depth_margin = 0.3
+shader_parameter/fade_opacity = 0.35
+shader_parameter/fade_shadow = false
+shader_parameter/auto_fade = true
+shader_parameter/occluder_bottom = 1.0
+shader_parameter/occluder_top = 3.0
+shader_parameter/occluder_radius = 1.2
+shader_parameter/occluder_center = Vector2(0, 0)
+shader_parameter/fade_corridor = false
+shader_parameter/player_height = 1.6
+shader_parameter/view_slope = 1.0
+shader_parameter/debug_fade = false
 shader_parameter/wind_strength = 0.09
 shader_parameter/wind_speed = 1.6
 shader_parameter/wind_height_start = 0.05
@@ -326,11 +356,17 @@ shader_parameter/use_vertex_color = true
 shader_parameter/alpha_scissor = 0.2
 shader_parameter/uv1_scale = Vector3(1, 1, 1)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
-shader_parameter/cutout_radius = 0.0
-shader_parameter/cutout_softness = 0.06
-shader_parameter/min_opacity = 1.0
-shader_parameter/ground_margin = 0.25
-shader_parameter/depth_margin = 0.3
+shader_parameter/fade_opacity = 0.35
+shader_parameter/fade_shadow = false
+shader_parameter/auto_fade = true
+shader_parameter/occluder_bottom = 1.0
+shader_parameter/occluder_top = 3.0
+shader_parameter/occluder_radius = 1.2
+shader_parameter/occluder_center = Vector2(0, 0)
+shader_parameter/fade_corridor = false
+shader_parameter/player_height = 1.6
+shader_parameter/view_slope = 1.0
+shader_parameter/debug_fade = false
 shader_parameter/wind_strength = 0.09
 shader_parameter/wind_speed = 1.6
 shader_parameter/wind_height_start = 0.05
@@ -577,11 +613,17 @@ shader_parameter/use_vertex_color = false
 shader_parameter/alpha_scissor = 0.0
 shader_parameter/uv1_scale = Vector3(1, 1, 1)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
-shader_parameter/cutout_radius = 0.0
-shader_parameter/cutout_softness = 0.06
-shader_parameter/min_opacity = 1.0
-shader_parameter/ground_margin = 0.25
-shader_parameter/depth_margin = 0.3
+shader_parameter/fade_opacity = 0.35
+shader_parameter/fade_shadow = false
+shader_parameter/auto_fade = true
+shader_parameter/occluder_bottom = 1.0
+shader_parameter/occluder_top = 3.0
+shader_parameter/occluder_radius = 1.2
+shader_parameter/occluder_center = Vector2(0, 0)
+shader_parameter/fade_corridor = false
+shader_parameter/player_height = 1.6
+shader_parameter/view_slope = 1.0
+shader_parameter/debug_fade = false
 shader_parameter/wind_strength = 0.09
 shader_parameter/wind_speed = 1.6
 shader_parameter/wind_height_start = 0.05

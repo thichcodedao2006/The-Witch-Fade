@@ -58,7 +58,7 @@ var _has_safe_pos := false
 var _steady_sources: Dictionary = {}
 
 func _ready() -> void:
-	fsm = FSM.new(self, $States, $States/Idle, true)
+	fsm = FSM.new(self, $States, $States/Idle, false)
 	super._ready()
 	_last_safe_pos = global_position
 	_has_safe_pos = true
@@ -82,12 +82,23 @@ func _on_skill_cast(data: SkillData, _level: int) -> void:
 	if anim == &"":
 		return
 	if inst and not inst.roots_caster():
+		# Đòn trước là đòn đứng im (Cast đang chờ 2 frame mới về Idle): thoát Cast ngay,
+		# nếu không _can_show_overlay() = false sẽ xóa mất animation phủ.
+		_leave_cast_state()
 		# Vừa đi vừa đánh: không vào Cast, mặt giữ theo hướng bắn trong lúc animation chạy.
 		play_overlay_animation(String(anim), get_animation_length(String(anim)))
 		return
 	var cast: FSMState = fsm.states.get("cast")
 	if cast:
 		cast.begin_anim(anim)
+
+## Đang ở Cast thì rời sang Idle / Fall ngay (đòn nối tiếp là đòn vừa đi vừa đánh).
+func _leave_cast_state() -> void:
+	var cast: FSMState = fsm.states.get("cast")
+	if cast == null or fsm.current_state != cast:
+		return
+	var next: FSMState = fsm.states.idle if is_on_floor() else fsm.states.get("fall", fsm.states.idle)
+	fsm.change_state(next)
 
 func can_use_skills() -> bool:
 	return super.can_use_skills() and not _is_dashing() and not is_skill_blocked()
@@ -132,10 +143,14 @@ func seconds_since_dash() -> float:
 	return _now() - _last_dash_end
 
 ## Animation phủ chỉ chạy khi đứng / đi / chạy.
+## Xét state SẮP chạy (change_state() chỉ đổi ở fsm._update(), mà _check_changed_animation()
+## chạy trước đó): vừa rời Cast sang Idle trong frame này thì vẫn cho hiện đòn phủ.
 func _can_show_overlay() -> bool:
-	if fsm == null or fsm.current_state == null:
+	if fsm == null:
 		return false
-	var s := fsm.current_state
+	var s := fsm.get_pending_state()
+	if s == null:
+		return false
 	return s == fsm.states.get("idle") or s == fsm.states.get("walk") \
 		or s == fsm.states.get("sprint")
 
