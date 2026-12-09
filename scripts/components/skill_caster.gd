@@ -33,6 +33,8 @@ signal loadout_changed
 @export_flags_3d_physics var ground_mask := 1
 ## Độ dài tia từ camera tìm mặt đất dưới con trỏ (m).
 @export var aim_ray_length := 200.0
+## Độ dốc tối thiểu (normal.y) để nhận làm mặt sàn khi nhắm (bỏ qua vách tường chắn camera).
+@export_range(0.0, 1.0, 0.05) var min_ground_normal_y := Ground.DEFAULT_MIN_FLOOR_NORMAL_Y
 
 class Aim:
 	var dir := Vector3.MODEL_FRONT
@@ -333,7 +335,9 @@ func _mouse_ground_point() -> Variant:
 	var mp := get_viewport().get_mouse_position()
 	var from := cam.project_ray_origin(mp)
 	var dir := cam.project_ray_normal(mp)
-	var hit: Variant = Ground.ray(_character, from, from + dir * aim_ray_length, ground_mask)
+	var hit: Variant = Ground.ray_floor(
+		_character, from, from + dir * aim_ray_length, ground_mask, min_ground_normal_y
+	)
 	if hit != null:
 		return hit
 	var plane := Plane(Vector3.UP, _character.global_position.y)
