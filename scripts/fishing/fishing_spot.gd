@@ -23,6 +23,7 @@ enum State {
 }
 
 const DISCOVERED_FLAG_PREFIX := "fishing.discovered."
+const TUTORIAL_DONE_FLAG := "fishing.tutorial_done"
 
 @export var interactable: Interactable
 @export var cast_point: Marker3D
@@ -41,6 +42,29 @@ const DISCOVERED_FLAG_PREFIX := "fishing.discovered."
 @export var min_wait_time: float = 1.6
 @export var max_wait_time: float = 3.4
 @export var attract_radius: float = 14.0
+
+@export_group("Giới hạn cá trong túi")
+## Tổng số cá tối đa trong túi đồ trước khi cá gần như không cắn câu nữa.
+@export var max_inventory_fish: int = 10
+## Bắt đầu chờ lâu hơn từ mốc số cá thứ nhất (mặc định 8 con).
+@export var slow_threshold_1: int = 8
+@export var slow_wait_min_1: float = 5.5
+@export var slow_wait_max_1: float = 8.5
+## Chờ lâu hơn nữa từ mốc số cá thứ hai (mặc định 9 con).
+@export var slow_threshold_2: int = 9
+@export var slow_wait_min_2: float = 10.0
+@export var slow_wait_max_2: float = 15.0
+## Thời gian chờ khi đạt/vượt giới hạn (giây — vài phút để tránh ngồi câu mãi).
+@export var full_wait_min: float = 180.0
+@export var full_wait_max: float = 300.0
+## Khoảng thời gian chờ ngắn trước mỗi lần nhân vật tự thoại khi túi đã đầy cá (giây).
+@export var full_monologue_interval: float = 8.0
+## Danh sách timeline Dialogic tự thoại lần lượt; đóng xong timeline cuối sẽ tự thu cần dừng câu.
+@export var full_monologue_timelines: Array[String] = [
+	"fishing_full_01",
+	"fishing_full_02",
+	"fishing_full_03",
+]
 
 @export_group("Kéo cá (Mash)")
 ## Góc tối đa kim có thể chạy tới (độ, tính từ 6 giờ theo chiều kim đồng hồ).
@@ -101,6 +125,13 @@ var _shadow_scale: float = 1.0
 var _shadow_lunge: float = 0.0
 var _shadow_fade_tween: Tween
 
+# Trạng thái giới hạn cá trong túi & tự thoại
+var _is_inventory_full: bool = false
+var _monologue_stage: int = 0
+var _monologue_timer: float = 0.0
+var _in_monologue: bool = false
+var _active_monologue_timeline: String = ""
+
 
 func _ready() -> void:
 	if interactable:
@@ -153,6 +184,12 @@ func _begin_session(player: PlayerCharacter) -> void:
 	_player.set_controls_enabled(false)
 	_face_player_toward_water()
 
+	_is_inventory_full = false
+	_monologue_stage = 0
+	_monologue_timer = 0.0
+	_in_monologue = false
+	_active_monologue_timeline = ""
+
 	if _player.hurt_area and not _player.hurt_area.hit_received.is_connected(_on_player_hurt):
 		_player.hurt_area.hit_received.connect(_on_player_hurt)
 
@@ -175,6 +212,7 @@ func _start_cast() -> void:
 		_cleanup_to_idle()
 		return
 
+	_is_inventory_full = not _is_tutorial_active() and _count_fish_in_inventory() >= max_inventory_fish
 	_bobber_start_pos = _get_rod_tip_world()
 	_bobber_target_pos = cast_point.global_position if cast_point else (global_position + Vector3(0.0, -0.8, 3.0))
 	_cast_elapsed = 0.0
@@ -190,10 +228,11 @@ func _start_cast() -> void:
 	if ripple_sprite:
 		ripple_sprite.visible = false
 
-	_attract_nearby_fish(true)
+	if not _is_inventory_full:
+		_attract_nearby_fish(true)
 	_state = State.CASTING
 	EventBus.fishing_started.emit(self, _current_fish)
-	EventBus.fishing_state_changed.emit(&"casting", {})
+	EventBus.fishing_state_changed.emit(&"casting", _tutorial_payload(&"wait"))
 
 
 func _process(delta: float) -> void:
@@ -241,16 +280,34 @@ func _tick_casting(delta: float) -> void:
 	if t >= 1.0:
 		_play_ripple_pulse(1.3, _bobber_target_pos)
 		_state = State.WAITING
-		_wait_duration = randf_range(min_wait_time, max_wait_time)
+		_wait_duration = _compute_wait_duration()
 		_state_timer = _wait_duration
 		_nibble_timer = randf_range(0.7, 1.4)
-		_setup_fish_shadow_approach()
-		EventBus.fishing_state_changed.emit(&"waiting", {})
+		if _is_inventory_full:
+			if fish_shadow:
+				fish_shadow.visible = false
+			_monologue_timer = full_monologue_interval
+		else:
+			_setup_fish_shadow_approach()
+		EventBus.fishing_state_changed.emit(&"waiting", _tutorial_payload(&"wait"))
 
 
 func _tick_waiting(delta: float) -> void:
 	if bobber_node:
 		bobber_node.global_position = _bobber_target_pos + Vector3(0.0, sin(_bob_phase * 3.2) * 0.05, 0.0)
+
+	if _in_monologue:
+		return
+
+	if _is_inventory_full:
+		_monologue_timer -= delta
+		if _monologue_timer <= 0.0:
+			_trigger_full_monologue()
+			return
+		_state_timer -= delta
+		if _state_timer <= 0.0:
+			_enter_biting()
+		return
 
 	_nibble_timer -= delta
 	if _nibble_timer <= 0.0 and _state_timer > 0.65:
@@ -295,19 +352,23 @@ func _tick_biting(delta: float) -> void:
 		_water_fx_timer = 0.24
 		_play_ripple_pulse(1.65, _bobber_target_pos)
 
-	_state_timer -= delta
+	if not _is_tutorial_active():
+		_state_timer -= delta
 	_emit_biting_state()
 
-	if _state_timer <= 0.0:
+	if not _is_tutorial_active() and _state_timer <= 0.0:
 		_finish_attempt(false, "Cá tuột mất!")
 
 
 func _emit_biting_state() -> void:
-	EventBus.fishing_state_changed.emit(&"biting", {
+	var payload := {
 		"remaining": maxf(_state_timer, 0.0),
 		"duration": _current_fish.get_hook_window(),
 		"needle_max": needle_max_deg,
-	})
+	}
+	if _is_tutorial_active():
+		payload["tutorial_step"] = &"bite"
+	EventBus.fishing_state_changed.emit(&"biting", payload)
 
 
 func _enter_reeling() -> void:
@@ -316,6 +377,7 @@ func _enter_reeling() -> void:
 	if alert_sprite:
 		alert_sprite.visible = false
 	_configure_reel()
+	_reel.freeze_timer = _is_tutorial_active()
 	_reel.start(_current_fish)
 	_reel.tap()  # cú giật cần cũng đẩy kim lên luôn
 	_play_ripple_pulse(1.6, _bobber_target_pos)
@@ -367,6 +429,9 @@ func _tick_reeling(delta: float) -> void:
 
 
 func _emit_reeling_state(feedback: StringName) -> void:
+	var tutorial_step: StringName = &""
+	if _is_tutorial_active():
+		tutorial_step = &"reel_in_zone" if _reel.is_in_zone() else &"reel"
 	EventBus.fishing_state_changed.emit(&"reeling", {
 		"needle": _reel.needle,
 		"needle_max": needle_max_deg,
@@ -377,14 +442,15 @@ func _emit_reeling_state(feedback: StringName) -> void:
 		"phase": _reel.phase,
 		"phase_count": _reel.phase_count,
 		"transition": _reel.is_transitioning(),
-		"warning": _reel.time_left <= time_warning,
+		"warning": not _reel.freeze_timer and _reel.time_left <= time_warning,
 		"feedback": feedback,
+		"tutorial_step": tutorial_step,
 	})
 
 
 ## Chỉ phím E (interact) điều khiển câu cá và chỉ phím Esc (ui_cancel) hủy/thoát.
 func _unhandled_input(event: InputEvent) -> void:
-	if _state == State.IDLE:
+	if _state == State.IDLE or _in_monologue or DialogManager.is_running():
 		return
 
 	if event.is_action_pressed(&"ui_cancel"):
@@ -406,7 +472,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		State.READY:
 			_start_cast()
 		State.WAITING:
-			_finish_attempt(false, "Giật sớm quá!")
+			if _is_tutorial_active():
+				EventBus.fishing_state_changed.emit(&"waiting", { "tutorial_step": &"wait_early" })
+			else:
+				_finish_attempt(false, "Giật sớm quá!")
 		State.BITING:
 			_enter_reeling()
 		State.REELING:
@@ -431,6 +500,8 @@ func _finish_attempt(success: bool, fail_reason: String) -> void:
 	_fade_out_fish_shadow()
 
 	if success and caught_fish != null:
+		if _is_tutorial_active():
+			WorldState.set_flag(TUTORIAL_DONE_FLAG, true)
 		_pending_discovery = _register_discovery(caught_fish)
 		var is_new := not _pending_discovery.is_empty()
 		# Phát tín hiệu result TRƯỚC inv.add() để HudBinder biết bỏ qua toast "+1" nếu là loài mới.
@@ -528,6 +599,13 @@ func _cleanup_to_idle() -> void:
 	_state = State.IDLE
 	_pending_discovery = {}
 	_last_result_success = false
+	_is_inventory_full = false
+	_monologue_stage = 0
+	_monologue_timer = 0.0
+	_in_monologue = false
+	_active_monologue_timeline = ""
+	if DialogManager.dialog_ended.is_connected(_on_full_monologue_ended):
+		DialogManager.dialog_ended.disconnect(_on_full_monologue_ended)
 	_attract_nearby_fish(false)
 	if alert_sprite:
 		alert_sprite.visible = false
@@ -553,6 +631,81 @@ func _on_player_hurt(_result: DamageResult, _dealt: float) -> void:
 	if _state == State.IDLE:
 		return
 	_cleanup_to_idle()
+
+
+# =================== Hướng dẫn & Giới hạn túi cá ===================
+
+func _is_tutorial_active() -> bool:
+	return not WorldState.is_set(TUTORIAL_DONE_FLAG)
+
+
+func _tutorial_payload(step: StringName) -> Dictionary:
+	if not _is_tutorial_active():
+		return {}
+	return { "tutorial_step": step }
+
+
+func _count_fish_in_inventory() -> int:
+	if pool == null:
+		return 0
+	var inv := ItemInventory.of_player(get_tree())
+	if inv == null:
+		return 0
+	var seen: Dictionary = {}
+	var total := 0
+	for entry in pool.entries:
+		if entry == null or entry.item_id == &"" or seen.has(entry.item_id):
+			continue
+		seen[entry.item_id] = true
+		total += inv.amount(entry.item_id)
+	return total
+
+
+func _compute_wait_duration() -> float:
+	if _is_tutorial_active():
+		_is_inventory_full = false
+		return randf_range(min_wait_time, max_wait_time)
+	var fish_count := _count_fish_in_inventory()
+	if fish_count >= max_inventory_fish:
+		_is_inventory_full = true
+		return randf_range(full_wait_min, full_wait_max)
+	_is_inventory_full = false
+	if fish_count >= slow_threshold_2:
+		return randf_range(slow_wait_min_2, slow_wait_max_2)
+	if fish_count >= slow_threshold_1:
+		return randf_range(slow_wait_min_1, slow_wait_max_1)
+	return randf_range(min_wait_time, max_wait_time)
+
+
+func _trigger_full_monologue() -> void:
+	if _in_monologue or DialogManager.is_running() or full_monologue_timelines.is_empty():
+		return
+	var idx := mini(_monologue_stage, full_monologue_timelines.size() - 1)
+	var timeline := full_monologue_timelines[idx]
+	_monologue_stage += 1
+	_in_monologue = true
+	_active_monologue_timeline = timeline
+	if not DialogManager.dialog_ended.is_connected(_on_full_monologue_ended):
+		DialogManager.dialog_ended.connect(_on_full_monologue_ended)
+	DialogManager.start(timeline)
+
+
+func _on_full_monologue_ended(timeline: String) -> void:
+	if timeline != _active_monologue_timeline:
+		return
+	if DialogManager.dialog_ended.is_connected(_on_full_monologue_ended):
+		DialogManager.dialog_ended.disconnect(_on_full_monologue_ended)
+	_in_monologue = false
+	_active_monologue_timeline = ""
+	if _state == State.IDLE:
+		return
+	if _monologue_stage >= full_monologue_timelines.size():
+		_cleanup_to_idle()
+		return
+	# DialogManager._on_timeline_ended() vừa mở khóa điều khiển player — khóa lại để giữ trạng thái câu.
+	if _player and is_instance_valid(_player):
+		_player.set_controls_enabled(false)
+	_monologue_timer = full_monologue_interval
 
 
 # =================== Hình ảnh & Hỗ trợ ===================
