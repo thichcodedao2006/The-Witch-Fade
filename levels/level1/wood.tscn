@@ -1522,3 +1522,4 @@ script = ExtResource("23_h5udd")
 [editable path="GameCamera"]
 [editable path="Player"]
 [editable path="OpeningCutscene"]
+`
