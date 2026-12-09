@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://de0b6po4rmssf"]
 
-[ext_resource type="FontFile" path="res://assets/ui/04_Fonts/Texturina.ttf" id="1_x"]
-[ext_resource type="Script" path="res://ui/scripts/damage_number.gd" id="4_x"]
+[ext_resource type="FontFile" uid="uid://vxdu1h7xgh3s" path="res://assets/ui/04_Fonts/Texturina.ttf" id="1_x"]
+[ext_resource type="Script" uid="uid://dfvsqewsohubf" path="res://ui/scripts/damage_number.gd" id="4_x"]
 
 [sub_resource type="FontVariation" id="FontVariation_2"]
 base_font = ExtResource("1_x")
@@ -12,12 +12,11 @@ variation_opentype = {
 [sub_resource type="LabelSettings" id="LabelSettings_3"]
 font = SubResource("FontVariation_2")
 font_size = 30
-font_color = Color(0.9490, 0.9020, 0.7843, 1.0000)
+font_color = Color(0.949, 0.902, 0.7843, 1)
 outline_size = 7
-outline_color = Color(0.0431, 0.0353, 0.0275, 1.0000)
+outline_color = Color(0.0431, 0.0353, 0.0275, 1)
 
-[node name="DamageNumber" type="Label"]
+[node name="DamageNumber" type="Label" unique_id=1794454499]
 text = "−48"
 label_settings = SubResource("LabelSettings_3")
-mouse_filter = 2
 script = ExtResource("4_x")

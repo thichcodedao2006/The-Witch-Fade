@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dpk0j0iuc6i2b"
-path="res://.godot/imported/Shield_0.png-404e25b8b0f4a3ba5a8da5cdadc59f2f.ctex"
+path.bptc="res://.godot/imported/Shield_0.png-404e25b8b0f4a3ba5a8da5cdadc59f2f.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5824b1d5bc2224e73dda84b487352214"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/objects/Shield_0.png"
-dest_files=["res://.godot/imported/Shield_0.png-404e25b8b0f4a3ba5a8da5cdadc59f2f.ctex"]
+dest_files=["res://.godot/imported/Shield_0.png-404e25b8b0f4a3ba5a8da5cdadc59f2f.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

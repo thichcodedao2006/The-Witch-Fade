@@ -13,18 +13,26 @@ enum WorldMode {
 	NONE,           ## Không can thiệp.
 }
 
+## Tắt: cảnh không chiếu và không đánh dấu "đã xem" (bật lại là chiếu như cũ).
+## Dùng khi test, vd. bỏ qua cutscene mở đầu mỗi lần chạy game.
+@export var enabled := true
 @export var trigger_flag := ""
 ## Tự chiếu ngay khi map load (màn mở đầu game), bỏ qua trigger_flag.
 @export var play_on_ready := false
 ## Chỉ chiếu một lần, kể cả sau khi load lại checkpoint đã qua cảnh này.
 @export var once := true
 @export var world_mode := WorldMode.FREEZE
+## Tắt nếu cảnh ngắn, không cần ẩn HUD gameplay (máu, minimap, ô skill…).
+@export var hides_hud := true
 ## Tên cờ "đã chiếu" cố định (vd. "moc_village_siege"). Trống: dùng đường dẫn node (đổi tên node là mất).
 @export var save_id := ""
 
 var _seen_flag := ""
 
 func _ready() -> void:
+	if not enabled:
+		queue_free()
+		return
 	_seen_flag = "cutscene." + (save_id if save_id != "" else String(get_path()).md5_text().left(12))
 	if once and WorldState.is_set(_seen_flag):
 		queue_free()

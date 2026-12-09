@@ -1,14 +1,14 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cyjxxu3yq8fnp"]
 
-[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SB_Orb_Core_Hoa.png" id="1_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SB_Orb_Core_Moc.png" id="2_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SB_Orb_Fill_Hoa.png" id="3_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SB_Orb_Fill_Moc.png" id="4_x"]
-[ext_resource type="Script" path="res://ui/scripts/element_orb.gd" id="5_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SB_Orb_Track.png" id="6_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SB_Orb_Frame.png" id="7_x"]
+[ext_resource type="Texture2D" uid="uid://dfird8kdoq8kd" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SB_Orb_Core_Hoa.png" id="1_x"]
+[ext_resource type="Texture2D" uid="uid://dt6f4oghln0h2" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SB_Orb_Core_Moc.png" id="2_x"]
+[ext_resource type="Texture2D" uid="uid://unrhm48ro3xr" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SB_Orb_Fill_Hoa.png" id="3_x"]
+[ext_resource type="Texture2D" uid="uid://c41dwb75m2m17" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SB_Orb_Fill_Moc.png" id="4_x"]
+[ext_resource type="Script" uid="uid://c8uuvdh6s8yrf" path="res://ui/scripts/element_orb.gd" id="5_x"]
+[ext_resource type="Texture2D" uid="uid://qqat0bsmn5v1" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SB_Orb_Track.png" id="6_x"]
+[ext_resource type="Texture2D" uid="uid://sxbimmf3way1" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SB_Orb_Frame.png" id="7_x"]
 
-[node name="ElementOrb" type="Control"]
+[node name="ElementOrb" type="Control" unique_id=672350941]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 172.0
@@ -20,39 +20,31 @@ core_moc = ExtResource("2_x")
 fill_hoa = ExtResource("3_x")
 fill_moc = ExtResource("4_x")
 
-[node name="Track" type="TextureRect" parent="."]
+[node name="Track" type="TextureRect" parent="." unique_id=361862465]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 172.0
 offset_bottom = 172.0
 mouse_filter = 2
 texture = ExtResource("6_x")
 
-[node name="Ring" type="TextureProgressBar" parent="."]
+[node name="Ring" type="TextureProgressBar" parent="." unique_id=1280134842]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 172.0
 offset_bottom = 172.0
 mouse_filter = 2
 value = 100.0
-texture_progress = ExtResource("3_x")
 fill_mode = 4
+texture_progress = ExtResource("3_x")
 
-[node name="Frame" type="TextureRect" parent="."]
+[node name="Frame" type="TextureRect" parent="." unique_id=1030963169]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 172.0
 offset_bottom = 172.0
 mouse_filter = 2
 texture = ExtResource("7_x")
 
-[node name="Core" type="TextureRect" parent="."]
+[node name="Core" type="TextureRect" parent="." unique_id=287797893]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 172.0
 offset_bottom = 172.0
 mouse_filter = 2

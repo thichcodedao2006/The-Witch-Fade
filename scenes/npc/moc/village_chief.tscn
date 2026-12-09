@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://b3r8bwpvfeod3" path="res://scenes/npc/npc_base.tscn" id="1_ybn7f"]
 [ext_resource type="Script" uid="uid://b7pt8kskk265w" path="res://scenes/npc/moc/village_chief.gd" id="2_5hv0g"]
 [ext_resource type="Resource" uid="uid://dcnrrm5a4g4tf" path="res://resources/npc/moc/village_chief.tres" id="2_bojde"]
-[ext_resource type="AnimationLibrary" uid="uid://c7snwn0hffqy5" path="res://assets/characters/npc_v1/NPC01_truong_lang/animations/truong_lang_animations.tres" id="4_1ort8"]
+[ext_resource type="AnimationLibrary" uid="uid://c1jb8fmqy4b3" path="res://assets/characters/npc_v1/NPC01_truong_lang/animations/truong_lang_animations.tres" id="4_1ort8"]
 [ext_resource type="Texture2D" uid="uid://cv5hkpfa53mv7" path="res://assets/characters/npc_v1/NPC01_truong_lang/spritesheets/truong_lang_spritesheet.png" id="5_y76s7"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bojde"]

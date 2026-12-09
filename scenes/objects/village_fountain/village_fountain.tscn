@@ -1,13 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://1slqg3o423pa"]
 
-[ext_resource type="Texture2D" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_RockTrim_BaseColor.png" id="1_6mhcu"]
-[ext_resource type="Texture2D" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_RockTrim_Normal.png" id="2_ic6nf"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/village_fountain_stone.tres" id="3_478at"]
-[ext_resource type="Shader" path="res://assets/shaders/world/fountain_pool.gdshader" id="4_j5cxp"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/village_fountain_pool_lower.tres" id="5_w1fye"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/village_fountain_pool_upper.tres" id="6_fh5my"]
-[ext_resource type="Shader" path="res://assets/shaders/world/fountain_curtain.gdshader" id="7_f1t5k"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/village_fountain_curtain.tres" id="8_id81o"]
+[ext_resource type="Texture2D" uid="uid://cjkvnccfnq4st" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_RockTrim_BaseColor.png" id="1_6mhcu"]
+[ext_resource type="Texture2D" uid="uid://n3hsuyxr8x4m" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_RockTrim_Normal.png" id="2_ic6nf"]
+[ext_resource type="ArrayMesh" uid="uid://b648qjolayi60" path="res://assets/meshes/village_fountain_stone.tres" id="3_478at"]
+[ext_resource type="Shader" uid="uid://j305p8wf47mu" path="res://assets/shaders/world/fountain_pool.gdshader" id="4_j5cxp"]
+[ext_resource type="ArrayMesh" uid="uid://q247jyrfm1t" path="res://assets/meshes/village_fountain_pool_lower.tres" id="5_w1fye"]
+[ext_resource type="ArrayMesh" uid="uid://fex146tw75q1" path="res://assets/meshes/village_fountain_pool_upper.tres" id="6_fh5my"]
+[ext_resource type="Shader" uid="uid://cshai63nhhwiy" path="res://assets/shaders/world/fountain_curtain.gdshader" id="7_f1t5k"]
+[ext_resource type="ArrayMesh" uid="uid://bderomncsmcwg" path="res://assets/meshes/village_fountain_curtain.tres" id="8_id81o"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xbt45"]
 vertex_color_use_as_albedo = true
@@ -99,8 +99,8 @@ shader_parameter/wave_height = 0.014
 shader_parameter/noise_texture = SubResource("NoiseTexture2D_3eowg")
 
 [sub_resource type="Gradient" id="Gradient_erd41"]
-offsets = PackedFloat32Array(0, 1, 0.15, 0.6)
-colors = PackedColorArray(0.92, 0.97, 1, 0, 0.92, 0.97, 1, 0, 0.92, 0.97, 1, 0.22, 0.92, 0.97, 1, 0.121)
+offsets = PackedFloat32Array(0, 0.15, 0.6, 1)
+colors = PackedColorArray(0.92, 0.97, 1, 0, 0.92, 0.97, 1, 0.22, 0.92, 0.97, 1, 0.121, 0.92, 0.97, 1, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_do574"]
 gradient = SubResource("Gradient_erd41")
@@ -133,8 +133,8 @@ scale_curve = SubResource("CurveTexture_grakb")
 color_ramp = SubResource("GradientTexture1D_do574")
 
 [sub_resource type="Gradient" id="Gradient_edkh2"]
-offsets = PackedFloat32Array(0, 1, 0.45)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.8)
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.8, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_katxm"]
 gradient = SubResource("Gradient_edkh2")
@@ -158,8 +158,8 @@ material = SubResource("StandardMaterial3D_dbei4")
 size = Vector2(0.62, 0.62)
 
 [sub_resource type="Gradient" id="Gradient_ioatr"]
-offsets = PackedFloat32Array(0, 1, 0.15, 0.6)
-colors = PackedColorArray(0.88, 0.96, 1, 0, 0.88, 0.96, 1, 0, 0.88, 0.96, 1, 0.78, 0.88, 0.96, 1, 0.429)
+offsets = PackedFloat32Array(0, 0.15, 0.6, 1)
+colors = PackedColorArray(0.88, 0.96, 1, 0, 0.88, 0.96, 1, 0.78, 0.88, 0.96, 1, 0.429, 0.88, 0.96, 1, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_dli5k"]
 gradient = SubResource("Gradient_ioatr")

@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://b3r8bwpvfeod3" path="res://scenes/npc/npc_base.tscn" id="1_jgie4"]
 [ext_resource type="Resource" uid="uid://gn3htnstmrp3" path="res://resources/npc/moc/trade_chief.tres" id="2_plp63"]
-[ext_resource type="AnimationLibrary" uid="uid://cugrf5a26vmi" path="res://assets/characters/npc_v1/NPC06_chu_thuong/animations/chu_thuong_animations.tres" id="3_vg2py"]
+[ext_resource type="AnimationLibrary" uid="uid://bxrr0wq7or6cw" path="res://assets/characters/npc_v1/NPC06_chu_thuong/animations/chu_thuong_animations.tres" id="3_vg2py"]
 [ext_resource type="Texture2D" uid="uid://bxtrp4n3m006c" path="res://assets/characters/npc_v1/NPC06_chu_thuong/spritesheets/chu_thuong_spritesheet.png" id="4_plp63"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8a2u5"]

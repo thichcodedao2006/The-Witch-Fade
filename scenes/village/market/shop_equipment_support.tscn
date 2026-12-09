@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ebcgvtabnei0"]
 
 [ext_resource type="ArrayMesh" path="res://assets/meshes/market/shop_equipment_support.tres" id="1_4c01h"]
 

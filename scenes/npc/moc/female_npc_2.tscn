@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://b3r8bwpvfeod3" path="res://scenes/npc/npc_base.tscn" id="1_n2rcy"]
 [ext_resource type="Script" uid="uid://5ovg3aj7e1ly" path="res://scripts/npc/land/land_npc.gd" id="2_vgme1"]
-[ext_resource type="AnimationLibrary" uid="uid://bq8l64hps2q42" path="res://assets/characters/npc_v1/NPC17_dan_nu_tre_2/animations/dan_nu_tre_2_animations.tres" id="3_ovdno"]
+[ext_resource type="AnimationLibrary" uid="uid://cp8ff7kvwr1l" path="res://assets/characters/npc_v1/NPC17_dan_nu_tre_2/animations/dan_nu_tre_2_animations.tres" id="3_ovdno"]
 [ext_resource type="Texture2D" uid="uid://dmna618ffprbk" path="res://assets/characters/npc_v1/NPC17_dan_nu_tre_2/spritesheets/dan_nu_tre_2_spritesheet.png" id="4_vgme1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vguex"]

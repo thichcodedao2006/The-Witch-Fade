@@ -1,10 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://hysyd4lfau6s"]
 
 [ext_resource type="PackedScene" uid="uid://b3r8bwpvfeod3" path="res://scenes/npc/npc_base.tscn" id="1_base"]
 [ext_resource type="Script" uid="uid://5ovg3aj7e1ly" path="res://scripts/npc/land/land_npc.gd" id="2_land"]
-[ext_resource type="Resource" path="res://resources/npc/moc/village_scout.tres" id="3_data"]
-[ext_resource type="AnimationLibrary" path="res://assets/characters/npc/NPC14_dan_nam_tre_2/animations/dan_nam_tre_2_animations.tres" id="4_anim"]
-[ext_resource type="Texture2D" path="res://assets/characters/npc/NPC14_dan_nam_tre_2/spritesheets/dan_nam_tre_2_spritesheet.png" id="5_sheet"]
+[ext_resource type="Resource" uid="uid://c25trca1h0f0d" path="res://resources/npc/moc/village_scout.tres" id="3_data"]
+[ext_resource type="AnimationLibrary" uid="uid://csp4ehtt8j6l3" path="res://assets/characters/npc/NPC14_dan_nam_tre_2/animations/dan_nam_tre_2_animations.tres" id="4_anim"]
+[ext_resource type="Texture2D" uid="uid://1u4tmwqc5er5" path="res://assets/characters/npc/NPC14_dan_nam_tre_2/spritesheets/dan_nam_tre_2_spritesheet.png" id="5_sheet"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.34
@@ -13,27 +13,33 @@ height = 1.65
 [sub_resource type="BoxShape3D" id="BoxShape3D_inter"]
 size = Vector3(1.15, 1.2, 1.15)
 
-[node name="VillageScout" node_paths=PackedStringArray("interactable") instance=ExtResource("1_base")]
+[node name="VillageScout" unique_id=1383310354 node_paths=PackedStringArray("interactable") instance=ExtResource("1_base")]
 script = ExtResource("2_land")
+avoid_obstacles = true
+probe_length = 1.2
+probe_height = 0.6
+probe_angles = [30.0, 60.0, 90.0, 120.0]
+probe_mask = 1
+check_ledge = false
+detour_hold = 0.4
 data = ExtResource("3_data")
 interactable = NodePath("Direction/Interactable")
-direction = "down"
 use_8_directions = true
 
-[node name="CollisionShape3D" parent="." index="0"]
+[node name="CollisionShape3D" parent="." index="0" unique_id=692653151]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
 shape = SubResource("CapsuleShape3D_body")
 
-[node name="CollisionShape3D" parent="Direction/Interactable" index="0"]
+[node name="CollisionShape3D" parent="Direction/Interactable" parent_id_path=PackedInt32Array(827355837) index="0" unique_id=559674431]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0.4)
 shape = SubResource("BoxShape3D_inter")
 
-[node name="AnimationPlayer" parent="." index="3"]
+[node name="AnimationPlayer" parent="." index="3" unique_id=1921030827]
 libraries/ = ExtResource("4_anim")
 
-[node name="Sprite3D" parent="." index="4"]
+[node name="Sprite3D" parent="." index="4" unique_id=680664117]
 texture = ExtResource("5_sheet")
 frame = 0
 
-[node name="PromptPoint" parent="." index="5"]
+[node name="PromptPoint" parent="." index="5" unique_id=1157142945]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)

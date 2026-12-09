@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="ItemData" format=3]
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://vfq264c1frw7"]
 
-[ext_resource type="Script" path="res://scripts/items/data/item_data.gd" id="1_item"]
-[ext_resource type="Texture2D" path="res://assets/meshes/beehive/tex_hive_comb.png" id="2_icon"]
+[ext_resource type="Script" uid="uid://bv6gs7h0rd4qg" path="res://scripts/items/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" uid="uid://t5i4yc5a8dl7" path="res://assets/meshes/beehive/tex_hive_comb.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_item")
@@ -9,7 +9,4 @@ id = &"sap_ong_cung"
 display_name = "Sáp Ong Cứng"
 description = "Mảng sáp đặc cứng kết lại từ tổ ong rừng. Có thể dùng để gia cố đồ bảo hộ hoặc trao đổi tại Làng Giao Thương."
 icon = ExtResource("2_icon")
-category = 0
-max_stack = 99
 value = 12
-can_discard = true

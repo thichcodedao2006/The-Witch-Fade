@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="QuestData" format=3]
+[gd_resource type="Resource" script_class="QuestData" format=3 uid="uid://xxp8xj4n7cbf"]
 
 [ext_resource type="Script" uid="uid://bsx6h2wfc6eur" path="res://scripts/quests/data/quest_objective.gd" id="1_obj"]
 [ext_resource type="Script" uid="uid://bjjm27e3cg61e" path="res://scripts/quests/data/flag_objective.gd" id="2_flag"]
@@ -18,10 +18,7 @@ title = "Dọn dẹp khu vực"
 summary = "Một đàn Ong rừng đang tụ tập vo ve trên gò đồi cao phía đông nam Làng Giao Thương. Hãy dẹp gọn cả 5 con rồi quay về báo cho Tráng Đinh Làng."
 type = 1
 objectives = Array[ExtResource("1_obj")]([SubResource("Obj_kill_bees")])
-sequential = true
 require_flags = Array[String](["moc.trial.unlocked"])
-auto_start = false
-auto_complete = false
 reward_gold = 40
 reward_xp = 60
 reward_flags = Array[String](["clear_area_complete"])

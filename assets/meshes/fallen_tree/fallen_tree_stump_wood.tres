@@ -1,6 +1,6 @@
 [gd_resource type="ArrayMesh" format=4 uid="uid://rykilyatj2wa"]
 
-[ext_resource type="Texture2D" path="res://assets/meshes/fallen_tree/tex_fallen_heartwood.tres" id="1_b0sja"]
+[ext_resource type="Texture2D" uid="uid://dwrf6g6as84qh" path="res://assets/meshes/fallen_tree/tex_fallen_heartwood.tres" id="1_b0sja"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_an68w"]
 vertex_color_use_as_albedo = true

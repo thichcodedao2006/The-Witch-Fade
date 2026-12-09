@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bve5xvla5o3w6"]
 
-[ext_resource type="Script" path="res://scripts/ambient/ambient_critter.gd" id="1_script"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/critters/bird_frames.tres" id="2_frames"]
+[ext_resource type="Script" uid="uid://bwd4wyvks1pdo" path="res://scripts/ambient/ambient_critter.gd" id="1_script"]
+[ext_resource type="SpriteFrames" uid="uid://ckv3kb7oecopl" path="res://assets/sprites/critters/bird_frames.tres" id="2_frames"]
 
-[node name="Bird" type="Node3D" node_paths=PackedStringArray("sprite")]
+[node name="Bird" type="Node3D" unique_id=864525082 node_paths=PackedStringArray("sprite")]
 script = ExtResource("1_script")
 behavior = 1
 sprite = NodePath("AnimatedSprite3D")
@@ -12,7 +12,7 @@ move_speed = 1.4
 flee_radius = 5.5
 flee_speed = 8.0
 
-[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1922545561]
 offset = Vector2(0, 12)
 pixel_size = 0.032
 billboard = 1

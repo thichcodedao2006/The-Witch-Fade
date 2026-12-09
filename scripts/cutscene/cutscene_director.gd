@@ -31,7 +31,8 @@ func play(cutscene: Cutscene) -> void:
 		return
 	current = cutscene
 	hold_controls()
-	hide_hud(cutscene)
+	if cutscene.hides_hud:
+		hide_hud(cutscene)
 	match cutscene.world_mode:
 		Cutscene.WorldMode.IGNORE_PLAYER:
 			protect_player(cutscene)

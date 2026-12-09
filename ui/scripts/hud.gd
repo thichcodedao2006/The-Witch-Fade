@@ -27,6 +27,8 @@ const REACTION := preload("res://ui/scenes/hud/reaction_text.tscn")
 @onready var fish_discovery: TWFFishDiscoveryCard = get_node_or_null("Root/FishDiscoveryCard")
 @onready var consumable_slot: TWFConsumableSlot = get_node_or_null("Root/ConsumableSlot")
 @onready var book_button: TWFHudBookButton = get_node_or_null("Root/BookButton")
+## Bản đồ lớn (phím M). Có thể null nếu scene không gắn.
+@onready var world_map: TWFWorldMap = get_node_or_null("Root/WorldMap")
 ## Khi chạy game: khung Root phủ kín cửa sổ và thu phóng đồng đều sao cho vùng thiết kế
 ## luôn tối thiểu 1920×1080 → tỉ lệ giữa các thành phần giữ nguyên.
 @export var fit_viewport := true
@@ -45,6 +47,8 @@ func _ready() -> void:
 		if fit_viewport:
 			get_viewport().size_changed.connect(_fit)
 		CutsceneDirector.hud_hidden_changed.connect(_on_cutscene_hud_hidden_changed)
+		if world_map:
+			world_map.source = minimap
 		if CutsceneDirector.is_hud_hidden():
 			_apply_cutscene_hud_hidden(true, true)
 
@@ -57,32 +61,55 @@ func _apply_cutscene_hud_hidden(hidden: bool, instant: bool) -> void:
 	if _cutscene_hud_hidden == hidden and not instant:
 		return
 	_cutscene_hud_hidden = hidden
+	set_gameplay_hud_hidden(hidden, 0.0 if instant else (0.2 if hidden else 0.28))
+
+## Phần HUD ẩn khi cutscene: chiến đấu / điều khiển.
+## Không có trong danh sách (vẫn hiện): QuestTracker, QuestBanner, AreaBanner, ToastStack.
+func _gameplay_hud_parts() -> Array[Control]:
+	var out: Array[Control] = []
+	for c in [player, minimap, skills, consumable_slot, book_button, boss, pact_gold,
+			prompt, whisper_box, vignette, world_layer]:
+		if c != null:
+			out.append(c)
+	return out
+
+## Các phần mà minigame câu cá cũng đang ẩn — hiện lại sau cutscene thì giữ ẩn nếu vẫn đang câu.
+func _gameplay_alpha(c: Control, hidden: bool) -> float:
+	if hidden:
+		return 0.0
+	if _fishing_hud_hidden and c in [tracker, player, minimap, skills, consumable_slot, book_button, prompt, whisper_box]:
+		return 0.0
+	return 1.0
+
+## Mờ dần / hiện lại phần HUD gameplay (máu, minimap, ô skill…); phần nhiệm vụ vẫn hiện.
+## duration <= 0: đổi ngay.
+func set_gameplay_hud_hidden(hidden: bool, duration := 0.2) -> void:
 	if _cutscene_hud_tween and _cutscene_hud_tween.is_valid():
 		_cutscene_hud_tween.kill()
-		_cutscene_hud_tween = null
-
+	_cutscene_hud_tween = null
+	# Bản cũ ẩn cả HUD / mờ cả Root — trả lại để phần nhiệm vụ còn hiện
+	visible = true
 	var root := get_node_or_null("Root") as CanvasItem
-	if hidden and prompt != null:
+	if root:
+		root.modulate.a = 1.0
+	if hidden and prompt:
 		prompt.visible = false
-
-	if root == null or instant:
-		if root:
-			root.modulate.a = 0.0 if hidden else 1.0
-		visible = not hidden
+	if book_button and not hidden:
+		book_button.visible = true
+	var parts := _gameplay_hud_parts()
+	if duration <= 0.0:
+		for c in parts:
+			c.modulate.a = _gameplay_alpha(c, hidden)
+		if book_button and hidden:
+			book_button.visible = false          # trong suốt vẫn bấm được → tắt hẳn
 		return
-
-	if hidden:
-		visible = true
-		_cutscene_hud_tween = create_tween()
-		_cutscene_hud_tween.tween_property(root, "modulate:a", 0.0, 0.2)
-		_cutscene_hud_tween.tween_callback(func():
-			if _cutscene_hud_hidden:
-				visible = false
-		)
-	else:
-		visible = true
-		_cutscene_hud_tween = create_tween()
-		_cutscene_hud_tween.tween_property(root, "modulate:a", 1.0, 0.28)
+	_cutscene_hud_tween = create_tween().set_parallel(true)
+	for c in parts:
+		_cutscene_hud_tween.tween_property(c, "modulate:a", _gameplay_alpha(c, hidden), duration)
+	if hidden and book_button:
+		_cutscene_hud_tween.chain().tween_callback(func():
+			if book_button.modulate.a <= 0.01:
+				book_button.visible = false)
 
 
 ## Gọi lại khi Player được tạo mới (chuyển khu, hồi sinh).

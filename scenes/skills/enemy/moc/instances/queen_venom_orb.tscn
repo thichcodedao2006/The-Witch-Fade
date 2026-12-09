@@ -1,17 +1,16 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://byueu1ijjjxxh"]
 
-[ext_resource type="Script" path="res://scenes/skills/enemy/moc/instances/queen_venom_orb.gd" id="1_orb"]
-[ext_resource type="SpriteFrames" path="res://assets/monsters/moc/queen_bee/vfx/QBEE-02/QBEE-02_frames.tres" id="2_frames"]
+[ext_resource type="Script" uid="uid://cksrkbxc2tce3" path="res://scenes/skills/enemy/moc/instances/queen_venom_orb.gd" id="1_orb"]
+[ext_resource type="SpriteFrames" uid="uid://cjblwimyhkcsp" path="res://assets/monsters/moc/queen_bee/vfx/QBEE-02/QBEE-02_frames.tres" id="2_frames"]
 
-[node name="QueenVenomOrb" type="Node3D" node_paths=PackedStringArray("body")]
+[node name="QueenVenomOrb" type="Node3D" unique_id=761165780 node_paths=PackedStringArray("body")]
 script = ExtResource("1_orb")
 speed = 15.0
 min_flight_time = 0.35
-max_flight_time = 0.6
 arc_height = 2.4
 body = NodePath("Body")
 
-[node name="Body" type="AnimatedSprite3D" parent="."]
+[node name="Body" type="AnimatedSprite3D" parent="." unique_id=1970960308]
 offset = Vector2(-4, 0)
 pixel_size = 0.04
 billboard = 1

@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cau6dlvgtihho"]
 
-[ext_resource type="ArrayMesh" path="res://assets/meshes/village_notice_board.tres" id="1_ob587"]
+[ext_resource type="ArrayMesh" uid="uid://bd732vliu6jrs" path="res://assets/meshes/village_notice_board.tres" id="1_ob587"]
 [ext_resource type="Script" uid="uid://xs2yagvwkapl" path="res://scripts/area/interactable.gd" id="2_inter"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3trpv"]

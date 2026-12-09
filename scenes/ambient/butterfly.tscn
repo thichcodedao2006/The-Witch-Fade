@@ -1,11 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bk7j8w4n7pclu"]
 
-[ext_resource type="Script" path="res://scripts/ambient/ambient_critter.gd" id="1_script"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/critters/butterfly_frames.tres" id="2_frames"]
+[ext_resource type="Script" uid="uid://bwd4wyvks1pdo" path="res://scripts/ambient/ambient_critter.gd" id="1_script"]
+[ext_resource type="SpriteFrames" uid="uid://c8snxysvyr14e" path="res://assets/sprites/critters/butterfly_frames.tres" id="2_frames"]
 
-[node name="Butterfly" type="Node3D" node_paths=PackedStringArray("sprite")]
+[node name="Butterfly" type="Node3D" unique_id=519007 node_paths=PackedStringArray("sprite")]
 script = ExtResource("1_script")
-behavior = 0
 sprite = NodePath("AnimatedSprite3D")
 wander_radius = 5.0
 move_speed = 1.7
@@ -15,7 +14,7 @@ hover_min = 0.7
 hover_max = 2.1
 color_palette = Array[Color]([Color(1, 0.94, 0.75, 1), Color(0.75, 0.94, 1, 1), Color(1, 0.82, 0.92, 1), Color(0.84, 1, 0.76, 1)])
 
-[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=863068554]
 pixel_size = 0.028
 billboard = 1
 texture_filter = 0

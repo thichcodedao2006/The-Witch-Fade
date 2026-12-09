@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ce4yw1q48rlw8"]
 
-[ext_resource type="Shader" path="res://assets/shaders/world/falling_leaves.gdshader" id="1_leaf_shader"]
+[ext_resource type="Shader" uid="uid://co7ngb3k63qs" path="res://assets/shaders/world/falling_leaves.gdshader" id="1_leaf_shader"]
 [ext_resource type="Texture2D" uid="uid://b044bbh8t3sm4" path="res://assets/nature_pack/Leaves.png" id="2_leaves_tex"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_leaves"]
@@ -56,7 +56,7 @@ size = Vector2(0.55, 0.55)
 subdivide_width = 2
 subdivide_depth = 2
 
-[node name="FallingLeaves" type="GPUParticles3D"]
+[node name="FallingLeaves" type="GPUParticles3D" unique_id=812588533]
 material_override = SubResource("ShaderMaterial_leaves")
 cast_shadow = 0
 amount = 48

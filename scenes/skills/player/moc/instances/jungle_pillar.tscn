@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://kck1lukgtyci"]
 
-[ext_resource type="Script" path="res://scripts/area/hit_area_3d.gd" id="1_2qmok"]
-[ext_resource type="Script" path="res://scenes/skills/player/moc/instances/jungle_pillar.gd" id="1_rwjxk"]
-[ext_resource type="Resource" path="res://resources/combat/status/root.tres" id="2_qaa68"]
-[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-09/MOC-09_frames.tres" id="2_rwjxk"]
-[ext_resource type="Resource" path="res://resources/combat/status/thorn.tres" id="3_8v1ar"]
-[ext_resource type="Texture2D" path="res://assets/vfx/moc/MOC-09/particle_2.png" id="6_u1vjf"]
-[ext_resource type="Texture2D" path="res://assets/vfx/moc/MOC-09/particle_3.png" id="7_h4y12"]
-[ext_resource type="Texture2D" path="res://assets/vfx/moc/MOC-09/particle_0.png" id="8_0gxno"]
+[ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="1_2qmok"]
+[ext_resource type="Script" uid="uid://n4r7tjiw1b0c" path="res://scenes/skills/player/moc/instances/jungle_pillar.gd" id="1_rwjxk"]
+[ext_resource type="Resource" uid="uid://ctulsf28u5p6q" path="res://resources/combat/status/root.tres" id="2_qaa68"]
+[ext_resource type="SpriteFrames" uid="uid://kno4frpd62cu" path="res://assets/vfx/moc/MOC-09/MOC-09_frames.tres" id="2_rwjxk"]
+[ext_resource type="Resource" uid="uid://dro653s2iduk8" path="res://resources/combat/status/thorn.tres" id="3_8v1ar"]
+[ext_resource type="Texture2D" uid="uid://d4fo737cjmbm2" path="res://assets/vfx/moc/MOC-09/particle_2.png" id="6_u1vjf"]
+[ext_resource type="Texture2D" uid="uid://cs23ivawatujp" path="res://assets/vfx/moc/MOC-09/particle_3.png" id="7_h4y12"]
+[ext_resource type="Texture2D" uid="uid://bh334gscraj5r" path="res://assets/vfx/moc/MOC-09/particle_0.png" id="8_0gxno"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_2qmok"]
 height = 5.5001907
@@ -129,6 +129,7 @@ frame = 4
 frame_progress = 1.0
 
 [node name="EarthRockBurst" type="GPUParticles3D" parent="." unique_id=366396360]
+emitting = false
 amount = 20
 lifetime = 0.6
 one_shot = true
@@ -137,6 +138,7 @@ process_material = SubResource("ParticleProcessMaterial_iorxh")
 draw_pass_1 = SubResource("QuadMesh_8k6c6")
 
 [node name="AncientRootBurst" type="GPUParticles3D" parent="." unique_id=277244442]
+emitting = false
 amount = 14
 lifetime = 0.55
 one_shot = true
@@ -145,6 +147,7 @@ process_material = SubResource("ParticleProcessMaterial_u141r")
 draw_pass_1 = SubResource("QuadMesh_oe66q")
 
 [node name="SpiritBurst" type="GPUParticles3D" parent="." unique_id=1363380807]
+emitting = false
 amount = 16
 lifetime = 0.7
 one_shot = true

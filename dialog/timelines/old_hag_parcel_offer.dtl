@@ -1,0 +1,10 @@
+old_hag: À phải rồi, cậu có định ghé qua làng Giao Thương không?
+old_hag: Tôi có một bọc quà nhỏ muốn gửi cho trưởng làng bên đó. Từ ngày lũ ong kéo về, chẳng ai trong làng dám đi xa nữa.
+old_hag: Cậu mang qua giúp tôi được chứ? Làng ấy ở phía Tây, cứ qua cây cầu là tới.
+- Được thôi, để tôi mang qua.
+	old_hag: Cảm ơn cậu nhiều lắm. Nhớ trao tận tay trưởng làng giúp tôi nhé.
+	[signal arg="item:give:qua_truong_lao:1"]
+	[signal arg="quest:start:sq_moc_06"]
+- Để lúc khác vậy.
+	old_hag: Không sao, không sao. Khi nào tiện đường thì quay lại tìm tôi nhé.
+	[signal arg="flag:moc.parcel.declined"]

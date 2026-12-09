@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dwgprafgnbnqn"
-path="res://.godot/imported/flower1_flower1_color.png-flower1_alpha.png-27ca313a4905879c8ab403b516ff09fd.ctex"
+path.bptc="res://.godot/imported/flower1_flower1_color.png-flower1_alpha.png-27ca313a4905879c8ab403b516ff09fd.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "cd9530348d059803eddc5e9e390b630e"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/village/flower1_flower1_color.png-flower1_alpha.png"
-dest_files=["res://.godot/imported/flower1_flower1_color.png-flower1_alpha.png-27ca313a4905879c8ab403b516ff09fd.ctex"]
+dest_files=["res://.godot/imported/flower1_flower1_color.png-flower1_alpha.png-27ca313a4905879c8ab403b516ff09fd.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

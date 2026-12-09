@@ -1,11 +1,11 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://qglmd05onasr"]
 
-[ext_resource type="Script" path="res://scenes/skills/enemy/moc/skills/queen_spit_skill.gd" id="1_spit"]
-[ext_resource type="PackedScene" path="res://scenes/skills/enemy/moc/instances/queen_venom_orb.tscn" id="2_orb"]
-[ext_resource type="PackedScene" path="res://scenes/skills/enemy/moc/instances/queen_venom_puddle.tscn" id="3_puddle"]
-[ext_resource type="SpriteFrames" path="res://assets/monsters/moc/queen_bee/vfx/QBEE-02/QBEE-02_frames.tres" id="4_frames"]
+[ext_resource type="Script" uid="uid://cns68b85xe2nr" path="res://scenes/skills/enemy/moc/skills/queen_spit_skill.gd" id="1_spit"]
+[ext_resource type="PackedScene" uid="uid://byueu1ijjjxxh" path="res://scenes/skills/enemy/moc/instances/queen_venom_orb.tscn" id="2_orb"]
+[ext_resource type="PackedScene" uid="uid://cay7kowuoqw7g" path="res://scenes/skills/enemy/moc/instances/queen_venom_puddle.tscn" id="3_puddle"]
+[ext_resource type="SpriteFrames" uid="uid://cjblwimyhkcsp" path="res://assets/monsters/moc/queen_bee/vfx/QBEE-02/QBEE-02_frames.tres" id="4_frames"]
 
-[node name="QueenSpitSkill" type="Node"]
+[node name="QueenSpitSkill" type="Node" unique_id=567543869]
 script = ExtResource("1_spit")
 orb_scene = ExtResource("2_orb")
 puddle_scene = ExtResource("3_puddle")

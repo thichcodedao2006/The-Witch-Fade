@@ -1,8 +1,8 @@
-[gd_resource type="ArrayMesh" format=4]
+[gd_resource type="ArrayMesh" format=4 uid="uid://br0mkw56drvfx"]
 
-[ext_resource type="Texture2D" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_WoodTrim_BaseColor.png" id="1_u12xk"]
-[ext_resource type="Texture2D" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_WoodTrim_Roughness.png" id="2_hvyuj"]
-[ext_resource type="Texture2D" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_WoodTrim_Normal.png" id="3_y1qju"]
+[ext_resource type="Texture2D" uid="uid://b11m7ix1n2by6" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_WoodTrim_BaseColor.png" id="1_u12xk"]
+[ext_resource type="Texture2D" uid="uid://038u7226lu7u" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_WoodTrim_Roughness.png" id="2_hvyuj"]
+[ext_resource type="Texture2D" uid="uid://sw8qf11fmllp" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_WoodTrim_Normal.png" id="3_y1qju"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y486a"]
 resource_name = "MI_WoodTrim"

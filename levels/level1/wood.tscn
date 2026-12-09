@@ -14,7 +14,7 @@
 [ext_resource type="MeshLibrary" uid="uid://d2rox15qvxcc8" path="res://assets/meshes/HeMoc_DiaHinh_v2/HeMoc_DiaHinh_v2.meshlib" id="15_fcgcq"]
 [ext_resource type="MeshLibrary" uid="uid://cgxyy4vn4fiod" path="res://assets/meshes/drought_world_v2.meshlib" id="15_hyica"]
 [ext_resource type="MeshLibrary" uid="uid://b16njckmxx8jq" path="res://assets/meshes/leaf_pile_library.meshlib" id="16_lft7l"]
-[ext_resource type="PackedScene" path="res://scenes/objects/falling_leaves.tscn" id="17_84jg4"]
+[ext_resource type="PackedScene" uid="uid://ce4yw1q48rlw8" path="res://scenes/objects/falling_leaves.tscn" id="17_84jg4"]
 [ext_resource type="PackedScene" uid="uid://caekppkxeoiay" path="res://scenes/objects/waterfall/waterfall.tscn" id="18_6252v"]
 [ext_resource type="PackedScene" uid="uid://e5q2bf0q8orw" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/03_Prefab_Godot/LauDai/LauDai_02_ThanhLuyTron.tscn" id="18_fcgcq"]
 [ext_resource type="Shader" uid="uid://co7ngb3k63qs" path="res://assets/shaders/world/falling_leaves.gdshader" id="18_lft7l"]
@@ -24,7 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://cedbvsmuoo4ug" path="res://scenes/enemy/moc/bee.tscn" id="21_f566a"]
 [ext_resource type="Script" uid="uid://5u6jrp3qagk1" path="res://scripts/cutscene/cutscene.gd" id="22_disul"]
 [ext_resource type="Script" uid="uid://btodji0dpnxod" path="res://scripts/cutscene/steps/camera_focus_step.gd" id="23_h5udd"]
-[ext_resource type="PackedScene" path="res://scenes/objects/stone_arch_bridge.tscn" id="23_ktwwm"]
+[ext_resource type="PackedScene" uid="uid://cpx6nl2yv0v5" path="res://scenes/objects/stone_arch_bridge.tscn" id="23_ktwwm"]
 [ext_resource type="Script" uid="uid://6vo2gy3oogqs" path="res://scripts/cutscene/steps/wait_step.gd" id="24_v3njd"]
 [ext_resource type="Script" uid="uid://clve025c41h1i" path="res://scripts/cutscene/steps/dialog_step.gd" id="25_4hgso"]
 [ext_resource type="PackedScene" uid="uid://dy47eo5ach0kq" path="res://scenes/village/village_fence_east.tscn" id="25_t3vcw"]
@@ -46,10 +46,10 @@
 [ext_resource type="PackedScene" uid="uid://dogmmtypi35su" path="res://scenes/objects/beehive/beehive_mound.tscn" id="43_1fwc4"]
 [ext_resource type="PackedScene" path="res://scenes/npc/moc/gate_guard_old.tscn" id="44_guard_old"]
 [ext_resource type="Resource" uid="uid://b6rqdmqm5ynnv" path="res://resources/npc/moc/villagers/villager_male_npc.tres" id="45_fj8i2"]
-[ext_resource type="PackedScene" path="res://scenes/npc/moc/gate_guard_young.tscn" id="45_guard_young"]
-[ext_resource type="PackedScene" path="res://scenes/npc/moc/city_lord.tscn" id="46_city_lord"]
+[ext_resource type="PackedScene" uid="uid://5rchile2rhke" path="res://scenes/npc/moc/gate_guard_young.tscn" id="45_guard_young"]
+[ext_resource type="PackedScene" uid="uid://c1gf7at3whf7l" path="res://scenes/npc/moc/city_lord.tscn" id="46_city_lord"]
 [ext_resource type="Resource" uid="uid://1m1xnnfwxy4b" path="res://resources/npc/moc/villagers/villager_male_npc_2.tres" id="47_gatjw"]
-[ext_resource type="PackedScene" path="res://scenes/npc/moc/castle_servant.tscn" id="47_servant"]
+[ext_resource type="PackedScene" uid="uid://dymi48somx5lt" path="res://scenes/npc/moc/castle_servant.tscn" id="47_servant"]
 [ext_resource type="Resource" uid="uid://d1xn22kfdpb3k" path="res://resources/npc/moc/villagers/villager_male_npc_3.tres" id="48_74hrj"]
 [ext_resource type="Script" uid="uid://bqgft8t7eei6d" path="res://scripts/area/flag_barrier.gd" id="48_flag_barrier"]
 [ext_resource type="Resource" uid="uid://b5pt0ccie1iyf" path="res://resources/npc/moc/villagers/villager_male_npc_4.tres" id="49_5binx"]
@@ -58,33 +58,34 @@
 [ext_resource type="Resource" uid="uid://dlyvipqxofyqn" path="res://resources/npc/moc/villagers/villager_male_npc_6.tres" id="52_fj8i2"]
 [ext_resource type="Script" uid="uid://cos77kevm7be4" path="res://scripts/cutscene/steps/camera_fov_step.gd" id="56_pwwxk"]
 [ext_resource type="PackedScene" uid="uid://b6pyuh51ao1lr" path="res://scenes/cutscenes/opening_cutscene.tscn" id="65_gatjw"]
-[ext_resource type="PackedScene" path="res://scenes/objects/fallen_tree/fallen_dead_tree.tscn" id="67_fallen_tree"]
-[ext_resource type="PackedScene" path="res://scenes/objects/interactables/small_hive_cluster.tscn" id="69_small_hive"]
-[ext_resource type="PackedScene" path="res://scenes/objects/interactables/inspectable_wrecked_cart.tscn" id="72_cart"]
-[ext_resource type="PackedScene" path="res://scenes/objects/interactables/inspectable_wax_trail.tscn" id="73_wax_trail"]
+[ext_resource type="PackedScene" uid="uid://qovghstcgtsr" path="res://scenes/objects/fallen_tree/fallen_dead_tree.tscn" id="67_fallen_tree"]
+[ext_resource type="PackedScene" uid="uid://ci27ep5s2mb5t" path="res://scenes/objects/interactables/small_hive_cluster.tscn" id="69_small_hive"]
+[ext_resource type="PackedScene" uid="uid://il0cqfj5c0sb" path="res://scenes/objects/interactables/inspectable_wrecked_cart.tscn" id="72_cart"]
+[ext_resource type="PackedScene" uid="uid://ci7j6vpf51cd1" path="res://scenes/objects/interactables/inspectable_wax_trail.tscn" id="73_wax_trail"]
 [ext_resource type="Script" uid="uid://d2l3ol0kflt4u" path="res://scripts/ambient/ambient_critter_zone.gd" id="74_critter_zone"]
-[ext_resource type="PackedScene" path="res://scenes/ambient/butterfly.tscn" id="75_butterfly"]
-[ext_resource type="PackedScene" path="res://scenes/ambient/bird.tscn" id="76_bird"]
-[ext_resource type="PackedScene" path="res://scenes/ambient/frog.tscn" id="77_frog"]
+[ext_resource type="PackedScene" uid="uid://bk7j8w4n7pclu" path="res://scenes/ambient/butterfly.tscn" id="75_butterfly"]
+[ext_resource type="PackedScene" uid="uid://bve5xvla5o3w6" path="res://scenes/ambient/bird.tscn" id="76_bird"]
+[ext_resource type="PackedScene" uid="uid://cda8fg7ja0ddu" path="res://scenes/ambient/frog.tscn" id="77_frog"]
 [ext_resource type="Script" uid="uid://tpa6ldsce4ls" path="res://scripts/cutscene/steps/camera_dolly_step.gd" id="77_wpanw"]
-[ext_resource type="PackedScene" path="res://scenes/ambient/fish_shadow.tscn" id="78_fish_shadow"]
-[ext_resource type="PackedScene" path="res://scenes/ambient/fireflies.tscn" id="79_fireflies"]
-[ext_resource type="PackedScene" path="res://scenes/objects/fishing/fishing_spot.tscn" id="80_fishing_spot"]
+[ext_resource type="PackedScene" uid="uid://corcwgqhn7aj1" path="res://scenes/ambient/fish_shadow.tscn" id="78_fish_shadow"]
+[ext_resource type="PackedScene" uid="uid://cf0rllcd30sin" path="res://scenes/ambient/fireflies.tscn" id="79_fireflies"]
+[ext_resource type="PackedScene" uid="uid://d1g8nci5mf02i" path="res://scenes/objects/fishing/fishing_spot.tscn" id="80_fishing_spot"]
 [ext_resource type="PackedScene" uid="uid://cncw3uqjyhpo6" path="res://scenes/npc/moc/fisherman.tscn" id="81_fisherman"]
-[ext_resource type="PackedScene" path="res://scenes/npc/moc/craftsman.tscn" id="82_craftsman"]
-[ext_resource type="PackedScene" path="res://scenes/npc/moc/village_scout.tscn" id="83_village_scout"]
-[ext_resource type="PackedScene" path="res://scenes/npc/moc/carpenter.tscn" id="84_carpenter"]
-[ext_resource type="PackedScene" path="res://scenes/objects/interactables/herb_bush.tscn" id="85_herb_pickup"]
-[ext_resource type="PackedScene" path="res://scenes/npc/moc/merchant.tscn" id="86_merchant"]
-[ext_resource type="PackedScene" path="res://scenes/objects/interactables/disturbed_hive_khu1.tscn" id="87_disturbed_hive"]
-[ext_resource type="PackedScene" path="res://scenes/objects/village_fountain/village_fountain.tscn" id="88_4utn3"]
-[ext_resource type="PackedScene" path="res://scenes/objects/interactables/aromatic_herb_bush.tscn" id="88_aromatic_herb"]
-[ext_resource type="PackedScene" path="res://scenes/village/village_notice_board.tscn" id="89_52xty"]
-[ext_resource type="PackedScene" path="res://scenes/objects/drawbridge/castle_drawbridge.tscn" id="89_drawbridge"]
-[ext_resource type="PackedScene" path="res://scenes/enemy/moc/elite_bee.tscn" id="90_elite_bee"]
+[ext_resource type="PackedScene" uid="uid://brgytsctgiolc" path="res://scenes/npc/moc/craftsman.tscn" id="82_craftsman"]
+[ext_resource type="PackedScene" uid="uid://hysyd4lfau6s" path="res://scenes/npc/moc/village_scout.tscn" id="83_village_scout"]
+[ext_resource type="PackedScene" uid="uid://ca3534vabqnl8" path="res://scenes/npc/moc/carpenter.tscn" id="84_carpenter"]
+[ext_resource type="PackedScene" uid="uid://dr507oi47govi" path="res://scenes/objects/interactables/herb_bush.tscn" id="85_herb_pickup"]
+[ext_resource type="PackedScene" uid="uid://n71nwti1cbyj" path="res://scenes/npc/moc/merchant.tscn" id="86_merchant"]
+[ext_resource type="PackedScene" uid="uid://cgevamefi18qj" path="res://scenes/objects/interactables/disturbed_hive_khu1.tscn" id="87_disturbed_hive"]
+[ext_resource type="PackedScene" uid="uid://1slqg3o423pa" path="res://scenes/objects/village_fountain/village_fountain.tscn" id="88_4utn3"]
+[ext_resource type="PackedScene" uid="uid://fn7igrobf4ld" path="res://scenes/objects/interactables/aromatic_herb_bush.tscn" id="88_aromatic_herb"]
+[ext_resource type="PackedScene" uid="uid://cau6dlvgtihho" path="res://scenes/village/village_notice_board.tscn" id="89_52xty"]
+[ext_resource type="PackedScene" uid="uid://cwyp2xfttfxw5" path="res://scenes/objects/drawbridge/castle_drawbridge.tscn" id="89_drawbridge"]
+[ext_resource type="PackedScene" uid="uid://dxlm2s3vaf0h5" path="res://scenes/enemy/moc/elite_bee.tscn" id="90_elite_bee"]
 [ext_resource type="PackedScene" uid="uid://dge14eyrpj0xs" path="res://scenes/npc/moc/old_hag.tscn" id="90_old_hag"]
-[ext_resource type="PackedScene" path="res://scenes/objects/interactables/decoy_hive_t2.tscn" id="91_decoy_hive"]
+[ext_resource type="PackedScene" uid="uid://dtgfaorknd8y4" path="res://scenes/objects/interactables/decoy_hive_t2.tscn" id="91_decoy_hive"]
 [ext_resource type="Resource" uid="uid://qcpxn8hxhms6" path="res://resources/npc/moc/old_hag.tres" id="91_old_hag_data"]
+[ext_resource type="Script" uid="uid://bkmmm0jysaqx7" path="res://scripts/quests/quest_target.gd" id="92_quest_target"]
 [ext_resource type="Resource" uid="uid://daq44c4rs4fcu" path="res://resources/npc/moc/forest_woodcutter.tres" id="92_woodcutter_data"]
 [ext_resource type="Script" uid="uid://bcvnnqeh1nq30" path="res://scripts/quests/moc/khu1_ambush_controller.gd" id="93_ambush_ctrl"]
 [ext_resource type="Script" uid="uid://ce50h2t7h2iwe" path="res://scripts/cutscene/steps/ambush_swoop_step.gd" id="94_ambush_step"]
@@ -369,6 +370,9 @@ far = 300.0
 [node name="Camera3D" parent="GameCamera" index="0" unique_id=1903249163]
 physics_interpolation_mode = 1
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 373.65295, 28.541077, 69.79651)
+fov = 25.0
+near = 1.0
+far = 300.0
 
 [node name="PlayerPCamera" parent="GameCamera" index="1" unique_id=2041947689 node_paths=PackedStringArray("follow_target")]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 373.65295, 28.541077, 69.79651)
@@ -419,7 +423,7 @@ light_color = Color(1, 0.77, 0.54, 1)
 light_energy = 0.58
 shadow_enabled = true
 shadow_blur = 2.2
-directional_shadow_mode = 1
+directional_shadow_mode = 0
 directional_shadow_blend_splits = true
 directional_shadow_max_distance = 75.0
 
@@ -730,23 +734,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 348.806, 4.2954345, 182.51306
 
 [node name="Craftsman" parent="NPCs" unique_id=1508456955 instance=ExtResource("82_craftsman")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 179.86685, 1.25, 167.1059)
-avoid_obstacles = true
-probe_length = 1.2
-probe_height = 0.6
-probe_angles = [30.0, 60.0, 90.0, 120.0]
-probe_mask = 1
-check_ledge = false
-detour_hold = 0.4
 
 [node name="VillageScout" parent="NPCs" unique_id=62636492 instance=ExtResource("83_village_scout")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 191.18135, 1.25, 166.70203)
-avoid_obstacles = true
-probe_length = 1.2
-probe_height = 0.6
-probe_angles = [30.0, 60.0, 90.0, 120.0]
-probe_mask = 1
-check_ledge = false
-detour_hold = 0.4
 
 [node name="Carpenter" parent="NPCs" unique_id=1883965304 instance=ExtResource("84_carpenter")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 174.63084, 1.25, 163.29382)
@@ -760,13 +750,6 @@ detour_hold = 0.4
 
 [node name="Merchant" parent="NPCs" unique_id=1122702699 instance=ExtResource("86_merchant")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199.05591, 1.25, 167.75546)
-avoid_obstacles = true
-probe_length = 1.2
-probe_height = 0.6
-probe_angles = [30.0, 60.0, 90.0, 120.0]
-probe_mask = 1
-check_ledge = false
-detour_hold = 0.4
 
 [node name="OldHag" parent="NPCs" unique_id=246268884 instance=ExtResource("90_old_hag")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 365.38956, 1.3433547, 110.5)
@@ -898,6 +881,18 @@ metadata/_custom_type_script = "uid://bo2po3pv1nn58"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MQ_MOC_01/VillageReturn/ReturnZone" unique_id=1309189997]
 shape = SubResource("SphereShape3D_oeq8l")
 
+[node name="Target_Gate" type="Marker3D" parent="MQ_MOC_01" unique_id=1922429197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 347.93515, 1.488, 143.31468)
+script = ExtResource("92_quest_target")
+quest_id = &"mq_moc_01"
+objective_index = 0
+
+[node name="Target_Village" type="Marker3D" parent="MQ_MOC_01" unique_id=1520960883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 363.60028, 1.4881215, 114.04704)
+script = ExtResource("92_quest_target")
+quest_id = &"mq_moc_01"
+objective_index = 1
+
 [node name="SQ_MOC_01" type="Node3D" parent="." unique_id=1867937426]
 
 [node name="AmbushSwarm" type="Node3D" parent="SQ_MOC_01" unique_id=133081337 node_paths=PackedStringArray("harass_targets")]
@@ -959,6 +954,7 @@ duration = 0.6
 [node name="LeaveCutScene" type="Node3D" parent="SQ_MOC_01" unique_id=1693286176]
 script = ExtResource("22_disul")
 trigger_flag = "quest.sq_moc_01.done"
+hides_hud = false
 
 [node name="WaitDialog" type="Node3D" parent="SQ_MOC_01/LeaveCutScene" unique_id=233765621]
 script = ExtResource("41_fv1l6")

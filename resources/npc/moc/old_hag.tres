@@ -8,6 +8,35 @@ script = ExtResource("2_dlg")
 timeline = "village_rep_report"
 require_flags = Array[String](["quest.mq_moc_01.active", "moc.gate.cleared", "moc.village.cleared"])
 priority = 30
+marker = 2
+quest_id = &"mq_moc_01"
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Resource_parcel_offer"]
+script = ExtResource("2_dlg")
+timeline = "old_hag_parcel_offer"
+require_flags = Array[String](["quest.mq_moc_01.done"])
+forbid_flags = Array[String](["quest.sq_moc_06.active", "quest.sq_moc_06.done", "moc.parcel.declined", "moc.chief.met"])
+priority = 25
+marker = 1
+quest_id = &"sq_moc_06"
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Resource_parcel_reoffer"]
+script = ExtResource("2_dlg")
+timeline = "old_hag_parcel_reoffer"
+require_flags = Array[String](["quest.mq_moc_01.done", "moc.parcel.declined"])
+forbid_flags = Array[String](["quest.sq_moc_06.active", "quest.sq_moc_06.done", "moc.chief.met"])
+priority = 25
+marker = 1
+quest_id = &"sq_moc_06"
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Resource_parcel_progress"]
+script = ExtResource("2_dlg")
+timeline = "old_hag_parcel_progress"
+require_flags = Array[String](["quest.sq_moc_06.active"])
+priority = 25
 metadata/_custom_type_script = "uid://cjapja56xd75c"
 
 [sub_resource type="Resource" id="Resource_idle"]
@@ -26,5 +55,5 @@ run_speed = 2.5
 can_flee = true
 flee_safe_distance = 8.0
 calm_time = 2.5
-dialogs = Array[ExtResource("2_dlg")]([SubResource("Resource_report"), SubResource("Resource_idle")])
+dialogs = Array[ExtResource("2_dlg")]([SubResource("Resource_report"), SubResource("Resource_parcel_offer"), SubResource("Resource_parcel_reoffer"), SubResource("Resource_parcel_progress"), SubResource("Resource_idle")])
 metadata/_custom_type_script = "uid://cxvugdvgnuagx"

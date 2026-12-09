@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c0cdoe3p4bamk"]
 
 [ext_resource type="Script" uid="uid://4vr7xo0md7wu" path="res://scenes/skills/player/moc/skills/spore_sleep_skill.gd" id="1_skill"]
-[ext_resource type="PackedScene" path="res://scenes/skills/player/moc/instances/spore_field.tscn" id="2_field"]
+[ext_resource type="PackedScene" uid="uid://bo5euaeppnry6" path="res://scenes/skills/player/moc/instances/spore_field.tscn" id="2_field"]
 
 [node name="SporeSleepSkill" type="Node" unique_id=635183955]
 script = ExtResource("1_skill")

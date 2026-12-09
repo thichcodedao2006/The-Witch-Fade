@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://qlevgggalt8v"]
 
-[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-04/MOC-04_frames.tres" id="1_fvwxb"]
-[ext_resource type="Texture2D" path="res://assets/vfx/moc/MOC-04/particle_3.png" id="2_ubwqn"]
+[ext_resource type="SpriteFrames" uid="uid://bnxjnwn0hps4v" path="res://assets/vfx/moc/MOC-04/MOC-04_frames.tres" id="1_fvwxb"]
+[ext_resource type="Texture2D" uid="uid://dmlcs36vqbu1p" path="res://assets/vfx/moc/MOC-04/particle_3.png" id="2_ubwqn"]
 
 [sub_resource type="Gradient" id="Gradient_vbny1"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)

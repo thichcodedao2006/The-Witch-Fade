@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="QuestData" format=3]
+[gd_resource type="Resource" script_class="QuestData" format=3 uid="uid://c4f8myj5xt38f"]
 
 [ext_resource type="Script" uid="uid://bsx6h2wfc6eur" path="res://scripts/quests/data/quest_objective.gd" id="1_obj"]
 [ext_resource type="Script" uid="uid://bjjm27e3cg61e" path="res://scripts/quests/data/flag_objective.gd" id="2_flag"]
@@ -47,12 +47,8 @@ script = ExtResource("3_quest")
 id = &"mq_moc_03a"
 title = "Điều tra nguyên nhân bầy ong nổi loạn"
 summary = "Trưởng làng Giao Thương nghi ngờ có nguyên nhân khiến bầy ong trong Rừng Mật Tây bỗng dưng trở nên hung hãn bất thường. Hãy hỏi chuyện Thương nhân và Tráng Đinh Làng, sau đó lần dấu leo qua 3 tầng rừng để truy tìm cửa tổ ong đang bị che giấu trước khi quay về báo cáo."
-type = 0
 objectives = Array[ExtResource("1_obj")]([SubResource("Obj_village_info"), SubResource("Obj_t1_ambush"), SubResource("Obj_t2_decoy"), SubResource("Obj_t2_rescue"), SubResource("Obj_t3_clues"), SubResource("Obj_t3_elite_hive")])
-sequential = true
 require_flags = Array[String](["quest.mq_moc_02.done"])
-auto_start = false
-auto_complete = false
 reward_gold = 60
 reward_xp = 120
 reward_flags = Array[String](["bee_clues_complete"])

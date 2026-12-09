@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b7ymm6v3cluxo"
-path="res://.godot/imported/garden_garden_color.png-57ea88c06ac08cd4b0b0e27120be6f97.ctex"
+path.bptc="res://.godot/imported/garden_garden_color.png-57ea88c06ac08cd4b0b0e27120be6f97.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f29c83a26fcf19852398d05f02dc0116"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/village/garden_garden_color.png"
-dest_files=["res://.godot/imported/garden_garden_color.png-57ea88c06ac08cd4b0b0e27120be6f97.ctex"]
+dest_files=["res://.godot/imported/garden_garden_color.png-57ea88c06ac08cd4b0b0e27120be6f97.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
