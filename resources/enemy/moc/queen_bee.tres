@@ -3,39 +3,143 @@
 [ext_resource type="Script" uid="uid://dbdhpf6wia4xe" path="res://scripts/enemy/data/enemy_attack.gd" id="1_gbksy"]
 [ext_resource type="Script" uid="uid://chvgrbydp4o5k" path="res://scripts/enemy/data/enemy_phase.gd" id="2_cwll4"]
 [ext_resource type="Script" uid="uid://bf8c01vytth2w" path="res://scripts/enemy/data/enemy_data.gd" id="3_jbb5h"]
-[ext_resource type="Resource" path="res://resources/enemy/attack/queen_dash.tres" id="4_dash"]
-[ext_resource type="Resource" path="res://resources/enemy/attack/queen_spit.tres" id="5_spit"]
-[ext_resource type="Resource" path="res://resources/enemy/attack/queen_summon.tres" id="6_summon"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/queen_honey_bomb.tres" id="a_bomb"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/queen_bee_charge.tres" id="a_charge"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/queen_dash_combo.tres" id="a_dash"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/queen_evade.tres" id="a_evade"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/queen_poison_fan.tres" id="a_fan"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/queen_gale.tres" id="a_gale"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/queen_meteor.tres" id="a_meteor"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/queen_spike_rain.tres" id="a_rain"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/queen_shot.tres" id="a_shot"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/queen_shot2.tres" id="a_shot2"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/queen_spike_storm.tres" id="a_storm"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/queen_swarm.tres" id="a_swarm"]
+
+[sub_resource type="Resource" id="Resource_atk_evade"]
+script = ExtResource("1_gbksy")
+skill = ExtResource("a_evade")
+anim = "move"
+max_range = 3.0
+weight = 5.0
+windup = 0.0
+recover = 0.2
+metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
+
+[sub_resource type="Resource" id="Resource_atk_shot"]
+script = ExtResource("1_gbksy")
+skill = ExtResource("a_shot")
+anim = "spit"
+min_range = 3.0
+max_range = 22.0
+weight = 1.5
+windup = 0.0
+recover = 0.4
+max_phase = 0
+metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
+
+[sub_resource type="Resource" id="Resource_atk_fan"]
+script = ExtResource("1_gbksy")
+skill = ExtResource("a_fan")
+anim = "spit"
+max_range = 22.0
+weight = 1.2
+windup = 0.0
+max_phase = 0
+metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
+
+[sub_resource type="Resource" id="Resource_atk_swarm"]
+script = ExtResource("1_gbksy")
+skill = ExtResource("a_swarm")
+anim = "summon"
+max_range = 30.0
+weight = 0.8
+windup = 0.0
+max_phase = 0
+metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
+
+[sub_resource type="Resource" id="Resource_atk_gale"]
+script = ExtResource("1_gbksy")
+skill = ExtResource("a_gale")
+anim = "move"
+max_range = 30.0
+weight = 0.8
+windup = 0.0
+recover = 0.3
+max_phase = 0
+metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
+
+[sub_resource type="Resource" id="Resource_atk_bomb"]
+script = ExtResource("1_gbksy")
+skill = ExtResource("a_bomb")
+anim = "spit"
+max_range = 22.0
+windup = 0.0
+max_phase = 0
+metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
+
+[sub_resource type="Resource" id="Resource_atk_shot2"]
+script = ExtResource("1_gbksy")
+skill = ExtResource("a_shot2")
+anim = "spit"
+min_range = 3.0
+max_range = 22.0
+weight = 1.5
+windup = 0.0
+recover = 0.4
+min_phase = 1
+metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
 
 [sub_resource type="Resource" id="Resource_atk_dash"]
 script = ExtResource("1_gbksy")
-skill = ExtResource("4_dash")
+skill = ExtResource("a_dash")
 anim = "dash"
-max_range = 13.0
-weight = 1.4
-windup = 0.0
-recover = 0.8
-metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
-
-[sub_resource type="Resource" id="Resource_atk_spit"]
-script = ExtResource("1_gbksy")
-skill = ExtResource("5_spit")
-anim = "spit"
-min_range = 2.5
-max_range = 16.0
-weight = 1.5
-windup = 0.0
-recover = 0.7
-metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
-
-[sub_resource type="Resource" id="Resource_atk_summon"]
-script = ExtResource("1_gbksy")
-skill = ExtResource("6_summon")
-anim = "summon"
 max_range = 22.0
-weight = 1.1
 windup = 0.0
-recover = 0.9
+recover = 0.3
+min_phase = 1
+metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
+
+[sub_resource type="Resource" id="Resource_atk_rain"]
+script = ExtResource("1_gbksy")
+skill = ExtResource("a_rain")
+anim = "summon"
+max_range = 25.0
+windup = 0.0
+recover = 0.4
+min_phase = 1
+metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
+
+[sub_resource type="Resource" id="Resource_atk_meteor"]
+script = ExtResource("1_gbksy")
+skill = ExtResource("a_meteor")
+anim = "summon"
+max_range = 30.0
+weight = 0.7
+windup = 0.0
+recover = 0.5
+min_phase = 1
+metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
+
+[sub_resource type="Resource" id="Resource_atk_charge"]
+script = ExtResource("1_gbksy")
+skill = ExtResource("a_charge")
+anim = "summon"
+max_range = 30.0
+weight = 0.8
+windup = 0.0
+recover = 0.5
+min_phase = 1
+metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
+
+[sub_resource type="Resource" id="Resource_atk_storm"]
+script = ExtResource("1_gbksy")
+skill = ExtResource("a_storm")
+anim = "spit"
+max_range = 22.0
+windup = 0.0
+recover = 0.5
+min_phase = 1
 metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
 
 [sub_resource type="Resource" id="Resource_eyp4u"]
@@ -48,12 +152,12 @@ script = ExtResource("3_jbb5h")
 id = &"queen_bee"
 display_name = "Ong Chúa"
 element = 2
-max_health = 600.0
+max_health = 300.0
 defense = 5.0
 move_speed = 5.0
 lose_range = 35.0
 leash_range = 40.0
-attacks = Array[ExtResource("1_gbksy")]([SubResource("Resource_atk_dash"), SubResource("Resource_atk_spit"), SubResource("Resource_atk_summon")])
+attacks = Array[ExtResource("1_gbksy")]([SubResource("Resource_atk_evade"), SubResource("Resource_atk_shot"), SubResource("Resource_atk_fan"), SubResource("Resource_atk_swarm"), SubResource("Resource_atk_gale"), SubResource("Resource_atk_bomb"), SubResource("Resource_atk_shot2"), SubResource("Resource_atk_dash"), SubResource("Resource_atk_rain"), SubResource("Resource_atk_meteor"), SubResource("Resource_atk_charge"), SubResource("Resource_atk_storm")])
 phases = Array[ExtResource("2_cwll4")]([SubResource("Resource_eyp4u")])
 stagger_immune = true
 xp = 60

@@ -12,6 +12,16 @@ extends SkillEntity
 @export var puddle_duration := 2.5
 @export var poison_refresh_interval := 0.5
 @export var splash_pixel_size := 0.03125
+## Tên animation của sprite (QueenFx.use_pool_sprite đổi sang sprite artifact). Không có anim_end: mờ dần.
+@export var anim_start := &"puddle_start"
+@export var anim_loop := &"puddle_loop"
+@export var anim_end := &"puddle_end"
+## Giây cuối: nhấp nháy alpha 0,85 ↔ 0,35 mỗi 90 ms (vũng độc). 0 = tắt.
+@export var blink_last := 0.0
+## Không có anim_end: mờ dần trong bao lâu sau khi hết giờ.
+@export var end_fade := 0.4
+## Tốc độ phát anim_start (vũng mật loang nhanh 0,18 s).
+@export var start_speed_scale := 1.0
 
 @export_group("Node trong scene")
 @export var hit_area: HitArea3D
@@ -28,8 +38,8 @@ func _ready() -> void:
 	fit_hit_area(hit_area)
 
 	_spawn_splash()
-	if sprite.sprite_frames and sprite.sprite_frames.has_animation(&"puddle_start"):
-		sprite.play(&"puddle_start")
+	if sprite.sprite_frames and sprite.sprite_frames.has_animation(anim_start):
+		sprite.play(anim_start, start_speed_scale)
 
 	# Chờ 2 frame vật lý để Area3D cập nhật overlap rồi mới nổ sát thương va chạm 1 lần
 	await wait_physics(2)
@@ -37,13 +47,13 @@ func _ready() -> void:
 		return
 	hit_area.hit_once()
 
-	if sprite.animation == &"puddle_start" and sprite.is_playing():
+	if sprite.animation == anim_start and sprite.is_playing():
 		await sprite.animation_finished
 	if not is_inside_tree():
 		return
 
-	if sprite.sprite_frames and sprite.sprite_frames.has_animation(&"puddle_loop"):
-		sprite.play(&"puddle_loop")
+	if sprite.sprite_frames and sprite.sprite_frames.has_animation(anim_loop):
+		sprite.play(anim_loop, 1.0)
 
 	var elapsed := 0.0
 	var next_tick := 0.0
@@ -51,15 +61,21 @@ func _ready() -> void:
 		if elapsed >= next_tick:
 			_apply_puddle_poison()
 			next_tick += poison_refresh_interval
+		if blink_last > 0.0 and puddle_duration - elapsed <= blink_last:
+			sprite.modulate.a = 0.85 if int(elapsed / 0.09) % 2 == 0 else 0.35
 		await get_tree().physics_frame
 		if not is_inside_tree():
 			return
 		elapsed += get_physics_process_delta_time()
 
 	hit_area.set_deferred("monitoring", false)
-	if sprite.sprite_frames and sprite.sprite_frames.has_animation(&"puddle_end"):
-		sprite.play(&"puddle_end")
+	if sprite.sprite_frames and sprite.sprite_frames.has_animation(anim_end):
+		sprite.play(anim_end)
 		await sprite.animation_finished
+	else:
+		var tw := create_tween()
+		tw.tween_property(sprite, "modulate:a", 0.0, end_fade)
+		await tw.finished
 	queue_free()
 
 func _spawn_splash() -> void:

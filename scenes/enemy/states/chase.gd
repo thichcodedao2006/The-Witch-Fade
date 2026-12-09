@@ -73,7 +73,7 @@ func _hold_distance(e: EnemyCharacter) -> float:
 		return 0.0
 	var best := INF
 	for a in e.data.attacks:
-		if a == null or a.skill == null or a.min_phase > e.phase:
+		if a == null or a.skill == null or not a.allowed_in_phase(e.phase):
 			continue
 		best = minf(best, a.max_range)
 	return best * HOLD_RATIO if best < INF else 0.0

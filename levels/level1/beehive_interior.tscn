@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c5dpljs8k6ydc" path="res://scenes/camera/game_camera.tscn" id="1_iqyjr"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_5710e"]
 [ext_resource type="PackedScene" uid="uid://bdxjduova28d8" path="res://scenes/player/player.tscn" id="2_i5p55"]
-[ext_resource type="PackedScene" uid="uid://b2ypl1xulcnr0" path="res://ui/scenes/hud/hud.tscn" id="3_8yutu"]
+[ext_resource type="PackedScene" uid="uid://b0s74132jvx2x" path="res://ui/scenes/hud/hud.tscn" id="3_8yutu"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_sbnk6"]
 [ext_resource type="ArrayMesh" uid="uid://5bbtsv31wusw" path="res://assets/meshes/beehive/interior/hive_interior_floor.tres" id="4_t1f3b"]
 [ext_resource type="ArrayMesh" uid="uid://clnuv6cxnt55i" path="res://assets/meshes/beehive/interior/hive_interior_walls.tres" id="5_w8gr2"]
@@ -343,15 +343,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -3.5)
 
 [node name="QueenBee" parent="Enemies" unique_id=1494104679 instance=ExtResource("16_7w1u4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1, -67.5)
-summon_max_alive = 3
-summon_below_health_ratio = 0.85
-phase1_extra_cooldowns = {
-&"QBEE-01": 1.5,
-&"QBEE-02": 1.5,
-&"QBEE-03": 5.0
-}
+aura_back_anim = &"fx_phase2_aura_back"
+aura_front_anim = &"fx_phase2_aura_front"
+evade_skill_id = &"QBEE-1E"
 wait_for_intro = true
 intro_done_flag = "moc.hive.queen_intro"
+max_vertical_speed = 8.0
+level_height = 2.0
+max_climb_levels = 1
+climb_hold = 0.6
+climb_on_patrol = false
+match_target_height_range = 6.0
+stuck_time_limit = 0.8
 
 [node name="QuestIntroZone" parent="." unique_id=1052894860 instance=ExtResource("17_vses5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -28)

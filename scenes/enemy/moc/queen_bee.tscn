@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="8_kkvd7"]
 [ext_resource type="SpriteFrames" path="res://assets/monsters/moc/queen_bee/vfx/QBEE-04/QBEE-04_frames.tres" id="9_r1ak5"]
 [ext_resource type="Script" path="res://scenes/enemy/states/queen_attack.gd" id="10_qatk"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/queen_transition.tres" id="qb_transition"]
+[ext_resource type="SpriteFrames" path="res://assets/monsters/moc/queen_bee/vfx/v23/qbee_v23_frames.tres" id="qb_v23"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y17oe"]
 resource_local_to_scene = true
@@ -40,12 +42,11 @@ height = 3.2
 
 [node name="QueenBee" unique_id=614724691 node_paths=PackedStringArray("aura_back", "aura_front", "enrage_burst") instance=ExtResource("1_gldu3")]
 script = ExtResource("2_ecdpc")
+transition_skill = ExtResource("qb_transition")
 phase_libraries = Array[StringName]([&"phase1", &"phase2"])
 aura_back = NodePath("VfxBack/AuraBack")
 aura_front = NodePath("VfxFront/AuraFront")
 enrage_burst = NodePath("VfxFront/EnrageBurst")
-phase2_shake_strength = 0.3
-phase2_shake_duration = 0.35
 wait_for_intro = false
 intro_done_flag = ""
 intro_anim = "summon"
@@ -55,6 +56,7 @@ intro_max_fly_time = 6.0
 intro_shake_strength = 0.35
 intro_shake_duration = 0.45
 hover_height = 0.2
+max_climb_levels = 2
 height_follow = 6.0
 ground_probe = 8.0
 ground_mask = 1
@@ -93,6 +95,14 @@ shape = SubResource("SphereShape3D_dlaii")
 [node name="CollisionShape3D" parent="Direction/HurtArea3D" parent_id_path=PackedInt32Array(687628246) index="0" unique_id=1376170875]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
 shape = SubResource("CapsuleShape3D_qv7bn")
+
+[node name="FrontRayCast3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590) index="0" unique_id=981152585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.2)
+target_position = Vector3(0, 0, 2)
+
+[node name="DownRayCast3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590) index="1" unique_id=659594651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+target_position = Vector3(0, -6, 0)
 
 [node name="CastPoint" type="Marker3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590) index="4" unique_id=465740557]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.7)
@@ -142,13 +152,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28, -0.15)
 [node name="AuraBack" type="AnimatedSprite3D" parent="VfxBack" index="0" unique_id=246761839]
 visible = false
 sorting_offset = -1.0
-offset = Vector2(0, 12)
-pixel_size = 0.0422
+offset = Vector2(0, 40)
+pixel_size = 0.0417
 billboard = 1
 texture_filter = 0
 render_priority = -1
-sprite_frames = ExtResource("9_r1ak5")
-animation = &"aura_back"
+sprite_frames = ExtResource("qb_v23")
+animation = &"fx_phase2_aura_back"
 
 [node name="VfxFront" type="Node3D" parent="." index="13" unique_id=341578415]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28, 0.25)
@@ -156,13 +166,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28, 0.25)
 [node name="AuraFront" type="AnimatedSprite3D" parent="VfxFront" index="0" unique_id=1266733030]
 visible = false
 sorting_offset = 1.0
-offset = Vector2(0, 12)
-pixel_size = 0.0422
+offset = Vector2(0, 40)
+pixel_size = 0.0417
 billboard = 1
 texture_filter = 0
 render_priority = 1
-sprite_frames = ExtResource("9_r1ak5")
-animation = &"aura_front"
+sprite_frames = ExtResource("qb_v23")
+animation = &"fx_phase2_aura_front"
 frame_progress = 0.19796441
 
 [node name="EnrageBurst" type="AnimatedSprite3D" parent="VfxFront" index="1" unique_id=1352213244]

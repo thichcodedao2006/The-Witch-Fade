@@ -15,9 +15,78 @@ var _freezing := false
 var _flash_rect: ColorRect
 var _flash_tween: Tween
 
+# Rung màn hình kiểu "trauma" của bàn thử VFX Ong chúa (đơn vị px trên màn 800×450 của artifact).
+const SHAKE_REF_H := 450.0
+const SHAKE_MAX_PX := 24.0
+const SHAKE_MAX_ROLL := 0.045
+## shortcut: khoảng cách camera → mặt đất cố định (CameraRig và GameCamera đều ~42,4 m); đổi offset camera thì sửa.
+const SHAKE_CAM_DIST := 42.4
+var _trauma := 0.0
+var _rumble := 0.0
+var _rumble_until := 0.0
+var _kick := Vector2.ZERO               # px màn hình: x sang phải, y xuống dưới
+var _last_real := 0.0
+var _cam: Camera3D
+var _cam_written := Transform3D.IDENTITY
+var _cam_delta := Transform3D.IDENTITY
+
 func _ready() -> void:
+	process_priority = 1000             # chạy sau camera rig / PhantomCameraHost (300)
 	_set_dim(0.0)
 	_make_flash_layer()
+
+## Rung 1 phát (artifact shake(a)): 3 nhẹ · 6 vừa · 11 mạnh · 16 cực đại. Cộng dồn, tắt dần 1,25/s.
+func shake(amount: float) -> void:
+	_trauma = minf(1.0, maxf(_trauma, amount / 10.0) + amount / 60.0)
+
+## Rung đều tối thiểu amount trong seconds giây thật (gọi mỗi frame để rung liên tục).
+func rumble(amount: float, seconds := 0.09) -> void:
+	_rumble = maxf(_rumble, amount / 10.0)
+	_rumble_until = maxf(_rumble_until, _real() + seconds)
+
+## Giật màn theo hướng (px màn hình, Vector2.DOWN = giật xuống), hồi nhanh.
+func kick(dir: Vector2, px: float) -> void:
+	_kick += dir * px
+
+func _process(_delta: float) -> void:
+	var now := _real()
+	var dt := minf(now - _last_real, 0.05)
+	_last_real = now
+	_trauma = maxf(0.0, _trauma - dt * 1.25)
+	if now > _rumble_until:
+		_rumble = 0.0
+	_kick *= pow(0.0004, dt)
+	_apply_shake()
+
+## Gỡ độ lệch frame trước (nếu camera chưa bị ai ghi đè) rồi đặt độ lệch mới, theo trục của camera.
+func _apply_shake() -> void:
+	var cam := get_viewport().get_camera_3d()
+	if cam != _cam:
+		_cam = cam
+		_cam_delta = Transform3D.IDENTITY
+	if cam == null:
+		return
+	var tr := cam.transform
+	var basis := tr.basis
+	if tr.basis.is_equal_approx(_cam_written.basis):
+		basis = tr.basis * _cam_delta.basis.inverse()
+	var origin := tr.origin
+	if tr.origin.is_equal_approx(_cam_written.origin):
+		origin = tr.origin - basis * _cam_delta.origin
+	var t := maxf(_trauma, _rumble)
+	t *= t
+	if t < 0.0001 and _kick.length() < 0.05:
+		_cam_delta = Transform3D.IDENTITY
+	else:
+		var m_per_px := 2.0 * SHAKE_CAM_DIST * tan(deg_to_rad(cam.fov) * 0.5) / SHAKE_REF_H
+		var px := Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * SHAKE_MAX_PX * t + _kick
+		_cam_delta = Transform3D(Basis(Vector3.BACK, SHAKE_MAX_ROLL * t * randf_range(-1.0, 1.0)),
+			Vector3(px.x, -px.y, 0.0) * m_per_px)
+	cam.transform = Transform3D(basis, origin) * _cam_delta
+	_cam_written = cam.transform
+
+func _real() -> float:
+	return Time.get_ticks_usec() / 1000000.0
 
 ## Dừng hình trong seconds giây thật. Gọi chồng nhau thì gộp lại: dừng tới mốc muộn nhất,
 ## không bị lần gọi trước trả tốc độ về sớm.

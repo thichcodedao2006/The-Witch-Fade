@@ -352,7 +352,7 @@ func pick_attack() -> EnemyAttack:
 	for a in data.attacks:
 		if a == null or a.skill == null:
 			continue
-		if a.min_phase > phase or dist < a.min_range or dist > a.max_range:
+		if not a.allowed_in_phase(phase) or dist < a.min_range or dist > a.max_range:
 			continue
 		if skill_caster.get_cooldown_left(a.skill) > 0.0:
 			continue

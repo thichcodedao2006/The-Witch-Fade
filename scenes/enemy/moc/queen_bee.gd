@@ -3,9 +3,9 @@ extends FlyingEnemy
 
 ## Mini-boss Ong chúa (Mộc Thành):
 ## - Xử lý chuyển Phase 2 cục bộ (AnimationLibrary phase1/phase2 + đồng bộ hit_flash shader).
-## - Bật VFX Cuồng nộ (QBEE-04: burst + aura_back/aura_front) + nhịp gầm enrage khi sang Phase 2.
-## - Điều phối di chuyển lướt cho QBEE-01 (Lao chích), quản lý đàn ong triệu hồi QBEE-03
-##   (ngưỡng máu < 85%, tối đa 3 con trên sân, tự chết theo khi Ong chúa bị hạ).
+## - Sang Phase 2: chờ chiêu chuyển GĐ "Tổ Vỡ" (transition_skill) rồi mới đổi sprite + bật aura QBEE-04.
+## - Bộ chiêu v2.3 (QueenSkillBase): điều phối di chuyển lướt, ưu tiên Nội tại Lùi né khi
+##   người chơi áp sát, quản lý ong triệu hồi (tự chết theo khi Ong chúa bị hạ).
 ## - Hỗ trợ cutscene mở màn và phát EventBus.boss_fight_started / boss_fight_ended cho Boss_Bar.
 
 @export_group("Giai đoạn (Phase)")
@@ -15,22 +15,14 @@ extends FlyingEnemy
 @export var aura_back: AnimatedSprite3D
 @export var aura_front: AnimatedSprite3D
 @export var enrage_burst: AnimatedSprite3D
-@export var phase2_shake_strength := 0.35
-@export var phase2_shake_duration := 0.4
+@export var aura_back_anim := &"fx_phase2_aura_back"
+@export var aura_front_anim := &"fx_phase2_aura_front"
 
-@export_group("Triệu hồi (QBEE-03)")
-## Số ong rừng triệu hồi sống đồng thời tối đa trên sân.
-@export var summon_max_alive := 3
-## Chỉ mở khóa triệu hồi khi máu Ong chúa giảm xuống dưới tỉ lệ này (0.85 = 85%).
-@export_range(0.0, 1.0) var summon_below_health_ratio := 0.85
-
-@export_group("Nhịp hồi chiêu Phase 1")
-## Khoảng nghỉ thêm (giây) ở Phase 1 so với cooldown gốc trong SkillData (vốn đặt cho Phase 2).
-@export var phase1_extra_cooldowns: Dictionary = {
-	&"QBEE-01": 1.5,
-	&"QBEE-02": 1.5,
-	&"QBEE-03": 5.0,
-}
+@export_group("Chiêu thức")
+## Skill Nội tại Lùi né: có trong tầm thì luôn được chọn trước mọi chiêu khác.
+@export var evade_skill_id: StringName = &"QBEE-1E"
+## Chuyển GĐ "Tổ Vỡ": QueenAttack cast khi vừa sang Phase 2 (không nằm trong danh sách đòn).
+@export var transition_skill: SkillData
 
 @export_group("Mở màn (Boss Intro)")
 ## Bật trên instance đặt trong phòng boss có Cutscene. Tắt khi test độc lập ngoài map.
@@ -49,6 +41,8 @@ extends FlyingEnemy
 @export var intro_shake_strength := 0.35
 @export var intro_shake_duration := 0.45
 
+const AURA_SHADER := preload("res://assets/shaders/enemy/aura_ground_lift.gdshader")
+
 @onready var contact_hit_area: HitArea3D = get_node_or_null("Direction/HitArea3D") as HitArea3D
 @onready var dash_hit_area: HitArea3D = get_node_or_null("Direction/DashHitArea3D") as HitArea3D
 
@@ -64,8 +58,11 @@ var _engage_on_unprotect := false
 var _forced_move_active := false
 var _forced_velocity_xz := Vector2.ZERO
 var _enrage_pending := false
-var _summoned_bees: Array[EnemyCharacter] = []
-var _phase1_extra_cd: Dictionary = {}
+## Phase đang hiển thị (sprite + aura). Tụt sau phase thật tới khi chiêu Tổ Vỡ đổi hình.
+var _visual_phase := 0
+var _summoned_bees: Array[Node] = []
+## Lớp thêm của hào quang GĐ2 (tàn lửa bốc từ vòng + quầng cam quanh thân), tạo khi bật aura.
+var _aura_extras: Array[Node] = []
 
 func _ready() -> void:
 	if data and data.defeat_flag != "" and WorldState.is_set(data.defeat_flag):
@@ -77,6 +74,9 @@ func _ready() -> void:
 	phase_changed.connect(_on_phase_changed)
 	alerted.connect(_on_alerted)
 	_init_vfx()
+	# Bóng đổ 3D của sprite in cả hình cánh → tắt, thay bằng bóng blob co theo độ bay.
+	QueenFx.no_cast_shadow(sprite)
+	QueenFx.blob_shadow(self, 1.5, true)
 
 	if wait_for_intro and intro_done_flag != "" and WorldState.is_set(intro_done_flag):
 		wait_for_intro = false
@@ -87,10 +87,6 @@ func _ready() -> void:
 		set_contact_hit_enabled(false)
 
 	_sync_phase_visual()
-
-func _physics_process(delta: float) -> void:
-	_tick_phase1_extra_cooldowns(delta)
-	super._physics_process(delta)
 
 func _exit_tree() -> void:
 	cancel_active_skill()
@@ -126,19 +122,24 @@ func resolve_animation(base: String, dir: String = direction) -> String:
 func _current_phase_library() -> StringName:
 	if phase_libraries.is_empty():
 		return &""
-	return phase_libraries[clampi(phase, 0, phase_libraries.size() - 1)]
+	return phase_libraries[clampi(mini(phase, _visual_phase), 0, phase_libraries.size() - 1)]
 
 func _on_phase_changed(new_phase: int) -> void:
-	_sync_phase_visual()
 	if new_phase >= 1:
-		_phase1_extra_cd.clear()
-		_activate_enrage_vfx()
-		_shake_camera(phase2_shake_strength, phase2_shake_duration)
 		_enrage_pending = true
 		if active_boss_skill == null and fsm and fsm.states.has("attack") \
 				and fsm.current_state != fsm.states.get("dead") \
 				and fsm.current_state != fsm.states.get("attack"):
 			fsm.change_state(fsm.states.attack)
+
+## Đổi sprite + bật aura theo phase thật (chiêu Tổ Vỡ gọi sau cú nổ).
+func apply_phase_visual() -> void:
+	if _visual_phase == phase:
+		return
+	_visual_phase = phase
+	_sync_phase_visual()
+	if phase >= 1:
+		_activate_enrage_vfx()
 
 ## Lấy và xóa cờ chờ nhịp gầm chuyển Phase 2 (QueenAttack gọi).
 func consume_enrage_pending() -> bool:
@@ -176,37 +177,14 @@ func _sync_hit_flash_texture() -> void:
 
 # =================== Điều phối Skill, Di chuyển lướt & Triệu hồi ===================
 
-## Lọc bỏ QBEE-03 khi chưa đủ ngưỡng máu (< 85%) hoặc đàn ong triệu hồi đã đủ tối đa,
-## và tôn trọng khoảng nghỉ thêm của Phase 1.
+## Chọn đòn theo trọng số như EnemyCharacter, nhưng Nội tại Lùi né (người chơi trong tầm) luôn thắng.
 func pick_attack() -> EnemyAttack:
-	if skill_caster == null or data == null or not has_valid_target():
-		return null
 	if _enrage_pending:
 		return null
-	var dist := distance_to_target()
-	var pool: Array[EnemyAttack] = []
-	var total := 0.0
-	for a in data.attacks:
-		if a == null or a.skill == null:
-			continue
-		if a.min_phase > phase or dist < a.min_range or dist > a.max_range:
-			continue
-		if a.skill.id == &"QBEE-03" and not can_summon_bees():
-			continue
-		if skill_caster.get_cooldown_left(a.skill) > 0.0:
-			continue
-		if phase == 0 and _phase1_extra_cd.get(a.skill.id, 0.0) > 0.0:
-			continue
-		pool.append(a)
-		total += a.weight
-	if pool.is_empty():
-		return null
-	var roll := randf() * total
-	for a in pool:
-		roll -= a.weight
-		if roll <= 0.0:
-			return a
-	return pool.back()
+	var evade := get_attack_by_skill_id(evade_skill_id)
+	if evade and has_valid_target() and skill_caster and not is_stunned() 			and evade.allowed_in_phase(phase) and distance_to_target() <= evade.max_range 			and skill_caster.get_cooldown_left(evade.skill) <= 0.0:
+		return evade
+	return super.pick_attack()
 
 func get_attack_by_skill_id(skill_id: StringName) -> EnemyAttack:
 	if data == null:
@@ -215,24 +193,6 @@ func get_attack_by_skill_id(skill_id: StringName) -> EnemyAttack:
 		if a and a.skill and a.skill.id == skill_id:
 			return a
 	return null
-
-## Ghi nhận thêm thời gian nghỉ của Phase 1 ngay sau khi tung chiêu.
-func record_skill_used(skill_id: StringName) -> void:
-	if phase > 0:
-		return
-	var extra: float = float(phase1_extra_cooldowns.get(skill_id, 0.0))
-	if extra > 0.0 and skill_caster:
-		var a := get_attack_by_skill_id(skill_id)
-		var base_cd := a.skill.get_cooldown(a.skill.min_level) if (a and a.skill) else 0.0
-		_phase1_extra_cd[skill_id] = base_cd + extra
-
-func _tick_phase1_extra_cooldowns(delta: float) -> void:
-	if _phase1_extra_cd.is_empty():
-		return
-	for id in _phase1_extra_cd.keys():
-		_phase1_extra_cd[id] -= delta
-		if _phase1_extra_cd[id] <= 0.0:
-			_phase1_extra_cd.erase(id)
 
 func set_forced_move(vel_xz: Vector2) -> void:
 	_forced_move_active = true
@@ -262,35 +222,39 @@ func get_alive_summon_count() -> int:
 	_prune_summons()
 	return _summoned_bees.size()
 
-func get_remaining_summon_slots() -> int:
-	return maxi(summon_max_alive - get_alive_summon_count(), 0)
-
-func can_summon_bees() -> bool:
-	if health == null or health.max_health <= 0.0:
-		return false
-	if health.current / health.max_health > summon_below_health_ratio:
-		return false
-	return get_alive_summon_count() < summon_max_alive
-
-func register_summon(bee: EnemyCharacter) -> void:
+## Ong do chiêu sinh ra (QueenSwarmBee hoặc quái đầy đủ): chết theo khi Ong chúa bị hạ / reset.
+func register_summon(bee: Node) -> void:
 	if bee == null or not is_instance_valid(bee):
 		return
 	_prune_summons()
 	_summoned_bees.append(bee)
-	if has_valid_target():
-		bee.alert(target)
+	var e := bee as EnemyCharacter
+	if e and has_valid_target():
+		e.alert(target)
+	# Ong cũng dùng bóng blob thay bóng đổ 3D.
+	var bee_sprite: Node = (bee as BaseCharacter).sprite if bee is BaseCharacter else bee.get(&"sprite")
+	if bee_sprite:
+		QueenFx.no_cast_shadow(bee_sprite)
+		QueenFx.blob_shadow(bee, 0.45, true)
 
 func _prune_summons() -> void:
 	for i in range(_summoned_bees.size() - 1, -1, -1):
 		var b := _summoned_bees[i]
-		if not is_instance_valid(b) or (b.health and b.health.is_dead):
+		if not is_instance_valid(b) or b.is_queued_for_deletion():
+			_summoned_bees.remove_at(i)
+			continue
+		var e := b as EnemyCharacter
+		if e and e.health and e.health.is_dead:
 			_summoned_bees.remove_at(i)
 
 func _kill_all_summons() -> void:
 	_prune_summons()
 	for bee in _summoned_bees:
-		if is_instance_valid(bee) and bee.health and not bee.health.is_dead:
-			bee.health.take_damage(bee.health.max_health * 10.0, self)
+		var e := bee as EnemyCharacter
+		if e and e.health:
+			e.health.take_damage(e.health.max_health * 10.0, self)
+		else:
+			bee.queue_free()
 	_summoned_bees.clear()
 
 # =================== VFX Cuồng nộ (QBEE-04) ===================
@@ -306,13 +270,29 @@ func _init_vfx() -> void:
 	if aura_back:
 		aura_back.visible = false
 		aura_back.stop()
+		_use_aura_shader(aura_back)
 	else:
 		push_warning("%s: chưa gán aura_back (VfxBack/AuraBack)" % name)
 	if aura_front:
 		aura_front.visible = false
 		aura_front.stop()
+		_use_aura_shader(aura_front)
 	else:
 		push_warning("%s: chưa gán aura_front (VfxFront/AuraFront)" % name)
+
+## Vòng aura đứng dưới chân bị sàn che (nhất là trong hang): shader kéo độ sâu phần chân về phía camera.
+func _use_aura_shader(s: AnimatedSprite3D) -> void:
+	var mat := ShaderMaterial.new()
+	mat.shader = AURA_SHADER
+	mat.render_priority = s.render_priority
+	s.material_override = mat
+	# material_override không tự nhận texture của sprite: đồng bộ theo frame (AtlasTexture → atlas gốc, UV khớp).
+	var sync := func() -> void:
+		if s.sprite_frames and s.sprite_frames.has_animation(s.animation):
+			mat.set_shader_parameter(&"sprite_texture", s.sprite_frames.get_frame_texture(s.animation, s.frame))
+	s.frame_changed.connect(sync)
+	s.animation_changed.connect(sync)
+	sync.call()
 
 func _activate_enrage_vfx() -> void:
 	if enrage_burst:
@@ -320,10 +300,41 @@ func _activate_enrage_vfx() -> void:
 		enrage_burst.play(&"burst")
 	if aura_back:
 		aura_back.visible = true
-		aura_back.play(&"aura_back")
+		aura_back.play(aura_back_anim)
 	if aura_front:
 		aura_front.visible = true
-		aura_front.play(&"aura_front")
+		aura_front.play(aura_front_anim)
+	_start_aura_extras()
+
+## Tàn lửa p_ember bốc lên từ vòng (35 %/frame ≈ 21 hạt/s) + quầng cam p_glow_soft r 80 ± 6 px, a 0,2.
+func _start_aura_extras() -> void:
+	_stop_aura_extras()
+	var ring := aura_back.global_position if aura_back else global_position
+	var ember := QueenFx.burst(self, &"p_ember", ring, 21, 1.2, 1.0, 1.5, 1.5,
+		Color(1.0, 0.6, 0.2), 15.0, Vector3.UP, false, 1.0, -1.0)
+	if ember:
+		ember.emission_shape = CPUParticles3D.EMISSION_SHAPE_RING
+		ember.emission_ring_axis = Vector3.UP
+		ember.emission_ring_radius = 50.0 * QueenFx.PX
+		ember.emission_ring_inner_radius = 39.0 * QueenFx.PX
+		ember.emission_ring_height = 0.0
+		ember.position = aura_back.position + aura_back.get_parent().position if aura_back else Vector3.ZERO
+		_aura_extras.append(ember)
+	var c := get_node_or_null(^"CenterPoint") as Node3D
+	var glow := QueenFx.glow(self, &"p_glow_soft", c.global_position if c else global_position + Vector3.UP * 1.9,
+		0.0, 80.0 / 32.0, Color(1.0, 0.5, 0.15, 0.2))
+	if glow:
+		glow.position = c.position if c else Vector3.UP * 1.9
+		var tw := glow.create_tween().set_loops()
+		tw.tween_property(glow, "scale", Vector3.ONE * 86.0 / 32.0, 0.66).set_trans(Tween.TRANS_SINE)
+		tw.tween_property(glow, "scale", Vector3.ONE * 74.0 / 32.0, 0.66).set_trans(Tween.TRANS_SINE)
+		_aura_extras.append(glow)
+
+func _stop_aura_extras() -> void:
+	for n in _aura_extras:
+		if is_instance_valid(n):
+			n.queue_free()
+	_aura_extras.clear()
 
 func _stop_enrage_vfx() -> void:
 	if enrage_burst:
@@ -335,6 +346,7 @@ func _stop_enrage_vfx() -> void:
 	if aura_front:
 		aura_front.stop()
 		aura_front.visible = false
+	_stop_aura_extras()
 
 func _on_enrage_burst_finished() -> void:
 	if enrage_burst:
@@ -443,6 +455,7 @@ func _on_alerted(new_target: Node3D) -> void:
 
 func reset_at_home() -> void:
 	cancel_active_skill()
+	_kill_all_summons()
 	super.reset_at_home()
 	_end_boss_fight()
 
