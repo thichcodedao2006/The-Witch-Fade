@@ -8,7 +8,9 @@ extends Node3D
 
 enum Respawn {
 	NONE,      ## Chết là hết. Nạp lại khu vực thì có lại đủ (quái thường).
-	QUEST,     ## Không tự hồi. Chưa dọn xong mà người chơi chết / nạp lại khu → hiện đủ, đếm lại từ 0.
+			   ## Có progress_counter / cleared_flag: nhớ con đã chết như QUEST.
+	QUEST,     ## Không tự hồi. Con đã hạ được nhớ trong WorldState: chết / nạp lại khu chỉ hiện các con
+			   ## còn lại (đầy máu), tiến độ giữ nguyên. Thoát game → về đúng như lúc lưu ở checkpoint.
 	INTERVAL,  ## Chết sau respawn_interval giây thì sinh lại, chỉ khi chỗ sinh nằm ngoài màn hình.
 }
 
@@ -41,7 +43,12 @@ class Slot:
 ## QUEST: quest này đã trả (quest.<id>.done) thì bỏ nhóm. Trống: chỉ dựa vào cleared_flag.
 @export var quest_id: StringName = &""
 ## QUEST: người chơi chết khi nhóm chưa sạch → hiện lại đủ quái, progress_counter về 0.
-@export var reset_on_player_death := true
+## Mặc định TẮT: tiến độ giữ qua cái chết (xem persist_kills).
+@export var reset_on_player_death := false
+## Nhớ các con đã hạ (WorldState, lưu cùng save). Chỉ áp dụng khi nhóm có progress_counter
+## hoặc cleared_flag và không phải INTERVAL. Lưu ý: nhớ theo THỨ TỰ con trong scene →
+## thêm / xoá / đổi thứ tự quái của nhóm thì save cũ có thể ẩn nhầm con.
+@export var persist_kills := true
 ## INTERVAL: số giây từ lúc chết tới lúc được sinh lại (± jitter).
 @export var respawn_interval := 60.0
 @export var respawn_jitter := 10.0
@@ -70,6 +77,8 @@ func _ready() -> void:
 	if _is_finished():
 		queue_free()                     # đã dọn sạch / quest đã xong
 		return
+	var dead := _dead_slots()
+	var index := 0
 	for child in find_children("*", "EnemyCharacter", true, false):
 		var e := child as EnemyCharacter
 		var slot := Slot.new()
@@ -77,16 +86,25 @@ func _ready() -> void:
 		slot.patrol_points = e.patrol_points
 		if e.scene_file_path != "":
 			slot.scene = load(e.scene_file_path) as PackedScene
-			PoolManager.adopt(e, slot.scene, pool_tag)   # chết thì về kho, hồi thì lấy lại chính nó
 		else:
 			push_warning("%s: %s không phải instance của scene, không hồi được" % [name, e.name])
 		_slots.append(slot)
-		_bind(e, slot)
+		if dead.has(index):
+			e.queue_free()                   # đã hạ trước đó (trước khi chết / trước lần lưu)
+		else:
+			if slot.scene:
+				PoolManager.adopt(e, slot.scene, pool_tag)   # chết thì về kho, hồi thì lấy lại chính nó
+			_bind(e, slot)
+		index += 1
 	EventBus.entity_died.connect(_on_entity_died)
-	# Quest chưa xong: nạp khu là có đủ quái → đếm lại từ 0 cho khớp
-	if respawn_mode == Respawn.QUEST and progress_counter != "" \
-			and int(WorldState.get_flag(progress_counter, 0)) != 0:
-		WorldState.set_flag(progress_counter, 0)
+	if progress_counter != "":
+		var want := -1
+		if _persisting():
+			want = dead.size()               # khớp tiến độ với số con thật sự đã hạ (cả save cũ)
+		elif respawn_mode == Respawn.QUEST:
+			want = 0                         # không nhớ: nạp khu là đủ quái → đếm lại từ 0
+		if want >= 0 and int(WorldState.get_flag(progress_counter, 0)) != want:
+			WorldState.set_flag(progress_counter, want)
 	if _alive.is_empty():
 		_clear()
 
@@ -129,6 +147,7 @@ func _on_entity_died(entity: Node, _killer: Node) -> void:
 	var slot := _slot_of(entity)
 	if slot:
 		slot.enemy = null
+		_mark_dead(_slots.find(slot))
 		if respawn_mode == Respawn.INTERVAL and slot.scene:
 			slot.timer = maxf(respawn_interval + randf_range(-respawn_jitter, respawn_jitter), 1.0)
 	if progress_counter != "":
@@ -169,6 +188,40 @@ func reset_group() -> void:
 			_spawn(slot)
 	if progress_counter != "":
 		WorldState.set_flag(progress_counter, 0)
+	if _persisting():
+		WorldState.set_flag(_dead_key(), [])
+
+# =================== Nhớ con đã hạ ===================
+
+func _persisting() -> bool:
+	return persist_kills and respawn_mode != Respawn.INTERVAL and _dead_key() != ""
+
+## Khoá WorldState lưu danh sách chỗ (slot) đã bị hạ. Trống = nhóm không nhớ.
+func _dead_key() -> String:
+	if progress_counter != "":
+		return progress_counter + ".dead_slots"
+	if cleared_flag != "":
+		return cleared_flag + ".dead_slots"
+	return ""
+
+func _dead_slots() -> Array[int]:
+	var out: Array[int] = []
+	if not _persisting():
+		return out
+	var raw: Variant = WorldState.get_flag(_dead_key(), [])
+	if raw is Array:
+		for v in raw:
+			out.append(int(v))           # JSON đọc số nguyên thành số thực
+	return out
+
+func _mark_dead(index: int) -> void:
+	if index < 0 or not _persisting():
+		return
+	var dead := _dead_slots()
+	if dead.has(index):
+		return
+	dead.append(index)
+	WorldState.set_flag(_dead_key(), dead)
 
 # =================== INTERVAL: hồi theo giờ ===================
 

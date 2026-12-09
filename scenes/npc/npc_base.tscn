@@ -12,6 +12,9 @@
 [ext_resource type="Script" uid="uid://fntrvxnrw0cw" path="res://scenes/npc/states/scared.gd" id="10_pimgl"]
 [ext_resource type="Script" uid="uid://1iq3icryftpo" path="res://scripts/npc/quest_indicator.gd" id="11_qind"]
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_wva7c"]
+radius = 1.9978241
+
 [node name="NpcBase" type="CharacterBody3D" unique_id=667874076]
 collision_layer = 128
 script = ExtResource("1_k4ym8")
@@ -30,6 +33,7 @@ prompt_marker = NodePath("../../PromptPoint")
 metadata/_custom_type_script = "uid://xs2yagvwkapl"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/Interactable" unique_id=559674431]
+shape = SubResource("SphereShape3D_wva7c")
 
 [node name="FrontRayCast3D" type="RayCast3D" parent="Direction" unique_id=795154628]
 

@@ -8,9 +8,6 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4vnd1"]
 height = 2.0698242
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_ld8m6"]
-size = Vector3(0.6717224, 1.4454346, 0.73651123)
-
 [node name="TradeSideKick01" unique_id=667874076 instance=ExtResource("1_qmanj")]
 data = ExtResource("2_mw52w")
 
@@ -18,9 +15,8 @@ data = ExtResource("2_mw52w")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.969731, 0)
 shape = SubResource("CapsuleShape3D_4vnd1")
 
-[node name="CollisionShape3D" parent="Direction/Interactable" parent_id_path=PackedInt32Array(827355837) index="0" unique_id=559674431]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06703186, 0.8869113, 0.5754597)
-shape = SubResource("BoxShape3D_ld8m6")
+[node name="Interactable" parent="Direction" parent_id_path=PackedInt32Array(1502360629) index="0" unique_id=827355837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28612852, 0)
 
 [node name="AnimationPlayer" parent="." index="3" unique_id=1921030827]
 libraries/ = ExtResource("3_1xt14")

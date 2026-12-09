@@ -38,10 +38,10 @@ static func warm_area(area: Node3D, origin: Vector3) -> void:
 	area.add_child(cam)
 	cam.global_position = origin + Vector3.UP * 1.5
 
-	var holders: Array[Node3D] = []
+	var holders: Array[Node3D] = [_spawn_area_samples(area)]
 	if not _vfx_warmed:
 		_vfx_warmed = true
-		holders = _spawn_warm_scenes(area)
+		holders.append_array(_spawn_warm_scenes(area))
 
 	cam.make_current()
 	var dirs := [Vector3.FORWARD, Vector3.BACK, Vector3.LEFT, Vector3.RIGHT, Vector3.DOWN, Vector3.UP]
@@ -58,6 +58,67 @@ static func warm_area(area: Node3D, origin: Vector3) -> void:
 	if old_cam and is_instance_valid(old_cam):
 		old_cam.make_current()
 	cam.queue_free()
+
+## Thuộc tính quyết định shader của Sprite3D / AnimatedSprite3D (ảnh không ảnh hưởng).
+const SPRITE_PROPS := ["billboard", "transparent", "shaded", "double_sided", "no_depth_test",
+	"fixed_size", "alpha_cut", "alpha_antialiasing_mode", "texture_filter", "render_priority"]
+
+## Mỗi khu: 1 bản sao cho từng mesh trong GridMap / MeshInstance3D và từng kiểu Sprite3D,
+## đặt trước camera làm nóng → shader của cả chỗ ở xa (làng, lâu đài…) cũng được biên dịch.
+static func _spawn_area_samples(area: Node3D) -> Node3D:
+	var holder := Node3D.new()
+	holder.name = "_PrewarmArea"
+	holder.scale = Vector3.ONE * 0.1             # thu nhỏ cho lọt khung hình (không ảnh hưởng shader)
+	var seen := {}
+	for gm: GridMap in area.find_children("*", "GridMap", true, false):
+		if gm.mesh_library == null:
+			continue
+		for id in gm.mesh_library.get_item_list():
+			var mesh := gm.mesh_library.get_item_mesh(id)
+			if mesh == null or seen.has(mesh):
+				continue
+			seen[mesh] = true
+			var gmi := MeshInstance3D.new()
+			gmi.mesh = mesh
+			holder.add_child(gmi)
+	for src: MeshInstance3D in area.find_children("*", "MeshInstance3D", true, false):
+		if src.mesh == null:
+			continue
+		var key := [src.mesh, src.material_override, src.material_overlay]
+		if seen.has(key):
+			continue
+		seen[key] = true
+		var mi := MeshInstance3D.new()
+		mi.mesh = src.mesh
+		mi.material_override = src.material_override
+		mi.material_overlay = src.material_overlay
+		mi.cast_shadow = src.cast_shadow
+		for i in src.get_surface_override_material_count():
+			mi.set_surface_override_material(i, src.get_surface_override_material(i))
+		holder.add_child(mi)
+	for src: SpriteBase3D in area.find_children("*", "SpriteBase3D", true, false):
+		var skey := "sprite"
+		for p in SPRITE_PROPS:
+			skey += "|" + str(src.get(p))
+		if seen.has(skey):
+			continue
+		var tex: Texture2D = null
+		if src is Sprite3D:
+			tex = (src as Sprite3D).texture
+		elif src is AnimatedSprite3D and (src as AnimatedSprite3D).sprite_frames:
+			var a := src as AnimatedSprite3D
+			if a.sprite_frames.has_animation(a.animation) and a.sprite_frames.get_frame_count(a.animation) > 0:
+				tex = a.sprite_frames.get_frame_texture(a.animation, 0)
+		if tex == null:
+			continue
+		seen[skey] = true
+		var s := Sprite3D.new()
+		s.texture = tex
+		for p in SPRITE_PROPS:
+			s.set(p, src.get(p))
+		holder.add_child(s)
+	area.add_child(holder)
+	return holder
 
 static func _spawn_warm_scenes(parent: Node) -> Array[Node3D]:
 	var vfx := Node3D.new()

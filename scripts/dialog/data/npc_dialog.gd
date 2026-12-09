@@ -15,7 +15,8 @@ extends Resource
 ## Dấu hiện trên đầu NPC khi hội thoại này là hội thoại NPC sẽ nói tiếp theo.
 enum Marker { NONE, NEW_QUEST, TURN_IN }
 @export var marker: Marker = Marker.NONE
-## Nhiệm vụ mà dấu này nói tới — quyết định màu (chính: đỏ, phụ: xanh lá).
+## Nhiệm vụ mà dấu này nói tới — quyết định màu trên minimap (chính: xanh lá, phụ: vàng).
+## Dấu trên đầu NPC luôn dùng QuestIndicator.marker_color.
 @export var quest_id: StringName = &""
 
 func is_available() -> bool:

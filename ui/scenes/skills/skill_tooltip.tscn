@@ -7,11 +7,11 @@
 
 [node name="SkillTooltip" type="Control" unique_id=234179566]
 visible = false
+z_index = 10
 layout_mode = 3
 anchors_preset = 0
 offset_right = 460.0
 offset_bottom = 560.0
-mouse_filter = 2
 script = ExtResource("1_x")
 
 [node name="Panel" type="NinePatchRect" parent="." unique_id=675159815]
@@ -137,11 +137,14 @@ theme_type_variation = &"InkBodyBold"
 theme_override_colors/font_color = Color(0.1412, 0.2863, 0.1059, 1)
 autowrap_mode = 3
 
-[node name="Desc" type="Label" parent="Body" unique_id=689950007]
+[node name="Desc" type="RichTextLabel" parent="Body" unique_id=689950007]
 custom_minimum_size = Vector2(412, 0)
 layout_mode = 2
-theme_type_variation = &"InkItalic"
-theme_override_font_sizes/font_size = 18
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.2275, 0.1647, 0.1098, 1)
+theme_override_font_sizes/normal_font_size = 18
+theme_override_font_sizes/bold_font_size = 18
+bbcode_enabled = true
 autowrap_mode = 3
 
 [node name="Footer" type="Label" parent="." unique_id=1539661959]

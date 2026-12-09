@@ -29,6 +29,7 @@ id = &"mq_moc_01"
 title = "Giải cứu Làng Tân Thủ"
 summary = "Bầy Ong rừng đang tràn vào Làng Tân Thủ. Dọn sạch chúng ngoài cổng và trong làng, rồi báo cáo với Trưởng lão của làng."
 objectives = Array[ExtResource("1_duw2u")]([SubResource("Resource_duw2u"), SubResource("Resource_piymw"), SubResource("Resource_74hrj")])
+sequential = false
 auto_complete = true
 reward_gold = 50
 reward_xp = 150

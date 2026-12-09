@@ -192,6 +192,63 @@ func change_area(area_path: String, spawn_id: String = "Default", options: Dicti
 	EventBus.area_change_finished.emit(area_path)
 	_is_changing = false
 
+## Main Menu gọi trong _ready(): load khu đầu tiên ở luồng nền trong lúc người chơi còn ở menu.
+func preload_area(area_path: String) -> void:
+	if ResourceLoader.exists(area_path) \
+			and ResourceLoader.load_threaded_get_status(area_path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+		ResourceLoader.load_threaded_request(area_path)
+
+## Main Menu → khu đầu tiên. Màn đen của GameManager (layer 100) che suốt lúc đổi scene + làm nóng shader.
+func start_game(area_path: String) -> void:
+	if _is_changing or not ResourceLoader.exists(area_path):
+		return
+	_is_changing = true
+	set_state(Constants.GameState.LOADING)
+	set_fade_color(Color.BLACK)
+	_set_fade_alpha(1.0)
+	preload_area(area_path)
+
+	var packed := await _wait_threaded_scene(area_path)
+	var err: Error = get_tree().change_scene_to_packed(packed) if packed \
+		else get_tree().change_scene_to_file(area_path)
+	if err != OK:
+		push_error("GameManager.start_game: lỗi đổi scene '%s' (%d)" % [area_path, err])
+		set_state(Constants.GameState.PLAYING)
+		_is_changing = false
+		await fade_to(0.0, 0.3)
+		return
+
+	await get_tree().process_frame
+	while get_tree().current_scene == null:
+		await get_tree().process_frame
+
+	_current_area = get_tree().current_scene
+	current_area_path = area_path
+	current_spawn_id = "Default"
+	_player = get_tree().get_first_node_in_group(Constants.Groups.PLAYER) as Node3D
+	if _player != null:
+		if _player.has_method("set_controls_enabled"):
+			_player.set_controls_enabled(false)
+		CutsceneDirector.protect_player(self)
+		_record_arrival(_player.global_position)
+		_snap_camera_to_player(_current_area, _player)
+
+	await get_tree().physics_frame
+	await get_tree().process_frame
+	if _player != null:
+		await ShaderPrewarm.warm_area(_current_area as Node3D, _player.global_position)
+		if is_instance_valid(_player) and _player.has_method("set_controls_enabled"):
+			_player.set_controls_enabled(true)   # bật TRƯỚC khi cutscene chạy để cutscene khóa lại được
+		CutsceneDirector.unprotect_player(self)
+
+	set_state(Constants.GameState.PLAYING)
+	_is_changing = false
+	# Cutscene mở đầu đang chờ _is_changing = false rồi mới chiếu, nó tự fade bằng bước FadeIn.
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if not CutsceneDirector.is_playing():
+		await fade_to(0.0, 0.6)
+
 ## Chờ load_threaded_request() xong mà không chặn khung hình. Lỗi thì trả null.
 func _wait_threaded_scene(path: String) -> PackedScene:
 	while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
@@ -345,6 +402,9 @@ func _capture_player_state() -> Dictionary:
 	var skill_inv := p.get_node_or_null("SkillInventory") as SkillInventory
 	if skill_inv != null:
 		snap["skills"] = skill_inv.get_save_data()
+	var equipment := p.get_node_or_null("EquipmentComponent") as EquipmentComponent
+	if equipment != null:
+		snap["equipment"] = equipment.get_save_data()
 	var caster := p.get_node_or_null("SkillCaster") as SkillCaster
 	if caster != null:
 		var loadout: Array[StringName] = []
@@ -354,6 +414,8 @@ func _capture_player_state() -> Dictionary:
 			else:
 				loadout.append(&"")
 		snap["loadout"] = loadout
+		if caster.basic != null:
+			snap["basic"] = caster.basic.skill_id
 	return snap
 
 
@@ -371,7 +433,15 @@ func _restore_player_state(player: Node3D, snap: Dictionary) -> void:
 		var skills_data: Dictionary = snap["skills"]
 		skill_inv.load_save_data(skills_data)
 
+	# Sau túi đồ (equip cần món đồ có trong túi). Mặc lại trước khi đặt máu để max_hp đã gồm chỉ số đồ.
+	var equipment := player.get_node_or_null("EquipmentComponent") as EquipmentComponent
+	if equipment != null and snap.has("equipment"):
+		var eq_data: Dictionary = snap["equipment"]
+		equipment.load_save_data(eq_data)
+
 	var caster := player.get_node_or_null("SkillCaster") as SkillCaster
+	if caster != null and snap.has("basic"):
+		caster.set_basic(StringName(snap["basic"]))
 	if caster != null and snap.has("loadout"):
 		var loadout: Array = snap["loadout"]
 		for i in mini(loadout.size(), caster.equipped.size()):
@@ -418,10 +488,12 @@ func _init_boot_area() -> void:
 	var scene := get_tree().current_scene
 	if scene == null:
 		return
+	_player = get_tree().get_first_node_in_group(Constants.Groups.PLAYER) as Node3D
+	if _player == null:
+		return                                   # đang ở Main Menu, chưa phải khu chơi
 	current_area_path = scene.scene_file_path
 	current_spawn_id = "Default"
-	_player = get_tree().get_first_node_in_group(Constants.Groups.PLAYER) as Node3D
-	if _player != null and not WorldState.get_flag(F_ARRIVAL_AREA, "") == current_area_path:
+	if not WorldState.get_flag(F_ARRIVAL_AREA, "") == current_area_path:
 		_record_arrival(_player.global_position)
 
 func _record_arrival(pos: Vector3) -> void:
@@ -506,6 +578,8 @@ func get_player_save_data() -> Dictionary:
 		for inst in caster.equipped:
 			loadout.append(String(inst.data.id) if inst != null and inst.data != null else "")
 		out["loadout"] = loadout
+		if caster.basic != null:
+			out["basic"] = String(caster.basic.skill_id)
 	return out
 
 ## Gọi SAU khi các node saveable đã load (SkillInventory phải có skill thì mới equip được).
@@ -514,6 +588,8 @@ func apply_player_save_data(d: Dictionary) -> void:
 	if p == null:
 		return
 	var caster := p.get_node_or_null("SkillCaster") as SkillCaster
+	if caster and d.has("basic") and String(d["basic"]) != "":
+		caster.set_basic(StringName(d["basic"]))
 	if caster and d.has("loadout"):
 		var loadout: Array = d["loadout"]
 		for i in mini(loadout.size(), caster.equipped.size()):

@@ -1,5 +1,5 @@
 ## Màn hình chính (Main Menu): nền khu rừng Mộc làm mờ lay theo gió, nhân vật chính giữ quả cầu lửa ở góc phải,
-## tên game + 3 nút (Bắt đầu chơi / Cài đặt / Thoát) ở bên trái. Cài đặt mở trang sách TWFSettingsPage.
+## tên game + các nút (Chơi tiếp – chỉ khi có file save / Bắt đầu chơi / Cài đặt / Thoát) ở bên trái. Cài đặt mở trang sách TWFSettingsPage.
 ##
 ## Cấu trúc: MainMenu (Control phủ cửa sổ, không scale)
 ##   ├─ Screen   (khung thiết kế 1920×1080, được TWFUI.fit_control thu về viewport 480×270 – đường viền xanh trong editor)
@@ -32,6 +32,8 @@ class_name TWFMainMenu
 @onready var sfx: AudioStreamPlayer = $Sfx
 
 var _busy := false
+## Nút "Chơi tiếp": tạo lúc chạy bằng cách nhân bản nút Start (không cần sửa main_menu.tscn).
+var btn_continue: Button
 var _btn_tweens: Dictionary = {}
 var _t := 0.0
 
@@ -39,12 +41,14 @@ func _ready() -> void:
 	TWFUI.fit_control(screen, TWFUI.screen_size(self))
 	if Engine.is_editor_hint():
 		return
+	GameManager.preload_area(start_scene)        # load wood ở luồng nền trong lúc người chơi còn ở menu
 	get_viewport().size_changed.connect(func(): TWFUI.fit_control(screen, TWFUI.screen_size(self)))
 	TWFSettings.ensure_loaded(get_tree())
 	get_tree().paused = false
 	settings.visible = false
 	confirm.visible = false
 	settings.closed.connect(_on_settings_closed)
+	_make_continue_button()
 	for b in buttons.get_children():
 		var btn := b as Button
 		btn.mouse_entered.connect(func(): btn.grab_focus())
@@ -52,15 +56,15 @@ func _ready() -> void:
 		btn.focus_exited.connect(_on_btn_focus.bind(btn, false))
 		_on_btn_focus(btn, false, true)
 	btn_start.pressed.connect(_on_start)
+	if btn_continue:
+		btn_continue.pressed.connect(_on_continue)
 	btn_settings.pressed.connect(_on_settings)
 	btn_quit.pressed.connect(_on_quit)
 	($Screen/QuitConfirm/Panel/Box/Buttons/Yes as Button).pressed.connect(func(): _click(); get_tree().quit())
 	($Screen/QuitConfirm/Panel/Box/Buttons/No as Button).pressed.connect(_close_confirm)
 	music.bus = "Music"
 	sfx.bus = "SFX"
-	if menu_music:
-		music.stream = menu_music
-		music.play()
+	AudioManager.play_music(menu_music)       # vào game thì AreaAudio của map tự chuyển bài
 	_intro()
 
 func _process(dt: float) -> void:
@@ -87,7 +91,7 @@ func _intro() -> void:
 	tw.tween_property(fade, "modulate:a", 0.0, 1.2)
 	tw.parallel().tween_property(menu, "modulate:a", 1.0, 1.0).set_delay(0.5)
 	tw.parallel().tween_property(menu, "position:x", menu.position.x + 40.0, 1.0).set_delay(0.5)
-	tw.tween_callback(func(): fade.visible = false; btn_start.grab_focus())
+	tw.tween_callback(func(): fade.visible = false; (btn_continue if btn_continue else btn_start).grab_focus())
 
 # ---------------------------------------------------------------- nút
 func _on_btn_focus(btn: Button, on: bool, immediate := false) -> void:
@@ -119,9 +123,36 @@ func _on_start() -> void:
 	fade.visible = true
 	var tw := create_tween()
 	tw.tween_property(fade, "modulate:a", 1.0, 0.8)
-	if music.playing:
-		tw.parallel().tween_property(music, "volume_db", -40.0, 0.8)
-	tw.tween_callback(func(): get_tree().change_scene_to_file(start_scene))
+	tw.tween_callback(_begin_new_game)
+
+func _begin_new_game() -> void:
+	WorldState.reset()                      # game mới: bỏ tiến trình trong bộ nhớ (file save chưa bị đụng tới)
+	GameManager.start_game(start_scene)
+
+## Có file save: thêm nút "Chơi tiếp" lên đầu danh sách.
+func _make_continue_button() -> void:
+	if not SaveManager.has_save():
+		return
+	btn_continue = btn_start.duplicate() as Button
+	btn_continue.name = "Continue"
+	(btn_continue.get_node("Label") as Label).text = "Chơi tiếp"
+	buttons.add_child(btn_continue)
+	buttons.move_child(btn_continue, 0)
+
+## Nạp file save: về đúng trạng thái lúc nghỉ ở checkpoint gần nhất.
+func _on_continue() -> void:
+	if _busy: return
+	_busy = true
+	_click()
+	fade.visible = true
+	var tw := create_tween()
+	tw.tween_property(fade, "modulate:a", 1.0, 0.8)
+	tw.tween_callback(_load_save)
+
+## Không await: SaveManager đổi scene nên menu này bị gỡ giữa chừng.
+func _load_save() -> void:
+	GameManager.set_fade_alpha(1.0)           # màn đen GameManager che tiếp khi menu bị gỡ
+	SaveManager.load_game()
 
 func _on_settings() -> void:
 	if _busy: return
