@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bhdqcd61w4m2n"]
+[gd_scene format=3 uid="uid://dogmmtypi35su"]
 
 [ext_resource type="ArrayMesh" uid="uid://h3kj8pq4hcg5" path="res://assets/meshes/beehive/beehive_mound_body.tres" id="1_6r1am"]
 [ext_resource type="ArrayMesh" uid="uid://b71oe7yq0hv3o" path="res://assets/meshes/beehive/beehive_mound_arch_vents.tres" id="2_5ebyw"]
@@ -9,8 +9,8 @@
 [ext_resource type="Script" uid="uid://bctdrjwle7e6e" path="res://scripts/area/see_through_zone.gd" id="7_3fpqr"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="8_8xwj1"]
 [ext_resource type="Script" uid="uid://cjhc6v3eeqw77" path="res://scripts/area/area_transition_zone.gd" id="8_trzone"]
-[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="9_rtaqq"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="9_camres"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="9_rtaqq"]
 [ext_resource type="Script" uid="uid://bo2po3pv1nn58" path="res://scripts/area/quest_zone.gd" id="10_qzone"]
 [ext_resource type="Script" uid="uid://bx3yivks700l7" path="res://scripts/objects/beehive_mound.gd" id="11_mound"]
 
@@ -77,9 +77,9 @@ mesh = ExtResource("5_x81ay")
 mesh = ExtResource("6_yrjf4")
 
 [node name="CaveGlowLight" type="OmniLight3D" parent="Visuals" unique_id=1343785280]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 7.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 10.054151)
 light_color = Color(0.98, 0.64, 0.2, 1)
-light_energy = 1.6
+light_energy = 4.0
 omni_range = 5.5
 omni_attenuation = 1.65
 
@@ -127,28 +127,28 @@ shape = SubResource("BoxShape3D_tye04")
 [node name="WalkInTarget" type="Marker3D" parent="." unique_id=639099299]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 5.8)
 
-[node name="RepelPoint" type="Marker3D" parent="." unique_id=1110482338]
+[node name="RepelPoint" type="Marker3D" parent="." unique_id=894354985]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 12.8)
 
-[node name="EntranceCamStart" type="Marker3D" parent="." unique_id=1739594771]
+[node name="EntranceCamStart" type="Marker3D" parent="." unique_id=936575]
 transform = Transform3D(1, 0, 0, 0, 0.9877, 0.1564, 0, -0.1564, 0.9877, 0, 3.1, 15.8)
 
-[node name="EntranceCamEnd" type="Marker3D" parent="." unique_id=1740782622]
+[node name="EntranceCamEnd" type="Marker3D" parent="." unique_id=217684868]
 transform = Transform3D(1, 0, 0, 0, 0.9877, 0.1564, 0, -0.1564, 0.9877, 0, 2.55, 11.4)
 
-[node name="ExitArrivalCamPoint" type="Marker3D" parent="." unique_id=980950990]
+[node name="ExitArrivalCamPoint" type="Marker3D" parent="." unique_id=1846805032]
 transform = Transform3D(1, 0, 0, 0, 0.9877, 0.1564, 0, -0.1564, 0.9877, 0, 3.2, 18.2)
 
-[node name="EliteApproachPoint" type="Marker3D" parent="." unique_id=837210553]
+[node name="EliteApproachPoint" type="Marker3D" parent="." unique_id=1864508995]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 13.5)
 
-[node name="EliteInsidePoint" type="Marker3D" parent="."]
+[node name="EliteInsidePoint" type="Marker3D" parent="." unique_id=52733015]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 4)
 
-[node name="CaveMouthLookPoint" type="Marker3D" parent="."]
+[node name="CaveMouthLookPoint" type="Marker3D" parent="." unique_id=1426944068]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 7.6)
 
-[node name="EliteCamFinalPoint" type="Marker3D" parent="."]
+[node name="EliteCamFinalPoint" type="Marker3D" parent="." unique_id=365256180]
 transform = Transform3D(1, 0, 0, 0, 0.9877, 0.1564, 0, -0.1564, 0.9877, 0, 3.3, 19.2)
 
 [node name="EntranceCam" type="Node3D" parent="." unique_id=1028633279]
@@ -159,7 +159,7 @@ tween_resource = SubResource("Resource_e88eo")
 camera_3d_resource = SubResource("Resource_cave_cam_3d")
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
-[node name="ExitArrivalCam" type="Node3D" parent="." unique_id=258158558]
+[node name="ExitArrivalCam" type="Node3D" parent="." unique_id=883453293]
 transform = Transform3D(1, 0, 0, 0, 0.9877, 0.1564, 0, -0.1564, 0.9877, 0, 3.2, 18.2)
 top_level = true
 script = ExtResource("8_8xwj1")
