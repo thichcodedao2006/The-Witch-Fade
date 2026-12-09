@@ -1,14 +1,13 @@
-[gd_resource type="Resource" script_class="QuestData" format=3]
+[gd_resource type="Resource" script_class="QuestData" format=3 uid="uid://c7ndeqapj2hw7"]
 
 [ext_resource type="Script" uid="uid://bsx6h2wfc6eur" path="res://scripts/quests/data/quest_objective.gd" id="1_obj"]
-[ext_resource type="Script" path="res://scripts/quests/data/collect_objective.gd" id="2_collect"]
+[ext_resource type="Script" uid="uid://der8775eisejp" path="res://scripts/quests/data/collect_objective.gd" id="2_collect"]
 [ext_resource type="Script" uid="uid://boc5lo5v53qj5" path="res://scripts/quests/data/quest_data.gd" id="3_quest"]
 
 [sub_resource type="Resource" id="Obj_herbs"]
 script = ExtResource("2_collect")
 item_id = &"bo_thao_duoc"
 required_count = 4
-consume_on_turn_in = true
 description = "Thu thập 4 Bó Thảo Dược Rừng từ các bụi hoa tím trên triền đồi tây bắc làng"
 
 [resource]
@@ -18,10 +17,7 @@ title = "Thu thập thảo dược"
 summary = "Thợ Thủ Công ở Làng Giao Thương sắp cạn thuốc mỡ trị ong đốt. Hãy lên triền đồi cao phía tây bắc làng, đánh hoặc hái trực tiếp các bụi cây hoa tím để đem về 4 Bó Thảo Dược Rừng."
 type = 1
 objectives = Array[ExtResource("1_obj")]([SubResource("Obj_herbs")])
-sequential = true
 require_flags = Array[String](["moc.trial.unlocked"])
-auto_start = false
-auto_complete = false
 reward_gold = 40
 reward_xp = 60
 reward_flags = Array[String](["collect_quest_complete"])

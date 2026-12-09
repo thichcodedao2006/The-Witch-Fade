@@ -1,43 +1,40 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://brevjlwsb74wq"]
 
 [ext_resource type="Script" uid="uid://dx7sbvgx1smgu" path="res://scenes/items/item_pickup.gd" id="1_pickup"]
 [ext_resource type="Script" uid="uid://xs2yagvwkapl" path="res://scripts/area/interactable.gd" id="2_inter"]
-[ext_resource type="Texture2D" path="res://assets/sprites/items/icon_bo_thao_duoc.png" id="3_icon"]
+[ext_resource type="Texture2D" uid="uid://c4ibboksmuc0w" path="res://assets/sprites/items/icon_bo_thao_duoc.png" id="3_icon"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_herb"]
 radius = 3.0
 
-[node name="HerbPickup" type="Node3D" node_paths=PackedStringArray("interactable")]
+[node name="HerbPickup" type="Node3D" unique_id=1035509203 node_paths=PackedStringArray("interactable")]
 script = ExtResource("1_pickup")
 item_id = &"bo_thao_duoc"
-amount = 1
 interactable = NodePath("Interactable")
 
-[node name="Sprite3D" type="Sprite3D" parent="."]
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1093208046]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
 pixel_size = 0.032
 billboard = 1
-shaded = false
 texture_filter = 0
 texture = ExtResource("3_icon")
 
-[node name="HerbGlow" type="OmniLight3D" parent="."]
+[node name="HerbGlow" type="OmniLight3D" parent="." unique_id=1953994379]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
 light_color = Color(0.58, 0.96, 0.54, 1)
 light_energy = 0.65
 omni_range = 2.6
-shadow_enabled = false
 
-[node name="PromptPoint" type="Marker3D" parent="."]
+[node name="PromptPoint" type="Marker3D" parent="." unique_id=1056411100]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
 
-[node name="Interactable" type="Area3D" parent="." node_paths=PackedStringArray("prompt_marker")]
+[node name="Interactable" type="Area3D" parent="." unique_id=953758866 node_paths=PackedStringArray("prompt_marker")]
 collision_layer = 64
 collision_mask = 0
 script = ExtResource("2_inter")
 prompt_text = "Nhặt Thảo Dược"
 prompt_marker = NodePath("../PromptPoint")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable" unique_id=250580368]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("SphereShape3D_herb")

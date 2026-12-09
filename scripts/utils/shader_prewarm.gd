@@ -4,11 +4,17 @@ class_name ShaderPrewarm
 extends RefCounted
 
 ## Thư mục chứa VFX thuần hình ảnh (không có logic gây sát thương). Thêm thư mục khác nếu cần.
-const VFX_DIRS: PackedStringArray = ["res://scenes/effects"]
+const VFX_DIRS: PackedStringArray = [
+	"res://scenes/effects",
+	"res://scenes/skills/player/moc/effects",
+	"res://scenes/skills/player/hoa/effects",
+]
 ## Scene có script gameplay nhưng sẽ xuất hiện giữa chừng (quái triệu hồi, đạn…).
 ## Được tắt xử lý (PROCESS_MODE_DISABLED) nên không chạy AI / di chuyển, chỉ để vẽ.
 const EXTRA_SCENES: PackedStringArray = [
 	# "res://scenes/enemy/moc/bee.tscn",
+	"res://scenes/skills/player/moc/instances/leaf.tscn",
+	"res://scenes/skills/player/hoa/instances/ember.tscn",
 ]
 
 static var _vfx_warmed := false

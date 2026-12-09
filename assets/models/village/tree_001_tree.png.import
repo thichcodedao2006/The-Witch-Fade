@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dl6jh68m6irrl"
-path="res://.godot/imported/tree_001_tree.png-9819f4af25a67ede0cf2ed63de1a1693.ctex"
+path.bptc="res://.godot/imported/tree_001_tree.png-9819f4af25a67ede0cf2ed63de1a1693.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2c49f69a0b3e844879920421cf21a313"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/village/tree_001_tree.png"
-dest_files=["res://.godot/imported/tree_001_tree.png-9819f4af25a67ede0cf2ed63de1a1693.ctex"]
+dest_files=["res://.godot/imported/tree_001_tree.png-9819f4af25a67ede0cf2ed63de1a1693.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

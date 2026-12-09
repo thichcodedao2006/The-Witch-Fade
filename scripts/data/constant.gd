@@ -53,6 +53,7 @@ class Groups:
 	const INTERACTABLE := &"interactable"   # Rương, cửa, điểm nghỉ: phím tương tác
 	const BURNABLE := &"burnable"           # Dây leo khô, cỏ khô, tổ côn trùng
 	const CAMERA_RIG := &"camera_rig"       # Camera nhận lệnh rung (SkillInstance.shake_camera)
+	const QUEST_TARGET := &"quest_target"   # Dấu nhiệm vụ: HudBinder vẽ lên minimap
 	const WORLD_HOLD := &"world_hold"       # Đứng hình khi cutscene giữ thế giới (quái, đạn…)
 
 ## Tên chuẩn của animation (không gồm hướng). BaseCharacter tự ghép thêm

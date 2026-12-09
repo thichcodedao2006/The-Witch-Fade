@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://clvq2ref108tn" path="res://scripts/skills/data/ultimate/forest_burst_skill_data.gd" id="1_data"]
 [ext_resource type="Texture2D" uid="uid://cdm22hemb3y8y" path="res://assets/vfx/moc/MOC-09/MOC-09_forest_sheet.png" id="1_ppdq0"]
-[ext_resource type="PackedScene" path="res://scenes/skills/player/moc/skills/forest_burst_skill.tscn" id="2_scene"]
-[ext_resource type="Resource" path="res://resources/combat/status/stun_forest.tres" id="4_stun"]
-[ext_resource type="Resource" path="res://resources/combat/status/poison_moc.tres" id="5_poison"]
+[ext_resource type="PackedScene" uid="uid://dw6b8ijkdak35" path="res://scenes/skills/player/moc/skills/forest_burst_skill.tscn" id="2_scene"]
+[ext_resource type="Resource" uid="uid://cxhpxe2ujyfd3" path="res://resources/combat/status/stun_forest.tres" id="4_stun"]
+[ext_resource type="Resource" uid="uid://dpbtgr446cfx3" path="res://resources/combat/status/poison_moc.tres" id="5_poison"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4lwc0"]
 atlas = ExtResource("1_ppdq0")

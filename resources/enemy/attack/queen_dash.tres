@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="SkillData" format=3]
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://0imu3037mvkh"]
 
 [ext_resource type="Script" uid="uid://b2jqmk6qhx35o" path="res://scripts/skills/data/skill_data.gd" id="1_skill"]
-[ext_resource type="PackedScene" path="res://scenes/skills/enemy/moc/skills/queen_dash_skill.tscn" id="2_scene"]
+[ext_resource type="PackedScene" uid="uid://bwhftwnvhf8xj" path="res://scenes/skills/enemy/moc/skills/queen_dash_skill.tscn" id="2_scene"]
 
 [resource]
 script = ExtResource("1_skill")

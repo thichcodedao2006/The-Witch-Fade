@@ -85,7 +85,7 @@ func _ready() -> void:
 	if status:
 		status.status_applied.connect(_on_status_applied)
 	if fsm == null and has_node("States/Idle"):
-		fsm = FSM.new(self, $States, $States/Idle, true)
+		fsm = FSM.new(self, $States, $States/Idle, false)
 	super._ready()
 	if health:
 		health.health_changed.connect(_check_phase)

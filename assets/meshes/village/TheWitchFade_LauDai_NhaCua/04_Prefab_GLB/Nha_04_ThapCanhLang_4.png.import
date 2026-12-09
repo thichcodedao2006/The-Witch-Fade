@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://x6avfxbwcv8a"
-path="res://.godot/imported/Nha_04_ThapCanhLang_4.png-58386ac0f0d42555cc8164691b1eb7d3.ctex"
+path.bptc="res://.godot/imported/Nha_04_ThapCanhLang_4.png-58386ac0f0d42555cc8164691b1eb7d3.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "587d5d0278bb3828ae760d7b826bedb4"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/04_Prefab_GLB/Nha_04_ThapCanhLang_4.png"
-dest_files=["res://.godot/imported/Nha_04_ThapCanhLang_4.png-58386ac0f0d42555cc8164691b1eb7d3.ctex"]
+dest_files=["res://.godot/imported/Nha_04_ThapCanhLang_4.png-58386ac0f0d42555cc8164691b1eb7d3.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

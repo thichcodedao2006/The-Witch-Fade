@@ -6,11 +6,28 @@
 render_priority = 0
 shader = ExtResource("1_1q8so")
 shader_parameter/albedo_color = Color(1, 0.2784314, 0, 1)
+shader_parameter/use_vertex_color = false
 shader_parameter/alpha_scissor = 0.5
-shader_parameter/cutout_radius = 0.15
-shader_parameter/cutout_softness = 0.05
-shader_parameter/ground_margin = 0.25
-shader_parameter/depth_margin = 0.3
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/fade_opacity = 0.35
+shader_parameter/fade_shadow = false
+shader_parameter/auto_fade = true
+shader_parameter/occluder_bottom = 1.0
+shader_parameter/occluder_top = 3.0
+shader_parameter/occluder_radius = 1.2
+shader_parameter/occluder_center = Vector2(0, 0)
+shader_parameter/fade_corridor = false
+shader_parameter/player_height = 1.6
+shader_parameter/view_slope = 1.0
+shader_parameter/debug_fade = false
+shader_parameter/wind_strength = 0.0
+shader_parameter/wind_speed = 1.6
+shader_parameter/wind_height_start = 1.2
+shader_parameter/wind_height_scale = 2.5
+shader_parameter/leaf_flutter_strength = 0.04
+shader_parameter/leaf_flutter_speed = 4.2
+shader_parameter/wind_direction = Vector2(1, 0.35)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ql73s"]
 size = Vector3(2.5223389, 3.2416992, 1)

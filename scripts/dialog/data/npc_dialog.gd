@@ -12,6 +12,11 @@ extends Resource
 @export var forbid_flags: Array[String] = []
 ## Nhiều hội thoại cùng thỏa điều kiện: chọn cái cao nhất.
 @export var priority := 0
+## Dấu hiện trên đầu NPC khi hội thoại này là hội thoại NPC sẽ nói tiếp theo.
+enum Marker { NONE, NEW_QUEST, TURN_IN }
+@export var marker: Marker = Marker.NONE
+## Nhiệm vụ mà dấu này nói tới — quyết định màu (chính: đỏ, phụ: xanh lá).
+@export var quest_id: StringName = &""
 
 func is_available() -> bool:
 	for f in require_flags:

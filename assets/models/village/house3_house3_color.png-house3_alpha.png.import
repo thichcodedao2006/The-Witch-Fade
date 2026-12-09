@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dbq47b7sert8g"
-path="res://.godot/imported/house3_house3_color.png-house3_alpha.png-f81250e4d6cc3795f7d607dd025e7763.ctex"
+path.bptc="res://.godot/imported/house3_house3_color.png-house3_alpha.png-f81250e4d6cc3795f7d607dd025e7763.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "07936d8f8e7359f6c521b6126948ea98"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/village/house3_house3_color.png-house3_alpha.png"
-dest_files=["res://.godot/imported/house3_house3_color.png-house3_alpha.png-f81250e4d6cc3795f7d607dd025e7763.ctex"]
+dest_files=["res://.godot/imported/house3_house3_color.png-house3_alpha.png-f81250e4d6cc3795f7d607dd025e7763.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

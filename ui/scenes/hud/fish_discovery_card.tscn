@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://821dissv03dg"]
 
-[ext_resource type="Script" path="res://ui/scripts/fish_discovery_card.gd" id="1_card"]
-[ext_resource type="Script" path="res://ui/scripts/fish_discovery_fx.gd" id="2_fx"]
+[ext_resource type="Script" uid="uid://csaq288w5s7xc" path="res://ui/scripts/fish_discovery_card.gd" id="1_card"]
+[ext_resource type="Script" uid="uid://cowudpqum20sk" path="res://ui/scripts/fish_discovery_fx.gd" id="2_fx"]
 [ext_resource type="Texture2D" uid="uid://b4a1orqfww7n4" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Keycap.png" id="3_keycap"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
@@ -19,7 +19,7 @@ shadow_color = Color(0, 0, 0, 0.56)
 shadow_size = 20
 shadow_offset = Vector2(0, 10)
 
-[node name="FishDiscoveryCard" type="Control"]
+[node name="FishDiscoveryCard" type="Control" unique_id=419581596]
 visible = false
 custom_minimum_size = Vector2(440, 580)
 layout_mode = 3
@@ -29,9 +29,9 @@ offset_bottom = 580.0
 mouse_filter = 2
 script = ExtResource("1_card")
 
-[node name="BackGlow" type="Control" parent="."]
+[node name="BackGlow" type="Control" parent="." unique_id=2068959265]
 visible = false
-layout_mode = 0
+anchors_preset = 0
 offset_left = -90.0
 offset_top = -80.0
 offset_right = 530.0
@@ -40,7 +40,7 @@ mouse_filter = 2
 script = ExtResource("2_fx")
 fx_mode = 0
 
-[node name="Card" type="PanelContainer" parent="."]
+[node name="Card" type="PanelContainer" parent="." unique_id=117996795]
 layout_mode = 0
 offset_left = 30.0
 offset_top = 16.0
@@ -49,12 +49,12 @@ offset_bottom = 502.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_card")
 
-[node name="Clip" type="Control" parent="Card"]
+[node name="Clip" type="Control" parent="Card" unique_id=587282026]
 clip_contents = true
 layout_mode = 2
 mouse_filter = 2
 
-[node name="LowerBand" type="ColorRect" parent="Card/Clip"]
+[node name="LowerBand" type="ColorRect" parent="Card/Clip" unique_id=141403675]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.65
@@ -65,7 +65,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.168627, 0.137255, 0.105882, 1)
 
-[node name="Content" type="MarginContainer" parent="Card/Clip"]
+[node name="Content" type="MarginContainer" parent="Card/Clip" unique_id=1792915354]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -78,19 +78,19 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 16
 
-[node name="VBox" type="VBoxContainer" parent="Card/Clip/Content"]
+[node name="VBox" type="VBoxContainer" parent="Card/Clip/Content" unique_id=1655653384]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="HeaderRow" type="HBoxContainer" parent="Card/Clip/Content/VBox"]
+[node name="HeaderRow" type="HBoxContainer" parent="Card/Clip/Content/VBox" unique_id=143880679]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="LineL" type="ColorRect" parent="Card/Clip/Content/VBox/HeaderRow"]
+[node name="LineL" type="ColorRect" parent="Card/Clip/Content/VBox/HeaderRow" unique_id=811209444]
 custom_minimum_size = Vector2(28, 3)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -98,7 +98,7 @@ size_flags_vertical = 4
 mouse_filter = 2
 color = Color(0.76, 0.72, 0.58, 0.75)
 
-[node name="Label" type="Label" parent="Card/Clip/Content/VBox/HeaderRow"]
+[node name="Label" type="Label" parent="Card/Clip/Content/VBox/HeaderRow" unique_id=1961754152]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.937255, 0.886275, 0.760784, 1)
 theme_override_font_sizes/font_size = 30
@@ -106,7 +106,7 @@ text = "LOÀI MỚI"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LineR" type="ColorRect" parent="Card/Clip/Content/VBox/HeaderRow"]
+[node name="LineR" type="ColorRect" parent="Card/Clip/Content/VBox/HeaderRow" unique_id=1385128032]
 custom_minimum_size = Vector2(28, 3)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -114,7 +114,7 @@ size_flags_vertical = 4
 mouse_filter = 2
 color = Color(0.772549, 0.658824, 0.447059, 0.72)
 
-[node name="NameLabel" type="Label" parent="Card/Clip/Content/VBox"]
+[node name="NameLabel" type="Label" parent="Card/Clip/Content/VBox" unique_id=929901053]
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.85098, 0.796078, 0.690196, 1)
@@ -123,12 +123,12 @@ text = "Cá Rô Suối"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ArtArea" type="Control" parent="Card/Clip/Content/VBox"]
+[node name="ArtArea" type="Control" parent="Card/Clip/Content/VBox" unique_id=1080767666]
 custom_minimum_size = Vector2(320, 224)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="FishIcon" type="TextureRect" parent="Card/Clip/Content/VBox/ArtArea"]
+[node name="FishIcon" type="TextureRect" parent="Card/Clip/Content/VBox/ArtArea" unique_id=1806070759]
 texture_filter = 1
 layout_mode = 0
 offset_left = 60.0
@@ -139,21 +139,21 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="RarityBox" type="VBoxContainer" parent="Card/Clip/Content/VBox"]
+[node name="RarityBox" type="VBoxContainer" parent="Card/Clip/Content/VBox" unique_id=1681118232]
 custom_minimum_size = Vector2(320, 114)
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 4
 alignment = 1
 
-[node name="StarsRow" type="HBoxContainer" parent="Card/Clip/Content/VBox/RarityBox"]
+[node name="StarsRow" type="HBoxContainer" parent="Card/Clip/Content/VBox/RarityBox" unique_id=1027592778]
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="Star1" type="Label" parent="Card/Clip/Content/VBox/RarityBox/StarsRow"]
+[node name="Star1" type="Label" parent="Card/Clip/Content/VBox/RarityBox/StarsRow" unique_id=244265375]
 custom_minimum_size = Vector2(46, 52)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.88, 0.34, 1)
@@ -164,7 +164,7 @@ text = "★"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Star2" type="Label" parent="Card/Clip/Content/VBox/RarityBox/StarsRow"]
+[node name="Star2" type="Label" parent="Card/Clip/Content/VBox/RarityBox/StarsRow" unique_id=82877537]
 custom_minimum_size = Vector2(46, 52)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.88, 0.34, 1)
@@ -175,7 +175,7 @@ text = "★"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Star3" type="Label" parent="Card/Clip/Content/VBox/RarityBox/StarsRow"]
+[node name="Star3" type="Label" parent="Card/Clip/Content/VBox/RarityBox/StarsRow" unique_id=1842111788]
 custom_minimum_size = Vector2(46, 52)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.88, 0.34, 1)
@@ -186,7 +186,7 @@ text = "★"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RarityLabel" type="Label" parent="Card/Clip/Content/VBox/RarityBox"]
+[node name="RarityLabel" type="Label" parent="Card/Clip/Content/VBox/RarityBox" unique_id=893055025]
 custom_minimum_size = Vector2(0, 34)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.870588, 0.788235, 0.619608, 1)
@@ -195,7 +195,7 @@ text = "THƯỜNG"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FlashOverlay" type="ColorRect" parent="Card/Clip"]
+[node name="FlashOverlay" type="ColorRect" parent="Card/Clip" unique_id=44843314]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
@@ -205,7 +205,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="ShineOverlay" type="Control" parent="Card/Clip"]
+[node name="ShineOverlay" type="Control" parent="Card/Clip" unique_id=58758277]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -216,7 +216,7 @@ mouse_filter = 2
 script = ExtResource("2_fx")
 fx_mode = 1
 
-[node name="Sparkles" type="Control" parent="."]
+[node name="Sparkles" type="Control" parent="." unique_id=411976210]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -225,9 +225,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("2_fx")
-fx_mode = 2
 
-[node name="FooterPrompt" type="HBoxContainer" parent="."]
+[node name="FooterPrompt" type="HBoxContainer" parent="." unique_id=1057900245]
 layout_mode = 0
 offset_left = 30.0
 offset_top = 518.0
@@ -237,7 +236,7 @@ mouse_filter = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="Key" type="TextureRect" parent="FooterPrompt"]
+[node name="Key" type="TextureRect" parent="FooterPrompt" unique_id=1921346089]
 custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
 size_flags_vertical = 4
@@ -246,7 +245,7 @@ texture = ExtResource("3_keycap")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="FooterPrompt/Key"]
+[node name="Label" type="Label" parent="FooterPrompt/Key" unique_id=2144537064]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -260,7 +259,7 @@ text = "E"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Text" type="Label" parent="FooterPrompt"]
+[node name="Text" type="Label" parent="FooterPrompt" unique_id=519327598]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.96, 0.9, 1)
 theme_override_colors/font_outline_color = Color(0.06, 0.05, 0.05, 0.92)

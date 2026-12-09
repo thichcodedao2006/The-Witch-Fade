@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://c7g2sbw6wdg1k" path="res://scenes/skills/player/moc/skills/leaf_cast_skill.gd" id="1_6dnte"]
 [ext_resource type="PackedScene" uid="uid://bxj22g1usqty1" path="res://scenes/skills/player/moc/instances/leaf.tscn" id="2_8yapl"]
-[ext_resource type="PackedScene" path="res://scenes/skills/player/moc/instances/leaf_arc.tscn" id="3_arc"]
-[ext_resource type="PackedScene" path="res://scenes/skills/player/moc/instances/leaf_whirl.tscn" id="4_whirl"]
-[ext_resource type="PackedScene" path="res://scenes/skills/player/moc/effects/leaf_fire_effect.tscn" id="5_fire"]
-[ext_resource type="PackedScene" path="res://scenes/skills/player/moc/effects/leaf_clash_effect.tscn" id="6_clash"]
+[ext_resource type="PackedScene" uid="uid://e6kv8chjc2ao" path="res://scenes/skills/player/moc/instances/leaf_arc.tscn" id="3_arc"]
+[ext_resource type="PackedScene" uid="uid://djdokriqwrh8m" path="res://scenes/skills/player/moc/instances/leaf_whirl.tscn" id="4_whirl"]
+[ext_resource type="PackedScene" uid="uid://s234oqwmpy1x" path="res://scenes/skills/player/moc/effects/leaf_fire_effect.tscn" id="5_fire"]
+[ext_resource type="PackedScene" uid="uid://clby30g4g5igb" path="res://scenes/skills/player/moc/effects/leaf_clash_effect.tscn" id="6_clash"]
 
 [node name="LeafCastSkill" type="Node" unique_id=1041319002]
 script = ExtResource("1_6dnte")

@@ -3,27 +3,28 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cy88iyq8yt64g"
-path="res://.godot/imported/CoDa_O_LSE-SW.png-dcf0912e7e38a8314643f21424926b70.ctex"
+path.bptc="res://.godot/imported/CoDa_O_LSE-SW.png-dcf0912e7e38a8314643f21424926b70.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/HeMoc_DiaHinh_v2/Textures/ChuyenTiep_Co_DuongDa/CoDa_O_LSE-SW.png"
-dest_files=["res://.godot/imported/CoDa_O_LSE-SW.png-dcf0912e7e38a8314643f21424926b70.ctex"]
+dest_files=["res://.godot/imported/CoDa_O_LSE-SW.png-dcf0912e7e38a8314643f21424926b70.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

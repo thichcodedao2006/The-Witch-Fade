@@ -1,28 +1,23 @@
-[gd_resource type="Resource" script_class="QuestData" format=3]
+[gd_resource type="Resource" script_class="QuestData" format=3 uid="uid://dimb7ko7bkyef"]
 
-[ext_resource type="Script" path="res://scripts/quests/data/quest_objective.gd" id="1_obj"]
-[ext_resource type="Script" path="res://scripts/quests/data/collect_objective.gd" id="2_collect"]
-[ext_resource type="Script" path="res://scripts/quests/data/quest_data.gd" id="3_quest"]
+[ext_resource type="Script" uid="uid://bsx6h2wfc6eur" path="res://scripts/quests/data/quest_objective.gd" id="1_obj"]
+[ext_resource type="Script" uid="uid://der8775eisejp" path="res://scripts/quests/data/collect_objective.gd" id="2_collect"]
+[ext_resource type="Script" uid="uid://boc5lo5v53qj5" path="res://scripts/quests/data/quest_data.gd" id="3_quest"]
 
 [sub_resource type="Resource" id="Collect_ro_suoi"]
 script = ExtResource("2_collect")
 item_id = &"ca_ro_suoi"
 required_count = 2
-consume_on_turn_in = true
 description = "Câu 2 con Cá Rô Suối (Thường)"
 
 [sub_resource type="Resource" id="Collect_loc_bac"]
 script = ExtResource("2_collect")
 item_id = &"ca_loc_bac"
-required_count = 1
-consume_on_turn_in = true
 description = "Câu 1 con Cá Lóc Bạc (Hiếm)"
 
 [sub_resource type="Resource" id="Collect_moc_linh"]
 script = ExtResource("2_collect")
 item_id = &"ca_moc_linh"
-required_count = 1
-consume_on_turn_in = true
 description = "Câu 1 con Cá Mộc Linh (Cực hiếm)"
 
 [resource]
@@ -33,10 +28,7 @@ summary = "Lão Ngư Dân bên bờ hồ tặng cậu chiếc Cần Câu Tre và
 type = 1
 objectives = Array[ExtResource("1_obj")]([SubResource("Collect_ro_suoi"), SubResource("Collect_loc_bac"), SubResource("Collect_moc_linh")])
 sequential = false
-auto_start = false
-auto_complete = false
-hidden = false
-reveal_on_progress = false
+exploration = true
 reward_gold = 100
 reward_xp = 150
 reward_flags = Array[String](["moc.fishing.completed"])

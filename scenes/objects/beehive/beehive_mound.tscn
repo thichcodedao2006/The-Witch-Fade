@@ -1,17 +1,17 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bhdqcd61w4m2n"]
 
-[ext_resource type="ArrayMesh" path="res://assets/meshes/beehive/beehive_mound_body.tres" id="1_6r1am"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/beehive/beehive_mound_arch_vents.tres" id="2_5ebyw"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/beehive/beehive_mound_interior.tres" id="3_gtw61"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/beehive/beehive_mound_roots.tres" id="4_sw516"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/beehive/beehive_mound_rocks.tres" id="5_x81ay"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/beehive/beehive_mound_wax.tres" id="6_yrjf4"]
-[ext_resource type="Script" path="res://scripts/area/see_through_zone.gd" id="7_3fpqr"]
-[ext_resource type="Script" path="res://scripts/area/area_transition_zone.gd" id="8_trzone"]
+[ext_resource type="ArrayMesh" uid="uid://h3kj8pq4hcg5" path="res://assets/meshes/beehive/beehive_mound_body.tres" id="1_6r1am"]
+[ext_resource type="ArrayMesh" uid="uid://b71oe7yq0hv3o" path="res://assets/meshes/beehive/beehive_mound_arch_vents.tres" id="2_5ebyw"]
+[ext_resource type="ArrayMesh" uid="uid://benqc0vdqys2w" path="res://assets/meshes/beehive/beehive_mound_interior.tres" id="3_gtw61"]
+[ext_resource type="ArrayMesh" uid="uid://vpmvhauy246p" path="res://assets/meshes/beehive/beehive_mound_roots.tres" id="4_sw516"]
+[ext_resource type="ArrayMesh" uid="uid://c4v1vfqpyp00d" path="res://assets/meshes/beehive/beehive_mound_rocks.tres" id="5_x81ay"]
+[ext_resource type="ArrayMesh" uid="uid://wcyjajsndw4g" path="res://assets/meshes/beehive/beehive_mound_wax.tres" id="6_yrjf4"]
+[ext_resource type="Script" uid="uid://bctdrjwle7e6e" path="res://scripts/area/see_through_zone.gd" id="7_3fpqr"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="8_8xwj1"]
+[ext_resource type="Script" uid="uid://cjhc6v3eeqw77" path="res://scripts/area/area_transition_zone.gd" id="8_trzone"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="9_rtaqq"]
 [ext_resource type="Script" uid="uid://bo2po3pv1nn58" path="res://scripts/area/quest_zone.gd" id="10_qzone"]
-[ext_resource type="Script" path="res://scripts/objects/beehive_mound.gd" id="11_mound"]
+[ext_resource type="Script" uid="uid://bx3yivks700l7" path="res://scripts/objects/beehive_mound.gd" id="11_mound"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_o4spo"]
 height = 11.0
@@ -120,29 +120,29 @@ shape = SubResource("BoxShape3D_tye04")
 [node name="WalkInTarget" type="Marker3D" parent="." unique_id=639099299]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 5.8)
 
-[node name="RepelPoint" type="Marker3D" parent="."]
+[node name="RepelPoint" type="Marker3D" parent="." unique_id=1110482338]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 12.8)
 
-[node name="EntranceCamStart" type="Marker3D" parent="."]
+[node name="EntranceCamStart" type="Marker3D" parent="." unique_id=1739594771]
 transform = Transform3D(1, 0, 0, 0, 0.9877, 0.1564, 0, -0.1564, 0.9877, 0, 3.1, 15.8)
 
-[node name="EntranceCamEnd" type="Marker3D" parent="."]
+[node name="EntranceCamEnd" type="Marker3D" parent="." unique_id=1740782622]
 transform = Transform3D(1, 0, 0, 0, 0.9877, 0.1564, 0, -0.1564, 0.9877, 0, 2.55, 11.4)
 
-[node name="ExitArrivalCamPoint" type="Marker3D" parent="."]
+[node name="ExitArrivalCamPoint" type="Marker3D" parent="." unique_id=980950990]
 transform = Transform3D(1, 0, 0, 0, 0.9877, 0.1564, 0, -0.1564, 0.9877, 0, 3.2, 18.2)
 
-[node name="EliteApproachPoint" type="Marker3D" parent="."]
+[node name="EliteApproachPoint" type="Marker3D" parent="." unique_id=837210553]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 13.5)
 
-[node name="EliteInsidePoint" type="Marker3D" parent="."]
+[node name="EliteInsidePoint" type="Marker3D" parent="." unique_id=2102907932]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 4.2)
 
-[node name="CaveMouthLookPoint" type="Marker3D" parent="."]
+[node name="CaveMouthLookPoint" type="Marker3D" parent="." unique_id=2133621925]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 7.6)
 
-[node name="EliteCamFinalPoint" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.9877, 0.1564, 0, -0.1564, 0.9877, 0, 3.0, 16.5)
+[node name="EliteCamFinalPoint" type="Marker3D" parent="." unique_id=878411617]
+transform = Transform3D(1, 0, 0, 0, 0.9877, 0.1564, 0, -0.1564, 0.9877, 0, 3, 16.5)
 
 [node name="EntranceCam" type="Node3D" parent="." unique_id=1028633279]
 transform = Transform3D(1, 0, 0, 0, 0.9877, 0.1564, 0, -0.1564, 0.9877, 0, 3.1, 15.8)
@@ -151,7 +151,7 @@ script = ExtResource("8_8xwj1")
 tween_resource = SubResource("Resource_e88eo")
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
-[node name="ExitArrivalCam" type="Node3D" parent="."]
+[node name="ExitArrivalCam" type="Node3D" parent="." unique_id=258158558]
 transform = Transform3D(1, 0, 0, 0, 0.9877, 0.1564, 0, -0.1564, 0.9877, 0, 3.2, 18.2)
 top_level = true
 script = ExtResource("8_8xwj1")
@@ -179,7 +179,6 @@ fade_color = Color(1, 1, 1, 1)
 fade_out_time = 0.6
 fade_in_time = 0.6
 arrival_camera_name = "EnterArrivalCam"
-arrival_camera_hold = 0.15
 disable_collider_on_walk = NodePath("../Collisions/TunnelBackCollider")
 pre_enter_item = &"thuoc_mo_khang_ong"
 pre_enter_skip_flag = "moc.buff.queen_resist"

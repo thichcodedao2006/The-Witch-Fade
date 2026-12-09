@@ -2,17 +2,17 @@
 
 [ext_resource type="Script" uid="uid://djfc5uixg53sq" path="res://ui/scripts/equipment_screen.gd" id="1_x"]
 [ext_resource type="Theme" uid="uid://cn2xph4q8xklx" path="res://ui/theme/twf_theme.tres" id="2_x"]
-[ext_resource type="PackedScene" path="res://ui/scenes/book/book_frame.tscn" id="3_x"]
+[ext_resource type="PackedScene" uid="uid://cjqeiwq3pjafk" path="res://ui/scenes/book/book_frame.tscn" id="3_x"]
 [ext_resource type="Texture2D" uid="uid://d0awfdoqujd57" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Ink_Rule.png" id="4_x"]
 [ext_resource type="Texture2D" uid="uid://uixmgt8c4l65" path="res://assets/ui/Man_03_TrangBi/05_NhanVat/Character_Card_BG.png" id="5_x"]
-[ext_resource type="Texture2D" uid="uid://dnb0l6kqy0vlp" path="res://assets/ui/Man_03_TrangBi/05_NhanVat/Character_Witch_Idle.png" id="6_x"]
+[ext_resource type="Texture2D" uid="uid://dunv2s3fjp4s7" path="res://assets/characters/new_witch/dialog_portraits/nobg/new_witch_neutral.png" id="6_c886n"]
 [ext_resource type="Texture2D" uid="uid://deitjhwvw6nti" path="res://assets/ui/Man_03_TrangBi/05_NhanVat/Character_Name_Band.png" id="7_x"]
 [ext_resource type="Texture2D" uid="uid://cn66sv0fps3m8" path="res://assets/ui/Man_03_TrangBi/05_NhanVat/Character_Card_Frame.png" id="8_x"]
-[ext_resource type="PackedScene" path="res://ui/scenes/equipment/item_slot.tscn" id="9_x"]
+[ext_resource type="PackedScene" uid="uid://dfflcw7robmri" path="res://ui/scenes/equipment/item_slot.tscn" id="9_x"]
 [ext_resource type="Texture2D" uid="uid://dwuft1v0f742g" path="res://assets/ui/Man_03_TrangBi/05_NhanVat/Slot_Link_Dash.png" id="10_x"]
 [ext_resource type="Texture2D" uid="uid://cdf071gfm5pjc" path="res://assets/ui/Man_03_TrangBi/05_NhanVat/XP_Bar_Track.png" id="11_x"]
 [ext_resource type="Texture2D" uid="uid://cmvsedfq48yu" path="res://assets/ui/Man_03_TrangBi/05_NhanVat/XP_Bar_Fill.png" id="12_x"]
-[ext_resource type="PackedScene" path="res://ui/scenes/equipment/stat_row.tscn" id="13_x"]
+[ext_resource type="PackedScene" uid="uid://2u0xhaxs3evv" path="res://ui/scenes/equipment/stat_row.tscn" id="13_x"]
 [ext_resource type="Texture2D" uid="uid://clhdsev2t1ay0" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Icon_hp.png" id="14_x"]
 [ext_resource type="Texture2D" uid="uid://cvi1es6b8w431" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Fill_hp.png" id="15_x"]
 [ext_resource type="Texture2D" uid="uid://cbrd5c8j2l8vc" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Icon_mp.png" id="16_x"]
@@ -36,13 +36,7 @@
 [ext_resource type="Texture2D" uid="uid://cuoaa122v3321" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Elem_Token_tho.png" id="34_x"]
 [ext_resource type="Texture2D" uid="uid://2bhwtcxdtvf5" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Tooltip_Panel.png" id="35_x"]
 [ext_resource type="Texture2D" uid="uid://bl3dn25bt3uxn" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Fill_res.png" id="36_x"]
-[ext_resource type="Texture2D" uid="uid://1city605gee0" path="res://assets/ui/Man_03_TrangBi/03_IconTrangBi/Filter_Mu.png" id="37_x"]
-[ext_resource type="Texture2D" uid="uid://p5mh8yuqd3k" path="res://assets/ui/Man_03_TrangBi/03_IconTrangBi/Filter_Giap.png" id="38_x"]
-[ext_resource type="Texture2D" uid="uid://0kh6jpt3688d" path="res://assets/ui/Man_03_TrangBi/03_IconTrangBi/Filter_Gang.png" id="39_x"]
-[ext_resource type="Texture2D" uid="uid://fyq7jxrd2qwk" path="res://assets/ui/Man_03_TrangBi/03_IconTrangBi/Filter_Giay.png" id="40_x"]
-[ext_resource type="Texture2D" uid="uid://bwp81ne5fcpwc" path="res://assets/ui/Man_03_TrangBi/03_IconTrangBi/Filter_Nhan.png" id="41_x"]
-[ext_resource type="Texture2D" uid="uid://dmwp7bhltxapm" path="res://assets/ui/Man_03_TrangBi/03_IconTrangBi/Filter_DayChuyen.png" id="42_x"]
-[ext_resource type="PackedScene" path="res://ui/scenes/equipment/item_tooltip.tscn" id="43_x"]
+[ext_resource type="PackedScene" uid="uid://di0dwqw6k8kuw" path="res://ui/scenes/equipment/item_tooltip.tscn" id="43_x"]
 
 [node name="Equipment" type="Control" unique_id=234036038]
 texture_filter = 2
@@ -56,6 +50,11 @@ script = ExtResource("1_x")
 
 [node name="Book" parent="." unique_id=585076465 instance=ExtResource("3_x")]
 layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
 active_tab = "Túi đồ"
 
 [node name="Left" type="Control" parent="." unique_id=582627048]
@@ -123,13 +122,20 @@ texture = ExtResource("5_x")
 
 [node name="Sprite" type="TextureRect" parent="Left/Card/Clip" unique_id=133404952]
 texture_filter = 1
-layout_mode = 0
-offset_left = -122.0
-offset_top = -95.0
-offset_right = 313.2
-offset_bottom = 340.2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -150.0
+offset_right = 150.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("6_x")
+texture = ExtResource("6_c886n")
 expand_mode = 1
 
 [node name="NameBand" type="TextureRect" parent="Left/Card" unique_id=1816608904]

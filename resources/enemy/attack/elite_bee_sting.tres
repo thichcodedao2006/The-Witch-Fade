@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="SkillData" format=3]
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://1rv0gop0ah8x"]
 
 [ext_resource type="PackedScene" uid="uid://con656yqee1jv" path="res://scenes/skills/enemy/moc/skills/melee_skill.tscn" id="1_melee"]
 [ext_resource type="Script" uid="uid://b2jqmk6qhx35o" path="res://scripts/skills/data/skill_data.gd" id="2_skill"]

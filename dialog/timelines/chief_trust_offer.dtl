@@ -1,16 +1,19 @@
 # Trưởng làng Giao Thương — giao MQ-MOC-02 (Chứng minh năng lực tại Làng Giao Thương).
+# Lối vào khác nhảy vào giữa: village_chief_parcel → label explain, chief_trust_reoffer → label choice.
 
-village_chief: Chờ đã... cô là người mặc áo choàng đen mà thương đội vừa nhắc tới? Nghe nói một mình cô đã dẹp tan bầy ong bên Làng Tân Thủ.
+village_chief: Chờ đã... cậu là người mặc áo choàng đen mà thương đội vừa nhắc tới? Nghe nói một mình cậu đã dẹp tan bầy ong bên Làng Tân Thủ.
 witch: Chỉ là tiện đường thôi. Tôi nghe nói quanh đây có đường dẫn vào rừng sâu và Mộc Thành.
+label explain
+[signal arg="flag:moc.chief.met"]
 village_chief: Đúng là có... nhưng chuyện trong rừng lúc này không phải thứ có thể nói bừa với người lạ.
-village_chief: Dân làng tôi bị lũ ong quấy phá suốt mấy tháng nay, ai nấy đều dè chừng người từ ngoài tới. Cô có bản lĩnh, tôi tin, nhưng bà con ở đây cần tự mắt thấy cô là người đáng tin đã.
+village_chief: Dân làng tôi bị lũ ong quấy phá suốt mấy tháng nay, ai nấy đều dè chừng người từ ngoài tới. Cậu có bản lĩnh, tôi tin, nhưng bà con ở đây cần tự mắt thấy cậu là người đáng tin đã.
 witch: Ông muốn tôi làm gì?
 village_chief: Trong làng đang có vài người kẹt tay: ông Thợ Thủ Công sắp hết thảo dược nấu thuốc, cậu Tráng Đinh canh phía đông nam đang đau đầu với một bầy ong trên đồi, còn bác Thợ Mộc thì vướng hai thân cây đổ ngay lối bắc.
-village_chief: Cô cứ ghé qua phụ giúp đôi ba người trong số họ. Chỉ cần dân làng yên lòng về cô, tôi sẽ nói rõ mọi chuyện tôi biết.
-
+label choice
+village_chief: Cậu cứ ghé qua phụ giúp đôi ba người trong số họ. Chỉ cần dân làng yên lòng về cậu, tôi sẽ nói rõ mọi chuyện tôi biết.
 - Được. Để tôi đi hỏi xem họ cần giúp gì.
-	village_chief: Cảm ơn cô. Cả ba người đều ở quanh Làng Giao Thương cả thôi — xong xuôi đôi việc thì quay lại tìm tôi.
+	village_chief: Cảm ơn cậu. Cả ba người đều ở quanh Làng Giao Thương cả thôi — xong xuôi đôi việc thì quay lại tìm tôi.
 	[signal arg="flag:moc.trial.unlocked"]
 	[signal arg="quest:start:mq_moc_02"]
 - Để tôi đi xem qua quanh làng đã.
-	village_chief: Cứ tự nhiên. Khi nào cô muốn bắt tay giúp bà con thì quay lại nói với tôi một tiếng.
+	village_chief: Cứ tự nhiên. Khi nào cậu muốn bắt tay giúp bà con thì quay lại nói với tôi một tiếng.

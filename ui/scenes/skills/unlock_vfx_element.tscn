@@ -1,20 +1,19 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://6qm7n2xe1boh"]
 
-[ext_resource type="Script" path="res://ui/scripts/unlock_vfx.gd" id="1_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_04_KyNang/06_VFX/VFX_ElementUnlock_8x6_440px_30fps.png" id="2_x"]
+[ext_resource type="Script" uid="uid://ddkblop4htn1u" path="res://ui/scripts/unlock_vfx.gd" id="1_x"]
+[ext_resource type="Texture2D" uid="uid://bcuqt76jnmdsr" path="res://assets/ui/Man_04_KyNang/06_VFX/VFX_ElementUnlock_8x6_440px_30fps.png" id="2_x"]
 
-[node name="UnlockVFX" type="Control"]
+[node name="UnlockVFX" type="Control" unique_id=1211888455]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 440.0
 offset_bottom = 440.0
 mouse_filter = 2
 script = ExtResource("1_x")
-hold_frames = 26
 total_frames = 48
 
-[node name="Sprite" type="Sprite2D" parent="."]
-position = Vector2(220.0, 220.0)
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1790841289]
+position = Vector2(220, 220)
 texture = ExtResource("2_x")
 hframes = 8
 vframes = 6

@@ -1,0 +1,9 @@
+witch: Chào ông. Trưởng lão làng Tân Thủ nhờ tôi mang bọc quà này sang cho ông.
+village_chief: Của bà ấy à? Lâu lắm rồi mới có người bên đó sang đây.
+[signal arg="item:take:qua_truong_lao:1"]
+village_chief: Trà lá ổi phơi khô... đúng là tay nghề của bà ấy. Còn có cả thư nữa.
+village_chief: Bà ấy kể làng Tân Thủ vừa thoát nạn ong nhờ một người lạ mặc áo choàng. Hóa ra là cậu.
+village_chief: Cảm ơn cậu đã chịu khó đi một chuyến. Chút này coi như tiền trà nước.
+[signal arg="quest:objective:sq_moc_06:0"]
+witch: Không có gì. Nhân tiện, tôi nghe nói quanh đây có đường dẫn vào rừng sâu và Mộc Thành.
+jump chief_trust_offer/explain

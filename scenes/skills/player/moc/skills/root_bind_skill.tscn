@@ -3,11 +3,11 @@
 [ext_resource type="Script" uid="uid://comu5kb8g3w05" path="res://scenes/skills/player/moc/skills/root_bind_skill.gd" id="1_exmkl"]
 [ext_resource type="PackedScene" uid="uid://c4j47eyr32c0p" path="res://scenes/skills/player/moc/instances/root_area.tscn" id="2_po503"]
 [ext_resource type="PackedScene" uid="uid://brx5svi8gsav3" path="res://scenes/skills/player/moc/instances/root_rise.tscn" id="3_5148c"]
-[ext_resource type="PackedScene" path="res://scenes/skills/player/moc/effects/root_cast_ring.tscn" id="4_ring"]
+[ext_resource type="PackedScene" uid="uid://rhes5tbmhf18" path="res://scenes/skills/player/moc/effects/root_cast_ring.tscn" id="4_ring"]
 
 [node name="RootBindSkill" type="Node" unique_id=1205680723]
 script = ExtResource("1_exmkl")
+cast_ring_scene = ExtResource("4_ring")
 telegraph_scene = ExtResource("2_po503")
 zone_scenes = Array[PackedScene]([ExtResource("3_5148c")])
 skill_id = &"MOC-02"
-cast_ring_scene = ExtResource("4_ring")

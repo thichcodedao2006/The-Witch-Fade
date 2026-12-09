@@ -3,22 +3,23 @@
 [ext_resource type="Script" uid="uid://hw1c56egw07t" path="res://ui/scripts/hud.gd" id="1_x"]
 [ext_resource type="Theme" uid="uid://cn2xph4q8xklx" path="res://ui/theme/twf_theme.tres" id="2_x"]
 [ext_resource type="Texture2D" uid="uid://5yq61yxk8ulc" path="res://assets/ui/01_HUD/10_HieuUngManHinh/HUD_Vignette_LowHP.png" id="3_x"]
-[ext_resource type="PackedScene" uid="uid://cygwd84et47t0" path="res://ui/scenes/hud/quest_tracker.tscn" id="4_x"]
-[ext_resource type="PackedScene" uid="uid://b1ebrknvwy4s0" path="res://ui/scenes/hud/player_frame.tscn" id="5_x"]
-[ext_resource type="PackedScene" uid="uid://b881qedakc2r4" path="res://ui/scenes/hud/minimap.tscn" id="6_x"]
-[ext_resource type="PackedScene" uid="uid://b6gc8ka0kb7sg" path="res://ui/scenes/hud/area_banner.tscn" id="7_x"]
+[ext_resource type="PackedScene" uid="uid://v6ulh57j401t" path="res://ui/scenes/hud/quest_tracker.tscn" id="4_x"]
+[ext_resource type="PackedScene" uid="uid://bnxfvio8l4s8w" path="res://ui/scenes/hud/player_frame.tscn" id="5_x"]
+[ext_resource type="PackedScene" uid="uid://bub3xwlrbmctb" path="res://ui/scenes/hud/minimap.tscn" id="6_x"]
+[ext_resource type="PackedScene" uid="uid://yhs6c5vu2h65" path="res://ui/scenes/hud/area_banner.tscn" id="7_x"]
 [ext_resource type="PackedScene" uid="uid://bhva67axwum2w" path="res://ui/scenes/hud/quest_banner.tscn" id="8_x"]
-[ext_resource type="PackedScene" path="res://ui/scenes/hud/boss_bar.tscn" id="9_x"]
+[ext_resource type="PackedScene" uid="uid://dlymteqepsjrd" path="res://ui/scenes/hud/boss_bar.tscn" id="9_x"]
 [ext_resource type="PackedScene" uid="uid://48o5ux8rosuq" path="res://ui/scenes/hud/skill_bar.tscn" id="10_x"]
 [ext_resource type="Texture2D" uid="uid://cqsy1tlm1hclr" path="res://assets/ui/Man_01_HUD/05_ThongBao/WH_Sigil.png" id="11_x"]
 [ext_resource type="Script" uid="uid://d4mn7qt5si4h1" path="res://ui/scripts/toast_stack.gd" id="12_x"]
-[ext_resource type="PackedScene" uid="uid://83r3wpl6jkqs" path="res://ui/scenes/hud/interact_prompt.tscn" id="13_x"]
-[ext_resource type="PackedScene" path="res://ui/scenes/book/witch_book.tscn" id="14_x"]
+[ext_resource type="PackedScene" uid="uid://badlgh5pithqy" path="res://ui/scenes/hud/interact_prompt.tscn" id="13_x"]
+[ext_resource type="PackedScene" uid="uid://b66abb1j6axa7" path="res://ui/scenes/book/witch_book.tscn" id="14_x"]
 [ext_resource type="Script" uid="uid://dqo648jmajrrv" path="res://ui/scripts/hud_binder.gd" id="15_x"]
-[ext_resource type="PackedScene" path="res://ui/scenes/hud/fishing_minigame.tscn" id="16_fishing"]
-[ext_resource type="PackedScene" path="res://ui/scenes/hud/consumable_slot.tscn" id="17_consumable"]
-[ext_resource type="PackedScene" path="res://ui/scenes/hud/fish_discovery_card.tscn" id="18_discovery"]
-[ext_resource type="PackedScene" path="res://ui/scenes/hud/book_button.tscn" id="19_book_btn"]
+[ext_resource type="PackedScene" uid="uid://56edf11gpwn7" path="res://ui/scenes/hud/fishing_minigame.tscn" id="16_fishing"]
+[ext_resource type="PackedScene" uid="uid://bdtly2hmt7ir2" path="res://ui/scenes/hud/consumable_slot.tscn" id="17_consumable"]
+[ext_resource type="PackedScene" uid="uid://821dissv03dg" path="res://ui/scenes/hud/fish_discovery_card.tscn" id="18_discovery"]
+[ext_resource type="PackedScene" uid="uid://bmpsmqluqkbp1" path="res://ui/scenes/hud/book_button.tscn" id="19_book_btn"]
+[ext_resource type="Script" uid="uid://dnbji2qj71xhw" path="res://ui/scripts/world_map.gd" id="20_worldmap"]
 
 [node name="HUD" type="CanvasLayer" unique_id=2012168031]
 script = ExtResource("1_x")
@@ -202,7 +203,7 @@ script = ExtResource("12_x")
 [node name="InteractPrompt" parent="Root" unique_id=1346924311 instance=ExtResource("13_x")]
 layout_mode = 0
 
-[node name="FishingMinigame" parent="Root" instance=ExtResource("16_fishing")]
+[node name="FishingMinigame" parent="Root" unique_id=825344750 instance=ExtResource("16_fishing")]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -213,7 +214,7 @@ offset_right = 400.0
 offset_bottom = 205.0
 grow_vertical = 2
 
-[node name="FishDiscoveryCard" parent="Root" instance=ExtResource("18_discovery")]
+[node name="FishDiscoveryCard" parent="Root" unique_id=181751245 instance=ExtResource("18_discovery")]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -227,7 +228,7 @@ offset_bottom = 290.0
 grow_horizontal = 0
 grow_vertical = 2
 
-[node name="ConsumableSlot" parent="Root" instance=ExtResource("17_consumable")]
+[node name="ConsumableSlot" parent="Root" unique_id=838248912 instance=ExtResource("17_consumable")]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -241,7 +242,7 @@ offset_bottom = -58.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="BookButton" parent="Root" instance=ExtResource("19_book_btn")]
+[node name="BookButton" parent="Root" unique_id=1988426693 instance=ExtResource("19_book_btn")]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -254,6 +255,16 @@ offset_right = -32.0
 offset_bottom = -32.0
 grow_horizontal = 0
 grow_vertical = 0
+
+[node name="WorldMap" type="Control" parent="Root" unique_id=1691732950]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("20_worldmap")
 
 [node name="WitchBook" parent="." unique_id=59070066 instance=ExtResource("14_x")]
 

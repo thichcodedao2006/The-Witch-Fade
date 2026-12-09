@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cuxboautanchi"]
 
-[ext_resource type="Script" path="res://scenes/skills/player/moc/instances/jungle_area.gd" id="1_6ptoq"]
-[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-09/MOC-09_frames.tres" id="1_728am"]
-[ext_resource type="Texture2D" path="res://assets/vfx/moc/MOC-09/particle_1.png" id="3_tvk1y"]
-[ext_resource type="Texture2D" path="res://assets/vfx/moc/MOC-09/particle_0.png" id="4_c38gl"]
+[ext_resource type="Script" uid="uid://dm0sbbpp5o5sc" path="res://scenes/skills/player/moc/instances/jungle_area.gd" id="1_6ptoq"]
+[ext_resource type="SpriteFrames" uid="uid://kno4frpd62cu" path="res://assets/vfx/moc/MOC-09/MOC-09_frames.tres" id="1_728am"]
+[ext_resource type="Texture2D" uid="uid://c7wmv2sa1pb78" path="res://assets/vfx/moc/MOC-09/particle_1.png" id="3_tvk1y"]
+[ext_resource type="Texture2D" uid="uid://bh334gscraj5r" path="res://assets/vfx/moc/MOC-09/particle_0.png" id="4_c38gl"]
 
 [sub_resource type="Gradient" id="Gradient_p3ww1"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)

@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c1gf7at3whf7l"]
 
 [ext_resource type="PackedScene" uid="uid://b3r8bwpvfeod3" path="res://scenes/npc/npc_base.tscn" id="1_base"]
-[ext_resource type="Resource" path="res://resources/npc/moc/city_lord.tres" id="2_data"]
-[ext_resource type="AnimationLibrary" path="res://assets/characters/npc/NPC02_chu_thanh/animations/chu_thanh_animations.tres" id="3_anim"]
-[ext_resource type="Texture2D" path="res://assets/characters/npc/NPC02_chu_thanh/spritesheets/chu_thanh_spritesheet.png" id="4_tex"]
+[ext_resource type="Resource" uid="uid://cn4ocenox0ysd" path="res://resources/npc/moc/city_lord.tres" id="2_data"]
+[ext_resource type="AnimationLibrary" uid="uid://comq18s4hkywg" path="res://assets/characters/npc/NPC02_chu_thanh/animations/chu_thanh_animations.tres" id="3_anim"]
+[ext_resource type="Texture2D" uid="uid://db4tgadqa07wx" path="res://assets/characters/npc/NPC02_chu_thanh/spritesheets/chu_thanh_spritesheet.png" id="4_tex"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.35
@@ -12,28 +12,26 @@ height = 1.85
 [sub_resource type="BoxShape3D" id="BoxShape3D_talk"]
 size = Vector3(2.4, 1.8, 2.4)
 
-[node name="CityLord" node_paths=PackedStringArray("interactable") instance=ExtResource("1_base")]
+[node name="CityLord" unique_id=1080003225 node_paths=PackedStringArray("interactable") instance=ExtResource("1_base")]
 data = ExtResource("2_data")
 interactable = NodePath("Direction/Interactable")
 direction = "left"
 use_8_directions = true
 
-[node name="CollisionShape3D" parent="." index="0"]
+[node name="CollisionShape3D" parent="." index="0" unique_id=692653151]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
 shape = SubResource("CapsuleShape3D_body")
 
-[node name="CollisionShape3D" parent="Direction/Interactable" parent_id_path=PackedInt32Array(827355837) index="0"]
+[node name="CollisionShape3D" parent="Direction/Interactable" parent_id_path=PackedInt32Array(827355837) index="0" unique_id=559674431]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.4)
 shape = SubResource("BoxShape3D_talk")
 
-[node name="AnimationPlayer" parent="." index="2"]
+[node name="AnimationPlayer" parent="." index="3" unique_id=1921030827]
 libraries/ = ExtResource("3_anim")
 
-[node name="Sprite3D" parent="." index="3"]
+[node name="Sprite3D" parent="." index="4" unique_id=680664117]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 texture = ExtResource("4_tex")
-hframes = 8
-vframes = 96
 
-[node name="PromptPoint" parent="." index="4"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+[node name="PromptPoint" parent="." index="5" unique_id=1157142945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)

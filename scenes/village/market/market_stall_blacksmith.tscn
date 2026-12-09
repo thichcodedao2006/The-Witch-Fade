@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cpcmw23dt5rb"]
 
 [ext_resource type="ArrayMesh" path="res://assets/meshes/market/market_stall_blacksmith.tres" id="1_jrdv7"]
 

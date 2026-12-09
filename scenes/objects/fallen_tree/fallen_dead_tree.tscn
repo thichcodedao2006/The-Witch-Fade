@@ -1,14 +1,14 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://qovghstcgtsr"]
 
-[ext_resource type="ArrayMesh" path="res://assets/meshes/fallen_tree/fallen_tree_stump.tres" id="1_r1ujv"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/fallen_tree/fallen_tree_stump_wood.tres" id="2_ob0xq"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/fallen_tree/fallen_tree_stump_soil.tres" id="3_ko0nd"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/fallen_tree/fallen_tree_trunk.tres" id="4_pv31s"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/fallen_tree/fallen_tree_trunk_wood.tres" id="5_ryme5"]
-[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="6_x4lw8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/dust/dust.png" id="7_0jhw6"]
-[ext_resource type="Script" path="res://scripts/objects/destructible_obstacle.gd" id="8_obs"]
-[ext_resource type="Script" path="res://scripts/area/obstacle_hurt_area_3d.gd" id="9_hurt"]
+[ext_resource type="ArrayMesh" uid="uid://brcgw4f7uyqiu" path="res://assets/meshes/fallen_tree/fallen_tree_stump.tres" id="1_r1ujv"]
+[ext_resource type="ArrayMesh" uid="uid://rykilyatj2wa" path="res://assets/meshes/fallen_tree/fallen_tree_stump_wood.tres" id="2_ob0xq"]
+[ext_resource type="ArrayMesh" uid="uid://7831g64hg215" path="res://assets/meshes/fallen_tree/fallen_tree_stump_soil.tres" id="3_ko0nd"]
+[ext_resource type="ArrayMesh" uid="uid://c7oqsvwndj85k" path="res://assets/meshes/fallen_tree/fallen_tree_trunk.tres" id="4_pv31s"]
+[ext_resource type="ArrayMesh" uid="uid://leoe5d1p0uwy" path="res://assets/meshes/fallen_tree/fallen_tree_trunk_wood.tres" id="5_ryme5"]
+[ext_resource type="Script" uid="uid://dfofvtwdlxlpy" path="res://scripts/components/health_component.gd" id="6_x4lw8"]
+[ext_resource type="Texture2D" uid="uid://cps76bn48es36" path="res://assets/sprites/dust/dust.png" id="7_0jhw6"]
+[ext_resource type="Script" uid="uid://bo0xpomvutp7v" path="res://scripts/objects/destructible_obstacle.gd" id="8_obs"]
+[ext_resource type="Script" uid="uid://x7ati6ktc5ye" path="res://scripts/area/obstacle_hurt_area_3d.gd" id="9_hurt"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_yjjqi"]
 height = 1.65
@@ -94,9 +94,7 @@ blocker_body = NodePath("TrunkBlocker")
 visuals = NodePath("FallenTrunk")
 burn_particles = NodePath("BurnParticles")
 destroy_particles = NodePath("DestroyParticles")
-persist_destroy = true
 accept_any_element = true
-is_burnable = true
 keep_root_on_destroy = true
 reward_xp = 12
 
@@ -143,7 +141,6 @@ collision_mask = 0
 monitoring = false
 script = ExtResource("9_hurt")
 element = 2
-required_element = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HurtArea3D" unique_id=1791508329]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 1.05, 0)

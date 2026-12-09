@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://jbt0o7mlapff"]
 
 [ext_resource type="ArrayMesh" path="res://assets/meshes/market/market_stall_goods.tres" id="1_4nyd5"]
 

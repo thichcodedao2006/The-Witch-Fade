@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c4j47eyr32c0p"]
 
 [ext_resource type="Script" uid="uid://d4klbu3tt4v3m" path="res://scenes/skills/player/moc/instances/root_area.gd" id="1_b851p"]
-[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-02/MOC-02_ground_frames.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" uid="uid://d2s4wskfsje3f" path="res://assets/vfx/moc/MOC-02/MOC-02_ground_frames.tres" id="2_frames"]
 [ext_resource type="Texture2D" uid="uid://c163qxen8ex8c" path="res://assets/vfx/moc/MOC-02/particle_2.png" id="3_qm105"]
 
 [sub_resource type="Gradient" id="Gradient_fade"]
@@ -17,6 +17,7 @@ emission_ring_axis = Vector3(0, 1, 0)
 emission_ring_height = 0.1
 emission_ring_radius = 1.9
 emission_ring_inner_radius = 0.6
+emission_ring_cone_angle = 90.0
 direction = Vector3(0, 1, 0)
 spread = 20.0
 initial_velocity_min = 0.3

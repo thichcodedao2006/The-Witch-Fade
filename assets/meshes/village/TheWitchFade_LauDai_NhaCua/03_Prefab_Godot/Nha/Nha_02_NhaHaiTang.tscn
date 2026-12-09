@@ -1,304 +1,304 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene format=3 uid="uid://i8u7ah62wa0h"]
 
-[ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Wall_UnevenBrick_Straight.gltf" id="1_r"]
-[ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Wall_UnevenBrick_Door_Round.gltf" id="2_r"]
-[ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Door_1_Round.gltf" id="3_r"]
-[ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Wall_UnevenBrick_Window_Wide_Round.gltf" id="4_r"]
-[ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Window_Wide_Round1.gltf" id="5_r"]
-[ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/WindowShutters_Wide_Round_Open.gltf" id="6_r"]
-[ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Corner_Exterior_Brick.gltf" id="7_r"]
-[ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Wall_Plaster_Window_Wide_Round.gltf" id="8_r"]
-[ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Wall_Plaster_Straight.gltf" id="9_r"]
-[ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Corner_Exterior_Wood.gltf" id="10_r"]
-[ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Floor_WoodDark.gltf" id="11_r"]
-[ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Roof_RoundTiles_6x8.gltf" id="12_r"]
-[ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Roof_Front_Brick6.gltf" id="13_r"]
-[ext_resource type="PackedScene" path="../../02_VillageKit_Medieval/glTF/Prop_Chimney.gltf" id="14_r"]
+[ext_resource type="PackedScene" uid="uid://c8t360yoscweh" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/Wall_UnevenBrick_Straight.gltf" id="1_r"]
+[ext_resource type="PackedScene" uid="uid://yjhs6fossgfp" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/Wall_UnevenBrick_Door_Round.gltf" id="2_r"]
+[ext_resource type="PackedScene" uid="uid://b7xo2kmn7kwbo" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/Door_1_Round.gltf" id="3_r"]
+[ext_resource type="PackedScene" uid="uid://wy870vkplf0i" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/Wall_UnevenBrick_Window_Wide_Round.gltf" id="4_r"]
+[ext_resource type="PackedScene" uid="uid://s72cgjle4l03" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/Window_Wide_Round1.gltf" id="5_r"]
+[ext_resource type="PackedScene" uid="uid://c42d77dihc6ti" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/WindowShutters_Wide_Round_Open.gltf" id="6_r"]
+[ext_resource type="PackedScene" uid="uid://befxkxiatighc" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/Corner_Exterior_Brick.gltf" id="7_r"]
+[ext_resource type="PackedScene" uid="uid://cikggp06wvfmn" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/Wall_Plaster_Window_Wide_Round.gltf" id="8_r"]
+[ext_resource type="PackedScene" uid="uid://c5jx61mk5s8tq" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/Wall_Plaster_Straight.gltf" id="9_r"]
+[ext_resource type="PackedScene" uid="uid://p126v8ffq7sw" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/Corner_Exterior_Wood.gltf" id="10_r"]
+[ext_resource type="PackedScene" uid="uid://dus6gvbe1x3ti" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/Floor_WoodDark.gltf" id="11_r"]
+[ext_resource type="PackedScene" uid="uid://c2i2mmsk2qbuv" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/Roof_RoundTiles_6x8.gltf" id="12_r"]
+[ext_resource type="PackedScene" uid="uid://c0nynpatir2g" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/Roof_Front_Brick6.gltf" id="13_r"]
+[ext_resource type="PackedScene" uid="uid://delad0njkp7q6" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/Prop_Chimney.gltf" id="14_r"]
 
-[node name="Nha_02_NhaHaiTang" type="Node3D"]
+[node name="Nha_02_NhaHaiTang" type="Node3D" unique_id=2122702161]
 editor_description = "Nhà 2 tầng 6×8 m: tầng trệt gạch đá, tầng trên vữa, cửa chớp"
 
-[node name="Wall_UnevenBrick_Straight_01" parent="." instance=ExtResource("1_r")]
+[node name="Wall_UnevenBrick_Straight_01" parent="." unique_id=956069822 instance=ExtResource("1_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 4)
 
-[node name="Wall_UnevenBrick_Door_Round_01" parent="." instance=ExtResource("2_r")]
+[node name="Wall_UnevenBrick_Door_Round_01" parent="." unique_id=1142148528 instance=ExtResource("2_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
 
-[node name="Door_1_Round_01" parent="." instance=ExtResource("3_r")]
+[node name="Door_1_Round_01" parent="." unique_id=69445338 instance=ExtResource("3_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53, 0, 3.9)
 
-[node name="Wall_UnevenBrick_Straight_02" parent="." instance=ExtResource("1_r")]
+[node name="Wall_UnevenBrick_Straight_02" parent="." unique_id=836451879 instance=ExtResource("1_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 4)
 
-[node name="Wall_UnevenBrick_Straight_03" parent="." instance=ExtResource("1_r")]
+[node name="Wall_UnevenBrick_Straight_03" parent="." unique_id=1058174120 instance=ExtResource("1_r")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2, 0, -4)
 
-[node name="Wall_UnevenBrick_Window_Wide_Round_01" parent="." instance=ExtResource("4_r")]
+[node name="Wall_UnevenBrick_Window_Wide_Round_01" parent="." unique_id=559023585 instance=ExtResource("4_r")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -4)
 
-[node name="Window_Wide_Round1_01" parent="." instance=ExtResource("5_r")]
+[node name="Window_Wide_Round1_01" parent="." unique_id=213478337 instance=ExtResource("5_r")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -4)
 
-[node name="WindowShutters_Wide_Round_Open_01" parent="." instance=ExtResource("6_r")]
+[node name="WindowShutters_Wide_Round_Open_01" parent="." unique_id=638937140 instance=ExtResource("6_r")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -4)
 
-[node name="Wall_UnevenBrick_Straight_04" parent="." instance=ExtResource("1_r")]
+[node name="Wall_UnevenBrick_Straight_04" parent="." unique_id=996716978 instance=ExtResource("1_r")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2, 0, -4)
 
-[node name="Wall_UnevenBrick_Window_Wide_Round_02" parent="." instance=ExtResource("4_r")]
+[node name="Wall_UnevenBrick_Window_Wide_Round_02" parent="." unique_id=1367869956 instance=ExtResource("4_r")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3, 0, -3)
 
-[node name="Window_Wide_Round1_02" parent="." instance=ExtResource("5_r")]
+[node name="Window_Wide_Round1_02" parent="." unique_id=1718443567 instance=ExtResource("5_r")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3, 0, -3)
 
-[node name="WindowShutters_Wide_Round_Open_02" parent="." instance=ExtResource("6_r")]
+[node name="WindowShutters_Wide_Round_Open_02" parent="." unique_id=755561008 instance=ExtResource("6_r")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3, 0, -3)
 
-[node name="Wall_UnevenBrick_Straight_05" parent="." instance=ExtResource("1_r")]
+[node name="Wall_UnevenBrick_Straight_05" parent="." unique_id=1446256825 instance=ExtResource("1_r")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3, 0, -1)
 
-[node name="Wall_UnevenBrick_Window_Wide_Round_03" parent="." instance=ExtResource("4_r")]
+[node name="Wall_UnevenBrick_Window_Wide_Round_03" parent="." unique_id=287660654 instance=ExtResource("4_r")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3, 0, 1)
 
-[node name="Window_Wide_Round1_03" parent="." instance=ExtResource("5_r")]
+[node name="Window_Wide_Round1_03" parent="." unique_id=555861806 instance=ExtResource("5_r")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3, 0, 1)
 
-[node name="WindowShutters_Wide_Round_Open_03" parent="." instance=ExtResource("6_r")]
+[node name="WindowShutters_Wide_Round_Open_03" parent="." unique_id=1512408197 instance=ExtResource("6_r")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3, 0, 1)
 
-[node name="Wall_UnevenBrick_Straight_06" parent="." instance=ExtResource("1_r")]
+[node name="Wall_UnevenBrick_Straight_06" parent="." unique_id=708588071 instance=ExtResource("1_r")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3, 0, 3)
 
-[node name="Wall_UnevenBrick_Window_Wide_Round_04" parent="." instance=ExtResource("4_r")]
+[node name="Wall_UnevenBrick_Window_Wide_Round_04" parent="." unique_id=707486019 instance=ExtResource("4_r")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3, 0, -3)
 
-[node name="Window_Wide_Round1_04" parent="." instance=ExtResource("5_r")]
+[node name="Window_Wide_Round1_04" parent="." unique_id=2020287825 instance=ExtResource("5_r")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3, 0, -3)
 
-[node name="WindowShutters_Wide_Round_Open_04" parent="." instance=ExtResource("6_r")]
+[node name="WindowShutters_Wide_Round_Open_04" parent="." unique_id=2025194537 instance=ExtResource("6_r")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3, 0, -3)
 
-[node name="Wall_UnevenBrick_Straight_07" parent="." instance=ExtResource("1_r")]
+[node name="Wall_UnevenBrick_Straight_07" parent="." unique_id=1577887062 instance=ExtResource("1_r")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3, 0, -1)
 
-[node name="Wall_UnevenBrick_Window_Wide_Round_05" parent="." instance=ExtResource("4_r")]
+[node name="Wall_UnevenBrick_Window_Wide_Round_05" parent="." unique_id=1269582783 instance=ExtResource("4_r")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3, 0, 1)
 
-[node name="Window_Wide_Round1_05" parent="." instance=ExtResource("5_r")]
+[node name="Window_Wide_Round1_05" parent="." unique_id=1078875741 instance=ExtResource("5_r")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3, 0, 1)
 
-[node name="WindowShutters_Wide_Round_Open_05" parent="." instance=ExtResource("6_r")]
+[node name="WindowShutters_Wide_Round_Open_05" parent="." unique_id=587991760 instance=ExtResource("6_r")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3, 0, 1)
 
-[node name="Wall_UnevenBrick_Straight_08" parent="." instance=ExtResource("1_r")]
+[node name="Wall_UnevenBrick_Straight_08" parent="." unique_id=21882069 instance=ExtResource("1_r")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3, 0, 3)
 
-[node name="Corner_Exterior_Brick_01" parent="." instance=ExtResource("7_r")]
+[node name="Corner_Exterior_Brick_01" parent="." unique_id=315045624 instance=ExtResource("7_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -4)
 
-[node name="Corner_Exterior_Brick_02" parent="." instance=ExtResource("7_r")]
+[node name="Corner_Exterior_Brick_02" parent="." unique_id=729311743 instance=ExtResource("7_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -4)
 
-[node name="Corner_Exterior_Brick_03" parent="." instance=ExtResource("7_r")]
+[node name="Corner_Exterior_Brick_03" parent="." unique_id=150273117 instance=ExtResource("7_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 4)
 
-[node name="Corner_Exterior_Brick_04" parent="." instance=ExtResource("7_r")]
+[node name="Corner_Exterior_Brick_04" parent="." unique_id=53151135 instance=ExtResource("7_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 4)
 
-[node name="Wall_Plaster_Window_Wide_Round_01" parent="." instance=ExtResource("8_r")]
+[node name="Wall_Plaster_Window_Wide_Round_01" parent="." unique_id=976660309 instance=ExtResource("8_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3, 4)
 
-[node name="Window_Wide_Round1_06" parent="." instance=ExtResource("5_r")]
+[node name="Window_Wide_Round1_06" parent="." unique_id=980687964 instance=ExtResource("5_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3, 4)
 
-[node name="WindowShutters_Wide_Round_Open_06" parent="." instance=ExtResource("6_r")]
+[node name="WindowShutters_Wide_Round_Open_06" parent="." unique_id=914649442 instance=ExtResource("6_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3, 4)
 
-[node name="Wall_Plaster_Window_Wide_Round_02" parent="." instance=ExtResource("8_r")]
+[node name="Wall_Plaster_Window_Wide_Round_02" parent="." unique_id=1901701774 instance=ExtResource("8_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 4)
 
-[node name="Window_Wide_Round1_07" parent="." instance=ExtResource("5_r")]
+[node name="Window_Wide_Round1_07" parent="." unique_id=2081618836 instance=ExtResource("5_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 4)
 
-[node name="WindowShutters_Wide_Round_Open_07" parent="." instance=ExtResource("6_r")]
+[node name="WindowShutters_Wide_Round_Open_07" parent="." unique_id=625634151 instance=ExtResource("6_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 4)
 
-[node name="Wall_Plaster_Window_Wide_Round_03" parent="." instance=ExtResource("8_r")]
+[node name="Wall_Plaster_Window_Wide_Round_03" parent="." unique_id=824702589 instance=ExtResource("8_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, 4)
 
-[node name="Window_Wide_Round1_08" parent="." instance=ExtResource("5_r")]
+[node name="Window_Wide_Round1_08" parent="." unique_id=1626945820 instance=ExtResource("5_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, 4)
 
-[node name="WindowShutters_Wide_Round_Open_08" parent="." instance=ExtResource("6_r")]
+[node name="WindowShutters_Wide_Round_Open_08" parent="." unique_id=713570520 instance=ExtResource("6_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, 4)
 
-[node name="Wall_Plaster_Window_Wide_Round_04" parent="." instance=ExtResource("8_r")]
+[node name="Wall_Plaster_Window_Wide_Round_04" parent="." unique_id=265983928 instance=ExtResource("8_r")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2, 3, -4)
 
-[node name="Window_Wide_Round1_09" parent="." instance=ExtResource("5_r")]
+[node name="Window_Wide_Round1_09" parent="." unique_id=1026763498 instance=ExtResource("5_r")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2, 3, -4)
 
-[node name="WindowShutters_Wide_Round_Open_09" parent="." instance=ExtResource("6_r")]
+[node name="WindowShutters_Wide_Round_Open_09" parent="." unique_id=1712655786 instance=ExtResource("6_r")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2, 3, -4)
 
-[node name="Wall_Plaster_Window_Wide_Round_05" parent="." instance=ExtResource("8_r")]
+[node name="Wall_Plaster_Window_Wide_Round_05" parent="." unique_id=1024748275 instance=ExtResource("8_r")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 3, -4)
 
-[node name="Window_Wide_Round1_10" parent="." instance=ExtResource("5_r")]
+[node name="Window_Wide_Round1_10" parent="." unique_id=617528067 instance=ExtResource("5_r")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 3, -4)
 
-[node name="WindowShutters_Wide_Round_Open_10" parent="." instance=ExtResource("6_r")]
+[node name="WindowShutters_Wide_Round_Open_10" parent="." unique_id=1576084782 instance=ExtResource("6_r")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 3, -4)
 
-[node name="Wall_Plaster_Window_Wide_Round_06" parent="." instance=ExtResource("8_r")]
+[node name="Wall_Plaster_Window_Wide_Round_06" parent="." unique_id=136401982 instance=ExtResource("8_r")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2, 3, -4)
 
-[node name="Window_Wide_Round1_11" parent="." instance=ExtResource("5_r")]
+[node name="Window_Wide_Round1_11" parent="." unique_id=670038100 instance=ExtResource("5_r")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2, 3, -4)
 
-[node name="WindowShutters_Wide_Round_Open_11" parent="." instance=ExtResource("6_r")]
+[node name="WindowShutters_Wide_Round_Open_11" parent="." unique_id=1590047884 instance=ExtResource("6_r")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2, 3, -4)
 
-[node name="Wall_Plaster_Straight_01" parent="." instance=ExtResource("9_r")]
+[node name="Wall_Plaster_Straight_01" parent="." unique_id=156909154 instance=ExtResource("9_r")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3, 3, -3)
 
-[node name="Wall_Plaster_Window_Wide_Round_07" parent="." instance=ExtResource("8_r")]
+[node name="Wall_Plaster_Window_Wide_Round_07" parent="." unique_id=605503336 instance=ExtResource("8_r")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3, 3, -1)
 
-[node name="Window_Wide_Round1_12" parent="." instance=ExtResource("5_r")]
+[node name="Window_Wide_Round1_12" parent="." unique_id=1530663298 instance=ExtResource("5_r")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3, 3, -1)
 
-[node name="WindowShutters_Wide_Round_Open_12" parent="." instance=ExtResource("6_r")]
+[node name="WindowShutters_Wide_Round_Open_12" parent="." unique_id=213179442 instance=ExtResource("6_r")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3, 3, -1)
 
-[node name="Wall_Plaster_Straight_02" parent="." instance=ExtResource("9_r")]
+[node name="Wall_Plaster_Straight_02" parent="." unique_id=937204698 instance=ExtResource("9_r")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3, 3, 1)
 
-[node name="Wall_Plaster_Window_Wide_Round_08" parent="." instance=ExtResource("8_r")]
+[node name="Wall_Plaster_Window_Wide_Round_08" parent="." unique_id=1878208959 instance=ExtResource("8_r")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3, 3, 3)
 
-[node name="Window_Wide_Round1_13" parent="." instance=ExtResource("5_r")]
+[node name="Window_Wide_Round1_13" parent="." unique_id=2031606656 instance=ExtResource("5_r")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3, 3, 3)
 
-[node name="WindowShutters_Wide_Round_Open_13" parent="." instance=ExtResource("6_r")]
+[node name="WindowShutters_Wide_Round_Open_13" parent="." unique_id=1053745191 instance=ExtResource("6_r")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3, 3, 3)
 
-[node name="Wall_Plaster_Straight_03" parent="." instance=ExtResource("9_r")]
+[node name="Wall_Plaster_Straight_03" parent="." unique_id=964494743 instance=ExtResource("9_r")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3, 3, -3)
 
-[node name="Wall_Plaster_Window_Wide_Round_09" parent="." instance=ExtResource("8_r")]
+[node name="Wall_Plaster_Window_Wide_Round_09" parent="." unique_id=141498345 instance=ExtResource("8_r")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3, 3, -1)
 
-[node name="Window_Wide_Round1_14" parent="." instance=ExtResource("5_r")]
+[node name="Window_Wide_Round1_14" parent="." unique_id=1082444714 instance=ExtResource("5_r")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3, 3, -1)
 
-[node name="WindowShutters_Wide_Round_Open_14" parent="." instance=ExtResource("6_r")]
+[node name="WindowShutters_Wide_Round_Open_14" parent="." unique_id=1248510922 instance=ExtResource("6_r")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3, 3, -1)
 
-[node name="Wall_Plaster_Straight_04" parent="." instance=ExtResource("9_r")]
+[node name="Wall_Plaster_Straight_04" parent="." unique_id=1955614017 instance=ExtResource("9_r")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3, 3, 1)
 
-[node name="Wall_Plaster_Window_Wide_Round_10" parent="." instance=ExtResource("8_r")]
+[node name="Wall_Plaster_Window_Wide_Round_10" parent="." unique_id=1105760902 instance=ExtResource("8_r")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3, 3, 3)
 
-[node name="Window_Wide_Round1_15" parent="." instance=ExtResource("5_r")]
+[node name="Window_Wide_Round1_15" parent="." unique_id=1095934274 instance=ExtResource("5_r")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3, 3, 3)
 
-[node name="WindowShutters_Wide_Round_Open_15" parent="." instance=ExtResource("6_r")]
+[node name="WindowShutters_Wide_Round_Open_15" parent="." unique_id=1234388709 instance=ExtResource("6_r")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3, 3, 3)
 
-[node name="Corner_Exterior_Wood_01" parent="." instance=ExtResource("10_r")]
+[node name="Corner_Exterior_Wood_01" parent="." unique_id=1751636081 instance=ExtResource("10_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3, -4)
 
-[node name="Corner_Exterior_Wood_02" parent="." instance=ExtResource("10_r")]
+[node name="Corner_Exterior_Wood_02" parent="." unique_id=470001451 instance=ExtResource("10_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3, -4)
 
-[node name="Corner_Exterior_Wood_03" parent="." instance=ExtResource("10_r")]
+[node name="Corner_Exterior_Wood_03" parent="." unique_id=946725905 instance=ExtResource("10_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3, 4)
 
-[node name="Corner_Exterior_Wood_04" parent="." instance=ExtResource("10_r")]
+[node name="Corner_Exterior_Wood_04" parent="." unique_id=1509035588 instance=ExtResource("10_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3, 4)
 
-[node name="Floor_WoodDark_01" parent="." instance=ExtResource("11_r")]
+[node name="Floor_WoodDark_01" parent="." unique_id=706034527 instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3, -3)
 
-[node name="Floor_WoodDark_02" parent="." instance=ExtResource("11_r")]
+[node name="Floor_WoodDark_02" parent="." unique_id=1876765639 instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3, -1)
 
-[node name="Floor_WoodDark_03" parent="." instance=ExtResource("11_r")]
+[node name="Floor_WoodDark_03" parent="." unique_id=2121702918 instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3, 1)
 
-[node name="Floor_WoodDark_04" parent="." instance=ExtResource("11_r")]
+[node name="Floor_WoodDark_04" parent="." unique_id=1974389533 instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3, 3)
 
-[node name="Floor_WoodDark_05" parent="." instance=ExtResource("11_r")]
+[node name="Floor_WoodDark_05" parent="." unique_id=1633784637 instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -3)
 
-[node name="Floor_WoodDark_06" parent="." instance=ExtResource("11_r")]
+[node name="Floor_WoodDark_06" parent="." unique_id=1065936250 instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -1)
 
-[node name="Floor_WoodDark_07" parent="." instance=ExtResource("11_r")]
+[node name="Floor_WoodDark_07" parent="." unique_id=1666497707 instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 1)
 
-[node name="Floor_WoodDark_08" parent="." instance=ExtResource("11_r")]
+[node name="Floor_WoodDark_08" parent="." unique_id=1474933343 instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 3)
 
-[node name="Floor_WoodDark_09" parent="." instance=ExtResource("11_r")]
+[node name="Floor_WoodDark_09" parent="." unique_id=1150998484 instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, -3)
 
-[node name="Floor_WoodDark_10" parent="." instance=ExtResource("11_r")]
+[node name="Floor_WoodDark_10" parent="." unique_id=983620939 instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, -1)
 
-[node name="Floor_WoodDark_11" parent="." instance=ExtResource("11_r")]
+[node name="Floor_WoodDark_11" parent="." unique_id=399497116 instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, 1)
 
-[node name="Floor_WoodDark_12" parent="." instance=ExtResource("11_r")]
+[node name="Floor_WoodDark_12" parent="." unique_id=833076914 instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, 3)
 
-[node name="Floor_WoodDark_13" parent="." instance=ExtResource("11_r")]
+[node name="Floor_WoodDark_13" parent="." unique_id=87557335 instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.01, -3)
 
-[node name="Floor_WoodDark_14" parent="." instance=ExtResource("11_r")]
+[node name="Floor_WoodDark_14" parent="." unique_id=494546345 instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.01, -1)
 
-[node name="Floor_WoodDark_15" parent="." instance=ExtResource("11_r")]
+[node name="Floor_WoodDark_15" parent="." unique_id=1433777425 instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.01, 1)
 
-[node name="Floor_WoodDark_16" parent="." instance=ExtResource("11_r")]
+[node name="Floor_WoodDark_16" parent="." unique_id=935043574 instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.01, 3)
 
-[node name="Floor_WoodDark_17" parent="." instance=ExtResource("11_r")]
+[node name="Floor_WoodDark_17" parent="." unique_id=781401915 instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -3)
 
-[node name="Floor_WoodDark_18" parent="." instance=ExtResource("11_r")]
+[node name="Floor_WoodDark_18" parent="." unique_id=1969658020 instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -1)
 
-[node name="Floor_WoodDark_19" parent="." instance=ExtResource("11_r")]
+[node name="Floor_WoodDark_19" parent="." unique_id=2046676627 instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 1)
 
-[node name="Floor_WoodDark_20" parent="." instance=ExtResource("11_r")]
+[node name="Floor_WoodDark_20" parent="." unique_id=1740249044 instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 3)
 
-[node name="Floor_WoodDark_21" parent="." instance=ExtResource("11_r")]
+[node name="Floor_WoodDark_21" parent="." unique_id=1127560783 instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, -3)
 
-[node name="Floor_WoodDark_22" parent="." instance=ExtResource("11_r")]
+[node name="Floor_WoodDark_22" parent="." unique_id=427718060 instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, -1)
 
-[node name="Floor_WoodDark_23" parent="." instance=ExtResource("11_r")]
+[node name="Floor_WoodDark_23" parent="." unique_id=968958309 instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 1)
 
-[node name="Floor_WoodDark_24" parent="." instance=ExtResource("11_r")]
+[node name="Floor_WoodDark_24" parent="." unique_id=591918765 instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 3)
 
-[node name="Roof_RoundTiles_6x8_01" parent="." instance=ExtResource("12_r")]
+[node name="Roof_RoundTiles_6x8_01" parent="." unique_id=378545967 instance=ExtResource("12_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
 
-[node name="Roof_Front_Brick6_01" parent="." instance=ExtResource("13_r")]
+[node name="Roof_Front_Brick6_01" parent="." unique_id=1943075335 instance=ExtResource("13_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 4)
 
-[node name="Roof_Front_Brick6_02" parent="." instance=ExtResource("13_r")]
+[node name="Roof_Front_Brick6_02" parent="." unique_id=1447727777 instance=ExtResource("13_r")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 6, -4)
 
-[node name="Prop_Chimney_01" parent="." instance=ExtResource("14_r")]
+[node name="Prop_Chimney_01" parent="." unique_id=1380354917 instance=ExtResource("14_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 7.4, -2)

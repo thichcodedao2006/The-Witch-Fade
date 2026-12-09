@@ -65,6 +65,8 @@ func change_area(area_path: String, spawn_id: String = "Default", options: Dicti
 	if not ResourceLoader.exists(area_path):
 		push_error("GameManager.change_area: không tìm thấy scene '%s'" % area_path)
 		return
+	# Load ở luồng nền trong lúc fade đen (không chặn khung hình).
+	ResourceLoader.load_threaded_request(area_path)
 
 	var skip_fade_out: bool = bool(options.get("skip_fade_out", false))
 	var fade_out_time: float = float(options.get("fade_out_time", FADE_TIME))
@@ -95,7 +97,10 @@ func change_area(area_path: String, spawn_id: String = "Default", options: Dicti
 			_current_area.queue_free()
 			await _current_area.tree_exited
 
-		var packed: PackedScene = load(area_path)
+		var packed := await _wait_threaded_scene(area_path)
+		if packed == null:
+			push_error("GameManager.change_area: lỗi load nền '%s', load lại kiểu thường" % area_path)
+			packed = load(area_path)
 		_current_area = packed.instantiate()
 		_world.add_child(_current_area)
 		current_area_path = area_path
@@ -120,7 +125,9 @@ func change_area(area_path: String, spawn_id: String = "Default", options: Dicti
 			arrival_walk_speed, arrival_walk_duration, arrival_camera_name, arrival_camera_hold
 		)
 	else:
-		var err: Error = get_tree().change_scene_to_file(area_path)
+		var packed := await _wait_threaded_scene(area_path)
+		var err: Error = get_tree().change_scene_to_packed(packed) if packed \
+			else get_tree().change_scene_to_file(area_path)
 		if err != OK:
 			push_error("GameManager.change_area: lỗi đổi scene '%s' (%d)" % [area_path, err])
 			await fade_to(0.0, fade_in_time)
@@ -184,6 +191,14 @@ func change_area(area_path: String, spawn_id: String = "Default", options: Dicti
 		CutsceneDirector.show_hud(self)
 	EventBus.area_change_finished.emit(area_path)
 	_is_changing = false
+
+## Chờ load_threaded_request() xong mà không chặn khung hình. Lỗi thì trả null.
+func _wait_threaded_scene(path: String) -> PackedScene:
+	while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		await get_tree().process_frame
+	if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_LOADED:
+		return null
+	return ResourceLoader.load_threaded_get(path) as PackedScene
 
 
 func _finish_arrival(

@@ -23,6 +23,10 @@ var _player: PlayerCharacter
 var _inventory: ItemInventory
 var _boss: EnemyCharacter = null
 var _suppress_fish_toast: StringName = &""
+## Dấu nhiệm vụ trên minimap: quét group QUEST_TARGET mỗi quest_marker_interval giây.
+var quest_marker_interval := 0.25
+var _quest_marker_timer := 0.0
+var _quest_marker_ids := {}
 	
 func _ready() -> void:
 	if hud == null:
@@ -60,6 +64,8 @@ func _ready() -> void:
 	bind_player(get_tree().get_first_node_in_group(Constants.Groups.PLAYER) as PlayerCharacter)
 	_redraw_tracker()
 	_refresh_consumable_slot()
+	_setup_world_map.call_deferred()      # đợi HUD gán xong @onready
+
 # =================== Thuộc về Player: nối trực tiếp ===================
 
 func bind_player(p: PlayerCharacter) -> void:
@@ -98,12 +104,45 @@ func _on_new_items_changed(has_new: bool) -> void:
 	if hud.book:
 		hud.book.set_tab_new("Túi đồ", has_new)
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if _player and is_instance_valid(_player):
 		hud.minimap.set_player_position(
 			Vector2(_player.global_position.x, _player.global_position.z))
 		var f := _player.forward()
 		hud.minimap.set_player_heading(Vector2(f.x, f.z))
+	_quest_marker_timer -= delta
+	if _quest_marker_timer <= 0.0:
+		_quest_marker_timer = quest_marker_interval
+		_sync_quest_markers()
+
+func _setup_world_map() -> void:
+	if hud.world_map == null:
+		return
+	hud.world_map.can_open = func() -> bool:
+		return GameManager.state == Constants.GameState.PLAYING \
+			and not DialogManager.is_running() \
+			and not CutsceneDirector.is_playing() \
+			and not (hud.book and hud.book.visible)
+	if hud.book:
+		hud.book.opened.connect(func(_page: String) -> void: hud.world_map.close())
+
+## Vẽ dấu nhiệm vụ (QuestIndicator trên NPC, QuestTarget trong level) lên minimap.
+func _sync_quest_markers() -> void:
+	var seen := {}
+	for n in get_tree().get_nodes_in_group(Constants.Groups.QUEST_TARGET):
+		if not n.has_method("get_minimap_marker"):
+			continue
+		var m: Dictionary = n.get_minimap_marker()
+		if m.is_empty():
+			continue
+		var id := "quest_%d" % n.get_instance_id()
+		hud.minimap.set_marker(id, m["kind"], m["pos"], true, m.get("color", Color.WHITE))
+		seen[id] = true
+	for id in _quest_marker_ids.keys():
+		if not seen.has(id):
+			hud.minimap.remove_marker(id)
+	_quest_marker_ids = seen
+
 # =================== Nghe EventBus ===================
 
 func _on_damage_dealt(target: Node, result: DamageResult) -> void:

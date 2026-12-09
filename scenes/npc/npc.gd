@@ -65,7 +65,7 @@ func _ready() -> void:
 		interactable.condition = can_talk
 	DialogManager.dialog_ended.connect(_on_dialog_ended)
 	if fsm == null and has_node("States/Idle"):
-		fsm = FSM.new(self, $States, $States/Idle, true)
+		fsm = FSM.new(self, $States, $States/Idle, false)
 	super._ready()
 
 # =================== Nói chuyện ===================

@@ -8,6 +8,8 @@ const ICONS := {
 	"quest_npc": preload("res://assets/ui/Man_01_HUD/02_Minimap/MM_Icon_QuestNPC.png"),
 	"checkpoint": preload("res://assets/ui/Man_01_HUD/02_Minimap/MM_Icon_Checkpoint.png"),
 	"enemy": preload("res://assets/ui/Man_01_HUD/02_Minimap/MM_Icon_Enemy.png"),
+	"new_quest": preload("res://assets/ui/Man_01_HUD/02_Minimap/MM_Icon_Objective.png"),
+	"goal": preload("res://assets/ui/Man_01_HUD/02_Minimap/MM_Icon_QuestNPC.png"),
 }
 @export var map_texture: Texture2D: set = set_map_texture
 ## vùng thế giới (toạ độ X,Z theo mét) mà ảnh bản đồ phủ
@@ -15,6 +17,9 @@ const ICONS := {
 @export var zoom := 1.0: set = set_zoom
 @export var min_zoom := 0.5
 @export var max_zoom := 3.0
+## Dấu "ghim" ra khỏi vòng minimap thì dính ở mép, cách mép bao nhiêu px.
+@export var edge_margin := 14.0
+
 
 @onready var _mask: Control = $Mask
 @onready var _layer: Control = $Mask/MapLayer
@@ -60,18 +65,21 @@ func set_player_heading(forward_xz: Vector2) -> void:
 	_player_icon.rotation = lerp_angle(_player_icon.rotation, target, 0.3)
 
 ## id: khoá tuỳ ý; kind: objective | quest_npc | checkpoint | enemy
-func set_marker(id: String, kind: String, world_xz: Vector2) -> void:
+## pinned: ra ngoài vòng thì dính ở mép (chỉ hướng cần đi).
+func set_marker(id: String, kind: String, world_xz: Vector2, pinned := false, tint := Color.WHITE) -> void:
+	if not ICONS.has(kind):
+		push_warning("TWFMinimap: không có loại dấu '%s'" % kind)
+		return
 	var m: TextureRect = _markers.get(id)
 	if m == null:
-		if not ICONS.has(kind):
-			push_warning("TWFMinimap: không có loại dấu '%s'" % kind)
-			return
 		m = TextureRect.new()
-		m.texture = ICONS[kind]
 		m.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_markers_root.add_child(m)
 		_markers[id] = m
+	m.texture = ICONS[kind]
+	m.modulate = tint
 	m.set_meta("w", world_xz)
+	m.set_meta("pin", pinned)
 	_update()
 
 func remove_marker(id: String) -> void:
@@ -86,8 +94,31 @@ func _to_map(w: Vector2) -> Vector2:
 func _update() -> void:
 	if not is_node_ready(): return
 	var c: Vector2 = _mask.size * 0.5
+	var radius := minf(c.x, c.y) - edge_margin
+	var pmap := _to_map(_player)
 	_layer.scale = Vector2(zoom, zoom)
-	_layer.position = c - _to_map(_player) * zoom
+	_layer.position = c - pmap * zoom
 	for m in _markers.values():
 		m.scale = Vector2.ONE / zoom
-		m.position = _to_map(m.get_meta("w")) - m.texture.get_size() * 0.5 / zoom
+		var p: Vector2 = _to_map(m.get_meta("w"))
+		if m.get_meta("pin", false):
+			var d := (p - pmap) * zoom          # khoảng cách trên màn hình (px)
+			if d.length() > radius:
+				p = pmap + d.normalized() * radius / zoom
+		m.position = p - m.texture.get_size() * 0.5 / zoom
+
+## Cho bản đồ lớn (TWFWorldMap) đọc lại.
+func get_area_name() -> String:
+	return _area_label.text
+
+func get_player_position() -> Vector2:
+	return _player
+
+func get_player_rotation() -> float:
+	return _player_icon.rotation
+
+func get_markers() -> Array:
+	var out := []
+	for m in _markers.values():
+		out.append({"texture": m.texture, "pos": m.get_meta("w"), "color": m.modulate})
+	return out

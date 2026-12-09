@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://rhes5tbmhf18"]
 
 [ext_resource type="Script" uid="uid://c28rm0qgxnquh" path="res://scripts/vfx/one_shot_effect.gd" id="1_fx"]
-[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-02/MOC-02_ground_frames.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" uid="uid://d2s4wskfsje3f" path="res://assets/vfx/moc/MOC-02/MOC-02_ground_frames.tres" id="2_frames"]
 [ext_resource type="Texture2D" uid="uid://ctwiotpxgpuew" path="res://assets/vfx/moc/MOC-02/particle_1.png" id="3_dirt"]
 [ext_resource type="Texture2D" uid="uid://b5ggg1od2py30" path="res://assets/vfx/moc/MOC-02/particle_3.png" id="4_sprout"]
 
@@ -24,7 +24,6 @@ gravity = Vector3(0, -8, 0)
 damping_min = 1.0
 damping_max = 2.5
 scale_min = 0.6
-scale_max = 1.0
 color_ramp = SubResource("GradientTexture1D_fade")
 
 [sub_resource type="StandardMaterial3D" id="Mat_dirt"]
@@ -48,6 +47,7 @@ emission_ring_axis = Vector3(0, 1, 0)
 emission_ring_height = 0.05
 emission_ring_radius = 0.9
 emission_ring_inner_radius = 0.6
+emission_ring_cone_angle = 90.0
 angle_max = 360.0
 direction = Vector3(0, 1, 0)
 spread = 20.0
@@ -72,11 +72,11 @@ particles_anim_loop = false
 material = SubResource("Mat_sprout")
 size = Vector2(0.4, 0.4)
 
-[node name="RootCastRing" type="Node3D"]
+[node name="RootCastRing" type="Node3D" unique_id=1021064865]
 script = ExtResource("1_fx")
 lifetime = 0.55
 
-[node name="Ring" type="AnimatedSprite3D" parent="."]
+[node name="Ring" type="AnimatedSprite3D" parent="." unique_id=1215271485]
 pixel_size = 0.03125
 axis = 1
 alpha_cut = 1
@@ -84,7 +84,7 @@ texture_filter = 0
 sprite_frames = ExtResource("2_frames")
 animation = &"cast_ring"
 
-[node name="DirtPuff" type="GPUParticles3D" parent="."]
+[node name="DirtPuff" type="GPUParticles3D" parent="." unique_id=1317815496]
 emitting = false
 amount = 10
 lifetime = 0.45
@@ -93,9 +93,8 @@ explosiveness = 1.0
 process_material = SubResource("PPM_dirt")
 draw_pass_1 = SubResource("Quad_dirt")
 
-[node name="Sprouts" type="GPUParticles3D" parent="."]
+[node name="Sprouts" type="GPUParticles3D" parent="." unique_id=1449435656]
 emitting = false
-amount = 8
 lifetime = 0.5
 one_shot = true
 explosiveness = 0.8

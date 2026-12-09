@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://dxeqwnfv31231"]
 
 [ext_resource type="Texture2D" uid="uid://028bibngxqdm" path="res://assets/monsters/moc/boar/vfx/BOAR-02/BOAR-02_sheet.png" id="1_sheet"]
 

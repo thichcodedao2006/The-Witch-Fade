@@ -29,6 +29,9 @@ enum Type { MAIN, SIDE }
 @export var hidden := false
 ## Tự lộ ra khi có tiến độ đầu tiên — kiểu "làm rồi mới biết".
 @export var reveal_on_progress := false
+## Nhiệm vụ khám phá (vd. câu cá): không hiện dấu trên minimap / bản đồ lớn — để người chơi tự tìm ra.
+## Dấu "!" / "?" trên đầu NPC vẫn hiện (chỉ thấy khi đã đến gần).
+@export var exploration := false
 
 @export_group("Phần thưởng")
 @export var reward_gold := 0

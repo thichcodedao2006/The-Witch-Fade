@@ -1,60 +1,52 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c7fiswtxx8ksc"]
 
-[ext_resource type="Script" path="res://ui/scripts/loadout_slot.gd" id="1_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_04_KyNang/04_ThanhKyNang/Loadout_Slot.png" id="2_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_04_KyNang/04_ThanhKyNang/Loadout_Slot_Mask.png" id="3_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_04_KyNang/04_ThanhKyNang/Loadout_Slot_Drop.png" id="4_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_04_KyNang/04_ThanhKyNang/Elem_Dot_moc.png" id="5_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_04_KyNang/04_ThanhKyNang/Loadout_Key_Tab.png" id="6_x"]
+[ext_resource type="Script" uid="uid://c55kiba5sl2g1" path="res://ui/scripts/loadout_slot.gd" id="1_x"]
+[ext_resource type="Texture2D" uid="uid://cbhbg5i75ospd" path="res://assets/ui/Man_04_KyNang/04_ThanhKyNang/Loadout_Slot.png" id="2_x"]
+[ext_resource type="Texture2D" uid="uid://dotmfk7aidlal" path="res://assets/ui/Man_04_KyNang/04_ThanhKyNang/Loadout_Slot_Mask.png" id="3_x"]
+[ext_resource type="Texture2D" uid="uid://qmrbna7hqojj" path="res://assets/ui/Man_04_KyNang/04_ThanhKyNang/Loadout_Slot_Drop.png" id="4_x"]
+[ext_resource type="Texture2D" uid="uid://dg27t3w4wf37x" path="res://assets/ui/Man_04_KyNang/04_ThanhKyNang/Elem_Dot_moc.png" id="5_x"]
+[ext_resource type="Texture2D" uid="uid://n24smj71bvdd" path="res://assets/ui/Man_04_KyNang/04_ThanhKyNang/Loadout_Key_Tab.png" id="6_x"]
 
-[node name="LoadoutSlot" type="Control"]
+[node name="LoadoutSlot" type="Control" unique_id=1623866829]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 104.0
 offset_bottom = 104.0
-mouse_filter = 0
 script = ExtResource("1_x")
 
-[node name="Slot" type="TextureRect" parent="."]
+[node name="Slot" type="TextureRect" parent="." unique_id=1060819361]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 104.0
 offset_bottom = 104.0
 mouse_filter = 2
 texture = ExtResource("2_x")
 
-[node name="Clip" type="TextureRect" parent="."]
+[node name="Clip" type="TextureRect" parent="." unique_id=1493993894]
+clip_children = 1
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 104.0
 offset_bottom = 104.0
 mouse_filter = 2
 texture = ExtResource("3_x")
-clip_children = 1
 
-[node name="Icon" type="TextureRect" parent="Clip"]
+[node name="Icon" type="TextureRect" parent="Clip" unique_id=2055328640]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 104.0
 offset_bottom = 104.0
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Drop" type="TextureRect" parent="."]
+[node name="Drop" type="TextureRect" parent="." unique_id=1258835285]
+visible = false
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 104.0
 offset_bottom = 104.0
 mouse_filter = 2
 texture = ExtResource("4_x")
-visible = false
 
-[node name="Dot" type="TextureRect" parent="."]
+[node name="Dot" type="TextureRect" parent="." unique_id=76353865]
+visible = false
 layout_mode = 0
 offset_left = 79.0
 offset_top = 79.0
@@ -62,9 +54,8 @@ offset_right = 105.0
 offset_bottom = 105.0
 mouse_filter = 2
 texture = ExtResource("5_x")
-visible = false
 
-[node name="Key" type="TextureRect" parent="."]
+[node name="Key" type="TextureRect" parent="." unique_id=1041211503]
 layout_mode = 0
 offset_left = 70.0
 offset_top = -10.0
@@ -73,25 +64,23 @@ offset_bottom = 32.0
 mouse_filter = 2
 texture = ExtResource("6_x")
 
-[node name="Label" type="Label" parent="Key"]
+[node name="Label" type="Label" parent="Key" unique_id=2093972740]
 layout_mode = 0
 offset_left = 4.0
 offset_top = 2.0
 offset_right = 38.0
 offset_bottom = 28.0
-mouse_filter = 2
 theme_type_variation = &"KeyTabLabel"
 text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Name" type="Label" parent="."]
+[node name="Name" type="Label" parent="." unique_id=1376319997]
 layout_mode = 0
 offset_left = -40.0
 offset_top = 108.0
 offset_right = 144.0
 offset_bottom = 138.0
-mouse_filter = 2
 theme_type_variation = &"InkBodyBold"
 text = "Trống"
 horizontal_alignment = 1
