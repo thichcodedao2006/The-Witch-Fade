@@ -1,0 +1,1182 @@
+{
+ "version": "v2.3",
+ "pixel_grid": 2,
+ "preview_px_per_m": 24,
+ "ground_ellipse_ratio": 0.5,
+ "assets": [
+  {
+   "name": "p_pixel",
+   "file": "vfx/p_pixel.png",
+   "w": 2,
+   "h": 2,
+   "frames": 1,
+   "fps": 12,
+   "loop": false,
+   "anchor": [
+    1,
+    1
+   ],
+   "blend": "normal",
+   "cat": "particle",
+   "tint": true,
+   "use": "Hạt 2×2 trắng — nhuộm màu khi spawn: phấn rơi, lấp lánh đạn, giọt bọt, tàn lửa nhỏ."
+  },
+  {
+   "name": "p_pixel4",
+   "file": "vfx/p_pixel4.png",
+   "w": 4,
+   "h": 4,
+   "frames": 1,
+   "fps": 12,
+   "loop": false,
+   "anchor": [
+    2,
+    2
+   ],
+   "blend": "normal",
+   "cat": "particle",
+   "tint": true,
+   "use": "Hạt 4×4 trắng — giọt mật/độc to, mảnh sáng."
+  },
+  {
+   "name": "p_spark_streak",
+   "file": "vfx/p_spark_streak.png",
+   "w": 16,
+   "h": 2,
+   "frames": 1,
+   "fps": 12,
+   "loop": false,
+   "anchor": [
+    15,
+    1
+   ],
+   "blend": "add",
+   "cat": "particle",
+   "tint": true,
+   "use": "Tia lửa/gió kéo dài theo vận tốc (đầu sáng bên phải). Kéo dài scale.x theo tốc độ."
+  },
+  {
+   "name": "p_smoke_puff",
+   "file": "vfx/p_smoke_puff.png",
+   "w": 16,
+   "h": 16,
+   "frames": 4,
+   "fps": 8,
+   "loop": false,
+   "anchor": [
+    8,
+    8
+   ],
+   "blend": "normal",
+   "cat": "particle",
+   "tint": true,
+   "use": "Khói / bụi / hơi độc — nhuộm màu, phóng to theo tuổi, alpha giảm."
+  },
+  {
+   "name": "p_ember",
+   "file": "vfx/p_ember.png",
+   "w": 4,
+   "h": 4,
+   "frames": 2,
+   "fps": 10,
+   "loop": true,
+   "anchor": [
+    2,
+    2
+   ],
+   "blend": "add",
+   "cat": "particle",
+   "use": "Tàn lửa bay lên, lắc ngang sin, nhấp nháy."
+  },
+  {
+   "name": "p_glow_soft",
+   "file": "vfx/p_glow_soft.png",
+   "w": 64,
+   "h": 64,
+   "frames": 1,
+   "fps": 12,
+   "loop": false,
+   "anchor": [
+    32,
+    32
+   ],
+   "blend": "add",
+   "cat": "particle",
+   "tint": true,
+   "use": "Quầng sáng mềm dùng cho mọi ánh sáng cộng (additive). Nhuộm màu + scale theo bán kính."
+  },
+  {
+   "name": "p_glow_ground",
+   "file": "vfx/p_glow_ground.png",
+   "w": 64,
+   "h": 32,
+   "frames": 1,
+   "fps": 12,
+   "loop": false,
+   "anchor": [
+    32,
+    16
+   ],
+   "blend": "add",
+   "cat": "particle",
+   "tint": true,
+   "use": "Quầng sáng dẹt trên mặt đất (elip 2:1)."
+  },
+  {
+   "name": "p_shard_chitin",
+   "file": "vfx/p_shard_chitin.png",
+   "w": 8,
+   "h": 8,
+   "frames": 8,
+   "fps": 14,
+   "loop": true,
+   "anchor": [
+    4,
+    4
+   ],
+   "blend": "normal",
+   "cat": "particle",
+   "use": "Mảnh vụn (chitin): 4 biến thể × 2 frame lật. Khi bay đổi frame mỗi 70 ms, chạm đất nảy 1 lần rồi nằm yên ở frame 0 và mờ dần."
+  },
+  {
+   "name": "p_shard_poison",
+   "file": "vfx/p_shard_poison.png",
+   "w": 8,
+   "h": 8,
+   "frames": 8,
+   "fps": 14,
+   "loop": true,
+   "anchor": [
+    4,
+    4
+   ],
+   "blend": "normal",
+   "cat": "particle",
+   "use": "Mảnh vụn (poison): 4 biến thể × 2 frame lật. Khi bay đổi frame mỗi 70 ms, chạm đất nảy 1 lần rồi nằm yên ở frame 0 và mờ dần."
+  },
+  {
+   "name": "p_shard_honey",
+   "file": "vfx/p_shard_honey.png",
+   "w": 8,
+   "h": 8,
+   "frames": 8,
+   "fps": 14,
+   "loop": true,
+   "anchor": [
+    4,
+    4
+   ],
+   "blend": "normal",
+   "cat": "particle",
+   "use": "Mảnh vụn (honey): 4 biến thể × 2 frame lật. Khi bay đổi frame mỗi 70 ms, chạm đất nảy 1 lần rồi nằm yên ở frame 0 và mờ dần."
+  },
+  {
+   "name": "p_shard_dirt",
+   "file": "vfx/p_shard_dirt.png",
+   "w": 8,
+   "h": 8,
+   "frames": 8,
+   "fps": 14,
+   "loop": true,
+   "anchor": [
+    4,
+    4
+   ],
+   "blend": "normal",
+   "cat": "particle",
+   "use": "Mảnh vụn (dirt): 4 biến thể × 2 frame lật. Khi bay đổi frame mỗi 70 ms, chạm đất nảy 1 lần rồi nằm yên ở frame 0 và mờ dần."
+  },
+  {
+   "name": "p_droplet_honey",
+   "file": "vfx/p_droplet_honey.png",
+   "w": 6,
+   "h": 8,
+   "frames": 1,
+   "fps": 12,
+   "loop": false,
+   "anchor": [
+    3,
+    6
+   ],
+   "blend": "normal",
+   "cat": "particle",
+   "use": "Giọt mật rơi (trọng lực 600–700)."
+  },
+  {
+   "name": "p_droplet_poison",
+   "file": "vfx/p_droplet_poison.png",
+   "w": 6,
+   "h": 8,
+   "frames": 1,
+   "fps": 12,
+   "loop": false,
+   "anchor": [
+    3,
+    6
+   ],
+   "blend": "normal",
+   "cat": "particle",
+   "use": "Giọt độc rơi."
+  },
+  {
+   "name": "fx_droplet_splat_honey",
+   "file": "vfx/fx_droplet_splat_honey.png",
+   "w": 16,
+   "h": 8,
+   "frames": 3,
+   "fps": 10,
+   "loop": false,
+   "anchor": [
+    8,
+    5
+   ],
+   "blend": "normal",
+   "cat": "particle",
+   "use": "Giọt chạm đất toé thành vết nhỏ (mưa mật sau Thiên thạch chúa).",
+   "variant": "honey"
+  },
+  {
+   "name": "fx_droplet_splat_poison",
+   "file": "vfx/fx_droplet_splat_poison.png",
+   "w": 16,
+   "h": 8,
+   "frames": 3,
+   "fps": 10,
+   "loop": false,
+   "anchor": [
+    8,
+    5
+   ],
+   "blend": "normal",
+   "cat": "particle",
+   "use": "Giọt chạm đất toé thành vết nhỏ (mưa mật sau Thiên thạch chúa).",
+   "variant": "poison"
+  },
+  {
+   "name": "fx_shockwave_red",
+   "file": "vfx/fx_shockwave_red.png",
+   "w": 96,
+   "h": 48,
+   "frames": 8,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    48,
+    24
+   ],
+   "blend": "normal",
+   "cat": "impact",
+   "code": "VFX_Shockwave_Ring",
+   "use": "Vòng sóng nở trên mặt đất, lõi trắng viền màu. Scale theo bán kính đòn: bán kính cuối = 44 px ở scale 1. Tầng Mạnh: phát 2 cái lệch 0,08 s (cái 2 màu white, scale ×1,35).",
+   "variant": "red"
+  },
+  {
+   "name": "fx_shockwave_orange",
+   "file": "vfx/fx_shockwave_orange.png",
+   "w": 96,
+   "h": 48,
+   "frames": 8,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    48,
+    24
+   ],
+   "blend": "normal",
+   "cat": "impact",
+   "code": "VFX_Shockwave_Ring",
+   "use": "Vòng sóng nở trên mặt đất, lõi trắng viền màu. Scale theo bán kính đòn: bán kính cuối = 44 px ở scale 1. Tầng Mạnh: phát 2 cái lệch 0,08 s (cái 2 màu white, scale ×1,35).",
+   "variant": "orange"
+  },
+  {
+   "name": "fx_shockwave_poison",
+   "file": "vfx/fx_shockwave_poison.png",
+   "w": 96,
+   "h": 48,
+   "frames": 8,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    48,
+    24
+   ],
+   "blend": "normal",
+   "cat": "impact",
+   "code": "VFX_Shockwave_Ring",
+   "use": "Vòng sóng nở trên mặt đất, lõi trắng viền màu. Scale theo bán kính đòn: bán kính cuối = 44 px ở scale 1. Tầng Mạnh: phát 2 cái lệch 0,08 s (cái 2 màu white, scale ×1,35).",
+   "variant": "poison"
+  },
+  {
+   "name": "fx_shockwave_honey",
+   "file": "vfx/fx_shockwave_honey.png",
+   "w": 96,
+   "h": 48,
+   "frames": 8,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    48,
+    24
+   ],
+   "blend": "normal",
+   "cat": "impact",
+   "code": "VFX_Shockwave_Ring",
+   "use": "Vòng sóng nở trên mặt đất, lõi trắng viền màu. Scale theo bán kính đòn: bán kính cuối = 44 px ở scale 1. Tầng Mạnh: phát 2 cái lệch 0,08 s (cái 2 màu white, scale ×1,35).",
+   "variant": "honey"
+  },
+  {
+   "name": "fx_shockwave_white",
+   "file": "vfx/fx_shockwave_white.png",
+   "w": 96,
+   "h": 48,
+   "frames": 8,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    48,
+    24
+   ],
+   "blend": "normal",
+   "cat": "impact",
+   "code": "VFX_Shockwave_Ring",
+   "use": "Vòng sóng nở trên mặt đất, lõi trắng viền màu. Scale theo bán kính đòn: bán kính cuối = 44 px ở scale 1. Tầng Mạnh: phát 2 cái lệch 0,08 s (cái 2 màu white, scale ×1,35).",
+   "variant": "white"
+  },
+  {
+   "name": "fx_shockwave_green",
+   "file": "vfx/fx_shockwave_green.png",
+   "w": 96,
+   "h": 48,
+   "frames": 8,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    48,
+    24
+   ],
+   "blend": "normal",
+   "cat": "impact",
+   "code": "VFX_Shockwave_Ring",
+   "use": "Vòng sóng nở trên mặt đất, lõi trắng viền màu. Scale theo bán kính đòn: bán kính cuối = 44 px ở scale 1. Tầng Mạnh: phát 2 cái lệch 0,08 s (cái 2 màu white, scale ×1,35).",
+   "variant": "green"
+  },
+  {
+   "name": "fx_impact_star",
+   "file": "vfx/fx_impact_star.png",
+   "w": 48,
+   "h": 48,
+   "frames": 3,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    24,
+    24
+   ],
+   "blend": "normal",
+   "cat": "impact",
+   "code": "VFX_Impact_Flash",
+   "use": "Sao 4 cánh trắng tại điểm chạm (đặt ở độ cao thân: y − 8…24 px). 3 frame ở 30 fps ≈ 0,1 s. Scale ×1,6 cho tầng Mạnh, ×2 cho Thiên thạch chúa."
+  },
+  {
+   "name": "fx_charge_glow_honey",
+   "file": "vfx/fx_charge_glow_honey.png",
+   "w": 64,
+   "h": 64,
+   "frames": 8,
+   "fps": 16,
+   "loop": false,
+   "anchor": [
+    32,
+    32
+   ],
+   "blend": "normal",
+   "cat": "charge",
+   "code": "VFX_QB_Charge_Glow",
+   "use": "Tụ sáng trước đòn: quầng lớn dần, vòng co lại, tia bị hút vào, nháy trắng 3 frame cuối. Kéo dài thời gian bằng cách chỉnh fps = 8 / thời gian tụ. Đặt tại STING hoặc MOUTH.",
+   "variant": "honey"
+  },
+  {
+   "name": "fx_charge_glow_poison",
+   "file": "vfx/fx_charge_glow_poison.png",
+   "w": 64,
+   "h": 64,
+   "frames": 8,
+   "fps": 16,
+   "loop": false,
+   "anchor": [
+    32,
+    32
+   ],
+   "blend": "normal",
+   "cat": "charge",
+   "code": "VFX_QB_Charge_Glow",
+   "use": "Tụ sáng trước đòn: quầng lớn dần, vòng co lại, tia bị hút vào, nháy trắng 3 frame cuối. Kéo dài thời gian bằng cách chỉnh fps = 8 / thời gian tụ. Đặt tại STING hoặc MOUTH.",
+   "variant": "poison"
+  },
+  {
+   "name": "fx_charge_glow_red",
+   "file": "vfx/fx_charge_glow_red.png",
+   "w": 64,
+   "h": 64,
+   "frames": 8,
+   "fps": 16,
+   "loop": false,
+   "anchor": [
+    32,
+    32
+   ],
+   "blend": "normal",
+   "cat": "charge",
+   "code": "VFX_QB_Charge_Glow",
+   "use": "Tụ sáng trước đòn: quầng lớn dần, vòng co lại, tia bị hút vào, nháy trắng 3 frame cuối. Kéo dài thời gian bằng cách chỉnh fps = 8 / thời gian tụ. Đặt tại STING hoặc MOUTH.",
+   "variant": "red"
+  },
+  {
+   "name": "fx_muzzle_honey",
+   "file": "vfx/fx_muzzle_honey.png",
+   "w": 40,
+   "h": 32,
+   "frames": 5,
+   "fps": 24,
+   "loop": false,
+   "anchor": [
+    10,
+    16
+   ],
+   "blend": "normal",
+   "cat": "shoot",
+   "code": "VFX_QB_Spike_Muzzle",
+   "use": "Lửa nòng hướng +x (xoay theo góc bắn). Đặt tại STING (gai) hoặc MOUTH (bom). Kèm: boss giật lùi 7 px (14 px với gai xuyên) trong 0,14 s.",
+   "variant": "honey"
+  },
+  {
+   "name": "fx_muzzle_poison",
+   "file": "vfx/fx_muzzle_poison.png",
+   "w": 40,
+   "h": 32,
+   "frames": 5,
+   "fps": 24,
+   "loop": false,
+   "anchor": [
+    10,
+    16
+   ],
+   "blend": "normal",
+   "cat": "shoot",
+   "code": "VFX_QB_Spike_Muzzle",
+   "use": "Lửa nòng hướng +x (xoay theo góc bắn). Đặt tại STING (gai) hoặc MOUTH (bom). Kèm: boss giật lùi 7 px (14 px với gai xuyên) trong 0,14 s.",
+   "variant": "poison"
+  },
+  {
+   "name": "fx_telegraph_circle_red",
+   "file": "vfx/fx_telegraph_circle_red.png",
+   "w": 128,
+   "h": 64,
+   "frames": 4,
+   "fps": 0,
+   "loop": false,
+   "anchor": [
+    64,
+    32
+   ],
+   "blend": "normal",
+   "cat": "telegraph",
+   "code": "VFX_Telegraph_Circle",
+   "use": "Không phải anim: frame 0 = viền, frame 1 = fill (scale từ 0→1 theo tiến độ cảnh báo), frame 2 = viền trắng (nháy 50 ms/lần khi tiến độ > 80%), frame 3 = viền mờ (bản \"quiet\"). Scale cả sheet sao cho bán kính ngang = bán kính đòn.",
+   "variant": "red"
+  },
+  {
+   "name": "fx_telegraph_circle_poison",
+   "file": "vfx/fx_telegraph_circle_poison.png",
+   "w": 128,
+   "h": 64,
+   "frames": 4,
+   "fps": 0,
+   "loop": false,
+   "anchor": [
+    64,
+    32
+   ],
+   "blend": "normal",
+   "cat": "telegraph",
+   "code": "VFX_Telegraph_Circle",
+   "use": "Không phải anim: frame 0 = viền, frame 1 = fill (scale từ 0→1 theo tiến độ cảnh báo), frame 2 = viền trắng (nháy 50 ms/lần khi tiến độ > 80%), frame 3 = viền mờ (bản \"quiet\"). Scale cả sheet sao cho bán kính ngang = bán kính đòn.",
+   "variant": "poison"
+  },
+  {
+   "name": "fx_telegraph_circle_honey",
+   "file": "vfx/fx_telegraph_circle_honey.png",
+   "w": 128,
+   "h": 64,
+   "frames": 4,
+   "fps": 0,
+   "loop": false,
+   "anchor": [
+    64,
+    32
+   ],
+   "blend": "normal",
+   "cat": "telegraph",
+   "code": "VFX_Telegraph_Circle",
+   "use": "Không phải anim: frame 0 = viền, frame 1 = fill (scale từ 0→1 theo tiến độ cảnh báo), frame 2 = viền trắng (nháy 50 ms/lần khi tiến độ > 80%), frame 3 = viền mờ (bản \"quiet\"). Scale cả sheet sao cho bán kính ngang = bán kính đòn.",
+   "variant": "honey"
+  },
+  {
+   "name": "fx_telegraph_circle_orange",
+   "file": "vfx/fx_telegraph_circle_orange.png",
+   "w": 128,
+   "h": 64,
+   "frames": 4,
+   "fps": 0,
+   "loop": false,
+   "anchor": [
+    64,
+    32
+   ],
+   "blend": "normal",
+   "cat": "telegraph",
+   "code": "VFX_Telegraph_Circle",
+   "use": "Không phải anim: frame 0 = viền, frame 1 = fill (scale từ 0→1 theo tiến độ cảnh báo), frame 2 = viền trắng (nháy 50 ms/lần khi tiến độ > 80%), frame 3 = viền mờ (bản \"quiet\"). Scale cả sheet sao cho bán kính ngang = bán kính đòn.",
+   "variant": "orange"
+  },
+  {
+   "name": "fx_royal_telegraph",
+   "file": "vfx/fx_royal_telegraph.png",
+   "w": 192,
+   "h": 96,
+   "frames": 8,
+   "fps": 12,
+   "loop": true,
+   "anchor": [
+    96,
+    48
+   ],
+   "blend": "normal",
+   "cat": "telegraph",
+   "code": "VFX_QB_Royal_Meteor",
+   "use": "Lớp phủ thêm cho vòng Thiên thạch chúa: 16 vạch trắng xoay, 3 vòng co vào tâm, dấu X. Đặt chồng lên fx_telegraph_circle_orange cùng tỉ lệ (bán kính 3 m)."
+  },
+  {
+   "name": "fx_telegraph_line_tile",
+   "file": "vfx/fx_telegraph_line_tile.png",
+   "w": 32,
+   "h": 16,
+   "frames": 4,
+   "fps": 16,
+   "loop": true,
+   "anchor": [
+    0,
+    8
+   ],
+   "blend": "normal",
+   "cat": "telegraph",
+   "code": "VFX_Telegraph_Line",
+   "use": "Tile lặp theo chiều dài đòn lao (UV scroll hoặc đổi frame). Fill thêm lớp đậm hơn chạy từ boss → điểm cuối theo tiến độ. Rộng dải = 2 m (hitbox boss)."
+  },
+  {
+   "name": "fx_formation_tile",
+   "file": "vfx/fx_formation_tile.png",
+   "w": 16,
+   "h": 16,
+   "frames": 2,
+   "fps": 11,
+   "loop": true,
+   "anchor": [
+    0,
+    8
+   ],
+   "blend": "normal",
+   "cat": "telegraph",
+   "code": "VFX_Bee_Formation_Line",
+   "use": "Ô dải vàng cho sóng ong; mỗi ô lệch pha 1 frame với ô bên cạnh tạo hiệu ứng nhấp nháy chạy. Dài 18 m, rộng = số ong × 1,1 m."
+  },
+  {
+   "name": "fx_fan_warn_honey",
+   "file": "vfx/fx_fan_warn_honey.png",
+   "w": 18,
+   "h": 4,
+   "frames": 2,
+   "fps": 0,
+   "loop": false,
+   "anchor": [
+    0,
+    2
+   ],
+   "blend": "normal",
+   "cat": "telegraph",
+   "code": "VFX_Fan_Warn",
+   "use": "Tile chấm cho vạch báo hướng bắn: frame 0 lặp dọc tia, frame 1 là đầu tia. Tia mọc từ 0 → 230 px trong nửa đầu thời gian cảnh báo, alpha giảm theo khoảng cách.",
+   "variant": "honey"
+  },
+  {
+   "name": "fx_fan_warn_poison",
+   "file": "vfx/fx_fan_warn_poison.png",
+   "w": 18,
+   "h": 4,
+   "frames": 2,
+   "fps": 0,
+   "loop": false,
+   "anchor": [
+    0,
+    2
+   ],
+   "blend": "normal",
+   "cat": "telegraph",
+   "code": "VFX_Fan_Warn",
+   "use": "Tile chấm cho vạch báo hướng bắn: frame 0 lặp dọc tia, frame 1 là đầu tia. Tia mọc từ 0 → 230 px trong nửa đầu thời gian cảnh báo, alpha giảm theo khoảng cách.",
+   "variant": "poison"
+  },
+  {
+   "name": "fx_fan_warn_red",
+   "file": "vfx/fx_fan_warn_red.png",
+   "w": 18,
+   "h": 4,
+   "frames": 2,
+   "fps": 0,
+   "loop": false,
+   "anchor": [
+    0,
+    2
+   ],
+   "blend": "normal",
+   "cat": "telegraph",
+   "code": "VFX_Fan_Warn",
+   "use": "Tile chấm cho vạch báo hướng bắn: frame 0 lặp dọc tia, frame 1 là đầu tia. Tia mọc từ 0 → 230 px trong nửa đầu thời gian cảnh báo, alpha giảm theo khoảng cách.",
+   "variant": "red"
+  },
+  {
+   "name": "fx_edge_arrow",
+   "file": "vfx/fx_edge_arrow.png",
+   "w": 24,
+   "h": 24,
+   "frames": 2,
+   "fps": 8,
+   "loop": true,
+   "anchor": [
+    12,
+    12
+   ],
+   "blend": "normal",
+   "cat": "telegraph",
+   "code": "VFX_Screen_Edge_Warn",
+   "use": "Mũi tên mép màn hình chỉ về thiên thạch ngoài khung; xoay về hướng điểm rơi, kẹp vào mép cách 14 px."
+  },
+  {
+   "name": "fx_net_ring_dash",
+   "file": "vfx/fx_net_ring_dash.png",
+   "w": 16,
+   "h": 4,
+   "frames": 1,
+   "fps": 12,
+   "loop": false,
+   "anchor": [
+    0,
+    2
+   ],
+   "blend": "normal",
+   "cat": "telegraph",
+   "code": "VFX_Net_Ring",
+   "use": "Đoạn vạch của vòng lưới Thu lưới: 24 đoạn đặt quanh elip bán kính 7 / 4 / 1,6 m, xoay −0,6 vòng/s, vòng co thêm 20 px → 0 trong 0,8 s."
+  },
+  {
+   "name": "fx_gale_dash",
+   "file": "vfx/fx_gale_dash.png",
+   "w": 32,
+   "h": 8,
+   "frames": 2,
+   "fps": 10,
+   "loop": true,
+   "anchor": [
+    16,
+    4
+   ],
+   "blend": "normal",
+   "cat": "telegraph",
+   "code": "VFX_Gale_Ring",
+   "use": "Vạch gió đặt 40 cái quanh elip 11 m tâm đấu trường, xoay 2 rad/s, bán kính dao động ±6 px. Hiện 5,6 s, vào/ra 0,4 s."
+  },
+  {
+   "name": "spr_spike_honey",
+   "file": "vfx/spr_spike_honey.png",
+   "w": 28,
+   "h": 12,
+   "frames": 2,
+   "fps": 28,
+   "loop": true,
+   "anchor": [
+    22,
+    6
+   ],
+   "blend": "normal",
+   "cat": "projectile",
+   "code": "VFX_QB_Spike",
+   "use": "Gai vàng (đánh xa GĐ1). Xoay theo vận tốc màn hình (vy đã nhân 0,5). Frame 1 có chấm lấp lánh, đổi frame mỗi 18 px quãng bay."
+  },
+  {
+   "name": "spr_spike_poison",
+   "file": "vfx/spr_spike_poison.png",
+   "w": 28,
+   "h": 12,
+   "frames": 2,
+   "fps": 28,
+   "loop": true,
+   "anchor": [
+    22,
+    6
+   ],
+   "blend": "normal",
+   "cat": "projectile",
+   "code": "VFX_QB_Poison_Spike",
+   "use": "Gai độc thường."
+  },
+  {
+   "name": "spr_spike_poison_big",
+   "file": "vfx/spr_spike_poison_big.png",
+   "w": 40,
+   "h": 16,
+   "frames": 2,
+   "fps": 28,
+   "loop": true,
+   "anchor": [
+    32,
+    8
+   ],
+   "blend": "normal",
+   "cat": "projectile",
+   "code": "VFX_QB_Poison_Spike",
+   "use": "Gai độc to (quạt 3 Cuồng phong, Bông gai 12 gai). Hitbox 20 px."
+  },
+  {
+   "name": "spr_spike_pierce",
+   "file": "vfx/spr_spike_pierce.png",
+   "w": 64,
+   "h": 24,
+   "frames": 2,
+   "fps": 28,
+   "loop": true,
+   "anchor": [
+    50,
+    12
+   ],
+   "blend": "normal",
+   "cat": "projectile",
+   "code": "VFX_Spike_Pierce",
+   "use": "Gai xuyên GĐ2: không biến mất khi trúng, chỉ gây đòn 1 lần."
+  },
+  {
+   "name": "fx_pierce_sonic",
+   "file": "vfx/fx_pierce_sonic.png",
+   "w": 24,
+   "h": 32,
+   "frames": 6,
+   "fps": 24,
+   "loop": false,
+   "anchor": [
+    12,
+    16
+   ],
+   "blend": "normal",
+   "cat": "projectile",
+   "code": "VFX_Spike_Pierce",
+   "use": "Vòng sóng âm dọc đường bay gai xuyên: spawn mỗi 34 px quãng bay, xoay theo góc bay (trục dài vuông góc hướng bay)."
+  },
+  {
+   "name": "fx_spike_stuck_honey",
+   "file": "vfx/fx_spike_stuck_honey.png",
+   "w": 20,
+   "h": 18,
+   "frames": 4,
+   "fps": 8,
+   "loop": false,
+   "anchor": [
+    8,
+    14
+   ],
+   "blend": "normal",
+   "cat": "projectile",
+   "code": "VFX_Spike_Stuck",
+   "use": "Gai cắm nghiêng vào đất khi hết tầm / chạm biên, tan dần 0,48 s (0,7 s với gai to). Lật ngang theo hướng bay. Kèm vòng sóng nhỏ r 20 px, 4–8 mảnh, vết độc nếu là gai tím.",
+   "variant": "honey"
+  },
+  {
+   "name": "fx_spike_stuck_poison",
+   "file": "vfx/fx_spike_stuck_poison.png",
+   "w": 20,
+   "h": 18,
+   "frames": 4,
+   "fps": 8,
+   "loop": false,
+   "anchor": [
+    8,
+    14
+   ],
+   "blend": "normal",
+   "cat": "projectile",
+   "code": "VFX_Spike_Stuck",
+   "use": "Gai cắm nghiêng vào đất khi hết tầm / chạm biên, tan dần 0,48 s (0,7 s với gai to). Lật ngang theo hướng bay. Kèm vòng sóng nhỏ r 20 px, 4–8 mảnh, vết độc nếu là gai tím.",
+   "variant": "poison"
+  },
+  {
+   "name": "spr_honey_bomb",
+   "file": "vfx/spr_honey_bomb.png",
+   "w": 20,
+   "h": 20,
+   "frames": 4,
+   "fps": 10,
+   "loop": true,
+   "anchor": [
+    10,
+    10
+   ],
+   "blend": "normal",
+   "cat": "projectile",
+   "code": "VFX_Honey_Bomb + Splash",
+   "use": "Bom mật độc phun từ MOUTH, bay vòng cung (đỉnh +110 px) tới tâm vùng trong 0,7 / 0,82 / 0,94 s. Rơi giọt p_droplet_poison 60% số frame."
+  },
+  {
+   "name": "spr_spike_rain",
+   "file": "vfx/spr_spike_rain.png",
+   "w": 8,
+   "h": 36,
+   "frames": 1,
+   "fps": 12,
+   "loop": false,
+   "anchor": [
+    4,
+    0
+   ],
+   "blend": "normal",
+   "cat": "projectile",
+   "code": "VFX_SpikeRain_Fall",
+   "use": "Gai mưa rơi thẳng đứng (đầu ở dưới = anchor). Rơi từ 320 px trong 65% cuối thời gian cảnh báo."
+  },
+  {
+   "name": "spr_spike_stake",
+   "file": "vfx/spr_spike_stake.png",
+   "w": 16,
+   "h": 40,
+   "frames": 2,
+   "fps": 12,
+   "loop": false,
+   "anchor": [
+    8,
+    38
+   ],
+   "blend": "normal",
+   "cat": "projectile",
+   "code": "VFX_Spike_Stake",
+   "use": "Gai cắm đợt cuối Thu lưới: frame 0 đứng 1 s (mọc trong 60 ms), frame 1 nứt rồi vỡ thành 8 p_shard_poison."
+  },
+  {
+   "name": "spr_meteor",
+   "file": "vfx/spr_meteor.png",
+   "w": 24,
+   "h": 24,
+   "frames": 6,
+   "fps": 12,
+   "loop": true,
+   "anchor": [
+    12,
+    12
+   ],
+   "blend": "normal",
+   "cat": "meteor",
+   "code": "VFX_Meteor_Fall",
+   "use": "Đá mật nóng chảy xoay. Rơi chéo: bắt đầu lệch +160 px x, cao 360 px → chạm đất đúng lúc hết cảnh báo (1 s). Kèm fx_meteor_tail + quầng p_glow_soft cam r 40 px."
+  },
+  {
+   "name": "spr_meteor_royal",
+   "file": "vfx/spr_meteor_royal.png",
+   "w": 56,
+   "h": 56,
+   "frames": 6,
+   "fps": 10,
+   "loop": true,
+   "anchor": [
+    28,
+    28
+   ],
+   "blend": "normal",
+   "cat": "meteor",
+   "code": "VFX_QB_Royal_Meteor",
+   "use": "Thiên thạch chúa (scale ×1 = bán kính lõi 22 px). Rơi 1,7 s. Kèm đuôi lửa ×2,8, khói đen 70% frame, quầng r 110 px."
+  },
+  {
+   "name": "fx_meteor_tail",
+   "file": "vfx/fx_meteor_tail.png",
+   "w": 64,
+   "h": 24,
+   "frames": 4,
+   "fps": 16,
+   "loop": true,
+   "anchor": [
+    4,
+    12
+   ],
+   "blend": "normal",
+   "cat": "meteor",
+   "code": "VFX_Meteor_Fall",
+   "use": "Đuôi lửa 7 lớp nhấp nháy, đuôi hướng +x → xoay ngược hướng rơi (lên-phải). Anchor đặt tại tâm đá."
+  },
+  {
+   "name": "fx_crater",
+   "file": "vfx/fx_crater.png",
+   "w": 64,
+   "h": 32,
+   "frames": 2,
+   "fps": 0,
+   "loop": false,
+   "anchor": [
+    32,
+    16
+   ],
+   "blend": "normal",
+   "cat": "meteor",
+   "code": "VFX_Meteor_Crater",
+   "use": "Hố: frame 0 nóng, crossfade sang frame 1 nguội trong 1,6 s (3,2 s với chúa) rồi mờ 40% cuối. Scale: bán kính 0,6 × r đòn (0,85 × với chúa)."
+  },
+  {
+   "name": "fx_ground_fire",
+   "file": "vfx/fx_ground_fire.png",
+   "w": 16,
+   "h": 24,
+   "frames": 6,
+   "fps": 12,
+   "loop": true,
+   "anchor": [
+    8,
+    22
+   ],
+   "blend": "normal",
+   "cat": "meteor",
+   "code": "VFX_Ground_Fire",
+   "use": "Đám lửa nhỏ quanh hố Thiên thạch chúa: 12 đám ở 0,3–1,2 r, sống 1,6–2,6 s, thu nhỏ dần; 10%/frame thả p_ember."
+  },
+  {
+   "name": "fx_crack_0",
+   "file": "vfx/fx_crack_0.png",
+   "w": 64,
+   "h": 32,
+   "frames": 2,
+   "fps": 0,
+   "loop": false,
+   "anchor": [
+    32,
+    16
+   ],
+   "blend": "normal",
+   "cat": "decal",
+   "code": "VFX_Ground_Crack / Honey_Scorch",
+   "variant": "v0",
+   "use": "Vết nứt (3 biến thể chọn ngẫu nhiên, xoay ngẫu nhiên 0/180°, lật ngang). Frame 0 = rãnh tối, frame 1 = viền sáng (trắng, nhuộm màu đòn, blend add) — viền tắt sau 75% thời gian. Scale theo bán kính đòn; sống 0,8 s (Vừa) / 1,8 s (Mạnh), mờ 40% cuối."
+  },
+  {
+   "name": "fx_crack_1",
+   "file": "vfx/fx_crack_1.png",
+   "w": 64,
+   "h": 32,
+   "frames": 2,
+   "fps": 0,
+   "loop": false,
+   "anchor": [
+    32,
+    16
+   ],
+   "blend": "normal",
+   "cat": "decal",
+   "code": "VFX_Ground_Crack / Honey_Scorch",
+   "variant": "v1",
+   "use": "Vết nứt (3 biến thể chọn ngẫu nhiên, xoay ngẫu nhiên 0/180°, lật ngang). Frame 0 = rãnh tối, frame 1 = viền sáng (trắng, nhuộm màu đòn, blend add) — viền tắt sau 75% thời gian. Scale theo bán kính đòn; sống 0,8 s (Vừa) / 1,8 s (Mạnh), mờ 40% cuối."
+  },
+  {
+   "name": "fx_crack_2",
+   "file": "vfx/fx_crack_2.png",
+   "w": 64,
+   "h": 32,
+   "frames": 2,
+   "fps": 0,
+   "loop": false,
+   "anchor": [
+    32,
+    16
+   ],
+   "blend": "normal",
+   "cat": "decal",
+   "code": "VFX_Ground_Crack / Honey_Scorch",
+   "variant": "v2",
+   "use": "Vết nứt (3 biến thể chọn ngẫu nhiên, xoay ngẫu nhiên 0/180°, lật ngang). Frame 0 = rãnh tối, frame 1 = viền sáng (trắng, nhuộm màu đòn, blend add) — viền tắt sau 75% thời gian. Scale theo bán kính đòn; sống 0,8 s (Vừa) / 1,8 s (Mạnh), mờ 40% cuối."
+  },
+  {
+   "name": "fx_scorch",
+   "file": "vfx/fx_scorch.png",
+   "w": 64,
+   "h": 32,
+   "frames": 1,
+   "fps": 0,
+   "loop": false,
+   "anchor": [
+    32,
+    16
+   ],
+   "blend": "normal",
+   "cat": "decal",
+   "code": "VFX_Ground_Crack / Honey_Scorch",
+   "use": "Vết mật cháy dưới thiên thạch và vết lao Ngòi chúa (đặt mỗi 1 m dọc đường lao, r 16 px, sống 1,4 s)."
+  },
+  {
+   "name": "fx_poison_pool",
+   "file": "vfx/fx_poison_pool.png",
+   "w": 160,
+   "h": 80,
+   "frames": 12,
+   "fps": 10,
+   "loop": false,
+   "anchor": [
+    80,
+    40
+   ],
+   "blend": "normal",
+   "cat": "zone",
+   "code": "VFX_Poison_Pool",
+   "loopFrom": 4,
+   "use": "Vũng độc r 3 m: frame 0–3 loang ra (0,3 s), frame 4–11 lặp sủi bọt. Sống 6 s; giây cuối nhấp nháy (alpha 0,85 ↔ 0,35 mỗi 90 ms) và mờ dần. Kèm quầng p_glow_ground tím alpha 0,25, khói p_smoke_puff tím bốc lên 30%/frame."
+  },
+  {
+   "name": "fx_honey_puddle",
+   "file": "vfx/fx_honey_puddle.png",
+   "w": 64,
+   "h": 32,
+   "frames": 8,
+   "fps": 8,
+   "loop": false,
+   "anchor": [
+    32,
+    16
+   ],
+   "blend": "normal",
+   "cat": "zone",
+   "code": "VFX_Honey_Puddle",
+   "loopFrom": 4,
+   "use": "Vũng mật bóng: frame 0–3 loang (0,18 s), 4–7 lặp lấp lánh. Thiên thạch chúa: r 3,3 m, sống 4,5 s, mờ giây cuối. Người chơi đứng trong: dính chân −50% tốc độ."
+  },
+  {
+   "name": "fx_poison_wake",
+   "file": "vfx/fx_poison_wake.png",
+   "w": 32,
+   "h": 16,
+   "frames": 6,
+   "fps": 15,
+   "loop": false,
+   "anchor": [
+    16,
+    8
+   ],
+   "blend": "normal",
+   "cat": "zone",
+   "code": "VFX_Poison_Wake",
+   "use": "Vệt độc đặt mỗi 1 m dọc đường Lao kích; chạy hết 6 frame trong 0,4 s rồi NỔ: fx_shockwave_poison r 26 px + 5 tia + khói, gây đòn Nhẹ nếu người chơi trong 26 px."
+  },
+  {
+   "name": "fx_hex_summon",
+   "file": "vfx/fx_hex_summon.png",
+   "w": 176,
+   "h": 96,
+   "frames": 8,
+   "fps": 11,
+   "loop": true,
+   "anchor": [
+    88,
+    48
+   ],
+   "blend": "normal",
+   "cat": "zone",
+   "code": "VFX_QB_Summon_Circle",
+   "use": "Lưới tổ ong sáng theo sóng từ tâm ra, dưới boss khi triệu hồi (5 s, vào/ra 0,3–0,4 s). Dùng chồng với sheet QBEE-03 call."
+  },
+  {
+   "name": "fx_honey_pillar",
+   "file": "vfx/fx_honey_pillar.png",
+   "w": 48,
+   "h": 256,
+   "frames": 4,
+   "fps": 8,
+   "loop": true,
+   "anchor": [
+    24,
+    256
+   ],
+   "blend": "add",
+   "cat": "zone",
+   "code": "VFX_QB_Honey_Pillar",
+   "use": "Cột sáng mật từ đất lên trời tại vị trí boss khi triệu hồi (5 s), thả p_ember vàng bay lên 50%/frame."
+  },
+  {
+   "name": "fx_punish_ring",
+   "file": "vfx/fx_punish_ring.png",
+   "w": 96,
+   "h": 48,
+   "frames": 1,
+   "fps": 0,
+   "loop": false,
+   "anchor": [
+    48,
+    24
+   ],
+   "blend": "normal",
+   "cat": "zone",
+   "code": "VFX_Punish_Window",
+   "use": "Vòng xanh dưới boss trong cửa sổ phản công: vẽ cung 0 → 360° × (1 − tiến độ) (radial fill shader), xoay chậm, alpha nhịp 0,6 ↔ 1."
+  },
+  {
+   "name": "fx_exhausted_stars",
+   "file": "vfx/fx_exhausted_stars.png",
+   "w": 48,
+   "h": 24,
+   "frames": 8,
+   "fps": 16,
+   "loop": true,
+   "anchor": [
+    24,
+    12
+   ],
+   "blend": "normal",
+   "cat": "zone",
+   "code": "VFX_QB_Exhausted",
+   "use": "3 sao xoay trên đầu boss (y − 150 px so với chân), kèm thở phì p_smoke_puff mỗi 0,45 s từ đầu."
+  },
+  {
+   "name": "fx_phase2_aura_back",
+   "file": "vfx/fx_phase2_aura_back.png",
+   "w": 128,
+   "h": 128,
+   "frames": 16,
+   "fps": 12,
+   "loop": true,
+   "anchor": [
+    64,
+    104
+   ],
+   "blend": "normal",
+   "cat": "zone",
+   "code": "VFX_QB_Phase2_Aura",
+   "use": "Lớp SAU thân boss (vẽ trước sprite): vòng ấn 2 lớp xoay ngược nhau, quầng đỏ, nửa xa của lưỡi lửa và mảnh tổ ong. Thêm tàn lửa p_ember bốc lên từ vòng (35%/frame) và quầng cam p_glow_soft r 80 a 0,2 quanh thân. Lặp 16 frame = 1,33 s, chạy suốt GĐ2."
+  },
+  {
+   "name": "fx_phase2_aura_front",
+   "file": "vfx/fx_phase2_aura_front.png",
+   "w": 128,
+   "h": 128,
+   "frames": 16,
+   "fps": 12,
+   "loop": true,
+   "anchor": [
+    64,
+    104
+   ],
+   "blend": "normal",
+   "cat": "zone",
+   "code": "VFX_QB_Phase2_Aura",
+   "use": "Lớp TRƯỚC thân boss (vẽ sau sprite): nửa gần camera của lưỡi lửa và mảnh tổ ong. Anchor = chân boss; mảnh tổ ong ở y − 78 so với anchor, cộng thêm lift của boss khi bay."
+  }
+ ]
+}

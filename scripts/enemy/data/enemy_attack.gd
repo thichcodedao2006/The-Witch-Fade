@@ -13,3 +13,7 @@ extends Resource
 @export var windup := 0.5             # gồng trước khi ra đòn, để người chơi kịp né
 @export var recover := 0.6            # đứng yên sau đòn
 @export var min_phase := 0            # chỉ dùng từ phase này trở đi
+@export var max_phase := -1           # chỉ dùng tới phase này (-1 = không giới hạn)
+
+func allowed_in_phase(p: int) -> bool:
+	return p >= min_phase and (max_phase < 0 or p <= max_phase)

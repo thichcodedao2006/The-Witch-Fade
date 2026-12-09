@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://b2r6ihyqi3scx" path="res://assets/models/map/tree.glb" id="2_7wxeb"]
 [ext_resource type="ArrayMesh" uid="uid://x3iqjjxr43w6" path="res://assets/models/map/tree.tres" id="3_weoh1"]
 [ext_resource type="PackedScene" uid="uid://b4lo0kcb1anae" path="res://scenes/camera/camera_rig.tscn" id="5_8ivcm"]
+[ext_resource type="PackedScene" uid="uid://rab4jibj8c7" path="res://scenes/enemy/moc/queen_bee.tscn" id="6_ajgsl"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_syyn5"]
 size = Vector3(24, 1, 24)
@@ -52,6 +53,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1, 4)
 
 [node name="Player" parent="." unique_id=1928380781 instance=ExtResource("1_8cg7g")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 4)
+hurt_invulnerable_time = 10000.0
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=944590681]
 transform = Transform3D(0.81915206, 0.46984634, -0.32898995, 0, 0.57357645, 0.81915206, 0.57357645, -0.6710101, 0.46984634, 0, 0, 0)
@@ -59,3 +61,16 @@ shadow_enabled = true
 
 [node name="CameraRig" parent="." unique_id=613861027 node_paths=PackedStringArray("target") instance=ExtResource("5_8ivcm")]
 target = NodePath("../Player")
+
+[node name="QueenBee" parent="." unique_id=614724691 instance=ExtResource("6_ajgsl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7858872, 0)
+aura_back_anim = &"fx_phase2_aura_back"
+aura_front_anim = &"fx_phase2_aura_front"
+evade_skill_id = &"QBEE-1E"
+max_vertical_speed = 8.0
+level_height = 2.0
+max_climb_levels = 1
+climb_hold = 0.6
+climb_on_patrol = false
+match_target_height_range = 6.0
+stuck_time_limit = 0.8
