@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NPCData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialog/data/npc_dialog.gd" id="1_dlg"]
+[ext_resource type="Script" path="res://scripts/npc/data/npc_data.gd" id="2_npc"]
+
+[sub_resource type="Resource" id="Dlg_shop_menu"]
+script = ExtResource("1_dlg")
+timeline = "equipment_shopkeeper_menu"
+
+[resource]
+script = ExtResource("2_npc")
+npc_id = &"equipment_shopkeeper"
+display_name = "Chủ Tiệm Trang Bị"
+walk_speed = 3.0
+idle_behavior = 0
+dialogs = Array[ExtResource("1_dlg")]([SubResource("Dlg_shop_menu")])

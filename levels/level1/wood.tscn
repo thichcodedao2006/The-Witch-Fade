@@ -76,6 +76,7 @@
 [ext_resource type="PackedScene" uid="uid://ca3534vabqnl8" path="res://scenes/npc/moc/carpenter.tscn" id="84_carpenter"]
 [ext_resource type="PackedScene" uid="uid://dr507oi47govi" path="res://scenes/objects/interactables/herb_bush.tscn" id="85_herb_pickup"]
 [ext_resource type="PackedScene" uid="uid://n71nwti1cbyj" path="res://scenes/npc/moc/merchant.tscn" id="86_merchant"]
+[ext_resource type="PackedScene" path="res://scenes/npc/moc/equipment_shopkeeper.tscn" id="86_equip_shopkeeper"]
 [ext_resource type="PackedScene" uid="uid://cgevamefi18qj" path="res://scenes/objects/interactables/disturbed_hive_khu1.tscn" id="87_disturbed_hive"]
 [ext_resource type="PackedScene" uid="uid://1slqg3o423pa" path="res://scenes/objects/village_fountain/village_fountain.tscn" id="88_4utn3"]
 [ext_resource type="PackedScene" uid="uid://fn7igrobf4ld" path="res://scenes/objects/interactables/aromatic_herb_bush.tscn" id="88_aromatic_herb"]
@@ -140,6 +141,18 @@ script = ExtResource("3_ejn1j")
 [sub_resource type="Resource" id="Resource_0hgts"]
 script = ExtResource("4_xghvy")
 fov = 35.0
+metadata/_custom_type_script = "uid://b8hhnqsugykly"
+
+[sub_resource type="Resource" id="Resource_shop_tween"]
+script = ExtResource("3_ejn1j")
+duration = 0.65
+transition = 7
+
+[sub_resource type="Resource" id="Resource_shop_cam3d"]
+script = ExtResource("4_xghvy")
+fov = 40.0
+near = 0.2
+far = 300.0
 metadata/_custom_type_script = "uid://b8hhnqsugykly"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_p8amr"]
@@ -410,6 +423,13 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="WaterCameraEnd" type="Marker3D" parent="PhantomCamera" unique_id=1579773279]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 447.90695, 9.119532, 111.35115)
+
+[node name="EquipmentShopCam" type="Node3D" parent="PhantomCamera"]
+transform = Transform3D(-1, 0, 0, 0, 0.987688, 0.156434, 0, 0.156434, -0.987688, 194.8, 3.6, 187.5)
+script = ExtResource("2_4hgso")
+tween_resource = SubResource("Resource_shop_tween")
+camera_3d_resource = SubResource("Resource_shop_cam3d")
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="Player" parent="." unique_id=1928380781 instance=ExtResource("player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 373.65295, 7.3310776, 33.056503)
@@ -743,6 +763,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 174.63084, 1.25, 163.29382)
 
 [node name="Merchant" parent="NPCs" unique_id=1122702699 instance=ExtResource("86_merchant")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199.05591, 1.25, 167.75546)
+
+[node name="EquipmentShopkeeper" parent="NPCs" instance=ExtResource("86_equip_shopkeeper")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 197, 1.25, 194.6)
+
+[node name="ShopComponent" parent="NPCs/EquipmentShopkeeper" index="8" node_paths=PackedStringArray("shop_camera")]
+shop_camera = NodePath("../../../PhantomCamera/EquipmentShopCam")
 
 [node name="OldHag" parent="NPCs" unique_id=246268884 instance=ExtResource("90_old_hag")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 365.38956, 1.3433547, 110.5)
@@ -1522,3 +1548,4 @@ script = ExtResource("23_h5udd")
 [editable path="GameCamera"]
 [editable path="Player"]
 [editable path="OpeningCutscene"]
+[editable path="NPCs/EquipmentShopkeeper"]
