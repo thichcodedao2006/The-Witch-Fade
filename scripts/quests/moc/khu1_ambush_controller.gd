@@ -90,8 +90,17 @@ func _bind_bee(bee: EnemyCharacter) -> void:
 func _swoop_bee(bee: EnemyCharacter, from_pos: Vector3, to_pos: Vector3) -> void:
 	if not is_instance_valid(bee):
 		return
-	bee.face_direction(to_pos - from_pos)
-	bee.play_anim(bee.anim_chase)
+	var flat_dir := to_pos - from_pos
+	flat_dir.y = 0.0
+	if flat_dir.length_squared() > 0.0001:
+		bee.direction = BaseCharacter.direction_to(from_pos, to_pos, bee.use_8_directions)
+	if bee.anim_player != null:
+		bee.anim_player.process_mode = Node.PROCESS_MODE_PAUSABLE
+		var swoop_anim := bee.resolve_animation("dive", bee.direction)
+		if swoop_anim == "":
+			swoop_anim = bee.resolve_animation(bee.anim_chase, bee.direction)
+		if swoop_anim != "":
+			bee.anim_player.play(swoop_anim)
 	# Tạo tween trên controller (không bị WorldHold tắt) để ong vẫn bay lao xuống mượt trong cutscene FREEZE.
 	var tw := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.tween_method(

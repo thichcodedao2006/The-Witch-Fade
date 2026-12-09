@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://scripts/area/area_transition_zone.gd" id="8_trzone"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="8_8xwj1"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="9_rtaqq"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="9_camres"]
 [ext_resource type="Script" uid="uid://bo2po3pv1nn58" path="res://scripts/area/quest_zone.gd" id="10_qzone"]
 [ext_resource type="Script" path="res://scripts/objects/beehive_mound.gd" id="11_mound"]
 
@@ -34,6 +35,12 @@ size = Vector3(22, 6.5, 17.5)
 script = ExtResource("9_rtaqq")
 duration = 0.75
 transition = 7
+
+[sub_resource type="Resource" id="Resource_cave_cam_3d"]
+script = ExtResource("9_camres")
+fov = 38.0
+near = 0.5
+far = 300.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_j8fm1"]
 size = Vector3(2.9, 2.9, 2.4)
@@ -136,19 +143,20 @@ transform = Transform3D(1, 0, 0, 0, 0.9877, 0.1564, 0, -0.1564, 0.9877, 0, 3.2, 
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 13.5)
 
 [node name="EliteInsidePoint" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 4.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 4)
 
 [node name="CaveMouthLookPoint" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 7.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 7.6)
 
 [node name="EliteCamFinalPoint" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.9877, 0.1564, 0, -0.1564, 0.9877, 0, 3.0, 16.5)
+transform = Transform3D(1, 0, 0, 0, 0.9877, 0.1564, 0, -0.1564, 0.9877, 0, 3.3, 19.2)
 
 [node name="EntranceCam" type="Node3D" parent="." unique_id=1028633279]
 transform = Transform3D(1, 0, 0, 0, 0.9877, 0.1564, 0, -0.1564, 0.9877, 0, 3.1, 15.8)
 top_level = true
 script = ExtResource("8_8xwj1")
 tween_resource = SubResource("Resource_e88eo")
+camera_3d_resource = SubResource("Resource_cave_cam_3d")
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="ExitArrivalCam" type="Node3D" parent="."]
@@ -156,6 +164,7 @@ transform = Transform3D(1, 0, 0, 0, 0.9877, 0.1564, 0, -0.1564, 0.9877, 0, 3.2, 
 top_level = true
 script = ExtResource("8_8xwj1")
 tween_resource = SubResource("Resource_e88eo")
+camera_3d_resource = SubResource("Resource_cave_cam_3d")
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="EntranceTransition" type="Area3D" parent="." unique_id=1027356567 node_paths=PackedStringArray("focus_camera", "camera_start_point", "camera_end_point", "walk_target", "disable_collider_on_walk", "locked_repel_point")]

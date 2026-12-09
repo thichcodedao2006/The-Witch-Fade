@@ -27,6 +27,13 @@ func _ready() -> void:
 	setup_hit_area(hit_area, data.get_power(level), statuses)
 	fit_hit_area(hit_area)
 
+	# Đồng bộ kích thước vũng độc nằm phẳng trên mặt đất với bán kính area_size thực tế (1.9 m = gốc Ong Chúa)
+	lay_flat(sprite, 0.08)
+	var area_sz := data.get_area_size(level)
+	if area_sz.x > 0.0:
+		var ratio := area_sz.x / 1.9
+		sprite.scale = Vector3(ratio, 1.0, 2.0 * ratio)
+
 	_spawn_splash()
 	if sprite.sprite_frames and sprite.sprite_frames.has_animation(&"puddle_start"):
 		sprite.play(&"puddle_start")

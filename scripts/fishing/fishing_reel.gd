@@ -33,6 +33,8 @@ var progress: float = 0.0
 var phase: int = 0
 var phase_count: int = 1
 var time_left: float = 0.0
+## Khóa đồng hồ hết giờ trong lượt hướng dẫn đầu tiên để người chơi không bị tuột cá khi đọc.
+var freeze_timer: bool = false
 
 var _fall_scale: float = 1.0
 var _transition: float = 0.0
@@ -90,10 +92,11 @@ func tick(delta: float) -> Event:
 		_pick_zone(zone_center)
 		return Event.PHASE_CLEARED
 
-	time_left -= delta
-	if time_left <= 0.0:
-		time_left = 0.0
-		return Event.TIMED_OUT
+	if not freeze_timer:
+		time_left -= delta
+		if time_left <= 0.0:
+			time_left = 0.0
+			return Event.TIMED_OUT
 	return Event.NONE
 
 

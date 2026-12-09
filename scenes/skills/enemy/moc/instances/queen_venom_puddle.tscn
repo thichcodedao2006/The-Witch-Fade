@@ -33,11 +33,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 shape = SubResource("CylinderShape3D_puddle")
 
 [node name="Sprite" type="AnimatedSprite3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-sorting_offset = -0.2
-offset = Vector2(0, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0.08, 0)
+sorting_offset = -0.1
 pixel_size = 0.042
-billboard = 1
+axis = 1
+double_sided = true
 texture_filter = 0
 sprite_frames = ExtResource("3_frames")
 animation = &"puddle_start"
