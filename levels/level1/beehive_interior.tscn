@@ -389,13 +389,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.9, -2)
 
 [node name="QueenBee" parent="Enemies" unique_id=1494104679 instance=ExtResource("16_7w1u4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1, -67.5)
-summon_max_alive = 3
-summon_below_health_ratio = 0.85
-phase1_extra_cooldowns = {
-&"QBEE-01": 1.5,
-&"QBEE-02": 1.5,
-&"QBEE-03": 5.0
-}
+aura_back_anim = &"fx_phase2_aura_back"
+aura_front_anim = &"fx_phase2_aura_front"
+evade_skill_id = &"QBEE-1E"
 wait_for_intro = true
 intro_done_flag = "moc.hive.queen_intro"
 max_vertical_speed = 8.0

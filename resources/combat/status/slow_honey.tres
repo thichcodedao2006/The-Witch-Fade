@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://dba3t1xtfqlv"]
+
+[ext_resource type="Script" uid="uid://gprm48dq260n" path="res://resources/combat/status_data.gd" id="1_status"]
+[ext_resource type="Script" uid="uid://bitjutbw28a0t" path="res://resources/combat/state_modifier.gd" id="2_mod"]
+
+[sub_resource type="Resource" id="Mod_0"]
+script = ExtResource("2_mod")
+stat = 5
+op = 2
+value = 0.5
+stack_group = &"slow"
+
+[resource]
+script = ExtResource("1_status")
+id = &"slow_honey"
+display_name = "Dính mật"
+element = 2
+duration = 0.8
+tags = Array[StringName]([&"slow"])
+is_control = true
+modifiers = Array[ExtResource("2_mod")]([SubResource("Mod_0")])
+boss_rule = 3

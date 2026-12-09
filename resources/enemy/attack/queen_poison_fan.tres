@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="QueenSkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/data/enemy/queen_skill_data.gd" id="2_74c1p"]
+[ext_resource type="PackedScene" path="res://scenes/skills/enemy/moc/skills/queen_poison_fan_skill.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("2_74c1p")
+params = {
+&"bloom_charge": 0.5,
+&"bloom_count": 0,
+&"bloom_size": 1.2,
+&"bloom_speed": 13.5,
+&"charge_dur": 0.25,
+&"fan_deg": 50.0,
+&"lead_time": 0.5,
+&"odd_wave_offset_deg": 0.0,
+&"pierce_every": 0,
+&"pierce_size": 1.3,
+&"pierce_speed": 22.5,
+&"spike_interval": 0.15,
+&"spike_range": 22.0,
+&"spike_size": 1.0,
+&"spike_speed": 15.0,
+&"spikes_per_wave": 5,
+&"warn_color": Color(0.65, 0.3, 1, 0.9),
+&"warn_time": 0.2,
+&"wave_gap": 0.1,
+&"waves": 3
+}
+id = &"QBEE-11"
+display_name = "Bắn gai độc"
+element = 2
+power = Array[float]([10.0, 10.0])
+cooldown = Array[float]([7.0, 7.0])
+knockback = Array[float]([2.0, 2.0])
+scene = ExtResource("2_scene")

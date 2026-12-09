@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/skills/enemy/moc/instances/queen_swarm_bee.gd" id="1_bee"]
+[ext_resource type="Texture2D" uid="uid://qouyom2dmptu" path="res://assets/monsters/moc/bee/spritesheets/bee_spritesheet.png" id="2_tex"]
+[ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="3_hit"]
+[ext_resource type="Script" path="res://scripts/area/hurt_area_3d.gd" id="4_hurt"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="5_hp"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bee"]
+radius = 0.5
+
+[node name="QueenSwarmBee" type="Node3D" node_paths=PackedStringArray("sprite", "hit_area", "hurt_area", "health")]
+script = ExtResource("1_bee")
+sprite = NodePath("Sprite3D")
+hit_area = NodePath("HitArea3D")
+hurt_area = NodePath("HurtArea3D")
+health = NodePath("HealthComponent")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
+offset = Vector2(0, 42)
+pixel_size = 0.03125
+billboard = 1
+texture_filter = 0
+texture = ExtResource("2_tex")
+hframes = 8
+vframes = 56
+frame = 32
+
+[node name="HitArea3D" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("3_hit")
+element = 2
+auto_hit_on_enter = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitArea3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("SphereShape3D_bee")
+
+[node name="HealthComponent" type="Node3D" parent="."]
+script = ExtResource("5_hp")
+max_health = 20.0
+
+[node name="HurtArea3D" type="Area3D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_hurt")
+element = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtArea3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("SphereShape3D_bee")
