@@ -1,0 +1,630 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/scripts/main_menu/main_menu.gd" id="1_m"]
+[ext_resource type="Theme" path="res://ui/theme/twf_theme.tres" id="2_m"]
+[ext_resource type="Script" path="res://ui/scripts/main_menu/menu_witch_caster.gd" id="3_m"]
+[ext_resource type="Script" path="res://ui/scripts/main_menu/menu_falling_leaves.gd" id="4_m"]
+[ext_resource type="Shader" path="res://ui/shaders/main_menu/menu_wind_sway.gdshader" id="5_m"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_05_MenuChinh/01_NenCanh/MM_BG_Forest_Back.png" id="6_m"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_05_MenuChinh/01_NenCanh/MM_BG_Forest_Front.png" id="7_m"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_05_MenuChinh/02_HieuUng/MM_FX_Glow.png" id="8_m"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_05_MenuChinh/02_HieuUng/MM_FX_Flame.png" id="9_m"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_05_MenuChinh/02_HieuUng/MM_FX_Spark.png" id="10_m"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_05_MenuChinh/02_HieuUng/MM_FX_Leaf.png" id="11_m"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_05_MenuChinh/02_HieuUng/MM_FX_LightRay.png" id="12_m"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_05_MenuChinh/03_Nut/MM_Menu_HoverGlow.png" id="13_m"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_05_MenuChinh/03_Nut/MM_Menu_Marker.png" id="14_m"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_05_MenuChinh/03_Nut/MM_Title_Ornament.png" id="15_m"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_05_MenuChinh/04_NhanVat/MM_Hero_Caster.png" id="16_m"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Vignette.png" id="17_m"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Popup_Panel.png" id="18_m"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Ink_Rule.png" id="19_m"]
+[ext_resource type="FontFile" path="res://assets/ui/04_Fonts/GrenzeGotisch.ttf" id="20_m"]
+[ext_resource type="FontFile" path="res://assets/ui/04_Fonts/Texturina.ttf" id="21_m"]
+[ext_resource type="PackedScene" path="res://ui/scenes/settings/settings_page.tscn" id="22_m"]
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
+
+[sub_resource type="ShaderMaterial" id="WindBack"]
+shader = ExtResource("5_m")
+shader_parameter/strength = 3.0
+shader_parameter/speed = 0.7
+shader_parameter/wave_scale = 2.5
+shader_parameter/anchor_power = 1.6
+shader_parameter/gust_strength = 0.6
+shader_parameter/blur_radius = 0.6
+shader_parameter/tint = Color(0.86, 0.82, 0.82, 1)
+
+[sub_resource type="ShaderMaterial" id="WindFront"]
+shader = ExtResource("5_m")
+shader_parameter/strength = 14.0
+shader_parameter/speed = 0.9
+shader_parameter/wave_scale = 1.6
+shader_parameter/anchor_power = 0.8
+shader_parameter/gust_strength = 0.8
+shader_parameter/blur_radius = 1.6
+shader_parameter/tint = Color(0.72, 0.66, 0.62, 1)
+
+[sub_resource type="Gradient" id="ShadeG"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.035, 0.025, 0.03, 0.86, 0.035, 0.025, 0.03, 0.5, 0.035, 0.025, 0.03, 0)
+
+[sub_resource type="GradientTexture2D" id="ShadeT"]
+gradient = SubResource("ShadeG")
+width = 256
+height = 4
+fill_to = Vector2(1, 0)
+
+[sub_resource type="Gradient" id="FlameG"]
+offsets = PackedFloat32Array(0, 0.18, 0.5, 0.8, 1)
+colors = PackedColorArray(1, 0.82, 0.45, 0.5, 1, 0.55, 0.15, 0.5, 0.9, 0.28, 0.06, 0.42, 0.55, 0.1, 0.03, 0.22, 0.25, 0.04, 0.02, 0)
+
+[sub_resource type="Curve" id="FlameC"]
+_data = [Vector2(0, 0.55), 0.0, 1.2, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.15), -1.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="SparkG"]
+offsets = PackedFloat32Array(0, 0.2, 1)
+colors = PackedColorArray(1, 0.95, 0.7, 0, 1, 0.75, 0.3, 1, 1, 0.35, 0.1, 0)
+
+[sub_resource type="Gradient" id="CrackleG"]
+offsets = PackedFloat32Array(0, 0.25, 1)
+colors = PackedColorArray(1, 1, 0.9, 1, 1, 0.8, 0.4, 1, 1, 0.4, 0.1, 0)
+
+[sub_resource type="Gradient" id="LeafG"]
+offsets = PackedFloat32Array(0, 0.1, 0.85, 1)
+colors = PackedColorArray(0.7, 0.78, 0.45, 0, 0.7, 0.78, 0.45, 0.7, 0.8, 0.62, 0.32, 0.7, 0.8, 0.58, 0.3, 0)
+
+[sub_resource type="Gradient" id="MoteG"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(1, 0.85, 0.55, 0, 1, 0.85, 0.55, 0.7, 1, 0.8, 0.5, 0.5, 1, 0.8, 0.5, 0)
+
+[sub_resource type="StyleBoxEmpty" id="Empty"]
+
+[sub_resource type="StyleBoxTexture" id="PopupBox"]
+texture = ExtResource("18_m")
+texture_margin_left = 14.0
+texture_margin_top = 14.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_m")
+script = ExtResource("1_m")
+
+[node name="Screen" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(0.25, 0.25)
+mouse_filter = 2
+texture_filter = 2
+
+[node name="Background" type="Control" parent="Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Back" type="TextureRect" parent="Screen/Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("WindBack")
+texture = ExtResource("6_m")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="LightRays" type="TextureRect" parent="Screen/Background"]
+modulate = Color(1, 0.9, 0.75, 0.2)
+material = SubResource("Add")
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1280.0
+offset_right = -380.0
+offset_bottom = 1080.0
+grow_horizontal = 0
+mouse_filter = 2
+texture = ExtResource("12_m")
+expand_mode = 1
+
+[node name="Leaves" type="Node2D" parent="Screen/Background"]
+script = ExtResource("4_m")
+atlas = ExtResource("11_m")
+count = 24
+depth_min = 0.35
+depth_max = 1.0
+size_near = 92.0
+size_far = 44.0
+
+[node name="Front" type="TextureRect" parent="Screen/Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("WindFront")
+texture = ExtResource("7_m")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Hero" type="Control" parent="Screen"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1920.0
+offset_top = -1080.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="OrbBackdrop" type="Sprite2D" parent="Screen/Hero"]
+modulate = Color(0.05, 0.02, 0.03, 0.45)
+position = Vector2(1329, 534)
+scale = Vector2(4.0, 4.0)
+texture = ExtResource("8_m")
+
+[node name="Caster" type="Node2D" parent="Screen/Hero"]
+position = Vector2(1485, 1088)
+scale = Vector2(0.85, 0.85)
+script = ExtResource("3_m")
+bottom_point = Vector2(512, 1280)
+orb_point = Vector2(328, 628)
+
+[node name="Art" type="Sprite2D" parent="Screen/Hero/Caster"]
+texture_filter = 2
+texture = ExtResource("16_m")
+centered = false
+offset = Vector2(-512, -1280)
+
+[node name="FireOrb" type="Node2D" parent="Screen/Hero/Caster"]
+position = Vector2(-184, -652)
+
+[node name="Halo" type="Sprite2D" parent="Screen/Hero/Caster/FireOrb"]
+modulate = Color(1, 0.45, 0.12, 0.38)
+material = SubResource("Add")
+scale = Vector2(2.2, 2.2)
+texture = ExtResource("8_m")
+
+[node name="Flames" type="CPUParticles2D" parent="Screen/Hero/Caster/FireOrb"]
+material = SubResource("Add")
+amount = 40
+lifetime = 0.6
+preprocess = 1.0
+texture = ExtResource("9_m")
+emission_shape = 1
+emission_sphere_radius = 45.0
+direction = Vector2(0, -1)
+spread = 35.0
+gravity = Vector2(0, -150)
+initial_velocity_min = 20.0
+initial_velocity_max = 60.0
+angle_min = -25.0
+angle_max = 25.0
+scale_amount_min = 0.8
+scale_amount_max = 1.5
+scale_amount_curve = SubResource("FlameC")
+color_ramp = SubResource("FlameG")
+local_coords = true
+
+[node name="Core" type="Sprite2D" parent="Screen/Hero/Caster/FireOrb"]
+modulate = Color(1, 0.85, 0.55, 0.5)
+material = SubResource("Add")
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("8_m")
+
+[node name="Crackle" type="CPUParticles2D" parent="Screen/Hero/Caster/FireOrb"]
+material = SubResource("Add")
+amount = 22
+lifetime = 0.4
+preprocess = 1.0
+explosiveness = 0.15
+randomness = 0.6
+texture = ExtResource("10_m")
+particle_flag_align_y = true
+emission_shape = 1
+emission_sphere_radius = 30.0
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 140.0
+initial_velocity_max = 280.0
+damping_min = 200.0
+damping_max = 400.0
+scale_amount_min = 0.3
+scale_amount_max = 0.6
+color_ramp = SubResource("CrackleG")
+local_coords = true
+
+[node name="Sparks" type="CPUParticles2D" parent="Screen/Hero/Caster/FireOrb"]
+material = SubResource("Add")
+amount = 18
+lifetime = 1.5
+preprocess = 1.0
+texture = ExtResource("10_m")
+emission_shape = 1
+emission_sphere_radius = 50.0
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, -30)
+initial_velocity_min = 50.0
+initial_velocity_max = 140.0
+damping_min = 20.0
+damping_max = 40.0
+scale_amount_min = 0.5
+scale_amount_max = 1.1
+color_ramp = SubResource("SparkG")
+local_coords = true
+
+[node name="LeavesNear" type="Node2D" parent="Screen"]
+script = ExtResource("4_m")
+atlas = ExtResource("11_m")
+count = 4
+depth_min = 0.0
+depth_max = 0.2
+size_near = 140.0
+size_far = 100.0
+fall_speed = 95.0
+
+[node name="Motes" type="CPUParticles2D" parent="Screen"]
+material = SubResource("Add")
+position = Vector2(960, 560)
+amount = 30
+lifetime = 9.0
+preprocess = 9.0
+texture = ExtResource("10_m")
+emission_shape = 3
+emission_rect_extents = Vector2(1000, 520)
+direction = Vector2(1, -0.4)
+spread = 40.0
+gravity = Vector2(0, -4)
+initial_velocity_min = 6.0
+initial_velocity_max = 20.0
+scale_amount_min = 0.4
+scale_amount_max = 1.0
+color_ramp = SubResource("MoteG")
+local_coords = true
+
+[node name="LeftShade" type="TextureRect" parent="Screen"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 1250.0
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("ShadeT")
+expand_mode = 1
+
+[node name="Vignette" type="TextureRect" parent="Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+modulate = Color(1, 1, 1, 0.85)
+mouse_filter = 2
+texture = ExtResource("17_m")
+expand_mode = 1
+
+[node name="Menu" type="Control" parent="Screen"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 110.0
+offset_top = -400.0
+offset_right = 1010.0
+offset_bottom = 420.0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Screen/Menu"]
+layout_mode = 0
+offset_right = 900.0
+offset_bottom = 190.0
+theme_override_colors/font_color = Color(0.92, 0.76, 0.48, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.055, 0.03, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.65)
+theme_override_constants/outline_size = 14
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 7
+theme_override_fonts/font = ExtResource("20_m")
+theme_override_font_sizes/font_size = 138
+text = "The Witch Fade"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Ornament" type="TextureRect" parent="Screen/Menu"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 180.0
+offset_right = 840.0
+offset_bottom = 284.0
+mouse_filter = 2
+texture = ExtResource("15_m")
+expand_mode = 1
+
+[node name="Buttons" type="VBoxContainer" parent="Screen/Menu"]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 350.0
+offset_right = 760.0
+offset_bottom = 650.0
+theme_override_constants/separation = 14
+
+[node name="Start" type="Button" parent="Screen/Menu/Buttons"]
+custom_minimum_size = Vector2(620, 84)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("Empty")
+theme_override_styles/hover = SubResource("Empty")
+theme_override_styles/pressed = SubResource("Empty")
+theme_override_styles/focus = SubResource("Empty")
+theme_override_styles/disabled = SubResource("Empty")
+flat = true
+
+[node name="Glow" type="TextureRect" parent="Screen/Menu/Buttons/Start"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 10.0
+offset_top = -2.0
+offset_right = 630.0
+offset_bottom = 86.0
+mouse_filter = 2
+texture = ExtResource("13_m")
+expand_mode = 1
+
+[node name="Marker" type="TextureRect" parent="Screen/Menu/Buttons/Start"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 4.0
+offset_top = 20.0
+offset_right = 48.0
+offset_bottom = 64.0
+mouse_filter = 2
+texture = ExtResource("14_m")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Screen/Menu/Buttons/Start"]
+layout_mode = 0
+offset_left = 56.0
+offset_right = 620.0
+offset_bottom = 84.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.894, 0.839, 0.663, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.03, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_constants/outline_size = 8
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("21_m")
+theme_override_font_sizes/font_size = 52
+text = "Bắt đầu chơi"
+vertical_alignment = 1
+
+[node name="Settings" type="Button" parent="Screen/Menu/Buttons"]
+custom_minimum_size = Vector2(620, 84)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("Empty")
+theme_override_styles/hover = SubResource("Empty")
+theme_override_styles/pressed = SubResource("Empty")
+theme_override_styles/focus = SubResource("Empty")
+theme_override_styles/disabled = SubResource("Empty")
+flat = true
+
+[node name="Glow" type="TextureRect" parent="Screen/Menu/Buttons/Settings"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 10.0
+offset_top = -2.0
+offset_right = 630.0
+offset_bottom = 86.0
+mouse_filter = 2
+texture = ExtResource("13_m")
+expand_mode = 1
+
+[node name="Marker" type="TextureRect" parent="Screen/Menu/Buttons/Settings"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 4.0
+offset_top = 20.0
+offset_right = 48.0
+offset_bottom = 64.0
+mouse_filter = 2
+texture = ExtResource("14_m")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Screen/Menu/Buttons/Settings"]
+layout_mode = 0
+offset_left = 56.0
+offset_right = 620.0
+offset_bottom = 84.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.894, 0.839, 0.663, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.03, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_constants/outline_size = 8
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("21_m")
+theme_override_font_sizes/font_size = 52
+text = "Cài đặt"
+vertical_alignment = 1
+
+[node name="Quit" type="Button" parent="Screen/Menu/Buttons"]
+custom_minimum_size = Vector2(620, 84)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("Empty")
+theme_override_styles/hover = SubResource("Empty")
+theme_override_styles/pressed = SubResource("Empty")
+theme_override_styles/focus = SubResource("Empty")
+theme_override_styles/disabled = SubResource("Empty")
+flat = true
+
+[node name="Glow" type="TextureRect" parent="Screen/Menu/Buttons/Quit"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 10.0
+offset_top = -2.0
+offset_right = 630.0
+offset_bottom = 86.0
+mouse_filter = 2
+texture = ExtResource("13_m")
+expand_mode = 1
+
+[node name="Marker" type="TextureRect" parent="Screen/Menu/Buttons/Quit"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 4.0
+offset_top = 20.0
+offset_right = 48.0
+offset_bottom = 64.0
+mouse_filter = 2
+texture = ExtResource("14_m")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Screen/Menu/Buttons/Quit"]
+layout_mode = 0
+offset_left = 56.0
+offset_right = 620.0
+offset_bottom = 84.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.894, 0.839, 0.663, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.03, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_constants/outline_size = 8
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("21_m")
+theme_override_font_sizes/font_size = 52
+text = "Thoát"
+vertical_alignment = 1
+
+[node name="Version" type="Label" parent="Screen"]
+modulate = Color(1, 1, 1, 0.55)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = -64.0
+offset_right = 700.0
+offset_bottom = -24.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.894, 0.839, 0.663, 1)
+theme_override_fonts/font = ExtResource("21_m")
+theme_override_font_sizes/font_size = 24
+text = "Bản thử nghiệm"
+vertical_alignment = 1
+
+[node name="QuitConfirm" type="Control" parent="Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Screen/QuitConfirm"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.01, 0.02, 0.6)
+
+[node name="Panel" type="PanelContainer" parent="Screen/QuitConfirm"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -170.0
+offset_right = 360.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("PopupBox")
+
+[node name="Box" type="VBoxContainer" parent="Screen/QuitConfirm/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Title" type="Label" parent="Screen/QuitConfirm/Panel/Box"]
+layout_mode = 2
+theme_type_variation = &"InkTitle"
+text = "Rời khỏi trò chơi?"
+horizontal_alignment = 1
+
+[node name="Rule" type="TextureRect" parent="Screen/QuitConfirm/Panel/Box"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+texture = ExtResource("19_m")
+expand_mode = 1
+
+[node name="Body" type="Label" parent="Screen/QuitConfirm/Panel/Box"]
+layout_mode = 2
+theme_type_variation = &"InkBody"
+text = "Tiến trình chưa lưu sẽ bị mất."
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Screen/QuitConfirm/Panel/Box"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="No" type="Button" parent="Screen/QuitConfirm/Panel/Box/Buttons"]
+custom_minimum_size = Vector2(220, 58)
+layout_mode = 2
+theme_type_variation = &"PaperButton"
+text = "Ở lại"
+
+[node name="Yes" type="Button" parent="Screen/QuitConfirm/Panel/Box/Buttons"]
+custom_minimum_size = Vector2(220, 58)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Thoát"
+
+[node name="Settings" parent="." instance=ExtResource("22_m")]
+visible = false
+
+[node name="Fade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+bus = &"Music"
+
+[node name="Sfx" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"

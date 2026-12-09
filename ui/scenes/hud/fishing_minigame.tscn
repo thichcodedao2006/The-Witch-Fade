@@ -24,7 +24,26 @@ shadow_color = Color(0, 0, 0, 0.48)
 shadow_size = 8
 shadow_offset = Vector2(0, 3)
 
-[node name="FishingMinigame" type="Control" unique_id=1722770377]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tutorial"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.117647, 0.0901961, 0.0745098, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.921569, 0.776471, 0.45098, 0.92)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 10
+shadow_offset = Vector2(0, 4)
+
+[node name="FishingMinigame" type="Control"]
 visible = false
 custom_minimum_size = Vector2(320, 410)
 layout_mode = 3
@@ -247,3 +266,33 @@ theme_override_colors/font_color = Color(0.937255, 0.886275, 0.760784, 1)
 theme_override_font_sizes/font_size = 20
 text = "Dừng câu"
 vertical_alignment = 1
+
+[node name="TutorialPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = -20.0
+offset_top = -142.0
+offset_right = 400.0
+offset_bottom = -16.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tutorial")
+
+[node name="Content" type="VBoxContainer" parent="TutorialPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="TutorialPanel/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.866667, 0.490196, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.03, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 21
+text = "Hướng dẫn câu cá"
+
+[node name="Body" type="Label" parent="TutorialPanel/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.956863, 0.921569, 0.839216, 1)
+theme_override_font_sizes/font_size = 18
+text = "Quan sát mặt nước và chờ dấu ! hiện lên trên phao."
+autowrap_mode = 3

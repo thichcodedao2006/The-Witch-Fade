@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bdxjduova28d8" path="res://scenes/player/player.tscn" id="2_i5p55"]
 [ext_resource type="PackedScene" uid="uid://b0s74132jvx2x" path="res://ui/scenes/hud/hud.tscn" id="3_8yutu"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_sbnk6"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="3_camres"]
 [ext_resource type="ArrayMesh" uid="uid://5bbtsv31wusw" path="res://assets/meshes/beehive/interior/hive_interior_floor.tres" id="4_t1f3b"]
 [ext_resource type="ArrayMesh" uid="uid://clnuv6cxnt55i" path="res://assets/meshes/beehive/interior/hive_interior_walls.tres" id="5_w8gr2"]
 [ext_resource type="ArrayMesh" uid="uid://d1ewm3vid5yya" path="res://assets/meshes/beehive/interior/hive_interior_comb.tres" id="6_5c6s7"]
@@ -42,6 +43,12 @@ adjustment_saturation = 1.12
 script = ExtResource("3_sbnk6")
 duration = 0.85
 transition = 7
+
+[sub_resource type="Resource" id="Resource_cave_cam_3d"]
+script = ExtResource("3_camres")
+fov = 38.0
+near = 0.5
+far = 300.0
 
 [sub_resource type="Resource" id="Resource_ypsrx"]
 script = ExtResource("3_sbnk6")
@@ -102,12 +109,18 @@ transform = Transform3D(-1, 0, 0, 0, 0.9897, 0.143, 0, 0.143, -0.9897, 0, 9.6, 5
 top_level = true
 script = ExtResource("2_5710e")
 tween_resource = SubResource("Resource_vses5")
+camera_3d_resource = SubResource("Resource_cave_cam_3d")
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
 
 [node name="EnterArrivalCam" type="Node3D" parent="GameCamera" unique_id=665148301]
 transform = Transform3D(1, 0, 0, 0, 0.9816, 0.1908, 0, -0.1908, 0.9816, 0, 9.8, 62.6)
 top_level = true
 script = ExtResource("2_5710e")
 tween_resource = SubResource("Resource_vses5")
+camera_3d_resource = SubResource("Resource_cave_cam_3d")
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
 
 [node name="QueenIntroCam" type="Node3D" parent="GameCamera" unique_id=712110776 node_paths=PackedStringArray("follow_target")]
 transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 0, 13.1, -50.5)

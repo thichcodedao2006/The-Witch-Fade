@@ -32,6 +32,9 @@ extends Control
 @onready var hint_recast: Control = $HintRow/HintPanel/Items/RecastItem
 @onready var hint_sep: Control = $HintRow/HintPanel/Items/Sep
 @onready var hint_cancel_label: Label = $HintRow/HintPanel/Items/CancelItem/Text
+@onready var tutorial_panel: Control = get_node_or_null("TutorialPanel")
+@onready var tutorial_title: Label = get_node_or_null("TutorialPanel/Content/Title")
+@onready var tutorial_body: Label = get_node_or_null("TutorialPanel/Content/Body")
 
 var _state: StringName = &"closed"
 var _t: float = 0.0
@@ -43,6 +46,8 @@ var _prompt_rest := Vector2.ZERO
 var _fade_tween: Tween
 var _pop_tween: Tween
 var _text_tween: Tween
+var _tutorial_tween: Tween
+var _tutorial_step: StringName = &""
 
 
 func _ready() -> void:
@@ -60,15 +65,18 @@ func show_state(state: StringName, payload: Dictionary) -> void:
 	_state = state
 	match state:
 		&"closed", &"discovery":
+			_set_tutorial(&"")
 			_fade_out()
 		&"casting", &"waiting", &"recast_wait", &"discovery_closed":
 			_open()
 			_hide_gauge()
 			_set_hints(false, "Dừng câu")
+			_set_tutorial(StringName(payload.get("tutorial_step", &"")))
 		&"ready":
 			_open()
 			_hide_gauge()
 			_set_hints(true, "Dừng câu")
+			_set_tutorial(StringName(payload.get("tutorial_step", &"")))
 		&"biting":
 			_open()
 			if prev != &"biting":
@@ -77,6 +85,7 @@ func show_state(state: StringName, payload: Dictionary) -> void:
 			var dur: float = maxf(float(payload.get("duration", 1.0)), 0.01)
 			gauge.bite_ratio = clampf(float(payload.get("remaining", 0.0)) / dur, 0.0, 1.0)
 			_set_hints(false, "Hủy lượt")
+			_set_tutorial(StringName(payload.get("tutorial_step", &"")))
 		&"reeling":
 			_open()
 			if prev != &"reeling":
@@ -85,8 +94,10 @@ func show_state(state: StringName, payload: Dictionary) -> void:
 				prompt_text.text = "NHẤP!"
 			_set_hints(false, "Hủy lượt")
 			_apply_reeling(payload)
+			_set_tutorial(StringName(payload.get("tutorial_step", &"")))
 		&"result":
 			_set_hints(false, "Dừng câu")
+			_set_tutorial(&"")
 			_show_result(payload)
 
 
@@ -95,6 +106,54 @@ func _set_hints(show_recast: bool, cancel_text: String) -> void:
 	hint_recast.visible = show_recast
 	hint_sep.visible = show_recast
 	hint_cancel_label.text = cancel_text
+
+
+func _set_tutorial(step: StringName) -> void:
+	if tutorial_panel == null:
+		return
+	if step == &"":
+		_tutorial_step = &""
+		tutorial_panel.visible = false
+		return
+	var changed := step != _tutorial_step
+	_tutorial_step = step
+	tutorial_panel.visible = true
+	if not changed:
+		return
+
+	var title := ""
+	var body := ""
+	match step:
+		&"wait":
+			title = "Bước 1/3 · Chờ cá cắn"
+			body = "Quan sát mặt nước và chờ dấu [!] hiện trên phao. Đừng vội bấm [E] sớm!"
+		&"wait_early":
+			title = "Bước 1/3 · Khoan đã!"
+			body = "Chưa có cá cắn đâu! Hãy chờ phao chìm hẳn và dấu [!] bật lên rồi mới nhấn [E]."
+		&"bite":
+			title = "Bước 2/3 · Giật cần!"
+			body = "Cá cắn mồi rồi! Nhấn [E] ngay để giật cần (đang tạm dừng chờ bạn thao tác)."
+		&"reel":
+			title = "Bước 3/3 · Kéo cá vào bờ"
+			body = "Nhấp [E] liên tục để đẩy kim vào vùng sáng trên vòng tròn cho tới khi đầy thanh kéo."
+		&"reel_in_zone":
+			title = "Bước 3/3 · Giữ vững nhịp!"
+			body = "Đúng rồi! Tiếp tục nhấp [E] đều tay giữ kim trong vùng sáng để kéo cá lên bờ."
+		_:
+			tutorial_panel.visible = false
+			return
+
+	if tutorial_title:
+		tutorial_title.text = title
+	if tutorial_body:
+		tutorial_body.text = body
+	tutorial_panel.pivot_offset = tutorial_panel.size * 0.5
+	if _tutorial_tween:
+		_tutorial_tween.kill()
+	tutorial_panel.scale = Vector2(0.95, 0.95)
+	_tutorial_tween = create_tween()
+	_tutorial_tween.tween_property(tutorial_panel, "scale", Vector2.ONE, 0.16) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func _apply_reeling(payload: Dictionary) -> void:

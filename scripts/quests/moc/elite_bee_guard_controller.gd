@@ -119,7 +119,8 @@ func _trigger_retreat(elite: EnemyCharacter) -> void:
 	elite.stop_moving()
 	elite.velocity = Vector3.ZERO
 
-	# Dừng mọi ong thường còn sót để không làm phiền trong cutscene
+	# Xóa sạch chớp trắng và hiệu ứng trạng thái dính trên Ong Tinh Anh & ong hộ vệ trước cutscene
+	_clear_visual_effects(elite)
 	for esc in get_remaining_escorts():
 		if esc.hurt_area != null:
 			esc.hurt_area.set_deferred("monitorable", false)
@@ -127,6 +128,7 @@ func _trigger_retreat(elite: EnemyCharacter) -> void:
 		esc.target = null
 		esc.stop_moving()
 		esc.velocity = Vector3.ZERO
+		_clear_visual_effects(esc)
 
 	# Thưởng thêm 1 Sáp Ong Cứng rơi ra khi đánh bại nhóm Ong Tinh Anh (dự phòng cho 03B)
 	if not QuestManager.is_done(&"mq_moc_03b"):
@@ -134,5 +136,30 @@ func _trigger_retreat(elite: EnemyCharacter) -> void:
 		if inv != null:
 			inv.add(&"sap_ong_cung", 1)
 
+	# Đợi hết frame nhận đòn hiện tại (tránh _on_hit_received áp HitFlash/Status sau khi cutscene freeze)
+	_emit_retreat_trigger.call_deferred()
+
+
+func _emit_retreat_trigger() -> void:
+	if not is_inside_tree():
+		return
+	if is_instance_valid(retreating_elite):
+		_clear_visual_effects(retreating_elite)
+	for esc in get_remaining_escorts():
+		_clear_visual_effects(esc)
 	if retreat_trigger_flag != "":
 		WorldState.set_flag(retreat_trigger_flag, true)
+
+
+func _clear_visual_effects(e: EnemyCharacter) -> void:
+	if not is_instance_valid(e):
+		return
+	if e.hit_flash != null:
+		e.hit_flash.reset()
+	if e.sprite != null and e.sprite.material_override is ShaderMaterial:
+		(e.sprite.material_override as ShaderMaterial).set_shader_parameter("flash_amount", 0.0)
+	if e.status != null:
+		e.status.clear()
+	for child in e.get_children():
+		if child is AnimatedSprite3D or child.has_method("finish"):
+			child.queue_free()
