@@ -19,7 +19,7 @@
 &"portraits": {
 "indifferent": {
 "export_overrides": {
-"image": "\"res://assets/characters/npc/NPC16_dan_nu_tre/dialog_portraits/dan_nu_tre_indifferent.png\""
+"image": "\"res://assets/characters/npc_v1/NPC16_dan_nu_tre/dialog_portraits/dan_nu_tre_indifferent.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),

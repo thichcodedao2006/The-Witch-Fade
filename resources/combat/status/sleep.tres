@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="StatusData" format=3]
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://d31caj1ox01va"]
 
+[ext_resource type="Script" uid="uid://bitjutbw28a0t" path="res://resources/combat/state_modifier.gd" id="1_108bg"]
 [ext_resource type="Script" uid="uid://gprm48dq260n" path="res://resources/combat/status_data.gd" id="1_status"]
-[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-07/MOC-07_spore_frames.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" uid="uid://b0kuf1qaqyoj6" path="res://assets/vfx/moc/MOC-07/MOC-07_spore_frames.tres" id="2_frames"]
 
 [resource]
 script = ExtResource("1_status")

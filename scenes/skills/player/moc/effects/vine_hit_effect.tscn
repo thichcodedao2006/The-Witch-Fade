@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://erf2p74vixcw"]
 
-[ext_resource type="Script" path="res://scripts/vfx/one_shot_effect.gd" id="1_qkost"]
-[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-01/MOC-01_fx_frames.tres" id="2_qe38o"]
+[ext_resource type="Script" uid="uid://c28rm0qgxnquh" path="res://scripts/vfx/one_shot_effect.gd" id="1_qkost"]
+[ext_resource type="SpriteFrames" uid="uid://cmtwugvgglx0u" path="res://assets/vfx/moc/MOC-01/MOC-01_fx_frames.tres" id="2_qe38o"]
 [ext_resource type="Texture2D" uid="uid://s43fv6fvvoji" path="res://assets/vfx/moc/MOC-00/leaf_particle_0.png" id="3_qe38o"]
 [ext_resource type="Texture2D" uid="uid://cwe5n1cfjg1wm" path="res://assets/vfx/moc/MOC-00/leaf_particle_3.png" id="4_c1l2n"]
 
@@ -73,11 +73,11 @@ particles_anim_loop = false
 material = SubResource("StandardMaterial3D_w0qh7")
 size = Vector2(0.504, 0.504)
 
-[node name="VineHitEffect" type="Node3D"]
+[node name="VineHitEffect" type="Node3D" unique_id=362046229]
 script = ExtResource("1_qkost")
 lifetime = 0.4
 
-[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=574278090]
 pixel_size = 0.03
 billboard = 1
 alpha_cut = 1
@@ -85,7 +85,7 @@ texture_filter = 0
 sprite_frames = ExtResource("2_qe38o")
 animation = &"hit"
 
-[node name="HitParticles" type="GPUParticles3D" parent="."]
+[node name="HitParticles" type="GPUParticles3D" parent="." unique_id=1537587135]
 amount = 12
 lifetime = 0.35
 one_shot = true
@@ -93,7 +93,8 @@ explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_uatsq")
 draw_pass_1 = SubResource("QuadMesh_w0qh7")
 
-[node name="DebrisParticles" type="GPUParticles3D" parent="."]
+[node name="DebrisParticles" type="GPUParticles3D" parent="." unique_id=610013001]
+emitting = false
 amount = 6
 lifetime = 0.35
 one_shot = true

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://ebcgvtabnei0"]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/market/shop_equipment_support.tres" id="1_4c01h"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nivx8"]
+size = Vector3(4.7738266, 3.2584999, 2.5788)
+
+[node name="Shop_Equipment_Support" type="StaticBody3D" unique_id=196830762]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=514534404]
+mesh = ExtResource("1_4c01h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=391621021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11240125, 1.7149999, 0.08000004)
+shape = SubResource("BoxShape3D_nivx8")
+
+[node name="InteractPoint" type="Marker3D" parent="." unique_id=1145952213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)

@@ -1,11 +1,33 @@
 extends BaseCharacter
 class_name PlayerCharacter
 
+const LEVEL_UP_VFX := preload("res://scenes/effects/level_up_vfx.tscn")
+
 ## Thời gian bất tử sau khi trúng đòn (giây). Dài hơn state Hurt để quái áp sát không đánh liên tục.
 @export var hurt_invulnerable_time := 0.8
 ## Nhịp nhấp nháy khi bất tử (giây).
 @export var blink_interval := 0.08
 @export var diagonal_release_grace := 0.08
+
+@export_group("Ledge Guard")
+## Chặn đi xuống NƯỚC / VỰC KHÔNG ĐÁY. Mép đồi cao vẫn rơi xuống tự do.
+@export var ledge_guard_enabled := true
+## Khoảng cách dò phía trước mũi chân (m). Nhỏ hơn -> đi sát mép bờ hơn.
+@export var ledge_probe_distance := 0.30
+## Độ cao bắt đầu tia raycast phía trên chân.
+@export var ledge_probe_up := 0.85
+## Độ sâu tia dò (m) — đủ chạm sàn dưới chân vách cao nhất trong map.
+@export var ledge_probe_depth := 40.0
+## Chặn nếu cú rơi sâu hơn giá trị này (m). -1 = cho rơi mọi độ cao (chỉ chặn nước / vực).
+@export var ledge_block_drop := -1.0
+## Cao độ tối thiểu an toàn (trên mực nước SeaWater y ≈ -0.12).
+@export var ledge_min_safe_y := 0.35
+## Ngưỡng Y nếu rơi xuống nước (do knockback) sẽ tự đưa lại mép bờ an toàn gần nhất.
+@export var water_respawn_y := -0.35
+## Layer va chạm mặt đất / cầu tĩnh.
+@export_flags_3d_physics var ledge_ground_mask := 1
+## Layer của Area3D mặt nước (hồ / suối trên cao). 0 = chỉ dùng ngưỡng ledge_min_safe_y.
+@export_flags_3d_physics var ledge_water_mask := 0
 
 @onready var dash: DashComponent = $Dash
 @onready var hurt_area: HurtArea3D = $Direction/HurtArea3D
@@ -30,17 +52,27 @@ var _last_dash_end := -1000.0
 var _skill_blocks: Dictionary = {}
 ## Ai đang chặn lướt (nguồn → true).
 var _dash_blocks: Dictionary = {}
+var _last_safe_pos := Vector3.ZERO
+var _has_safe_pos := false
 ## Vững (đứng trong Bãi Gai…): tụ lực tối thượng không bị ngắt khi trúng đòn. Nguồn → true.
 var _steady_sources: Dictionary = {}
 
 func _ready() -> void:
-	fsm = FSM.new(self, $States, $States/Idle, true)
+	fsm = FSM.new(self, $States, $States/Idle, false)
 	super._ready()
+	_last_safe_pos = global_position
+	_has_safe_pos = true
 	hurt_area.hit_received.connect(_on_hit_received)
 	health.died.connect(_on_died)
 	if skill_caster:
 		skill_caster.skill_cast.connect(_on_skill_cast)
+	if experience:
+		experience.leveled_up.connect(_on_leveled_up)
 	dash.dash_finished.connect(func(): _last_dash_end = _now())
+
+func _on_leveled_up(_level: int, _points: int) -> void:
+	var vfx := LEVEL_UP_VFX.instantiate() as Node3D
+	add_child(vfx)
 		
 func _on_skill_cast(data: SkillData, _level: int) -> void:
 	if health and health.is_dead:
@@ -50,12 +82,23 @@ func _on_skill_cast(data: SkillData, _level: int) -> void:
 	if anim == &"":
 		return
 	if inst and not inst.roots_caster():
+		# Đòn trước là đòn đứng im (Cast đang chờ 2 frame mới về Idle): thoát Cast ngay,
+		# nếu không _can_show_overlay() = false sẽ xóa mất animation phủ.
+		_leave_cast_state()
 		# Vừa đi vừa đánh: không vào Cast, mặt giữ theo hướng bắn trong lúc animation chạy.
 		play_overlay_animation(String(anim), get_animation_length(String(anim)))
 		return
 	var cast: FSMState = fsm.states.get("cast")
 	if cast:
 		cast.begin_anim(anim)
+
+## Đang ở Cast thì rời sang Idle / Fall ngay (đòn nối tiếp là đòn vừa đi vừa đánh).
+func _leave_cast_state() -> void:
+	var cast: FSMState = fsm.states.get("cast")
+	if cast == null or fsm.current_state != cast:
+		return
+	var next: FSMState = fsm.states.idle if is_on_floor() else fsm.states.get("fall", fsm.states.idle)
+	fsm.change_state(next)
 
 func can_use_skills() -> bool:
 	return super.can_use_skills() and not _is_dashing() and not is_skill_blocked()
@@ -100,10 +143,14 @@ func seconds_since_dash() -> float:
 	return _now() - _last_dash_end
 
 ## Animation phủ chỉ chạy khi đứng / đi / chạy.
+## Xét state SẮP chạy (change_state() chỉ đổi ở fsm._update(), mà _check_changed_animation()
+## chạy trước đó): vừa rời Cast sang Idle trong frame này thì vẫn cho hiện đòn phủ.
 func _can_show_overlay() -> bool:
-	if fsm == null or fsm.current_state == null:
+	if fsm == null:
 		return false
-	var s := fsm.current_state
+	var s := fsm.get_pending_state()
+	if s == null:
+		return false
 	return s == fsm.states.get("idle") or s == fsm.states.get("walk") \
 		or s == fsm.states.get("sprint")
 
@@ -257,3 +304,70 @@ func face_input(input: Vector2) -> void:
 			return
 	_diag_left_at = -1.0
 	change_direction(dir)
+
+
+func _update_movement(delta: float) -> void:
+	if ledge_guard_enabled and not is_movement_locked() and not has_scripted_move():
+		_apply_ledge_guard(delta)
+	super._update_movement(delta)
+	if not ledge_guard_enabled:
+		return
+	if is_on_floor() and global_position.y >= ledge_min_safe_y:
+		_last_safe_pos = global_position
+		_has_safe_pos = true
+	elif _has_safe_pos and global_position.y < water_respawn_y:
+		global_position = _last_safe_pos + Vector3(0.0, 0.25, 0.0)
+		velocity = Vector3.ZERO
+
+
+func _apply_ledge_guard(delta: float) -> void:
+	if velocity.x * velocity.x + velocity.z * velocity.z < 0.0001:
+		return
+	var pos := global_position
+	if absf(velocity.x) > 0.001:
+		var probe_x := pos + Vector3(velocity.x * delta + signf(velocity.x) * ledge_probe_distance, 0.0, 0.0)
+		if not _has_safe_ground_at(probe_x):
+			velocity.x = 0.0
+	if absf(velocity.z) > 0.001:
+		var probe_z := pos + Vector3(0.0, 0.0, velocity.z * delta + signf(velocity.z) * ledge_probe_distance)
+		if not _has_safe_ground_at(probe_z):
+			velocity.z = 0.0
+	# Kiểm tra thêm hướng chéo khi cả X và Z đều còn vận tốc để không trượt lọt góc nhọn 90°
+	if absf(velocity.x) > 0.001 and absf(velocity.z) > 0.001:
+		var probe_xz := pos + Vector3(
+			velocity.x * delta + signf(velocity.x) * ledge_probe_distance,
+			0.0,
+			velocity.z * delta + signf(velocity.z) * ledge_probe_distance
+		)
+		if not _has_safe_ground_at(probe_xz):
+			if absf(velocity.x) < absf(velocity.z):
+				velocity.x = 0.0
+			else:
+				velocity.z = 0.0
+
+
+func _has_safe_ground_at(world_pos: Vector3) -> bool:
+	var space := get_world_3d().direct_space_state
+	if space == null:
+		return true
+	var from := world_pos + Vector3(0.0, ledge_probe_up, 0.0)
+	var to := world_pos - Vector3(0.0, ledge_probe_depth, 0.0)
+	var query := PhysicsRayQueryParameters3D.create(from, to, ledge_ground_mask, [get_rid()])
+	query.collide_with_areas = false
+	var hit := space.intersect_ray(query)
+	if hit.is_empty():
+		return false # vực không đáy / biển không có đáy
+	var ground_y: float = (hit["position"] as Vector3).y
+	if ground_y < ledge_min_safe_y:
+		return false # đáy nằm dưới mực nước biển
+	if ledge_block_drop >= 0.0 and global_position.y - ground_y > ledge_block_drop:
+		return false # tùy chọn: giới hạn độ cao được nhảy xuống
+	if ledge_water_mask != 0:
+		# Có mặt nước (Area3D) phủ trên sàn → coi là nước, chặn
+		var wq := PhysicsRayQueryParameters3D.create(
+			from, Vector3(to.x, ground_y - 0.05, to.z), ledge_water_mask, [get_rid()])
+		wq.collide_with_areas = true
+		wq.collide_with_bodies = false
+		if not space.intersect_ray(wq).is_empty():
+			return false
+	return true

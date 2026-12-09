@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://e3var7i3o2st"]
 
-[ext_resource type="Script" path="res://scripts/vfx/one_shot_effect.gd" id="1_qkost"]
-[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-00/MOC-00_frames.tres" id="2_qe38o"]
-[ext_resource type="Texture2D" path="res://assets/vfx/moc/MOC-00/particle_1.png" id="3_qe38o"]
-[ext_resource type="Texture2D" path="res://assets/vfx/moc/MOC-00/particle_3.png" id="4_c1l2n"]
+[ext_resource type="Script" uid="uid://c28rm0qgxnquh" path="res://scripts/vfx/one_shot_effect.gd" id="1_qkost"]
+[ext_resource type="SpriteFrames" uid="uid://c54sjmy1x0r6j" path="res://assets/vfx/moc/MOC-00/MOC-00_frames.tres" id="2_qe38o"]
+[ext_resource type="Texture2D" uid="uid://dljbftfmw2vpc" path="res://assets/vfx/moc/MOC-00/particle_1.png" id="3_qe38o"]
+[ext_resource type="Texture2D" uid="uid://cnl01hinsen3" path="res://assets/vfx/moc/MOC-00/particle_3.png" id="4_c1l2n"]
 
 [sub_resource type="Gradient" id="Gradient_c1l2n"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -96,6 +96,7 @@ process_material = SubResource("ParticleProcessMaterial_uatsq")
 draw_pass_1 = SubResource("QuadMesh_w0qh7")
 
 [node name="DebrisParticles" type="GPUParticles3D" parent="." unique_id=1083409861]
+emitting = false
 amount = 6
 lifetime = 0.35
 one_shot = true

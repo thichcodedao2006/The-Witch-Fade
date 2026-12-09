@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://jbt0o7mlapff"]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/market/market_stall_goods.tres" id="1_4nyd5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xjknp"]
+size = Vector3(3.1950002, 2.4702134, 2.0284)
+
+[node name="MarketStall_Goods" type="StaticBody3D" unique_id=383911046]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1978696171]
+mesh = ExtResource("1_4nyd5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1906087940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11500013, 1.3001124, 0.0124999285)
+shape = SubResource("BoxShape3D_xjknp")

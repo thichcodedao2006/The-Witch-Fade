@@ -1,47 +1,26 @@
-﻿[gd_scene format=4 uid="uid://cw7thngxu6v8p"]
+[gd_scene format=4 uid="uid://bslw4tnvoqs3d"]
 
-[ext_resource type="Texture2D" path="res://assets/grid_map/drought/floor_ground_0_floor_ground_0.png" id="1_rvbes"]
-
-[ext_resource type="Texture2D" path="res://assets/grid_map/drought/floor_ground_1_floor_ground_1.png" id="2_q3hm8"]
-
-[ext_resource type="Texture2D" path="res://assets/grid_map/drought/floor_ground_2_floor_ground_2.png" id="3_37bpt"]
-
-[ext_resource type="Texture2D" path="res://assets/grid_map/drought/floor_ground_3_floor_ground_3.png" id="4_i157l"]
-
-[ext_resource type="Texture2D" path="res://assets/grid_map/drought/floor_path_0_floor_path_0.png" id="5_ji8ru"]
-
-[ext_resource type="Texture2D" path="res://assets/grid_map/drought/floor_path_1_floor_path_1.png" id="6_kurp8"]
-
-[ext_resource type="Texture2D" path="res://assets/grid_map/drought/floor_path_2_floor_path_2.png" id="7_gll6t"]
-
-[ext_resource type="Texture2D" path="res://assets/grid_map/drought/floor_path_corner_in_floor_path_corner_in.png" id="8_f8sds"]
-
-[ext_resource type="Texture2D" path="res://assets/grid_map/drought/floor_path_corner_out_floor_path_corner_out.png" id="9_wgg1c"]
-
-[ext_resource type="Texture2D" path="res://assets/grid_map/drought/wall_bottom_wall_bottom.png" id="21_6rqea"]
-
-[ext_resource type="Texture2D" path="res://assets/grid_map/drought/wall_bottom_corner_wall_bottom_corner.png" id="22_5cwks"]
-
-[ext_resource type="Texture2D" path="res://assets/grid_map/drought/wall_bottom_inner_wall_bottom_inner.png" id="23_yk5p7"]
-
-[ext_resource type="Texture2D" path="res://assets/grid_map/drought/wall_medium_wall_medium.png" id="24_ux5fl"]
-
-[ext_resource type="Texture2D" path="res://assets/grid_map/drought/wall_medium_corner_wall_medium_corner.png" id="25_ds4tj"]
-
-[ext_resource type="Texture2D" path="res://assets/grid_map/drought/wall_medium_inner_wall_medium_inner.png" id="26_05c6c"]
-
-[ext_resource type="Texture2D" path="res://assets/grid_map/drought/wall_small_wall_small.png" id="27_tg5ja"]
-
-[ext_resource type="Texture2D" path="res://assets/grid_map/drought/wall_small_corner_wall_small_corner.png" id="28_13n55"]
-
-[ext_resource type="Texture2D" path="res://assets/grid_map/drought/wall_small_inner_wall_small_inner.png" id="29_grsqi"]
-
-[ext_resource type="Texture2D" path="res://assets/grid_map/drought/wall_top_wall_top.png" id="30_ve4nu"]
-
-[ext_resource type="Texture2D" path="res://assets/grid_map/drought/wall_top_corner_wall_top_corner.png" id="31_eocbj"]
-
-[ext_resource type="Texture2D" path="res://assets/grid_map/drought/wall_top_inner_wall_top_inner.png" id="32_c8umk"]
-
+[ext_resource type="Texture2D" uid="uid://x6gh0qtosng6" path="res://assets/grid_map/drought/floor_ground_0_floor_ground_0.png" id="1_rvbes"]
+[ext_resource type="Texture2D" uid="uid://0wldkvi6jwm" path="res://assets/grid_map/drought/floor_ground_1_floor_ground_1.png" id="2_q3hm8"]
+[ext_resource type="Texture2D" uid="uid://6n47f8shqy3i" path="res://assets/grid_map/drought/floor_ground_2_floor_ground_2.png" id="3_37bpt"]
+[ext_resource type="Texture2D" uid="uid://bm8cuyg8ylnwt" path="res://assets/grid_map/drought/floor_ground_3_floor_ground_3.png" id="4_i157l"]
+[ext_resource type="Texture2D" uid="uid://bybe2tcv4uhvv" path="res://assets/grid_map/drought/floor_path_0_floor_path_0.png" id="5_ji8ru"]
+[ext_resource type="Texture2D" uid="uid://dkcjbjo3qqns" path="res://assets/grid_map/drought/floor_path_1_floor_path_1.png" id="6_kurp8"]
+[ext_resource type="Texture2D" uid="uid://cm4sklsd1cqas" path="res://assets/grid_map/drought/floor_path_2_floor_path_2.png" id="7_gll6t"]
+[ext_resource type="Texture2D" uid="uid://br1j4532dgl4v" path="res://assets/grid_map/drought/floor_path_corner_in_floor_path_corner_in.png" id="8_f8sds"]
+[ext_resource type="Texture2D" uid="uid://w8ik6w1harqs" path="res://assets/grid_map/drought/floor_path_corner_out_floor_path_corner_out.png" id="9_wgg1c"]
+[ext_resource type="Texture2D" uid="uid://chq68mmjcekic" path="res://assets/grid_map/drought/wall_bottom_wall_bottom.png" id="21_6rqea"]
+[ext_resource type="Texture2D" uid="uid://tgxg33y2wk1t" path="res://assets/grid_map/drought/wall_bottom_corner_wall_bottom_corner.png" id="22_5cwks"]
+[ext_resource type="Texture2D" uid="uid://d25h8eem1ydhc" path="res://assets/grid_map/drought/wall_bottom_inner_wall_bottom_inner.png" id="23_yk5p7"]
+[ext_resource type="Texture2D" uid="uid://dkn7ajgp5a4rc" path="res://assets/grid_map/drought/wall_medium_wall_medium.png" id="24_ux5fl"]
+[ext_resource type="Texture2D" uid="uid://dbtrd4i1irur1" path="res://assets/grid_map/drought/wall_medium_corner_wall_medium_corner.png" id="25_ds4tj"]
+[ext_resource type="Texture2D" uid="uid://bobtn7bulgleg" path="res://assets/grid_map/drought/wall_medium_inner_wall_medium_inner.png" id="26_05c6c"]
+[ext_resource type="Texture2D" uid="uid://6wmun0bo2grs" path="res://assets/grid_map/drought/wall_small_wall_small.png" id="27_tg5ja"]
+[ext_resource type="Texture2D" uid="uid://csqd40p81ebi4" path="res://assets/grid_map/drought/wall_small_corner_wall_small_corner.png" id="28_13n55"]
+[ext_resource type="Texture2D" uid="uid://dxwu1e7k6hqe6" path="res://assets/grid_map/drought/wall_small_inner_wall_small_inner.png" id="29_grsqi"]
+[ext_resource type="Texture2D" uid="uid://vhdbxns13re7" path="res://assets/grid_map/drought/wall_top_wall_top.png" id="30_ve4nu"]
+[ext_resource type="Texture2D" uid="uid://cn1ly5yi6jv5a" path="res://assets/grid_map/drought/wall_top_corner_wall_top_corner.png" id="31_eocbj"]
+[ext_resource type="Texture2D" uid="uid://brq7f2pwlitr8" path="res://assets/grid_map/drought/wall_top_inner_wall_top_inner.png" id="32_c8umk"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vhrkg"]
 resource_name = "floor_ground_0"
@@ -50,7 +29,6 @@ albedo_texture = ExtResource("1_rvbes")
 roughness = 0.5
 texture_filter = 2
 metadata/_gltf_primary_texture_coord = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_sdljg"]
 _surfaces = [{
@@ -65,7 +43,6 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAAP//AAAAAAAAAAAAAP//AAD//wAA//8AAAAAAAA=")
 }]
 blend_shape_mode = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_ugrkv"]
 resource_name = "floor_ground_0_floor_ground_0"
@@ -85,10 +62,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_sdljg")
 
-
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_85q8g"]
 data = PackedVector3Array(-1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, 1, 1, -1)
-
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_60fw3"]
 resource_name = "floor_ground_1"
@@ -97,7 +72,6 @@ albedo_texture = ExtResource("2_q3hm8")
 roughness = 0.5
 texture_filter = 2
 metadata/_gltf_primary_texture_coord = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_w35gc"]
 _surfaces = [{
@@ -112,7 +86,6 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAAP//AAAAAAAAAAAAAP//AAD//wAA//8AAAAAAAA=")
 }]
 blend_shape_mode = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_pj5qk"]
 resource_name = "floor_ground_1_floor_ground_1"
@@ -132,10 +105,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_w35gc")
 
-
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_pn1mi"]
 data = PackedVector3Array(-1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, 1, 1, -1)
-
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_72scx"]
 resource_name = "floor_ground_2"
@@ -144,7 +115,6 @@ albedo_texture = ExtResource("3_37bpt")
 roughness = 0.5
 texture_filter = 2
 metadata/_gltf_primary_texture_coord = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_v3ujl"]
 _surfaces = [{
@@ -159,7 +129,6 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAAP//AAAAAAAAAAAAAP//AAD//wAA//8AAAAAAAA=")
 }]
 blend_shape_mode = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_57eaj"]
 resource_name = "floor_ground_2_floor_ground_2"
@@ -179,10 +148,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_v3ujl")
 
-
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_bcb27"]
 data = PackedVector3Array(-1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, 1, 1, -1)
-
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nud40"]
 resource_name = "floor_ground_3"
@@ -191,7 +158,6 @@ albedo_texture = ExtResource("4_i157l")
 roughness = 0.5
 texture_filter = 2
 metadata/_gltf_primary_texture_coord = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_28l14"]
 _surfaces = [{
@@ -206,7 +172,6 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAAP//AAAAAAAAAAAAAP//AAD//wAA//8AAAAAAAA=")
 }]
 blend_shape_mode = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_pbrnk"]
 resource_name = "floor_ground_3_floor_ground_3"
@@ -226,10 +191,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_28l14")
 
-
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_eysu1"]
 data = PackedVector3Array(-1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, 1, 1, -1)
-
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hdt7q"]
 resource_name = "floor_path_0"
@@ -238,7 +201,6 @@ albedo_texture = ExtResource("5_ji8ru")
 roughness = 0.5
 texture_filter = 2
 metadata/_gltf_primary_texture_coord = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_eutjo"]
 _surfaces = [{
@@ -253,7 +215,6 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAAP//AAAAAAAAAAAAAP//AAD//wAA//8AAAAAAAA=")
 }]
 blend_shape_mode = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_f7fd0"]
 resource_name = "floor_path_0_floor_path_0"
@@ -273,10 +234,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_eutjo")
 
-
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_oja6f"]
 data = PackedVector3Array(-1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, 1, 1, -1)
-
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l7xxh"]
 resource_name = "floor_path_1"
@@ -285,7 +244,6 @@ albedo_texture = ExtResource("6_kurp8")
 roughness = 0.5
 texture_filter = 2
 metadata/_gltf_primary_texture_coord = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_6f2tw"]
 _surfaces = [{
@@ -300,7 +258,6 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAAP//AAAAAAAAAAAAAP//AAD//wAA//8AAAAAAAA=")
 }]
 blend_shape_mode = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_oo5pt"]
 resource_name = "floor_path_1_floor_path_1"
@@ -320,10 +277,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_6f2tw")
 
-
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_k3odm"]
 data = PackedVector3Array(-1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, 1, 1, -1)
-
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o4jga"]
 resource_name = "floor_path_2"
@@ -332,7 +287,6 @@ albedo_texture = ExtResource("7_gll6t")
 roughness = 0.5
 texture_filter = 2
 metadata/_gltf_primary_texture_coord = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_308qv"]
 _surfaces = [{
@@ -347,7 +301,6 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAAP//AAAAAAAAAAAAAP//AAD//wAA//8AAAAAAAA=")
 }]
 blend_shape_mode = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_2yhec"]
 resource_name = "floor_path_2_floor_path_2"
@@ -367,10 +320,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_308qv")
 
-
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_xss31"]
 data = PackedVector3Array(-1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, 1, 1, -1)
-
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dclmm"]
 resource_name = "floor_path_corner_in"
@@ -379,7 +330,6 @@ albedo_texture = ExtResource("8_f8sds")
 roughness = 0.5
 texture_filter = 2
 metadata/_gltf_primary_texture_coord = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_7f6k7"]
 _surfaces = [{
@@ -394,7 +344,6 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAAP//AAAAAAAAAAAAAP//AAD//wAA//8AAAAAAAA=")
 }]
 blend_shape_mode = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_7qxas"]
 resource_name = "floor_path_corner_in_floor_path_corner_in"
@@ -414,10 +363,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_7f6k7")
 
-
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_iwjoy"]
 data = PackedVector3Array(-1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, 1, 1, -1)
-
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rgbnc"]
 resource_name = "floor_path_corner_out"
@@ -426,7 +373,6 @@ albedo_texture = ExtResource("9_wgg1c")
 roughness = 0.5
 texture_filter = 2
 metadata/_gltf_primary_texture_coord = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_syou7"]
 _surfaces = [{
@@ -441,7 +387,6 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAAP//AAAAAAAAAAAAAP//AAD//wAA//8AAAAAAAA=")
 }]
 blend_shape_mode = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_qvc8p"]
 resource_name = "floor_path_corner_out_floor_path_corner_out"
@@ -461,10 +406,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_syou7")
 
-
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_bd5ea"]
 data = PackedVector3Array(-1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, 1, 1, -1)
-
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kxdqs"]
 resource_name = "wall_bottom"
@@ -473,7 +416,6 @@ albedo_texture = ExtResource("21_6rqea")
 roughness = 0.5
 texture_filter = 2
 metadata/_gltf_primary_texture_coord = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_etunj"]
 _surfaces = [{
@@ -488,7 +430,6 @@ _surfaces = [{
 "vertex_data": PackedByteArray("/x8AAP//AAD/H/////8AAP+vAAD//wAA/6//////AAAAAP////8AAP//AAD//wAAAAAAAP//AAAAAP//AAAAAAAAAAAAAAAA////////AAD//wAAAAAAAP////8AAAAA")
 }]
 blend_shape_mode = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_acuon"]
 resource_name = "wall_bottom_wall_bottom"
@@ -508,10 +449,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_etunj")
 
-
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_8tynk"]
 data = PackedVector3Array(-0.75, -1, 0, -0.75, 1, 0, 0.375, -1, 0, 0.375, -1, 0, -0.75, 1, 0, 0.375, 1, 0, 0.375, -1, 0, 0.375, 1, 0, 1, -1, 0, 1, -1, 0, 0.375, 1, 0, 1, 1, 0, -1, -1, 0, -1, 1, 0, -0.75, -1, 0, -0.75, -1, 0, -1, 1, 0, -0.75, 1, 0, -1, -1, -1, -1, 1, -1, -1, -1, 0, -1, -1, 0, -1, 1, -1, -1, 1, 0, 1, -1, 0, 1, 1, 0, 1, -1, -1, 1, -1, -1, 1, 1, 0, 1, 1, -1)
-
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lvegp"]
 resource_name = "wall_bottom_corner"
@@ -520,7 +459,6 @@ albedo_texture = ExtResource("22_5cwks")
 roughness = 0.5
 texture_filter = 2
 metadata/_gltf_primary_texture_coord = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_ya013"]
 _surfaces = [{
@@ -535,7 +473,6 @@ _surfaces = [{
 "vertex_data": PackedByteArray("//8AAAAAAAD/////AAAAAAAAAAAAAAAAAAD//wAAAAD//////38AAAAAAAD//wAA//8AAP9/AAAAAP////8AAP+/////fwAA/38AAP//AAD/vwAA/38AAP9//////wAA/7////+/AAD/fwAA/78AAP+/AAD/vwAA/3////+/AAA=")
 }]
 blend_shape_mode = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_3ib4m"]
 resource_name = "wall_bottom_corner_wall_bottom_corner"
@@ -555,10 +492,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_ya013")
 
-
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_8cfyc"]
 data = PackedVector3Array(0, -1, -1, 0, 1, -1, -1, -1, -1, -1, -1, -1, 0, 1, -1, -1, 1, -1, -1, -1, 0, -1, 1, 0, -0.5, -1, 0, -0.5, -1, 0, -1, 1, 0, -0.5, 1, 0, -0.25, -1, -0.5, -0.25, 1, -0.5, 0, -1, -0.5, 0, -1, -0.5, -0.25, 1, -0.5, 0, 1, -0.5, -0.5, -1, -0.25, -0.5, 1, -0.25, -0.25, -1, -0.25, -0.25, -1, -0.25, -0.5, 1, -0.25, -0.25, 1, -0.25, -1, -1, -1, -1, 1, -1, -1, -1, 0, -1, -1, 0, -1, 1, -1, -1, 1, 0, 0, -1, -0.5, 0, 1, -0.5, 0, -1, -1, 0, -1, -1, 0, 1, -0.5, 0, 1, -1, -0.25, -1, -0.25, -0.25, 1, -0.25, -0.25, -1, -0.5, -0.25, -1, -0.5, -0.25, 1, -0.25, -0.25, 1, -0.5, -0.5, -1, 0, -0.5, 1, 0, -0.5, -1, -0.25, -0.5, -1, -0.25, -0.5, 1, 0, -0.5, 1, -0.25)
-
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xej4y"]
 resource_name = "wall_bottom_inner"
@@ -567,7 +502,6 @@ albedo_texture = ExtResource("23_yk5p7")
 roughness = 0.5
 texture_filter = 2
 metadata/_gltf_primary_texture_coord = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_bvu2k"]
 _surfaces = [{
@@ -582,7 +516,6 @@ _surfaces = [{
 "vertex_data": PackedByteArray("/68AAP9/AAD/r////38AAP//AAD/fwAA//////9/AAD//wAAAAAAAP////8AAAAA/6////+vAAD/rwAA/68AAP9/////rwAA/38AAP+vAAD/f/////8AAP9/AAD//wAAAAD/////AAAAAAAA//8AAA==")
 }]
 blend_shape_mode = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_0n7c7"]
 resource_name = "wall_bottom_inner_wall_bottom_inner"
@@ -602,10 +535,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_bvu2k")
 
-
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_em8au"]
 data = PackedVector3Array(0.375, -1, 0, 0.375, 1, 0, 1, -1, 0, 1, -1, 0, 0.375, 1, 0, 1, 1, 0, -1, -1, 1, -1, 1, 1, 0, -1, 1, 0, -1, 1, -1, 1, 1, 0, 1, 1, 0, -1, 0.375, 0, 1, 0.375, 0.375, -1, 0.375, 0.375, -1, 0.375, 0, 1, 0.375, 0.375, 1, 0.375, 1, -1, 0, 1, 1, 0, 1, -1, -1, 1, -1, -1, 1, 1, 0, 1, 1, -1, 0, -1, 1, 0, 1, 1, 0, -1, 0.375, 0, -1, 0.375, 0, 1, 1, 0, 1, 0.375, 0.375, -1, 0.375, 0.375, 1, 0.375, 0.375, -1, 0, 0.375, -1, 0, 0.375, 1, 0.375, 0.375, 1, 0)
-
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_es7t4"]
 resource_name = "wall_medium"
@@ -614,7 +545,6 @@ albedo_texture = ExtResource("24_ux5fl")
 roughness = 0.5
 texture_filter = 2
 metadata/_gltf_primary_texture_coord = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_ed4o6"]
 _surfaces = [{
@@ -629,7 +559,6 @@ _surfaces = [{
 "vertex_data": PackedByteArray("/x8AAP//AAD/H/////8AAP+vAAD//wAA/6//////AAAAAP////8AAP//AAD//wAAAAAAAP//AAAAAP//AAAAAAAAAAAAAAAA////////AAD//wAAAAAAAP////8AAAAA")
 }]
 blend_shape_mode = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_n54ih"]
 resource_name = "wall_medium_wall_medium"
@@ -649,10 +578,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_ed4o6")
 
-
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_o5xwl"]
 data = PackedVector3Array(-0.75, -1, 0, -0.75, 1, 0, 0.375, -1, 0, 0.375, -1, 0, -0.75, 1, 0, 0.375, 1, 0, 0.375, -1, 0, 0.375, 1, 0, 1, -1, 0, 1, -1, 0, 0.375, 1, 0, 1, 1, 0, -1, -1, 0, -1, 1, 0, -0.75, -1, 0, -0.75, -1, 0, -1, 1, 0, -0.75, 1, 0, -1, -1, -1, -1, 1, -1, -1, -1, 0, -1, -1, 0, -1, 1, -1, -1, 1, 0, 1, -1, 0, 1, 1, 0, 1, -1, -1, 1, -1, -1, 1, 1, 0, 1, 1, -1)
-
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q7hst"]
 resource_name = "wall_medium_corner"
@@ -661,7 +588,6 @@ albedo_texture = ExtResource("25_ds4tj")
 roughness = 0.5
 texture_filter = 2
 metadata/_gltf_primary_texture_coord = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_nrsm4"]
 _surfaces = [{
@@ -676,7 +602,6 @@ _surfaces = [{
 "vertex_data": PackedByteArray("//8AAAAAAAD/////AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAA//8AAP//////fwAA//8AAP9/AAAAAP////8AAAAA////fwAA/7////9/AAD/fwAA//8AAP+/AAD/fwAA/7////+/AAAAAP///78AAP+/AAD/vwAA/3////+/AAD/fwAA/78AAP9//////wAA")
 }]
 blend_shape_mode = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_j1f2c"]
 resource_name = "wall_medium_corner_wall_medium_corner"
@@ -696,10 +621,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_nrsm4")
 
-
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_sg0m8"]
 data = PackedVector3Array(0, -1, -1, 0, 1, -1, -1, -1, -1, -1, -1, -1, 0, 1, -1, -1, 1, -1, -1, -1, 0, -1, 1, 0, -0.5, -1, 0, -0.5, -1, 0, -1, 1, 0, -0.5, 1, 0, -0.25, -1, -0.5, -0.25, 1, -0.5, 0, -1, -0.5, 0, -1, -0.5, -0.25, 1, -0.5, 0, 1, -0.5, -0.5, -1, -0.25, -0.5, 1, -0.25, -0.25, -1, -0.25, -0.25, -1, -0.25, -0.5, 1, -0.25, -0.25, 1, -0.25, -1, -1, -1, -1, 1, -1, -1, -1, 0, -1, -1, 0, -1, 1, -1, -1, 1, 0, 0, -1, -0.5, 0, 1, -0.5, 0, -1, -1, 0, -1, -1, 0, 1, -0.5, 0, 1, -1, -0.25, -1, -0.25, -0.25, 1, -0.25, -0.25, -1, -0.5, -0.25, -1, -0.5, -0.25, 1, -0.25, -0.25, 1, -0.5, -0.5, -1, 0, -0.5, 1, 0, -0.5, -1, -0.25, -0.5, -1, -0.25, -0.5, 1, 0, -0.5, 1, -0.25, -1, 1, -0.5, -1, 1, -1, 0, 1, -0.5, 0, 1, -0.5, -1, 1, -1, 0, 1, -1, -1, 1, -0.25, -1, 1, -0.5, -0.25, 1, -0.25, -0.25, 1, -0.25, -1, 1, -0.5, -0.25, 1, -0.5, -1, 1, 0, -1, 1, -0.25, -0.5, 1, 0, -0.5, 1, 0, -1, 1, -0.25, -0.5, 1, -0.25)
-
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bf7h4"]
 resource_name = "wall_medium_inner"
@@ -708,7 +631,6 @@ albedo_texture = ExtResource("26_05c6c")
 roughness = 0.5
 texture_filter = 2
 metadata/_gltf_primary_texture_coord = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_et8vq"]
 _surfaces = [{
@@ -723,7 +645,6 @@ _surfaces = [{
 "vertex_data": PackedByteArray("/68AAP9/AAD/r////38AAP//AAD/fwAA//////9/AAD//wAAAAAAAP////8AAAAA/6////+vAAD/rwAA/68AAP9/////rwAA/38AAP+vAAD/f/////8AAP9/AAD//wAAAAD/////AAAAAAAA//8AAA==")
 }]
 blend_shape_mode = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_hjyy1"]
 resource_name = "wall_medium_inner_wall_medium_inner"
@@ -743,10 +664,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_et8vq")
 
-
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_571i4"]
 data = PackedVector3Array(0.375, -1, 0, 0.375, 1, 0, 1, -1, 0, 1, -1, 0, 0.375, 1, 0, 1, 1, 0, -1, -1, 1, -1, 1, 1, 0, -1, 1, 0, -1, 1, -1, 1, 1, 0, 1, 1, 0, -1, 0.375, 0, 1, 0.375, 0.375, -1, 0.375, 0.375, -1, 0.375, 0, 1, 0.375, 0.375, 1, 0.375, 1, -1, 0, 1, 1, 0, 1, -1, -1, 1, -1, -1, 1, 1, 0, 1, 1, -1, 0, -1, 1, 0, 1, 1, 0, -1, 0.375, 0, -1, 0.375, 0, 1, 1, 0, 1, 0.375, 0.375, -1, 0.375, 0.375, 1, 0.375, 0.375, -1, 0, 0.375, -1, 0, 0.375, 1, 0.375, 0.375, 1, 0)
-
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x2eo2"]
 resource_name = "wall_small"
@@ -755,7 +674,6 @@ albedo_texture = ExtResource("27_tg5ja")
 roughness = 0.5
 texture_filter = 2
 metadata/_gltf_primary_texture_coord = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_5a5rf"]
 _surfaces = [{
@@ -770,7 +688,6 @@ _surfaces = [{
 "vertex_data": PackedByteArray("/x/v35//AAD/r/////8AAP+v/9+R/wAA/x///5H/AAD/H///rb8AAP+v//+tvwAA/x//362/AAAAAP//rb8AAP+v/9+tvwAA////362/AAD/////rb8AAP///9+R/wAA////3wAAAAD/////AAAAAP//AAAAAAAAAAD//wAAAAD//wAAkf8AAP+vAACR/wAA/x8AAP//AAAAAP/frb8AAAAA/98AAAAAAAD/35H/AAAAAAAAkf8AAAAAAAAAAAAA")
 }]
 blend_shape_mode = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_2l2q2"]
 resource_name = "wall_small_wall_small"
@@ -790,10 +707,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_5a5rf")
 
-
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_1pvr4"]
 data = PackedVector3Array(-0.75, 0.7495, 0.0002, 0.375, 1, 0.0016999999, 0.375, 0.75, 0, -0.75, 0.7495, 0.0002, -0.75, 1, 0, 0.375, 1, 0.0016999999, 0.375, -1, 0, 0.375, 0.75, 0, 1, -1, 0, 1, -1, 0, 0.375, 0.75, 0, 1, 0.75, 0, -1, -1, 0, -1, 0.75, 0, -0.75, -1, 0.0016999999, -0.75, -1, 0.0016999999, -1, 0.75, 0, -0.75, 0.7495, 0.0002, 0.375, 0.75, -0.25, 0.375, 1, -0.25, 1, 0.75, -0.25, 1, 0.75, -0.25, 0.375, 1, -0.25, 1, 1, -0.25, -1, 0.75, -0.25, -1, 1, -0.25, -0.75, 0.75, -0.25, -0.75, 0.75, -0.25, -1, 1, -0.25, -0.75, 1, -0.25, -1, -1, -1, -1, 0.75, -1, -1, -1, 0, -1, -1, 0, -1, 0.75, -1, -1, 0.75, 0, -1, 0.75, -1, -1, 1, -1, -1, 0.75, -0.25, -1, 0.75, -0.25, -1, 1, -1, -1, 1, -0.25, -0.75, 0.75, -0.25, -0.75, 1, -0.25, -0.75, 0.7495, 0.0002, -0.75, 0.7495, 0.0002, -0.75, 1, -0.25, -0.75, 1, 0, 1, -1, 0, 1, 0.75, 0, 1, -1, -1, 1, -1, -1, 1, 0.75, 0, 1, 0.75, -1, 1, 0.75, -0.25, 1, 1, -0.25, 1, 0.75, -1, 1, 0.75, -1, 1, 1, -0.25, 1, 1, -1, 0.375, 0.75, 0, 0.375, 1, 0.0016999999, 0.375, 0.75, -0.25, 0.375, 0.75, -0.25, 0.375, 1, 0.0016999999, 0.375, 1, -0.25, -1, 1, -0.25, -1, 1, -1, 1, 1, -0.25, 1, 1, -0.25, -1, 1, -1, 1, 1, -1, -0.75, 1, 0, -0.75, 1, -0.25, 0.375, 1, 0.0016999999, 0.375, 1, 0.0016999999, -0.75, 1, -0.25, 0.375, 1, -0.25, 0.375, 0.75, 0, 0.375, 0.75, -0.25, 1, 0.75, 0, 1, 0.75, 0, 0.375, 0.75, -0.25, 1, 0.75, -0.25, -1, 0.75, 0, -1, 0.75, -0.25, -0.75, 0.7495, 0.0002, -0.75, 0.7495, 0.0002, -1, 0.75, -0.25, -0.75, 0.75, -0.25, 0.375, -1, 0, -0.75, 0.7495, 0.0002, 0.375, 0.75, 0, 0.375, -1, 0, -0.75, -1, 0.0016999999, -0.75, 0.7495, 0.0002)
-
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aw2me"]
 resource_name = "wall_small_corner"
@@ -802,7 +717,6 @@ albedo_texture = ExtResource("28_13n55")
 roughness = 0.5
 texture_filter = 2
 metadata/_gltf_primary_texture_coord = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_fwhwb"]
 _surfaces = [{
@@ -817,7 +731,6 @@ _surfaces = [{
 "vertex_data": PackedByteArray("//8AAAAAAAD////fAAAAAAAAAAAAAAAA////3/9/AAD//wAA/38AAAAA/98AAAAA/7//3/9/AAD/vwAA/38AAP+//98AAAAA/7//3/+/AAAAAAAA//8AAP+/AAD/vwAAAAD/3///AAD/fwAA//8AAP9//9//vwAA/38AAP+/AAD/f//f//8AAAAA/9//vwAAAAD///+/AAD/v////78AAAAA//8AAAAA/7///wAAAAA=")
 }]
 blend_shape_mode = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_e12m0"]
 resource_name = "wall_small_corner_wall_small_corner"
@@ -837,10 +750,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_fwhwb")
 
-
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_u6st7"]
 data = PackedVector3Array(0, -1, -1, 0, 0.75, -1, -1, -1, -1, -1, -1, -1, 0, 0.75, -1, -1, 0.75, -1, -0.25, 0.75, -1, -0.25, 1, -1, -1, 0.75, -1, -1, 0.75, -1, -0.25, 1, -1, -1, 1, -1, -1, -1, 0, -1, 0.75, 0, -0.5, -1, 0, -0.5, -1, 0, -1, 0.75, 0, -0.5, 0.75, 0, -0.25, -1, -0.5, -0.25, 0.75, -0.5, 0, -1, -0.5, 0, -1, -0.5, -0.25, 0.75, -0.5, 0, 0.75, -0.5, -0.5, -1, -0.25, -0.5, 0.75, -0.25, -0.25, -1, -0.25, -0.25, -1, -0.25, -0.5, 0.75, -0.25, -0.25, 0.75, -0.25, -1, 0.75, -0.25, -1, 1, -0.25, -0.25, 0.75, -0.25, -0.25, 0.75, -0.25, -1, 1, -0.25, -0.25, 1, -0.25, -1, -1, -1, -1, 0.75, -1, -1, -1, 0, -1, -1, 0, -1, 0.75, -1, -1, 0.75, 0, -1, 0.75, -1, -1, 1, -1, -1, 0.75, -0.25, -1, 0.75, -0.25, -1, 1, -1, -1, 1, -0.25, 0, -1, -0.5, 0, 0.75, -0.5, 0, -1, -1, 0, -1, -1, 0, 0.75, -0.5, 0, 0.75, -1, -0.25, -1, -0.25, -0.25, 0.75, -0.25, -0.25, -1, -0.5, -0.25, -1, -0.5, -0.25, 0.75, -0.25, -0.25, 0.75, -0.5, -0.5, -1, 0, -0.5, 0.75, 0, -0.5, -1, -0.25, -0.5, -1, -0.25, -0.5, 0.75, 0, -0.5, 0.75, -0.25, -0.25, 0.75, -0.25, -0.25, 1, -0.25, -0.25, 0.75, -1, -0.25, 0.75, -1, -0.25, 1, -0.25, -0.25, 1, -1, -1, 1, -0.25, -1, 1, -1, -0.25, 1, -0.25, -0.25, 1, -0.25, -1, 1, -1, -0.25, 1, -1, -0.25, 0.75, -0.5, -0.25, 0.75, -1, 0, 0.75, -0.5, 0, 0.75, -0.5, -0.25, 0.75, -1, 0, 0.75, -1, -1, 0.75, 0, -1, 0.75, -0.25, -0.5, 0.75, 0, -0.5, 0.75, 0, -1, 0.75, -0.25, -0.5, 0.75, -0.25)
-
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e67m5"]
 resource_name = "wall_small_inner"
@@ -849,7 +760,6 @@ albedo_texture = ExtResource("29_grsqi")
 roughness = 0.5
 texture_filter = 2
 metadata/_gltf_primary_texture_coord = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_f327d"]
 _surfaces = [{
@@ -865,7 +775,6 @@ _surfaces = [{
 "vertex_data": PackedByteArray("/38AAP/PAAD/f//f/88AAP/PAAD/zwAA/3//3///AAD/fwAA//8AAP/P/9//zwAAAAD/3///AAAAAAAA//8AAP9f/9//zwAA/1//3///AAAAAP////8AAP/PAAD/fwAA/1//////AAAAAP///88AAP9f////zwAA/8//3/9/AAD//wAA/38AAP/P////zwAAAAD///9fAAD/z//f/18AAP/P////XwAA////3/9/AAD//wAAAAAAAP///98AAAAA////3/9fAAD//////18AAP////8AAAAAAAD//wAAAAD/f/9v/w8AAP9//3//DwAA/4//b/8PAAD/j/9//w8AAP9//3//LwAA/3//b/8vAAD/j/9//z8AAP+P/3//LwAA/3//f/8/AAD/f/9v/x8AAP+P/2//LwAA/4//b/8fAAD/f/9fAAAAAP9//28AAAAA/3//X/8fAAD/f/9f/w8AAP+P/1//HwAA/4//X/8PAAD/f/9PAAAAAP9//0//DwAA/4//T/8PAAD/j/9PAAAAAP9//4//PwAA/3//f/8fAAD/f/+P/x8AAP+P/3//HwAA/4//j/8fAAD/j/+P/08AAP+P/4//PwAA/3//j/9PAAD/f/+f/08AAP9//4//LwAA/3//n/8vAAD/j/+P/y8AAP+P/5//LwAA/3//r/9PAAD/f/+f/z8AAP9//6//PwAA/4//n/8/AAD/j/+v/z8AAA==")
 }]
 blend_shape_mode = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_6ihr5"]
 resource_name = "wall_small_inner_wall_small_inner"
@@ -886,10 +795,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_f327d")
 
-
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_rismb"]
 data = PackedVector3Array(0, -1, 0.625, 0, 0.75, 0.625, 0.625, -1, 0.625, 0.625, -1, 0.625, 0, 0.75, 0.625, 0.625, 0.75, 0.625, -1, -1, 1, -1, 0.75, 1, 0, -1, 1, 0, -1, 1, -1, 0.75, 1, 0, 0.75, 1, 0.625, -1, 0, 0.625, 0.75, 0, 1, -1, 0, 1, -1, 0, 0.625, 0.75, 0, 1, 0.75, 0, -0.25, 0.75, 0.625, -0.25, 1, 0.625, 0.625, 0.75, 0.625, 0.625, 0.75, 0.625, -0.25, 1, 0.625, 0.625, 1, 0.625, -1, 0.75, 1, -1, 1, 1, -0.25, 0.75, 1, -0.25, 0.75, 1, -1, 1, 1, -0.25, 1, 1, 0.625, 0.75, -0.25, 0.625, 1, -0.25, 1, 0.75, -0.25, 1, 0.75, -0.25, 0.625, 1, -0.25, 1, 1, -0.25, 0, -0.125, -0.875, 0, 0, -0.875, 0.125, -0.125, -0.875, 0.125, -0.125, -0.875, 0, 0, -0.875, 0.125, 0, -0.875, 0, 0, -0.75, 0, 0.125, -0.75, 0.125, 0, -0.75, 0.125, 0, -0.75, 0, 0.125, -0.75, 0.125, 0.125, -0.75, 0, 0.125, -0.625, 0, 0.25, -0.625, 0.125, 0.125, -0.625, 0.125, 0.125, -0.625, 0, 0.25, -0.625, 0.125, 0.25, -0.625, 0, 0.25, -0.5, 0, 0.375, -0.5, 0.125, 0.25, -0.5, 0.125, 0.25, -0.5, 0, 0.375, -0.5, 0.125, 0.375, -0.5, 1, -1, 0, 1, 0.75, 0, 1, -1, -1, 1, -1, -1, 1, 0.75, 0, 1, 0.75, -1, 0.625, -1, 0.625, 0.625, 0.75, 0.625, 0.625, -1, 0, 0.625, -1, 0, 0.625, 0.75, 0.625, 0.625, 0.75, 0, 0, -1, 1, 0, 0.75, 1, 0, -1, 0.625, 0, -1, 0.625, 0, 0.75, 1, 0, 0.75, 0.625, 1, 0.75, -0.25, 1, 1, -0.25, 1, 0.75, -1, 1, 0.75, -1, 1, 1, -0.25, 1, 1, -1, 0.625, 0.75, 0.625, 0.625, 1, 0.625, 0.625, 0.75, -0.25, 0.625, 0.75, -0.25, 0.625, 1, 0.625, 0.625, 1, -0.25, -0.25, 0.75, 1, -0.25, 1, 1, -0.25, 0.75, 0.625, -0.25, 0.75, 0.625, -0.25, 1, 1, -0.25, 1, 0.625, 0, -0.25, -0.75, 0, -0.125, -0.75, 0, -0.25, -1, 0, -0.25, -1, 0, -0.125, -0.75, 0, -0.125, -1, 0, -0.125, -0.625, 0, 0, -0.625, 0, -0.125, -0.875, 0, -0.125, -0.875, 0, 0, -0.625, 0, 0, -0.875, 0, 0, -0.5, 0, 0.125, -0.5, 0, 0, -0.75, 0, 0, -0.75, 0, 0.125, -0.5, 0, 0.125, -0.75, 0, 0.125, -0.375, 0, 0.25, -0.375, 0, 0.125, -0.625, 0, 0.125, -0.625, 0, 0.25, -0.375, 0, 0.25, -0.625, 0, -0.375, -0.875, 0, -0.25, -0.875, 0, -0.375, -1, 0, -0.375, -1, 0, -0.25, -0.875, 0, -0.25, -1, 0, 0.25, -0.375, 0, 0.375, -0.375, 0, 0.25, -0.5, 0, 0.25, -0.5, 0, 0.375, -0.375, 0, 0.375, -0.5, -1, 1, -0.25, -1, 1, -1, 1, 1, -0.25, 1, 1, -0.25, -1, 1, -1, 1, 1, -1, -1, 1, 0.625, -1, 1, -0.25, 0.625, 1, 0.625, 0.625, 1, 0.625, -1, 1, -0.25, 0.625, 1, -0.25, -1, 1, 1, -1, 1, 0.625, -0.25, 1, 1, -0.25, 1, 1, -1, 1, 0.625, -0.25, 1, 0.625, -0.25, 0.75, 1, -0.25, 0.75, 0.625, 0, 0.75, 1, 0, 0.75, 1, -0.25, 0.75, 0.625, 0, 0.75, 0.625, 0.625, 0.75, 0, 0.625, 0.75, -0.25, 1, 0.75, 0, 1, 0.75, 0, 0.625, 0.75, -0.25, 1, 0.75, -0.25, 0, -0.375, -0.875, 0, -0.375, -1, 0.125, -0.375, -0.875, 0.125, -0.375, -0.875, 0, -0.375, -1, 0.125, -0.375, -1, 0, -0.25, -0.75, 0, -0.25, -0.875, 0.125, -0.25, -0.75, 0.125, -0.25, -0.75, 0, -0.25, -0.875, 0.125, -0.25, -0.875, 0, -0.125, -0.625, 0, -0.125, -0.75, 0.125, -0.125, -0.625, 0.125, -0.125, -0.625, 0, -0.125, -0.75, 0.125, -0.125, -0.75, 0, 0, -0.5, 0, 0, -0.625, 0.125, 0, -0.5, 0.125, 0, -0.5, 0, 0, -0.625, 0.125, 0, -0.625, 0, 0.125, -0.375, 0, 0.125, -0.5, 0.125, 0.125, -0.375, 0.125, 0.125, -0.375, 0, 0.125, -0.5, 0.125, 0.125, -0.5)
-
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fkhds"]
 resource_name = "wall_top"
@@ -898,7 +805,6 @@ albedo_texture = ExtResource("30_ve4nu")
 roughness = 0.5
 texture_filter = 2
 metadata/_gltf_primary_texture_coord = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_xmeu5"]
 _surfaces = [{
@@ -913,7 +819,6 @@ _surfaces = [{
 "vertex_data": PackedByteArray("/x8AAP//AAD/H/////8AAP+vAAD//wAA/6//////AAD/H////78AAP8f/9///wAAAAD/3///AAAAAAAA//8AAAAA/98AAAAAAAAAAAAAAAAAAP/f/78AAAAA//8AAAAA/x//3/+/AAAAAP///78AAP//////vwAA/////wAAAAD////fAAAAAP///9//vwAA/6////+/AAD/r//f/78AAP+v/9///wAA////3///AAD//wAAAAAAAP//AAD//wAA")
 }]
 blend_shape_mode = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_6oqi5"]
 resource_name = "wall_top_wall_top"
@@ -933,10 +838,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_xmeu5")
 
-
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_j8750"]
 data = PackedVector3Array(-0.75, -1, 0, -0.75, 1, 0, 0.375, -1, 0, 0.375, -1, 0, -0.75, 1, 0, 0.375, 1, 0, 0.375, -1, 0, 0.375, 0.75, 0, 1, -1, 0, 1, -1, 0, 0.375, 0.75, 0, 1, 0.75, 0, -1, -1, 0, -1, 0.75, 0, -0.75, -1, 0, -0.75, -1, 0, -1, 0.75, 0, -0.75, 0.75, 0, 0.375, 0.75, -0.25, 0.375, 1, -0.25, 1, 0.75, -0.25, 1, 0.75, -0.25, 0.375, 1, -0.25, 1, 1, -0.25, -1, 0.75, -0.25, -1, 1, -0.25, -0.75, 0.75, -0.25, -0.75, 0.75, -0.25, -1, 1, -0.25, -0.75, 1, -0.25, -1, -1, -1, -1, 0.75, -1, -1, -1, 0, -1, -1, 0, -1, 0.75, -1, -1, 0.75, 0, -1, 0.75, -1, -1, 1, -1, -1, 0.75, -0.25, -1, 0.75, -0.25, -1, 1, -1, -1, 1, -0.25, -0.75, 0.75, -0.25, -0.75, 1, -0.25, -0.75, 0.75, 0, -0.75, 0.75, 0, -0.75, 1, -0.25, -0.75, 1, 0, 1, -1, 0, 1, 0.75, 0, 1, -1, -1, 1, -1, -1, 1, 0.75, 0, 1, 0.75, -1, 1, 0.75, -0.25, 1, 1, -0.25, 1, 0.75, -1, 1, 0.75, -1, 1, 1, -0.25, 1, 1, -1, 0.375, 0.75, 0, 0.375, 1, 0, 0.375, 0.75, -0.25, 0.375, 0.75, -0.25, 0.375, 1, 0, 0.375, 1, -0.25, -1, 1, -0.25, -1, 1, -1, 1, 1, -0.25, 1, 1, -0.25, -1, 1, -1, 1, 1, -1, -0.75, 1, 0, -0.75, 1, -0.25, 0.375, 1, 0, 0.375, 1, 0, -0.75, 1, -0.25, 0.375, 1, -0.25, 0.375, 0.75, 0, 0.375, 0.75, -0.25, 1, 0.75, 0, 1, 0.75, 0, 0.375, 0.75, -0.25, 1, 0.75, -0.25, -1, 0.75, 0, -1, 0.75, -0.25, -0.75, 0.75, 0, -0.75, 0.75, 0, -1, 0.75, -0.25, -0.75, 0.75, -0.25)
-
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ti2wm"]
 resource_name = "wall_top_corner"
@@ -945,7 +848,6 @@ albedo_texture = ExtResource("31_eocbj")
 roughness = 0.5
 texture_filter = 2
 metadata/_gltf_primary_texture_coord = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_2edlt"]
 _surfaces = [{
@@ -960,7 +862,6 @@ _surfaces = [{
 "vertex_data": PackedByteArray("//8AAAAAAAD////fAAAAAAAAAAAAAAAA////3/9/AAD//wAA/38AAAAA/98AAAAA/7//3/9/AAD/vwAA/38AAP+//98AAAAA/7//3/+/AAAAAAAA//8AAP+/AAD/vwAAAAD/3///AAD/fwAA//8AAP9//9//vwAA/38AAP+/AAD/f//f//8AAAAA/9//vwAAAAD///+/AAD/v////78AAAAA//8AAAAA/7///wAAAAA=")
 }]
 blend_shape_mode = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_a2y02"]
 resource_name = "wall_top_corner_wall_top_corner"
@@ -980,10 +881,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_2edlt")
 
-
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_b0kra"]
 data = PackedVector3Array(0, -1, -1, 0, 0.75, -1, -1, -1, -1, -1, -1, -1, 0, 0.75, -1, -1, 0.75, -1, -0.25, 0.75, -1, -0.25, 1, -1, -1, 0.75, -1, -1, 0.75, -1, -0.25, 1, -1, -1, 1, -1, -1, -1, 0, -1, 0.75, 0, -0.5, -1, 0, -0.5, -1, 0, -1, 0.75, 0, -0.5, 0.75, 0, -0.25, -1, -0.5, -0.25, 0.75, -0.5, 0, -1, -0.5, 0, -1, -0.5, -0.25, 0.75, -0.5, 0, 0.75, -0.5, -0.5, -1, -0.25, -0.5, 0.75, -0.25, -0.25, -1, -0.25, -0.25, -1, -0.25, -0.5, 0.75, -0.25, -0.25, 0.75, -0.25, -1, 0.75, -0.25, -1, 1, -0.25, -0.25, 0.75, -0.25, -0.25, 0.75, -0.25, -1, 1, -0.25, -0.25, 1, -0.25, -1, -1, -1, -1, 0.75, -1, -1, -1, 0, -1, -1, 0, -1, 0.75, -1, -1, 0.75, 0, -1, 0.75, -1, -1, 1, -1, -1, 0.75, -0.25, -1, 0.75, -0.25, -1, 1, -1, -1, 1, -0.25, 0, -1, -0.5, 0, 0.75, -0.5, 0, -1, -1, 0, -1, -1, 0, 0.75, -0.5, 0, 0.75, -1, -0.25, -1, -0.25, -0.25, 0.75, -0.25, -0.25, -1, -0.5, -0.25, -1, -0.5, -0.25, 0.75, -0.25, -0.25, 0.75, -0.5, -0.5, -1, 0, -0.5, 0.75, 0, -0.5, -1, -0.25, -0.5, -1, -0.25, -0.5, 0.75, 0, -0.5, 0.75, -0.25, -0.25, 0.75, -0.25, -0.25, 1, -0.25, -0.25, 0.75, -1, -0.25, 0.75, -1, -0.25, 1, -0.25, -0.25, 1, -1, -1, 1, -0.25, -1, 1, -1, -0.25, 1, -0.25, -0.25, 1, -0.25, -1, 1, -1, -0.25, 1, -1, -0.25, 0.75, -0.5, -0.25, 0.75, -1, 0, 0.75, -0.5, 0, 0.75, -0.5, -0.25, 0.75, -1, 0, 0.75, -1, -1, 0.75, 0, -1, 0.75, -0.25, -0.5, 0.75, 0, -0.5, 0.75, 0, -1, 0.75, -0.25, -0.5, 0.75, -0.25)
-
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ulw7a"]
 resource_name = "wall_top_inner"
@@ -992,7 +891,6 @@ albedo_texture = ExtResource("32_c8umk")
 roughness = 0.5
 texture_filter = 2
 metadata/_gltf_primary_texture_coord = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_d23tb"]
 _surfaces = [{
@@ -1007,7 +905,6 @@ _surfaces = [{
 "vertex_data": PackedByteArray("/68AAP9/AAD/r//f/38AAP//AAD/fwAA////3/9/AAD//wAAAAAAAP///98AAAAA/6//3/9fAAD////f/18AAP+v/9//rwAA/68AAP+vAAD/f//f/68AAP9/AAD/rwAA/6////9fAAD/f//f//8AAP9/AAD//wAA/1//3/+vAAAAAP/f//8AAAAAAAD//wAA/1//3///AAAAAP////8AAP9f/////wAAAAD///+vAAD/X////68AAP+v////rwAAAAD///9fAAAAAP//AAAAAP//////XwAA/////wAAAAA=")
 }]
 blend_shape_mode = 0
-
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_pdtn1"]
 resource_name = "wall_top_inner_wall_top_inner"
@@ -1027,260 +924,195 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_d23tb")
 
-
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_allvm"]
 data = PackedVector3Array(0.375, -1, 0, 0.375, 0.75, 0, 1, -1, 0, 1, -1, 0, 0.375, 0.75, 0, 1, 0.75, 0, -1, -1, 1, -1, 0.75, 1, 0, -1, 1, 0, -1, 1, -1, 0.75, 1, 0, 0.75, 1, 0, -1, 0.375, 0, 0.75, 0.375, 0.375, -1, 0.375, 0.375, -1, 0.375, 0, 0.75, 0.375, 0.375, 0.75, 0.375, 0.375, 0.75, -0.25, 0.375, 1, -0.25, 1, 0.75, -0.25, 1, 0.75, -0.25, 0.375, 1, -0.25, 1, 1, -0.25, -0.25, 0.75, 0.375, -0.25, 1, 0.375, 0.375, 0.75, 0.375, 0.375, 0.75, 0.375, -0.25, 1, 0.375, 0.375, 1, 0.375, -1, 0.75, 1, -1, 1, 1, -0.25, 0.75, 1, -0.25, 0.75, 1, -1, 1, 1, -0.25, 1, 1, 1, -1, 0, 1, 0.75, 0, 1, -1, -1, 1, -1, -1, 1, 0.75, 0, 1, 0.75, -1, 0, -1, 1, 0, 0.75, 1, 0, -1, 0.375, 0, -1, 0.375, 0, 0.75, 1, 0, 0.75, 0.375, 0.375, -1, 0.375, 0.375, 0.75, 0.375, 0.375, -1, 0, 0.375, -1, 0, 0.375, 0.75, 0.375, 0.375, 0.75, 0, 1, 0.75, -0.25, 1, 1, -0.25, 1, 0.75, -1, 1, 0.75, -1, 1, 1, -0.25, 1, 1, -1, 0.375, 0.75, 0.375, 0.375, 1, 0.375, 0.375, 0.75, -0.25, 0.375, 0.75, -0.25, 0.375, 1, 0.375, 0.375, 1, -0.25, -0.25, 0.75, 1, -0.25, 1, 1, -0.25, 0.75, 0.375, -0.25, 0.75, 0.375, -0.25, 1, 1, -0.25, 1, 0.375, -1, 1, -0.25, -1, 1, -1, 1, 1, -0.25, 1, 1, -0.25, -1, 1, -1, 1, 1, -1, -1, 1, 0.375, -1, 1, -0.25, 0.375, 1, 0.375, 0.375, 1, 0.375, -1, 1, -0.25, 0.375, 1, -0.25, -1, 1, 1, -1, 1, 0.375, -0.25, 1, 1, -0.25, 1, 1, -1, 1, 0.375, -0.25, 1, 0.375, -0.25, 0.75, 1, -0.25, 0.75, 0.375, 0, 0.75, 1, 0, 0.75, 1, -0.25, 0.75, 0.375, 0, 0.75, 0.375, 0.375, 0.75, 0, 0.375, 0.75, -0.25, 1, 0.75, 0, 1, 0.75, 0, 0.375, 0.75, -0.25, 1, 0.75, -0.25)
 
-
 [node name="DroughtLibrary" type="Node3D" unique_id=1652954529]
-
 
 [node name="floor_ground_0" type="MeshInstance3D" parent="." unique_id=1893795122]
 mesh = SubResource("ArrayMesh_ugrkv")
 
-
 [node name="StaticBody3D" type="StaticBody3D" parent="floor_ground_0" unique_id=1368852297]
-
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="floor_ground_0/StaticBody3D" unique_id=1552669991]
 shape = SubResource("ConcavePolygonShape3D_85q8g")
-
 
 [node name="floor_ground_1" type="MeshInstance3D" parent="." unique_id=679410808]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
 mesh = SubResource("ArrayMesh_pj5qk")
 
-
 [node name="StaticBody3D" type="StaticBody3D" parent="floor_ground_1" unique_id=326881265]
-
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="floor_ground_1/StaticBody3D" unique_id=181687255]
 shape = SubResource("ConcavePolygonShape3D_pn1mi")
-
 
 [node name="floor_ground_2" type="MeshInstance3D" parent="." unique_id=514917546]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
 mesh = SubResource("ArrayMesh_57eaj")
 
-
 [node name="StaticBody3D" type="StaticBody3D" parent="floor_ground_2" unique_id=1950237747]
-
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="floor_ground_2/StaticBody3D" unique_id=1789871072]
 shape = SubResource("ConcavePolygonShape3D_bcb27")
-
 
 [node name="floor_ground_3" type="MeshInstance3D" parent="." unique_id=1802953083]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 0)
 mesh = SubResource("ArrayMesh_pbrnk")
 
-
 [node name="StaticBody3D" type="StaticBody3D" parent="floor_ground_3" unique_id=1195365274]
-
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="floor_ground_3/StaticBody3D" unique_id=430517111]
 shape = SubResource("ConcavePolygonShape3D_eysu1")
-
 
 [node name="floor_path_0" type="MeshInstance3D" parent="." unique_id=494503433]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
 mesh = SubResource("ArrayMesh_f7fd0")
 
-
 [node name="StaticBody3D" type="StaticBody3D" parent="floor_path_0" unique_id=255785557]
-
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="floor_path_0/StaticBody3D" unique_id=509587508]
 shape = SubResource("ConcavePolygonShape3D_oja6f")
-
 
 [node name="floor_path_1" type="MeshInstance3D" parent="." unique_id=601689950]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 0)
 mesh = SubResource("ArrayMesh_oo5pt")
 
-
 [node name="StaticBody3D" type="StaticBody3D" parent="floor_path_1" unique_id=2119557843]
-
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="floor_path_1/StaticBody3D" unique_id=1666017852]
 shape = SubResource("ConcavePolygonShape3D_k3odm")
-
 
 [node name="floor_path_2" type="MeshInstance3D" parent="." unique_id=167007792]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 18, 0, 0)
 mesh = SubResource("ArrayMesh_2yhec")
 
-
 [node name="StaticBody3D" type="StaticBody3D" parent="floor_path_2" unique_id=1430084868]
-
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="floor_path_2/StaticBody3D" unique_id=1927172516]
 shape = SubResource("ConcavePolygonShape3D_xss31")
-
 
 [node name="floor_path_corner_in" type="MeshInstance3D" parent="." unique_id=1333877457]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 0)
 mesh = SubResource("ArrayMesh_7qxas")
 
-
 [node name="StaticBody3D" type="StaticBody3D" parent="floor_path_corner_in" unique_id=1651491672]
-
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="floor_path_corner_in/StaticBody3D" unique_id=1622165255]
 shape = SubResource("ConcavePolygonShape3D_iwjoy")
-
 
 [node name="floor_path_corner_out" type="MeshInstance3D" parent="." unique_id=449401743]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
 mesh = SubResource("ArrayMesh_qvc8p")
 
-
 [node name="StaticBody3D" type="StaticBody3D" parent="floor_path_corner_out" unique_id=279486218]
-
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="floor_path_corner_out/StaticBody3D" unique_id=1345456148]
 shape = SubResource("ConcavePolygonShape3D_bd5ea")
-
 
 [node name="wall_bottom" type="MeshInstance3D" parent="." unique_id=31282259]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 6)
 mesh = SubResource("ArrayMesh_acuon")
 
-
 [node name="StaticBody3D" type="StaticBody3D" parent="wall_bottom" unique_id=1739299826]
-
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="wall_bottom/StaticBody3D" unique_id=404785800]
 shape = SubResource("ConcavePolygonShape3D_8tynk")
-
 
 [node name="wall_bottom_corner" type="MeshInstance3D" parent="." unique_id=1092473239]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 6)
 mesh = SubResource("ArrayMesh_3ib4m")
 
-
 [node name="StaticBody3D" type="StaticBody3D" parent="wall_bottom_corner" unique_id=296176658]
-
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="wall_bottom_corner/StaticBody3D" unique_id=533147376]
 shape = SubResource("ConcavePolygonShape3D_8cfyc")
-
 
 [node name="wall_bottom_inner" type="MeshInstance3D" parent="." unique_id=1981950016]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 6)
 mesh = SubResource("ArrayMesh_0n7c7")
 
-
 [node name="StaticBody3D" type="StaticBody3D" parent="wall_bottom_inner" unique_id=871017466]
-
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="wall_bottom_inner/StaticBody3D" unique_id=473321414]
 shape = SubResource("ConcavePolygonShape3D_em8au")
-
 
 [node name="wall_medium" type="MeshInstance3D" parent="." unique_id=664043803]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 6)
 mesh = SubResource("ArrayMesh_n54ih")
 
-
 [node name="StaticBody3D" type="StaticBody3D" parent="wall_medium" unique_id=1507494513]
-
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="wall_medium/StaticBody3D" unique_id=272834259]
 shape = SubResource("ConcavePolygonShape3D_o5xwl")
-
 
 [node name="wall_medium_corner" type="MeshInstance3D" parent="." unique_id=1149606532]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9)
 mesh = SubResource("ArrayMesh_j1f2c")
 
-
 [node name="StaticBody3D" type="StaticBody3D" parent="wall_medium_corner" unique_id=2016059215]
-
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="wall_medium_corner/StaticBody3D" unique_id=477836699]
 shape = SubResource("ConcavePolygonShape3D_sg0m8")
-
 
 [node name="wall_medium_inner" type="MeshInstance3D" parent="." unique_id=2029137787]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 9)
 mesh = SubResource("ArrayMesh_hjyy1")
 
-
 [node name="StaticBody3D" type="StaticBody3D" parent="wall_medium_inner" unique_id=1053399843]
-
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="wall_medium_inner/StaticBody3D" unique_id=912704429]
 shape = SubResource("ConcavePolygonShape3D_571i4")
-
 
 [node name="wall_small" type="MeshInstance3D" parent="." unique_id=384890660]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 9)
 mesh = SubResource("ArrayMesh_2l2q2")
 
-
 [node name="StaticBody3D" type="StaticBody3D" parent="wall_small" unique_id=1398811717]
-
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="wall_small/StaticBody3D" unique_id=500701977]
 shape = SubResource("ConcavePolygonShape3D_1pvr4")
-
 
 [node name="wall_small_corner" type="MeshInstance3D" parent="." unique_id=699594235]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 9)
 mesh = SubResource("ArrayMesh_e12m0")
 
-
 [node name="StaticBody3D" type="StaticBody3D" parent="wall_small_corner" unique_id=1330393025]
-
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="wall_small_corner/StaticBody3D" unique_id=1851648029]
 shape = SubResource("ConcavePolygonShape3D_u6st7")
-
 
 [node name="wall_small_inner" type="MeshInstance3D" parent="." unique_id=1136531302]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 9)
 mesh = SubResource("ArrayMesh_6ihr5")
 
-
 [node name="StaticBody3D" type="StaticBody3D" parent="wall_small_inner" unique_id=469618864]
-
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="wall_small_inner/StaticBody3D" unique_id=1971837001]
 shape = SubResource("ConcavePolygonShape3D_rismb")
-
 
 [node name="wall_top" type="MeshInstance3D" parent="." unique_id=552019948]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 9)
 mesh = SubResource("ArrayMesh_6oqi5")
 
-
 [node name="StaticBody3D" type="StaticBody3D" parent="wall_top" unique_id=281198324]
-
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="wall_top/StaticBody3D" unique_id=1522302539]
 shape = SubResource("ConcavePolygonShape3D_j8750")
-
 
 [node name="wall_top_corner" type="MeshInstance3D" parent="." unique_id=2124115172]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 9)
 mesh = SubResource("ArrayMesh_a2y02")
 
-
 [node name="StaticBody3D" type="StaticBody3D" parent="wall_top_corner" unique_id=1418895092]
-
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="wall_top_corner/StaticBody3D" unique_id=159468237]
 shape = SubResource("ConcavePolygonShape3D_b0kra")
-
 
 [node name="wall_top_inner" type="MeshInstance3D" parent="." unique_id=214864771]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 9)
 mesh = SubResource("ArrayMesh_pdtn1")
 
-
 [node name="StaticBody3D" type="StaticBody3D" parent="wall_top_inner" unique_id=1768784852]
-
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="wall_top_inner/StaticBody3D" unique_id=643863168]
 shape = SubResource("ConcavePolygonShape3D_allvm")

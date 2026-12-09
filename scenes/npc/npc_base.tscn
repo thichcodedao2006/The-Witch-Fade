@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://otvtetic7u4u" path="res://scenes/npc/states/follow.gd" id="8_aemu6"]
 [ext_resource type="Script" uid="uid://b7b6numrqnrn3" path="res://scenes/npc/states/leave.gd" id="9_hahxb"]
 [ext_resource type="Script" uid="uid://fntrvxnrw0cw" path="res://scenes/npc/states/scared.gd" id="10_pimgl"]
+[ext_resource type="Script" uid="uid://1iq3icryftpo" path="res://scripts/npc/quest_indicator.gd" id="11_qind"]
 
 [node name="NpcBase" type="CharacterBody3D" unique_id=667874076]
 collision_layer = 128
@@ -44,8 +45,8 @@ monitorable = false
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1921030827]
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=680664117]
-offset = Vector2(0, 42)
-pixel_size = 0.03125
+offset = Vector2(0, 57)
+pixel_size = 0.0234375
 billboard = 1
 shaded = true
 alpha_cut = 1
@@ -55,6 +56,18 @@ vframes = 96
 frame = 384
 
 [node name="PromptPoint" type="Marker3D" parent="." unique_id=1157142945]
+
+[node name="QuestIndicator" type="Label3D" parent="." unique_id=1774205931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+visible = false
+pixel_size = 0.006
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 0.827451, 0.301961, 1)
+text = "!"
+font_size = 96
+outline_size = 24
+script = ExtResource("11_qind")
 
 [node name="States" type="Node" parent="." unique_id=669733460]
 

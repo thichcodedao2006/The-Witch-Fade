@@ -8,6 +8,8 @@ script = ExtResource("2_dlg")
 timeline = "fisherman_turnin"
 require_flags = Array[String](["quest.sq_moc_02.active", "quest.sq_moc_02.ready"])
 priority = 40
+marker = 2
+quest_id = &"sq_moc_02"
 
 [sub_resource type="Resource" id="Dialog_progress"]
 script = ExtResource("2_dlg")
@@ -27,6 +29,8 @@ script = ExtResource("2_dlg")
 timeline = "fisherman_offer"
 forbid_flags = Array[String](["quest.sq_moc_02.active", "quest.sq_moc_02.done"])
 priority = 10
+marker = 1
+quest_id = &"sq_moc_02"
 
 [resource]
 script = ExtResource("1_npc")

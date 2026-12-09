@@ -1,34 +1,30 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dfflcw7robmri"]
 
-[ext_resource type="Script" path="res://ui/scripts/item_slot.gd" id="1_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/01_KhungVatPham/Item_Well.png" id="2_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/01_KhungVatPham/Item_Frame_Empty.png" id="3_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/01_KhungVatPham/Item_Hover.png" id="4_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/01_KhungVatPham/Badge_Level.png" id="5_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/01_KhungVatPham/Badge_Equipped.png" id="6_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/01_KhungVatPham/Badge_Lock.png" id="7_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/01_KhungVatPham/Badge_New.png" id="8_x"]
+[ext_resource type="Script" uid="uid://b1kha1equk76d" path="res://ui/scripts/item_slot.gd" id="1_x"]
+[ext_resource type="Texture2D" uid="uid://dju3x6h8u8qpi" path="res://assets/ui/Man_03_TrangBi/01_KhungVatPham/Item_Well.png" id="2_x"]
+[ext_resource type="Texture2D" uid="uid://bxsacxkjwnfpy" path="res://assets/ui/Man_03_TrangBi/01_KhungVatPham/Item_Frame_Empty.png" id="3_x"]
+[ext_resource type="Texture2D" uid="uid://dnc0gujekemx" path="res://assets/ui/Man_03_TrangBi/01_KhungVatPham/Item_Hover.png" id="4_x"]
+[ext_resource type="Texture2D" uid="uid://dg7342nfciesl" path="res://assets/ui/Man_03_TrangBi/01_KhungVatPham/Badge_Level.png" id="5_x"]
+[ext_resource type="Texture2D" uid="uid://db714mwj16tem" path="res://assets/ui/Man_03_TrangBi/01_KhungVatPham/Badge_Equipped.png" id="6_x"]
+[ext_resource type="Texture2D" uid="uid://dfpohec37mcfm" path="res://assets/ui/Man_03_TrangBi/01_KhungVatPham/Badge_Lock.png" id="7_x"]
 
-[node name="ItemSlot" type="Control"]
+[node name="ItemSlot" type="Control" unique_id=2121818854]
+custom_minimum_size = Vector2(104, 104)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 104.0
 offset_bottom = 104.0
-mouse_filter = 0
 script = ExtResource("1_x")
-custom_minimum_size = Vector2(104.0, 104.0)
 
-[node name="Well" type="TextureRect" parent="."]
+[node name="Well" type="TextureRect" parent="." unique_id=2125790141]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 104.0
 offset_bottom = 104.0
 mouse_filter = 2
 texture = ExtResource("2_x")
 expand_mode = 1
 
-[node name="Icon" type="TextureRect" parent="."]
+[node name="Icon" type="TextureRect" parent="." unique_id=2006332973]
 layout_mode = 0
 offset_left = 17.7
 offset_top = 17.7
@@ -38,27 +34,24 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Ghost" type="TextureRect" parent="."]
+[node name="Ghost" type="TextureRect" parent="." unique_id=1202777931]
+visible = false
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 104.0
 offset_bottom = 104.0
 mouse_filter = 2
 expand_mode = 1
-visible = false
 
-[node name="Frame" type="TextureRect" parent="."]
+[node name="Frame" type="TextureRect" parent="." unique_id=234257587]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 104.0
 offset_bottom = 104.0
 mouse_filter = 2
 texture = ExtResource("3_x")
 expand_mode = 1
 
-[node name="Hover" type="TextureRect" parent="."]
+[node name="Hover" type="TextureRect" parent="." unique_id=719228346]
+visible = false
 layout_mode = 0
 offset_left = -6.5
 offset_top = -6.5
@@ -67,9 +60,9 @@ offset_bottom = 110.5
 mouse_filter = 2
 texture = ExtResource("4_x")
 expand_mode = 1
-visible = false
 
-[node name="Level" type="TextureRect" parent="."]
+[node name="Level" type="TextureRect" parent="." unique_id=320330798]
+visible = false
 layout_mode = 0
 offset_left = 66.0
 offset_top = 80.0
@@ -78,22 +71,20 @@ offset_bottom = 98.0
 mouse_filter = 2
 texture = ExtResource("5_x")
 expand_mode = 1
-visible = false
 
-[node name="Label" type="Label" parent="Level"]
+[node name="Label" type="Label" parent="Level" unique_id=986176481]
 layout_mode = 0
-offset_left = 0.0
 offset_top = -3.0
 offset_right = 29.0
 offset_bottom = 19.0
-mouse_filter = 2
 theme_type_variation = &"HudValue"
+theme_override_font_sizes/font_size = 14
 text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_font_sizes/font_size = 14
 
-[node name="Equipped" type="TextureRect" parent="."]
+[node name="Equipped" type="TextureRect" parent="." unique_id=449518838]
+visible = false
 layout_mode = 0
 offset_left = 8.0
 offset_top = 8.0
@@ -102,9 +93,9 @@ offset_bottom = 32.0
 mouse_filter = 2
 texture = ExtResource("6_x")
 expand_mode = 1
-visible = false
 
-[node name="Lock" type="TextureRect" parent="."]
+[node name="Lock" type="TextureRect" parent="." unique_id=483472049]
+visible = false
 layout_mode = 0
 offset_left = 10.0
 offset_top = 74.0
@@ -113,15 +104,22 @@ offset_bottom = 95.0
 mouse_filter = 2
 texture = ExtResource("7_x")
 expand_mode = 1
-visible = false
 
-[node name="New" type="TextureRect" parent="."]
-layout_mode = 0
-offset_left = 82.0
-offset_top = 8.0
-offset_right = 96.0
-offset_bottom = 22.0
-mouse_filter = 2
-texture = ExtResource("8_x")
-expand_mode = 1
+[node name="New" type="Label" parent="." unique_id=297738643]
 visible = false
+layout_mode = 0
+offset_left = 46.0
+offset_top = -2.0
+offset_right = 104.0
+offset_bottom = 22.0
+pivot_offset = Vector2(29, 12)
+theme_override_colors/font_color = Color(1, 0.93, 0.12, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_colors/font_outline_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 15
+text = "NEW!"
+horizontal_alignment = 2
+vertical_alignment = 1

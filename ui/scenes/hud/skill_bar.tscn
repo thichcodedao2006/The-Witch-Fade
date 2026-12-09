@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dw8xr77qmsw7g" path="res://ui/scripts/skill_bar.gd" id="1_x"]
 [ext_resource type="Texture2D" uid="uid://dy2igqeq6y4dd" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SB_Plate.png" id="2_x"]
-[ext_resource type="PackedScene" path="res://ui/scenes/hud/element_orb.tscn" id="3_x"]
+[ext_resource type="PackedScene" uid="uid://cyjxxu3yq8fnp" path="res://ui/scenes/hud/element_orb.tscn" id="3_x"]
 [ext_resource type="Texture2D" uid="uid://d1se88p2xrsp7" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SB_Key_LMB.png" id="4_x"]
 [ext_resource type="PackedScene" uid="uid://dr6hastbtdpjt" path="res://ui/scenes/hud/skill_slot.tscn" id="5_x"]
 

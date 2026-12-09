@@ -201,6 +201,8 @@ func _rebuild_bridge() -> void:
 	# --- Mố bờ cao (phía Mộc Thành, Z ≈ 0, Y = 0) ---
 	_add_box(_static_visuals, Vector3(deck_width + 2.2, 3.6, 1.4), Vector3(0.0, -1.84, -0.55), _mat_stone_dark)
 	_add_box(_static_visuals, Vector3(deck_width + 2.4, 0.22, 1.1), Vector3(0.0, -0.06, -0.45), _mat_stone)
+	# Sàn collision cho mố bờ cao (phẳng tại Y=0, ăn sâu vào đất liền để Ledge Guard không bị hụt tia raycast)
+	_add_box_col(abut_body, Vector3(deck_width + 2.2, 0.50, 1.35), Vector3(0.0, -0.25, -0.635))
 
 	# Hai trụ tời đá hai bên đầu bờ cao (giống khối trụ neo xích ở ảnh tham khảo)
 	var winch_y := 3.65
@@ -228,6 +230,8 @@ func _rebuild_bridge() -> void:
 	var low_y := -height_drop
 	_add_box(_static_visuals, Vector3(deck_width + 2.2, 3.6, 1.4), Vector3(0.0, low_y - 1.84, span_length + 0.55), _mat_stone_dark)
 	_add_box(_static_visuals, Vector3(deck_width + 2.4, 0.24, 1.1), Vector3(0.0, low_y - 0.08, span_length + 0.45), _mat_stone)
+	# Sàn collision cho mố bờ thấp (phẳng tại Y=low_y, ăn sâu vào đất liền để nối kín khe hở với địa hình)
+	_add_box_col(abut_body, Vector3(deck_width + 2.2, 0.50, 1.35), Vector3(0.0, low_y - 0.25, span_length + 0.635))
 
 	# Hai trụ đá lùn đón đầu cầu ở bờ thấp (giống 2 cột đá vuông 2 góc đầu cầu trong ảnh)
 	for side in [-1.0, 1.0]:
@@ -306,8 +310,9 @@ func _rebuild_bridge() -> void:
 	_deck_body.collision_mask = 0
 	_deck_pivot.add_child(_deck_body)
 
-	# Mặt trên BoxShape3D trùng đúng Y = 0 của DeckPivot để nối liền mạch với Y=3.0 (bờ cao) và Y=1.0 (bờ thấp)
-	_add_box_col(_deck_body, Vector3(deck_width + 0.3, 0.40, deck_len + 0.9), Vector3(0.0, -0.20, center_z))
+	# Mặt trên BoxShape3D trùng đúng Y = 0 của DeckPivot để nối liền mạch với mố bờ cao (Y=0) và mố bờ thấp (Y=-height_drop)
+	# Không thò quá bản lề Z=0 để tránh tạo gờ mặt dựng sau lưng bản lề khiến raycast Ledge Guard đọc nhầm normal tường
+	_add_box_col(_deck_body, Vector3(deck_width + 0.3, 0.40, deck_len + 0.10), Vector3(0.0, -0.20, center_z + 0.05))
 	# Lan can biên thấp giữ nhân vật không trượt khỏi mép cầu xuống hào
 	for side in [-1.0, 1.0]:
 		_add_box_col(_deck_body, Vector3(0.32, 1.35, deck_len + 0.2), Vector3(side * (half_w + 0.22), 0.65, center_z))

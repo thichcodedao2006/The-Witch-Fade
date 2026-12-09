@@ -32,6 +32,21 @@ Hành vi và kỹ năng:
 * Bay nhanh, liên tục áp sát và gây sát thương bằng những cú đốt.  
 * Có thể xuất hiện theo đàn nhỏ, buộc người chơi chú ý đến vị trí di chuyển.
 
+### **Ong Tinh Anh (`elite_bee`)**
+
+Vai trò: Cận vệ tinh nhuệ (Elite), kết hợp đốt áp sát mạnh và phóng độc tầm xa.
+
+Ngoại hình & phân bổ:
+
+* Kích thước lớn hơn (~1.45× Ong rừng), thân và cánh ánh tím tha hóa kèm hào quang tím nhẹ.
+* Xuất hiện bảo vệ đỉnh Tầng 3 Rừng Mật Tây (2 con cùng 3 Ong thường) và rải rác trong 4 khoang Dungeon tổ Ong (6 con cùng Ong thường).
+
+Hành vi và kỹ năng:
+
+* Máu và phòng thủ cao hơn hẳn Ong rừng (`210 HP`, `3 DEF`).
+* Đốt áp sát mạnh gây sát thương cao và đẩy lùi mạnh (`ENM-ELITE-BEE-STING`).
+* Phóng cầu độc vòng cung tầm xa (`ENM-ELITE-BEE-SPIT`) để lại vũng độc ngắn dưới đất — giúp người chơi làm quen cơ chế né độc trước khi đối đầu Ong Chúa.
+
 ### **Lợn cây**
 
 Vai trò: Sinh vật trung lập, thiên về cận chiến.
@@ -107,6 +122,7 @@ Thử thách chính: Người chơi phải đọc dấu hiệu trước mỗi đ
 | Tên enemy | Phân loại | Vai trò chính |
 | :---- | :---- | :---- |
 | Ong rừng | Enemy thường | Áp sát, tấn công theo đàn |
+| Ong Tinh Anh | Enemy tinh anh (Elite) | Cận vệ hang ong, đốt mạnh & phóng độc tầm xa |
 | Lợn cây | Enemy thường | Trung lập, cận chiến mạnh |
 | Sói rừng | Enemy thường | Truy đuổi, phối hợp nhóm |
 | Dây leo ký sinh | Enemy thường | Phục kích, khống chế |

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="ItemData" format=3]
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dav68um03ttdx"]
 
-[ext_resource type="Script" path="res://scripts/items/data/item_data.gd" id="1_item"]
-[ext_resource type="Texture2D" path="res://assets/sprites/fishing/icon_can_cau.png" id="2_icon"]
+[ext_resource type="Script" uid="uid://bv6gs7h0rd4qg" path="res://scripts/items/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" uid="uid://c0xbwoh4mhlrh" path="res://assets/sprites/fishing/icon_can_cau.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_item")
@@ -11,5 +11,4 @@ description = "Chiếc cần câu tre dẻo dai do Lão Ngư Dân tặng. Mang t
 icon = ExtResource("2_icon")
 category = 4
 max_stack = 1
-value = 0
 can_discard = false

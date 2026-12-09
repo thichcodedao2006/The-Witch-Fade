@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="ItemData" format=3]
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://crp2naxglowo4"]
 
-[ext_resource type="Script" path="res://scripts/items/data/item_data.gd" id="1_item"]
-[ext_resource type="Texture2D" path="res://assets/sprites/fishing/icon_ca_ro_suoi.png" id="2_icon"]
+[ext_resource type="Script" uid="uid://bv6gs7h0rd4qg" path="res://scripts/items/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" uid="uid://pa147qk5dbnq" path="res://assets/sprites/fishing/icon_ca_ro_suoi.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_item")
@@ -9,7 +9,4 @@ id = &"ca_ro_suoi"
 display_name = "Cá Rô Suối"
 description = "Loài cá nhỏ phổ biến sống khắp các hồ và dòng suối quanh rừng Mộc, thịt ngọt và dễ cắn câu."
 icon = ExtResource("2_icon")
-category = 0
-max_stack = 99
 value = 15
-can_discard = true

@@ -20,16 +20,15 @@ metadata/_custom_type_script = "uid://bjjm27e3cg61e"
 
 [sub_resource type="Resource" id="Resource_74hrj"]
 script = ExtResource("2_3gt2h")
-always_hidden = true
+description = "Báo cáo với Trưởng lão làng Tân Thủ"
 metadata/_custom_type_script = "uid://bjjm27e3cg61e"
 
 [resource]
 script = ExtResource("2_piymw")
 id = &"mq_moc_01"
 title = "Giải cứu Làng Tân Thủ"
-summary = "Bầy Ong rừng đang tràn vào Làng Tân Thủ. Dọn sạch chúng ngoài cổng và trong làng, rồi báo cáo lại tình hình cho dân làng."
+summary = "Bầy Ong rừng đang tràn vào Làng Tân Thủ. Dọn sạch chúng ngoài cổng và trong làng, rồi báo cáo với Trưởng lão của làng."
 objectives = Array[ExtResource("1_duw2u")]([SubResource("Resource_duw2u"), SubResource("Resource_piymw"), SubResource("Resource_74hrj")])
-require_flags = Array[String](["quest.sq_moc_01.done"])
 auto_complete = true
 reward_gold = 50
 reward_xp = 150

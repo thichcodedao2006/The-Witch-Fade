@@ -7,11 +7,14 @@ class_name ItemInventory
 
 signal item_changed(data: ItemData, total: int, delta: int)
 signal gold_changed(total: int, delta: int)
+signal new_items_changed(has_new: bool)
 
 @export var starting_items: Dictionary[StringName, int] = {}
 @export var starting_gold: int =0
 
 var _items: Dictionary = {}
+var _new_items: Dictionary = {}          # String(id) -> true
+var _initializing := false
 var gold: int =0
 
 
@@ -19,8 +22,10 @@ var gold: int =0
 func _ready() -> void:
 	add_to_group(Constants.Groups.SAVEABLE)
 	gold = starting_gold
+	_initializing = true
 	for id in starting_items:
 		add(id, starting_items[id])
+	_initializing = false
 
 ## Tìm túi đồ của người chơi từ bất kỳ đâu (pickup, DialogManager, QuestManager).
 static func of_player(tree: SceneTree) -> ItemInventory:
@@ -39,8 +44,12 @@ func add(id: StringName, count := 1) -> int:
 	if data == null:
 		push_warning("ItemInventory: không có vật phẩm " + id)
 		return 0
-	var total: int = amount(id) + count
+	var prev: int = amount(id)
+	var total: int = prev + count
 	_items[String(id)] = total
+	if prev == 0 and not _initializing:
+		_new_items[String(id)] = true
+		new_items_changed.emit(true)
 	item_changed.emit(data, total, count)
 	EventBus.item_changed.emit(self, id, total, count)
 	return count
@@ -54,10 +63,28 @@ func remove(id: StringName, count := 1) -> bool:
 		_items[String(id)] = total
 	else:
 		_items.erase(String(id))
+		if _new_items.erase(String(id)):
+			new_items_changed.emit(has_new_items())
 	var data := ItemDB.get_item(id)
 	item_changed.emit(data, total, -count)
 	EventBus.item_changed.emit(self, id, total, -count)
 	return true
+
+func is_new(id: StringName) -> bool:
+	return _new_items.has(String(id))
+
+func has_new_items() -> bool:
+	return not _new_items.is_empty()
+
+func mark_seen(id: StringName) -> void:
+	if _new_items.erase(String(id)):
+		new_items_changed.emit(has_new_items())
+
+func mark_all_seen() -> void:
+	if _new_items.is_empty():
+		return
+	_new_items.clear()
+	new_items_changed.emit(false)
 
 func amount(id: StringName) -> int:
 	return int(_items.get(String(id), 0))
@@ -98,12 +125,18 @@ func get_save_key() -> String:
 	return "player_items"
 
 func get_save_data() -> Dictionary:
-	return { "items": _items.duplicate(), "gold": gold }
+	return { "items": _items.duplicate(), "gold": gold, "new_items": _new_items.keys() }
 
 func load_save_data(saved: Dictionary) -> void:
 	_items.clear()
+	_new_items.clear()
 	var items: Dictionary = saved.get("items", {})
 	for id in items:
 		_items[String(id)] = int(items[id])
+	for id in saved.get("new_items", []):
+		var k := String(id)
+		if _items.has(k):
+			_new_items[k] = true
 	gold = int(saved.get("gold", 0))
 	gold_changed.emit(gold, 0)
+	new_items_changed.emit(has_new_items())

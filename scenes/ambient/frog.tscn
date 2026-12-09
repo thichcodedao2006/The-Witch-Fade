@@ -1,10 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cda8fg7ja0ddu"]
 
-[ext_resource type="Script" path="res://scripts/ambient/ambient_critter.gd" id="1_script"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/critters/frog_frames.tres" id="2_frames"]
-[ext_resource type="Texture2D" path="res://assets/sprites/fishing/water_ripple.png" id="3_ripple"]
+[ext_resource type="Script" uid="uid://bwd4wyvks1pdo" path="res://scripts/ambient/ambient_critter.gd" id="1_script"]
+[ext_resource type="SpriteFrames" uid="uid://crwdofpjn4dwg" path="res://assets/sprites/critters/frog_frames.tres" id="2_frames"]
+[ext_resource type="Texture2D" uid="uid://de1vmeifcad8f" path="res://assets/sprites/fishing/water_ripple.png" id="3_ripple"]
 
-[node name="Frog" type="Node3D" node_paths=PackedStringArray("sprite")]
+[node name="Frog" type="Node3D" unique_id=2120231041 node_paths=PackedStringArray("sprite")]
 script = ExtResource("1_script")
 behavior = 2
 sprite = NodePath("AnimatedSprite3D")
@@ -14,7 +14,7 @@ move_speed = 1.2
 flee_radius = 4.2
 flee_speed = 6.0
 
-[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=726328735]
 offset = Vector2(0, 11)
 pixel_size = 0.03
 billboard = 1

@@ -3,8 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://b3r8bwpvfeod3" path="res://scenes/npc/npc_base.tscn" id="1_ybn7f"]
 [ext_resource type="Script" uid="uid://b7pt8kskk265w" path="res://scenes/npc/moc/village_chief.gd" id="2_5hv0g"]
 [ext_resource type="Resource" uid="uid://dcnrrm5a4g4tf" path="res://resources/npc/moc/village_chief.tres" id="2_bojde"]
-[ext_resource type="AnimationLibrary" uid="uid://e3rmojsbxssa" path="res://assets/characters/npc/NPC01_truong_lang/animations/truong_lang_animations.tres" id="4_1ort8"]
-[ext_resource type="Texture2D" uid="uid://ckrerrfb05hhn" path="res://assets/characters/npc/NPC01_truong_lang/spritesheets/truong_lang_spritesheet.png" id="5_y76s7"]
+[ext_resource type="AnimationLibrary" uid="uid://c1jb8fmqy4b3" path="res://assets/characters/npc_v1/NPC01_truong_lang/animations/truong_lang_animations.tres" id="4_1ort8"]
+[ext_resource type="Texture2D" uid="uid://cv5hkpfa53mv7" path="res://assets/characters/npc_v1/NPC01_truong_lang/spritesheets/truong_lang_spritesheet.png" id="5_y76s7"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bojde"]
 radius = 0.27783203
@@ -14,8 +14,14 @@ height = 1.3826294
 size = Vector3(0.52441406, 0.9375, 0.5683594)
 
 [node name="VillageChief" unique_id=667874076 node_paths=PackedStringArray("interactable") instance=ExtResource("1_ybn7f")]
-collision_layer = 128
 script = ExtResource("2_5hv0g")
+avoid_obstacles = true
+probe_length = 1.2
+probe_height = 0.6
+probe_angles = [30.0, 60.0, 90.0, 120.0]
+probe_mask = 1
+check_ledge = false
+detour_hold = 0.4
 data = ExtResource("2_bojde")
 interactable = NodePath("Direction/Interactable")
 
@@ -23,32 +29,23 @@ interactable = NodePath("Direction/Interactable")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72439575, 0)
 shape = SubResource("CapsuleShape3D_bojde")
 
-[node name="Interactable" parent="Direction" parent_id_path=PackedInt32Array(1502360629) index="0" unique_id=827355837 node_paths=PackedStringArray("prompt_marker")]
+[node name="Interactable" parent="Direction" parent_id_path=PackedInt32Array(1502360629) index="0" unique_id=827355837]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.161162, 0)
-collision_layer = 64
-collision_mask = 0
 monitoring = false
-prompt_text = "Nói chuyện"
-prompt_marker = NodePath("../../PromptPoint")
 
 [node name="CollisionShape3D" parent="Direction/Interactable" index="0" unique_id=559674431]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.041503906, -1.4028916, 0.5635253)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.041503906, -1.4826436, 0.5188793)
 shape = SubResource("BoxShape3D_5hv0g")
 
-[node name="AnimationPlayer" parent="." index="2" unique_id=1921030827]
+[node name="AnimationPlayer" parent="." index="3" unique_id=1921030827]
 libraries/ = ExtResource("4_1ort8")
 
-[node name="Sprite3D" parent="." index="3" unique_id=680664117]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08338201, 0)
-offset = Vector2(0, 42)
-pixel_size = 0.03125
-billboard = 1
-shaded = true
-alpha_cut = 1
-texture_filter = 0
+[node name="Sprite3D" parent="." index="4" unique_id=680664117]
+offset = Vector2(0, 56)
 texture = ExtResource("5_y76s7")
-hframes = 8
-vframes = 96
+hframes = 16
+vframes = 36
+frame = 208
 
-[node name="PromptPoint" parent="." index="4" unique_id=1157142945]
+[node name="PromptPoint" parent="." index="5" unique_id=1157142945]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8936377, 0)

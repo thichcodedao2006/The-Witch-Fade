@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bxj22g1usqty1"]
 
 [ext_resource type="Script" uid="uid://c1c5r408naivc" path="res://scenes/skills/player/moc/instances/leaf.gd" id="1_tctsr"]
-[ext_resource type="PackedScene" path="res://scenes/skills/player/moc/effects/leaf_hit_effect.tscn" id="2_e0xxa"]
-[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-00/MOC-00_leaf_frames.tres" id="2_tctsr"]
+[ext_resource type="PackedScene" uid="uid://bgc7x6tgkyjsa" path="res://scenes/skills/player/moc/effects/leaf_hit_effect.tscn" id="2_e0xxa"]
+[ext_resource type="SpriteFrames" uid="uid://cxs331b3en2m4" path="res://assets/vfx/moc/MOC-00/MOC-00_leaf_frames.tres" id="2_tctsr"]
 [ext_resource type="Texture2D" uid="uid://s43fv6fvvoji" path="res://assets/vfx/moc/MOC-00/leaf_particle_0.png" id="4_isvap"]
 [ext_resource type="Texture2D" uid="uid://cwe5n1cfjg1wm" path="res://assets/vfx/moc/MOC-00/leaf_particle_3.png" id="5_hbtk1"]
 

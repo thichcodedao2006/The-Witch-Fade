@@ -1,6 +1,9 @@
 extends DialogicAnimation
 
 func animate() -> void:
+	if not is_instance_valid(node) or not node.is_inside_tree():
+		finished_once.emit.call_deferred()
+		return
 	var modulate_property := get_modulation_property()
 	var modulate_alpha_property := modulate_property + ":a"
 
@@ -12,7 +15,7 @@ func animate() -> void:
 
 	else:
 		node.scale = Vector2(0, 0)
-		node.position.y = base_position.y - node.get_viewport().size.y * 0.5
+		node.position.y = base_position.y - get_viewport_size().y * 0.5
 
 		var original_modulation: Color = node.get(modulate_property)
 		original_modulation.a = 0.0

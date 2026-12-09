@@ -18,6 +18,8 @@ signal dialog_ended(timeline: String)
 @export var hold_world_in_dialog := true
 
 var current := ""
+## NPC đang nói chuyện (NPCCharacter tự gán khi bắt đầu thoại) — dùng cho signal "npc_anim".
+var speaker_npc: Node = null
 var _holding_world := false
 
 func _ready() -> void:
@@ -51,6 +53,7 @@ func _resolve_timeline(timeline: String) -> String:
 	return timeline
 
 func _on_timeline_ended() -> void:
+	speaker_npc = null
 	var finished := current
 	current = ""
 	_set_player_controls(true)
@@ -79,6 +82,8 @@ func _on_signal_event(argument: Variant) -> void:
 			WorldState.set_flag(parts[1], true)
 		"unflag":
 			WorldState.set_flag(parts[1], false)
+		"counter":
+			WorldState.add_counter(parts[1])
 		"item":
 			# "item:give:thanh_diep:3"  |  "item:take:thu_gioi_thieu:1"
 			var inv := ItemInventory.of_player(get_tree())
@@ -112,6 +117,22 @@ func _on_signal_event(argument: Variant) -> void:
 					QuestManager.set_objective_flag(quest_id, int(parts[3]))
 				_:
 					push_warning("DialogManager: quest chưa hỗ trợ: %s" % argument)
+		"npc_anim":
+			# "npc_anim:count_coins:1.5" → NPC đang nói chuyện chạy anim 1.5 s, thoại chờ xong mới đi tiếp
+			# "npc_anim:hand_over"       → không ghi giây: lấy đúng độ dài animation
+			var anim := parts[1] if parts.size() > 1 else ""
+			var secs: float = float(parts[2]) if parts.size() > 2 else 0.0
+			if speaker_npc and speaker_npc.has_method("play_dialog_anim"):
+				secs = speaker_npc.play_dialog_anim(anim, secs)
+				if secs > 0.0:
+					_pause_dialog_for(secs)
+			else:
+				push_warning("DialogManager: npc_anim nhưng không có NPC đang nói chuyện")
+		"player_anim":
+			# "player_anim:cutscene/kneel_rise" → Player chạy animation ngay giữa thoại (cutscene)
+			var pl := get_tree().get_first_node_in_group(Constants.Groups.PLAYER)
+			if pl and pl.has_method("play_anim"):
+				pl.play_anim(parts[1])
 		_:
 			push_warning("DialogManager: signal chưa hỗ trợ: %s" % argument)
 
@@ -148,3 +169,12 @@ func _raise_layout(layout: Node) -> void:
 		(layout as CanvasLayer).layer = dialog_layer
 	for c in layout.find_children("*", "CanvasLayer", true, false):
 		(c as CanvasLayer).layer = dialog_layer
+
+
+## Ẩn khung thoại và dừng timeline trong seconds giây (chờ animation của NPC chạy xong).
+func _pause_dialog_for(seconds: float) -> void:
+	if Dialogic.has_subsystem("Text"):
+		Dialogic.Text.hide_textbox()
+	Dialogic.paused = true
+	await get_tree().create_timer(seconds).timeout
+	Dialogic.paused = false

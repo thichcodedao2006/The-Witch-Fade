@@ -282,3 +282,19 @@ func _separation() -> Vector3:
 		if dist > 0.001 and dist < separation_radius:
 			push += d / dist * (1.0 - dist / separation_radius)
 	return push
+
+# =================== Sinh lại ===================
+
+func reset_for_spawn() -> void:
+	super.reset_for_spawn()
+	_ground_y = global_position.y
+	_climb_y = -INF
+	_climb_until = 0.0
+	_target_floor_y = -INF
+	_target_ref = null
+	_braking = false
+	_wall_ahead = false
+	_wall_time = -INF
+	_follow_sign = 0.0
+	_last_move_time = -INF
+	_reset_stuck()

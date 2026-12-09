@@ -58,7 +58,6 @@ func can_enter() -> bool:
 
 
 func _exhaust() -> void:
-	print("[Sprint] Hết thể lực -> Walk")
 	exhausted = true
 	obj.set_sprinting(false)
 	if obj.stamina:

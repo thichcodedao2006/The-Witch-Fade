@@ -1,14 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ca56elsx3rf83"]
 
-[ext_resource type="Script" path="res://scripts/objects/castle_gate_door.gd" id="1_door"]
+[ext_resource type="Script" uid="uid://bbok6syo5y6pu" path="res://scripts/objects/castle_gate_door.gd" id="1_door"]
 
-[node name="CastleGateDoor" type="Node3D"]
+[node name="CastleGateDoor" type="Node3D" unique_id=840869304]
 script = ExtResource("1_door")
-total_width = 2.98
-door_height = 4.38
-door_thickness = 0.24
-open_flag = "moc.castle.entered"
-peek_flag = "moc.castle.verifying"
-peek_angle_deg = 78.0
-open_angle_deg = 96.0
-swing_duration = 1.0

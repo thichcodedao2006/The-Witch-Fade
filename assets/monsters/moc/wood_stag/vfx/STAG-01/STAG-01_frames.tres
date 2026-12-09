@@ -1,22 +1,6 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://bqmnspks88djb"]
 
 [ext_resource type="Texture2D" uid="uid://do77f710jo1jo" path="res://assets/monsters/moc/wood_stag/vfx/STAG-01/STAG-01_sheet.png" id="1_sheet"]
-
-[sub_resource type="AtlasTexture" id="At_1"]
-atlas = ExtResource("1_sheet")
-region = Rect2(4, 4, 192, 48)
-
-[sub_resource type="AtlasTexture" id="At_2"]
-atlas = ExtResource("1_sheet")
-region = Rect2(200, 4, 192, 48)
-
-[sub_resource type="AtlasTexture" id="At_3"]
-atlas = ExtResource("1_sheet")
-region = Rect2(396, 4, 192, 48)
-
-[sub_resource type="AtlasTexture" id="At_4"]
-atlas = ExtResource("1_sheet")
-region = Rect2(592, 4, 192, 48)
 
 [sub_resource type="AtlasTexture" id="At_5"]
 atlas = ExtResource("1_sheet")
@@ -57,6 +41,22 @@ region = Rect2(404, 108, 96, 72)
 [sub_resource type="AtlasTexture" id="At_14"]
 atlas = ExtResource("1_sheet")
 region = Rect2(504, 108, 96, 72)
+
+[sub_resource type="AtlasTexture" id="At_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(4, 4, 192, 48)
+
+[sub_resource type="AtlasTexture" id="At_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(200, 4, 192, 48)
+
+[sub_resource type="AtlasTexture" id="At_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(396, 4, 192, 48)
+
+[sub_resource type="AtlasTexture" id="At_4"]
+atlas = ExtResource("1_sheet")
+region = Rect2(592, 4, 192, 48)
 
 [resource]
 animations = [{

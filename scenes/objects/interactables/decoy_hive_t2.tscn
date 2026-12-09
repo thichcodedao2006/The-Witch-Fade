@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://dtgfaorknd8y4"]
+
+[ext_resource type="Script" uid="uid://c4hohg4c7jmmf" path="res://scripts/objects/inspectable_object.gd" id="1_insp"]
+[ext_resource type="Script" uid="uid://xs2yagvwkapl" path="res://scripts/area/interactable.gd" id="2_inter"]
+[ext_resource type="Texture2D" uid="uid://t5i4yc5a8dl7" path="res://assets/meshes/beehive/tex_hive_comb.png" id="3_comb"]
+[ext_resource type="Texture2D" uid="uid://chydpxtea60xt" path="res://assets/meshes/beehive/tex_hive_clay.png" id="4_clay"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_clay"]
+albedo_color = Color(0.62, 0.52, 0.42, 1)
+albedo_texture = ExtResource("4_clay")
+uv1_scale = Vector3(2, 2, 2)
+texture_filter = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_base"]
+material = SubResource("StandardMaterial3D_clay")
+radius = 0.78
+height = 0.52
+radial_segments = 10
+rings = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_comb"]
+albedo_color = Color(0.84, 0.72, 0.48, 1)
+albedo_texture = ExtResource("3_comb")
+uv1_scale = Vector3(2, 2, 2)
+texture_filter = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_shell"]
+material = SubResource("StandardMaterial3D_comb")
+top_radius = 0.42
+bottom_radius = 0.56
+height = 0.76
+radial_segments = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_chunk"]
+material = SubResource("StandardMaterial3D_comb")
+radius = 0.28
+height = 0.32
+radial_segments = 8
+rings = 5
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_block"]
+height = 0.95
+radius = 0.85
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_inter"]
+radius = 2.6
+
+[node name="DecoyHiveT2" type="Node3D" unique_id=1217367769 node_paths=PackedStringArray("interactable", "visuals")]
+script = ExtResource("1_insp")
+interactable = NodePath("Interactable")
+visuals = NodePath("Visuals")
+prompt_text = "Kiểm tra cụm tổ ong nghi vấn"
+timeline = "clue_hive_decoy_t2"
+repeat_timeline = "clue_hive_decoy_t2"
+inspected_flag = "moc.khu1.t2_decoy_checked"
+reward_flag = "moc.khu1.t2_decoy_checked"
+
+[node name="Visuals" type="Node3D" parent="." unique_id=1328840782]
+
+[node name="ClayBase" type="MeshInstance3D" parent="Visuals" unique_id=1866439924]
+transform = Transform3D(1.15, 0, 0, 0, 0.55, 0, 0, 0, 1.05, 0, 0.16, 0)
+mesh = SubResource("SphereMesh_base")
+
+[node name="BrokenShell" type="MeshInstance3D" parent="Visuals" unique_id=864349373]
+transform = Transform3D(0.94, 0.34, 0, -0.34, 0.94, 0, 0, 0, 1, -0.1, 0.42, 0.08)
+mesh = SubResource("CylinderMesh_shell")
+
+[node name="WaxChunk" type="MeshInstance3D" parent="Visuals" unique_id=1599692889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 0.16, 0.35)
+mesh = SubResource("SphereMesh_chunk")
+
+[node name="BlockerBody" type="StaticBody3D" parent="." unique_id=1152424220]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BlockerBody" unique_id=1540667025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0)
+shape = SubResource("CylinderShape3D_block")
+
+[node name="PromptPoint" type="Marker3D" parent="." unique_id=1895011867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+
+[node name="Interactable" type="Area3D" parent="." unique_id=655198792 node_paths=PackedStringArray("prompt_marker")]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("2_inter")
+prompt_text = "Kiểm tra cụm tổ ong nghi vấn"
+prompt_marker = NodePath("../PromptPoint")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable" unique_id=99449563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("SphereShape3D_inter")

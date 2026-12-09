@@ -8,6 +8,7 @@ const CUTSCENE_PRIORITY := 100
 
 signal world_hold_changed(held: bool)
 signal player_protection_changed(on: bool)
+signal hud_hidden_changed(hidden: bool)
 
 var current: Cutscene = null
 var _queue: Array[Cutscene] = []
@@ -16,6 +17,8 @@ var _focused_pcam: PhantomCamera3D = null
 var _holders: Dictionary = {}
 ## Ai đang bảo vệ người chơi (instance_id → true).
 var _protectors: Dictionary = {}
+## Ai đang yêu cầu ẩn HUD (instance_id → true). Chỉ hiện lại HUD khi rỗng hoàn toàn.
+var _hud_hiders: Dictionary = {}
 
 
 func is_playing() -> bool:
@@ -28,6 +31,8 @@ func play(cutscene: Cutscene) -> void:
 		return
 	current = cutscene
 	hold_controls()
+	if cutscene.hides_hud:
+		hide_hud(cutscene)
 	match cutscene.world_mode:
 		Cutscene.WorldMode.IGNORE_PLAYER:
 			protect_player(cutscene)
@@ -36,15 +41,19 @@ func play(cutscene: Cutscene) -> void:
 			protect_player(cutscene)
 	EventBus.cutscene_started.emit(cutscene)
 	await cutscene.run_steps()
-	_restore_camera()
+	if _focused_pcam:
+		await release_camera()
+	else:
+		_restore_camera()
 	_set_controls(true)
 	if is_instance_valid(cutscene):
 		cutscene.mark_seen()
 	EventBus.cutscene_ended.emit(cutscene)
 	current = null
 	_play_next()                                 # cảnh kế (nếu có) giữ trước…
-	release_world(cutscene)      
-	unprotect_player(cutscene)            
+	show_hud(cutscene)
+	release_world(cutscene)
+	unprotect_player(cutscene)
 
 ## Bước nào lỡ mở khóa (vd. hết thoại) thì gọi lại để giữ người chơi đứng yên.
 func hold_controls() -> void:
@@ -158,3 +167,21 @@ func unprotect_player(by: Object) -> void:
 
 func is_player_protected() -> bool:
 	return not _protectors.is_empty()
+
+## Ẩn HUD toàn cục theo bộ đếm (cutscene, chuyển cảnh). Chỉ hiện lại khi mọi bên đều gọi show_hud().
+func hide_hud(by: Object) -> void:
+	var id := by.get_instance_id()
+	if _hud_hiders.has(id):
+		return
+	_hud_hiders[id] = true
+	if _hud_hiders.size() == 1:
+		hud_hidden_changed.emit(true)
+
+func show_hud(by: Object) -> void:
+	if not _hud_hiders.erase(by.get_instance_id()):
+		return
+	if _hud_hiders.is_empty():
+		hud_hidden_changed.emit(false)
+
+func is_hud_hidden() -> bool:
+	return not _hud_hiders.is_empty()

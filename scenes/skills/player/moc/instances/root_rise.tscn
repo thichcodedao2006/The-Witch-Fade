@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://bvhdlt84shanc" path="res://scenes/skills/player/moc/instances/root_rise.gd" id="1_1fvfe"]
 [ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="1_6up01"]
 [ext_resource type="Resource" path="res://resources/combat/status/root_bind.tres" id="2_bind"]
-[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-02/MOC-02_spike_frames.tres" id="3_spike"]
-[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-02/MOC-02_ground_frames.tres" id="4_ground"]
+[ext_resource type="SpriteFrames" uid="uid://nml4mu8cta6t" path="res://assets/vfx/moc/MOC-02/MOC-02_spike_frames.tres" id="3_spike"]
+[ext_resource type="SpriteFrames" uid="uid://d2s4wskfsje3f" path="res://assets/vfx/moc/MOC-02/MOC-02_ground_frames.tres" id="4_ground"]
 [ext_resource type="Texture2D" uid="uid://ctwiotpxgpuew" path="res://assets/vfx/moc/MOC-02/particle_1.png" id="6_4u87r"]
 [ext_resource type="Texture2D" uid="uid://kb1ysu3dkwu" path="res://assets/vfx/moc/MOC-02/particle_0.png" id="7_5gp2x"]
 [ext_resource type="Texture2D" uid="uid://b5ggg1od2py30" path="res://assets/vfx/moc/MOC-02/particle_3.png" id="8_ccwcs"]
@@ -14,7 +14,6 @@ height = 1.6
 radius = 2.0
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_wall"]
-height = 2.0
 radius = 2.0
 
 [sub_resource type="Gradient" id="Gradient_fade"]
@@ -32,7 +31,6 @@ direction = Vector3(0, 1, 0)
 spread = 60.0
 initial_velocity_min = 3.0
 initial_velocity_max = 5.5
-gravity = Vector3(0, -9.8, 0)
 damping_min = 2.0
 damping_max = 4.0
 scale_min = 0.8
@@ -124,7 +122,7 @@ wall_shape = NodePath("Wall/CollisionShape3D")
 spikes_root = NodePath("Spikes")
 bursts = [NodePath("EarthBurst"), NodePath("RootWoodBurst"), NodePath("SproutBurst")]
 
-[node name="Bed" type="AnimatedSprite3D" parent="."]
+[node name="Bed" type="AnimatedSprite3D" parent="." unique_id=2033459244]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
 pixel_size = 0.03125
 axis = 1
@@ -132,7 +130,7 @@ texture_filter = 0
 sprite_frames = ExtResource("4_ground")
 animation = &"bed"
 
-[node name="Spikes" type="Node3D" parent="."]
+[node name="Spikes" type="Node3D" parent="." unique_id=1537847251]
 
 [node name="HitArea3D" type="Area3D" parent="." unique_id=1563863425]
 collision_layer = 0
@@ -146,11 +144,11 @@ metadata/_custom_type_script = "uid://bvv36o7f0oebf"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 shape = SubResource("CylinderShape3D_hit")
 
-[node name="Wall" type="StaticBody3D" parent="."]
+[node name="Wall" type="StaticBody3D" parent="." unique_id=1668167883]
 collision_layer = 256
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall" unique_id=931412289]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CylinderShape3D_wall")
 disabled = true

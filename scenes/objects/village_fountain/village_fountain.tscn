@@ -1,0 +1,254 @@
+[gd_scene format=3 uid="uid://1slqg3o423pa"]
+
+[ext_resource type="Texture2D" uid="uid://cjkvnccfnq4st" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_RockTrim_BaseColor.png" id="1_6mhcu"]
+[ext_resource type="Texture2D" uid="uid://n3hsuyxr8x4m" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_RockTrim_Normal.png" id="2_ic6nf"]
+[ext_resource type="ArrayMesh" uid="uid://b648qjolayi60" path="res://assets/meshes/village_fountain_stone.tres" id="3_478at"]
+[ext_resource type="Shader" uid="uid://j305p8wf47mu" path="res://assets/shaders/world/fountain_pool.gdshader" id="4_j5cxp"]
+[ext_resource type="ArrayMesh" uid="uid://q247jyrfm1t" path="res://assets/meshes/village_fountain_pool_lower.tres" id="5_w1fye"]
+[ext_resource type="ArrayMesh" uid="uid://fex146tw75q1" path="res://assets/meshes/village_fountain_pool_upper.tres" id="6_fh5my"]
+[ext_resource type="Shader" uid="uid://cshai63nhhwiy" path="res://assets/shaders/world/fountain_curtain.gdshader" id="7_f1t5k"]
+[ext_resource type="ArrayMesh" uid="uid://bderomncsmcwg" path="res://assets/meshes/village_fountain_curtain.tres" id="8_id81o"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xbt45"]
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.98, 0.95, 1)
+albedo_texture = ExtResource("1_6mhcu")
+metallic_specular = 0.12
+roughness = 0.92
+normal_enabled = true
+normal_scale = 0.45
+normal_texture = ExtResource("2_ic6nf")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_lbntc"]
+seed = 77
+frequency = 0.045
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_3eowg"]
+noise = SubResource("FastNoiseLite_lbntc")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l05qf"]
+render_priority = 10
+shader = ExtResource("4_j5cxp")
+shader_parameter/color_center = Color(0.14, 0.42, 0.62, 1)
+shader_parameter/color_edge = Color(0.28, 0.64, 0.78, 1)
+shader_parameter/color_highlight = Color(0.84, 0.96, 1, 1)
+shader_parameter/color_foam = Color(0.92, 0.97, 1, 1)
+shader_parameter/alpha_water = 0.72
+shader_parameter/alpha_foam = 0.84
+shader_parameter/ripple_speed = 0.85
+shader_parameter/ripple_frequency = 13.0
+shader_parameter/ripple_strength = 0.24
+shader_parameter/wave_height = 0.008
+shader_parameter/foam_center_radius = 0.6532663316582915
+shader_parameter/foam_inner_width = 0.11
+shader_parameter/foam_outer_width = 0.2
+shader_parameter/foam_opacity = 0.52
+shader_parameter/foam_noise_scale = 3.2
+shader_parameter/foam_speed = 0.26
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_3eowg")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k50x4"]
+render_priority = 10
+shader = ExtResource("4_j5cxp")
+shader_parameter/color_center = Color(0.2, 0.52, 0.74, 1)
+shader_parameter/color_edge = Color(0.46, 0.78, 0.92, 1)
+shader_parameter/color_highlight = Color(0.88, 0.97, 1, 1)
+shader_parameter/color_foam = Color(0.95, 0.985, 1, 1)
+shader_parameter/alpha_water = 0.8
+shader_parameter/alpha_foam = 0.88
+shader_parameter/ripple_speed = 1.05
+shader_parameter/ripple_frequency = 9.0
+shader_parameter/ripple_strength = 0.28
+shader_parameter/wave_height = 0.005
+shader_parameter/foam_center_radius = 0.3
+shader_parameter/foam_inner_width = 0.14
+shader_parameter/foam_outer_width = 0.24
+shader_parameter/foam_opacity = 0.36
+shader_parameter/foam_noise_scale = 2.8
+shader_parameter/foam_speed = 0.32
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_3eowg")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x8jld"]
+render_priority = 12
+shader = ExtResource("7_f1t5k")
+shader_parameter/color_top = Color(0.56, 0.8, 0.94, 1)
+shader_parameter/color_mid = Color(0.32, 0.58, 0.84, 1)
+shader_parameter/color_deep = Color(0.18, 0.4, 0.68, 1)
+shader_parameter/color_foam = Color(0.95, 0.985, 1, 1)
+shader_parameter/color_rim = Color(0.84, 0.95, 1, 1)
+shader_parameter/alpha_body = 0.46
+shader_parameter/alpha_foam = 0.84
+shader_parameter/flow_speed = 0.48
+shader_parameter/distortion_strength = 0.018
+shader_parameter/body_scale = Vector2(4, 0.75)
+shader_parameter/body_contrast = 0.7
+shader_parameter/streak_scale = Vector2(8, 0.34)
+shader_parameter/streak_threshold = 0.56
+shader_parameter/streak_softness = 0.14
+shader_parameter/streak_opacity = 0.72
+shader_parameter/top_foam_size = 0.12
+shader_parameter/top_foam_strength = 0.36
+shader_parameter/bottom_foam_size = 0.16
+shader_parameter/bottom_foam_strength = 0.58
+shader_parameter/foam_softness = 0.16
+shader_parameter/rim_strength = 0.28
+shader_parameter/rim_power = 2.8
+shader_parameter/emission_strength = 0.07
+shader_parameter/wave_height = 0.014
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_3eowg")
+
+[sub_resource type="Gradient" id="Gradient_erd41"]
+offsets = PackedFloat32Array(0, 0.15, 0.6, 1)
+colors = PackedColorArray(0.92, 0.97, 1, 0, 0.92, 0.97, 1, 0.22, 0.92, 0.97, 1, 0.121, 0.92, 0.97, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_do574"]
+gradient = SubResource("Gradient_erd41")
+
+[sub_resource type="Curve" id="Curve_wwqnf"]
+_data = [Vector2(0, 0.55), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_grakb"]
+curve = SubResource("Curve_wwqnf")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wfhuo"]
+lifetime_randomness = 0.45
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.12
+emission_ring_radius = 1.42
+emission_ring_inner_radius = 1.2
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 1, 0)
+spread = 50.0
+initial_velocity_min = 0.14
+initial_velocity_max = 0.38
+gravity = Vector3(0, 0.28, 0)
+radial_accel_min = 0.05
+radial_accel_max = 0.2
+scale_min = 0.65
+scale_max = 1.35
+scale_curve = SubResource("CurveTexture_grakb")
+color_ramp = SubResource("GradientTexture1D_do574")
+
+[sub_resource type="Gradient" id="Gradient_edkh2"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.8, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_katxm"]
+gradient = SubResource("Gradient_edkh2")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dbei4"]
+render_priority = 14
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_katxm")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_ky2me"]
+material = SubResource("StandardMaterial3D_dbei4")
+size = Vector2(0.62, 0.62)
+
+[sub_resource type="Gradient" id="Gradient_ioatr"]
+offsets = PackedFloat32Array(0, 0.15, 0.6, 1)
+colors = PackedColorArray(0.88, 0.96, 1, 0, 0.88, 0.96, 1, 0.78, 0.88, 0.96, 1, 0.429, 0.88, 0.96, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dli5k"]
+gradient = SubResource("Gradient_ioatr")
+
+[sub_resource type="Curve" id="Curve_hfc1d"]
+_data = [Vector2(0, 0.55), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_t70u8"]
+curve = SubResource("Curve_hfc1d")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_un42s"]
+lifetime_randomness = 0.55
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.04
+emission_ring_radius = 1.34
+emission_ring_inner_radius = 1.26
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 1, 0)
+spread = 65.0
+initial_velocity_min = 0.55
+initial_velocity_max = 1.45
+gravity = Vector3(0, -6.2, 0)
+radial_accel_min = 0.35
+radial_accel_max = 1.15
+scale_min = 0.35
+scale_max = 0.85
+scale_curve = SubResource("CurveTexture_t70u8")
+color_ramp = SubResource("GradientTexture1D_dli5k")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vlw3q"]
+render_priority = 15
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_katxm")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_pv4og"]
+material = SubResource("StandardMaterial3D_vlw3q")
+size = Vector2(0.14, 0.14)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ive5x"]
+height = 1.0
+radius = 2.48
+
+[node name="VillageFountain" type="StaticBody3D" unique_id=49619703]
+
+[node name="StoneStructure" type="MeshInstance3D" parent="." unique_id=872728445]
+material_override = SubResource("StandardMaterial3D_xbt45")
+mesh = ExtResource("3_478at")
+
+[node name="WaterPool" type="MeshInstance3D" parent="." unique_id=847559309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+material_override = SubResource("ShaderMaterial_l05qf")
+cast_shadow = 0
+mesh = ExtResource("5_w1fye")
+
+[node name="TopWaterPool" type="MeshInstance3D" parent="." unique_id=2125874558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.73, 0)
+material_override = SubResource("ShaderMaterial_k50x4")
+cast_shadow = 0
+mesh = ExtResource("6_fh5my")
+
+[node name="WaterCurtain" type="MeshInstance3D" parent="." unique_id=690719715]
+material_override = SubResource("ShaderMaterial_x8jld")
+cast_shadow = 0
+mesh = ExtResource("8_id81o")
+
+[node name="BaseMist" type="GPUParticles3D" parent="." unique_id=1469510602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)
+cast_shadow = 0
+amount = 24
+lifetime = 1.85
+process_material = SubResource("ParticleProcessMaterial_wfhuo")
+draw_pass_1 = SubResource("QuadMesh_ky2me")
+
+[node name="BaseSplash" type="GPUParticles3D" parent="." unique_id=1375412165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0)
+cast_shadow = 0
+amount = 64
+lifetime = 0.65
+process_material = SubResource("ParticleProcessMaterial_un42s")
+draw_pass_1 = SubResource("QuadMesh_pv4og")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1496970977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CylinderShape3D_ive5x")

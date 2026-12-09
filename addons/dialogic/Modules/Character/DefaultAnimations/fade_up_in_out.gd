@@ -1,9 +1,12 @@
 extends DialogicAnimation
 
 func animate() -> void:
+	if not is_instance_valid(node) or not node.is_inside_tree():
+		finished_once.emit.call_deferred()
+		return
 	var tween := (node.create_tween() as Tween)
 
-	var start_height: float = base_position.y + node.get_viewport().size.y / 5
+	var start_height: float = base_position.y + get_viewport_size().y / 5
 	var end_height := base_position.y
 
 	var start_modulation := 0.0

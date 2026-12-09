@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="ItemData" format=3]
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://44m1xe70yn08"]
 
-[ext_resource type="Script" path="res://scripts/items/data/item_data.gd" id="1_item"]
-[ext_resource type="Texture2D" path="res://assets/sprites/items/icon_thao_duoc_dam_mui.png" id="2_icon"]
+[ext_resource type="Script" uid="uid://bv6gs7h0rd4qg" path="res://scripts/items/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" uid="uid://0jtg1hbt1s8k" path="res://assets/sprites/items/icon_thao_duoc_dam_mui.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_item")
@@ -9,7 +9,4 @@ id = &"thao_duoc_dam_mui"
 display_name = "Thảo Dược Đậm Mùi"
 description = "Loại thảo mộc mọc ven Rừng Mật Tây với mùi hương hăng nồng đặc trưng. Đàn ong rất kỵ mùi nhựa của loài cây này."
 icon = ExtResource("2_icon")
-category = 0
-max_stack = 99
 value = 15
-can_discard = true

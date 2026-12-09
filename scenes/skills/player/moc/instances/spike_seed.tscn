@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cxk8mhvndubft"]
 
-[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-04/MOC-04_thorn_frames.tres" id="1_klh21"]
-[ext_resource type="Script" path="res://scenes/skills/player/moc/instances/spike_seed.gd" id="1_mkva6"]
-[ext_resource type="Texture2D" path="res://assets/vfx/moc/MOC-04/particle_0.png" id="3_nmr85"]
+[ext_resource type="SpriteFrames" uid="uid://dkeeba7djj8ar" path="res://assets/vfx/moc/MOC-04/MOC-04_thorn_frames.tres" id="1_klh21"]
+[ext_resource type="Script" uid="uid://e6dfrknf5k3k" path="res://scenes/skills/player/moc/instances/spike_seed.gd" id="1_mkva6"]
+[ext_resource type="Texture2D" uid="uid://drn081oa2kopb" path="res://assets/vfx/moc/MOC-04/particle_0.png" id="3_nmr85"]
 
 [sub_resource type="Gradient" id="Gradient_vbny1"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)

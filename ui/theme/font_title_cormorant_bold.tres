@@ -1,10 +1,10 @@
-[gd_resource type="FontVariation" format=3]
+[gd_resource type="FontVariation" format=3 uid="uid://brh4hgoajslos"]
 
 [ext_resource type="FontFile" uid="uid://2cmbjlffxuyh" path="res://assets/ui/04_Fonts/CormorantGaramond[wght].ttf" id="1_0mhqs"]
 
 [resource]
 base_font = ExtResource("1_0mhqs")
-variation_embolden = 0.35
 variation_opentype = {
 2003265652: 700
 }
+variation_embolden = 0.35

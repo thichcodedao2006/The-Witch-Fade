@@ -1,39 +1,54 @@
-[gd_resource type="Resource" script_class="QuestData" format=3]
+[gd_resource type="Resource" script_class="QuestData" format=3 uid="uid://c4f8myj5xt38f"]
 
 [ext_resource type="Script" uid="uid://bsx6h2wfc6eur" path="res://scripts/quests/data/quest_objective.gd" id="1_obj"]
 [ext_resource type="Script" uid="uid://bjjm27e3cg61e" path="res://scripts/quests/data/flag_objective.gd" id="2_flag"]
 [ext_resource type="Script" uid="uid://boc5lo5v53qj5" path="res://scripts/quests/data/quest_data.gd" id="3_quest"]
 
-[sub_resource type="Resource" id="Obj_merchant"]
+[sub_resource type="Resource" id="Obj_village_info"]
 script = ExtResource("2_flag")
-flag = "moc.clue.talk_merchant"
-description = "Hỏi thăm Thương nhân trong Làng Giao Thương về bầy ong"
+flag = "moc.clue.village_info"
+required_count = 2
+description = "Hỏi thăm Thương nhân và Tráng Đinh Làng về tình hình Rừng Mật Tây"
 metadata/_custom_type_script = "uid://bjjm27e3cg61e"
 
-[sub_resource type="Resource" id="Obj_scout"]
+[sub_resource type="Resource" id="Obj_t1_ambush"]
 script = ExtResource("2_flag")
-flag = "moc.clue.talk_scout"
-description = "Hỏi Tráng Đinh Làng về tình hình ngoài rìa rừng"
+flag = "moc.khu1.t1_ambush_cleared"
+description = "Vào tầng 1 Rừng Mật Tây kiểm tra xe hàng và đẩy lùi bầy ong phục kích"
 metadata/_custom_type_script = "uid://bjjm27e3cg61e"
 
-[sub_resource type="Resource" id="Obj_clues"]
+[sub_resource type="Resource" id="Obj_t2_decoy"]
 script = ExtResource("2_flag")
-flag = "moc.clues.khu1"
-required_count = 3
-description = "Kiểm tra dấu vết bầy ong trong Rừng Mật Tây"
+flag = "moc.khu1.t2_decoy_checked"
+description = "Lên tầng 2 lần theo dấu vết và kiểm tra cụm tổ ong nghi vấn"
+metadata/_custom_type_script = "uid://bjjm27e3cg61e"
+
+[sub_resource type="Resource" id="Obj_t2_rescue"]
+script = ExtResource("2_flag")
+flag = "moc.khu1.t2_rescued"
+description = "Giải cứu anh tiều phu bị ong vây trên tầng 2 để hỏi lối lên đỉnh rừng"
+metadata/_custom_type_script = "uid://bjjm27e3cg61e"
+
+[sub_resource type="Resource" id="Obj_t3_clues"]
+script = ExtResource("2_flag")
+flag = "moc.clues.t3"
+required_count = 2
+description = "Phá cây đổ lên tầng 3 và kiểm tra 2 dấu vết gần tán cây vàng"
+metadata/_custom_type_script = "uid://bjjm27e3cg61e"
+
+[sub_resource type="Resource" id="Obj_t3_elite_hive"]
+script = ExtResource("2_flag")
+flag = "moc.hive.found"
+description = "Đánh bại đội Ong Tinh Anh canh giữ đỉnh rừng để lần ra cửa tổ ong"
 metadata/_custom_type_script = "uid://bjjm27e3cg61e"
 
 [resource]
 script = ExtResource("3_quest")
 id = &"mq_moc_03a"
 title = "Điều tra nguyên nhân bầy ong nổi loạn"
-summary = "Trưởng làng Giao Thương nghi ngờ có nguyên nhân khiến bầy ong trong Rừng Mật Tây bỗng dưng trở nên hung hãn bất thường. Hãy hỏi thăm Thương nhân vừa thoát ra từ rừng, hỏi thêm Tráng Đinh Làng và lần tìm 3 dấu vết tại Rừng Mật Tây trước khi quay về báo cáo."
-type = 0
-objectives = Array[ExtResource("1_obj")]([SubResource("Obj_merchant"), SubResource("Obj_scout"), SubResource("Obj_clues")])
-sequential = false
+summary = "Trưởng làng Giao Thương nghi ngờ có nguyên nhân khiến bầy ong trong Rừng Mật Tây bỗng dưng trở nên hung hãn bất thường. Hãy hỏi chuyện Thương nhân và Tráng Đinh Làng, sau đó lần dấu leo qua 3 tầng rừng để truy tìm cửa tổ ong đang bị che giấu trước khi quay về báo cáo."
+objectives = Array[ExtResource("1_obj")]([SubResource("Obj_village_info"), SubResource("Obj_t1_ambush"), SubResource("Obj_t2_decoy"), SubResource("Obj_t2_rescue"), SubResource("Obj_t3_clues"), SubResource("Obj_t3_elite_hive")])
 require_flags = Array[String](["quest.mq_moc_02.done"])
-auto_start = false
-auto_complete = false
 reward_gold = 60
 reward_xp = 120
 reward_flags = Array[String](["bee_clues_complete"])

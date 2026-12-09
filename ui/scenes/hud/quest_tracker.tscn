@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://v6ulh57j401t"]
 
-[ext_resource type="Script" path="res://ui/scripts/quest_tracker.gd" id="1_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/04_TheoDoiNhiemVu/QT_Paper.png" id="2_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/04_TheoDoiNhiemVu/QT_Nail.png" id="3_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/04_TheoDoiNhiemVu/QT_Icon_Scroll.png" id="4_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Keycap.png" id="5_x"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/04_TheoDoiNhiemVu/QT_Rule.png" id="6_x"]
+[ext_resource type="Script" uid="uid://blad5ehh18nk4" path="res://ui/scripts/quest_tracker.gd" id="1_x"]
+[ext_resource type="Texture2D" uid="uid://dg5p8i30uvnui" path="res://assets/ui/Man_01_HUD/04_TheoDoiNhiemVu/QT_Paper.png" id="2_x"]
+[ext_resource type="Texture2D" uid="uid://e0soi27rko0f" path="res://assets/ui/Man_01_HUD/04_TheoDoiNhiemVu/QT_Nail.png" id="3_x"]
+[ext_resource type="Texture2D" uid="uid://dy0xedcf88p2d" path="res://assets/ui/Man_01_HUD/04_TheoDoiNhiemVu/QT_Icon_Scroll.png" id="4_x"]
+[ext_resource type="Texture2D" uid="uid://b4a1orqfww7n4" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Keycap.png" id="5_x"]
+[ext_resource type="Texture2D" uid="uid://o2ypwhx5m303" path="res://assets/ui/Man_01_HUD/04_TheoDoiNhiemVu/QT_Rule.png" id="6_x"]
 
-[node name="QuestTracker" type="Control"]
+[node name="QuestTracker" type="Control" unique_id=1446036133]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 470.0
@@ -15,7 +15,7 @@ offset_bottom = 358.0
 mouse_filter = 2
 script = ExtResource("1_x")
 
-[node name="Paper" type="NinePatchRect" parent="."]
+[node name="Paper" type="NinePatchRect" parent="." unique_id=134795693]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -26,14 +26,13 @@ offset_right = 10.0
 offset_bottom = 10.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 texture = ExtResource("2_x")
 patch_margin_left = 60
 patch_margin_top = 80
 patch_margin_right = 60
 patch_margin_bottom = 60
 
-[node name="Nail" type="TextureRect" parent="."]
+[node name="Nail" type="TextureRect" parent="." unique_id=1628983432]
 layout_mode = 0
 offset_left = 223.0
 offset_top = 10.0
@@ -42,35 +41,31 @@ offset_bottom = 34.0
 mouse_filter = 2
 texture = ExtResource("3_x")
 
-[node name="Header" type="Control" parent="."]
-layout_mode = 0
+[node name="Header" type="Control" parent="." unique_id=55358092]
+anchors_preset = 0
 offset_left = 30.0
 offset_top = 46.0
 offset_right = 390.0
 offset_bottom = 78.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Header"]
+[node name="Icon" type="TextureRect" parent="Header" unique_id=1965311784]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 30.0
 offset_bottom = 30.0
 mouse_filter = 2
 texture = ExtResource("4_x")
 
-[node name="Text" type="Label" parent="Header"]
+[node name="Text" type="Label" parent="Header" unique_id=856693734]
 layout_mode = 0
 offset_left = 38.0
-offset_top = 0.0
 offset_right = 358.0
 offset_bottom = 32.0
-mouse_filter = 2
 theme_type_variation = &"TrackerKind"
 text = "NHIỆM VỤ CHÍNH"
 vertical_alignment = 1
 
-[node name="Key" type="TextureRect" parent="."]
+[node name="Key" type="TextureRect" parent="." unique_id=145089407]
 layout_mode = 0
 offset_left = 406.0
 offset_top = 44.0
@@ -79,31 +74,28 @@ offset_bottom = 82.0
 mouse_filter = 2
 texture = ExtResource("5_x")
 
-[node name="Label" type="Label" parent="Key"]
+[node name="Label" type="Label" parent="Key" unique_id=62480883]
 layout_mode = 0
 offset_left = 2.0
-offset_top = 0.0
 offset_right = 36.0
 offset_bottom = 32.0
-mouse_filter = 2
 theme_type_variation = &"KeycapLabel"
 text = "J"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Title" type="Label" parent="."]
+[node name="Title" type="Label" parent="." unique_id=1714011731]
 layout_mode = 0
 offset_left = 30.0
 offset_top = 82.0
 offset_right = 440.0
 offset_bottom = 132.0
-mouse_filter = 2
 theme_type_variation = &"TrackerTitle"
 text = "Tên nhiệm vụ"
 vertical_alignment = 1
 text_overrun_behavior = 3
 
-[node name="Rule" type="TextureRect" parent="."]
+[node name="Rule" type="TextureRect" parent="." unique_id=1722561751]
 layout_mode = 0
 offset_left = 30.0
 offset_top = 130.0
@@ -112,7 +104,7 @@ offset_bottom = 140.0
 mouse_filter = 2
 texture = ExtResource("6_x")
 
-[node name="Rows" type="VBoxContainer" parent="."]
+[node name="Rows" type="VBoxContainer" parent="." unique_id=1246052194]
 layout_mode = 0
 offset_left = 22.0
 offset_top = 150.0

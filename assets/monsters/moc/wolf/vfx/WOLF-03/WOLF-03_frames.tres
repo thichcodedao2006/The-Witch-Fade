@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://32ct0xdq42m1"]
 
 [ext_resource type="Texture2D" uid="uid://l28irplx7b81" path="res://assets/monsters/moc/wolf/vfx/WOLF-03/WOLF-03_sheet.png" id="1_sheet"]
 

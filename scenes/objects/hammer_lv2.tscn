@@ -4,8 +4,8 @@
 
 [node name="blockbench_export" unique_id=1058636277 instance=ExtResource("1_c15ai")]
 
-[node name="All" parent="." index="0" unique_id=1144578795]
+[node name="All" parent="." index="0" unique_id=761360405]
 transform = Transform3D(0.96592575, 0.258819, 0, -0.258819, 0.96592575, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="AnimationPlayer" parent="." index="1" unique_id=1579973588]
+[node name="AnimationPlayer" parent="." index="1" unique_id=692290272]
 autoplay = &"Slash"

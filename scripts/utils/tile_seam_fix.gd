@@ -7,8 +7,14 @@ extends Node
 
 ## Bỏ qua vật liệu có uv1_scale khác 1 (texture cố ý lặp nhiều lần trên một mặt).
 @export var skip_scaled_uv := true
+## Tắt đổ bóng cho các ô gần như phẳng (đất, đường, nước…) — chúng vẫn NHẬN bóng bình thường.
+@export var flat_tiles_no_shadow := true
+## Ô có chiều cao mesh (m) nhỏ hơn hoặc bằng giá trị này được coi là phẳng.
+@export var flat_height := 0.35
 
 func _ready() -> void:
+	if flat_tiles_no_shadow:
+		_disable_flat_tile_shadows()
 	var seen := {}
 	for gm in find_children("*", "GridMap", true, false):
 		var lib := (gm as GridMap).mesh_library
@@ -31,3 +37,29 @@ func _fix(mat: Material, seen: Dictionary) -> void:
 			m.texture_repeat = false
 	if mat.next_pass:
 		_fix(mat.next_pass, seen)
+
+func _disable_flat_tile_shadows() -> void:
+	var gms: Array[GridMap] = []
+	for n in find_children("*", "GridMap", true, false):
+		if (n as GridMap).mesh_library:
+			gms.append(n)
+	# Tạm tháo MeshLibrary ra để GridMap chỉ dựng lại 1 lần (không dựng lại sau mỗi ô bị đổi)
+	var saved := {}
+	for gm in gms:
+		saved[gm] = gm.mesh_library
+		gm.mesh_library = null
+	var done := {}
+	for gm in gms:
+		var lib: MeshLibrary = saved[gm]
+		if done.has(lib):
+			continue
+		done[lib] = true
+		for id in lib.get_item_list():
+			var mesh := lib.get_item_mesh(id)
+			if mesh == null:
+				continue
+			var h := mesh.get_aabb().size.y * lib.get_item_mesh_transform(id).basis.get_scale().y
+			if h <= flat_height:
+				lib.set_item_mesh_cast_shadow(id, RenderingServer.SHADOW_CASTING_SETTING_OFF)
+	for gm in gms:
+		gm.mesh_library = saved[gm]

@@ -8,6 +8,8 @@ script = ExtResource("2_dlg")
 timeline = "carpenter_sq05_turnin"
 require_flags = Array[String](["quest.sq_moc_05.active", "quest.sq_moc_05.ready"])
 priority = 40
+marker = 2
+quest_id = &"sq_moc_05"
 
 [sub_resource type="Resource" id="Dlg_progress"]
 script = ExtResource("2_dlg")
@@ -28,6 +30,8 @@ timeline = "carpenter_sq05_offer"
 require_flags = Array[String](["moc.trial.unlocked"])
 forbid_flags = Array[String](["quest.sq_moc_05.active", "quest.sq_moc_05.done"])
 priority = 10
+marker = 1
+quest_id = &"sq_moc_05"
 
 [sub_resource type="Resource" id="Dlg_before"]
 script = ExtResource("2_dlg")

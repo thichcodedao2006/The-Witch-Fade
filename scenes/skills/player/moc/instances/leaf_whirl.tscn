@@ -1,13 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://djdokriqwrh8m"]
 
 [ext_resource type="Script" uid="uid://ciop0epr2gyhe" path="res://scenes/skills/player/moc/instances/leaf_whirl.gd" id="1_whirl"]
-[ext_resource type="SpriteFrames" path="res://assets/vfx/moc/MOC-00/MOC-00_whirl_frames.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" uid="uid://cf88e07kkgnox" path="res://assets/vfx/moc/MOC-00/MOC-00_whirl_frames.tres" id="2_frames"]
 
-[node name="LeafWhirl" type="Node3D" node_paths=PackedStringArray("sprite")]
+[node name="LeafWhirl" type="Node3D" unique_id=380374935 node_paths=PackedStringArray("sprite")]
 script = ExtResource("1_whirl")
 sprite = NodePath("Sprite")
 
-[node name="Sprite" type="AnimatedSprite3D" parent="."]
+[node name="Sprite" type="AnimatedSprite3D" parent="." unique_id=942040826]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.74, 0)
 pixel_size = 0.03
 billboard = 2

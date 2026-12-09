@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cau6dlvgtihho"]
+
+[ext_resource type="ArrayMesh" uid="uid://bd732vliu6jrs" path="res://assets/meshes/village_notice_board.tres" id="1_ob587"]
+[ext_resource type="Script" uid="uid://xs2yagvwkapl" path="res://scripts/area/interactable.gd" id="2_inter"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3trpv"]
+size = Vector3(5.2, 4, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eujqo"]
+size = Vector3(5.2, 2.2, 2.2)
+
+[node name="VillageNoticeBoard" type="Node3D" unique_id=103930213]
+
+[node name="NoticeBoardMesh" type="MeshInstance3D" parent="." unique_id=588158048]
+mesh = ExtResource("1_ob587")
+
+[node name="BlockerBody" type="StaticBody3D" parent="." unique_id=628567970]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BlockerBody" unique_id=541142895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_3trpv")
+
+[node name="PromptPoint" type="Marker3D" parent="." unique_id=660143826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.65, 0.65)
+
+[node name="Interactable" type="Area3D" parent="." unique_id=289618059 node_paths=PackedStringArray("prompt_marker")]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("2_inter")
+prompt_text = "Đọc bảng tin"
+prompt_marker = NodePath("../PromptPoint")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable" unique_id=511616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 1.35)
+shape = SubResource("BoxShape3D_eujqo")

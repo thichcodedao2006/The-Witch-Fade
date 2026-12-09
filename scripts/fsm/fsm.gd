@@ -52,6 +52,11 @@ func change_state(new_state: FSMState) -> void:
 	_next_state = new_state
 
 
+## State sẽ chạy ở lần _update() tới: change_state() chỉ hẹn trước, chưa đổi current_state ngay.
+func get_pending_state() -> FSMState:
+	return _next_state if _next_state != null else current_state
+
+
 func _update(delta: float) -> void:
 	if _next_state != current_state:
 		if current_state != null:
