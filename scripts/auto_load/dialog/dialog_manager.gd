@@ -18,9 +18,10 @@ signal dialog_ended(timeline: String)
 @export var hold_world_in_dialog := true
 
 var current := ""
-## NPC đang nói chuyện (NPCCharacter tự gán khi bắt đầu thoại) — dùng cho signal "npc_anim".
+## NPC đang nói chuyện (NPCCharacter tự gán khi bắt đầu thoại) — dùng cho signal "npc_anim", "shop".
 var speaker_npc: Node = null
 var _holding_world := false
+var _pending_shop_component: ShopComponent = null
 
 func _ready() -> void:
 	# Nạp lại danh sách .dch / .dtl trong bộ nhớ (không ghi đè project.godot)
@@ -56,9 +57,13 @@ func _on_timeline_ended() -> void:
 	speaker_npc = null
 	var finished := current
 	current = ""
+	var pending_shop := _pending_shop_component
+	_pending_shop_component = null
 	_set_player_controls(true)
 	_set_world_held(false)
 	dialog_ended.emit(finished)
+	if pending_shop and is_instance_valid(pending_shop):
+		pending_shop.open_shop()
 
 ## Giữ thế giới trước rồi mới bảo vệ người chơi (nhả theo thứ tự ngược lại),
 ## để quái đang bị giữ không bỏ mục tiêu.
@@ -133,8 +138,27 @@ func _on_signal_event(argument: Variant) -> void:
 			var pl := get_tree().get_first_node_in_group(Constants.Groups.PLAYER)
 			if pl and pl.has_method("play_anim"):
 				pl.play_anim(parts[1])
+		"shop":
+			# "shop:open" → mở ShopComponent gắn trên NPC đang nói chuyện ngay khi thoại kết thúc
+			if parts.size() > 1 and parts[1] == "open":
+				var comp := _find_shop_component(speaker_npc)
+				if comp:
+					_pending_shop_component = comp
+				else:
+					push_warning("DialogManager: shop:open nhưng NPC hiện tại không có ShopComponent")
 		_:
 			push_warning("DialogManager: signal chưa hỗ trợ: %s" % argument)
+
+
+func _find_shop_component(node: Node) -> ShopComponent:
+	if node == null or not is_instance_valid(node):
+		return null
+	if node is ShopComponent:
+		return node as ShopComponent
+	for child in node.get_children():
+		if child is ShopComponent:
+			return child as ShopComponent
+	return null
 
 func _set_player_controls(on: bool) -> void:
 	var player := get_tree().get_first_node_in_group(Constants.Groups.PLAYER)

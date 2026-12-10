@@ -33,10 +33,10 @@ signal loadout_changed
 @export_flags_3d_physics var ground_mask := 1
 ## Độ dài tia từ camera tìm mặt đất dưới con trỏ (m).
 @export var aim_ray_length := 200.0
-## Chỉ nhận điểm chạm là "sàn" khi pháp tuyến đủ hướng lên (0.7 ≈ dốc ≤ 45°).
-## Chạm mặt tường / trần → bỏ, dùng mặt phẳng ngang qua chân nhân vật.
-@export_range(0.0, 1.0) var aim_floor_min_normal_y := 0.7
-## Sàn cao hơn chân nhân vật quá mức này (đỉnh tường, mái, vách đá…) cũng bỏ.
+## Độ dốc tối thiểu (normal.y) để nhận làm mặt sàn khi nhắm (bỏ qua vách tường chắn camera).
+@export_range(0.0, 1.0, 0.05) var min_ground_normal_y := Ground.DEFAULT_MIN_FLOOR_NORMAL_Y
+## Sàn cao hơn chân nhân vật quá mức này (đỉnh tường, mái, vách đá…) cũng bỏ:
+## camera nhìn chéo xuống, điểm chạm càng cao thì hướng bắn càng lệch về phía camera.
 @export var aim_max_rise := 1.0
 
 class Aim:
@@ -361,14 +361,11 @@ func _mouse_ground_point() -> Variant:
 	var from := cam.project_ray_origin(mp)
 	var dir := cam.project_ray_normal(mp)
 	var feet_y := _character.global_position.y
-	if _character.is_inside_tree():
-		var q := PhysicsRayQueryParameters3D.create(from, from + dir * aim_ray_length, ground_mask)
-		var hit := _character.get_world_3d().direct_space_state.intersect_ray(q)
-		if not hit.is_empty():
-			var n: Vector3 = hit.normal
-			var p: Vector3 = hit.position
-			if n.y >= aim_floor_min_normal_y and p.y - feet_y <= aim_max_rise:
-				return p
+	var hit: Variant = Ground.ray_floor(
+		_character, from, from + dir * aim_ray_length, ground_mask, min_ground_normal_y
+	)
+	if hit != null and (hit as Vector3).y - feet_y <= aim_max_rise:
+		return hit
 	var plane := Plane(Vector3.UP, feet_y)
 	return plane.intersects_ray(from, dir)
 

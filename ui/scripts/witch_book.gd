@@ -34,6 +34,8 @@ const BOOK_CENTER := Vector2(898.0, 542.0)
 	"Nhiệm vụ": $Journal,
 }
 var current := ""
+## Có cho mở sổ lúc này không — HudBinder gán (chặn mở đè lên giao diện shop…).
+var can_open: Callable
 
 var _capture_vp: SubViewport
 var _flip_layer: Control
@@ -275,6 +277,8 @@ func is_open() -> bool:
 	return visible
 
 func open(page_name: String) -> void:
+	if not visible and can_open.is_valid() and not bool(can_open.call()):
+		return
 	if not pages.has(page_name):
 		push_warning("TWFWitchBook: không có trang '%s'" % page_name)
 		return

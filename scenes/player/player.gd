@@ -24,6 +24,9 @@ const LEVEL_UP_VFX := preload("res://scenes/effects/level_up_vfx.tscn")
 @export var ledge_min_safe_y := 0.35
 ## Ngưỡng Y nếu rơi xuống nước (do knockback) sẽ tự đưa lại mép bờ an toàn gần nhất.
 @export var water_respawn_y := -0.35
+## Tên node mặt biển của map: chỉ áp dụng ngưỡng ledge_min_safe_y / water_respawn_y khi map có node này.
+## Để trống để luôn áp dụng ngưỡng Y trên mọi map.
+@export var sea_water_node_name: StringName = &"SeaWater"
 ## Layer va chạm mặt đất / cầu tĩnh.
 @export_flags_3d_physics var ledge_ground_mask := 1
 ## Layer của Area3D mặt nước (hồ / suối trên cao). 0 = chỉ dùng ngưỡng ledge_min_safe_y.
@@ -54,12 +57,14 @@ var _skill_blocks: Dictionary = {}
 var _dash_blocks: Dictionary = {}
 var _last_safe_pos := Vector3.ZERO
 var _has_safe_pos := false
+var _use_water_y_guard := true
 ## Vững (đứng trong Bãi Gai…): tụ lực tối thượng không bị ngắt khi trúng đòn. Nguồn → true.
 var _steady_sources: Dictionary = {}
 
 func _ready() -> void:
 	fsm = FSM.new(self, $States, $States/Idle, false)
 	super._ready()
+	_use_water_y_guard = _has_sea_water_in_scene()
 	_last_safe_pos = global_position
 	_has_safe_pos = true
 	hurt_area.hit_received.connect(_on_hit_received)
@@ -312,12 +317,26 @@ func _update_movement(delta: float) -> void:
 	super._update_movement(delta)
 	if not ledge_guard_enabled:
 		return
-	if is_on_floor() and global_position.y >= ledge_min_safe_y:
+	if is_on_floor() and (not _use_water_y_guard or global_position.y >= ledge_min_safe_y):
 		_last_safe_pos = global_position
 		_has_safe_pos = true
-	elif _has_safe_pos and global_position.y < water_respawn_y:
+	elif _has_safe_pos and (
+		(_use_water_y_guard and global_position.y < water_respawn_y)
+		or (not _use_water_y_guard and global_position.y < _last_safe_pos.y - ledge_probe_depth)
+	):
 		global_position = _last_safe_pos + Vector3(0.0, 0.25, 0.0)
 		velocity = Vector3.ZERO
+
+
+func _has_sea_water_in_scene() -> bool:
+	if sea_water_node_name == &"":
+		return true
+	var root: Node = owner
+	if root == null and get_tree() != null:
+		root = get_tree().current_scene
+	if root == null:
+		return false
+	return root.find_child(String(sea_water_node_name), true, false) != null
 
 
 func _apply_ledge_guard(delta: float) -> void:
@@ -358,7 +377,7 @@ func _has_safe_ground_at(world_pos: Vector3) -> bool:
 	if hit.is_empty():
 		return false # vực không đáy / biển không có đáy
 	var ground_y: float = (hit["position"] as Vector3).y
-	if ground_y < ledge_min_safe_y:
+	if _use_water_y_guard and ground_y < ledge_min_safe_y:
 		return false # đáy nằm dưới mực nước biển
 	if ledge_block_drop >= 0.0 and global_position.y - ground_y > ledge_block_drop:
 		return false # tùy chọn: giới hạn độ cao được nhảy xuống

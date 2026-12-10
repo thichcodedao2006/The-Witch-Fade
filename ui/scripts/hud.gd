@@ -29,6 +29,9 @@ const REACTION := preload("res://ui/scenes/hud/reaction_text.tscn")
 @onready var book_button: TWFHudBookButton = get_node_or_null("Root/BookButton")
 ## Bản đồ lớn (phím M). Có thể null nếu scene không gắn.
 @onready var world_map: TWFWorldMap = get_node_or_null("Root/WorldMap")
+## Giao diện cửa hàng trang bị (mở khi tương tác chủ tiệm).
+@onready var shop_ui: TWFShopUI = get_node_or_null("Root/ShopUI")
+@onready var shop_binder: ShopBinder = get_node_or_null("ShopBinder")
 ## Khi chạy game: khung Root phủ kín cửa sổ và thu phóng đồng đều sao cho vùng thiết kế
 ## luôn tối thiểu 1920×1080 → tỉ lệ giữa các thành phần giữ nguyên.
 @export var fit_viewport := true

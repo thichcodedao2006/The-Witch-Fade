@@ -50,3 +50,7 @@ signal fishing_started(spot: Node3D, fish: Resource)
 signal fishing_state_changed(state: StringName, payload: Dictionary)
 signal fishing_ended(success: bool, fish: Resource)
 signal toast_requested(icon: Texture2D, text: String, sub_text: String, kind: String)
+
+# --- Shop ---
+signal shop_opened(shop_data: ShopData, shop_camera: Node3D)
+signal shop_closed(shop_data: ShopData)

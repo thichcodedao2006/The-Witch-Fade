@@ -1,0 +1,12 @@
+# Chủ Tiệm Trang Bị tại Làng Giao Thương — menu hội thoại & mở cửa hàng.
+
+equipment_shopkeeper (happy): Ghé xem hàng đi cô gái! Tiệm này chuyên trang bị chắc tay cho người đi sâu vào rừng Mộc Thành đấy.
+
+- Xem cửa hàng trang bị
+	equipment_shopkeeper: Cứ thong thả chọn món vừa ý nhé, đồ tốt ở đây không thiếu đâu!
+	[signal arg="shop:open"]
+- Trò chuyện
+	equipment_shopkeeper: Dạo gần đây đàn ong rừng quậy quá nên thương khách tới làng thưa hẳn, nhưng hàng trang bị dự trữ trong kho tôi vẫn giữ đủ cả.
+	equipment_shopkeeper (funny): Trước khi chui vào rừng sâu hay tổ ong thì nhớ sắm đủ mũ giáp, đừng để ong đốt rồi mới quay lại tìm tôi nhé!
+- Rời đi
+	equipment_shopkeeper: Khi nào cần sắm sửa thêm cứ ghé quầy tôi nhé!

@@ -64,9 +64,12 @@ func _ready() -> void:
 	EventBus.area_change_started.connect(_on_area_change_started.unbind(1))
 
 	await get_tree().process_frame            # chờ Player, HUD @onready và các component _ready xong
-	if hud.book and hud.book_button:
-		hud.book.set_dock_control(hud.book_button)
-		hud.book_button.pressed.connect(func(): hud.book.toggle("Túi đồ"))
+	if hud.book:
+		hud.book.can_open = func() -> bool:
+			return not (hud.shop_binder and hud.shop_binder.is_shop_open())
+		if hud.book_button:
+			hud.book.set_dock_control(hud.book_button)
+			hud.book_button.pressed.connect(func(): hud.book.toggle("Túi đồ"))
 	bind_player(get_tree().get_first_node_in_group(Constants.Groups.PLAYER) as PlayerCharacter)
 	_redraw_tracker()
 	_refresh_consumable_slot()
@@ -134,7 +137,8 @@ func _setup_world_map() -> void:
 		return GameManager.state == Constants.GameState.PLAYING \
 			and not DialogManager.is_running() \
 			and not CutsceneDirector.is_playing() \
-			and not (hud.book and hud.book.visible)
+			and not (hud.book and hud.book.visible) \
+			and not (hud.shop_binder and hud.shop_binder.is_shop_open())
 	if hud.book:
 		hud.book.opened.connect(func(_page: String) -> void: hud.world_map.close())
 

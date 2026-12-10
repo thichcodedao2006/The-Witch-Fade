@@ -1,0 +1,493 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/scripts/shop_ui.gd" id="1_shop"]
+[ext_resource type="Theme" path="res://ui/theme/twf_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Popup_Panel.png" id="3_panel"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Tooltip_Panel.png" id="4_detail"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Ink_Rule.png" id="5_rule"]
+[ext_resource type="Texture2D" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Icon_Gold.png" id="6_gold"]
+[ext_resource type="Texture2D" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Gold_Plate.png" id="7_goldplate"]
+[ext_resource type="PackedScene" path="res://ui/scenes/equipment/item_slot.tscn" id="8_slot"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_drawer"]
+texture = ExtResource("3_panel")
+texture_margin_left = 34.0
+texture_margin_top = 34.0
+texture_margin_right = 34.0
+texture_margin_bottom = 34.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_detail"]
+texture = ExtResource("4_detail")
+texture_margin_left = 24.0
+texture_margin_top = 24.0
+texture_margin_right = 24.0
+texture_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_goldpill"]
+texture = ExtResource("7_goldplate")
+texture_margin_left = 18.0
+texture_margin_top = 10.0
+texture_margin_right = 18.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_hint"]
+bg_color = Color(0.08, 0.06, 0.05, 0.72)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.78, 0.62, 0.34, 0.7)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+
+[node name="ShopUI" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_shop")
+
+[node name="LeftHint" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 44.0
+offset_top = -92.0
+offset_right = 360.0
+offset_bottom = -36.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_hint")
+
+[node name="Label" type="Label" parent="LeftHint"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"HintLabel"
+theme_override_colors/font_color = Color(0.96, 0.9, 0.78, 1)
+theme_override_font_sizes/font_size = 22
+text = "[Esc] Đóng cửa hàng"
+
+[node name="Drawer" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -924.0
+offset_top = 30.0
+offset_right = -32.0
+offset_bottom = -30.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBox_drawer")
+
+[node name="Margin" type="MarginContainer" parent="Drawer"]
+layout_mode = 2
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_bottom = 28
+
+[node name="RootVBox" type="VBoxContainer" parent="Drawer/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="HBoxContainer" parent="Drawer/Margin/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Drawer/Margin/RootVBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InkTitle"
+theme_override_font_sizes/font_size = 38
+text = "Tiệm Trang Bị"
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="GoldPill" type="PanelContainer" parent="Drawer/Margin/RootVBox/Header"]
+custom_minimum_size = Vector2(168, 52)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_goldpill")
+
+[node name="Margin" type="MarginContainer" parent="Drawer/Margin/RootVBox/Header/GoldPill"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 4
+
+[node name="Row" type="HBoxContainer" parent="Drawer/Margin/RootVBox/Header/GoldPill/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Drawer/Margin/RootVBox/Header/GoldPill/Margin/Row"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+texture = ExtResource("6_gold")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Amount" type="Label" parent="Drawer/Margin/RootVBox/Header/GoldPill/Margin/Row"]
+layout_mode = 2
+theme_type_variation = &"GoldLabel"
+theme_override_font_sizes/font_size = 26
+text = "0"
+vertical_alignment = 1
+
+[node name="CloseBtn" type="Button" parent="Drawer/Margin/RootVBox/Header"]
+custom_minimum_size = Vector2(124, 52)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"PaperButton"
+theme_override_font_sizes/font_size = 22
+text = "Đóng"
+
+[node name="Rule" type="TextureRect" parent="Drawer/Margin/RootVBox"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_rule")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Filters" type="HBoxContainer" parent="Drawer/Margin/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="All" type="Button" parent="Drawer/Margin/RootVBox/Filters"]
+custom_minimum_size = Vector2(92, 42)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"FilterButton"
+theme_override_font_sizes/font_size = 19
+text = "Tất cả"
+metadata/filter = "all"
+
+[node name="Head" type="Button" parent="Drawer/Margin/RootVBox/Filters"]
+custom_minimum_size = Vector2(72, 42)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"FilterButton"
+theme_override_font_sizes/font_size = 19
+text = "Mũ"
+metadata/filter = "head"
+
+[node name="Chest" type="Button" parent="Drawer/Margin/RootVBox/Filters"]
+custom_minimum_size = Vector2(78, 42)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"FilterButton"
+theme_override_font_sizes/font_size = 19
+text = "Giáp"
+metadata/filter = "chest"
+
+[node name="Gloves" type="Button" parent="Drawer/Margin/RootVBox/Filters"]
+custom_minimum_size = Vector2(82, 42)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"FilterButton"
+theme_override_font_sizes/font_size = 19
+text = "Găng"
+metadata/filter = "gloves"
+
+[node name="Boots" type="Button" parent="Drawer/Margin/RootVBox/Filters"]
+custom_minimum_size = Vector2(78, 42)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"FilterButton"
+theme_override_font_sizes/font_size = 19
+text = "Giày"
+metadata/filter = "boots"
+
+[node name="Ring" type="Button" parent="Drawer/Margin/RootVBox/Filters"]
+custom_minimum_size = Vector2(84, 42)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"FilterButton"
+theme_override_font_sizes/font_size = 19
+text = "Nhẫn"
+metadata/filter = "ring"
+
+[node name="Amulet" type="Button" parent="Drawer/Margin/RootVBox/Filters"]
+custom_minimum_size = Vector2(128, 42)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"FilterButton"
+theme_override_font_sizes/font_size = 19
+text = "Dây chuyền"
+metadata/filter = "amulet"
+
+[node name="Consumable" type="Button" parent="Drawer/Margin/RootVBox/Filters"]
+custom_minimum_size = Vector2(106, 42)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"FilterButton"
+theme_override_font_sizes/font_size = 19
+text = "Tiêu hao"
+metadata/filter = "consumable"
+
+[node name="EmptyLabel" type="Label" parent="Drawer/Margin/RootVBox"]
+visible = false
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"InkItalicFaded"
+theme_override_font_sizes/font_size = 24
+text = "Cửa hàng hiện chưa có mặt hàng nào được bày bán."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CatalogScroll" type="ScrollContainer" parent="Drawer/Margin/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Grid" type="GridContainer" parent="Drawer/Margin/RootVBox/CatalogScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="DetailPanel" type="PanelContainer" parent="Drawer/Margin/RootVBox"]
+custom_minimum_size = Vector2(0, 344)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_detail")
+
+[node name="Margin" type="MarginContainer" parent="Drawer/Margin/RootVBox/DetailPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+
+[node name="EmptyHint" type="Label" parent="Drawer/Margin/RootVBox/DetailPanel/Margin"]
+layout_mode = 2
+theme_type_variation = &"InkItalicFaded"
+theme_override_font_sizes/font_size = 22
+text = "Chọn một mặt hàng phía trên để xem thông tin chi tiết và so sánh chỉ số."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Content" type="VBoxContainer" parent="Drawer/Margin/RootVBox/DetailPanel/Margin"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TopRow" type="HBoxContainer" parent="Drawer/Margin/RootVBox/DetailPanel/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Icon" parent="Drawer/Margin/RootVBox/DetailPanel/Margin/Content/TopRow" instance=ExtResource("8_slot")]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TitleCol" type="VBoxContainer" parent="Drawer/Margin/RootVBox/DetailPanel/Margin/Content/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="Name" type="Label" parent="Drawer/Margin/RootVBox/DetailPanel/Margin/Content/TopRow/TitleCol"]
+layout_mode = 2
+theme_type_variation = &"InkTitleS"
+theme_override_font_sizes/font_size = 28
+text = "Tên trang bị"
+
+[node name="Kind" type="Label" parent="Drawer/Margin/RootVBox/DetailPanel/Margin/Content/TopRow/TitleCol"]
+layout_mode = 2
+theme_type_variation = &"InkBodyBold"
+theme_override_font_sizes/font_size = 20
+text = "Thường · Mũ · Cấp vật phẩm 1"
+
+[node name="Req" type="Label" parent="Drawer/Margin/RootVBox/DetailPanel/Margin/Content/TopRow/TitleCol"]
+layout_mode = 2
+theme_type_variation = &"InkBodyBold"
+theme_override_font_sizes/font_size = 20
+text = "Yêu cầu: Cấp 1 ✓"
+
+[node name="MidRow" type="HBoxContainer" parent="Drawer/Margin/RootVBox/DetailPanel/Margin/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="StatsCol" type="VBoxContainer" parent="Drawer/Margin/RootVBox/DetailPanel/Margin/Content/MidRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="StatsHead" type="Label" parent="Drawer/Margin/RootVBox/DetailPanel/Margin/Content/MidRow/StatsCol"]
+layout_mode = 2
+theme_type_variation = &"InkSmall"
+theme_override_font_sizes/font_size = 18
+text = "Thuộc tính"
+
+[node name="StatsList" type="VBoxContainer" parent="Drawer/Margin/RootVBox/DetailPanel/Margin/Content/MidRow/StatsCol"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Lore" type="Label" parent="Drawer/Margin/RootVBox/DetailPanel/Margin/Content/MidRow/StatsCol"]
+layout_mode = 2
+theme_type_variation = &"InkItalicFaded"
+theme_override_font_sizes/font_size = 18
+text = ""
+autowrap_mode = 3
+
+[node name="CompareCol" type="VBoxContainer" parent="Drawer/Margin/RootVBox/DetailPanel/Margin/Content/MidRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="CompareHead" type="Label" parent="Drawer/Margin/RootVBox/DetailPanel/Margin/Content/MidRow/CompareCol"]
+layout_mode = 2
+theme_type_variation = &"InkSmall"
+theme_override_font_sizes/font_size = 18
+text = "Ô trang bị hiện đang trống"
+autowrap_mode = 3
+
+[node name="CompareList" type="VBoxContainer" parent="Drawer/Margin/RootVBox/DetailPanel/Margin/Content/MidRow/CompareCol"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Footer" type="HBoxContainer" parent="Drawer/Margin/RootVBox/DetailPanel/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PriceBox" type="HBoxContainer" parent="Drawer/Margin/RootVBox/DetailPanel/Margin/Content/Footer"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="GoldIcon" type="TextureRect" parent="Drawer/Margin/RootVBox/DetailPanel/Margin/Content/Footer/PriceBox"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+texture = ExtResource("6_gold")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Amount" type="Label" parent="Drawer/Margin/RootVBox/DetailPanel/Margin/Content/Footer/PriceBox"]
+layout_mode = 2
+theme_type_variation = &"InkTitleS"
+theme_override_colors/font_color = Color(0.48, 0.29, 0.04, 1)
+theme_override_font_sizes/font_size = 24
+text = "100 vàng"
+vertical_alignment = 1
+
+[node name="Warning" type="Label" parent="Drawer/Margin/RootVBox/DetailPanel/Margin/Content/Footer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InkBodyBold"
+theme_override_font_sizes/font_size = 20
+text = "Cần đạt cấp 2"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Spacer" type="Control" parent="Drawer/Margin/RootVBox/DetailPanel/Margin/Content/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BuyBtn" type="Button" parent="Drawer/Margin/RootVBox/DetailPanel/Margin/Content/Footer"]
+custom_minimum_size = Vector2(128, 50)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"PaperButton"
+theme_override_font_sizes/font_size = 22
+text = "Mua"
+
+[node name="BuyEquipBtn" type="Button" parent="Drawer/Margin/RootVBox/DetailPanel/Margin/Content/Footer"]
+custom_minimum_size = Vector2(174, 50)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 22
+text = "Mua & Mặc"
+
+[node name="ConfirmOverlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.03, 0.02, 0.58)
+
+[node name="Dialog" type="PanelContainer" parent="ConfirmOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -310.0
+offset_top = -148.0
+offset_right = 310.0
+offset_bottom = 148.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBox_drawer")
+
+[node name="Margin" type="MarginContainer" parent="ConfirmOverlay/Dialog"]
+layout_mode = 2
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_bottom = 28
+
+[node name="VBox" type="VBoxContainer" parent="ConfirmOverlay/Dialog/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="ConfirmOverlay/Dialog/Margin/VBox"]
+layout_mode = 2
+theme_type_variation = &"InkTitleS"
+theme_override_font_sizes/font_size = 30
+text = "Xác nhận mua hàng"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="ConfirmOverlay/Dialog/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"InkBody"
+theme_override_font_sizes/font_size = 22
+text = "Bạn có chắc muốn mua món này?"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="ConfirmOverlay/Dialog/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="CancelBtn" type="Button" parent="ConfirmOverlay/Dialog/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"PaperButton"
+theme_override_font_sizes/font_size = 22
+text = "Hủy"
+
+[node name="ConfirmBtn" type="Button" parent="ConfirmOverlay/Dialog/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(170, 50)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 22
+text = "Xác nhận"
