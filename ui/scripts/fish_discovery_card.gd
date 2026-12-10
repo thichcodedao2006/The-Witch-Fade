@@ -218,7 +218,7 @@ func _play_enter_animation(stars: int, is_legendary: bool) -> void:
 		_anim_tween.tween_property(star, "scale", Vector2.ONE, 0.12).set_delay(delay + 0.14) \
 			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
-	# 6. Nhãn độ hiếm + hướng dẫn "[E] Tiếp tục" + nhấp nhô khi đứng yên
+	# 6. Nhãn độ hiếm + hướng dẫn "[F] Tiếp tục" + nhấp nhô khi đứng yên
 	var after_stars := 0.42 + float(stars) * 0.10
 	_anim_tween.tween_property(rarity_label, "modulate:a", 1.0, 0.20).set_delay(after_stars)
 	_anim_tween.tween_property(footer_prompt, "modulate:a", 1.0, 0.24).set_delay(after_stars + 0.08)

@@ -139,6 +139,7 @@ func _rebuild_grid() -> void:
 		var s: TWFItemSlot = ITEM_SLOT.instantiate()
 		grid.add_child(s)
 		s.setup(items[i] if i < items.size() else {})
+		s.drag_enabled = true              # kéo bình thuốc ra ô dùng nhanh Q / E
 		s.clicked.connect(_on_item_clicked)
 		s.hovered.connect(_on_hover)
 	count_label.text = "%d / %d" % [(_data.get("items", []) as Array).size(), _data.get("capacity", 40)]

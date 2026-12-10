@@ -75,8 +75,8 @@
 [ext_resource type="PackedScene" uid="uid://hysyd4lfau6s" path="res://scenes/npc/moc/village_scout.tscn" id="83_village_scout"]
 [ext_resource type="PackedScene" uid="uid://ca3534vabqnl8" path="res://scenes/npc/moc/carpenter.tscn" id="84_carpenter"]
 [ext_resource type="PackedScene" uid="uid://dr507oi47govi" path="res://scenes/objects/interactables/herb_bush.tscn" id="85_herb_pickup"]
-[ext_resource type="PackedScene" uid="uid://n71nwti1cbyj" path="res://scenes/npc/moc/merchant.tscn" id="86_merchant"]
 [ext_resource type="PackedScene" path="res://scenes/npc/moc/equipment_shopkeeper.tscn" id="86_equip_shopkeeper"]
+[ext_resource type="PackedScene" uid="uid://n71nwti1cbyj" path="res://scenes/npc/moc/merchant.tscn" id="86_merchant"]
 [ext_resource type="PackedScene" uid="uid://cgevamefi18qj" path="res://scenes/objects/interactables/disturbed_hive_khu1.tscn" id="87_disturbed_hive"]
 [ext_resource type="PackedScene" uid="uid://1slqg3o423pa" path="res://scenes/objects/village_fountain/village_fountain.tscn" id="88_4utn3"]
 [ext_resource type="PackedScene" uid="uid://fn7igrobf4ld" path="res://scenes/objects/interactables/aromatic_herb_bush.tscn" id="88_aromatic_herb"]
@@ -156,7 +156,7 @@ near = 0.2
 far = 300.0
 metadata/_custom_type_script = "uid://b8hhnqsugykly"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_p8amr"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xfetc"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("7_swhve")
@@ -428,8 +428,8 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 [node name="WaterCameraEnd" type="Marker3D" parent="PhantomCamera" unique_id=1579773279]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 447.90695, 9.119532, 111.35115)
 
-[node name="EquipmentShopCam" type="Node3D" parent="PhantomCamera"]
-transform = Transform3D(-1, 0, 0, 0, 0.987688, 0.156434, 0, 0.156434, -0.987688, 194.8, 3.6, 187.5)
+[node name="EquipmentShopCam" type="Node3D" parent="PhantomCamera" unique_id=1752611890]
+transform = Transform3D(-1, 0, 0, 0, 0.987688, 0.156434, 0, 0.156434, -0.987688, 194.3, 3.75, 186.6)
 script = ExtResource("2_4hgso")
 tween_resource = SubResource("Resource_shop_tween")
 camera_3d_resource = SubResource("Resource_shop_cam3d")
@@ -768,7 +768,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 174.63084, 1.25, 163.29382)
 [node name="Merchant" parent="NPCs" unique_id=1122702699 instance=ExtResource("86_merchant")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199.05591, 1.25, 167.75546)
 
-[node name="EquipmentShopkeeper" parent="NPCs" instance=ExtResource("86_equip_shopkeeper")]
+[node name="EquipmentShopkeeper" parent="NPCs" unique_id=1653959614 instance=ExtResource("86_equip_shopkeeper")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 197, 1.25, 194.6)
 
 [node name="ShopComponent" parent="NPCs/EquipmentShopkeeper" index="8" node_paths=PackedStringArray("shop_camera")]
@@ -1562,5 +1562,5 @@ shape = SubResource("SphereShape3D_ql73s")
 
 [editable path="GameCamera"]
 [editable path="Player"]
-[editable path="OpeningCutscene"]
 [editable path="NPCs/EquipmentShopkeeper"]
+[editable path="OpeningCutscene"]

@@ -31,6 +31,9 @@ var _active_shop: ShopData = null
 var _active_camera: PhantomCamera3D = null
 var _is_open := false
 var _is_transitioning := false
+var _player_fade: Tween
+
+const PLAYER_FADE_TIME := 0.25
 
 var _player: PlayerCharacter = null
 var _inventory: ItemInventory = null
@@ -86,6 +89,7 @@ func _on_shop_opened(shop_data: ShopData, shop_camera: Node3D) -> void:
 	CutsceneDirector.protect_player(self)
 	if hud:
 		hud.set_gameplay_hud_hidden(true, 0.2)
+	_set_player_hidden(true)
 
 	if _active_camera:
 		await CutsceneDirector.focus_camera(_active_camera)
@@ -94,8 +98,9 @@ func _on_shop_opened(shop_data: ShopData, shop_camera: Node3D) -> void:
 
 	_is_transitioning = false
 	_is_open = true
-	shop_ui.set_data(_build_view_data())
+	# open_panel() reset bộ lọc / lựa chọn → phải gọi trước set_data() để lưới và chi tiết vẽ lại đúng
 	shop_ui.open_panel()
+	shop_ui.set_data(_build_view_data())
 
 
 func _on_shop_closed() -> void:
@@ -106,6 +111,7 @@ func _on_shop_closed() -> void:
 	var closed_shop := _active_shop
 	shop_ui.close_panel()
 
+	_set_player_hidden(false)
 	if _active_camera:
 		await CutsceneDirector.release_camera()
 		if not is_instance_valid(self):
@@ -122,6 +128,31 @@ func _on_shop_closed() -> void:
 	_is_transitioning = false
 	if closed_shop:
 		EventBus.shop_closed.emit(closed_shop)
+
+
+## Ẩn nhân vật khi camera quay trước gian hàng (khung hình chỉ còn shop + chủ tiệm),
+## hiện lại khi đóng shop. Mờ dần Sprite3D cho đỡ giật, rồi tắt hẳn cả node Player.
+func _set_player_hidden(hidden: bool) -> void:
+	if _player == null or not is_instance_valid(_player):
+		return
+	if _player_fade and _player_fade.is_valid():
+		_player_fade.kill()
+	var sprite := _player.get_node_or_null("Sprite3D") as SpriteBase3D
+	if hidden:
+		if sprite == null:
+			_player.visible = false
+			return
+		_player_fade = create_tween()
+		_player_fade.tween_property(sprite, "modulate:a", 0.0, PLAYER_FADE_TIME)
+		_player_fade.tween_callback(func() -> void:
+			_player.visible = false)
+	else:
+		_player.visible = true
+		if sprite == null:
+			return
+		sprite.modulate.a = 0.0
+		_player_fade = create_tween()
+		_player_fade.tween_property(sprite, "modulate:a", 1.0, PLAYER_FADE_TIME)
 
 
 func _on_buy_requested(item_id_str: String, equip_now: bool) -> void:

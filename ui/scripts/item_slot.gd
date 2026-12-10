@@ -83,8 +83,30 @@ func _set_new_badge(on: bool) -> void:
 	_new_tween.tween_property(badge_new, "modulate:a", 1.0, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_new_tween.parallel().tween_property(badge_new, "scale", Vector2.ONE, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
+## Cho kéo vật phẩm tiêu hao dùng được ra ô dùng nhanh (Túi đồ bật).
+## Khi bật, chuột trái xử lý lúc nhả để kéo không vô tình dùng luôn vật phẩm.
+var drag_enabled := false
+
 func _gui_input(e: InputEvent) -> void:
 	var mb := e as InputEventMouseButton
-	if mb and mb.pressed and (mb.button_index == MOUSE_BUTTON_LEFT or mb.button_index == MOUSE_BUTTON_RIGHT):
+	if mb == null or not (mb.button_index == MOUSE_BUTTON_LEFT or mb.button_index == MOUSE_BUTTON_RIGHT):
+		return
+	var on_release := drag_enabled and mb.button_index == MOUSE_BUTTON_LEFT and _is_draggable()
+	if mb.pressed != on_release:
 		clicked.emit(self, mb.button_index)
 		accept_event()
+
+func _is_draggable() -> bool:
+	return not item.is_empty() and ItemUse.can_use(StringName(String(item.get("id", ""))))
+
+func _get_drag_data(_at: Vector2) -> Variant:
+	if not drag_enabled or not _is_draggable():
+		return null
+	var p := TextureRect.new()
+	p.texture = icon.texture
+	p.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	p.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	p.size = Vector2(72, 72) * get_global_transform_with_canvas().get_scale()
+	p.modulate.a = 0.85
+	set_drag_preview(p)
+	return {"item_id": String(item.get("id", ""))}

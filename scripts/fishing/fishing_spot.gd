@@ -8,7 +8,7 @@ extends Node3D
 ##   2. Kéo cá (Circular Gauge + Mash): nhấp E liên tục đẩy kim vào Target Zone.
 ##   3. Câu được cá cũ → sau kết quả tự thả câu lượt mới (~0.4s); toast '+1' hiện ngay.
 ##   4. Câu được loài mới → mở thẻ 'LOÀI MỚI' → sau khi đóng tự thả câu lượt mới.
-##   5. Câu hụt / bấm Esc khi đang kéo → về trạng thái READY ([E] Thả lại · [Esc] Dừng).
+##   5. Câu hụt / bấm Esc khi đang kéo → về trạng thái READY ([F] Thả lại · [Esc] Dừng).
 
 enum State {
 	IDLE,
@@ -92,7 +92,7 @@ const TUTORIAL_DONE_FLAG := "fishing.tutorial_done"
 @export var auto_recast_delay: float = 0.4
 ## Thẻ "Loài mới" tự đóng sau (giây).
 @export var discovery_auto_close: float = 5.0
-## Khoảng khóa phím E ngắn khi thẻ vừa bay vào để tránh bấm nhầm lúc đang mash.
+## Khoảng khóa phím F ngắn khi thẻ vừa bay vào để tránh bấm nhầm lúc đang mash.
 @export var discovery_min_show_time: float = 0.55
 
 var _state: State = State.IDLE
@@ -448,7 +448,7 @@ func _emit_reeling_state(feedback: StringName) -> void:
 	})
 
 
-## Chỉ phím E (interact) điều khiển câu cá và chỉ phím Esc (ui_cancel) hủy/thoát.
+## Chỉ phím F (interact) điều khiển câu cá và chỉ phím Esc (ui_cancel) hủy/thoát.
 func _unhandled_input(event: InputEvent) -> void:
 	if _state == State.IDLE or _in_monologue or DialogManager.is_running():
 		return

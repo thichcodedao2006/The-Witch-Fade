@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ConsumableData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/data/consumable_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/icon_binh_hoi_mau_lon.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"binh_hoi_mau_lon"
+display_name = "Bình Hồi Máu Lớn"
+description = "Bình thuốc đỏ đậm đặc, hồi 150 Máu."
+icon = ExtResource("2_icon")
+category = 1
+max_stack = 20
+value = 70
+heal_health = 150.0
+restore_mana = 0.0
+cooldown = 1.5

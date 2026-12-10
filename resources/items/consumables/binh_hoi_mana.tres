@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ConsumableData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/data/consumable_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/icon_binh_hoi_mana.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"binh_hoi_mana"
+display_name = "Bình Hồi Mana"
+description = "Bình thuốc xanh lam toả hương bạc hà. Hồi 60 Mana."
+icon = ExtResource("2_icon")
+category = 1
+max_stack = 20
+value = 30
+heal_health = 0.0
+restore_mana = 60.0
+cooldown = 1.5
