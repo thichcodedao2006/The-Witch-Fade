@@ -71,6 +71,7 @@ func _update(delta: float) -> void:
 # =================== Các pha nội bộ ===================
 
 func _begin_enrage(q: QueenBee) -> void:
+	AudioManager.play_follow(&"queen_bee_roar", q)    # gầm chuyển Phase 2
 	_skill_ref = null
 	q.cancel_active_skill()
 	if q.transition_skill == null:

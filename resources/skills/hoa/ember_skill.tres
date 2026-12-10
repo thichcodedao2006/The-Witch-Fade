@@ -42,6 +42,7 @@ metadata/_custom_type_script = "uid://b7n4083om0p25"
 
 [resource]
 script = ExtResource("1_7834p")
+dash_strike_enabled = false
 steps = Array[ExtResource("4_nop0x")]([SubResource("Resource_owi1q"), SubResource("Resource_ha8o0"), SubResource("Resource_8d86f"), SubResource("Resource_v6e83")])
 burn_status = ExtResource("1_owi1q")
 range_m = Array[float]([10.0, 14.0])

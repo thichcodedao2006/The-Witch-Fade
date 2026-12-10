@@ -1,39 +1,35 @@
 class_name QuestIndicator
 extends Label3D
 
-## Dấu "!" (có nhiệm vụ mới) / "?" (trả nhiệm vụ) lơ lửng trên đầu NPC.
+## Dấu "!" lơ lửng trên đầu NPC khi NPC có thoại mới muốn nói với người chơi
+## (nhận nhiệm vụ, trả nhiệm vụ, báo cáo… đều chung một dấu "!").
 ## Đọc NPCDialog.marker của hội thoại NPC sẽ nói tiếp theo.
-## - Trên đầu NPC: MỘT màu riêng (marker_color), không theo màu quest, có quầng sáng nhấp nháy
-##   phía sau và nhún lên xuống cho nổi bật.
-## - Trên minimap / bản đồ: vẫn theo màu quest (chính = xanh lá, phụ = vàng, không ghi quest_id = trắng ngà).
-## - Địa điểm cần làm (QuestTarget) trên minimap = dấu X đỏ.
-## Vị trí: đặt cao hơn PromptPoint của NPC height_above_prompt mét, để không bị ô "E Nói chuyện" che.
+## - Trên đầu NPC: một màu (marker_color), quầng sáng nhấp nháy phía sau, nhún lên xuống.
+## - Trên minimap / bản đồ: chỉ hiện CHẤM ĐỎ (QuestTarget.MARKER_COLOR) khi NPC có thoại
+##   thuộc nhiệm vụ đang được theo dõi (vd. đi trả nhiệm vụ, đi báo cáo).
+## Vị trí: đặt cao hơn PromptPoint của NPC height_above_prompt mét, để không bị ô "F Nói chuyện" che.
 
-const MAIN_COLOR := Color("#5BE36A")
-const SIDE_COLOR := Color("#FFD34D")
-const DEFAULT_COLOR := Color("#F2EEE4")
-const TARGET_COLOR := Color("#FF3B30")
-
-@export var new_quest_text := "!"
-@export var turn_in_text := "?"
-## Màu dấu "!" / "?" trên đầu NPC (riêng, không theo màu quest).
+@export var marker_text := "!"
+## Màu dấu "!" trên đầu NPC.
 @export var marker_color := Color("#FF9A1F")
 ## Màu viền chữ.
 @export var outline_color := Color("#2A1206")
+## Phóng to cả dấu lẫn quầng sáng (1 = cỡ gốc trong scene).
+@export var marker_scale := 1.35
 
 @export_group("Vị trí")
 ## Đặt dấu cao hơn PromptPoint của NPC bao nhiêu mét. Tắt follow_prompt_point thì giữ vị trí trong scene.
 @export var follow_prompt_point := true
-@export var height_above_prompt := 0.6
+@export var height_above_prompt := 0.75
 
 @export_group("Nhún")
 ## Độ cao mỗi lần nhún (m) và số lần nhún mỗi giây.
-@export var bob_height := 0.16
+@export var bob_height := 0.18
 @export var bob_speed := 1.4
 
 @export_group("Quầng sáng")
 @export var halo_enabled := true
-## Đường kính quầng sáng (m).
+## Đường kính quầng sáng (m), trước khi nhân marker_scale.
 @export var halo_size := 1.0
 ## Độ đậm quầng (0–1) và nhịp nhấp nháy (lần / giây).
 @export var halo_alpha := 0.75
@@ -44,28 +40,12 @@ const TARGET_COLOR := Color("#FF3B30")
 
 var _npc: NPCCharacter
 var _marker := NPCDialog.Marker.NONE
-var _color := DEFAULT_COLOR
-var _quest_id: StringName = &""
+## Nhiệm vụ đang theo dõi mà NPC này có thoại cho nó ("" = không vẽ lên bản đồ).
+var _map_quest: StringName = &""
 var _base_y := 0.0
 var _timer := 0.0
 var _halo: Sprite3D
 const _HALO_TEX_SIZE := 128
-
-## Màu dấu của một nhiệm vụ (dùng chung cho QuestTarget và minimap).
-static func color_for_quest(quest_id: StringName) -> Color:
-	if quest_id == &"":
-		return DEFAULT_COLOR
-	var q: QuestData = QuestDB.get_quest(quest_id)
-	if q == null:
-		return DEFAULT_COLOR
-	return MAIN_COLOR if q.type == QuestData.Type.MAIN else SIDE_COLOR
-
-## Nhiệm vụ khám phá thì không đưa lên bản đồ.
-static func is_exploration(quest_id: StringName) -> bool:
-	if quest_id == &"":
-		return false
-	var q: QuestData = QuestDB.get_quest(quest_id)
-	return q != null and q.exploration
 
 func _ready() -> void:
 	_npc = get_parent() as NPCCharacter
@@ -74,6 +54,8 @@ func _ready() -> void:
 		var pp := _npc.get_node_or_null("PromptPoint") as Node3D
 		if pp:
 			_base_y = pp.position.y + height_above_prompt
+	scale = Vector3.ONE * marker_scale
+	text = marker_text
 	billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	no_depth_test = true
 	render_priority = 2
@@ -102,27 +84,34 @@ func _process(delta: float) -> void:
 
 func _refresh() -> void:
 	var d: NPCDialog = null
+	var talking := not (_npc and is_instance_valid(_npc) and _npc.talk_partner == null)
 	# Đang nói chuyện thì ẩn dấu
-	if _npc and is_instance_valid(_npc) and _npc.talk_partner == null:
+	if not talking:
 		d = _npc.pick_dialog()
 	_marker = d.marker if d else NPCDialog.Marker.NONE
-	_color = color_for_quest(d.quest_id) if d else DEFAULT_COLOR
-	_quest_id = d.quest_id if d else &""
-	match _marker:
-		NPCDialog.Marker.NEW_QUEST:
-			text = new_quest_text
-		NPCDialog.Marker.TURN_IN:
-			text = turn_in_text
-	modulate = marker_color                 # trên đầu NPC: một màu riêng; _color chỉ dùng cho minimap
+	text = marker_text
+	modulate = marker_color
 	visible = _marker != NPCDialog.Marker.NONE
+	_map_quest = &"" if talking else _find_tracked_quest()
+
+## Có thoại (đang dùng được, có dấu) thuộc nhiệm vụ đang theo dõi không.
+## Duyệt mọi thoại chứ không chỉ thoại ưu tiên nhất, để NPC vừa giao quest khác
+## vừa nhận trả quest đang theo dõi vẫn có chấm đỏ.
+func _find_tracked_quest() -> StringName:
+	var tracked: QuestData = QuestManager.get_tracked()
+	if tracked == null or _npc == null or _npc.data == null:
+		return &""
+	for dlg in _npc.data.dialogs:
+		if dlg and dlg.marker != NPCDialog.Marker.NONE and dlg.quest_id == tracked.id \
+				and dlg.is_available():
+			return tracked.id
+	return &""
 
 ## HudBinder đọc để vẽ lên minimap. {} = không vẽ.
-## "!" → icon hình thoi (nhận nhiệm vụ mới); "?" → chấm tròn (nơi cần đến).
 func get_minimap_marker() -> Dictionary:
-	if not visible or is_exploration(_quest_id):
+	if _map_quest == &"" or not (_npc and _npc.is_visible_in_tree()):
 		return {}
-	var kind := "new_quest" if _marker == NPCDialog.Marker.NEW_QUEST else "goal"
-	return {"kind": kind, "pos": Vector2(global_position.x, global_position.z), "color": _color}
+	return QuestTarget.marker_at(global_position)
 
 ## Quầng sáng tròn mờ dần ra ngoài, nằm sau chữ, cùng màu dấu.
 func _make_halo() -> Sprite3D:

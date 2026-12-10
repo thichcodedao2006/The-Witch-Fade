@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="TutorialSequence" format=3 uid="uid://b3v26piflnj86"]
+
+[ext_resource type="Script" uid="uid://02ce4fcx4ytq" path="res://scripts/tutorial/tutorial_sequence.gd" id="1_seq"]
+[ext_resource type="Script" uid="uid://djhs16l85sj2u" path="res://scripts/tutorial/tutorial_step.gd" id="2_step"]
+[ext_resource type="Texture2D" uid="uid://cp6nmwyp28sks" path="res://assets/characters/owl/dialog_portraits/neutral.png" id="3_neutral"]
+[ext_resource type="Texture2D" uid="uid://bqsfgcchcrp1o" path="res://assets/characters/owl/dialog_portraits/owl_talk_0.png" id="4_talk0"]
+[ext_resource type="Texture2D" uid="uid://ccsph6yrrleiv" path="res://assets/characters/owl/dialog_portraits/owl_talk_1.png" id="5_talk1"]
+[ext_resource type="Texture2D" uid="uid://dsl1sojsf1qcy" path="res://assets/characters/owl/dialog_portraits/owl_talk_2.png" id="6_talk2"]
+
+[sub_resource type="Resource" id="Step_1"]
+script = ExtResource("2_step")
+text = "Trang [hl]Kỹ năng[/hl]. Phép ngươi học ở đây quyết định ngươi sống hay chết ngoài kia — và quyết định ta thu được bao nhiêu từ khế ước này."
+
+[sub_resource type="Resource" id="Step_2"]
+script = ExtResource("2_step")
+targets = Array[String](["WitchBook/Skills/Left/Wheel", "WitchBook/Skills/Left/Legend"])
+text = "Đây là [hl]vòng Ngũ hành[/hl]. Nhấn [key]Chuột trái[/key] vào một hệ để xem cây kỹ năng của hệ đó. Lúc này ngươi dùng được [hl]Mộc[/hl] và [hl]Hỏa[/hl]; các hệ khác sẽ mở dần trên hành trình. Đường nối giữa các hệ cho biết hệ nào [hl]tương sinh[/hl], hệ nào [hl]tương khắc[/hl]."
+
+[sub_resource type="Resource" id="Step_3"]
+script = ExtResource("2_step")
+targets = Array[String](["WitchBook/Skills/Right/Points"])
+text = "Đây là [hl]điểm kỹ năng[/hl] ngươi đang có. Mỗi lần [hl]lên cấp[/hl] ngươi nhận [hl]1 điểm[/hl], và mỗi nút trên cây tốn đúng [hl]1 điểm[/hl]. Điểm không mất đi — chưa cần thì cứ để dành."
+
+[sub_resource type="Resource" id="Step_4"]
+script = ExtResource("2_step")
+targets = Array[String](["WitchBook/Skills/Right/Scroll"])
+text = "Đây là [hl]cây kỹ năng[/hl] của hệ đang chọn. Nút đang sáng là nút học được: [key]Giữ chuột trái[/key] khoảng [hl]1 giây[/hl] để học. Muốn mở một nút, ngươi phải học [hl]các nút nối phía trên[/hl] nó trước; nút càng sâu còn đòi [hl]tổng số điểm đã đầu tư vào hệ đó[/hl] đủ lớn. Rê chuột lên nút để xem điều kiện còn thiếu."
+
+[sub_resource type="Resource" id="Step_5"]
+script = ExtResource("2_step")
+targets = Array[String](["WitchBook/Skills/Right/Scroll"])
+text = "Trên cây có ba loại nút: [hl]học phép mới[/hl], [hl]nâng phép đã có lên Lv2[/hl], và [hl]Sức mạnh[/hl] — mỗi nút cộng [hl]+8% sát thương[/hl] cho cả hệ. Riêng phép [hl]Tối thượng[/hl] không mua bằng điểm; ngươi phải tìm nó trong [hl]rương Tối thượng[/hl]."
+
+[sub_resource type="Resource" id="Step_6"]
+script = ExtResource("2_step")
+targets = Array[String](["WitchBook/Skills/Right/Scroll/Trees/Tree_moc/R", "WitchBook/Skills/Right/Scroll/Trees/Tree_hoa/R"])
+text = "Nút trên cùng là [hl]đòn nền[/hl] của hệ — chính là đòn [key]Chuột trái[/key] của ngươi. Nhấn [key]Chuột trái[/key] vào nút gốc của hệ khác để [hl]đổi đòn đánh thường[/hl], ví dụ từ Mộc sang Hỏa. Đổi qua lại bao nhiêu lần cũng được, [hl]không tốn điểm[/hl]."
+
+[sub_resource type="Resource" id="Step_7"]
+script = ExtResource("2_step")
+targets = Array[String](["WitchBook/Skills/Right/Loadout"])
+text = "Đây là [hl]thanh kỹ năng[/hl] mang ra trận, ứng với phím [key]1[/key] [key]2[/key] [key]3[/key] [key]4[/key]. [key]Kéo[/key] phép đã học từ cây thả vào ô để mang theo — phép của [hl]nhiều hệ khác nhau[/hl] mang chung được. Kéo phép từ ô này sang ô khác để [hl]đổi chỗ[/hl]; thả đè lên ô đã có phép thì phép cũ bị gỡ ra. [key]Chuột phải[/key] để gỡ phép khỏi ô. Ô thứ tư chỉ dành cho [hl]Tối thượng[/hl]."
+
+[sub_resource type="Resource" id="Step_8"]
+script = ExtResource("2_step")
+text = "Phép đã học thì không mất. Gỡ ra, đổi vào, thử bao nhiêu tổ hợp tuỳ ngươi — miễn là ngươi thắng."
+
+[resource]
+script = ExtResource("1_seq")
+id = &"book_skills"
+done_flag = "tutorial.book_skills"
+portrait = ExtResource("3_neutral")
+talk_frames = Array[Texture2D]([ExtResource("4_talk0"), ExtResource("5_talk1"), ExtResource("6_talk2")])
+steps = Array[ExtResource("2_step")]([SubResource("Step_1"), SubResource("Step_2"), SubResource("Step_3"), SubResource("Step_4"), SubResource("Step_5"), SubResource("Step_6"), SubResource("Step_7"), SubResource("Step_8")])

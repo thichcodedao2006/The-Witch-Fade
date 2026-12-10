@@ -17,6 +17,8 @@ timeline = "craftsman_moc03b_craft"
 require_flags = Array[String](["quest.mq_moc_03b.active", "moc.prep.craft_ready"])
 forbid_flags = Array[String](["moc.prep.crafted"])
 priority = 60
+marker = 2
+quest_id = &"mq_moc_03b"
 
 [sub_resource type="Resource" id="Dlg_moc03b_progress"]
 script = ExtResource("2_dlg")

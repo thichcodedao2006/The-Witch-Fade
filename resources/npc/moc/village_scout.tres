@@ -9,6 +9,8 @@ timeline = "scout_moc03a"
 require_flags = Array[String](["quest.mq_moc_03a.active"])
 forbid_flags = Array[String](["moc.clue.talk_scout"])
 priority = 50
+marker = 2
+quest_id = &"mq_moc_03a"
 
 [sub_resource type="Resource" id="Dlg_turnin"]
 script = ExtResource("2_dlg")

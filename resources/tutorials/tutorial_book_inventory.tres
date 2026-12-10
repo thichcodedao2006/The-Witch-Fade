@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="TutorialSequence" format=3 uid="uid://4fk4p2sqwaw7"]
+
+[ext_resource type="Script" uid="uid://02ce4fcx4ytq" path="res://scripts/tutorial/tutorial_sequence.gd" id="1_seq"]
+[ext_resource type="Script" uid="uid://djhs16l85sj2u" path="res://scripts/tutorial/tutorial_step.gd" id="2_step"]
+[ext_resource type="Texture2D" uid="uid://cp6nmwyp28sks" path="res://assets/characters/owl/dialog_portraits/neutral.png" id="3_neutral"]
+[ext_resource type="Texture2D" uid="uid://bqsfgcchcrp1o" path="res://assets/characters/owl/dialog_portraits/owl_talk_0.png" id="4_talk0"]
+[ext_resource type="Texture2D" uid="uid://ccsph6yrrleiv" path="res://assets/characters/owl/dialog_portraits/owl_talk_1.png" id="5_talk1"]
+[ext_resource type="Texture2D" uid="uid://dsl1sojsf1qcy" path="res://assets/characters/owl/dialog_portraits/owl_talk_2.png" id="6_talk2"]
+
+[sub_resource type="Resource" id="Step_1"]
+script = ExtResource("2_step")
+text = "Đây là [hl]Sổ phù thủy[/hl] — nơi ngươi giữ đồ đạc, phép thuật và những việc đã hứa làm. Ta chỉ nói một lần, nghe cho kỹ."
+
+[sub_resource type="Resource" id="Step_2"]
+script = ExtResource("2_step")
+targets = Array[String](["WitchBook/Inventory/Left/Slots"])
+text = "Bên trái là [hl]trang bị đang mặc[/hl]: Mũ, Áo, Găng, Giày, Nhẫn và Dây chuyền. Nhấn [key]Chuột trái[/key] vào một ô để [hl]tháo[/hl] món đồ đó ra."
+
+[sub_resource type="Resource" id="Step_3"]
+script = ExtResource("2_step")
+targets = Array[String](["WitchBook/Inventory/Left/StatsHead", "WitchBook/Inventory/Left/Stats", "WitchBook/Inventory/Left/Resist"])
+text = "Đây là [hl]chỉ số[/hl] của ngươi cùng [hl]kháng Ngũ hành[/hl]. Rê chuột lên một món trang bị trong túi để [hl]xem trước[/hl] chỉ số sẽ tăng hay giảm nếu mặc nó vào."
+
+[sub_resource type="Resource" id="Step_4"]
+script = ExtResource("2_step")
+targets = Array[String](["WitchBook/Inventory/Right/Scroll", "WitchBook/Inventory/Right/Filters", "WitchBook/Inventory/Right/Sort", "WitchBook/Inventory/Right/Count"])
+text = "Đây là [hl]túi đồ[/hl]. Nhấn [key]Chuột trái[/key] vào trang bị để [hl]mặc[/hl], vào vật phẩm tiêu hao để [hl]dùng[/hl]. [key]Chuột phải[/key] để [hl]khoá / mở khoá[/hl] một món. Hàng nút phía trên để [hl]lọc[/hl] theo loại và [hl]sắp xếp[/hl]."
+
+[sub_resource type="Resource" id="Step_5"]
+script = ExtResource("2_step")
+targets = Array[String](["WitchBook/Inventory/Right/QuickBar"])
+text = "[key]Kéo[/key] bình thuốc hay vật phẩm tiêu hao thả vào hai ô này, rồi trong trận nhấn [key]Q[/key] hoặc [key]E[/key] để [hl]dùng nhanh[/hl] mà không cần mở sổ."
+
+[sub_resource type="Resource" id="Step_6"]
+script = ExtResource("2_step")
+targets = Array[String](["WitchBook/Inventory/Book/Tabs"])
+text = "Các thẻ bên mép sổ để chuyển trang. Phím tắt: [key]I[/key] Túi đồ, [key]K[/key] Kỹ năng, [key]J[/key] Nhiệm vụ. Trong sổ, [key]Q[/key] / [key]E[/key] để lật trang, [key]Esc[/key] để đóng sổ."
+
+[resource]
+script = ExtResource("1_seq")
+id = &"book_inventory"
+done_flag = "tutorial.book_inventory"
+portrait = ExtResource("3_neutral")
+talk_frames = Array[Texture2D]([ExtResource("4_talk0"), ExtResource("5_talk1"), ExtResource("6_talk2")])
+steps = Array[ExtResource("2_step")]([SubResource("Step_1"), SubResource("Step_2"), SubResource("Step_3"), SubResource("Step_4"), SubResource("Step_5"), SubResource("Step_6")])

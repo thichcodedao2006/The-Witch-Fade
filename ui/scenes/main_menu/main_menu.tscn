@@ -93,6 +93,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_m")
 script = ExtResource("1_m")
+editor_video_dir = "D:/Truongpham-code/Godot/Asset/Video/TheWitchFade"
 
 [node name="Screen" type="Control" parent="." unique_id=757162568]
 texture_filter = 2
@@ -409,7 +410,7 @@ theme_override_constants/shadow_offset_y = 4
 theme_override_constants/outline_size = 8
 theme_override_fonts/font = ExtResource("21_m")
 theme_override_font_sizes/font_size = 52
-text = "Bắt đầu chơi"
+text = "Trò chơi mới"
 vertical_alignment = 1
 
 [node name="Settings" type="Button" parent="Screen/Menu/Buttons" unique_id=1716948691]
@@ -506,23 +507,6 @@ theme_override_constants/outline_size = 8
 theme_override_fonts/font = ExtResource("21_m")
 theme_override_font_sizes/font_size = 52
 text = "Thoát"
-vertical_alignment = 1
-
-[node name="Version" type="Label" parent="Screen" unique_id=613110365]
-modulate = Color(1, 1, 1, 0.55)
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 48.0
-offset_top = -64.0
-offset_right = 700.0
-offset_bottom = -24.0
-grow_vertical = 0
-theme_override_colors/font_color = Color(0.894, 0.839, 0.663, 1)
-theme_override_fonts/font = ExtResource("21_m")
-theme_override_font_sizes/font_size = 24
-text = "Bản thử nghiệm"
 vertical_alignment = 1
 
 [node name="QuitConfirm" type="Control" parent="Screen" unique_id=1107602801]

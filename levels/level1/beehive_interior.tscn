@@ -23,6 +23,9 @@
 [ext_resource type="Script" uid="uid://5u6jrp3qagk1" path="res://scripts/cutscene/cutscene.gd" id="18_ypsrx"]
 [ext_resource type="Script" uid="uid://btodji0dpnxod" path="res://scripts/cutscene/steps/camera_focus_step.gd" id="19_5na3i"]
 [ext_resource type="Script" uid="uid://d0imdqd7yeijm" path="res://scripts/cutscene/steps/boss_intro_step.gd" id="20_ivqdx"]
+[ext_resource type="Script" uid="uid://bf08sbquwmpeq" path="res://scripts/audio/area_audio.gd" id="aa_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/Dfrank - A mysterious pass.wav" id="aa_music"]
+[ext_resource type="Script" uid="uid://bkmmm0jysaqx7" path="res://scripts/quests/quest_target.gd" id="qt_script"]
 
 [sub_resource type="Environment" id="Environment_7w1u4"]
 background_mode = 1
@@ -77,6 +80,7 @@ size = Vector3(5.6, 3.6, 2.4)
 size = Vector3(13, 6, 3.2)
 
 [node name="BeehiveInterior" type="Node3D" unique_id=1854809140]
+metadata/footstep_surface = "dungeon"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=695246495]
 environment = SubResource("Environment_7w1u4")
@@ -415,5 +419,15 @@ landing_point = NodePath("../../GameplayMarkers/BossArenaCenter")
 
 [node name="ReturnToPlayer" type="Node" parent="QueenIntroCutScene" unique_id=113793354]
 script = ExtResource("19_5na3i")
+
+[node name="AreaAudio" type="Node" parent="." unique_id=1869236165]
+script = ExtResource("aa_script")
+music = ExtResource("aa_music")
+music_volume_db = -6.0
+
+[node name="QT_MQ04_Queen" type="Marker3D" parent="GameplayMarkers/BossArenaCenter" unique_id=1181213988]
+script = ExtResource("qt_script")
+quest_id = &"mq_moc_04"
+objective_index = 1
 
 [editable path="GameCamera"]

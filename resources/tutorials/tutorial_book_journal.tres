@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="TutorialSequence" format=3 uid="uid://bohfrb0mua461"]
+
+[ext_resource type="Script" uid="uid://02ce4fcx4ytq" path="res://scripts/tutorial/tutorial_sequence.gd" id="1_seq"]
+[ext_resource type="Script" uid="uid://djhs16l85sj2u" path="res://scripts/tutorial/tutorial_step.gd" id="2_step"]
+[ext_resource type="Texture2D" uid="uid://cp6nmwyp28sks" path="res://assets/characters/owl/dialog_portraits/neutral.png" id="3_neutral"]
+[ext_resource type="Texture2D" uid="uid://bqsfgcchcrp1o" path="res://assets/characters/owl/dialog_portraits/owl_talk_0.png" id="4_talk0"]
+[ext_resource type="Texture2D" uid="uid://ccsph6yrrleiv" path="res://assets/characters/owl/dialog_portraits/owl_talk_1.png" id="5_talk1"]
+[ext_resource type="Texture2D" uid="uid://dsl1sojsf1qcy" path="res://assets/characters/owl/dialog_portraits/owl_talk_2.png" id="6_talk2"]
+
+[sub_resource type="Resource" id="Step_1"]
+script = ExtResource("2_step")
+targets = Array[String](["WitchBook/Journal/Left/Filters", "WitchBook/Journal/Left/Scroll"])
+text = "Đây là [hl]sổ nhiệm vụ[/hl]: mọi việc ngươi đã nhận. Các nút phía trên để [hl]lọc[/hl] nhiệm vụ. Nhấn [key]Chuột trái[/key] vào một nhiệm vụ để xem chi tiết."
+
+[sub_resource type="Resource" id="Step_2"]
+script = ExtResource("2_step")
+targets = Array[String](["WitchBook/Journal/Detail"])
+allow_hidden = true
+text = "Bên phải là [hl]chi tiết[/hl]: ai giao, ở đâu, cần làm những gì và [hl]phần thưởng[/hl] nhận được."
+
+[sub_resource type="Resource" id="Step_3"]
+script = ExtResource("2_step")
+targets = Array[String](["WitchBook/Journal/Detail/Buttons/Track"])
+allow_hidden = true
+text = "Nhiệm vụ vừa nhận sẽ tự được [hl]theo dõi[/hl]. Muốn đổi sang nhiệm vụ khác, chọn nó rồi nhấn [key]Theo dõi[/key]. Chỉ [hl]một nhiệm vụ[/hl] được theo dõi một lúc, và chỉ nó có [hl]chấm đỏ[/hl] trên bản đồ."
+
+[resource]
+script = ExtResource("1_seq")
+id = &"book_journal"
+done_flag = "tutorial.book_journal"
+portrait = ExtResource("3_neutral")
+talk_frames = Array[Texture2D]([ExtResource("4_talk0"), ExtResource("5_talk1"), ExtResource("6_talk2")])
+steps = Array[ExtResource("2_step")]([SubResource("Step_1"), SubResource("Step_2"), SubResource("Step_3")])

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="The Witch Fade"
-run/main_scene="uid://c60uqjpegnon1"
+run/main_scene="uid://bvbjt3p8d5u7p"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -132,6 +132,8 @@ directories/dtl_directory={
 "opening_arrival_witch": "res://dialog/timelines/opening_arrival_witch.dtl",
 "opening_escape": "res://dialog/timelines/opening_escape.dtl",
 "opening_scout": "res://dialog/timelines/opening_scout.dtl",
+"owl_fire_log_hint": "res://dialog/timelines/owl_fire_log_hint.dtl",
+"owl_fire_log_wrong": "res://dialog/timelines/owl_fire_log_wrong.dtl",
 "save_village": "res://dialog/timelines/save_village.dtl",
 "scout_moc03a": "res://dialog/timelines/scout_moc03a.dtl",
 "scout_sq04_before": "res://dialog/timelines/scout_sq04_before.dtl",

@@ -37,8 +37,10 @@ var _music_stream: AudioStream
 var _area_music: AudioStream
 var _area_music_db := 0.0
 var _overrides: Array[Dictionary] = []      # [{key, stream, db}], phần tử cuối = đang phát
-var _ambience: AudioStreamPlayer
-var _ambience_stream: AudioStream
+## Âm môi trường: nhiều lớp chồng nhau (vd. lớp 0 côn trùng, lớp 1 chim hót).
+const AMBIENCE_LAYERS := 2
+var _ambience: Array[AudioStreamPlayer] = []
+var _ambience_stream: Array[AudioStream] = []
 var _duck_fx: AudioEffectAmplify
 var _duck_tween: Tween
 
@@ -60,11 +62,14 @@ func _ready() -> void:
 		m.volume_db = -80.0
 		add_child(m)
 		_music.append(m)
-	_ambience = AudioStreamPlayer.new()
-	_ambience.name = "Ambience"
-	_ambience.bus = "SFX"
-	_ambience.volume_db = -80.0
-	add_child(_ambience)
+	for i in AMBIENCE_LAYERS:
+		var a := AudioStreamPlayer.new()
+		a.name = "Ambience%d" % i
+		a.bus = "SFX"
+		a.volume_db = -80.0
+		add_child(a)
+		_ambience.append(a)
+		_ambience_stream.append(null)
 	for i in POOL_2D:
 		var p := AudioStreamPlayer.new()
 		add_child(p)
@@ -148,20 +153,22 @@ func _switch_music(stream: AudioStream, volume_db: float, fade: float) -> void:
 
 # ======================= Âm môi trường =======================
 
-func set_ambience(stream: AudioStream, volume_db := -6.0, fade := DEFAULT_FADE) -> void:
-	if stream != null and stream == _ambience_stream and _ambience.playing:
-		_fade(_ambience, volume_db, fade)
+func set_ambience(stream: AudioStream, volume_db := -6.0, fade := DEFAULT_FADE, layer := 0) -> void:
+	layer = clampi(layer, 0, AMBIENCE_LAYERS - 1)
+	var p := _ambience[layer]
+	if stream != null and stream == _ambience_stream[layer] and p.playing:
+		_fade(p, volume_db, fade)
 		return
-	_ambience_stream = stream
-	var tw: Tween = _fade(_ambience, -80.0, fade * 0.5, true) if _ambience.playing else null
+	_ambience_stream[layer] = stream
+	var tw: Tween = _fade(p, -80.0, fade * 0.5, true) if p.playing else null
 	if tw:
 		await tw.finished
-	if stream == null or stream != _ambience_stream:   # đã đổi sang bài khác trong lúc chờ
+	if stream == null or stream != _ambience_stream[layer]:   # đã đổi sang bài khác trong lúc chờ
 		return
-	_ambience.stream = stream
-	_ambience.volume_db = -80.0
-	_ambience.play()
-	_fade(_ambience, volume_db, fade * 0.5)
+	p.stream = stream
+	p.volume_db = -80.0
+	p.play()
+	_fade(p, volume_db, fade * 0.5)
 
 # ======================= Hiệu ứng =======================
 

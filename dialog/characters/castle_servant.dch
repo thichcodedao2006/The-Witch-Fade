@@ -17,9 +17,36 @@
 &"nicknames": [""],
 &"offset": Vector2(0, 0),
 &"portraits": {
+"angry": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC12_nguoi_hau/dialog_portraits/nguoi_hau_angry.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
 "default": {
 "export_overrides": {
-"image": "\"res://assets/characters/npc/NPC12_nguoi_hau/dialog_portraits/nguoi_hau_neutral.png\""
+"image": "\"res://assets/characters/npc_v1/NPC12_nguoi_hau/dialog_portraits/nguoi_hau_neutral.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"disappointed": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC12_nguoi_hau/dialog_portraits/nguoi_hau_disappointed.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"funny": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC12_nguoi_hau/dialog_portraits/nguoi_hau_funny.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -28,7 +55,34 @@
 },
 "happy": {
 "export_overrides": {
-"image": "\"res://assets/characters/npc/NPC12_nguoi_hau/dialog_portraits/nguoi_hau_happy.png\""
+"image": "\"res://assets/characters/npc_v1/NPC12_nguoi_hau/dialog_portraits/nguoi_hau_happy.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"indifferent": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC12_nguoi_hau/dialog_portraits/nguoi_hau_indifferent.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"neutral": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC12_nguoi_hau/dialog_portraits/nguoi_hau_neutral.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"sad": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC12_nguoi_hau/dialog_portraits/nguoi_hau_sad.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -37,7 +91,7 @@
 },
 "surprised": {
 "export_overrides": {
-"image": "\"res://assets/characters/npc/NPC12_nguoi_hau/dialog_portraits/nguoi_hau_surprised.png\""
+"image": "\"res://assets/characters/npc_v1/NPC12_nguoi_hau/dialog_portraits/nguoi_hau_surprised.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),

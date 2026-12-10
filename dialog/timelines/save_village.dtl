@@ -1,2 +1,2 @@
-witch: Ngôi làng đang bị bao vây bởi quái vật. Mình phải giải cứu họ thôi.
+witch: Quái vật?[pause= 0.5] Chúng ta phải giải cứu ngôi làng đó!
 [signal arg="quest:start:mq_moc_01"]

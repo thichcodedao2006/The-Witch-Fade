@@ -28,6 +28,16 @@ signal destroyed(obstacle: DestructibleObstacle)
 ## true: chỉ phá hủy phần visuals + blocker_body + hurt_area, giữ lại node gốc và các phần cố định (vd. gốc cây).
 @export var keep_root_on_destroy: bool = false
 
+@export_group("Gợi ý")
+## Vùng gợi ý khi đến gần (vd. QuestZone cú nhắc dùng Hỏa). Bị xoá khi vật đã phá,
+## để đi ngang gốc cây còn lại không bật thoại.
+@export var hint_zone: Node
+## Timeline chạy lần đầu người chơi đánh sai nguyên tố. Trống = không thoại.
+@export var rejected_timeline: String = ""
+## Cờ "đã nhắc" dùng chung cho mọi vật cùng loại → cả game chỉ nhắc 1 lần.
+## Trống = mỗi vật nhắc 1 lần mỗi lần vào map.
+@export var rejected_hint_flag: String = ""
+
 @export_group("Phần thưởng khi phá")
 @export var reward_gold: int = 0
 @export var reward_xp: int = 0
@@ -42,6 +52,7 @@ signal destroyed(obstacle: DestructibleObstacle)
 
 var _resolved_flag: String = ""
 var _is_destroying: bool = false
+var _rejected_hinted: bool = false
 var _visual_origin: Vector3 = Vector3.ZERO
 var _visual_scale: Vector3 = Vector3.ONE
 var _surface_mats: Array[StandardMaterial3D] = []
@@ -114,10 +125,27 @@ func _on_hit_received(_result: DamageResult, dealt: float) -> void:
 		burn_particles.emitting = true
 
 
-func _on_hit_rejected(_packet: DamagePacket) -> void:
+func _on_hit_rejected(packet: DamagePacket) -> void:
 	if _is_destroying:
 		return
 	_play_shake(0.05, 0.14)
+	_try_play_rejected_hint(packet)
+
+
+func _try_play_rejected_hint(packet: DamagePacket) -> void:
+	if rejected_timeline == "" or _rejected_hinted:
+		return
+	if packet == null or packet.source == null or not packet.source.is_in_group(Constants.Groups.PLAYER):
+		return
+	if rejected_hint_flag != "" and WorldState.is_set(rejected_hint_flag):
+		_rejected_hinted = true
+		return
+	if DialogManager.is_running() or CutsceneDirector.is_playing():
+		return
+	_rejected_hinted = true
+	if rejected_hint_flag != "":
+		WorldState.set_flag(rejected_hint_flag, true)
+	DialogManager.start(rejected_timeline)
 
 
 func _on_died() -> void:
@@ -126,6 +154,7 @@ func _on_died() -> void:
 	_is_destroying = true
 
 	_disable_physics()
+	_free_hint_zone()
 
 	if persist_destroy and _resolved_flag != "":
 		WorldState.set_flag(_resolved_flag, true)
@@ -163,6 +192,7 @@ func _on_died() -> void:
 
 func _clear_destructible_parts_immediately() -> void:
 	_disable_physics()
+	_free_hint_zone()
 	if visuals != null and is_instance_valid(visuals):
 		visuals.queue_free()
 	if blocker_body != null and is_instance_valid(blocker_body):
@@ -175,6 +205,12 @@ func _clear_destructible_parts_immediately() -> void:
 		destroy_particles.queue_free()
 	if is_in_group(Constants.Groups.BURNABLE):
 		remove_from_group(Constants.Groups.BURNABLE)
+
+
+func _free_hint_zone() -> void:
+	if hint_zone != null and is_instance_valid(hint_zone):
+		hint_zone.queue_free()
+	hint_zone = null
 
 
 func _disable_physics() -> void:

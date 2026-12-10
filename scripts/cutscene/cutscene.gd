@@ -27,7 +27,19 @@ enum WorldMode {
 ## Tên cờ "đã chiếu" cố định (vd. "moc_village_siege"). Trống: dùng đường dẫn node (đổi tên node là mất).
 @export var save_id := ""
 
+@export_group("Bỏ qua")
+## Cho phép giữ Esc để bỏ qua cảnh (hiện lời nhắc góc phải dưới).
+@export var skippable := false
+## Giữ bao lâu (giây) thì bỏ qua.
+@export var skip_hold_time := 1.0
+## Tên các bước (node con) chạy lại khi bỏ qua, theo thứ tự, để đưa cảnh về trạng thái cuối
+## (hiện Player, đóng vòng phép, trả zoom, gỡ dải đen…). Chạy dưới màn đen, thời gian được rút ngắn.
+@export var skip_step_names: PackedStringArray = []
+## Cờ WorldState bật khi bỏ qua (thay cho cờ mà thoại / bước bị bỏ lẽ ra sẽ bật).
+@export var skip_flags: PackedStringArray = []
+
 var _seen_flag := ""
+var _skipped := false
 
 func _ready() -> void:
 	if not enabled:
@@ -58,9 +70,71 @@ func _on_flag_changed(flag: String, value: Variant) -> void:
 		CutsceneDirector.play(self)
 
 func run_steps() -> void:
+	var prompt: SkipHoldPrompt = null
+	if skippable:
+		prompt = SkipHoldPrompt.new()
+		prompt.hold_time = skip_hold_time
+		prompt.skipped.connect(_on_skip)
+		add_child(prompt)
+	for child in get_children():
+		if _skipped:
+			break
+		if child is CutsceneStep:
+			await _run_step(child as CutsceneStep)
+	if is_instance_valid(prompt):
+		prompt.queue_free()
+	if _skipped:
+		await _finish_skip()
+
+## Chạy một bước nhưng thôi chờ ngay khi người chơi bỏ qua (bước đó chạy nốt ở nền).
+func _run_step(step: CutsceneStep) -> void:
+	if not skippable:
+		await step.run()
+		return
+	var state := {"done": false}
+	_run_tracked(step, state)
+	while not state.done and not _skipped:
+		await get_tree().process_frame
+
+func _run_tracked(step: CutsceneStep, state: Dictionary) -> void:
+	await step.run()
+	state.done = true
+
+func _on_skip() -> void:
+	if _skipped:
+		return
+	_skipped = true
 	for child in get_children():
 		if child is CutsceneStep:
-			await (child as CutsceneStep).run()
+			(child as CutsceneStep).skipped = true
+
+## Màn đen → dừng thoại → bật cờ → chạy nhanh các bước kết thúc → sáng lại.
+func _finish_skip() -> void:
+	await GameManager.fade_to(1.0, 0.25)
+	DialogManager.stop()
+	for f in skip_flags:
+		WorldState.set_flag(f, true)
+	for step_name in skip_step_names:
+		var step := get_node_or_null(NodePath(step_name)) as CutsceneStep
+		if step == null:
+			push_warning("%s: không có bước '%s' để chạy khi bỏ qua" % [name, step_name])
+			continue
+		_shorten(step)
+		step.run()                               # không chờ: các bước chạy gần như cùng lúc
+	await get_tree().create_timer(0.35).timeout
+	await CutsceneDirector.release_camera()     # trả camera dưới màn đen, không thấy cú lia
+	await GameManager.fade_to(0.0, 0.5)
+
+## Rút ngắn bước khi chạy dưới màn đen: không chớp sáng, tween ngắn, không chờ anim.
+func _shorten(step: CutsceneStep) -> void:
+	if "duration" in step:
+		step.set("duration", minf(float(step.get("duration")), 0.15))
+	if "white_fade" in step:
+		step.set("white_fade", 0.0)
+	if "flash_strength" in step:
+		step.set("flash_strength", 0.0)
+	if "wait_time" in step:
+		step.set("wait_time", 0.0)
 
 func mark_seen() -> void:
 	if once:

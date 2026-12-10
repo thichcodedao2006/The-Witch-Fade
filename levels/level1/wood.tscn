@@ -94,12 +94,21 @@
 [ext_resource type="Script" uid="uid://b67i0pg6h44s0" path="res://scripts/cutscene/steps/elite_retreat_step.gd" id="96_elite_retreat"]
 [ext_resource type="Script" uid="uid://cb7dog5r6xuck" path="res://scripts/cutscene/steps/letterbox_step.gd" id="97_letterbox_step"]
 [ext_resource type="PackedScene" path="res://scripts/area/discovery_zone.tscn" id="100_xfetc"]
+[ext_resource type="AudioStream" uid="uid://cyy4a8q2cjgex" path="res://assets/audio/Peaceful Forest.wav" id="aa_music"]
+[ext_resource type="Script" uid="uid://bf08sbquwmpeq" path="res://scripts/audio/area_audio.gd" id="aa_script"]
+[ext_resource type="AudioStream" uid="uid://2v2yet0uwt2v" path="res://assets/audio/mixkit-forest-birds-ambience-1210.wav" id="amb_birds"]
+[ext_resource type="AudioStream" uid="uid://bbrxtvnnamfjv" path="res://assets/audio/mixkit-crickets-and-insects-in-the-wild-ambience-39.wav" id="amb_crickets"]
+[ext_resource type="Script" uid="uid://cfiyd34rfkexl" path="res://scripts/audio/ambient_emitter.gd" id="amb_emitter"]
+[ext_resource type="AudioStream" uid="uid://dt4rnvsy5ukh1" path="res://assets/audio/freesound_community-frogs-and-birds-chirping-in-the-background-26050.mp3" id="amb_frogs"]
+[ext_resource type="AudioStream" uid="uid://dvd08midseufh" path="res://assets/audio/freesound_community-farmers-market-18075.mp3" id="amb_market"]
 [ext_resource type="Script" uid="uid://cjhtswoirq1y1" path="res://scenes/effects/cloud_shadow_overlay.gd" id="cloud_shadow_overlay_script"]
 [ext_resource type="Shader" uid="uid://bocttgdbtfvv0" path="res://assets/shaders/cloud_shadow_overlay.gdshader" id="cloud_shadow_overlay_shader"]
 [ext_resource type="MeshLibrary" uid="uid://bq00wumq6dk4w" path="res://assets/meshes/foliage_library.meshlib" id="foliage_lib"]
 [ext_resource type="MeshLibrary" uid="uid://cuk1y2d5i3wa4" path="res://assets/meshes/object_library.meshlib" id="object_lib"]
 [ext_resource type="PackedScene" uid="uid://bdxjduova28d8" path="res://scenes/player/player.tscn" id="player"]
 [ext_resource type="PackedScene" uid="uid://bp16ordsno5cg" path="res://scenes/objects/sea_water.tscn" id="sea_water"]
+[ext_resource type="Resource" uid="uid://dgoxi15v1h8am" path="res://resources/tutorials/tutorial_hud_intro.tres" id="tut_hud_intro"]
+[ext_resource type="Script" uid="uid://bhdysa5idmsy7" path="res://scripts/tutorial/tutorial_trigger.gd" id="tut_trigger"]
 [ext_resource type="MeshLibrary" uid="uid://7k15rlvgmuvx" path="res://assets/meshes/village_floor_library.meshlib" id="village_lib"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ql73s"]
@@ -156,7 +165,7 @@ near = 0.2
 far = 300.0
 metadata/_custom_type_script = "uid://b8hhnqsugykly"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_xfetc"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wxi6g"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("7_swhve")
@@ -224,7 +233,7 @@ shader_parameter/wind_direction = Vector2(1, 0.35)
 shader_parameter/box_half_extents = Vector3(80, 40, 80)
 shader_parameter/edge_fade = 12.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0w5mx"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f3nmo"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -253,7 +262,7 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_leaf_life"]
 gradient = SubResource("Gradient_leaf_life")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qu30k"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_073pj"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -271,7 +280,7 @@ scale_max = 1.25
 color_ramp = SubResource("GradientTexture1D_leaf_life")
 anim_offset_max = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_cfprq"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ey5nl"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -293,7 +302,7 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jix6k"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_avqhf"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -311,7 +320,7 @@ scale_max = 1.25
 color_ramp = SubResource("GradientTexture1D_leaf_life")
 anim_offset_max = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_41wl7"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pw5i6"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -333,7 +342,7 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ujhkq"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ektva"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -428,8 +437,8 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 [node name="WaterCameraEnd" type="Marker3D" parent="PhantomCamera" unique_id=1579773279]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 447.90695, 9.119532, 111.35115)
 
-[node name="EquipmentShopCam" type="Node3D" parent="PhantomCamera" unique_id=1752611890]
-transform = Transform3D(-1, 0, 0, 0, 0.987688, 0.156434, 0, 0.156434, -0.987688, 194.3, 3.75, 186.6)
+[node name="EquipmentShopCam" type="Node3D" parent="PhantomCamera" unique_id=1077975844]
+transform = Transform3D(-1, 0, 0, 0, 0.987688, 0.156434, 0, 0.156434, -0.987688, 194.8, 3.6, 187.5)
 script = ExtResource("2_4hgso")
 tween_resource = SubResource("Resource_shop_tween")
 camera_3d_resource = SubResource("Resource_shop_cam3d")
@@ -439,7 +448,7 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 374.19482, 7.4849005, 35.562656)
 
 [node name="Sprite3D" parent="Player" index="0" unique_id=604982565]
-material_override = SubResource("ShaderMaterial_xfetc")
+material_override = SubResource("ShaderMaterial_wxi6g")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=542862913 groups=["sun"]]
 transform = Transform3D(0.819, 0.329, -0.469, 0, 0.819, 0.574, 0.573, -0.47, 0.671, 0, 11, 0)
@@ -610,22 +619,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 346, 3, 197)
 
 [node name="FallingLeaves" parent="Leaves" unique_id=224373069 instance=ExtResource("17_84jg4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 240.13065, 14.790894, 48.789673)
-material_override = SubResource("ShaderMaterial_0w5mx")
+material_override = SubResource("ShaderMaterial_f3nmo")
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_qu30k")
+process_material = SubResource("ParticleProcessMaterial_073pj")
 
 [node name="FallingLeaves3" parent="Leaves" unique_id=1538924119 instance=ExtResource("17_84jg4")]
 transform = Transform3D(4.5, 0, 0, 0, 1.5, 0, 0, 0, 3, 96.16794, 33.184937, 52.37142)
-material_override = SubResource("ShaderMaterial_cfprq")
+material_override = SubResource("ShaderMaterial_ey5nl")
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_jix6k")
+process_material = SubResource("ParticleProcessMaterial_avqhf")
 
 [node name="FallingLeaves2" parent="Leaves" unique_id=311733118 instance=ExtResource("17_84jg4")]
 transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 353.9499, 14.791, 98.17208)
-material_override = SubResource("ShaderMaterial_41wl7")
+material_override = SubResource("ShaderMaterial_pw5i6")
 lifetime = 20.0
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_ujhkq")
+process_material = SubResource("ParticleProcessMaterial_ektva")
 
 [node name="HUD" parent="." unique_id=238904527 instance=ExtResource("13_f8gpv")]
 
@@ -759,16 +768,34 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 348.806, 4.2954345, 182.51306
 [node name="Craftsman" parent="NPCs" unique_id=1508456955 instance=ExtResource("82_craftsman")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 179.86685, 1.25, 167.1059)
 
+[node name="QT_MQ02_Craftsman" type="Marker3D" parent="NPCs/Craftsman" unique_id=1289627735]
+script = ExtResource("92_quest_target")
+quest_id = &"mq_moc_02"
+objective_index = 0
+hide_flags = Array[String](["quest.sq_moc_03.active", "quest.sq_moc_03.done"])
+
 [node name="VillageScout" parent="NPCs" unique_id=62636492 instance=ExtResource("83_village_scout")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 191.18135, 1.25, 166.70203)
+
+[node name="QT_MQ02_VillageScout" type="Marker3D" parent="NPCs/VillageScout" unique_id=745954128]
+script = ExtResource("92_quest_target")
+quest_id = &"mq_moc_02"
+objective_index = 0
+hide_flags = Array[String](["quest.sq_moc_04.active", "quest.sq_moc_04.done"])
 
 [node name="Carpenter" parent="NPCs" unique_id=1883965304 instance=ExtResource("84_carpenter")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 174.63084, 1.25, 163.29382)
 
+[node name="QT_MQ02_Carpenter" type="Marker3D" parent="NPCs/Carpenter" unique_id=1886913851]
+script = ExtResource("92_quest_target")
+quest_id = &"mq_moc_02"
+objective_index = 0
+hide_flags = Array[String](["quest.sq_moc_05.active", "quest.sq_moc_05.done"])
+
 [node name="Merchant" parent="NPCs" unique_id=1122702699 instance=ExtResource("86_merchant")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199.05591, 1.25, 167.75546)
 
-[node name="EquipmentShopkeeper" parent="NPCs" unique_id=1653959614 instance=ExtResource("86_equip_shopkeeper")]
+[node name="EquipmentShopkeeper" parent="NPCs" unique_id=818886707 instance=ExtResource("86_equip_shopkeeper")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 197, 1.25, 194.6)
 
 [node name="ShopComponent" parent="NPCs/EquipmentShopkeeper" index="8" node_paths=PackedStringArray("shop_camera")]
@@ -943,6 +970,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5000305, 0, 4.3780556)
 [node name="Bee5" parent="SQ_MOC_01/AmbushSwarm" unique_id=1252379857 instance=ExtResource("21_f566a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0880432, 0, 4.3780556)
 
+[node name="QT_SQ01_Ambush" type="Marker3D" parent="SQ_MOC_01/AmbushSwarm" unique_id=1460272090]
+script = ExtResource("92_quest_target")
+quest_id = &"sq_moc_01"
+objective_index = 0
+
 [node name="ExitPoint" type="Marker3D" parent="SQ_MOC_01" unique_id=1680751014]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 336.14966, 2.1652923, 59.676453)
 
@@ -1050,18 +1082,40 @@ state_flag = "moc.khu1.log_stair_cleared"
 transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 112.92726, 5, 152.78345)
 state_flag = "moc.khu1.small_hive_north"
 
+[node name="QT_MQ03B_HiveNorthTrail" type="Marker3D" parent="Khu1Interactables/SmallHive_NorthTrail" unique_id=1820333873]
+script = ExtResource("92_quest_target")
+quest_id = &"mq_moc_03b"
+objective_index = 1
+hide_flags = Array[String](["moc.khu1.small_hive_north"])
+
 [node name="WreckedCart_Khu1" parent="Khu1Interactables" unique_id=240673014 instance=ExtResource("72_cart")]
 transform = Transform3D(0.81915206, 0, 0.57357645, 0, 1, 0, -0.57357645, 0, 0.81915206, 134.37033, 3, 157.9633)
 inspected_flag = "moc.khu1.clue_cart"
 event_trigger_flag = "moc.khu1.cart_ambush_trigger"
 require_quest_active = &"mq_moc_03a"
 
+[node name="QT_MQ03A_Cart" type="Marker3D" parent="Khu1Interactables/WreckedCart_Khu1" unique_id=1139732975]
+script = ExtResource("92_quest_target")
+quest_id = &"mq_moc_03a"
+objective_index = 1
+
 [node name="DecoyHive_T2" parent="Khu1Interactables" unique_id=1781155457 instance=ExtResource("91_decoy_hive")]
 transform = Transform3D(0.92, 0, 0.39, 0, 1, 0, -0.39, 0, 0.92, 117, 5, 165)
+
+[node name="QT_MQ03A_Decoy" type="Marker3D" parent="Khu1Interactables/DecoyHive_T2" unique_id=1110618239]
+script = ExtResource("92_quest_target")
+quest_id = &"mq_moc_03a"
+objective_index = 2
 
 [node name="SmallHive_MidTrail" parent="Khu1Interactables" unique_id=470638256 instance=ExtResource("69_small_hive")]
 transform = Transform3D(0.5, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, 0.5, 113.72121, 5, 169.74535)
 state_flag = "moc.khu1.small_hive_mid"
+
+[node name="QT_MQ03B_HiveMidTrail" type="Marker3D" parent="Khu1Interactables/SmallHive_MidTrail" unique_id=876872719]
+script = ExtResource("92_quest_target")
+quest_id = &"mq_moc_03b"
+objective_index = 1
+hide_flags = Array[String](["moc.khu1.small_hive_mid"])
 
 [node name="WaxTrail_Approach" parent="Khu1Interactables" unique_id=1047447605 instance=ExtResource("73_wax_trail")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 113.50561, 5, 158.529)
@@ -1069,10 +1123,22 @@ inspected_flag = "moc.khu1.clue_wax_approach"
 reward_flag = "moc.clues.t3"
 reward_as_counter = true
 
+[node name="QT_MQ03A_Wax" type="Marker3D" parent="Khu1Interactables/WaxTrail_Approach" unique_id=1575783857]
+script = ExtResource("92_quest_target")
+quest_id = &"mq_moc_03a"
+objective_index = 4
+hide_flags = Array[String](["moc.khu1.clue_wax_approach"])
+
 [node name="DisturbedHive_Khu1" parent="Khu1Interactables" unique_id=656069606 instance=ExtResource("87_disturbed_hive")]
 transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 108.705154, 7, 163.01126)
 inspected_flag = "moc.khu1.clue_disturbed_hive"
 reward_flag = "moc.clues.t3"
+
+[node name="QT_MQ03A_Disturbed" type="Marker3D" parent="Khu1Interactables/DisturbedHive_Khu1" unique_id=416174897]
+script = ExtResource("92_quest_target")
+quest_id = &"mq_moc_03a"
+objective_index = 4
+hide_flags = Array[String](["moc.khu1.clue_disturbed_hive"])
 
 [node name="FallenTree_HiveApproach" parent="Khu1Interactables" unique_id=603990103 instance=ExtResource("67_fallen_tree")]
 transform = Transform3D(0.48991096, 0, 0.8717724, 0, 1, 0, -0.8717724, 0, 0.48991096, 101.28723, 7.171875, 183.8931)
@@ -1082,6 +1148,12 @@ state_flag = "moc.khu1.log_hive_approach_cleared"
 transform = Transform3D(-0.5, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.5, 134.54343, 3, 193.15697)
 state_flag = "moc.khu1.small_hive_door"
 
+[node name="QT_MQ03B_HiveNearDoor" type="Marker3D" parent="Khu1Interactables/SmallHive_NearDoor" unique_id=1266375551]
+script = ExtResource("92_quest_target")
+quest_id = &"mq_moc_03b"
+objective_index = 1
+hide_flags = Array[String](["moc.khu1.small_hive_door"])
+
 [node name="FallenTree_SouthFlank" parent="Khu1Interactables" unique_id=2018927250 instance=ExtResource("67_fallen_tree")]
 transform = Transform3D(-0.006939411, 0, -0.9999759, 0, 1, 0, 0.9999759, 0, -0.006939411, 112.219154, 5, 159.51137)
 state_flag = "moc.khu1.log_south_flank_cleared"
@@ -1090,8 +1162,23 @@ state_flag = "moc.khu1.log_south_flank_cleared"
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 93.059, 7, 161.96295)
 state_flag = "moc.khu1.small_hive_south"
 
+[node name="QT_MQ03B_HiveSouthTrail" type="Marker3D" parent="Khu1Interactables/SmallHive_SouthTrail" unique_id=1641276924]
+script = ExtResource("92_quest_target")
+quest_id = &"mq_moc_03b"
+objective_index = 1
+hide_flags = Array[String](["moc.khu1.small_hive_south"])
+
+[node name="FallenTree_BridgeEast" parent="." unique_id=1904417731 instance=ExtResource("67_fallen_tree")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 275.3581, 1.1, 174.65675)
+state_flag = "moc.bridge.fire_log_cleared"
+
+[node name="FallenTree_BridgeEast2" parent="." unique_id=320749720 instance=ExtResource("67_fallen_tree")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 277.6958, 1.1, 174.65675)
+state_flag = "moc.bridge.fire_log_cleared"
+
 [node name="OpeningCutscene" parent="." unique_id=1992609552 instance=ExtResource("65_gatjw")]
-enabled = false
+skip_step_names = []
+skip_flags = []
 
 [node name="WaterCut" parent="OpeningCutscene" index="4" unique_id=1203457018 node_paths=PackedStringArray("pcam")]
 pcam = NodePath("../../PhantomCamera/WaterCamera")
@@ -1121,17 +1208,41 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.64644, 1, -27.077103)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.15332, 0, 0)
 pickup_flag = "moc.trial.herb_1"
 
+[node name="QT_SQ03_Herb1" type="Marker3D" parent="MQ_MOC_02/SQ03_Herbs/Herb1" unique_id=1597604468]
+script = ExtResource("92_quest_target")
+quest_id = &"sq_moc_03"
+objective_index = 0
+hide_flags = Array[String](["moc.trial.herb_1"])
+
 [node name="Herb2" parent="MQ_MOC_02/SQ03_Herbs" unique_id=1114414208 instance=ExtResource("85_herb_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.143799, 0, 5.031006)
 pickup_flag = "moc.trial.herb_2"
+
+[node name="QT_SQ03_Herb2" type="Marker3D" parent="MQ_MOC_02/SQ03_Herbs/Herb2" unique_id=455168704]
+script = ExtResource("92_quest_target")
+quest_id = &"sq_moc_03"
+objective_index = 0
+hide_flags = Array[String](["moc.trial.herb_2"])
 
 [node name="Herb3" parent="MQ_MOC_02/SQ03_Herbs" unique_id=1237294482 instance=ExtResource("85_herb_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5892334, 0, 4.0267334)
 pickup_flag = "moc.trial.herb_3"
 
+[node name="QT_SQ03_Herb3" type="Marker3D" parent="MQ_MOC_02/SQ03_Herbs/Herb3" unique_id=1064755154]
+script = ExtResource("92_quest_target")
+quest_id = &"sq_moc_03"
+objective_index = 0
+hide_flags = Array[String](["moc.trial.herb_3"])
+
 [node name="Herb4" parent="MQ_MOC_02/SQ03_Herbs" unique_id=1162484399 instance=ExtResource("85_herb_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.37158203)
 pickup_flag = "moc.trial.herb_4"
+
+[node name="QT_SQ03_Herb4" type="Marker3D" parent="MQ_MOC_02/SQ03_Herbs/Herb4" unique_id=1274338444]
+script = ExtResource("92_quest_target")
+quest_id = &"sq_moc_03"
+objective_index = 0
+hide_flags = Array[String](["moc.trial.herb_4"])
 
 [node name="SQ04_BeeSwarm" type="Node3D" parent="MQ_MOC_02" unique_id=1245647368]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.620346, 5, 37.999756)
@@ -1155,6 +1266,11 @@ transform = Transform3D(0.99999803, 0.0016532737, -0.0010835545, -0.0016533654, 
 [node name="TrialBee5" parent="MQ_MOC_02/SQ04_BeeSwarm" unique_id=2100369823 instance=ExtResource("21_f566a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23851013, 0, 0)
 
+[node name="QT_SQ04_Bees" type="Marker3D" parent="MQ_MOC_02/SQ04_BeeSwarm" unique_id=1757131569]
+script = ExtResource("92_quest_target")
+quest_id = &"sq_moc_04"
+objective_index = 0
+
 [node name="SQ05_Obstacles" type="Node3D" parent="MQ_MOC_02" unique_id=987096859]
 
 [node name="TrialLog1" parent="MQ_MOC_02/SQ05_Obstacles" unique_id=1479677843 instance=ExtResource("67_fallen_tree")]
@@ -1162,21 +1278,45 @@ transform = Transform3D(0.83914804, 0, -0.5439034, 0, 1, 0, 0.5439034, 0, 0.8391
 state_flag = "moc.trial.obstacle_1"
 counter_flag = "moc.trial.obstacles_cleared"
 
+[node name="QT_SQ05_Log1" type="Marker3D" parent="MQ_MOC_02/SQ05_Obstacles/TrialLog1" unique_id=1337045850]
+script = ExtResource("92_quest_target")
+quest_id = &"sq_moc_05"
+objective_index = 0
+hide_flags = Array[String](["moc.trial.obstacle_1"])
+
 [node name="TrialLog2" parent="MQ_MOC_02/SQ05_Obstacles" unique_id=1394445186 instance=ExtResource("67_fallen_tree")]
 transform = Transform3D(-0.5290755, 0, -0.84857476, 0, 1, 0, 0.84857476, 0, -0.5290755, -15.784714, 1.1563721, -16.747437)
 state_flag = "moc.trial.obstacle_3"
 counter_flag = "moc.trial.obstacles_cleared"
+
+[node name="QT_SQ05_Log2" type="Marker3D" parent="MQ_MOC_02/SQ05_Obstacles/TrialLog2" unique_id=225392295]
+script = ExtResource("92_quest_target")
+quest_id = &"sq_moc_05"
+objective_index = 0
+hide_flags = Array[String](["moc.trial.obstacle_3"])
 
 [node name="FishingSpots" type="Node3D" parent="." unique_id=1052484278]
 
 [node name="FishingSpot_HoLangDong" parent="FishingSpots" unique_id=140969869 instance=ExtResource("80_fishing_spot")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 340.5, 3, 188.5)
 
+[node name="QT_SQ02_HoLangDong" type="Marker3D" parent="FishingSpots/FishingSpot_HoLangDong" unique_id=2129090520]
+script = ExtResource("92_quest_target")
+quest_id = &"sq_moc_02"
+
 [node name="FishingSpot_CauDa" parent="FishingSpots" unique_id=1024848690 instance=ExtResource("80_fishing_spot")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 255.68057, 1, 190.09338)
 
+[node name="QT_SQ02_CauDa" type="Marker3D" parent="FishingSpots/FishingSpot_CauDa" unique_id=1523154898]
+script = ExtResource("92_quest_target")
+quest_id = &"sq_moc_02"
+
 [node name="FishingSpot_SuoiThieng" parent="FishingSpots" unique_id=1484294576 instance=ExtResource("80_fishing_spot")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 207.5, 1, 60.353065)
+
+[node name="QT_SQ02_SuoiThieng" type="Marker3D" parent="FishingSpots/FishingSpot_SuoiThieng" unique_id=1642309636]
+script = ExtResource("92_quest_target")
+quest_id = &"sq_moc_02"
 
 [node name="AmbientWildlife" type="Node3D" parent="." unique_id=51120613]
 
@@ -1335,13 +1475,31 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 342, 3.8, 196)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112.27182, 5, 197.32314)
 pickup_flag = "moc.khu1.aromatic_herb_1"
 
+[node name="QT_MQ03B_Herb1" type="Marker3D" parent="MQ_MOC_03B/AromaticHerbs/AromaticHerb1" unique_id=764282136]
+script = ExtResource("92_quest_target")
+quest_id = &"mq_moc_03b"
+objective_index = 0
+hide_flags = Array[String](["moc.khu1.aromatic_herb_1"])
+
 [node name="AromaticHerb2" parent="MQ_MOC_03B/AromaticHerbs" unique_id=356519450 instance=ExtResource("88_aromatic_herb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 127.96102, 5, 198.13257)
 pickup_flag = "moc.khu1.aromatic_herb_2"
 
+[node name="QT_MQ03B_Herb2" type="Marker3D" parent="MQ_MOC_03B/AromaticHerbs/AromaticHerb2" unique_id=711949504]
+script = ExtResource("92_quest_target")
+quest_id = &"mq_moc_03b"
+objective_index = 0
+hide_flags = Array[String](["moc.khu1.aromatic_herb_2"])
+
 [node name="AromaticHerb3" parent="MQ_MOC_03B/AromaticHerbs" unique_id=1119274764 instance=ExtResource("88_aromatic_herb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 118.15448, 5, 198.15556)
 pickup_flag = "moc.khu1.aromatic_herb_3"
+
+[node name="QT_MQ03B_Herb3" type="Marker3D" parent="MQ_MOC_03B/AromaticHerbs/AromaticHerb3" unique_id=333818781]
+script = ExtResource("92_quest_target")
+quest_id = &"mq_moc_03b"
+objective_index = 0
+hide_flags = Array[String](["moc.khu1.aromatic_herb_3"])
 
 [node name="Khu1BeePatrol" type="Node3D" parent="MQ_MOC_03B" unique_id=363298852]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122, 5.4, 174)
@@ -1377,6 +1535,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 11.2)
 
 [node name="WalkTarget" type="Marker3D" parent="MQ_MOC_03A/BeehiveMound/SpawnPoints/FromBeehive" unique_id=1592764774]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.8)
+
+[node name="QT_MQ04_HiveDoor" type="Marker3D" parent="MQ_MOC_03A/BeehiveMound" unique_id=379325066]
+script = ExtResource("92_quest_target")
+quest_id = &"mq_moc_04"
+objective_index = 0
 
 [node name="Khu1Events" type="Node3D" parent="." unique_id=542088120]
 
@@ -1494,6 +1657,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.4, 2.4)
 [node name="RescueBee4" parent="Khu1Events/T2_RescueSwarm" unique_id=724001864 instance=ExtResource("21_f566a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.4, 2.2)
 
+[node name="QT_MQ03A_Rescue" type="Marker3D" parent="Khu1Events/T2_RescueSwarm" unique_id=632732274]
+script = ExtResource("92_quest_target")
+quest_id = &"mq_moc_03a"
+objective_index = 3
+hide_flags = Array[String](["moc.khu1.t2_rescue_cleared"])
+
 [node name="T3_EliteGuards" type="Node3D" parent="Khu1Events" unique_id=106005355]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104.5, 7.2, 174)
 script = ExtResource("95_elite_ctrl")
@@ -1512,6 +1681,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0716095, 0.4000001, -13.204
 
 [node name="EscortBee3" parent="Khu1Events/T3_EliteGuards" unique_id=556689101 instance=ExtResource("21_f566a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6393814, 0.4000001, -12.247467)
+
+[node name="QT_MQ03A_Elite" type="Marker3D" parent="Khu1Events/T3_EliteGuards" unique_id=994359860]
+script = ExtResource("92_quest_target")
+quest_id = &"mq_moc_03a"
+objective_index = 5
 
 [node name="EliteRetreatCam" type="Node3D" parent="Khu1Events" unique_id=1633746029]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107.4, 9.8, 186.5)
@@ -1559,6 +1733,70 @@ save_id = "moc_beginner_village"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DiscoveryZone/DiscoveryZone" unique_id=103396941]
 shape = SubResource("SphereShape3D_ql73s")
+
+[node name="AreaAudio" type="Node" parent="." unique_id=415199123]
+script = ExtResource("aa_script")
+music = ExtResource("aa_music")
+music_volume_db = -6.0
+ambience = ExtResource("amb_crickets")
+ambience_volume_db = -14.0
+ambience_2 = ExtResource("amb_birds")
+ambience_2_volume_db = -12.0
+
+[node name="TutorialHudIntro" type="Node" parent="." unique_id=1816087198]
+script = ExtResource("tut_trigger")
+sequence = ExtResource("tut_hud_intro")
+
+[node name="AmbientSounds" type="Node3D" parent="." unique_id=262123657]
+
+[node name="Frogs_Waterfall" type="AudioStreamPlayer3D" parent="AmbientSounds" unique_id=1961132956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 313.8, 1.5, 40.5)
+stream = ExtResource("amb_frogs")
+unit_size = 4.0
+max_distance = 22.0
+script = ExtResource("amb_emitter")
+loud_db = -6.0
+
+[node name="Frogs_HoLangDong" type="AudioStreamPlayer3D" parent="AmbientSounds" unique_id=140842479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 345.5, 3.5, 188)
+stream = ExtResource("amb_frogs")
+unit_size = 4.0
+max_distance = 22.0
+script = ExtResource("amb_emitter")
+loud_db = -6.0
+
+[node name="Frogs_CauDa" type="AudioStreamPlayer3D" parent="AmbientSounds" unique_id=1011631120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 274.5, 1.5, 174.5)
+stream = ExtResource("amb_frogs")
+unit_size = 4.0
+max_distance = 22.0
+script = ExtResource("amb_emitter")
+loud_db = -6.0
+
+[node name="Frogs_SuoiThieng" type="AudioStreamPlayer3D" parent="AmbientSounds" unique_id=1062049540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210, 1.5, 58.2)
+stream = ExtResource("amb_frogs")
+unit_size = 4.0
+max_distance = 22.0
+script = ExtResource("amb_emitter")
+loud_db = -6.0
+
+[node name="Chatter_LangDong" type="AudioStreamPlayer3D" parent="AmbientSounds" unique_id=1712052556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 364, 2, 112)
+stream = ExtResource("amb_market")
+unit_size = 12.0
+max_distance = 40.0
+script = ExtResource("amb_emitter")
+loud_db = -8.0
+play_after_flag = "moc.village.cleared"
+
+[node name="Chatter_LangGiaoThuong" type="AudioStreamPlayer3D" parent="AmbientSounds" unique_id=2090265090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185, 2, 172)
+stream = ExtResource("amb_market")
+unit_size = 12.0
+max_distance = 40.0
+script = ExtResource("amb_emitter")
+loud_db = -8.0
 
 [editable path="GameCamera"]
 [editable path="Player"]

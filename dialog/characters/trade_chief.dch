@@ -17,7 +17,61 @@
 &"nicknames": [""],
 &"offset": Vector2(0, 0),
 &"portraits": {
+"angry": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC06_chu_thuong/dialog_portraits/chu_thuong_angry.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
 "default": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC06_chu_thuong/dialog_portraits/chu_thuong_neutral.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"disappointed": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC06_chu_thuong/dialog_portraits/chu_thuong_disappointed.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"funny": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC06_chu_thuong/dialog_portraits/chu_thuong_funny.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"happy": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC06_chu_thuong/dialog_portraits/chu_thuong_happy.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"indifferent": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC06_chu_thuong/dialog_portraits/chu_thuong_indifferent.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"neutral": {
 "export_overrides": {
 "image": "\"res://assets/characters/npc_v1/NPC06_chu_thuong/dialog_portraits/chu_thuong_neutral.png\""
 },
@@ -29,6 +83,15 @@
 "sad": {
 "export_overrides": {
 "image": "\"res://assets/characters/npc_v1/NPC06_chu_thuong/dialog_portraits/chu_thuong_sad.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"surprised": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC06_chu_thuong/dialog_portraits/chu_thuong_surprised.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),

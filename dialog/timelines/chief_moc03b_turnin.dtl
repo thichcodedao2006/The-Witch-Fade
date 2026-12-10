@@ -1,15 +1,15 @@
 # Trưởng làng Giao Thương — hoàn thành MQ-MOC-03B (mở khóa Hang Ong) và dẫn nối thẳng sang MQ-MOC-04.
 
 witch: Thợ Thủ Công đã nấu xong lọ Thuốc Mỡ Sáp Thảo Dược rồi đây. Mùi đúng là nồng thật, nhưng dễ chịu hơn hẳn mùi nọc ong.
-village_chief: Tuyệt vời! Có thứ này bảo vệ, cô sẽ đi xuyên qua luồng khí nọc trước cửa hang ở đỉnh tầng ba mà không bị đẩy lùi nữa, lại giảm đáng kể sát thương từ Ong Chúa.
+village_chief: Tuyệt vời! Có thứ này bảo vệ, cậu sẽ đi xuyên qua luồng khí nọc trước cửa hang ở đỉnh tầng ba mà không bị đẩy lùi nữa, lại giảm đáng kể sát thương từ Ong Chúa.
 [signal arg="quest:complete:mq_moc_03b"]
 witch: Tiện thể tôi hỏi luôn — ông có biết quanh đây còn khu rừng nào vẫn giữ được sinh khí xanh tốt không? Tôi cần tìm thêm đầu mối ở Mộc Thành.
 village_chief: Có chứ, phía sâu bên kia vẫn còn một cánh rừng rậm xanh biếc sát Mộc Thành. Nhưng Chủ thành Mộc Thành đang ban lệnh phong tỏa nghiêm ngặt, người ngoài không có giấy giới thiệu thì không vào nổi đâu.
 witch: Ông quen Chủ thành sao?
-village_chief: Trước kia tôi và ngài ấy từng qua lại làm ăn. Nếu cô giúp Làng Giao Thương vào tổ Ong dọn sạch mối họa Ong Chúa, tôi sẵn sàng viết Thư giới thiệu giúp cô diện kiến Chủ thành.
+village_chief: Trước kia tôi và ngài ấy từng qua lại làm ăn. Nếu cậu giúp Làng Giao Thương vào tổ Ong dọn sạch mối họa Ong Chúa, tôi sẵn sàng viết Thư giới thiệu giúp cậu diện kiến Chủ thành.
 
 - Đồng ý. Tôi sẽ tiến vào tổ Ong và tiêu diệt Ong Chúa ngay.
-	village_chief: Cửa gò Hang Ong ở phía tây nam Rừng Mật Tây đã thông đường cho cô rồi. Nhớ bôi Thuốc Mỡ Sáp Thảo Dược trước khi chạm trán Ong Chúa nhé!
+	village_chief: Cửa gò Hang Ong ở phía tây nam Rừng Mật Tây đã thông đường cho cậu rồi. Nhớ bôi Thuốc Mỡ Sáp Thảo Dược trước khi chạm trán Ong Chúa nhé!
 	[signal arg="quest:start:mq_moc_04"]
 - Để tôi kiểm tra lại túi đồ rồi xuất phát sau.
-	village_chief: Cửa hang lúc nào cũng chờ cô. Sẵn sàng thì quay lại nói với tôi một tiếng nhé.
+	village_chief: Cửa hang lúc nào cũng chờ cậu. Sẵn sàng thì quay lại nói với tôi một tiếng nhé.

@@ -33,7 +33,7 @@ metadata/_custom_type_script = "uid://bjjm27e3cg61e"
 script = ExtResource("2_flag")
 flag = "moc.clues.t3"
 required_count = 2
-description = "Phá cây đổ lên tầng 3 và kiểm tra 2 dấu vết gần tán cây vàng"
+description = "Đốt cây đổ bằng phép Hỏa, lên tầng 3 và kiểm tra 2 dấu vết gần tán cây vàng"
 metadata/_custom_type_script = "uid://bjjm27e3cg61e"
 
 [sub_resource type="Resource" id="Obj_t3_elite_hive"]

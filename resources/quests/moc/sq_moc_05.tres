@@ -8,18 +8,18 @@
 script = ExtResource("2_flag")
 flag = "moc.trial.obstacles_cleared"
 required_count = 2
-description = "Phá bỏ 2 thân cây khô đổ chắn lối phía bắc làng rồi báo lại Thợ Mộc"
+description = "Dùng phép Hỏa đốt 2 thân cây khô đổ chắn lối phía bắc làng rồi báo lại Thợ Mộc"
 metadata/_custom_type_script = "uid://bjjm27e3cg61e"
 
 [resource]
 script = ExtResource("3_quest")
 id = &"sq_moc_05"
 title = "Phá hủy vật cản"
-summary = "Hai thân cây khô đổ ngang ngay lối phía bắc đầu Làng Giao Thương khiến xe gỗ không qua lại được. Hãy phá sạch cả hai rồi báo tin cho Thợ Mộc Làng."
+summary = "Hai thân cây khô đổ ngang ngay lối phía bắc đầu Làng Giao Thương khiến xe gỗ không qua lại được. Hãy dùng phép Hỏa đốt sạch cả hai rồi báo tin cho Thợ Mộc Làng."
 type = 1
 objectives = Array[ExtResource("1_obj")]([SubResource("Obj_destroy")])
 require_flags = Array[String](["moc.trial.unlocked"])
-reward_gold = 40
+reward_gold = 200
 reward_xp = 60
 reward_flags = Array[String](["destroy_objects_complete"])
 reward_counters = Array[String](["moc.trust.trials_done"])

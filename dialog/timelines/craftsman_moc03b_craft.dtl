@@ -7,5 +7,5 @@ craftsman: Đun chảy sáp ong cho quện lại, giã nát phần lá đậm m�
 [signal arg="item:take:sap_ong_cung:4"]
 [signal arg="item:give:thuoc_mo_khang_ong:1"]
 [signal arg="flag:moc.prep.crafted"]
-craftsman (happy): Xong rồi, lọ Thuốc Mỡ Sáp Thảo Dược của cô đây! Cô có thể bấm phím [F] để bôi ngay lúc chuẩn bị đánh, hoặc đứng trước cửa hang Ong Chúa dùng thẳng luôn. Nó giúp giảm 20% sát thương từ đòn của Ong Chúa suốt cả trận đấy!
+craftsman (happy): Xong rồi, lọ Thuốc Mỡ Sáp Thảo Dược của cậu đây! Cậu có thể bấm phím [F] để bôi ngay lúc chuẩn bị đánh, hoặc đứng trước cửa hang Ong Chúa dùng thẳng luôn. Nó giúp giảm 20% sát thương từ đòn của Ong Chúa suốt cả trận đấy!
 witch: Đa tạ bác. Giờ tôi quay lại báo cho Trưởng làng biết để chuẩn bị vào hang.

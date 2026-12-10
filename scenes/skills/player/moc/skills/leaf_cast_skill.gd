@@ -81,6 +81,8 @@ func _fire(d: LeafSkillData, step: LeafComboStep, level: int, dir: Vector3) -> v
 		flat = Vector3.MODEL_FRONT
 	var origin := get_cast_origin(flat)
 	spawn_effect(fire_effect, origin)
+	# Tiếng theo nhịp (không dùng cue "MOC-00" tự kêu lúc cast vì nhịp 4 khác tiếng và bắn trễ)
+	AudioManager.play_at(&"moc_basic_whirl" if step.kind == LeafComboStep.Kind.WHIRL else &"moc_basic", origin)
 	match step.kind:
 		LeafComboStep.Kind.FAN:
 			_fire_fan(d, step, level, flat, origin)

@@ -9,6 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://cps76bn48es36" path="res://assets/sprites/dust/dust.png" id="7_0jhw6"]
 [ext_resource type="Script" uid="uid://bo0xpomvutp7v" path="res://scripts/objects/destructible_obstacle.gd" id="8_obs"]
 [ext_resource type="Script" uid="uid://x7ati6ktc5ye" path="res://scripts/area/obstacle_hurt_area_3d.gd" id="9_hurt"]
+[ext_resource type="PackedScene" uid="uid://dndis300o0rwu" path="res://scenes/area/quest_zone.tscn" id="10_hint"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hint"]
+size = Vector3(11, 3.5, 8)
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_yjjqi"]
 height = 1.65
@@ -86,7 +90,7 @@ particles_anim_loop = false
 material = SubResource("StandardMaterial3D_gf2d1")
 size = Vector2(0.85, 0.85)
 
-[node name="FallenDeadTree" type="Node3D" unique_id=320749720 node_paths=PackedStringArray("health", "hurt_area", "blocker_body", "visuals", "burn_particles", "destroy_particles")]
+[node name="FallenDeadTree" type="Node3D" unique_id=320749720 node_paths=PackedStringArray("health", "hurt_area", "blocker_body", "visuals", "burn_particles", "destroy_particles", "hint_zone")]
 script = ExtResource("8_obs")
 health = NodePath("HealthComponent")
 hurt_area = NodePath("HurtArea3D")
@@ -94,8 +98,10 @@ blocker_body = NodePath("TrunkBlocker")
 visuals = NodePath("FallenTrunk")
 burn_particles = NodePath("BurnParticles")
 destroy_particles = NodePath("DestroyParticles")
-accept_any_element = true
 keep_root_on_destroy = true
+hint_zone = NodePath("OwlHintZone")
+rejected_timeline = "owl_fire_log_wrong"
+rejected_hint_flag = "tutorial.fire_log_wrong"
 reward_xp = 12
 
 [node name="Stump" type="Node3D" parent="." unique_id=588452837]
@@ -141,6 +147,7 @@ collision_mask = 0
 monitoring = false
 script = ExtResource("9_hurt")
 element = 2
+required_element = 4
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HurtArea3D" unique_id=1791508329]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 1.05, 0)
@@ -165,3 +172,11 @@ one_shot = true
 explosiveness = 0.78
 process_material = SubResource("ParticleProcessMaterial_8hro2")
 draw_pass_1 = SubResource("QuadMesh_1ccnt")
+
+[node name="OwlHintZone" parent="." unique_id=1471139820 instance=ExtResource("10_hint")]
+save_id = "moc.fire_log_hint"
+timeline = "owl_fire_log_hint"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="OwlHintZone" unique_id=1928467301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.5, 0)
+shape = SubResource("BoxShape3D_hint")

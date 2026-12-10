@@ -15,6 +15,7 @@
 [ext_resource type="Resource" path="res://resources/enemy/attack/queen_shot2.tres" id="a_shot2"]
 [ext_resource type="Resource" path="res://resources/enemy/attack/queen_spike_storm.tres" id="a_storm"]
 [ext_resource type="Resource" path="res://resources/enemy/attack/queen_swarm.tres" id="a_swarm"]
+[ext_resource type="AudioStream" uid="uid://cxd1u0pea26n6" path="res://assets/audio/CleytonRX - Battle RPG Theme.mp3" id="boss_music"]
 
 [sub_resource type="Resource" id="Resource_atk_evade"]
 script = ExtResource("1_gbksy")
@@ -152,7 +153,7 @@ script = ExtResource("3_jbb5h")
 id = &"queen_bee"
 display_name = "Ong Chúa"
 element = 2
-max_health = 300.0
+max_health = 5000.0
 defense = 5.0
 move_speed = 5.0
 lose_range = 35.0
@@ -163,6 +164,7 @@ stagger_immune = true
 xp = 60
 defeat_flag = "moc.miniboss.defeated"
 is_boss = true
+boss_music = ExtResource("boss_music")
 is_miniboss = true
 is_flying = true
 metadata/_custom_type_script = "uid://bf8c01vytth2w"

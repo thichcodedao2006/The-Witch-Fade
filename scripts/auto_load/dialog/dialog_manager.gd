@@ -34,6 +34,11 @@ func _ready() -> void:
 func is_running() -> bool:
 	return current != ""
 
+## Dừng thoại đang chạy (bỏ qua cutscene). Đi qua _on_timeline_ended như khi thoại hết bình thường.
+func stop() -> void:
+	if is_running():
+		Dialogic.end_timeline()
+
 func start(timeline: String) -> void:
 	if is_running() or timeline == "":
 		return

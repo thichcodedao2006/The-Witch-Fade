@@ -12,11 +12,12 @@ extends Resource
 @export var forbid_flags: Array[String] = []
 ## Nhiều hội thoại cùng thỏa điều kiện: chọn cái cao nhất.
 @export var priority := 0
-## Dấu hiện trên đầu NPC khi hội thoại này là hội thoại NPC sẽ nói tiếp theo.
+## Khác NONE → NPC hiện dấu "!" trên đầu khi đây là hội thoại NPC sẽ nói tiếp theo.
+## NEW_QUEST / TURN_IN chỉ để phân loại khi đọc dữ liệu — trong game đều là cùng một dấu "!".
 enum Marker { NONE, NEW_QUEST, TURN_IN }
 @export var marker: Marker = Marker.NONE
-## Nhiệm vụ mà dấu này nói tới — quyết định màu trên minimap (chính: xanh lá, phụ: vàng).
-## Dấu trên đầu NPC luôn dùng QuestIndicator.marker_color.
+## Nhiệm vụ mà hội thoại này thuộc về. Khi quest đó đang được theo dõi và hội thoại dùng được,
+## NPC có chấm đỏ trên minimap / bản đồ (đi trả nhiệm vụ, đi báo cáo…).
 @export var quest_id: StringName = &""
 
 func is_available() -> bool:

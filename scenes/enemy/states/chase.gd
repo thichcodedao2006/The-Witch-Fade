@@ -14,8 +14,22 @@ const HOLD_RATIO := 0.85
 ## Đang đứng giữ tầm thì mục tiêu phải lùi xa thêm chừng này mới đuổi tiếp (tránh nhích tới lui).
 const HOLD_MARGIN := 0.4
 
+## Tiếng khi bắt đầu đuổi (cue "enemy_aggro_<id quái>", vd. ong vo ve): mỗi con cách nhau ít nhất
+## chừng này giây, để chuyển qua lại Chase ↔ Attack không kêu liên tục.
+const AGGRO_SOUND_COOLDOWN := 6.0
+
 var _rest_left := 0.0
 var _holding := false
+
+func _play_aggro_sound(e: Node3D) -> void:
+	var d: Variant = e.get("data")
+	if not (d is EnemyData):
+		return
+	var now := Time.get_ticks_msec() / 1000.0
+	if now - float(e.get_meta(&"aggro_sfx_t", -100.0)) < AGGRO_SOUND_COOLDOWN:
+		return
+	e.set_meta(&"aggro_sfx_t", now)
+	AudioManager.play_follow(StringName("enemy_aggro_%s" % (d as EnemyData).id), e)
 
 ## Attack gọi ngay trước khi chuyển về Chase.
 func rest(seconds: float) -> void:
@@ -28,6 +42,7 @@ func _enter() -> void:
 		e.target = e.found_player
 	_holding = false
 	e.play_anim(e.anim_chase)
+	_play_aggro_sound(e)
 
 func _update(delta: float) -> void:
 	var e := enemy()

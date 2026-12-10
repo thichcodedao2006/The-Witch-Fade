@@ -1,10 +1,10 @@
 # Thương nhân — kể lại manh mối ở Khu rừng 1 cho MQ-MOC-03A.
 
 witch: Chào ông. Nghe Trưởng làng nói đoàn xe của ông vừa thoát khỏi bầy ong ở Rừng Mật Tây?
-merchant (surprised): Ái chà, đừng nhắc tới nữa cô ơi, nhắc lại vẫn còn run tay!
+merchant (surprised): Ái chà, đừng nhắc tới nữa cậu ơi, nhắc lại vẫn còn run tay!
 merchant (sad): Xe hàng của tôi đi qua đoạn đường rừng đó suốt cả năm nay có sao đâu. Lũ ong trước giờ chỉ quanh quẩn kiếm mật, miễn đừng chọc tổ chúng thì thôi.
 merchant: Vậy mà lúc gần trưa, khi bánh xe vừa lăn qua ngã rẽ hướng về gò đất phía tây nam, cả một đàn ong dày đặc từ dưới tán cây lao ra tấn công túi bụi. Xe lật nhào bên lề, sáp ong bắn tung tóe khắp thùng gỗ.
 witch: Ông có để ý thấy vật gì lạ quanh khu vực gò đất đó không?
-merchant (sad): Lúc chạy bán sống bán chết tôi chỉ kịp nghe tiếng đất đá rạn rầm một nhịp từ phía đỉnh đồi trên cao, rồi mùi nhựa cây nồng sặc bốc lên quanh mấy gốc cây già. Cô mà vào xem lại chiếc xe đổ ở tầng đất dưới cùng thì nhớ coi chừng bầy ong lao xuống từ bậc trên nhé!
+merchant (sad): Lúc chạy bán sống bán chết tôi chỉ kịp nghe tiếng đất đá rạn rầm một nhịp từ phía đỉnh đồi trên cao, rồi mùi nhựa cây nồng sặc bốc lên quanh mấy gốc cây già. Cậu mà vào xem lại chiếc xe đổ ở tầng đất dưới cùng thì nhớ coi chừng bầy ong lao xuống từ bậc trên nhé!
 [signal arg="flag:moc.clue.talk_merchant"]
 [signal arg="counter:moc.clue.village_info"]

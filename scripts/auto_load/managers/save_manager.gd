@@ -66,3 +66,10 @@ func new_game() -> void:
 
 func has_save(slot: int = 0) -> bool:
 	return FileAccess.file_exists(SAVE_PATH % slot)
+
+## Có file save và đọc được (JSON hợp lệ). Main Menu dùng để bật nút "Chơi tiếp".
+func is_save_valid(slot: int = 0) -> bool:
+	if not has_save(slot):
+		return false
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH % slot))
+	return typeof(parsed) == TYPE_DICTIONARY and (parsed as Dictionary).has("world_state")

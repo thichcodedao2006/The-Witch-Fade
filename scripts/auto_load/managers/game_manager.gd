@@ -8,6 +8,9 @@ const F_CP_ID := "player.checkpoint.id"
 ## Chỗ người chơi được đưa tới gần nhất (dùng khi chưa có checkpoint).
 const F_ARRIVAL_AREA := "player.arrival.area"
 const F_ARRIVAL_POS := "player.arrival.pos"
+## Bật ở cuối thoại opening_arrival: thực thể đi theo người chơi từ đó trở đi.
+const F_ENTITY_JOINED := "story.entity_joined"
+const COMPANION_SCENE_PATH := "res://scenes/npc/moc/companion.tscn"
 
 var state: Constants.GameState = Constants.GameState.PLAYING
 var current_area_path: String = ""
@@ -158,6 +161,7 @@ func change_area(area_path: String, spawn_id: String = "Default", options: Dicti
 			_place_player_at_position(_player, options["position"])
 		else:
 			_place_player_at_marker(_player, spawn_marker)
+		_ensure_companion(_current_area)
 		_snap_companion_to_player(_current_area, _player)
 		_snap_camera_to_player(_current_area, _player)
 
@@ -346,6 +350,19 @@ func _place_player_at_position(player: Node3D, pos: Vector3) -> void:
 		(player as CharacterBody3D).velocity = Vector3.ZERO
 	if player.has_method("reset_physics_interpolation"):
 		player.reset_physics_interpolation()
+
+## Khu vừa nạp chưa có thực thể (cutscene mở đầu đã xem nên không chiếu lại) → tạo lại.
+func _ensure_companion(scene_root: Node) -> void:
+	if scene_root == null or not WorldState.is_set(F_ENTITY_JOINED):
+		return
+	if scene_root.get_node_or_null("Companion") != null:
+		return
+	var packed := load(COMPANION_SCENE_PATH) as PackedScene
+	if packed == null:
+		return
+	var c := packed.instantiate() as Node3D
+	c.name = "Companion"          # _snap_companion_to_player tìm theo tên này
+	scene_root.add_child(c)       # Companion._ready tự tìm Player + điểm neo CompanionAnchor
 
 func _snap_companion_to_player(scene_root: Node, player: Node3D) -> void:
 	if scene_root == null or player == null:

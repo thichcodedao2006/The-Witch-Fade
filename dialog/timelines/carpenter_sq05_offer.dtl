@@ -1,11 +1,11 @@
 # Thợ Mộc Làng — giao SQ-MOC-05 (2 thân cây khô đổ chắn lối phía bắc đầu làng).
 
-carpenter: Ô, Trưởng làng giới thiệu cô sang phụ tôi à? Tốt quá, đỡ phải vác rìu cưa cả buổi!
-carpenter: Cô nhìn ra ngay lối phía bắc đầu làng kìa — sau trận gió khô hôm nọ, hai thân cây chết to đùng đổ ngang chắn mất lối kéo xe gỗ của tôi.
-carpenter: Gỗ mục khô cứng, chém bằng rìu mòn hết cả lưỡi. Thấy cô có phép thuật, cô phá gọn hai thân cây đó giúp tôi được không?
+carpenter: Ô, Trưởng làng giới thiệu cậu sang phụ tôi à? Tốt quá, đỡ phải vác rìu cưa cả buổi!
+carpenter: Cậu nhìn ra ngay lối phía bắc đầu làng kìa — sau trận gió khô hôm nọ, hai thân cây chết to đùng đổ ngang chắn mất lối kéo xe gỗ của tôi.
+carpenter: Gỗ chết khô cứng như đá, chém bằng rìu mòn hết cả lưỡi, chỉ có lửa mới đốt nổi. Thấy cậu biết phép Hỏa, cậu đốt gọn hai thân cây đó giúp tôi được không?
 
 - Được, hai thân cây đó tôi xử lý nhanh thôi.
-	carpenter (happy): Hay quá! Cứ đánh hay đốt cho vỡ sạch cả hai thân cây ngay lối bắc là xe tôi lăn bánh lại được. Xong quay lại tôi gửi tiền công!
+	carpenter (happy): Hay quá! Cứ đốt cháy sạch cả hai thân cây ngay lối bắc là xe tôi lăn bánh lại được. Xong quay lại tôi gửi tiền công!
 	[signal arg="quest:start:sq_moc_05"]
 - Để lát nữa tôi quay lại.
 	carpenter: Ừ, lúc nào rảnh tay ghé qua phụ tôi một chút nhé.
