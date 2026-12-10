@@ -26,6 +26,9 @@ const REACTION := preload("res://ui/scenes/hud/reaction_text.tscn")
 @onready var fishing_ui: TWFFishingUI = get_node_or_null("Root/FishingMinigame")
 @onready var fish_discovery: TWFFishDiscoveryCard = get_node_or_null("Root/FishDiscoveryCard")
 @onready var consumable_slot: TWFConsumableSlot = get_node_or_null("Root/ConsumableSlot")
+## 2 ô dùng nhanh vật phẩm (Q / E) dưới khung nhân vật.
+@onready var quick_items: Control = get_node_or_null("Root/QuickItems")
+@onready var quick_slots: Array[TWFQuickItemSlot] = [get_node_or_null("Root/QuickItems/Q"), get_node_or_null("Root/QuickItems/E")]
 @onready var book_button: TWFHudBookButton = get_node_or_null("Root/BookButton")
 ## Bản đồ lớn (phím M). Có thể null nếu scene không gắn.
 @onready var world_map: TWFWorldMap = get_node_or_null("Root/WorldMap")
@@ -70,7 +73,7 @@ func _apply_cutscene_hud_hidden(hidden: bool, instant: bool) -> void:
 ## Không có trong danh sách (vẫn hiện): QuestTracker, QuestBanner, AreaBanner, ToastStack.
 func _gameplay_hud_parts() -> Array[Control]:
 	var out: Array[Control] = []
-	for c in [player, minimap, skills, consumable_slot, book_button, boss, pact_gold,
+	for c in [player, minimap, skills, consumable_slot, quick_items, book_button, boss, pact_gold,
 			prompt, whisper_box, vignette, world_layer]:
 		if c != null:
 			out.append(c)
@@ -80,7 +83,7 @@ func _gameplay_hud_parts() -> Array[Control]:
 func _gameplay_alpha(c: Control, hidden: bool) -> float:
 	if hidden:
 		return 0.0
-	if _fishing_hud_hidden and c in [tracker, player, minimap, skills, consumable_slot, book_button, prompt, whisper_box]:
+	if _fishing_hud_hidden and c in [tracker, player, minimap, skills, consumable_slot, quick_items, book_button, prompt, whisper_box]:
 		return 0.0
 	return 1.0
 
@@ -156,7 +159,7 @@ func set_fishing_hud_hidden(hidden: bool, fade_time := 0.25) -> void:
 		_hud_fade_tween = null
 
 	var targets: Array[Control] = []
-	for c in [tracker, player, minimap, skills, consumable_slot, book_button, prompt, whisper_box]:
+	for c in [tracker, player, minimap, skills, consumable_slot, quick_items, book_button, prompt, whisper_box]:
 		if c != null:
 			targets.append(c)
 

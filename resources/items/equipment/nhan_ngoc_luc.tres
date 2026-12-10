@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://bxs8isrrjerjw"]
+
+[ext_resource type="Script" uid="uid://dq3h8yw43r1bp" path="res://scripts/items/data/equipment_data.gd" id="1_eq"]
+[ext_resource type="Script" uid="uid://bitjutbw28a0t" path="res://resources/combat/state_modifier.gd" id="2_mod"]
+
+[sub_resource type="Resource" id="Mod_1"]
+script = ExtResource("2_mod")
+stat = 1
+op = 0
+value = 30.0
+
+[sub_resource type="Resource" id="Mod_2"]
+script = ExtResource("2_mod")
+value = 0.1
+
+[resource]
+script = ExtResource("1_eq")
+slot = 4
+rarity = 2
+item_level = 5
+required_level = 3
+modifiers = Array[ExtResource("2_mod")]([SubResource("Mod_1"), SubResource("Mod_2")])
+id = &"nhan_ngoc_luc"
+display_name = "Nhẫn Ngọc Lục"
+description = "Viên ngọc lục bảo khẽ ngân nga khi mana dâng."
+category = 3
+max_stack = 1
+value = 320

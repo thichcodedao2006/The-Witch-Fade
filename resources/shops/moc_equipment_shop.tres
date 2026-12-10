@@ -1,10 +1,58 @@
-[gd_resource type="Resource" script_class="ShopData" format=3]
+[gd_resource type="Resource" script_class="ShopData" format=3 uid="uid://cle2w33n1jfsp"]
 
-[ext_resource type="Script" path="res://scripts/shop/data/shop_data.gd" id="1_shop"]
-[ext_resource type="Script" path="res://scripts/shop/data/shop_entry.gd" id="2_entry"]
+[ext_resource type="Script" uid="uid://2ew4l2shme61" path="res://scripts/shop/data/shop_data.gd" id="1_shop"]
+[ext_resource type="Script" uid="uid://by28cif3331dq" path="res://scripts/shop/data/shop_entry.gd" id="2_entry"]
+[ext_resource type="Resource" path="res://resources/items/consumables/binh_hoi_mau_nho.tres" id="3_binh_hoi_mau_nho"]
+[ext_resource type="Resource" path="res://resources/items/consumables/binh_hoi_mau_lon.tres" id="4_binh_hoi_mau_lon"]
+[ext_resource type="Resource" path="res://resources/items/consumables/binh_hoi_mana.tres" id="5_binh_hoi_mana"]
+[ext_resource type="Resource" uid="uid://dek326i6ao2e" path="res://resources/items/equipment/mu_vai_tho.tres" id="6_mu_vai_tho"]
+[ext_resource type="Resource" uid="uid://cuqcteti6sme8" path="res://resources/items/equipment/ao_choang_la_moc.tres" id="7_ao_choang_la_moc"]
+[ext_resource type="Resource" uid="uid://b8i5eo6pm7mk5" path="res://resources/items/equipment/gang_tay_reu.tres" id="8_gang_tay_reu"]
+[ext_resource type="Resource" uid="uid://cve5hu0yage64" path="res://resources/items/equipment/giay_da_nai.tres" id="9_giay_da_nai"]
+[ext_resource type="Resource" uid="uid://bxs8isrrjerjw" path="res://resources/items/equipment/nhan_ngoc_luc.tres" id="10_nhan_ngoc_luc"]
+[ext_resource type="Resource" uid="uid://bdvtx7mwkvgax" path="res://resources/items/equipment/day_chuyen_tinh_moc.tres" id="11_day_chuyen_tinh_moc"]
+
+[sub_resource type="Resource" id="Entry_1"]
+script = ExtResource("2_entry")
+item = ExtResource("3_binh_hoi_mau_nho")
+stock = -1
+
+[sub_resource type="Resource" id="Entry_2"]
+script = ExtResource("2_entry")
+item = ExtResource("4_binh_hoi_mau_lon")
+stock = -1
+
+[sub_resource type="Resource" id="Entry_3"]
+script = ExtResource("2_entry")
+item = ExtResource("5_binh_hoi_mana")
+stock = -1
+
+[sub_resource type="Resource" id="Entry_4"]
+script = ExtResource("2_entry")
+item = ExtResource("6_mu_vai_tho")
+
+[sub_resource type="Resource" id="Entry_5"]
+script = ExtResource("2_entry")
+item = ExtResource("7_ao_choang_la_moc")
+
+[sub_resource type="Resource" id="Entry_6"]
+script = ExtResource("2_entry")
+item = ExtResource("8_gang_tay_reu")
+
+[sub_resource type="Resource" id="Entry_7"]
+script = ExtResource("2_entry")
+item = ExtResource("9_giay_da_nai")
+
+[sub_resource type="Resource" id="Entry_8"]
+script = ExtResource("2_entry")
+item = ExtResource("10_nhan_ngoc_luc")
+
+[sub_resource type="Resource" id="Entry_9"]
+script = ExtResource("2_entry")
+item = ExtResource("11_day_chuyen_tinh_moc")
 
 [resource]
 script = ExtResource("1_shop")
 shop_id = &"moc_equipment_shop"
 shop_name = "Tiệm Trang Bị Làng Giao Thương"
-entries = Array[ExtResource("2_entry")]([])
+entries = Array[ExtResource("2_entry")]([SubResource("Entry_1"), SubResource("Entry_2"), SubResource("Entry_3"), SubResource("Entry_4"), SubResource("Entry_5"), SubResource("Entry_6"), SubResource("Entry_7"), SubResource("Entry_8"), SubResource("Entry_9")])

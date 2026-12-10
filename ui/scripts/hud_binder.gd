@@ -56,8 +56,9 @@ func _ready() -> void:
 	EventBus.fishing_state_changed.connect(_on_fishing_state_changed)
 	EventBus.flag_changed.connect(_on_flag_changed)
 	EventBus.area_change_finished.connect(_refresh_consumable_slot.unbind(1))
-	if hud.consumable_slot:
-		hud.consumable_slot.use_requested.connect(_try_use_ointment)
+	for s in hud.quick_slots:
+		if s:
+			s.use_requested.connect(_use_quick_slot)
 	EventBus.reaction_triggered.connect(_on_reaction_triggered)
 	EventBus.discovery_zone_entered.connect(_on_discovery_zone_entered)
 	EventBus.discovery_zone_exited.connect(_on_discovery_zone_exited)
@@ -366,7 +367,9 @@ func _on_fishing_state_changed(state: StringName, payload: Dictionary) -> void:
 		hud.fishing_ui.show_state(state, payload)
 
 
-# =================== Ô dùng nhanh Thuốc Mỡ Sáp Thảo Dược ===================
+# =================== Ô trạng thái buff Thuốc Mỡ Sáp ===================
+# Thuốc mỡ giờ dùng qua 2 ô dùng nhanh Q / E như mọi vật phẩm tiêu hao;
+# ConsumableSlot chỉ còn báo buff đang có hiệu lực.
 
 func _on_flag_changed(flag_name: String, _value: Variant) -> void:
 	if flag_name == "moc.buff.queen_resist":
@@ -376,26 +379,50 @@ func _on_flag_changed(flag_name: String, _value: Variant) -> void:
 func _refresh_consumable_slot() -> void:
 	if hud.consumable_slot == null:
 		return
-	var cnt: int = _inventory.amount(&"thuoc_mo_khang_ong") if _inventory else 0
 	var active := WorldState.is_set("moc.buff.queen_resist")
 	var data := ItemDB.get_item(&"thuoc_mo_khang_ong")
-	hud.consumable_slot.set_state(cnt, active, data.icon if data else null)
+	hud.consumable_slot.set_state(0, active, data.icon if data else null)
 
 
-func _try_use_ointment() -> void:
+# =================== 2 ô dùng nhanh vật phẩm (Q / E) ===================
+
+func _can_use_items() -> bool:
 	if _player == null or not is_instance_valid(_player) or not _player.controls_enabled:
-		return
+		return false
 	if GameManager.state != Constants.GameState.PLAYING or DialogManager.is_running():
+		return false
+	if CutsceneDirector.is_playing():
+		return false
+	if hud.book and hud.book.visible:
+		return false
+	if hud.shop_binder and hud.shop_binder.is_shop_open():
+		return false
+	return true
+
+
+func _use_quick_slot(index: int) -> void:
+	if not _can_use_items():
 		return
-	DialogManager.use_queen_resist_ointment()
+	var slot: TWFQuickItemSlot = hud.quick_slots[index] if index < hud.quick_slots.size() else null
+	var id := QuickSlots.get_id(index)
+	if id == &"":
+		if slot:
+			slot.flash(false)
+		return
+	var err := ItemUse.use(_player, id)
+	if slot:
+		slot.flash(err == "")
+	if err != "":
+		var data := ItemDB.get_item(id)
+		hud.toast(data.icon if data else null, data.display_name if data else "Ô dùng nhanh", err)
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	var k := event as InputEventKey
-	if k == null or not k.pressed or k.echo:
+	if event is InputEventKey and (event as InputEventKey).echo:
 		return
-	var code: Key = k.physical_keycode if k.physical_keycode != KEY_NONE else k.keycode
-	if code == KEY_F and _inventory and _inventory.has(&"thuoc_mo_khang_ong") \
-			and not WorldState.is_set("moc.buff.queen_resist"):
-		_try_use_ointment()
-		get_viewport().set_input_as_handled()
+	for i in QuickSlots.COUNT:
+		if event.is_action_pressed(QuickSlots.ACTIONS[i]):
+			if _can_use_items():
+				_use_quick_slot(i)
+				get_viewport().set_input_as_handled()
+			return

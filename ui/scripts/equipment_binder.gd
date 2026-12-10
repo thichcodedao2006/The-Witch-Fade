@@ -100,11 +100,14 @@ func _on_lock(item_id: String) -> void:
 func _on_use_item(item_id: String) -> void:
 	if _inventory == null or not _inventory.has(StringName(item_id)):
 		return
-	match StringName(item_id):
-		&"thuoc_mo_khang_ong":
-			DialogManager.use_queen_resist_ointment()
-		_:
-			push_warning("EquipmentBinder: vật phẩm tiêu hao '%s' chưa có hành động sử dụng" % item_id)
+	var id := StringName(item_id)
+	if not ItemUse.can_use(id):
+		push_warning("EquipmentBinder: vật phẩm tiêu hao '%s' chưa có hành động sử dụng" % item_id)
+		return
+	var err := ItemUse.use(_player, id)
+	if err != "":
+		var data := ItemDB.get_item(id)
+		EventBus.toast_requested.emit(data.icon if data else null, data.display_name if data else item_id, err, "normal")
 	_refresh_if_open()
 
 func _build() -> Dictionary:
