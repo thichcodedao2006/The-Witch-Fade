@@ -35,6 +35,9 @@ signal loadout_changed
 @export var aim_ray_length := 200.0
 ## Độ dốc tối thiểu (normal.y) để nhận làm mặt sàn khi nhắm (bỏ qua vách tường chắn camera).
 @export_range(0.0, 1.0, 0.05) var min_ground_normal_y := Ground.DEFAULT_MIN_FLOOR_NORMAL_Y
+## Sàn cao hơn chân nhân vật quá mức này (đỉnh tường, mái, vách đá…) cũng bỏ:
+## camera nhìn chéo xuống, điểm chạm càng cao thì hướng bắn càng lệch về phía camera.
+@export var aim_max_rise := 1.0
 
 class Aim:
 	var dir := Vector3.MODEL_FRONT
@@ -190,6 +193,25 @@ func equip(slot: int, id: StringName) -> StringName:
 	loadout_changed.emit()
 	return &""
 
+## Đổi đòn nền (đòn đánh thường, basic_action). Chỉ nhận skill loại BASIC.
+## Trả về &"" nếu thành công, hoặc lý do thất bại.
+func set_basic(id: StringName) -> StringName:
+	if basic and basic.skill_id == id:
+		return &""
+	var data := SkillDB.get_skill(id)
+	if data == null:
+		return &"unknown"
+	if not data.is_basic():
+		return &"not_basic"
+	var inst := _create_from_id(id)
+	if inst == null:
+		return &"no_scene"
+	if basic:
+		basic.queue_free()
+	basic = inst
+	loadout_changed.emit()
+	return &""
+
 func unequip(slot: int) -> void:
 	if slot < 0 or slot >= SLOT_COUNT or equipped[slot] == null:
 		return
@@ -326,8 +348,11 @@ func _compute_aim(data: SkillData) -> Aim:
 	return aim
 
 ## Điểm trên mặt đất dưới con trỏ.
-## 1. Tia từ camera chạm sàn thật (tầng dưới, bậc thang…).
-## 2. Không chạm gì (trỏ ra khoảng trống): mặt phẳng ngang qua chân nhân vật như cũ.
+## 1. Tia từ camera chạm SÀN thật (tầng dưới, bậc thang…) → dùng điểm đó.
+## 2. Chạm tường / trần / chỗ cao hơn chân quá aim_max_rise, hoặc không chạm gì
+##    → mặt phẳng ngang qua chân nhân vật.
+## Lý do: camera nhìn chéo xuống, điểm chạm càng cao thì càng lệch về phía camera khi chiếu
+## xuống mặt ngang → bấm ngang 90° vào tường lại ra hướng ~45° / 135°.
 func _mouse_ground_point() -> Variant:
 	var cam := get_viewport().get_camera_3d()
 	if cam == null:
@@ -335,12 +360,13 @@ func _mouse_ground_point() -> Variant:
 	var mp := get_viewport().get_mouse_position()
 	var from := cam.project_ray_origin(mp)
 	var dir := cam.project_ray_normal(mp)
+	var feet_y := _character.global_position.y
 	var hit: Variant = Ground.ray_floor(
 		_character, from, from + dir * aim_ray_length, ground_mask, min_ground_normal_y
 	)
-	if hit != null:
+	if hit != null and (hit as Vector3).y - feet_y <= aim_max_rise:
 		return hit
-	var plane := Plane(Vector3.UP, _character.global_position.y)
+	var plane := Plane(Vector3.UP, feet_y)
 	return plane.intersects_ray(from, dir)
 
 func _face(dir: Vector3) -> void:

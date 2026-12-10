@@ -25,7 +25,6 @@ script = ExtResource("4_nop0x")
 power = Array[float]([16.0, 18.0])
 projectile_count = 2
 spread_degrees = 14.0
-roots_caster = true
 anim = &"fire_atk3"
 metadata/_custom_type_script = "uid://b7n4083om0p25"
 

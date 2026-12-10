@@ -221,15 +221,6 @@ theme_type_variation = &"InkBody"
 text = "—"
 vertical_alignment = 1
 
-[node name="Track" type="CheckBox" parent="Detail" unique_id=1051021877]
-layout_mode = 0
-offset_left = 1418.0
-offset_top = 202.0
-offset_right = 1658.0
-offset_bottom = 242.0
-focus_mode = 0
-text = "Theo dõi trên HUD"
-
 [node name="Stamp" type="TextureRect" parent="Detail" unique_id=1766947873]
 visible = false
 layout_mode = 0
@@ -250,28 +241,33 @@ mouse_filter = 2
 texture = ExtResource("4_x")
 expand_mode = 1
 
-[node name="Box" type="VBoxContainer" parent="Detail" unique_id=1040795517]
+[node name="Scroll" type="ScrollContainer" parent="Detail"]
 layout_mode = 0
 offset_left = 1020.0
 offset_top = 362.0
-offset_right = 1638.0
+offset_right = 1660.0
 offset_bottom = 852.0
+horizontal_scroll_mode = 0
+
+[node name="Box" type="VBoxContainer" parent="Detail/Scroll" unique_id=1040795517]
+layout_mode = 2
+size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_constants/separation = 12
 
-[node name="Journal" type="Label" parent="Detail/Box" unique_id=327228443]
+[node name="Journal" type="Label" parent="Detail/Scroll/Box" unique_id=327228443]
 custom_minimum_size = Vector2(618, 0)
 layout_mode = 2
 theme_type_variation = &"JournalLabel"
 text = "Nhật ký…"
 autowrap_mode = 3
 
-[node name="ObjectiveHead" type="Control" parent="Detail/Box" unique_id=1160595167]
+[node name="ObjectiveHead" type="Control" parent="Detail/Scroll/Box" unique_id=1160595167]
 custom_minimum_size = Vector2(618, 50)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Label" type="Label" parent="Detail/Box/ObjectiveHead" unique_id=2070309007]
+[node name="Label" type="Label" parent="Detail/Scroll/Box/ObjectiveHead" unique_id=2070309007]
 layout_mode = 0
 offset_top = 4.0
 offset_right = 400.0
@@ -280,7 +276,7 @@ theme_type_variation = &"InkHeading"
 text = "Mục tiêu"
 vertical_alignment = 1
 
-[node name="Line" type="ColorRect" parent="Detail/Box/ObjectiveHead" unique_id=389081779]
+[node name="Line" type="ColorRect" parent="Detail/Scroll/Box/ObjectiveHead" unique_id=389081779]
 layout_mode = 0
 offset_top = 44.0
 offset_right = 130.0
@@ -288,17 +284,17 @@ offset_bottom = 47.0
 mouse_filter = 2
 color = Color(0.5569, 0.1216, 0.1333, 1)
 
-[node name="Objectives" type="VBoxContainer" parent="Detail/Box" unique_id=783569325]
+[node name="Objectives" type="VBoxContainer" parent="Detail/Scroll/Box" unique_id=783569325]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 4
 
-[node name="RewardHead" type="Control" parent="Detail/Box" unique_id=1713756443]
+[node name="RewardHead" type="Control" parent="Detail/Scroll/Box" unique_id=1713756443]
 custom_minimum_size = Vector2(618, 50)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Label" type="Label" parent="Detail/Box/RewardHead" unique_id=902268461]
+[node name="Label" type="Label" parent="Detail/Scroll/Box/RewardHead" unique_id=902268461]
 layout_mode = 0
 offset_top = 4.0
 offset_right = 400.0
@@ -307,7 +303,7 @@ theme_type_variation = &"InkHeading"
 text = "Phần thưởng"
 vertical_alignment = 1
 
-[node name="Line" type="ColorRect" parent="Detail/Box/RewardHead" unique_id=2089520414]
+[node name="Line" type="ColorRect" parent="Detail/Scroll/Box/RewardHead" unique_id=2089520414]
 layout_mode = 0
 offset_top = 44.0
 offset_right = 170.0
@@ -315,13 +311,13 @@ offset_bottom = 47.0
 mouse_filter = 2
 color = Color(0.5569, 0.1216, 0.1333, 1)
 
-[node name="Rewards" type="HFlowContainer" parent="Detail/Box" unique_id=551909868]
+[node name="Rewards" type="HFlowContainer" parent="Detail/Scroll/Box" unique_id=551909868]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/h_separation = 14
 theme_override_constants/v_separation = 10
 
-[node name="Received" type="Label" parent="Detail/Box/Rewards" unique_id=292648597]
+[node name="Received" type="Label" parent="Detail/Scroll/Box/Rewards" unique_id=292648597]
 visible = false
 layout_mode = 2
 theme_type_variation = &"InkItalicFaded"
@@ -336,12 +332,13 @@ offset_bottom = 928.0
 mouse_filter = 2
 theme_override_constants/separation = 20
 
-[node name="MarkMap" type="Button" parent="Detail/Buttons" unique_id=1063790080]
+[node name="Track" type="Button" parent="Detail/Buttons" unique_id=1063790080]
 custom_minimum_size = Vector2(300, 58)
 layout_mode = 2
 focus_mode = 0
 theme_type_variation = &"PrimaryButton"
-text = "Đánh dấu trên bản đồ"
+toggle_mode = true
+text = "Theo dõi"
 icon = ExtResource("8_x")
 
 [node name="Docs" type="Button" parent="Detail/Buttons" unique_id=91085344]

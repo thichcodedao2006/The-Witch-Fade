@@ -12,8 +12,12 @@ enum Type { MAIN, SIDE }
 @export var type: Type = Type.MAIN
 
 @export var objectives: Array[QuestObjective] = []
-## Làm lần lượt: chỉ mục tiêu chưa xong đầu tiên mới được tính và hiện.
-## Tắt cho các quest kiểu "gom 3 thứ này, thứ tự tùy ý".
+## Bật (mặc định): tracker HUD hiện TỪNG BƯỚC — chỉ tới mục tiêu chưa xong đầu tiên.
+##   Dùng cho quest điều tra / có tính bước (tránh lộ bước sau).
+## Tắt: tracker HUD hiện ĐỦ mọi mục tiêu ngay từ đầu — quest đơn giản kiểu đánh quái,
+##   hoặc "gom 3 thứ này, thứ tự tùy ý".
+## Chỉ ảnh hưởng hiển thị; tiến độ mọi mục tiêu luôn được tính.
+## Nhật ký (sổ) luôn hiện đủ mục tiêu, trừ always_hidden / hidden_until_reached chưa tới.
 @export var sequential := true
 
 @export_group("Điều kiện nhận")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SoundLibrary" format=3]
+
+[ext_resource type="Script" uid="uid://k183g7vmgbum" path="res://scripts/audio/sound_library.gd" id="1_lib"]
+[ext_resource type="Script" uid="uid://db4u6jdu8mgbc" path="res://scripts/audio/sound_cue.gd" id="2_cue"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_00_leaf_cast.tres" id="3_moc00"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_01_vine_whip.tres" id="4_moc01"]
+
+[resource]
+script = ExtResource("1_lib")
+cues = Dictionary[StringName, ExtResource("2_cue")]({
+&"MOC-00": ExtResource("3_moc00"),
+&"MOC-01": ExtResource("4_moc01")
+})
+metadata/_custom_type_script = "uid://k183g7vmgbum"

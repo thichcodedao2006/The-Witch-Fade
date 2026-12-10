@@ -8,9 +8,6 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8a2u5"]
 height = 2.3312988
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_sccaa"]
-size = Vector3(0.638916, 1.5317993, 0.6801758)
-
 [node name="TradeChief" unique_id=667874076 node_paths=PackedStringArray("interactable") instance=ExtResource("1_jgie4")]
 data = ExtResource("2_plp63")
 interactable = NodePath("Direction/Interactable")
@@ -20,8 +17,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0457819, 0)
 shape = SubResource("CapsuleShape3D_8a2u5")
 
 [node name="CollisionShape3D" parent="Direction/Interactable" parent_id_path=PackedInt32Array(827355837) index="0" unique_id=559674431]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04724121, 0.8634136, 0.61131406)
-shape = SubResource("BoxShape3D_sccaa")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4663347, 0)
 
 [node name="AnimationPlayer" parent="." index="3" unique_id=1921030827]
 libraries/ = ExtResource("3_vg2py")

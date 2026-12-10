@@ -94,9 +94,9 @@ anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -380.0
-offset_top = 290.0
+offset_top = 200.0
 offset_right = 380.0
-offset_bottom = 422.0
+offset_bottom = 332.0
 grow_horizontal = 2
 
 [node name="QuestBanner" parent="Root" unique_id=1313352840 instance=ExtResource("8_x")]

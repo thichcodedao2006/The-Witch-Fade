@@ -10,9 +10,6 @@
 radius = 0.34
 height = 1.7268555
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_inter"]
-size = Vector3(0.8253418, 1.2, 1.15)
-
 [node name="Fisherman" unique_id=940983878 node_paths=PackedStringArray("interactable") instance=ExtResource("1_base")]
 script = ExtResource("2_land")
 avoid_obstacles = true
@@ -32,8 +29,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.81842774, 0)
 shape = SubResource("CapsuleShape3D_body")
 
 [node name="CollisionShape3D" parent="Direction/Interactable" parent_id_path=PackedInt32Array(827355837) index="0" unique_id=559674431]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015698254, 0.75, 0.4)
-shape = SubResource("BoxShape3D_inter")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23506963, 0)
 
 [node name="AnimationPlayer" parent="." index="3" unique_id=1921030827]
 libraries/ = ExtResource("4_0ud37")
@@ -43,7 +39,7 @@ offset = Vector2(0, 56)
 texture = ExtResource("5_mdtau")
 hframes = 16
 vframes = 37
-frame = 0
+frame = 560
 
 [node name="PromptPoint" parent="." index="5" unique_id=1157142945]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0361042, 0)

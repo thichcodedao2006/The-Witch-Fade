@@ -93,6 +93,7 @@
 [ext_resource type="Script" uid="uid://bf6kepc4e7m5q" path="res://scripts/quests/moc/elite_bee_guard_controller.gd" id="95_elite_ctrl"]
 [ext_resource type="Script" uid="uid://b67i0pg6h44s0" path="res://scripts/cutscene/steps/elite_retreat_step.gd" id="96_elite_retreat"]
 [ext_resource type="Script" uid="uid://cb7dog5r6xuck" path="res://scripts/cutscene/steps/letterbox_step.gd" id="97_letterbox_step"]
+[ext_resource type="PackedScene" path="res://scripts/area/discovery_zone.tscn" id="100_xfetc"]
 [ext_resource type="Script" uid="uid://cjhtswoirq1y1" path="res://scenes/effects/cloud_shadow_overlay.gd" id="cloud_shadow_overlay_script"]
 [ext_resource type="Shader" uid="uid://bocttgdbtfvv0" path="res://assets/shaders/cloud_shadow_overlay.gdshader" id="cloud_shadow_overlay_shader"]
 [ext_resource type="MeshLibrary" uid="uid://bq00wumq6dk4w" path="res://assets/meshes/foliage_library.meshlib" id="foliage_lib"]
@@ -223,7 +224,7 @@ shader_parameter/wind_direction = Vector2(1, 0.35)
 shader_parameter/box_half_extents = Vector3(80, 40, 80)
 shader_parameter/edge_fade = 12.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_xfetc"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0w5mx"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -252,7 +253,7 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_leaf_life"]
 gradient = SubResource("Gradient_leaf_life")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0w5mx"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qu30k"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -270,7 +271,7 @@ scale_max = 1.25
 color_ramp = SubResource("GradientTexture1D_leaf_life")
 anim_offset_max = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_qu30k"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cfprq"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -292,7 +293,7 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cfprq"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jix6k"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -310,7 +311,7 @@ scale_max = 1.25
 color_ramp = SubResource("GradientTexture1D_leaf_life")
 anim_offset_max = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_jix6k"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_41wl7"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -332,7 +333,7 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_41wl7"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ujhkq"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -376,19 +377,22 @@ fov = 40.0
 near = 0.5
 far = 300.0
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_ql73s"]
+radius = 19.607296
+
 [node name="Stage" type="Node3D" unique_id=1819913609]
 
 [node name="GameCamera" parent="." unique_id=2093508524 instance=ExtResource("1_disul")]
 
 [node name="Camera3D" parent="GameCamera" index="0" unique_id=1903249163]
 physics_interpolation_mode = 1
-transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 373.65295, 28.541077, 69.79651)
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 374.19482, 28.6949, 72.30266)
 fov = 25.0
 near = 1.0
 far = 300.0
 
 [node name="PlayerPCamera" parent="GameCamera" index="1" unique_id=2041947689 node_paths=PackedStringArray("follow_target")]
-transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 373.65295, 28.541077, 69.79651)
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 374.19482, 28.6949, 72.30266)
 follow_target = NodePath("../../Player")
 tween_on_load = false
 align_transform_with_view = Callable()
@@ -432,10 +436,10 @@ camera_3d_resource = SubResource("Resource_shop_cam3d")
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="Player" parent="." unique_id=1928380781 instance=ExtResource("player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 373.65295, 7.3310776, 33.056503)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 374.19482, 7.4849005, 35.562656)
 
 [node name="Sprite3D" parent="Player" index="0" unique_id=604982565]
-material_override = SubResource("ShaderMaterial_p8amr")
+material_override = SubResource("ShaderMaterial_xfetc")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=542862913 groups=["sun"]]
 transform = Transform3D(0.819, 0.329, -0.469, 0, 0.819, 0.574, 0.573, -0.47, 0.671, 0, 11, 0)
@@ -606,22 +610,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 346, 3, 197)
 
 [node name="FallingLeaves" parent="Leaves" unique_id=224373069 instance=ExtResource("17_84jg4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 240.13065, 14.790894, 48.789673)
-material_override = SubResource("ShaderMaterial_xfetc")
+material_override = SubResource("ShaderMaterial_0w5mx")
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_0w5mx")
+process_material = SubResource("ParticleProcessMaterial_qu30k")
 
 [node name="FallingLeaves3" parent="Leaves" unique_id=1538924119 instance=ExtResource("17_84jg4")]
 transform = Transform3D(4.5, 0, 0, 0, 1.5, 0, 0, 0, 3, 96.16794, 33.184937, 52.37142)
-material_override = SubResource("ShaderMaterial_qu30k")
+material_override = SubResource("ShaderMaterial_cfprq")
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_cfprq")
+process_material = SubResource("ParticleProcessMaterial_jix6k")
 
 [node name="FallingLeaves2" parent="Leaves" unique_id=311733118 instance=ExtResource("17_84jg4")]
 transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 353.9499, 14.791, 98.17208)
-material_override = SubResource("ShaderMaterial_jix6k")
+material_override = SubResource("ShaderMaterial_41wl7")
 lifetime = 20.0
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_41wl7")
+process_material = SubResource("ParticleProcessMaterial_ujhkq")
 
 [node name="HUD" parent="." unique_id=238904527 instance=ExtResource("13_f8gpv")]
 
@@ -1087,6 +1091,7 @@ transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70
 state_flag = "moc.khu1.small_hive_south"
 
 [node name="OpeningCutscene" parent="." unique_id=1992609552 instance=ExtResource("65_gatjw")]
+enabled = false
 
 [node name="WaterCut" parent="OpeningCutscene" index="4" unique_id=1203457018 node_paths=PackedStringArray("pcam")]
 pcam = NodePath("../../PhantomCamera/WaterCamera")
@@ -1544,6 +1549,16 @@ wait = false
 
 [node name="ReturnPlayer" type="Node3D" parent="Khu1Events/EliteRetreatCutScene" unique_id=1717672071]
 script = ExtResource("23_h5udd")
+
+[node name="DiscoveryZone" type="Node3D" parent="." unique_id=1998178353]
+
+[node name="DiscoveryZone" parent="DiscoveryZone" unique_id=935100907 instance=ExtResource("100_xfetc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 362.11853, 1.143817, 113.13559)
+area_name = "Làng Tân Thủ"
+save_id = "moc_beginner_village"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DiscoveryZone/DiscoveryZone" unique_id=103396941]
+shape = SubResource("SphereShape3D_ql73s")
 
 [editable path="GameCamera"]
 [editable path="Player"]

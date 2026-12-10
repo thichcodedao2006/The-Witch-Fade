@@ -18,9 +18,10 @@ const PLAYER_ICON := preload("res://assets/ui/Man_01_HUD/02_Minimap/MM_Player.pn
 @export_group("Chú thích")
 ## Bảng chú thích dấu nhiệm vụ ở góc dưới-trái bản đồ.
 @export var show_legend := true
-## Phải trùng màu với QuestIndicator.MAIN_COLOR / SIDE_COLOR.
-@export var legend_main_color := Color("#FF4A3D")
-@export var legend_side_color := Color("#5BE36A")
+## Lấy thẳng từ QuestIndicator để luôn trùng màu.
+@export var legend_main_color := QuestIndicator.MAIN_COLOR
+@export var legend_side_color := QuestIndicator.SIDE_COLOR
+@export var legend_target_color := QuestIndicator.TARGET_COLOR
 @export var legend_font_size := 24
 @export var legend_icon_size := 36.0
 
@@ -33,6 +34,9 @@ var _view: Control
 var _layer: Control
 var _map: TextureRect
 var _markers_root: Control
+## Lớp vẽ vòng sóng quanh dấu nhiệm vụ (dưới icon).
+var _rings: Control
+var _has_rings := false
 var _player_icon: TextureRect
 var _title: Label
 var _fit := 1.0
@@ -70,6 +74,10 @@ func _build() -> void:
 	_map = TextureRect.new()
 	_map.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_layer.add_child(_map)
+	_rings = Control.new()
+	_rings.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_rings.draw.connect(_draw_rings)
+	_layer.add_child(_rings)
 	_markers_root = Control.new()
 	_markers_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_layer.add_child(_markers_root)
@@ -143,6 +151,7 @@ func _to_map(w: Vector2) -> Vector2:
 func _rebuild_markers() -> void:
 	for c in _markers_root.get_children():
 		c.queue_free()
+	_has_rings = false
 	for d in source.get_markers():
 		var m := TextureRect.new()
 		m.texture = d["texture"]
@@ -151,7 +160,22 @@ func _rebuild_markers() -> void:
 		m.size = m.texture.get_size()
 		m.pivot_offset = m.size * 0.5
 		m.set_meta("p", _to_map(d["pos"]))
+		m.set_meta("ring", d.get("ring", false))
+		_has_rings = _has_rings or d.get("ring", false)
 		_markers_root.add_child(m)
+	for d in source.get_place_labels():
+		var l := Label.new()
+		l.text = d["text"]
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		l.theme_type_variation = &"HudTitle"
+		l.add_theme_font_size_override("font_size", source.place_font_size)
+		l.add_theme_color_override("font_color", source.place_color)
+		l.add_theme_constant_override("outline_size", 5)
+		l.set_meta("p", _to_map(d["pos"]))
+		_markers_root.add_child(l)
+		_markers_root.move_child(l, 0)          # dưới các icon
+		l.reset_size()                          # đo lại khi đã vào cây (đã có font theme)
+		l.pivot_offset = l.size * 0.5
 	_player_icon.size = PLAYER_ICON.get_size()
 	_player_icon.pivot_offset = _player_icon.size * 0.5
 	_player_icon.rotation = source.get_player_rotation()
@@ -190,6 +214,19 @@ func _zoom_at(local_pos: Vector2, factor: float) -> void:
 	_zoom = z
 	var s := _fit * _zoom
 	_apply(s, in_view - map_pt * s)
+
+func _process(_d: float) -> void:
+	if visible and _has_rings:
+		_rings.queue_redraw()
+
+## Vòng sóng như minimap (thông số lấy từ minimap nguồn). Cỡ vòng nhân icon_scale cho khớp icon.
+func _draw_rings() -> void:
+	if source == null:
+		return
+	for m in _markers_root.get_children():
+		if m.is_queued_for_deletion() or not m.get_meta("ring", false):
+			continue
+		source.draw_rings_at(_rings, m.get_meta("p"), m.modulate, icon_scale / _scale)
 
 # =================== Nhập liệu ===================
 
@@ -248,7 +285,9 @@ func _build_legend() -> void:
 	rows.add_child(_legend_row([_legend_icon(diamond, legend_main_color),
 		_legend_icon(diamond, legend_side_color)], "Nhận nhiệm vụ mới"))
 	rows.add_child(_legend_row([_legend_icon(dot, legend_main_color),
-		_legend_icon(dot, legend_side_color)], "Nơi cần đến"))
+		_legend_icon(dot, legend_side_color)], "Trả nhiệm vụ"))
+	rows.add_child(_legend_row([_legend_icon(TWFMinimap.get_icon("target"), legend_target_color)],
+		"Địa điểm cần làm"))
 
 	var colors := HBoxContainer.new()
 	colors.mouse_filter = Control.MOUSE_FILTER_IGNORE

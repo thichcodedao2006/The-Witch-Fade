@@ -19,6 +19,9 @@ signal flag_changed(flag: String, value: Variant)
 signal game_state_changed(old_state: Constants.GameState, new_state: Constants.GameState)
 signal area_change_started(area_path: String)
 signal area_change_finished(area_path: String)
+## DiscoveryZone: người chơi vào / ra vùng. show_banner = lần đầu đến (hoặc vùng bật banner_every_time).
+signal discovery_zone_entered(zone: Node, show_banner: bool)
+signal discovery_zone_exited(zone: Node)
 
 # --- Interaction ---
 signal interact_prompt_shown(anchor: Node3D, text: String, name_text: String)

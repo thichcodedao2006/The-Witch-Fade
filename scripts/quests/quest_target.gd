@@ -9,8 +9,8 @@ extends Marker3D
 @export var objective_index := -1
 ## Chỉ hiện khi quest này đang được theo dõi trên HUD.
 @export var only_when_tracked := true
-## goal (chấm tròn: nơi cần đến) | new_quest (hình thoi "!")
-@export_enum("goal", "new_quest") var kind := "goal"
+## target (dấu X đỏ: địa điểm cần làm) | goal (chấm tròn) | new_quest (hình thoi "!")
+@export_enum("target", "goal", "new_quest") var kind := "target"
 
 func _ready() -> void:
 	add_to_group(Constants.Groups.QUEST_TARGET)
@@ -27,5 +27,6 @@ func get_minimap_marker() -> Dictionary:
 			return {}
 	if objective_index >= 0 and QuestManager.get_current_index(quest) != objective_index:
 		return {}
-	return {"kind": kind, "pos": Vector2(global_position.x, global_position.z),
-		"color": QuestIndicator.color_for_quest(quest_id)}
+	var color := QuestIndicator.TARGET_COLOR if kind == "target" \
+		else QuestIndicator.color_for_quest(quest_id)
+	return {"kind": kind, "pos": Vector2(global_position.x, global_position.z), "color": color}
