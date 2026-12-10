@@ -18,10 +18,8 @@ const PLAYER_ICON := preload("res://assets/ui/Man_01_HUD/02_Minimap/MM_Player.pn
 @export_group("Chú thích")
 ## Bảng chú thích dấu nhiệm vụ ở góc dưới-trái bản đồ.
 @export var show_legend := true
-## Lấy thẳng từ QuestIndicator để luôn trùng màu.
-@export var legend_main_color := QuestIndicator.MAIN_COLOR
-@export var legend_side_color := QuestIndicator.SIDE_COLOR
-@export var legend_target_color := QuestIndicator.TARGET_COLOR
+## Lấy thẳng từ QuestTarget để luôn trùng màu chấm đỏ.
+@export var legend_quest_color := QuestTarget.MARKER_COLOR
 @export var legend_font_size := 24
 @export var legend_icon_size := 36.0
 
@@ -280,26 +278,8 @@ func _build_legend() -> void:
 	rows.add_theme_constant_override("separation", 8)
 	panel.add_child(rows)
 
-	var diamond: Texture2D = TWFMinimap.ICONS["new_quest"]
-	var dot: Texture2D = TWFMinimap.ICONS["goal"]
-	rows.add_child(_legend_row([_legend_icon(diamond, legend_main_color),
-		_legend_icon(diamond, legend_side_color)], "Nhận nhiệm vụ mới"))
-	rows.add_child(_legend_row([_legend_icon(dot, legend_main_color),
-		_legend_icon(dot, legend_side_color)], "Trả nhiệm vụ"))
-	rows.add_child(_legend_row([_legend_icon(TWFMinimap.get_icon("target"), legend_target_color)],
-		"Địa điểm cần làm"))
-
-	var colors := HBoxContainer.new()
-	colors.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	colors.add_theme_constant_override("separation", 8)
-	colors.add_child(_legend_swatch(legend_main_color))
-	colors.add_child(_legend_label("Nhiệm vụ chính"))
-	var gap := Control.new()
-	gap.custom_minimum_size = Vector2(20, 0)
-	colors.add_child(gap)
-	colors.add_child(_legend_swatch(legend_side_color))
-	colors.add_child(_legend_label("Nhiệm vụ phụ"))
-	rows.add_child(colors)
+	rows.add_child(_legend_row([_legend_icon(TWFMinimap.get_icon(QuestTarget.MARKER_KIND), legend_quest_color)],
+		"Mục tiêu nhiệm vụ đang theo dõi"))
 
 func _legend_row(icons: Array, text: String) -> HBoxContainer:
 	var row := HBoxContainer.new()

@@ -4,6 +4,6 @@ witch: Này anh, mấy ngày nay đứng gác quanh làng anh có thấy động
 village_scout: Có đấy! Mọi lần ong rừng chỉ bay lảng vảng ngoài bìa cỏ, nhưng độ mấy hôm nay chúng bay thành từng tốp tuần tra quanh hướng tây nam, hễ thấy bóng người lại lao thẳng vào đốt.
 village_scout (default): Tôi thử men theo sườn dốc nhìn lên các tầng cao hơn thì thấy trên tầng giữa còn có anh tiều phu trong làng chưa kịp chạy ra. Còn tận đỉnh tầng trên cùng, quanh tán cây lá vàng lớn, có dấu đất sụt lở và rễ cây bật hẳn lên — cứ như có luồng lực mạnh giáng xuống làm động tổ ngầm bên dưới vậy.
 witch: Ba tầng đồi dốc dẫn tới tán cây vàng trên đỉnh... Cảm ơn anh nhé, tôi sẽ vào xem xe hàng trước rồi lên tìm anh tiều phu luôn!
-village_scout (happy): Cô nhớ dùng phép phá mấy thân cây đổ chắn cầu thang giữa các tầng nhé!
+village_scout (happy): Cậu nhớ dùng phép Hỏa đốt mấy thân cây khô đổ chắn cầu thang giữa các tầng nhé, gỗ chết khô đó chém mãi không đứt đâu!
 [signal arg="flag:moc.clue.talk_scout"]
 [signal arg="counter:moc.clue.village_info"]

@@ -16,6 +16,9 @@
 [node name="OpeningCutscene" type="Node3D" unique_id=1992609552]
 script = ExtResource("1_2t88g")
 play_on_ready = true
+skippable = false
+skip_step_names = PackedStringArray("CircleClose", "EntityAppear", "PlayerAppear", "StandIdle", "BarsOut", "ZoomOut")
+skip_flags = PackedStringArray("story.entity_joined")
 
 [node name="Black" type="Node3D" parent="." unique_id=1911452652]
 script = ExtResource("2_w14cm")
@@ -85,12 +88,6 @@ script = ExtResource("4_0js67")
 timeline = "opening_arrival"
 auto_advance = true
 
-[node name="EntityVanish" type="Node3D" parent="." unique_id=1203457009]
-script = ExtResource("6_actfx")
-actor = 1
-mode = 2
-flash_strength = 0.4
-
 [node name="CircleClose" type="Node3D" parent="." unique_id=1203457010]
 script = ExtResource("9_circle")
 mode = 1
@@ -108,6 +105,11 @@ auto_advance = true
 [node name="StandIdle" type="Node3D" parent="." unique_id=1203457011]
 script = ExtResource("10_panim")
 anim = "idle"
+
+[node name="DialogScout" type="Node3D" parent="." unique_id=1203457021]
+script = ExtResource("4_0js67")
+timeline = "opening_scout"
+auto_advance = true
 
 [node name="BarsOut" type="Node3D" parent="." unique_id=1203457012]
 script = ExtResource("8_lbox")

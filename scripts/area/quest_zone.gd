@@ -59,14 +59,24 @@ func _requirements_met() -> bool:
 			return false
 	return true
 
+## Vùng khác dùng chung save_id đã ăn rồi (vd. cú nhắc ở mọi thân cây khô chỉ nói 1 lần).
+func _already_done() -> bool:
+	return once and WorldState.is_set(_zone_flag)
+
 func _try_fire() -> void:
 	if _fired or (flag == "" and timeline == "") or not _requirements_met():
 		return
+	if _already_done():
+		queue_free()
+		return
 	_fired = true
 	if timeline != "":
-		await _play_dialog()
+		var played: bool = await _play_dialog()
 		if not is_inside_tree():
 			return                       # đổi map giữa chừng
+		if not played:
+			queue_free()
+			return
 	if once:
 		WorldState.set_flag(_zone_flag, true)
 	if flag != "":
@@ -79,14 +89,18 @@ func _try_fire() -> void:
 	else:
 		_fired = false
 
-func _play_dialog() -> void:
+## Trả về false nếu trong lúc chờ, một vùng cùng save_id đã nói xong.
+func _play_dialog() -> bool:
 	if dialog_delay > 0.0:
 		await get_tree().create_timer(dialog_delay).timeout
 	# Đang có thoại hoặc cutscene khác thì xếp hàng chờ, không bị nuốt mất.
 	while DialogManager.is_running() or CutsceneDirector.is_playing():
 		await get_tree().process_frame
+	if _already_done():
+		return false
 	DialogManager.start(timeline)
 	while DialogManager.is_running():
 		var finished: String = await DialogManager.dialog_ended
 		if finished == timeline:
 			break
+	return true

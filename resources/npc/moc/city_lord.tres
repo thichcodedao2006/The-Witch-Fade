@@ -9,6 +9,8 @@ timeline = "city_lord_intro"
 require_flags = Array[String](["quest.mq_moc_06.active"])
 forbid_flags = Array[String](["moc.lord.dismiss_servant", "quest.mq_moc_06.done"])
 priority = 30
+marker = 2
+quest_id = &"mq_moc_06"
 metadata/_custom_type_script = "uid://cjapja56xd75c"
 
 [sub_resource type="Resource" id="Resource_main"]
@@ -17,6 +19,8 @@ timeline = "city_lord_mq03_main"
 require_flags = Array[String](["quest.mq_moc_06.active", "moc.lord.dismiss_servant"])
 forbid_flags = Array[String](["quest.mq_moc_06.done"])
 priority = 20
+marker = 2
+quest_id = &"mq_moc_06"
 metadata/_custom_type_script = "uid://cjapja56xd75c"
 
 [sub_resource type="Resource" id="Resource_after"]

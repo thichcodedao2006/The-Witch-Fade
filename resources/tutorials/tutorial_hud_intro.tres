@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="TutorialSequence" format=3 uid="uid://dgoxi15v1h8am"]
+
+[ext_resource type="Script" uid="uid://02ce4fcx4ytq" path="res://scripts/tutorial/tutorial_sequence.gd" id="1_seq"]
+[ext_resource type="Script" uid="uid://djhs16l85sj2u" path="res://scripts/tutorial/tutorial_step.gd" id="2_step"]
+[ext_resource type="Texture2D" uid="uid://cp6nmwyp28sks" path="res://assets/characters/owl/dialog_portraits/neutral.png" id="3_neutral"]
+[ext_resource type="Texture2D" uid="uid://bqsfgcchcrp1o" path="res://assets/characters/owl/dialog_portraits/owl_talk_0.png" id="4_talk0"]
+[ext_resource type="Texture2D" uid="uid://ccsph6yrrleiv" path="res://assets/characters/owl/dialog_portraits/owl_talk_1.png" id="5_talk1"]
+[ext_resource type="Texture2D" uid="uid://dsl1sojsf1qcy" path="res://assets/characters/owl/dialog_portraits/owl_talk_2.png" id="6_talk2"]
+
+[sub_resource type="Resource" id="Step_intro"]
+script = ExtResource("2_step")
+text = "Khoan đã. Trước khi ngươi lao đi, ta cần chắc rằng ngươi hiểu những thứ mình đang mang theo. Kẻ ký khế ước với ta mà gục ngã vì ngu ngốc thì ta cũng chẳng thu về được gì."
+
+[sub_resource type="Resource" id="Step_bars"]
+script = ExtResource("2_step")
+targets = Array[String](["Root/PlayerFrame/Bars/HP", "Root/PlayerFrame/Bars/Mana", "Root/PlayerFrame/Bars/Stamina", "Root/PlayerFrame/Bars/HPLabel", "Root/PlayerFrame/Bars/ManaLabel", "Root/PlayerFrame/Bars/StaminaLabel"])
+text = "Đây là thể trạng của ngươi. Thanh trên cùng là [hl]Máu[/hl] — cạn là ngươi gục ngã. Thanh giữa là [hl]Mana[/hl], thứ ngươi đốt để thi triển phép. Thanh dưới cùng là [hl]Thể lực[/hl], hao đi khi ngươi chạy nhanh bằng [key]Shift[/key] hoặc lướt né bằng [key]Space[/key]."
+
+[sub_resource type="Resource" id="Step_level"]
+script = ExtResource("2_step")
+targets = Array[String](["Root/PlayerFrame/XPRing", "Root/PlayerFrame/LevelShield"])
+text = "Vòng sáng quanh chân dung là [hl]kinh nghiệm[/hl]. Hạ quái, làm nhiệm vụ để lấp đầy nó — đầy vòng thì ngươi [hl]lên cấp[/hl] và nhận thêm [hl]điểm kỹ năng[/hl]."
+
+[sub_resource type="Resource" id="Step_basic"]
+script = ExtResource("2_step")
+targets = Array[String](["Root/SkillBar/Orb", "Root/SkillBar/KeyLMB"])
+text = "Đây là [hl]đòn đánh thường[/hl]. Nhấn [key]Chuột trái[/key] để tung đòn về phía [hl]con trỏ chuột[/hl], giữ chuột để đánh liên tục. Đánh dồn thành chuỗi thì [hl]đòn cuối chuỗi[/hl] sẽ mạnh nhất."
+
+[sub_resource type="Resource" id="Step_slots"]
+script = ExtResource("2_step")
+targets = Array[String](["Root/SkillBar/Slot1", "Root/SkillBar/Slot2", "Root/SkillBar/Slot3", "Root/SkillBar/Slot4"])
+text = "Bốn ô này chứa [hl]phép[/hl] ngươi mang theo, dùng bằng phím [key]1[/key] [key]2[/key] [key]3[/key] [key]4[/key]. Phép mới học và gắn vào ô trong [hl]Cây kỹ năng[/hl] — mở bằng phím [key]K[/key]."
+
+[sub_resource type="Resource" id="Step_minimap"]
+script = ExtResource("2_step")
+targets = Array[String](["Root/Minimap"])
+text = "Còn đây là [hl]bản đồ[/hl] quanh ngươi. [hl]Chấm đỏ[/hl] là nơi cần đến cho nhiệm vụ đang theo dõi; nếu nó ở xa, [hl]mũi tên[/hl] ở mép sẽ chỉ hướng và báo còn bao nhiêu mét. Nhấn [key]M[/key] để mở bản đồ lớn."
+
+[sub_resource type="Resource" id="Step_outro"]
+script = ExtResource("2_step")
+text = "Vậy thôi. Giờ thì đi — năng lượng Mộc sẽ không tự tìm đến ngươi."
+
+[resource]
+script = ExtResource("1_seq")
+id = &"hud_intro"
+done_flag = "tutorial.hud_intro"
+portrait = ExtResource("3_neutral")
+talk_frames = Array[Texture2D]([ExtResource("4_talk0"), ExtResource("5_talk1"), ExtResource("6_talk2")])
+steps = Array[ExtResource("2_step")]([SubResource("Step_intro"), SubResource("Step_bars"), SubResource("Step_level"), SubResource("Step_basic"), SubResource("Step_slots"), SubResource("Step_minimap"), SubResource("Step_outro")])

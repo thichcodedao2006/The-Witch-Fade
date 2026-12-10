@@ -17,9 +17,81 @@
 &"nicknames": [""],
 &"offset": Vector2(0, 0),
 &"portraits": {
+"angry": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC01_truong_lang/dialog_portraits/truong_lang_angry.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
 "default": {
 "export_overrides": {
 "image": "\"res://assets/characters/npc_v1/NPC01_truong_lang/dialog_portraits/truong_lang_neutral.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"disappointed": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC01_truong_lang/dialog_portraits/truong_lang_disappointed.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"funny": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC01_truong_lang/dialog_portraits/truong_lang_funny.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"happy": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC01_truong_lang/dialog_portraits/truong_lang_happy.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"indifferent": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC01_truong_lang/dialog_portraits/truong_lang_indifferent.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"neutral": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC01_truong_lang/dialog_portraits/truong_lang_neutral.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"sad": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC01_truong_lang/dialog_portraits/truong_lang_sad.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"surprised": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC01_truong_lang/dialog_portraits/truong_lang_surprised.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),

@@ -4,12 +4,12 @@ fisherman: À, hiếm lắm mới thấy khách trẻ chịu dừng chân hóng 
 fisherman: Ngoài đường lũ ong làm ầm ĩ thế thôi, chứ dưới mặt hồ này cá vẫn lượn đầy — nhìn mấy bóng cá lấp ló kia kìa.
 witch: Ông đang chuẩn bị câu cá à?
 fisherman: Trước thì ngày nào ta cũng ngồi cả buổi, giờ lưng đau không giật cần nổi nữa. Ta có dư chiếc Cần Câu Tre rất dẻo, để không cũng phí.
-fisherman: Cô có hứng thử tay nghề không? Cầm lấy nó rồi câu giúp ta vài con làm nồi canh chua: hai con Cá Rô Suối, một con Cá Lóc Bạc, với may mắn thì thêm một con Cá Mộc Linh hiếm nữa. Xong việc ta gửi tiền công hậu hĩnh, cần câu cứ giữ mà dùng!
+fisherman: Cậu có hứng thử tay nghề không? Cầm lấy nó rồi câu giúp ta vài con làm nồi canh chua: hai con Cá Rô Suối, một con Cá Lóc Bạc, với may mắn thì thêm một con Cá Mộc Linh hiếm nữa. Xong việc ta gửi tiền công hậu hĩnh, cần câu cứ giữ mà dùng!
 
 - Nghe cũng thú vị đấy. Đưa cần câu cho tôi.
-	fisherman (happy): Vậy mới phải chứ! Cô cứ ra mấy cọc đèn gỗ ven bờ hồ, đứng sát mép nước rồi thả cần.
+	fisherman (happy): Vậy mới phải chứ! Cậu cứ ra mấy cọc đèn gỗ ven bờ hồ, đứng sát mép nước rồi thả cần.
 	fisherman: Hễ phao giật mạnh có dấu chấm than thì nhanh tay giật lên, rồi canh đúng nhịp vào vùng sáng kéo vào bờ là xong!
 	[signal arg="item:give:can_cau:1"]
 	[signal arg="quest:start:sq_moc_02"]
 - Để lúc khác tôi quay lại sau.
-	fisherman: Cứ đi việc của cô đi. Ta vẫn ngồi ngắm mặt hồ quanh đây thôi, lúc nào muốn thư giãn thì ghé lại!
+	fisherman: Cứ đi việc của cậu đi. Ta vẫn ngồi ngắm mặt hồ quanh đây thôi, lúc nào muốn thư giãn thì ghé lại!

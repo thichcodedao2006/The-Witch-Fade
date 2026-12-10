@@ -12,14 +12,86 @@
 },
 &"default_portrait": "default",
 &"description": "",
-&"display_name": "Villager Ganh Nuoc",
+&"display_name": "Cô gánh nước",
 &"mirror": false,
 &"nicknames": [""],
 &"offset": Vector2(0, 0),
 &"portraits": {
+"angry": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC16_dan_nu_tre/dialog_portraits/dan_nu_tre_angry.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
 "default": {
 "export_overrides": {
-"image": ""
+"image": "\"res://assets/characters/npc_v1/NPC16_dan_nu_tre/dialog_portraits/dan_nu_tre_neutral.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"disappointed": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC16_dan_nu_tre/dialog_portraits/dan_nu_tre_disappointed.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"funny": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC16_dan_nu_tre/dialog_portraits/dan_nu_tre_funny.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"happy": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC16_dan_nu_tre/dialog_portraits/dan_nu_tre_happy.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"indifferent": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC16_dan_nu_tre/dialog_portraits/dan_nu_tre_indifferent.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"neutral": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC16_dan_nu_tre/dialog_portraits/dan_nu_tre_neutral.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"sad": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC16_dan_nu_tre/dialog_portraits/dan_nu_tre_sad.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"surprised": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC16_dan_nu_tre/dialog_portraits/dan_nu_tre_surprised.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),

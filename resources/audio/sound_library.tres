@@ -2,13 +2,51 @@
 
 [ext_resource type="Script" uid="uid://k183g7vmgbum" path="res://scripts/audio/sound_library.gd" id="1_lib"]
 [ext_resource type="Script" uid="uid://db4u6jdu8mgbc" path="res://scripts/audio/sound_cue.gd" id="2_cue"]
-[ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_00_leaf_cast.tres" id="3_moc00"]
-[ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_01_vine_whip.tres" id="4_moc01"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_00_leaf_cast.tres" id="c_moc_00_leaf_cast"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_00_whirl.tres" id="c_moc_00_whirl"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_01_vine_whip.tres" id="c_moc_01_vine_whip"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_04_spike_trap.tres" id="c_moc_04_spike_trap"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_07_spore_sleep.tres" id="c_moc_07_spore_sleep"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_09_jungle.tres" id="c_moc_09_jungle"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_00_ember.tres" id="c_hoa_00_ember"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_01_flamethrower.tres" id="c_hoa_01_flamethrower"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_03_fire_spin.tres" id="c_hoa_03_fire_spin"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_07_charge.tres" id="c_hoa_07_charge"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_07_explode.tres" id="c_hoa_07_explode"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_09_fire_fist.tres" id="c_hoa_09_fire_fist"]
+[ext_resource type="Resource" path="res://resources/audio/cues/footsteps/step_grass.tres" id="c_step_grass"]
+[ext_resource type="Resource" path="res://resources/audio/cues/footsteps/step_dirt.tres" id="c_step_dirt"]
+[ext_resource type="Resource" path="res://resources/audio/cues/footsteps/step_cement.tres" id="c_step_cement"]
+[ext_resource type="Resource" path="res://resources/audio/cues/footsteps/step_dungeon.tres" id="c_step_dungeon"]
+[ext_resource type="Resource" path="res://resources/audio/cues/player/player_land.tres" id="c_player_land"]
+[ext_resource type="Resource" path="res://resources/audio/cues/player/player_dash.tres" id="c_player_dash"]
+[ext_resource type="Resource" path="res://resources/audio/cues/enemy/enemy_aggro_bee.tres" id="c_enemy_aggro_bee"]
+[ext_resource type="Resource" path="res://resources/audio/cues/enemy/enemy_aggro_elite_bee.tres" id="c_enemy_aggro_elite_bee"]
+[ext_resource type="Resource" path="res://resources/audio/cues/enemy/queen_bee_roar.tres" id="c_queen_bee_roar"]
 
 [resource]
 script = ExtResource("1_lib")
 cues = Dictionary[StringName, ExtResource("2_cue")]({
-&"MOC-00": ExtResource("3_moc00"),
-&"MOC-01": ExtResource("4_moc01")
+&"moc_basic": ExtResource("c_moc_00_leaf_cast"),
+&"moc_basic_whirl": ExtResource("c_moc_00_whirl"),
+&"MOC-01": ExtResource("c_moc_01_vine_whip"),
+&"MOC-04": ExtResource("c_moc_04_spike_trap"),
+&"MOC-07": ExtResource("c_moc_07_spore_sleep"),
+&"MOC-09": ExtResource("c_moc_09_jungle"),
+&"HOA-00": ExtResource("c_hoa_00_ember"),
+&"HOA-01": ExtResource("c_hoa_01_flamethrower"),
+&"HOA-03": ExtResource("c_hoa_03_fire_spin"),
+&"HOA-07": ExtResource("c_hoa_07_charge"),
+&"HOA-07_explode": ExtResource("c_hoa_07_explode"),
+&"HOA-09": ExtResource("c_hoa_09_fire_fist"),
+&"step_grass": ExtResource("c_step_grass"),
+&"step_dirt": ExtResource("c_step_dirt"),
+&"step_cement": ExtResource("c_step_cement"),
+&"step_dungeon": ExtResource("c_step_dungeon"),
+&"player_land": ExtResource("c_player_land"),
+&"player_dash": ExtResource("c_player_dash"),
+&"enemy_aggro_bee": ExtResource("c_enemy_aggro_bee"),
+&"enemy_aggro_elite_bee": ExtResource("c_enemy_aggro_elite_bee"),
+&"queen_bee_roar": ExtResource("c_queen_bee_roar")
 })
 metadata/_custom_type_script = "uid://k183g7vmgbum"

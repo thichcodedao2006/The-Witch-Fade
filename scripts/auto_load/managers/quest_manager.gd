@@ -20,6 +20,8 @@ const F_DONE := "quest.%s.done"
 const F_KILL := "kill.%s"
 const F_REVEALED := "quest.%s.revealed"
 const F_TRACKED := "quest.tracked"   # String id, "" = người chơi chủ động bỏ theo dõi
+const F_ORDER := "quest.%s.order"    # int: thứ tự nhận (1, 2, 3…), để chọn quest theo dõi tiếp theo
+const F_ORDER_SEQ := "quest.order_seq"
 
 ## Chặn đệ quy: mọi thay đổi cờ bên trong vòng duyệt sẽ bật _dirty
 ## thay vì gọi lại _refresh() lồng nhau.
@@ -55,7 +57,7 @@ func is_ready(id: StringName) -> bool:
 	return WorldState.is_set(F_READY % id)
 
 func can_start(quest: QuestData) -> bool:
-	return quest != null and not is_active(quest.id) \
+	return quest != null and not is_active(quest.id) and not _starting.has(quest.id) \
 		and not is_done(quest.id) and quest.is_available()
 
 func get_active() -> Array[QuestData]:
@@ -97,6 +99,7 @@ func reveal(id: StringName) -> void:
 		return
 	WorldState.set_flag(F_REVEALED % id, true)
 	EventBus.quest_progress_changed.emit(quest)      # để HUD vẽ lại
+	_auto_track_on_start(quest)                      # vừa lộ ra = vừa nhận → theo dõi luôn
 
 # =================== Điều khiển ===================
 
@@ -107,6 +110,7 @@ func start(id: StringName) -> bool:
 	_starting.append(id)
 	for i in quest.objectives.size():
 		quest.objectives[i].on_started(quest.id, i)
+	WorldState.set_flag(F_ORDER % id, WorldState.add_counter(F_ORDER_SEQ))
 	WorldState.set_flag(F_ACTIVE % id, true)
 	_starting.erase(id)
 	EventBus.quest_started.emit(quest)
@@ -248,18 +252,31 @@ func track(id: StringName) -> bool:
 	EventBus.quest_tracked_changed.emit(get_tracked())
 	return true
 
-## Main quest đang làm, ưu tiên theo id để kết quả cố định (04a < 04c < 04d).
+## Quest thay thế khi quest đang theo dõi xong: nhiệm vụ chính trước, rồi nhiệm vụ phụ;
+## cùng loại thì quest nhận trước đi trước (F_ORDER). Save cũ chưa có thứ tự → xếp sau, theo id.
 func _pick_fallback() -> QuestData:
-	var mains := get_active().filter(func(q: QuestData):
-		return q.type == QuestData.Type.MAIN and is_shown(q))
-	if mains.is_empty():
+	var shown := get_active().filter(func(q: QuestData): return is_shown(q))
+	if shown.is_empty():
 		return null
-	mains.sort_custom(func(a: QuestData, b: QuestData): return String(a.id) < String(b.id))
-	return mains[0]
+	shown.sort_custom(func(a: QuestData, b: QuestData):
+		if a.type != b.type:
+			return a.type == QuestData.Type.MAIN
+		var oa := _order_of(a.id)
+		var ob := _order_of(b.id)
+		if oa != ob:
+			return oa < ob
+		return String(a.id) < String(b.id))
+	return shown[0]
 
+func _order_of(id: StringName) -> int:
+	var v: Variant = WorldState.get_flag(F_ORDER % id, 0)
+	var n := int(v) if typeof(v) in [TYPE_INT, TYPE_FLOAT] else 0
+	return n if n > 0 else 1 << 30
+
+## Nhận quest (chính hay phụ) → theo dõi ngay quest vừa nhận, kể cả khi đang theo dõi quest khác.
+## Lý do: nhận 1 trong 3 thử thách phụ của MQ-MOC-02 thì người chơi cần thấy ngay chấm đỏ nơi làm.
 func _auto_track_on_start(quest: QuestData) -> void:
-	if quest.type == QuestData.Type.MAIN and is_active(quest.id) \
-	 and is_shown(quest) and get_tracked() == null:
+	if is_active(quest.id) and is_shown(quest):
 		track(quest.id)
 
 func _auto_track_on_complete(quest: QuestData) -> void:

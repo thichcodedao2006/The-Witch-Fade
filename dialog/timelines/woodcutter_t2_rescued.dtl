@@ -1,9 +1,9 @@
 # Anh tiều phu ở Tầng 2 sau khi được giải cứu khỏi bầy ong.
 
-villager_tieu_phu: Hú hồn! May mà có cô tới kịp, chậm chút nữa chắc tôi bị chúng đốt sưng vù rồi!
+villager_tieu_phu: Hú hồn! May mà có cậu tới kịp, chậm chút nữa chắc tôi bị chúng đốt sưng vù rồi!
 witch: Anh không sao chứ? Sao anh lại kẹt sâu tận trên tầng hai thế này?
 villager_tieu_phu: Tôi định lên chặt ít gỗ khô thì thấy đàn ong từ đỉnh tầng ba tràn xuống dày đặc. Cầu thang leo lên tầng ba ở góc tây bắc phía kia cũng bị một thân cây khô đổ chắn ngang mất lối rồi.
-villager_tieu_phu: Cô dùng phép phá tan thân cây đổ đó là lên được tầng ba ngay. Nhưng nhớ cẩn thận nhé — tôi thoáng thấy dưới tán cây lá vàng lớn trên đỉnh có mấy con ong khổng lồ ánh tím hung tợn lắm, chưa từng thấy bao giờ!
+villager_tieu_phu: Gỗ khô đó rìu chém không nổi, phải đốt bằng lửa. Cậu dùng phép Hỏa thiêu rụi nó là lên được tầng ba ngay. Nhưng nhớ cẩn thận nhé — tôi thoáng thấy dưới tán cây lá vàng lớn trên đỉnh có mấy con ong khổng lồ ánh tím hung tợn lắm, chưa từng thấy bao giờ!
 witch: Ong khổng lồ ánh tím canh dưới tán cây vàng trên tầng ba... Cảm ơn anh nhiều lắm, anh tranh thủ về làng nghỉ cho an toàn nhé!
 entity: Trên tầng này cũng có vài bụi Thảo Dược Đậm Mùi và tổ sáp nhỏ — tiện tay gom trước một ít sẽ rất có ích về sau đấy.
 [signal arg="flag:moc.khu1.t2_rescued"]

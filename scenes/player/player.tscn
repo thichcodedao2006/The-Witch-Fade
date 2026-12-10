@@ -33,12 +33,8 @@
 [ext_resource type="Texture2D" uid="uid://bh3f3bygqnqnv" path="res://assets/sprites/dust/dust_clump.png" id="25_5q8fn"]
 [ext_resource type="Script" uid="uid://ck3aodwlw50qf" path="res://scripts/camera/player/see_through_point.gd" id="25_6cv16"]
 [ext_resource type="Script" uid="uid://cx5axqwydxt15" path="res://scripts/shaders/hit_flash.gd" id="25_007i1"]
-[ext_resource type="PackedScene" uid="uid://c1x6a4c0av33u" path="res://scenes/skills/player/moc/skills/leaf_cast_skill.tscn" id="27_bbmj2"]
 [ext_resource type="Script" uid="uid://ood1otiv0faj" path="res://scripts/inventory/equipment_component.gd" id="28_equip"]
-[ext_resource type="PackedScene" uid="uid://bc1nviqt11afm" path="res://scenes/skills/player/moc/skills/vine_whip_skill.tscn" id="31_wva7c"]
-[ext_resource type="PackedScene" uid="uid://dgwdqqdfxiwr3" path="res://scenes/skills/player/hoa/skills/fire_fist_skill.tscn" id="32_7obkq"]
-[ext_resource type="PackedScene" uid="uid://cfjbbyo4krapo" path="res://scenes/skills/player/hoa/skills/fire_spin_skill.tscn" id="33_vo27k"]
-[ext_resource type="PackedScene" uid="uid://d3b1f0y4iafwo" path="res://scenes/skills/player/hoa/skills/hellfire_skill.tscn" id="34_genst"]
+[ext_resource type="PackedScene" uid="uid://cveg5g618gyn6" path="res://scenes/skills/player/hoa/skills/ember_skill.tscn" id="30_bbmj2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tffgl"]
 resource_local_to_scene = true
@@ -186,12 +182,12 @@ script = ExtResource("21_tffgl")
 puff_scene = ExtResource("22_bbmj2")
 ring_scene = ExtResource("24_5q8fn")
 textures = Array[Texture2D]([ExtResource("23_kxw46"), ExtResource("24_8qxvo"), ExtResource("25_5q8fn")])
+step_sounds = true
 metadata/_custom_type_script = "uid://c0o75mklxvf40"
 
 [node name="SkillCaster" type="Node" parent="." unique_id=931318437]
 script = ExtResource("20_skcast")
-basic_scene = ExtResource("27_bbmj2")
-default_loadout = Array[PackedScene]([ExtResource("31_wva7c"), ExtResource("32_7obkq"), ExtResource("33_vo27k"), ExtResource("34_genst")])
+basic_scene = ExtResource("30_bbmj2")
 
 [node name="SkillInventory" type="Node" parent="." unique_id=69961387]
 script = ExtResource("19_lgqa7")

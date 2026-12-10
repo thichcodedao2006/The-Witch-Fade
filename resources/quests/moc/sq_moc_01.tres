@@ -24,10 +24,12 @@ summary = "Một thương đội nhỏ đang bị bầy Ong rừng vây đánh b
 type = 1
 objectives = Array[ExtResource("1_yyfmt")]([SubResource("Resource_76qdl"), SubResource("Resource_x6shx")])
 sequential = false
-require_flags = Array[String](["moc.ambush.seen"])
+require_flags = Array[String](["moc.ambush.help_heard"])
 auto_start = true
 auto_complete = true
-hidden = true
-reward_gold = 30
+reward_gold = 300
+reward_items = Dictionary[StringName, int]({
+&"mu_gac_rung": 1
+})
 reward_flags = Array[String](["moc.merchant.saved"])
 metadata/_custom_type_script = "uid://boc5lo5v53qj5"

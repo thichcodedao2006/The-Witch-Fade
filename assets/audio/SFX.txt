@@ -1,0 +1,38 @@
+SFX:
+- Người chơi:
++ Di chuyển:
+	+ cỏ: 874034__heyheytheree__walk-grass-footsteps-sfx-free
+	+ đất: 477395__nuff3__steps-dirt_3a
+	+ cement: 166508__yoyodaman234__concrete-footstep-2
+	+ dungeon: foley_footstep_gravel_2
++ Đáp đất: land_2
++ Lướt: whoosh-02
+
+- Skill Mộc:
++ Đánh thường: Whoosh_1 (Chequeredink)
++ Đòn lốc: whoosh-flutter-wings
++ Roi dây leo: swipe (Chequeredink)
++ Ultimate: Plant Spell Impact 4
++ Bào tử: spell-cast
++ Đặt bẫy: earth-spell (nhớ chỉnh nhỏ lại tí)
+
+- Tiếng quái:
++ Tiếng ong: ejah_music-bee-landing-on-flower-374609 (chỉnh cao độ các kiểu cho đỡ chói tai)
++ Tiếng ong chúa:
+	+ Kêu: 53439420-flying-monster-screech-01-461221
+
+- Skill Hỏa:
++ Đánh thường: soundza-fireball-whoosh
++ Ultimate khi ném: soundza-medium-explosion
++ Ultimate khi đang tụ lực: sfxmint-fireball-05
++ firefist: fireball-impact
++ flamethrower: soundza-flamethrower-long-bursts (nhớ cắt ngắn lại)
++ Lốc lửa: sfxmint-fireball-05
+
+- Background music: Peaceful Forest
+- Background dungeon music: Dfrank - A mysterious pass
+- Nhạc đánh boss: CleytonRX - Battle RPG Theme
+- Môi trường trong rừng: mixkit-crickets-and-insects-in-the-wild-ambience-39
+- Tiếng chim: mixkit-forest-birds-ambience-1210
+- Tiếng ếch: freesound_community-frogs-and-birds-chirping-in-the-background-26050
+- Tiếng dân làng nói chuyện trong làng: freesound_community-farmers-market-18075

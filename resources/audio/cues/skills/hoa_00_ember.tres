@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3]
+
+[ext_resource type="Script" uid="uid://db4u6jdu8mgbc" path="res://scripts/audio/sound_cue.gd" id="1_cue"]
+[ext_resource type="AudioStream" path="res://assets/audio/soundza-fireball-whoosh.wav" id="2_snd"]
+
+[resource]
+script = ExtResource("1_cue")
+streams = Array[AudioStream]([ExtResource("2_snd")])
+max_instances = 2
+min_interval = 0.08
+metadata/_custom_type_script = "uid://db4u6jdu8mgbc"

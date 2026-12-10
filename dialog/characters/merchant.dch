@@ -17,9 +17,36 @@
 &"nicknames": [""],
 &"offset": Vector2(0, 0),
 &"portraits": {
+"angry": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC07_phu_thuong_1/dialog_portraits/phu_thuong_1_angry.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
 "default": {
 "export_overrides": {
-"image": "\"res://assets/characters/npc/NPC07_phu_thuong_1/dialog_portraits/phu_thuong_1_neutral.png\""
+"image": "\"res://assets/characters/npc_v1/NPC07_phu_thuong_1/dialog_portraits/phu_thuong_1_neutral.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"disappointed": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC07_phu_thuong_1/dialog_portraits/phu_thuong_1_disappointed.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"funny": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC07_phu_thuong_1/dialog_portraits/phu_thuong_1_funny.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -28,7 +55,25 @@
 },
 "happy": {
 "export_overrides": {
-"image": "\"res://assets/characters/npc/NPC07_phu_thuong_1/dialog_portraits/phu_thuong_1_happy.png\""
+"image": "\"res://assets/characters/npc_v1/NPC07_phu_thuong_1/dialog_portraits/phu_thuong_1_happy.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"indifferent": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC07_phu_thuong_1/dialog_portraits/phu_thuong_1_indifferent.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"neutral": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC07_phu_thuong_1/dialog_portraits/phu_thuong_1_neutral.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -37,7 +82,7 @@
 },
 "sad": {
 "export_overrides": {
-"image": "\"res://assets/characters/npc/NPC07_phu_thuong_1/dialog_portraits/phu_thuong_1_sad.png\""
+"image": "\"res://assets/characters/npc_v1/NPC07_phu_thuong_1/dialog_portraits/phu_thuong_1_sad.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -46,7 +91,7 @@
 },
 "surprised": {
 "export_overrides": {
-"image": "\"res://assets/characters/npc/NPC07_phu_thuong_1/dialog_portraits/phu_thuong_1_surprised.png\""
+"image": "\"res://assets/characters/npc_v1/NPC07_phu_thuong_1/dialog_portraits/phu_thuong_1_surprised.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),

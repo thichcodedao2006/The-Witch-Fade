@@ -21,8 +21,12 @@
 [ext_resource type="PackedScene" uid="uid://bmpsmqluqkbp1" path="res://ui/scenes/hud/book_button.tscn" id="19_book_btn"]
 [ext_resource type="Script" uid="uid://dnbji2qj71xhw" path="res://ui/scripts/world_map.gd" id="20_worldmap"]
 [ext_resource type="PackedScene" path="res://ui/scenes/shop/shop_ui.tscn" id="21_shop_ui"]
-[ext_resource type="Script" path="res://ui/scripts/shop_binder.gd" id="22_shop_binder"]
+[ext_resource type="Script" uid="uid://cd26qu85kfuir" path="res://ui/scripts/shop_binder.gd" id="22_shop_binder"]
 [ext_resource type="PackedScene" path="res://ui/scenes/hud/quick_item_slot.tscn" id="23_quick_slot"]
+[ext_resource type="Script" path="res://scripts/tutorial/book_tutorial_trigger.gd" id="tut_book"]
+[ext_resource type="Resource" path="res://resources/tutorials/tutorial_book_inventory.tres" id="tut_inv"]
+[ext_resource type="Resource" path="res://resources/tutorials/tutorial_book_skills.tres" id="tut_skills"]
+[ext_resource type="Resource" path="res://resources/tutorials/tutorial_book_journal.tres" id="tut_journal"]
 
 [node name="HUD" type="CanvasLayer" unique_id=2012168031]
 script = ExtResource("1_x")
@@ -205,7 +209,7 @@ text = "“Lời thì thầm”"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ShopUI" parent="Root" instance=ExtResource("21_shop_ui")]
+[node name="ShopUI" parent="Root" unique_id=1148666210 instance=ExtResource("21_shop_ui")]
 layout_mode = 1
 
 [node name="ToastStack" type="VBoxContainer" parent="Root" unique_id=786846543]
@@ -297,7 +301,13 @@ script = ExtResource("20_worldmap")
 [node name="HUDBinder" type="Node" parent="." unique_id=1804237236]
 script = ExtResource("15_x")
 
-[node name="ShopBinder" type="Node" parent="." node_paths=PackedStringArray("shop_ui", "hud")]
+[node name="ShopBinder" type="Node" parent="." unique_id=1590396172 node_paths=PackedStringArray("shop_ui", "hud")]
 script = ExtResource("22_shop_binder")
 shop_ui = NodePath("../Root/ShopUI")
 hud = NodePath("..")
+
+[node name="BookTutorials" type="Node" parent="." unique_id=279358952]
+script = ExtResource("tut_book")
+inventory_sequence = ExtResource("tut_inv")
+skills_sequence = ExtResource("tut_skills")
+journal_sequence = ExtResource("tut_journal")

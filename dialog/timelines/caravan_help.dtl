@@ -1,3 +1,4 @@
 trade_chief (sad): Cứu... cứu chúng tôi với! Có ai ở gần đây không?!
 trade_sidekick_01: Lũ Ong ở đâu kéo tới đông quá, xua mãi không hết!
 trade_sidekick_02: Hàng hóa! Hàng của làng mình đổ hết ra đường rồi!
+[signal arg="flag:moc.ambush.help_heard"]

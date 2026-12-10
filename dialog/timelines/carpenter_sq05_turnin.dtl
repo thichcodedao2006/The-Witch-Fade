@@ -1,6 +1,6 @@
 # Thợ Mộc Làng — trả SQ-MOC-05.
 
-carpenter (happy): Trời đất, thoáng hẳn con đường! Mới thấy bụi bay mù mịt mà đã sạch bóng hai khúc cây rồi.
-witch: Gỗ khô mục cả rồi, phá không khó lắm.
-carpenter (happy): Ha ha, cô khiêm tốn quá! Cầm lấy chỗ tiền công này đi — để tôi chạy qua bảo Trưởng làng rằng cô đáng tin hơn khối tay lính thuê ngoài kia!
+carpenter (happy): Trời đất, thoáng hẳn con đường! Mới thấy khói bốc nghi ngút mà đã sạch bóng hai khúc cây rồi.
+witch: Gỗ khô thế thì bén lửa nhanh lắm, đốt không khó đâu.
+carpenter (happy): Ha ha, cậu khiêm tốn quá! Cầm lấy chỗ tiền công này đi — để tôi chạy qua bảo Trưởng làng rằng cậu đáng tin hơn khối tay lính thuê ngoài kia!
 [signal arg="quest:complete:sq_moc_05"]

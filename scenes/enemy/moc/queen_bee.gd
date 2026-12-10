@@ -373,6 +373,7 @@ func play_intro(landing_point: Node3D = null) -> void:
 		play_anim(intro_anim)
 		replay_animation()
 	_shake_camera(intro_shake_strength, intro_shake_duration)
+	AudioManager.play_follow(&"queen_bee_roar", self)
 
 	if intro_anim_duration > 0.0:
 		await get_tree().create_timer(intro_anim_duration, false).timeout
