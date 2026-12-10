@@ -39,10 +39,18 @@ func _ready() -> void:
 		return
 	if play_on_ready:
 		# Deferred: đợi Player và các node anh em _ready xong (Player vào group).
-		CutsceneDirector.play.call_deferred(self)
+		_play_when_ready.call_deferred()
 		return
 	assert(trigger_flag != "", "%s: chưa đặt trigger_flag" % name)
 	EventBus.flag_changed.connect(_on_flag_changed)
+
+## Đang vào map qua GameManager (load + làm nóng shader dưới màn đen) thì chờ xong mới chiếu,
+## tránh bước FadeIn làm sáng màn hình khi camera làm nóng còn đang quay.
+func _play_when_ready() -> void:
+	while GameManager.is_changing_area():
+		await get_tree().process_frame
+	if is_inside_tree():
+		CutsceneDirector.play(self)
 
 func _on_flag_changed(flag: String, value: Variant) -> void:
 	if flag == trigger_flag and value:

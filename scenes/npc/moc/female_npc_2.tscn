@@ -9,9 +9,6 @@
 radius = 0.3022461
 height = 1.8791504
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_11uqu"]
-size = Vector3(0.48638916, 1.1807861, 0.5352783)
-
 [sub_resource type="SphereShape3D" id="SphereShape3D_bhqr5"]
 radius = 9.0
 
@@ -36,8 +33,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8775506, 0)
 shape = SubResource("CapsuleShape3D_vguex")
 
 [node name="CollisionShape3D" parent="Direction/Interactable" parent_id_path=PackedInt32Array(827355837) index="0" unique_id=559674431]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.048919678, 0.8300241, 0.47380555)
-shape = SubResource("BoxShape3D_11uqu")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34335053, 0)
 
 [node name="CollisionShape3D" parent="ThreatArea" parent_id_path=PackedInt32Array(119365859) index="0" unique_id=1112709858]
 shape = SubResource("SphereShape3D_bhqr5")

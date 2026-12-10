@@ -20,7 +20,9 @@ func _refresh_if_open() -> void:
 		journal.set_quests(_build_data())
 
 func _on_track_toggled(quest_id: String, tracked: bool) -> void:
-	QuestManager.track(StringName(quest_id) if tracked else &"")
+	# Thất bại (quest không còn hợp lệ) thì vẽ lại để nút không kẹt ở trạng thái sai.
+	if not QuestManager.track(StringName(quest_id) if tracked else &""):
+		_refresh_if_open()
 
 func _build_data() -> Array:
 	var out: Array = []
@@ -57,15 +59,18 @@ func _build_data() -> Array:
 		return a.type < b.type if a.type != b.type else a.id < b.id)
 	return out
 
+## Nhật ký hiện ĐỦ mục tiêu (kể cả bước chưa tới), không phụ thuộc sequential.
+## Ngoại lệ: always_hidden thì bỏ hẳn; hidden_until_reached chưa tới thì hiện "???".
 func _objectives(quest: QuestData, done: bool) -> Array:
-	var indices: Array[int] = []
-	if done:
-		for i in quest.objectives.size():
-			if not quest.objectives[i].always_hidden:
-				indices.append(i)
+	var current := -1 if done else QuestManager.get_current_index(quest)
 	var rows: Array = []
-	for i in indices:
+	for i in quest.objectives.size():
 		var obj: QuestObjective = quest.objectives[i]
+		if obj.always_hidden:
+			continue
+		if obj.hidden_until_reached and current >= 0 and i > current:
+			rows.append({ "text": "???", "state": "todo", "progress": "" })
+			continue
 		# Quest đã trả: không đọc tiến độ — CollectObjective đã bị trừ đồ nên sẽ ra 0/3.
 		var ok: bool = done or obj.is_complete(quest.id, i)
 		var progress := ""

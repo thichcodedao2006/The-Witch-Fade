@@ -35,6 +35,7 @@ QuestDB="*uid://dda5lx0jouuks"
 QuestManager="*uid://5k3g1i3fxbu3"
 CutsceneDirector="*uid://ghm0o1aeftl1"
 PoolManager="*uid://bw2p0s0shlle5"
+AudioManager="*res://scripts/auto_load/managers/audio_manager.gd"
 
 [dialogic]
 

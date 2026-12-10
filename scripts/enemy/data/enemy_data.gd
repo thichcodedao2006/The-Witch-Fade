@@ -42,6 +42,8 @@ enum Aggression { AGGRESSIVE, NEUTRAL }
 
 @export_group("Đặc tính")
 @export var is_boss := false
+## Nhạc khi đánh boss (EventBus.boss_fight_started). Để trống: giữ nhạc khu.
+@export var boss_music: AudioStream
 ## Mini-boss: khống chế ngắn hơn quái thường (theo miniboss_duration_mult của từng hiệu ứng).
 @export var is_miniboss := false
 @export var is_flying := false

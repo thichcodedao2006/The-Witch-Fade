@@ -27,6 +27,9 @@ var _suppress_fish_toast: StringName = &""
 var quest_marker_interval := 0.25
 var _quest_marker_timer := 0.0
 var _quest_marker_ids := {}
+## Vùng khám phá người chơi đang đứng trong (mới nhất ở cuối) và tên khu vực trước khi vào.
+var _zone_stack: Array = []
+var _base_area_name := ""
 	
 func _ready() -> void:
 	if hud == null:
@@ -56,6 +59,9 @@ func _ready() -> void:
 	if hud.consumable_slot:
 		hud.consumable_slot.use_requested.connect(_try_use_ointment)
 	EventBus.reaction_triggered.connect(_on_reaction_triggered)
+	EventBus.discovery_zone_entered.connect(_on_discovery_zone_entered)
+	EventBus.discovery_zone_exited.connect(_on_discovery_zone_exited)
+	EventBus.area_change_started.connect(_on_area_change_started.unbind(1))
 
 	await get_tree().process_frame            # chờ Player, HUD @onready và các component _ready xong
 	if hud.book and hud.book_button:
@@ -90,6 +96,11 @@ func bind_player(p: PlayerCharacter) -> void:
 		p.experience.xp_changed.connect(hud.set_xp)
 		p.experience.level_changed.connect(hud.set_level)
 		p.experience.leveled_up.connect(hud.show_level_up)
+		# Vẽ ngay giá trị đang có (WorldState giữ cấp / XP qua hồi sinh, đổi khu, load save).
+		# Không chờ signal: ExperienceComponent phát _emit_all ở cuối frame đầu, TRƯỚC khi
+		# binder này kịp nối (binder đợi 1 process_frame) → HUD kẹt ở cấp 1.
+		hud.set_level(p.experience.get_level())
+		hud.set_xp(p.experience.get_xp(), p.experience.xp_to_next())
 	if p.skill_caster:
 		hud.bind_skills(p.skill_caster)
 	if _inventory:
@@ -114,6 +125,7 @@ func _process(delta: float) -> void:
 	if _quest_marker_timer <= 0.0:
 		_quest_marker_timer = quest_marker_interval
 		_sync_quest_markers()
+		_sync_place_labels()
 
 func _setup_world_map() -> void:
 	if hud.world_map == null:
@@ -143,7 +155,48 @@ func _sync_quest_markers() -> void:
 			hud.minimap.remove_marker(id)
 	_quest_marker_ids = seen
 
+## Ghi tên các DiscoveryZone đã khám phá lên minimap; gỡ tên của vùng không còn (đổi map).
+func _sync_place_labels() -> void:
+	var seen := {}
+	for z in get_tree().get_nodes_in_group(Constants.Groups.DISCOVERY_ZONE):
+		var zone := z as DiscoveryZone
+		if zone == null or not zone.show_on_map or zone.area_name == "" or not zone.is_discovered():
+			continue
+		var id := "place_%d" % zone.get_instance_id()
+		hud.minimap.set_place_label(id, zone.area_name, zone.get_map_position())
+		seen[id] = true
+	for id in hud.minimap.get_place_ids():
+		if not seen.has(id):
+			hud.minimap.remove_place_label(id)
+
 # =================== Nghe EventBus ===================
+
+func _on_discovery_zone_entered(z: Node, show_banner: bool) -> void:
+	var zone := z as DiscoveryZone
+	if zone == null:
+		return
+	if show_banner and zone.area_name != "":
+		hud.area_banner.show_banner(zone.area_name, zone.sub_text, "", -1.0)
+	_sync_place_labels()                       # tên hiện lên bản đồ ngay, không đợi lượt quét
+	if zone.set_area_label and zone.area_name != "":
+		if _zone_stack.is_empty():
+			_base_area_name = hud.minimap.get_area_name()
+		_zone_stack.erase(zone)
+		_zone_stack.append(zone)
+		hud.minimap.set_area_name(zone.area_name)
+
+func _on_discovery_zone_exited(z: Node) -> void:
+	if not _zone_stack.has(z):
+		return
+	_zone_stack.erase(z)
+	_zone_stack = _zone_stack.filter(func(x): return is_instance_valid(x))
+	hud.minimap.set_area_name(_zone_stack.back().area_name if not _zone_stack.is_empty() else _base_area_name)
+
+## Đổi map: bỏ hết vùng đang đứng, trả nhãn tên khu vực về như cũ.
+func _on_area_change_started() -> void:
+	if not _zone_stack.is_empty():
+		_zone_stack.clear()
+		hud.minimap.set_area_name(_base_area_name)
 
 func _on_damage_dealt(target: Node, result: DamageResult) -> void:
 	var node := target as Node3D

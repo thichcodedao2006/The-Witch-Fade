@@ -2,15 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://b3r8bwpvfeod3" path="res://scenes/npc/npc_base.tscn" id="1_base"]
 [ext_resource type="Resource" uid="uid://cwpu88bfy16si" path="res://resources/npc/moc/castle_servant.tres" id="2_data"]
-[ext_resource type="AnimationLibrary" uid="uid://25xh8nhtg0nu" path="res://assets/characters/npc/NPC12_nguoi_hau/animations/nguoi_hau_animations.tres" id="3_anim"]
-[ext_resource type="Texture2D" uid="uid://dhk7y5hx1kago" path="res://assets/characters/npc/NPC12_nguoi_hau/spritesheets/nguoi_hau_spritesheet.png" id="4_tex"]
+[ext_resource type="AnimationLibrary" uid="uid://d0a6qbajkinrh" path="res://assets/characters/npc_v1/NPC12_nguoi_hau/animations/nguoi_hau_animations.tres" id="3_brjo1"]
+[ext_resource type="Texture2D" uid="uid://8r15k3elcdmx" path="res://assets/characters/npc_v1/NPC12_nguoi_hau/spritesheets/nguoi_hau_spritesheet.png" id="4_wukrr"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.32
 height = 1.75
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_talk"]
-size = Vector3(2, 1.8, 2)
 
 [node name="CastleServant" unique_id=1024748399 node_paths=PackedStringArray("interactable") instance=ExtResource("1_base")]
 data = ExtResource("2_data")
@@ -23,16 +20,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
 shape = SubResource("CapsuleShape3D_body")
 
 [node name="CollisionShape3D" parent="Direction/Interactable" parent_id_path=PackedInt32Array(827355837) index="0" unique_id=559674431]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0.4)
-shape = SubResource("BoxShape3D_talk")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25454414, 0)
 
 [node name="AnimationPlayer" parent="." index="3" unique_id=1921030827]
-libraries/ = ExtResource("3_anim")
+libraries/ = ExtResource("3_brjo1")
 
 [node name="Sprite3D" parent="." index="4" unique_id=680664117]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
-texture = ExtResource("4_tex")
-vframes = 104
+offset = Vector2(0, 56)
+texture = ExtResource("4_wukrr")
+hframes = 16
+vframes = 42
+frame = 224
 
 [node name="PromptPoint" parent="." index="5" unique_id=1157142945]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.160625, 0)
