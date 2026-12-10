@@ -126,19 +126,19 @@ func _set_tutorial(step: StringName) -> void:
 	match step:
 		&"wait":
 			title = "Bước 1/3 · Chờ cá cắn"
-			body = "Quan sát mặt nước và chờ dấu [!] hiện trên phao. Đừng vội bấm [E] sớm!"
+			body = "Quan sát mặt nước và chờ dấu [!] hiện trên phao. Đừng vội bấm [F] sớm!"
 		&"wait_early":
 			title = "Bước 1/3 · Khoan đã!"
-			body = "Chưa có cá cắn đâu! Hãy chờ phao chìm hẳn và dấu [!] bật lên rồi mới nhấn [E]."
+			body = "Chưa có cá cắn đâu! Hãy chờ phao chìm hẳn và dấu [!] bật lên rồi mới nhấn [F]."
 		&"bite":
 			title = "Bước 2/3 · Giật cần!"
-			body = "Cá cắn mồi rồi! Nhấn [E] ngay để giật cần (đang tạm dừng chờ bạn thao tác)."
+			body = "Cá cắn mồi rồi! Nhấn [F] ngay để giật cần (đang tạm dừng chờ bạn thao tác)."
 		&"reel":
 			title = "Bước 3/3 · Kéo cá vào bờ"
-			body = "Nhấp [E] liên tục để đẩy kim vào vùng sáng trên vòng tròn cho tới khi đầy thanh kéo."
+			body = "Nhấp [F] liên tục để đẩy kim vào vùng sáng trên vòng tròn cho tới khi đầy thanh kéo."
 		&"reel_in_zone":
 			title = "Bước 3/3 · Giữ vững nhịp!"
-			body = "Đúng rồi! Tiếp tục nhấp [E] đều tay giữ kim trong vùng sáng để kéo cá lên bờ."
+			body = "Đúng rồi! Tiếp tục nhấp [F] đều tay giữ kim trong vùng sáng để kéo cá lên bờ."
 		_:
 			tutorial_panel.visible = false
 			return
