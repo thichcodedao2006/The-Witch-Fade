@@ -17,6 +17,8 @@ const TAB_STYLES := {
 	"Nhiệm vụ": "Green",
 	"Bản đồ": "Purple",
 	"Tài liệu": "Red",
+	"Âm thanh": "Purple",
+	"Điều khiển": "Amber",
 }
 
 ## Tên tab đang mở (trùng metadata tab_name trên nút bookmark).

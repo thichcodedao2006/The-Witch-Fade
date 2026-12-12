@@ -28,6 +28,7 @@
 [ext_resource type="Resource" path="res://resources/tutorials/tutorial_book_skills.tres" id="tut_skills"]
 [ext_resource type="Resource" path="res://resources/tutorials/tutorial_book_journal.tres" id="tut_journal"]
 
+[ext_resource type="PackedScene" path="res://ui/scenes/settings/game_settings.tscn" id="game_settings"]
 [node name="HUD" type="CanvasLayer" unique_id=2012168031]
 script = ExtResource("1_x")
 
@@ -311,3 +312,5 @@ script = ExtResource("tut_book")
 inventory_sequence = ExtResource("tut_inv")
 skills_sequence = ExtResource("tut_skills")
 journal_sequence = ExtResource("tut_journal")
+
+[node name="GameSettings" parent="." instance=ExtResource("game_settings")]

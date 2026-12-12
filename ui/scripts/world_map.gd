@@ -6,7 +6,6 @@ extends Control
 
 const PLAYER_ICON := preload("res://assets/ui/Man_01_HUD/02_Minimap/MM_Player.png")
 
-@export var key_toggle: Key = KEY_M
 @export var pause_game := true
 ## Lề quanh khung bản đồ (px trong khung thiết kế 1920×1080).
 @export var margin := 90.0
@@ -229,13 +228,10 @@ func _draw_rings() -> void:
 # =================== Nhập liệu ===================
 
 func _unhandled_input(e: InputEvent) -> void:
-	var k := e as InputEventKey
-	if k and k.pressed and not k.echo:
-		var code: Key = k.physical_keycode if k.physical_keycode != KEY_NONE else k.keycode
-		if code == key_toggle:
-			toggle()
-			get_viewport().set_input_as_handled()
-			return
+	if e.is_action_pressed(&"open_map") and not e.is_echo():   # đổi được trong Cài đặt → Điều khiển
+		toggle()
+		get_viewport().set_input_as_handled()
+		return
 	if not visible:
 		return
 	if e.is_action_pressed("ui_cancel"):

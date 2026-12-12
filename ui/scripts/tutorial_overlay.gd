@@ -70,6 +70,7 @@ func _init() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 func _ready() -> void:
+	add_to_group(&"esc_menu_blocker")    # đang hiện hướng dẫn thì Esc không bật menu Cài đặt
 	if sequence == null or sequence.steps.is_empty():
 		push_warning("TutorialOverlay: chưa có sequence / steps")
 		_finish.call_deferred()
