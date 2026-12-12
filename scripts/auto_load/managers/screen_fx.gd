@@ -37,15 +37,21 @@ func _ready() -> void:
 
 ## Rung 1 phát (artifact shake(a)): 3 nhẹ · 6 vừa · 11 mạnh · 16 cực đại. Cộng dồn, tắt dần 1,25/s.
 func shake(amount: float) -> void:
+	if not TWFSettings.shake_enabled():
+		return
 	_trauma = minf(1.0, maxf(_trauma, amount / 10.0) + amount / 60.0)
 
 ## Rung đều tối thiểu amount trong seconds giây thật (gọi mỗi frame để rung liên tục).
 func rumble(amount: float, seconds := 0.09) -> void:
+	if not TWFSettings.shake_enabled():
+		return
 	_rumble = maxf(_rumble, amount / 10.0)
 	_rumble_until = maxf(_rumble_until, _real() + seconds)
 
 ## Giật màn theo hướng (px màn hình, Vector2.DOWN = giật xuống), hồi nhanh.
 func kick(dir: Vector2, px: float) -> void:
+	if not TWFSettings.shake_enabled():
+		return
 	_kick += dir * px
 
 func _process(_delta: float) -> void:
@@ -133,7 +139,7 @@ func undim(fade := 0.2) -> void:
 
 ## Chớp sáng toàn màn hình (vụ nổ lớn): hiện ngay ở độ đậm strength rồi mờ dần trong fade giây thật.
 func flash(strength := 0.9, fade := 0.35, color := Color(1.0, 0.97, 0.88)) -> void:
-	if _flash_rect == null:
+	if _flash_rect == null or not TWFSettings.flash_enabled():
 		return
 	if _flash_tween and _flash_tween.is_valid():
 		_flash_tween.kill()

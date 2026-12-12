@@ -17,6 +17,8 @@ func _ready() -> void:
 
 ## Rung camera. Đang rung mạnh hơn thì bỏ qua lệnh yếu hơn (giống CameraRig cũ).
 func shake(strength: float, duration: float) -> void:
+	if not TWFSettings.shake_enabled():
+		return
 	var amp := strength * amplitude_per_meter
 	if emitter.is_emitting() and amp < emitter.noise.amplitude:
 		return

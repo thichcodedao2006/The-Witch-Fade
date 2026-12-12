@@ -65,6 +65,7 @@ var _slide_tween: Tween
 
 
 func _ready() -> void:
+	add_to_group(&"esc_menu_blocker")    # đang mở shop thì Esc không bật menu Cài đặt
 	visible = false
 	confirm_overlay.visible = false
 	close_btn.pressed.connect(_request_close)
@@ -326,8 +327,6 @@ func _unhandled_input(e: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	# Chặn các phím tắt mở Sổ / Bản đồ khi đang mở shop
-	var k := e as InputEventKey
-	if k and k.pressed:
-		var code: Key = k.physical_keycode if k.physical_keycode != KEY_NONE else k.keycode
-		if code in [KEY_I, KEY_K, KEY_J, KEY_M]:
+	for a in [&"open_inventory", &"open_skills", &"open_journal", &"open_map"]:
+		if e.is_action_pressed(a):
 			get_viewport().set_input_as_handled()

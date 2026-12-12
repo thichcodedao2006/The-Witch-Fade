@@ -134,6 +134,7 @@ var _active_monologue_timeline: String = ""
 
 
 func _ready() -> void:
+	add_to_group(&"esc_menu_blocker")    # đang câu (unhandled_input bật) thì Esc không bật menu Cài đặt
 	if interactable:
 		interactable.interacted.connect(_on_interacted)
 	if line_mesh:

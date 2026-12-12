@@ -17,9 +17,6 @@ const FLIP_VIEW_SIZE := Vector2(1720.0, 1060.0)
 const FLIP_CAMERA_FOV := 20.0
 const BOOK_CENTER := Vector2(898.0, 542.0)
 
-@export var key_inventory: Key = KEY_I
-@export var key_skills: Key = KEY_K
-@export var key_journal: Key = KEY_J
 @export var key_prev: Key = KEY_Q
 @export var key_next: Key = KEY_E
 ## Tạm dừng game (GameManager → MENU) khi sổ mở.
@@ -696,18 +693,27 @@ func _unhandled_input(e: InputEvent) -> void:
 		close()
 		get_viewport().set_input_as_handled()
 		return
+	if e.is_echo():
+		return
+	# Phím mở Sổ là action (đổi được trong Cài đặt → Điều khiển).
+	if e.is_action_pressed(&"open_inventory"):
+		toggle("Túi đồ")
+		get_viewport().set_input_as_handled()
+		return
+	if e.is_action_pressed(&"open_skills"):
+		toggle("Kỹ năng")
+		get_viewport().set_input_as_handled()
+		return
+	if e.is_action_pressed(&"open_journal"):
+		toggle("Nhiệm vụ")
+		get_viewport().set_input_as_handled()
+		return
 	var k := e as InputEventKey
-	if k == null or not k.pressed or k.echo:
+	if k == null or not k.pressed:
 		return
 	var code: Key = k.physical_keycode if k.physical_keycode != KEY_NONE else k.keycode
 	var handled := true
-	if code == key_inventory:
-		toggle("Túi đồ")
-	elif code == key_skills:
-		toggle("Kỹ năng")
-	elif code == key_journal:
-		toggle("Nhiệm vụ")
-	elif visible and not _opening and not _closing and code == key_prev:
+	if visible and not _opening and not _closing and code == key_prev:
 		_step(-1)
 	elif visible and not _opening and not _closing and code == key_next:
 		_step(1)

@@ -51,6 +51,28 @@ func toggle_pause() -> void:
 	elif state == Constants.GameState.PAUSED:
 		set_state(Constants.GameState.PLAYING)
 
+## Về Main Menu (nút trong Settings lúc đang chơi). Không tự lưu: muốn lưu thì gọi SaveManager.save_game() trước.
+func return_to_main_menu() -> void:
+	if _is_changing:
+		return
+	_is_changing = true
+	set_state(Constants.GameState.LOADING)       # bỏ pause để tween fade chạy
+	await fade_to(1.0, FADE_TIME, Color.BLACK)
+	if Dialogic.current_timeline != null:
+		Dialogic.end_timeline()
+	var err := get_tree().change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
+	if err != OK:
+		push_error("GameManager.return_to_main_menu: lỗi đổi scene (%d)" % err)
+	_player = null
+	_world = null
+	_current_area = null
+	current_area_path = ""
+	current_spawn_id = ""
+	set_state(Constants.GameState.PLAYING)
+	_is_changing = false
+	await get_tree().process_frame
+	await fade_to(0.0, 0.3)
+
 # ---------- Chuyển khu vực ----------
 
 func is_changing_area() -> bool:
