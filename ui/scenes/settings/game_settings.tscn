@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Icon_Controls.svg" id="11_g"]
 [ext_resource type="AudioStream" path="res://assets/audio/CleytonRX - Battle RPG Theme.mp3" id="12_g"]
 [ext_resource type="AudioStream" path="res://assets/audio/spell-cast.ogg" id="13_g"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Tooltip_Panel.png" id="14_tip"]
 
 [sub_resource type="StyleBoxTexture" id="Track"]
 content_margin_top = 6.0
@@ -63,6 +64,21 @@ texture_margin_right = 10.0
 texture_margin_bottom = 10.0
 modulate_color = Color(1.15, 1.1, 1.05, 1)
 
+[sub_resource type="StyleBoxTexture" id="TipPanel"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+texture = ExtResource("14_tip")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
 [sub_resource type="Theme" id="BindTheme"]
 Button/colors/font_color = Color(0.851, 0.7961, 0.6902, 1)
 Button/colors/font_hover_color = Color(0.957, 0.902, 0.769, 1)
@@ -73,6 +89,8 @@ Button/styles/normal = SubResource("Keycap")
 Button/styles/hover = SubResource("KeycapHover")
 Button/styles/pressed = SubResource("KeycapHover")
 Button/styles/focus = SubResource("KeycapHover")
+TooltipLabel/font_sizes/font_size = 6
+TooltipPanel/styles/panel = SubResource("TipPanel")
 
 [sub_resource type="StyleBoxTexture" id="Popup"]
 content_margin_left = 44.0
