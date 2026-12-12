@@ -38,6 +38,9 @@ class_name TWFMainMenu
 ## Video chưa có: tải và chờ tối đa chừng ấy giây (thanh tải hiện ở đáy màn đen).
 ## Hết giờ thì vào game không có video. 0 = không chờ.
 @export var intro_download_wait := 60.0
+## Bản build Web: bấm "Bắt đầu chơi" thì bỏ qua tải + chiếu video mở đầu, nạp thẳng start_scene (wood).
+## Bản export lên trình duyệt (feature "web") cũng tự bỏ qua video, kể cả khi ô này tắt.
+@export var web_build := false
 
 const VIDEO_CACHE_DIR := "user://videos"
 ## Node tải nằm dưới root (không thuộc menu) → vào game rồi vẫn tải tiếp, lần sau mở game có sẵn.
@@ -175,6 +178,10 @@ func _begin_new_game() -> void:
 ## wood.tscn chỉ bắt đầu nạp SAU video (trong start_game), để video không bị giật vì nạp map song song.
 func _play_intro_then_start() -> void:
 	AudioManager.stop_music(0.5)
+	if _skip_intro():                        # Web: không tải / chiếu video, vào thẳng map (vẫn nạp dưới màn đen)
+		GameManager.set_fade_alpha(1.0)
+		_begin_new_game()
+		return
 	_start_video_download()                  # chưa có video → bắt đầu tải, hiện thanh tải trên màn đen
 	await _wait_for_download()
 	if is_instance_valid(_load_layer):
@@ -185,6 +192,10 @@ func _play_intro_then_start() -> void:
 		await _play_intro_video(video, _load_intro_audio())
 	GameManager.set_fade_alpha(1.0)          # màn đen GameManager (layer 100) che tiếp khi menu bị gỡ
 	_begin_new_game()
+
+## Bỏ qua video mở đầu khi bật web_build hoặc đang chạy bản export Web.
+func _skip_intro() -> bool:
+	return web_build or OS.has_feature("web")
 
 ## Phát video toàn màn hình trên mọi lớp (layer 110 > màn đen 100), giữ đúng tỉ lệ, có viền đen.
 ## Tiếng phát riêng (intro_audio); hình chạy nhanh hơn tiếng thì tạm dừng hình cho tiếng đuổi kịp.
