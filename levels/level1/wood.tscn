@@ -1746,6 +1746,8 @@ ambience_2_volume_db = -12.0
 [node name="TutorialHudIntro" type="Node" parent="." unique_id=1816087198]
 script = ExtResource("tut_trigger")
 sequence = ExtResource("tut_hud_intro")
+require_flags = Array[String](["story.entity_joined"])
+delay = 2.2
 
 [node name="AmbientSounds" type="Node3D" parent="." unique_id=262123657]
 
