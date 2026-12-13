@@ -198,6 +198,14 @@ func play_at(id: StringName, pos: Vector3, fallback: StringName = &"") -> AudioS
 func play_follow(id: StringName, target: Node3D) -> void:
 	play_cue_follow(_cue(id), target)
 
+## Tắt mọi tiếng đang phát của cue id (vd. skill bị ngắt giữa chừng), nhỏ dần trong fade giây.
+func stop_sound(id: StringName, fade := 0.1) -> void:
+	var cue := _cue(id)
+	if cue == null:
+		return
+	for p in _playing_of(cue):
+		_fade(p, -80.0, fade, true)
+
 func play_cue(cue: SoundCue) -> AudioStreamPlayer:
 	if not _can_play(cue):
 		return null
@@ -280,6 +288,10 @@ func _take(pool: Array) -> Node:
 	return oldest
 
 func _mark(p: Node, cue: SoundCue) -> void:
+	var tw: Variant = p.get_meta(&"fade", null)  # player tái sử dụng khi đang fade tắt: bỏ tween cũ
+	if tw is Tween and (tw as Tween).is_valid():
+		(tw as Tween).kill()
+	p.remove_meta(&"fade")
 	p.remove_meta(&"follow")                   # player tái sử dụng: bỏ bám vật cũ
 	p.set_meta(&"cue", cue)
 	p.set_meta(&"t", Time.get_ticks_msec())

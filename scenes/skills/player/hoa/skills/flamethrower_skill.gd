@@ -4,8 +4,9 @@ extends SkillInstance
 ## HOA-01 Phóng Hỏa: giữ phím → nón ngắm; thả phím → gồng windup giây → phun lửa duration giây.
 ## Vừa đi vừa phun (chậm theo move_speed_mult). Luồng lửa xoay chậm theo con trỏ (turn_speed_deg), thân quay theo 8 hướng.
 ## Dùng skill khác, đánh thường, lướt, chết, bị khóa điều khiển, bị đánh (Hurt) hoặc rơi (Fall)
-## → lửa tắt (đang gồng thì hủy đòn và trả hồi chiêu).
-## Hồi chiêu bắt đầu khi lửa tắt.
+## → lửa tắt và tắt tiếng (đang gồng thì hủy đòn và trả hồi chiêu).
+## Hồi chiêu đặt một lần lúc bấm (windup + duration + cooldown) và cứ thế đếm lùi,
+## lửa tắt sớm cũng không đặt lại.
 ## Animation: channel_start_anim (một lần) → channel_anim khi đứng / channel_walk_anim khi đi.
 
 @export var stream_scene: PackedScene
@@ -192,6 +193,7 @@ func stop_channel(clear_anim := true) -> void:
 		return
 	if _channeling and is_instance_valid(_stream):
 		_clear_anim = clear_anim
+		_stop_sound()                           # bị ngắt giữa chừng: tắt tiếng phun
 		_stream.stop()                          # phát finished → _on_stream_ended
 
 ## Bị ngắt khi chưa ra lửa: mất đòn, trả hồi chiêu (giống nhịp gồng của Tàn Lửa).
@@ -199,6 +201,7 @@ func _cancel_windup(clear_anim: bool) -> void:
 	_winding = false
 	_anim_token += 1
 	_clear_anim = clear_anim
+	_stop_sound()
 	_end_effects()
 	if is_instance_valid(_sc):
 		_sc.clear_cooldown(data.id)
@@ -217,7 +220,9 @@ func _on_stream_ended() -> void:
 	_anim_token += 1                            # hủy lệnh nối loop còn chờ
 	_stream = null
 	_end_effects()
-	if is_instance_valid(_sc):
+	# Hồi chiêu đã chạy từ lúc bấm (SkillCaster cộng get_cooldown_delay()); giữ nguyên để
+	# đồng hồ không nhảy (vd. 11 s → 5 s khi bị ngắt). Chỉ đặt khi vì lý do nào đó đã hết.
+	if is_instance_valid(_sc) and _sc.get_cooldown_left(data) <= 0.0:
 		_sc.start_cooldown(data.id, data.get_cooldown(_level))
 
 ## Gỡ khóa mặt, gỡ làm chậm, gỡ anim phủ.
@@ -230,6 +235,10 @@ func _end_effects() -> void:
 			caster.stats.remove_by_source(_slow_source())
 		if _clear_anim:
 			caster.clear_overlay_animation()
+
+## Tắt tiếng phun (cue trùng id skill, do AudioManager phát lúc skill_cast).
+func _stop_sound() -> void:
+	AudioManager.stop_sound(data.id if data else skill_id, 0.15)
 
 func _anim_len(anim: StringName) -> float:
 	if anim == &"" or not is_instance_valid(caster):

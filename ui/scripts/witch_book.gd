@@ -269,6 +269,13 @@ func _fit_flip_layer() -> void:
 			_hold_frame.size = scr / s
 	if _trans_layer and is_instance_valid(_trans_layer):
 		TWFUI.fit_control_centered(_trans_layer, scr)
+	# Mốc focus của tutorial: căn giữa y như các trang sổ (fit_control_centered).
+	# Mốc được vẽ trong editor ở khung 480×270 = trang scale 0.25.
+	var fp := get_node_or_null("FocusPoint") as Control
+	if fp:
+		var fs: float = minf(scr.x / TWFUI.SCREEN.x, scr.y / TWFUI.SCREEN.y)
+		fp.scale = Vector2.ONE * (fs / 0.25)
+		fp.position = ((scr - TWFUI.SCREEN * fs) * 0.5).floor()
 
 func is_open() -> bool:
 	return visible

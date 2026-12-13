@@ -87,6 +87,7 @@ wait_time = 1.0
 script = ExtResource("4_0js67")
 timeline = "opening_arrival"
 auto_advance = true
+allow_skip = true
 
 [node name="CircleClose" type="Node3D" parent="." unique_id=1203457010]
 script = ExtResource("9_circle")
@@ -101,6 +102,7 @@ duration = 0.6
 script = ExtResource("4_0js67")
 timeline = "opening_arrival_witch"
 auto_advance = true
+allow_skip = true
 
 [node name="StandIdle" type="Node3D" parent="." unique_id=1203457011]
 script = ExtResource("10_panim")
@@ -110,6 +112,7 @@ anim = "idle"
 script = ExtResource("4_0js67")
 timeline = "opening_scout"
 auto_advance = true
+allow_skip = true
 
 [node name="BarsOut" type="Node3D" parent="." unique_id=1203457012]
 script = ExtResource("8_lbox")

@@ -47,3 +47,4 @@ done_flag = "tutorial.hud_intro"
 portrait = ExtResource("3_neutral")
 talk_frames = Array[Texture2D]([ExtResource("4_talk0"), ExtResource("5_talk1"), ExtResource("6_talk2")])
 steps = Array[ExtResource("2_step")]([SubResource("Step_intro"), SubResource("Step_bars"), SubResource("Step_level"), SubResource("Step_basic"), SubResource("Step_slots"), SubResource("Step_minimap"), SubResource("Step_outro")])
+panel_placement = 1
