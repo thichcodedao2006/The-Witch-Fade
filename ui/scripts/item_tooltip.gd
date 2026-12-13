@@ -57,7 +57,7 @@ func show_item(item: Dictionary, player_level: int, compare_name: String, compar
 		compare_head.text = ("So với đang mặc: %s" % compare_name) if compare_name != "" else "Ô này đang trống"
 		compare_head.visible = not item.get("equipped", false)
 		_fill(compare, compare_lines if compare_head.visible else [])
-		footer.text = "Chuột trái: %s · Chuột phải: %s" % ["Tháo" if item.get("equipped", false) else "Trang bị", "Mở khoá" if item.get("locked", false) else "Khoá"]
+		footer.text = "Chuột trái: Tùy chọn · Chuột phải: %s" % ["Mở khoá" if item.get("locked", false) else "Khoá"]
 	else:
 		var cat: String = item.get("category", "material")
 		var cm: Array = CATEGORY_META.get(cat, CATEGORY_META["material"])
@@ -82,7 +82,7 @@ func show_item(item: Dictionary, player_level: int, compare_name: String, compar
 		lore.visible = lore.text != ""
 		compare_head.visible = false
 		_fill(compare, [])
-		footer.text = "Chuột trái: Sử dụng" if cat == "consumable" else "Vật phẩm trong túi đồ"
+		footer.text = "Chuột trái: Tùy chọn · Kéo vào ô dùng nhanh" if item.get("can_use", false) else "Vật phẩm trong túi đồ"
 	visible = true
 	await get_tree().process_frame
 	_place(at)

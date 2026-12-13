@@ -8,6 +8,9 @@ class_name TWFSkillBar
 
 var caster: SkillCaster
 
+func _ready() -> void:
+	TWFSettings.add_keybind_listener(refresh)
+
 ## Nối thanh skill với SkillCaster của Player. Gọi lại khi Player được tạo mới.
 func bind(p_caster: SkillCaster) -> void:
 	if caster and caster.loadout_changed.is_connected(refresh):

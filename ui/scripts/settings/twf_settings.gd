@@ -40,6 +40,7 @@ const DEFAULTS := {
 
 ## Phím đã đổi: action -> Array[InputEvent]. Action không có ở đây = dùng mặc định của Project Settings.
 static var _binds: Dictionary = {}
+static var _keybind_listeners: Array[Callable] = []
 
 static var _data: Dictionary = {}
 static var _loaded := false
@@ -203,11 +204,21 @@ static func _apply_particles(p: Node) -> void:
 # ---------------------------------------------------------------- Điều khiển
 ## Action mở Sổ / Bản đồ: thêm lúc chạy (không sửa project.godot) để đổi phím được.
 const EXTRA_ACTIONS := {
-	&"open_inventory": KEY_I,
-	&"open_skills": KEY_K,
-	&"open_journal": KEY_J,
+	&"open_book": KEY_TAB,
 	&"open_map": KEY_M,
 }
+
+static func add_keybind_listener(cb: Callable) -> void:
+	if not _keybind_listeners.has(cb):
+		_keybind_listeners.append(cb)
+
+static func _notify_keybinds_changed() -> void:
+	var alive: Array[Callable] = []
+	for cb in _keybind_listeners:
+		if cb.is_valid():
+			alive.append(cb)
+			cb.call()
+	_keybind_listeners = alive
 ## Số ô phím mỗi action hiện trên UI (chính + phụ).
 const SLOTS := 2
 const MOUSE_NAMES := {
@@ -319,12 +330,14 @@ static func apply_keybinds() -> void:
 		InputMap.action_erase_events(action)
 		for e in _binds.get(action, default_events(action)):
 			InputMap.action_add_event(action, e)
+	_notify_keybinds_changed()
 
 static func _set_events(action: StringName, events: Array) -> void:
 	_binds[action] = events
 	InputMap.action_erase_events(action)
 	for e in events:
 		InputMap.action_add_event(action, e)
+	_notify_keybinds_changed()
 
 ## Event gán được làm phím: bàn phím / nút chuột (trừ cuộn) / nút tay cầm, đang nhấn.
 static func is_bindable(e: InputEvent) -> bool:

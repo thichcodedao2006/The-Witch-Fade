@@ -8,6 +8,7 @@ signal pressed
 
 @onready var book_icon: TextureRect = $BookIcon
 @onready var key_badge: Control = $KeyBadge
+@onready var key_label: Label = $KeyBadge/Label
 @onready var new_badge: Control = $NewBadge
 
 var _hover_tween: Tween
@@ -19,6 +20,14 @@ func _ready() -> void:
 	mouse_entered.connect(_on_hover.bind(true))
 	mouse_exited.connect(_on_hover.bind(false))
 	book_icon.pivot_offset = book_icon.size * 0.5
+	refresh_key_label()
+	TWFSettings.add_keybind_listener(refresh_key_label)
+
+func refresh_key_label() -> void:
+	if not is_node_ready() or key_label == null:
+		return
+	var k := TWFSkillSlot.key_label(&"open_book")
+	key_label.text = k if k != "" else "Tab"
 
 func _gui_input(e: InputEvent) -> void:
 	var mb := e as InputEventMouseButton
