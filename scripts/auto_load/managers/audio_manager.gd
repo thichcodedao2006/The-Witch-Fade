@@ -17,6 +17,14 @@ const POOL_2D := 12
 const POOL_3D := 24
 const DEFAULT_FADE := 1.5
 const LISTENER_HEIGHT := 1.5
+## Nhân chung cho unit_size và max_distance của MỌI cue 3D (chỉnh một chỗ cho cả game).
+## 2.0: tiếng ở mép màn hình (~17 m) chỉ nhỏ đi ~3 dB thay vì ~9 dB.
+const DISTANCE_SCALE := 2.0
+## Lọc bớt âm cao theo khoảng cách của Godot (mặc định -24 dB làm tiếng vút / nổ bị bí, nghe như ở xa).
+## 0 = tắt hẳn.
+const DISTANCE_MUFFLE_DB := -6.0
+## Độ lệch trái/phải theo vị trí (mặc định 1 = lệch hẳn một bên). 0.5: vẫn biết hướng mà không bị hụt tai.
+const PANNING_STRENGTH := 0.5
 const DUCK_PAUSED := -10.0                   # hạ nhạc khi tạm dừng
 const DUCK_DIALOGUE := -6.0                  # hạ nhạc khi hội thoại
 const DUCK_TIME := 0.35
@@ -77,6 +85,8 @@ func _ready() -> void:
 	for i in POOL_3D:
 		var p3 := AudioStreamPlayer3D.new()
 		p3.process_mode = Node.PROCESS_MODE_PAUSABLE   # pause game → tiếng trong thế giới dừng theo
+		p3.attenuation_filter_db = DISTANCE_MUFFLE_DB
+		p3.panning_strength = PANNING_STRENGTH
 		add_child(p3)
 		_pool_3d.append(p3)
 	_listener = AudioListener3D.new()
@@ -177,15 +187,24 @@ func play_ui(id: StringName) -> void:
 	play_cue(_cue(id))
 
 ## Tiếng tại một điểm trong thế giới (nhỏ dần theo khoảng cách tới Player).
-func play_at(id: StringName, pos: Vector3, fallback: StringName = &"") -> void:
+## Trả về player đang phát (null nếu bị chặn) để nơi gọi chỉnh pitch / âm lượng riêng.
+func play_at(id: StringName, pos: Vector3, fallback: StringName = &"") -> AudioStreamPlayer3D:
 	var cue := _cue(id)
 	if cue == null and fallback != &"":
 		cue = _cue(fallback)
-	play_cue_at(cue, pos)
+	return play_cue_at(cue, pos)
 
 ## Tiếng bám theo một node đang di chuyển (lốc lá, ong vỗ cánh, đạn bay). Node bị xóa thì tiếng tắt.
 func play_follow(id: StringName, target: Node3D) -> void:
 	play_cue_follow(_cue(id), target)
+
+## Tắt mọi tiếng đang phát của cue id (vd. skill bị ngắt giữa chừng), nhỏ dần trong fade giây.
+func stop_sound(id: StringName, fade := 0.1) -> void:
+	var cue := _cue(id)
+	if cue == null:
+		return
+	for p in _playing_of(cue):
+		_fade(p, -80.0, fade, true)
 
 func play_cue(cue: SoundCue) -> AudioStreamPlayer:
 	if not _can_play(cue):
@@ -207,8 +226,8 @@ func play_cue_at(cue: SoundCue, pos: Vector3) -> AudioStreamPlayer3D:
 	p.bus = cue.bus
 	p.volume_db = cue.volume_db + randf_range(-cue.random_volume_db, cue.random_volume_db)
 	p.pitch_scale = cue.pitch * (1.0 + randf_range(-cue.random_pitch, cue.random_pitch))
-	p.max_distance = cue.max_distance
-	p.unit_size = cue.unit_size
+	p.max_distance = cue.max_distance * DISTANCE_SCALE
+	p.unit_size = cue.unit_size * DISTANCE_SCALE
 	p.global_position = pos
 	_mark(p, cue)
 	p.play()
@@ -231,17 +250,31 @@ func _can_play(cue: SoundCue) -> bool:
 	var now := Time.get_ticks_msec() / 1000.0
 	if now - float(_last_time.get(cue, -100.0)) < cue.min_interval:
 		return false
-	var count := 0
-	for p in _pool_2d:
-		if p.playing and p.get_meta(&"cue", null) == cue:
-			count += 1
-	for p in _pool_3d:
-		if p.playing and p.get_meta(&"cue", null) == cue:
-			count += 1
-	if count >= cue.max_instances:
-		return false
+	var same := _playing_of(cue)
+	if same.size() >= cue.max_instances:
+		if not cue.steal_oldest:
+			return false
+		_oldest(same).stop()      # đuôi tiếng cũ đã nhỏ, cắt ngay không nghe thấy
 	_last_time[cue] = now
 	return true
+
+## Các player đang phát cue này (cả 2D và 3D).
+func _playing_of(cue: SoundCue) -> Array[Node]:
+	var out: Array[Node] = []
+	for p in _pool_2d:
+		if p.playing and p.get_meta(&"cue", null) == cue:
+			out.append(p)
+	for p in _pool_3d:
+		if p.playing and p.get_meta(&"cue", null) == cue:
+			out.append(p)
+	return out
+
+func _oldest(players: Array[Node]) -> Node:
+	var oldest: Node = players[0]
+	for p in players:
+		if int(p.get_meta(&"t", 0)) < int(oldest.get_meta(&"t", 0)):
+			oldest = p
+	return oldest
 
 ## Lấy player rảnh; hết thì lấy cái đã phát lâu nhất.
 func _take(pool: Array) -> Node:
@@ -255,6 +288,10 @@ func _take(pool: Array) -> Node:
 	return oldest
 
 func _mark(p: Node, cue: SoundCue) -> void:
+	var tw: Variant = p.get_meta(&"fade", null)  # player tái sử dụng khi đang fade tắt: bỏ tween cũ
+	if tw is Tween and (tw as Tween).is_valid():
+		(tw as Tween).kill()
+	p.remove_meta(&"fade")
 	p.remove_meta(&"follow")                   # player tái sử dụng: bỏ bám vật cũ
 	p.set_meta(&"cue", cue)
 	p.set_meta(&"t", Time.get_ticks_msec())

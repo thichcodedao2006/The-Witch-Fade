@@ -295,7 +295,7 @@ func _screen_xform(c: CanvasItem) -> Transform2D:
 		vp = cont.get_viewport()
 	return xf
 
-## Đặt khung thoại cạnh khung sáng: ưu tiên phía dưới, không đủ chỗ thì phía trên, rồi hai bên.
+## Đặt khung thoại theo sequence.panel_placement.
 func _place_panel() -> void:
 	if _panel == null or _done:
 		return
@@ -303,27 +303,58 @@ func _place_panel() -> void:
 	var ps := _panel.get_combined_minimum_size()
 	_panel.size = ps
 	var m := screen_margin
-	var pos := Vector2((s.x - ps.x) * 0.5, s.y * 0.62 - ps.y * 0.5)
-	if _spot_on:
-		var hole := Rect2(_spot.position, _spot.size)
-		if _move_tween and _move_tween.is_valid() and _move_tween.is_running():
-			var t: Variant = _target_rect(sequence.steps[_index])
-			if t is Rect2:
-				hole = t
-		var below := hole.end.y + panel_gap
-		var above := hole.position.y - panel_gap - ps.y
-		var cx := hole.get_center().x - ps.x * 0.5
-		if below + ps.y <= s.y - m:
-			pos = Vector2(cx, below)
-		elif above >= m:
-			pos = Vector2(cx, above)
-		elif hole.end.x + panel_gap + ps.x <= s.x - m:
-			pos = Vector2(hole.end.x + panel_gap, hole.get_center().y - ps.y * 0.5)
+	var mode := sequence.panel_placement
+	var pos := (s - ps) * 0.5                                  # giữa màn hình
+	if mode == TutorialSequence.PanelPlacement.AUTO:
+		pos.y = s.y * 0.62 - ps.y * 0.5
+	if _spot_on and mode != TutorialSequence.PanelPlacement.CENTER:
+		var hole := _current_hole()
+		if mode == TutorialSequence.PanelPlacement.OPPOSITE_SIDE:
+			pos = _pos_opposite(hole, ps, s)
 		else:
-			pos = Vector2(hole.position.x - panel_gap - ps.x, hole.get_center().y - ps.y * 0.5)
+			pos = _pos_auto(hole, ps, s)
 	pos.x = clampf(pos.x, m, maxf(m, s.x - ps.x - m))
 	pos.y = clampf(pos.y, m, maxf(m, s.y - ps.y - m))
 	_panel.position = pos
+
+## Vùng sáng đang nhắm tới (khung còn đang trượt thì lấy đích đến để khung thoại không nhảy theo).
+func _current_hole() -> Rect2:
+	var hole := Rect2(_spot.position, _spot.size)
+	if _move_tween and _move_tween.is_valid() and _move_tween.is_running():
+		var t: Variant = _target_rect(sequence.steps[_index])
+		if t is Rect2:
+			hole = t
+	return hole
+
+## Như cũ: dưới → trên → phải → trái.
+func _pos_auto(hole: Rect2, ps: Vector2, s: Vector2) -> Vector2:
+	var m := screen_margin
+	var below := hole.end.y + panel_gap
+	var above := hole.position.y - panel_gap - ps.y
+	var cx := hole.get_center().x - ps.x * 0.5
+	if below + ps.y <= s.y - m:
+		return Vector2(cx, below)
+	if above >= m:
+		return Vector2(cx, above)
+	if hole.end.x + panel_gap + ps.x <= s.x - m:
+		return Vector2(hole.end.x + panel_gap, hole.get_center().y - ps.y * 0.5)
+	return Vector2(hole.position.x - panel_gap - ps.x, hole.get_center().y - ps.y * 0.5)
+
+## Khung sáng lệch bên nào thì khung thoại sang bên kia, căn giữa phần trống còn lại.
+## Cả hai bên đều không đủ chỗ (khung sáng quá rộng) → quay về cách AUTO.
+func _pos_opposite(hole: Rect2, ps: Vector2, s: Vector2) -> Vector2:
+	var m := screen_margin
+	var lo: float
+	var hi: float
+	if hole.get_center().x < s.x * 0.5:
+		lo = hole.end.x + panel_gap
+		hi = s.x - m
+	else:
+		lo = m
+		hi = hole.position.x - panel_gap
+	if hi - lo < ps.x:
+		return _pos_auto(hole, ps, s)
+	return Vector2(lo + (hi - lo - ps.x) * 0.5, hole.get_center().y - ps.y * 0.5)
 
 # =================== Dựng giao diện ===================
 

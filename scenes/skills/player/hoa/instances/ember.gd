@@ -22,6 +22,14 @@ extends Projectile3D
 ## bắn lên/xuống thì trail co theo phối cảnh, không cắm xuống đất.
 @export var trail_along_ground := true
 
+@export_group("Âm thanh")
+## Cue tiếng nổ (SoundLibrary). Phát cùng lúc hiệu ứng nổ.
+@export var explode_sound: StringName = &"hoa_basic_explode"
+
+## EmberSkill gán theo nhịp combo trước khi vào thế giới.
+var sound_pitch := 1.0
+var sound_volume_db := 0.0
+
 
 var _blast_mask := 0
 var _blast_radius := 0.0
@@ -78,8 +86,15 @@ func _on_reach_max_distance() -> void:
 		super._on_reach_max_distance()
 
 func _finish(effect_pos: Vector3) -> void:
+	if _done:
+		return
 	if _explode_at_end and not _exploded and _blast_radius > 0.0:
 		_explode(global_position, null)   # hết tầm / chạm tường
+	if hit_effect:                         # có hiệu ứng nổ thì có tiếng nổ
+		var p := AudioManager.play_at(explode_sound, effect_pos)
+		if p:
+			p.pitch_scale *= sound_pitch
+			p.volume_db += sound_volume_db
 	super._finish(effect_pos)
 
 func _explode(center: Vector3, primary: HurtArea3D) -> void:

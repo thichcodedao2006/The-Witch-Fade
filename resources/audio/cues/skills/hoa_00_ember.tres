@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_cue")
 streams = Array[AudioStream]([ExtResource("2_snd")])
-max_instances = 2
+max_instances = 3
 min_interval = 0.08
+steal_oldest = true
 metadata/_custom_type_script = "uid://db4u6jdu8mgbc"

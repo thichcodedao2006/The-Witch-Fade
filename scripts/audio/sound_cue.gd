@@ -15,6 +15,9 @@ extends Resource
 @export_range(1, 16) var max_instances := 3
 ## Khoảng cách tối thiểu giữa 2 lần phát (giây).
 @export_range(0.0, 1.0) var min_interval := 0.04
+## Đủ max_instances thì: true = cắt bản cũ nhất của cue này để phát bản mới (tiếng bắn liên tục),
+## false = bỏ lần phát mới (tiếng trúng đòn hàng loạt, tránh ồn).
+@export var steal_oldest := false
 @export_group("3D")
 ## Xa Player hơn chừng này (m) thì im.
 @export var max_distance := 30.0

@@ -44,6 +44,7 @@ power = Array[float]([4.0, 5.0])
 anim = &"leaf_atk4_heavy"
 fire_delay = 0.357
 roots_caster = true
+dash_cancel_after_fire = true
 metadata/_custom_type_script = "uid://dkncxtiun4p0x"
 
 [resource]

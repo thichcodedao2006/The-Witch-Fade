@@ -7,8 +7,8 @@ Thư mục này có cùng cấu trúc với `assets/characters/witch` để thay
 
 ```
 assets/characters/new_witch/
-  animations/new_witch_animations.tres      AnimationLibrary: 232 animation = 29 anim × 8 hướng
-  spritesheets/new_witch_<anim>.png         29 sheet: cột = khung, hàng = 8 hướng, ô 160 × 160
+  animations/new_witch_animations.tres      AnimationLibrary: 240 animation = 30 anim × 8 hướng
+  spritesheets/new_witch_<anim>.png         30 sheet: cột = khung, hàng = 8 hướng, ô 160 × 160
   spritesheets/new_witch_anims.json         frames, fps, loop, size, impact_frame của từng anim
   spritesheets/new_witch_spritesheet.json   danh mục sheet + thứ tự hướng
   dialog_portraits/new_witch_<biểu cảm>.png 11 chân dung 256 × 256, nền trơn #7AA896
@@ -29,7 +29,7 @@ Tên animation trong thư viện: `<anim>_<hướng>`, ví dụ `sprint_up_left`
 | Đòn thường Hỏa | fire_atk1 (7·14), fire_atk2 (6·15), fire_atk3 (9·15), fire_atk4_heavy (13·14), fire_dash_strike (8·16) |
 | Đòn thường Mộc | leaf_atk1 (7·14), leaf_atk2 (7·15), leaf_atk3_fan (9·15), leaf_atk4_heavy (13·14) |
 | Kỹ năng Mộc | cast_target (9·12), cast_ground (9·12), whip (9·14), root_kneel (13·16), seed_flick (12·16), spore_pray_start (6·16), spore_pray_loop (6·10·lặp), spore_pray_end (6·14), counter_stance (6·10·lặp), counter_burst (7·14) |
-| Kỹ năng Hỏa | channel_start (4·14), channel_loop (6·14·lặp), punch (10·16), charge (6·16) |
+| Kỹ năng Hỏa | channel_start (4·14), channel_loop (6·14·lặp), punch (10·16), charge (6·16), shoulder_bash (8·16, khung trúng 2; hướng trái dùng vai phải dẫn) |
 | Tối thượng | ult_moc_ritual_start (6·14), ult_moc_ritual (6·10·lặp), ult_moc_gather (6·14·lặp), ult_moc_burst (8·14), ult_moc_exhausted (6·6·lặp), ult_moc_rise (6·12), ult_moc_charge (8·10·lặp, cũ), ult_moc_release (12·14, cũ), ult_hoa_charge (8·10·lặp), ult_hoa_release (13·14), exhausted (6·6·lặp) |
 | Khác | hurt (6·14), death (10·10) |
 
