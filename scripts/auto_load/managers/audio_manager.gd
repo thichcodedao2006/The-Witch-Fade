@@ -264,7 +264,7 @@ func _update_followers() -> void:
 		if not p.playing or not p.has_meta(&"follow"):
 			continue
 		var t: Variant = p.get_meta(&"follow")
-		if t is Node3D and is_instance_valid(t) and (t as Node3D).is_inside_tree():
+		if is_instance_valid(t) and t is Node3D and (t as Node3D).is_inside_tree():
 			p.global_position = (t as Node3D).global_position
 		else:
 			p.stop()

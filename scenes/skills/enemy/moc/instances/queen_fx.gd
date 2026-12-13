@@ -170,14 +170,15 @@ static func use_pool_sprite(e: Node, base: StringName, radius_m: float) -> void:
 		return
 	spr.sprite_frames = FRAMES
 	spr.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+	spr.axis = Vector3.AXIS_Y
 	spr.pixel_size = PX
 	spr.offset = Vector2.ZERO
 	spr.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	spr.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
 	spr.sorting_offset = -1.0
 	var k: float = radius_m / (GROUND_RADIUS_PX[base] * PX)
-	spr.transform = Transform3D(Basis(Vector3.RIGHT, -PI * 0.5) * Basis.from_scale(Vector3(k, k * 2.0, k)),
-		Vector3.UP * GROUND_LIFT)
+	spr.transform = Transform3D(Basis.from_scale(Vector3(k, 1.0, k * 2.0)), Vector3.UP * GROUND_LIFT)
+	e.set(&"custom_sprite_layout", true)
 	e.set(&"anim_start", StringName(str(base) + "_start"))
 	e.set(&"anim_loop", StringName(str(base) + "_loop"))
 	e.set(&"anim_end", &"")

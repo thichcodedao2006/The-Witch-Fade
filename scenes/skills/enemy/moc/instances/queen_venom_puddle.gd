@@ -22,6 +22,8 @@ extends SkillEntity
 @export var end_fade := 0.4
 ## Tốc độ phát anim_start (vũng mật loang nhanh 0,18 s).
 @export var start_speed_scale := 1.0
+## Đánh dấu đã được QueenFx.use_pool_sprite căn trục & tỉ lệ sẵn (không bị _ready ghi đè).
+var custom_sprite_layout := false
 
 @export_group("Node trong scene")
 @export var hit_area: HitArea3D
@@ -38,11 +40,12 @@ func _ready() -> void:
 	fit_hit_area(hit_area)
 
 	# Đồng bộ kích thước vũng độc nằm phẳng trên mặt đất với bán kính area_size thực tế (1.9 m = gốc Ong Chúa)
-	lay_flat(sprite, 0.08)
-	var area_sz := data.get_area_size(level)
-	if area_sz.x > 0.0:
-		var ratio := area_sz.x / 1.9
-		sprite.scale = Vector3(ratio, 1.0, 2.0 * ratio)
+	if not custom_sprite_layout:
+		lay_flat(sprite, 0.08)
+		var area_sz := data.get_area_size(level)
+		if area_sz.x > 0.0:
+			var ratio := area_sz.x / 1.9
+			sprite.scale = Vector3(ratio, 1.0, 2.0 * ratio)
 
 	_spawn_splash()
 	if sprite.sprite_frames and sprite.sprite_frames.has_animation(anim_start):
