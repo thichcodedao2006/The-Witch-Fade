@@ -1,9 +1,9 @@
 # Hỏi nhanh trước khi bước vào Hang Ong nếu đang có Thuốc Mỡ Sáp Thảo Dược.
 
-entity: Trong hành trang của ngươi vẫn còn Thuốc Mỡ Sáp Thảo Dược đấy. Bên trong gò đất là lãnh địa của Ong Chúa, bôi ngay trước khi vào sẽ giảm 20% sát thương từ nó suốt trận đấu.
+entity: Trong hành trang của ngươi vẫn còn [b][color=#8A4B08]Thuốc Mỡ Sáp Thảo Dược[/color][/b] đấy. Bên trong gò đất là lãnh địa của [b][color=#7A1C3E]Ong Chúa[/color][/b], bôi ngay trước khi vào sẽ giảm [b][color=#1A4A7A]20% sát thương[/color][/b] từ nó suốt trận đấu.
 
 - Bôi Thuốc Mỡ Sáp Thảo Dược ngay và tiến vào hang.
 	[signal arg="consumable:queen_resist"]
-	entity: Hương thảo dược và sáp ấm phủ đều quanh người ngươi rồi. Vào thôi, nhớ coi chừng đòn lao của Ong Chúa!
+	entity: Hương [b][color=#8A4B08]thảo dược[/color][/b] và sáp ấm phủ đều quanh người ngươi rồi. Vào thôi, nhớ coi chừng đòn lao của [b][color=#7A1C3E]Ong Chúa[/color][/b]!
 - Chưa dùng vội, cứ bước vào trước đã.
-	entity: Được thôi, nếu đổi ý ngươi vẫn có thể mở Túi đồ [Tab] hoặc gán vào ô dùng nhanh [1]/[2] để dùng bất cứ lúc nào.
+	entity: Được thôi, nếu đổi ý ngươi vẫn có thể mở Túi đồ [b][color=#1A4A7A][Tab][/color][/b] hoặc gán vào ô dùng nhanh [b][color=#1A4A7A][1][/color][/b]/[b][color=#1A4A7A][2][/color][/b] để dùng bất cứ lúc nào.

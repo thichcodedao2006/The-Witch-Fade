@@ -2,7 +2,7 @@
 "@path": "res://addons/dialogic/Resources/character.gd",
 "@subpath": NodePath(""),
 &"_translation_id": "",
-&"color": Color(0.92, 0.72, 0.36, 1),
+&"color": Color(0.50, 0.30, 0.06, 1),
 &"custom_info": {
 "prefix": "",
 "sound_mood_default": "",
