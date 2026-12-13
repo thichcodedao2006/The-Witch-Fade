@@ -66,6 +66,7 @@ text = "NHIỆM VỤ CHÍNH"
 vertical_alignment = 1
 
 [node name="Key" type="TextureRect" parent="." unique_id=145089407]
+visible = false
 layout_mode = 0
 offset_left = 406.0
 offset_top = 44.0

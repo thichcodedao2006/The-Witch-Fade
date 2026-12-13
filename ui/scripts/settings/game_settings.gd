@@ -17,10 +17,10 @@ const BIND_GROUPS := [
 	["Di chuyển", [[&"up", "Đi lên"], [&"down", "Đi xuống"], [&"left", "Sang trái"], [&"right", "Sang phải"],
 		[&"sprint", "Chạy nhanh"], [&"dash", "Lướt"]]],
 	["Chiến đấu", [[&"attack", "Tấn công"], [&"throw", "Ném"], [&"skill_1", "Kỹ năng 1"], [&"skill_2", "Kỹ năng 2"],
-		[&"skill_3", "Kỹ năng 3"], [&"skill_4", "Kỹ năng 4"], [&"skill_cancel", "Huỷ kỹ năng"]]],
+		[&"skill_3", "Kỹ năng 3"], [&"skill_4", "Kỹ năng 4"], [&"skill_cancel", "Huỷ kỹ năng"],
+		[&"item_1", "Ô dùng nhanh 1"], [&"item_2", "Ô dùng nhanh 2"]]],
 	["Tương tác", [[&"interact", "Tương tác"]]],
-	["Mở sổ & bản đồ", [[&"open_inventory", "Kho đồ"], [&"open_skills", "Sổ kỹ năng"],
-		[&"open_journal", "Nhiệm vụ"], [&"open_map", "Bản đồ"]]],
+	["Mở sổ & bản đồ", [[&"open_book", "Sổ phù thủy"], [&"open_map", "Bản đồ"]]],
 ]
 
 @export var music_sample: AudioStream

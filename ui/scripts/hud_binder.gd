@@ -217,7 +217,8 @@ func _on_damage_dealt(target: Node, result: DamageResult) -> void:
 	hud.spawn_damage(node.global_position + Vector3.UP, int(roundi(result.amount)), kind)
 
 func _on_prompt_shown(anchor: Node3D, text: String, name_text: String) -> void:
-	hud.prompt.show_for(anchor, text, name_text)
+	var key := TWFSkillSlot.key_label(&"interact")
+	hud.prompt.show_for(anchor, text, name_text, key if key != "" else "F")
 
 func _on_prompt_hidden() -> void:
 	hud.prompt.hide()
@@ -237,6 +238,8 @@ func _on_item_changed(inventory: Node, item_id: StringName, _total: int, delta: 
 		return
 	if item_id == _suppress_fish_toast:
 		_suppress_fish_toast = &""
+		return
+	if hud.shop_binder and hud.shop_binder.is_shop_open():
 		return
 	var data := ItemDB.get_item(item_id)
 	if data:

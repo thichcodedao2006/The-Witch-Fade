@@ -39,7 +39,7 @@ text = "Nút trên cùng là [hl]đòn nền[/hl] của hệ — chính là đò
 [sub_resource type="Resource" id="Step_7"]
 script = ExtResource("2_step")
 targets = Array[String](["WitchBook/Skills/Right/Loadout"])
-text = "Đây là [hl]thanh kỹ năng[/hl] mang ra trận, ứng với phím [key]1[/key] [key]2[/key] [key]3[/key] [key]4[/key]. [key]Kéo[/key] phép đã học từ cây thả vào ô để mang theo — phép của [hl]nhiều hệ khác nhau[/hl] mang chung được. Kéo phép từ ô này sang ô khác để [hl]đổi chỗ[/hl]; thả đè lên ô đã có phép thì phép cũ bị gỡ ra. [key]Chuột phải[/key] để gỡ phép khỏi ô. Ô thứ tư chỉ dành cho [hl]Tối thượng[/hl]."
+text = "Đây là [hl]thanh kỹ năng[/hl] mang ra trận, ứng với phím [key]Q[/key] [key]E[/key] [key]R[/key] [key]C[/key]. [key]Kéo[/key] phép đã học từ cây thả vào ô để mang theo — phép của [hl]nhiều hệ khác nhau[/hl] mang chung được. Kéo phép từ ô này sang ô khác để [hl]đổi chỗ[/hl]; thả đè lên ô đã có phép thì phép cũ bị gỡ ra. [key]Chuột phải[/key] để gỡ phép khỏi ô. Ô thứ tư chỉ dành cho [hl]Tối thượng[/hl]."
 
 [sub_resource type="Resource" id="Step_8"]
 script = ExtResource("2_step")
