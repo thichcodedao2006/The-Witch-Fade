@@ -15,9 +15,9 @@ enum Rarity {
 ## phases: số phase kéo · zone: độ rộng Target Zone (độ) · time: tổng thời gian kéo (giây)
 ## fall: hệ số tốc độ rơi của kim · hook: cửa sổ giật cần khi cá cắn (giây)
 const RARITY_PRESETS := {
-	Rarity.COMMON: {"phases": 1, "zone": 70.0, "time": 20.0, "fall": 1.0, "hook": 4.5},
-	Rarity.RARE: {"phases": 1, "zone": 45.0, "time": 20.0, "fall": 1.0, "hook": 4.5},
-	Rarity.LEGENDARY: {"phases": 2, "zone": 30.0, "time": 35.0, "fall": 1.2, "hook": 4.5},
+	Rarity.COMMON: {"phases": 1, "zone": 70.0, "time": 12.0, "fall": 1.0, "hook": 2.2},
+	Rarity.RARE: {"phases": 1, "zone": 45.0, "time": 10.0, "fall": 1.0, "hook": 1.8},
+	Rarity.LEGENDARY: {"phases": 2, "zone": 30.0, "time": 18.0, "fall": 1.2, "hook": 1.4},
 }
 
 @export var item_id: StringName = &""
@@ -30,13 +30,13 @@ const RARITY_PRESETS := {
 ## Bật: dùng bảng RARITY_PRESETS theo độ hiếm. Tắt: dùng các giá trị tùy chỉnh bên dưới.
 @export var use_rarity_preset: bool = true
 ## Cửa sổ giật cần (giây) khi hiện dấu "!" cá cắn câu.
-@export_range(1.0, 8.0, 0.1) var hook_window: float = 4.5
+@export_range(1.0, 8.0, 0.1) var hook_window: float = 2.2
 ## Số phase kéo. Mỗi phase có thanh tiến trình riêng, Target Zone đổi vị trí sau mỗi phase.
 @export_range(1, 3, 1) var phase_count: int = 1
 ## Độ rộng Target Zone trên vòng Gauge (độ).
 @export_range(15.0, 120.0, 1.0) var zone_degrees: float = 70.0
 ## Tổng thời gian kéo (giây) cho tất cả phase. Hết giờ chưa xong → cá tuột.
-@export_range(5.0, 90.0, 0.5) var reel_time_limit: float = 20.0
+@export_range(5.0, 90.0, 0.5) var reel_time_limit: float = 12.0
 ## Hệ số tốc độ rơi của kim khi ngừng nhấp (1 = mặc định).
 @export_range(0.5, 2.5, 0.05) var needle_fall_scale: float = 1.0
 

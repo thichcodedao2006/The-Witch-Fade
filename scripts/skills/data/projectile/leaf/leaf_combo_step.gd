@@ -18,6 +18,8 @@ enum Kind { FAN, ARC, WHIRL }
 ## true: đứng im khi đánh (state Cast). Bị đánh trước lúc bắn: mất đòn, combo về nhịp 1.
 ## false: vừa đi vừa đánh.
 @export var roots_caster := false
+## Chỉ khi roots_caster = true: đạn bay ra rồi thì được Dash để hủy phần anim còn lại.
+@export var dash_cancel_after_fire := false
 
 @export_group("Quạt lá (FAN)")
 @export var projectile_count: Array[int] = [3, 4]

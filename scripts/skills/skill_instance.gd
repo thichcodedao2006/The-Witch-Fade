@@ -53,6 +53,10 @@ func get_cast_anim() -> StringName:
 func get_cooldown_delay() -> float:
 	return 0.0
 
+## Sau chừng này giây kể từ lúc bấm thì được Dash hủy state Cast. < 0: không cho hủy.
+func get_dash_cancel_delay() -> float:
+	return -1.0
+
 ## Người chơi nhấn lại phím của skill. true: skill đã xử lý (vd. siết Lốc Lửa),
 ## SkillCaster bỏ qua lần nhấn này (không nhắm, không báo hồi chiêu).
 func on_recast_pressed() -> bool:

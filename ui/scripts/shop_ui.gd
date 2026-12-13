@@ -11,7 +11,7 @@
 extends Control
 class_name TWFShopUI
 
-signal buy_requested(item_id: String, equip_now: bool)
+signal buy_requested(item_id: String, equip_now: bool, quantity: int)
 signal closed
 
 const CARD_SCENE := preload("res://ui/scenes/shop/shop_item_card.tscn")
@@ -38,6 +38,7 @@ const DOWN := Color("#8b1e16")
 @onready var detail_empty: Label = $Drawer/Margin/RootVBox/DetailPanel/Margin/EmptyHint
 @onready var detail_content: VBoxContainer = $Drawer/Margin/RootVBox/DetailPanel/Margin/Content
 @onready var detail_slot: TWFItemSlot = $Drawer/Margin/RootVBox/DetailPanel/Margin/Content/TopRow/Icon
+@onready var detail_top_row: HBoxContainer = $Drawer/Margin/RootVBox/DetailPanel/Margin/Content/TopRow
 @onready var detail_name: Label = $Drawer/Margin/RootVBox/DetailPanel/Margin/Content/TopRow/TitleCol/Name
 @onready var detail_kind: Label = $Drawer/Margin/RootVBox/DetailPanel/Margin/Content/TopRow/TitleCol/Kind
 @onready var detail_req: Label = $Drawer/Margin/RootVBox/DetailPanel/Margin/Content/TopRow/TitleCol/Req
@@ -46,6 +47,7 @@ const DOWN := Color("#8b1e16")
 @onready var compare_col: VBoxContainer = $Drawer/Margin/RootVBox/DetailPanel/Margin/Content/MidRow/CompareCol
 @onready var compare_head: Label = $Drawer/Margin/RootVBox/DetailPanel/Margin/Content/MidRow/CompareCol/CompareHead
 @onready var compare_box: VBoxContainer = $Drawer/Margin/RootVBox/DetailPanel/Margin/Content/MidRow/CompareCol/CompareList
+@onready var footer_box: HBoxContainer = $Drawer/Margin/RootVBox/DetailPanel/Margin/Content/Footer
 @onready var action_price: Label = $Drawer/Margin/RootVBox/DetailPanel/Margin/Content/Footer/PriceBox/Amount
 @onready var action_warn: Label = $Drawer/Margin/RootVBox/DetailPanel/Margin/Content/Footer/Warning
 @onready var buy_btn: Button = $Drawer/Margin/RootVBox/DetailPanel/Margin/Content/Footer/BuyBtn
@@ -59,15 +61,24 @@ const DOWN := Color("#8b1e16")
 var _data: Dictionary = {}
 var _filter_key := "all"
 var _selected_id := ""
+var _buy_qty := 1
 var _pending_buy_id := ""
 var _pending_equip_now := false
+var _pending_buy_qty := 1
 var _slide_tween: Tween
+var _stock_label: Label
+var _qty_box: HBoxContainer
+var _qty_minus_btn: Button
+var _qty_value_label: Label
+var _qty_plus_btn: Button
+var _qty_max_btn: Button
 
 
 func _ready() -> void:
 	add_to_group(&"esc_menu_blocker")    # đang mở shop thì Esc không bật menu Cài đặt
 	visible = false
 	confirm_overlay.visible = false
+	_build_stock_and_qty_controls()
 	close_btn.pressed.connect(_request_close)
 	buy_btn.pressed.connect(func(): _open_confirm(false))
 	buy_equip_btn.pressed.connect(func(): _open_confirm(true))
@@ -82,9 +93,142 @@ func _ready() -> void:
 			btn.set_pressed_no_signal(key == _filter_key)
 
 
+func _build_stock_and_qty_controls() -> void:
+	_stock_label = Label.new()
+	_stock_label.name = "StockLabel"
+	_stock_label.theme_type_variation = &"InkBodyBold"
+	_stock_label.add_theme_font_size_override("font_size", 19)
+	_stock_label.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	_stock_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	detail_top_row.add_child(_stock_label)
+
+	_qty_box = HBoxContainer.new()
+	_qty_box.name = "QtyBox"
+	_qty_box.add_theme_constant_override("separation", 4)
+
+	_qty_minus_btn = _make_bare_qty_button("−", func(): _change_qty(-1))
+	_qty_box.add_child(_qty_minus_btn)
+
+	_qty_value_label = Label.new()
+	_qty_value_label.custom_minimum_size = Vector2(46, 46)
+	_qty_value_label.theme_type_variation = &"InkTitleS"
+	_qty_value_label.add_theme_font_size_override("font_size", 22)
+	_qty_value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_qty_value_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_qty_value_label.text = "×1"
+	_qty_box.add_child(_qty_value_label)
+
+	_qty_plus_btn = _make_bare_qty_button("+", func(): _change_qty(1))
+	_qty_box.add_child(_qty_plus_btn)
+
+	_qty_max_btn = Button.new()
+	_qty_max_btn.text = "Tối đa"
+	_qty_max_btn.custom_minimum_size = Vector2(88, 46)
+	_qty_max_btn.focus_mode = Control.FOCUS_NONE
+	_qty_max_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_qty_max_btn.add_theme_font_size_override("font_size", 18)
+	_apply_pill_style(
+		_qty_max_btn,
+		Color(0.80, 0.66, 0.38, 0.95),
+		Color(0.50, 0.36, 0.14, 0.95),
+		Color(0.10, 0.07, 0.05, 1.0),
+		Color(0.45, 0.38, 0.30, 0.45)
+	)
+	_qty_max_btn.pressed.connect(_set_qty_max)
+	_qty_box.add_child(_qty_max_btn)
+
+	_apply_pill_style(
+		buy_btn,
+		Color(0.24, 0.41, 0.22, 0.96),
+		Color(0.68, 0.56, 0.28, 0.95),
+		Color(0.98, 0.94, 0.84, 1.0),
+		Color(0.52, 0.46, 0.40, 0.45)
+	)
+
+	footer_box.add_child(_qty_box)
+	# Đặt cụm số lượng ngay trước nút Mua
+	footer_box.move_child(_qty_box, buy_btn.get_index())
+
+
+func _make_bare_qty_button(symbol: String, cb: Callable) -> Button:
+	var btn := Button.new()
+	btn.text = symbol
+	btn.flat = true
+	btn.custom_minimum_size = Vector2(36, 46)
+	btn.focus_mode = Control.FOCUS_NONE
+	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	btn.add_theme_font_size_override("font_size", 28)
+	var empty := StyleBoxEmpty.new()
+	for st in ["normal", "hover", "pressed", "disabled", "focus"]:
+		btn.add_theme_stylebox_override(st, empty)
+	btn.add_theme_color_override("font_color", Color(0.10, 0.07, 0.05, 1.0))
+	btn.add_theme_color_override("font_hover_color", Color(0.55, 0.13, 0.13, 1.0))
+	btn.add_theme_color_override("font_pressed_color", Color(0.38, 0.08, 0.08, 1.0))
+	btn.add_theme_color_override("font_disabled_color", Color(0.30, 0.24, 0.19, 0.32))
+	btn.pressed.connect(cb)
+	return btn
+
+
+func _apply_pill_style(btn: Button, bg_col: Color, border_col: Color, font_col: Color, disabled_bg: Color) -> void:
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = bg_col
+	normal.border_color = border_col
+	normal.set_border_width_all(2)
+	normal.set_corner_radius_all(6)
+	normal.content_margin_left = 12.0
+	normal.content_margin_right = 12.0
+	normal.content_margin_top = 4.0
+	normal.content_margin_bottom = 4.0
+	var hover := normal.duplicate() as StyleBoxFlat
+	hover.bg_color = bg_col.lightened(0.12)
+	var pressed := normal.duplicate() as StyleBoxFlat
+	pressed.bg_color = bg_col.darkened(0.12)
+	var disabled := normal.duplicate() as StyleBoxFlat
+	disabled.bg_color = disabled_bg
+	disabled.border_color = Color(border_col.r, border_col.g, border_col.b, 0.35)
+	btn.add_theme_stylebox_override("normal", normal)
+	btn.add_theme_stylebox_override("hover", hover)
+	btn.add_theme_stylebox_override("pressed", pressed)
+	btn.add_theme_stylebox_override("disabled", disabled)
+	btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	btn.add_theme_color_override("font_color", font_col)
+	btn.add_theme_color_override("font_hover_color", font_col.lightened(0.1))
+	btn.add_theme_color_override("font_pressed_color", font_col)
+	btn.add_theme_color_override("font_disabled_color", Color(0.25, 0.20, 0.16, 0.55))
+
+
+func _max_buy_qty(e: Dictionary) -> int:
+	if e.is_empty() or bool(e.get("sold_out", false)):
+		return 0
+	if bool(e.get("is_equipment", false)) and int(e.get("remaining_stock", 1)) == 1:
+		return 1 if bool(e.get("can_afford", false)) else 0
+	var price: int = int(e.get("price", 0))
+	var gold: int = int(_data.get("gold", 0))
+	var remaining: int = int(e.get("remaining_stock", -1))
+	var max_afford: int = (gold / price) if price > 0 else 99
+	if remaining >= 0:
+		return maxi(0, mini(remaining, max_afford))
+	return maxi(0, mini(99, max_afford))
+
+
+func _change_qty(delta: int) -> void:
+	var e := _find_selected()
+	var max_q := maxi(1, _max_buy_qty(e))
+	_buy_qty = clampi(_buy_qty + delta, 1, max_q)
+	_refresh_qty_and_footer(e)
+
+
+func _set_qty_max() -> void:
+	var e := _find_selected()
+	var max_q := maxi(1, _max_buy_qty(e))
+	_buy_qty = max_q
+	_refresh_qty_and_footer(e)
+
+
 func open_panel() -> void:
 	_filter_key = "all"
 	_selected_id = ""
+	_buy_qty = 1
 	_close_confirm()
 	for child in filter_bar.get_children():
 		var btn := child as Button
@@ -160,6 +304,7 @@ func _rebuild_grid() -> void:
 			break
 	if not still_exists:
 		_selected_id = String(items[0].get("id", ""))
+		_buy_qty = 1
 
 	for e in items:
 		var card := CARD_SCENE.instantiate() as TWFShopItemCard
@@ -170,6 +315,8 @@ func _rebuild_grid() -> void:
 
 
 func _on_card_selected(item_id: String) -> void:
+	if _selected_id != item_id:
+		_buy_qty = 1
 	_selected_id = item_id
 	for c in grid.get_children():
 		var card := c as TWFShopItemCard
@@ -236,18 +383,55 @@ func _refresh_detail() -> void:
 		compare_col.visible = false
 		_fill_lines(compare_box, [])
 
-	var price: int = int(e.get("price", 0))
-	action_price.text = "%s vàng" % TWFUI.fmt_int(price)
+	var remaining: int = int(e.get("remaining_stock", -1))
+	var max_stock: int = int(e.get("max_stock", -1))
+	if remaining >= 0:
+		if remaining == 0:
+			_stock_label.text = "Hết hàng"
+			_stock_label.add_theme_color_override("font_color", DOWN)
+		elif max_stock > 1:
+			_stock_label.text = "Còn %d / %d" % [remaining, max_stock]
+			_stock_label.add_theme_color_override("font_color", INK_MUTED)
+		else:
+			_stock_label.text = "Còn %d" % remaining
+			_stock_label.add_theme_color_override("font_color", INK_MUTED)
+		_stock_label.visible = true
+	else:
+		_stock_label.visible = false
 
+	_refresh_qty_and_footer(e)
+
+
+func _refresh_qty_and_footer(e: Dictionary) -> void:
+	var is_eq: bool = bool(e.get("is_equipment", false))
+	var price: int = int(e.get("price", 0))
+	var max_stock: int = int(e.get("max_stock", -1))
 	var sold_out: bool = bool(e.get("sold_out", false))
 	var owned: bool = bool(e.get("owned", false))
 	var level_ok: bool = bool(e.get("level_ok", true))
 	var can_afford: bool = bool(e.get("can_afford", false))
-	var can_buy := not sold_out and level_ok and can_afford
+
+	var show_qty := (not is_eq) and (max_stock != 1) and (not sold_out)
+	var max_q := _max_buy_qty(e)
+	if not show_qty or max_q <= 0:
+		_buy_qty = 1
+	else:
+		_buy_qty = clampi(_buy_qty, 1, max_q)
+
+	_qty_box.visible = show_qty
+	if show_qty:
+		_qty_value_label.text = "×%d" % _buy_qty
+		_qty_minus_btn.disabled = (not can_afford) or (_buy_qty <= 1)
+		_qty_plus_btn.disabled = (not can_afford) or (_buy_qty >= max_q)
+		_qty_max_btn.disabled = (not can_afford) or (_buy_qty >= max_q)
+
+	var total_price := price * _buy_qty
+	action_price.text = "%s vàng" % TWFUI.fmt_int(total_price)
+	var can_buy := not sold_out and level_ok and can_afford and max_q >= 1
 
 	if sold_out:
-		action_warn.text = "Bạn đã sở hữu trang bị này." if owned else "Mặt hàng này đã hết."
-		action_warn.add_theme_color_override("font_color", UP if owned else INK_MUTED)
+		action_warn.text = "Bạn đã sở hữu trang bị này." if (owned and is_eq) else "Mặt hàng này đã hết."
+		action_warn.add_theme_color_override("font_color", UP if (owned and is_eq) else INK_MUTED)
 		action_warn.visible = true
 	elif not level_ok:
 		action_warn.text = "Cần đạt cấp %d để mua món này." % int(e.get("req_level", 1))
@@ -283,14 +467,26 @@ func _open_confirm(equip_now: bool) -> void:
 	var e := _find_selected()
 	if e.is_empty():
 		return
-	if bool(e.get("sold_out", false)) or not bool(e.get("level_ok", true)) or not bool(e.get("can_afford", false)):
+	var max_q := _max_buy_qty(e)
+	if bool(e.get("sold_out", false)) or not bool(e.get("level_ok", true)) or not bool(e.get("can_afford", false)) or max_q < 1:
 		return
+	var qty := 1 if equip_now else clampi(_buy_qty, 1, max_q)
 	_pending_buy_id = String(e.get("id", ""))
 	_pending_equip_now = equip_now
-	var msg := "Bạn có chắc muốn mua \"%s\" với giá %s vàng?" % [
-		String(e.get("name", "")),
-		TWFUI.fmt_int(int(e.get("price", 0))),
-	]
+	_pending_buy_qty = qty
+	var total_price := int(e.get("price", 0)) * qty
+	var msg := ""
+	if qty > 1:
+		msg = "Bạn có chắc muốn mua \"%s\" ×%d với giá %s vàng?" % [
+			String(e.get("name", "")),
+			qty,
+			TWFUI.fmt_int(total_price),
+		]
+	else:
+		msg = "Bạn có chắc muốn mua \"%s\" với giá %s vàng?" % [
+			String(e.get("name", "")),
+			TWFUI.fmt_int(total_price),
+		]
 	if equip_now:
 		msg += "\nTrang bị sẽ được mặc ngay sau khi mua."
 	confirm_body.text = msg
@@ -301,14 +497,17 @@ func _close_confirm() -> void:
 	confirm_overlay.visible = false
 	_pending_buy_id = ""
 	_pending_equip_now = false
+	_pending_buy_qty = 1
 
 
 func _confirm_purchase() -> void:
 	var id := _pending_buy_id
 	var equip_now := _pending_equip_now
+	var qty := _pending_buy_qty
 	_close_confirm()
+	_buy_qty = 1
 	if id != "":
-		buy_requested.emit(id, equip_now)
+		buy_requested.emit(id, equip_now, qty)
 
 
 func _request_close() -> void:
@@ -327,6 +526,6 @@ func _unhandled_input(e: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	# Chặn các phím tắt mở Sổ / Bản đồ khi đang mở shop
-	for a in [&"open_inventory", &"open_skills", &"open_journal", &"open_map"]:
+	for a in [&"open_book", &"open_map"]:
 		if e.is_action_pressed(a):
 			get_viewport().set_input_as_handled()

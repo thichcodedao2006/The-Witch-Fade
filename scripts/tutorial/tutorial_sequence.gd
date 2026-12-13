@@ -12,3 +12,9 @@ extends Resource
 @export var portrait: Texture2D
 @export var talk_frames: Array[Texture2D] = []
 @export var steps: Array[TutorialStep] = []
+## Vị trí khung thoại con cú:
+##   AUTO          — dưới khung sáng, không đủ chỗ thì trên, rồi hai bên (như cũ)
+##   CENTER        — luôn giữa màn hình (hợp với HUD)
+##   OPPOSITE_SIDE — sang nửa màn hình đối diện khung sáng (hợp với Sổ phù thủy)
+enum PanelPlacement { AUTO, CENTER, OPPOSITE_SIDE }
+@export var panel_placement: PanelPlacement = PanelPlacement.AUTO

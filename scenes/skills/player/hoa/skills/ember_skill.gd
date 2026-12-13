@@ -34,6 +34,11 @@ func get_cooldown_delay() -> float:
 		return _current.windup
 	return 0.0
 
+func get_dash_cancel_delay() -> float:
+	if _dash_strike or _current == null or not _current.dash_cancel_after_fire:
+		return -1.0
+	return _current.windup          # gồng xong là đạn đã bay
+
 # ---------- Thi triển ----------
 
 func _execute(level: int, dir: Vector3, target: Vector3) -> void:
@@ -85,6 +90,11 @@ func _fire(d: EmberSkillData, step: EmberComboStep, level: int, dir: Vector3) ->
 		push_warning("%s: thiếu scene đạn" % skill_id)
 		return
 	var origin := get_cast_origin(dir)
+	# Tiếng phát lúc đạn bay ra (không dùng cue "HOA-00" tự kêu lúc bấm vì đòn 4 có gồng)
+	var snd := AudioManager.play_at(&"hoa_basic", origin)
+	if snd:
+		snd.pitch_scale *= step.sound_pitch
+		snd.volume_db += step.sound_volume_db
 	var count := maxi(step.projectile_count, 1)
 	var statuses := _burn_list(d.burn_status, step.burn_stacks)
 	for i in count:
@@ -102,6 +112,8 @@ func _fire(d: EmberSkillData, step: EmberComboStep, level: int, dir: Vector3) ->
 		p.statuses_on_hit = statuses.duplicate()
 		var ember := p as Ember
 		if ember:
+			ember.sound_pitch = step.sound_pitch
+			ember.sound_volume_db = step.sound_volume_db
 			ember.setup_blast(caster.target_hurt_mask, step.explode_radius,
 				d.secondary_ratio, step.explode_at_end)
 			if step.visual_scale > 1.0:
@@ -112,6 +124,7 @@ func _do_dash_strike(d: EmberSkillData, level: int, dir: Vector3) -> void:
 	if d.dash_strike_lunge > 0.0:
 		caster.move_and_collide(Vector3(dir.x, 0.0, dir.z) * d.dash_strike_lunge)
 	var center := caster.global_position + dir * d.dash_strike_offset + Vector3.UP * 0.8
+	AudioManager.play_at(&"hoa_basic", center)
 	spawn_effect(dash_strike_effect, center)
 	var b := AreaBlast.new()
 	b.source = caster

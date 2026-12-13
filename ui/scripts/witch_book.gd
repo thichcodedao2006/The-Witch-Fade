@@ -269,6 +269,13 @@ func _fit_flip_layer() -> void:
 			_hold_frame.size = scr / s
 	if _trans_layer and is_instance_valid(_trans_layer):
 		TWFUI.fit_control_centered(_trans_layer, scr)
+	# Mốc focus của tutorial: căn giữa y như các trang sổ (fit_control_centered).
+	# Mốc được vẽ trong editor ở khung 480×270 = trang scale 0.25.
+	var fp := get_node_or_null("FocusPoint") as Control
+	if fp:
+		var fs: float = minf(scr.x / TWFUI.SCREEN.x, scr.y / TWFUI.SCREEN.y)
+		fp.scale = Vector2.ONE * (fs / 0.25)
+		fp.position = ((scr - TWFUI.SCREEN * fs) * 0.5).floor()
 
 func is_open() -> bool:
 	return visible
@@ -695,17 +702,12 @@ func _unhandled_input(e: InputEvent) -> void:
 		return
 	if e.is_echo():
 		return
-	# Phím mở Sổ là action (đổi được trong Cài đặt → Điều khiển).
-	if e.is_action_pressed(&"open_inventory"):
-		toggle("Túi đồ")
-		get_viewport().set_input_as_handled()
-		return
-	if e.is_action_pressed(&"open_skills"):
-		toggle("Kỹ năng")
-		get_viewport().set_input_as_handled()
-		return
-	if e.is_action_pressed(&"open_journal"):
-		toggle("Nhiệm vụ")
+	# Phím mở Sổ là action (mặc định Tab, đổi được trong Cài đặt → Điều khiển). Luôn mở trang Túi đồ.
+	if e.is_action_pressed(&"open_book"):
+		if visible:
+			close()
+		else:
+			open("Túi đồ")
 		get_viewport().set_input_as_handled()
 		return
 	var k := e as InputEventKey

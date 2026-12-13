@@ -37,6 +37,11 @@ func get_cooldown_delay() -> float:
 	# Hồi chiêu tính từ lúc lá bay ra, không phải lúc bấm.
 	return _current.fire_delay if _current else 0.0
 
+func get_dash_cancel_delay() -> float:
+	if _current == null or not _current.dash_cancel_after_fire:
+		return -1.0
+	return _current.fire_delay      # lá bay ra rồi mới cho lướt
+
 # ---------- Thi triển ----------
 
 func _execute(level: int, dir: Vector3, target: Vector3) -> void:

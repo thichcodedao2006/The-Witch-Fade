@@ -13,6 +13,7 @@
 [ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_03_fire_spin.tres" id="c_hoa_03_fire_spin"]
 [ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_07_charge.tres" id="c_hoa_07_charge"]
 [ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_07_explode.tres" id="c_hoa_07_explode"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_00_explode.tres" id="c_hoa_00_explode"]
 [ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_09_fire_fist.tres" id="c_hoa_09_fire_fist"]
 [ext_resource type="Resource" path="res://resources/audio/cues/footsteps/step_grass.tres" id="c_step_grass"]
 [ext_resource type="Resource" path="res://resources/audio/cues/footsteps/step_dirt.tres" id="c_step_dirt"]
@@ -33,7 +34,8 @@ cues = Dictionary[StringName, ExtResource("2_cue")]({
 &"MOC-04": ExtResource("c_moc_04_spike_trap"),
 &"MOC-07": ExtResource("c_moc_07_spore_sleep"),
 &"MOC-09": ExtResource("c_moc_09_jungle"),
-&"HOA-00": ExtResource("c_hoa_00_ember"),
+&"hoa_basic": ExtResource("c_hoa_00_ember"),
+&"hoa_basic_explode": ExtResource("c_hoa_00_explode"),
 &"HOA-01": ExtResource("c_hoa_01_flamethrower"),
 &"HOA-03": ExtResource("c_hoa_03_fire_spin"),
 &"HOA-07": ExtResource("c_hoa_07_charge"),

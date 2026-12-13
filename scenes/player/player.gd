@@ -95,7 +95,7 @@ func _on_skill_cast(data: SkillData, _level: int) -> void:
 		return
 	var cast: FSMState = fsm.states.get("cast")
 	if cast:
-		cast.begin_anim(anim)
+		cast.begin_anim(anim, inst.get_dash_cancel_delay() if inst else -1.0)
 
 ## Đang ở Cast thì rời sang Idle / Fall ngay (đòn nối tiếp là đòn vừa đi vừa đánh).
 func _leave_cast_state() -> void:

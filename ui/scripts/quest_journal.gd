@@ -72,11 +72,13 @@ func _on_filter(f: String) -> void:
 	_rebuild_list()
 
 func _match(q: Dictionary) -> bool:
+	# Nhiệm vụ đã xong chỉ nằm ở tab "Đã xong", không hiện ở Tất cả / Chính / Phụ.
+	var done: bool = q.get("state", "") == "done"
 	match _filter:
-		"main": return q.type == "main"
-		"side": return q.type == "side"
-		"done": return q.state == "done"
-	return true
+		"main": return q.type == "main" and not done
+		"side": return q.type == "side" and not done
+		"done": return done
+	return not done
 
 func _clear(box: Node, keep: Array = []) -> void:
 	for c in box.get_children():

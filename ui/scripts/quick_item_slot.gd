@@ -36,8 +36,8 @@ func _ready() -> void:
 	key_label.add_theme_font_size_override("font_size", key_font_size)
 	count_label.add_theme_font_size_override("font_size", count_font_size)
 	cooldown_label.add_theme_font_size_override("font_size", key_font_size + 4)
-	var k := TWFSkillSlot.key_label(QuickSlots.ACTIONS[slot_index])
-	key_label.text = k if k != "" else ("Q" if slot_index == 0 else "E")
+	refresh_key_label()
+	TWFSettings.add_keybind_listener(_on_keybinds_changed)
 	cooldown_layer.draw.connect(_draw_cooldown)
 	EventBus.flag_changed.connect(_on_flag_changed)
 	# Load save: WorldState.from_dict không phát flag_changed, túi đồ nạp sau HUD
@@ -50,6 +50,18 @@ func _ready() -> void:
 		drop_fx.visible = false
 		tip.visible = false)
 	refresh()
+
+
+func _on_keybinds_changed() -> void:
+	refresh_key_label()
+	refresh()
+
+
+func refresh_key_label() -> void:
+	if not is_node_ready():
+		return
+	var k := TWFSkillSlot.key_label(QuickSlots.ACTIONS[slot_index])
+	key_label.text = k if k != "" else ("1" if slot_index == 0 else "2")
 
 
 func refresh() -> void:
