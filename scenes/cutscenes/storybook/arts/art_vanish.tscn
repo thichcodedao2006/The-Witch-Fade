@@ -1,0 +1,228 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cutscene/storybook/story_art.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/CELL_PhongGiam.jpg" id="2_r"]
+[ext_resource type="Script" path="res://scripts/cutscene/storybook/story_glyph_ring.gd" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Chu_Rune.png" id="4_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Cot_Sang.png" id="5_r"]
+[ext_resource type="PackedScene" path="res://scenes/cutscenes/storybook/puppets/puppet_clone.tscn" id="6_r"]
+[ext_resource type="PackedScene" path="res://scenes/cutscenes/storybook/puppets/puppet_hero.tscn" id="7_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Dom_Sang.png" id="8_r"]
+[ext_resource type="Shader" path="res://scripts/cutscene/storybook/story_multiply.gdshader" id="9_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Hat.png" id="10_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Vien.png" id="11_r"]
+
+[sub_resource type="CanvasItemMaterial" id="AddR_Ring"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="AddC_Column"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="AddM_Motes"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="G_Motes"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.78, 1, 0.86, 0, 0.78, 1, 0.86, 0.9, 0.78, 1, 0.86, 0)
+
+[sub_resource type="ShaderMaterial" id="Mul"]
+shader = ExtResource("9_r")
+shader_parameter/amount = 0.35
+
+[sub_resource type="Animation" id="A_bien_mat"]
+resource_name = "bien_mat"
+length = 5.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ring:progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5, 4.1, 5.5),
+"transitions": PackedFloat32Array(-2, -2, -2, -2),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Column:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5, 4.1, 5.5),
+"transitions": PackedFloat32Array(-2, -2, -2, -2),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.85), Color(1, 1, 1, 0.85), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Hero:ground_y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.9, 4.1),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [792.0, 792.0, 752.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Hero:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.9, 4.1),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Hero:mark")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.9, 4.1),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [1.0, 1.0, 0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Motes:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.5, 4.1, 5.5),
+"transitions": PackedFloat32Array(-2, -2, -2, -2),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Dark:color")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 4.1, 5.5),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Color(0.04, 0.016, 0, 0), Color(0.04, 0.016, 0, 0), Color(0.04, 0.016, 0, 0.35)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Vignette:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 4.1, 5.5),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Color(1, 1, 1, 0.65), Color(1, 1, 1, 0.65), Color(1, 1, 1, 0.8)]
+}
+
+[sub_resource type="AnimationLibrary" id="Lib"]
+_data = {
+&"bien_mat": SubResource("A_bien_mat")
+}
+
+[node name="ArtVanish" type="Node2D"]
+script = ExtResource("1_r")
+flicker_nodes = Array[NodePath]([NodePath("Bg")])
+
+[node name="Bg" type="Sprite2D" parent="."]
+texture = ExtResource("2_r")
+centered = false
+position = Vector2(0, 0)
+
+[node name="Ring" type="Node2D" parent="."]
+material = SubResource("AddR_Ring")
+script = ExtResource("3_r")
+position = Vector2(360, 782)
+radius = 230.0
+progress = 0.0
+runes = ExtResource("4_r")
+
+[node name="Column" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.0)
+material = SubResource("AddC_Column")
+texture = ExtResource("5_r")
+centered = false
+position = Vector2(240, 0)
+scale = Vector2(0.9375, 99)
+
+[node name="Clone" parent="." instance=ExtResource("6_r")]
+position = Vector2(660, 600)
+unit_px = 5.4
+face = -1
+ground_y = 792
+arm_front_1 = 0.0
+arm_front_2 = 6.0
+arm_back_1 = 4.0
+arm_back_2 = 6.0
+modulate = Color(1, 1, 1, 0.95)
+
+[node name="Hero" parent="." instance=ExtResource("7_r")]
+position = Vector2(360, 600)
+unit_px = 5.4
+face = 1
+ground_y = 792
+head = -10.0
+arm_front_1 = -40.0
+arm_front_2 = 20.0
+arm_back_1 = -30.0
+arm_back_2 = 20.0
+eyes = &"glow"
+mark = 1.0
+
+[node name="Motes" type="CPUParticles2D" parent="."]
+modulate = Color(1, 1, 1, 0.0)
+material = SubResource("AddM_Motes")
+position = Vector2(360, 752)
+amount = 50
+lifetime = 3.0
+preprocess = 3.0
+texture = ExtResource("8_r")
+emission_shape = 3
+emission_rect_extents = Vector2(110.0, 6)
+direction = Vector2(0, -1)
+spread = 6.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 97.1
+initial_velocity_max = 180.3
+scale_amount_min = 0.28
+scale_amount_max = 0.8
+color_ramp = SubResource("G_Motes")
+local_coords = true
+
+[node name="Dark" type="ColorRect" parent="."]
+offset_right = 1000.0
+offset_bottom = 920.0
+mouse_filter = 2
+color = Color(0.04, 0.016, 0, 0)
+
+[node name="Grain" type="Sprite2D" parent="."]
+texture = ExtResource("10_r")
+centered = false
+position = Vector2(0, 0)
+material = SubResource("Mul")
+scale = Vector2(2, 2)
+
+[node name="Vignette" type="Sprite2D" parent="."]
+texture = ExtResource("11_r")
+centered = false
+position = Vector2(0, 0)
+modulate = Color(1, 1, 1, 0.65)
+
+[node name="Anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("Lib")
+}

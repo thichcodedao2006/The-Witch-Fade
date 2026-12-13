@@ -1,0 +1,191 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cutscene/storybook/story_art.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/CELL_PhongGiam.jpg" id="2_r"]
+[ext_resource type="Script" path="res://scripts/cutscene/storybook/story_glyph_ring.gd" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Chu_Rune.png" id="4_r"]
+[ext_resource type="PackedScene" path="res://scenes/cutscenes/storybook/puppets/puppet_hero.tscn" id="5_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Dom_Sang.png" id="6_r"]
+[ext_resource type="Script" path="res://scripts/cutscene/storybook/story_fx.gd" id="7_r"]
+[ext_resource type="Shader" path="res://scripts/cutscene/storybook/story_multiply.gdshader" id="8_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Hat.png" id="9_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Vien.png" id="10_r"]
+
+[sub_resource type="CanvasItemMaterial" id="AddR_Ring"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="AddM_Motes"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="G_Motes"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.55, 1, 0.7, 0, 0.55, 1, 0.7, 0.9, 0.55, 1, 0.7, 0)
+
+[sub_resource type="CanvasItemMaterial" id="AddF_Ripples"]
+blend_mode = 1
+
+[sub_resource type="ShaderMaterial" id="Mul"]
+shader = ExtResource("8_r")
+shader_parameter/amount = 0.35
+
+[sub_resource type="Animation" id="A_vong_phep"]
+resource_name = "vong_phep"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hero:eyes")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"open"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Ring:progress")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Ripples:amount")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Motes:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="A_nguoc_len"]
+resource_name = "nguoc_len"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hero:head")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [10.0, -16.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hero:eyes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"open", &"up"]
+}
+
+[sub_resource type="AnimationLibrary" id="Lib"]
+_data = {
+&"vong_phep": SubResource("A_vong_phep"),
+&"nguoc_len": SubResource("A_nguoc_len")
+}
+
+[node name="ArtRitual" type="Node2D"]
+script = ExtResource("1_r")
+flicker_nodes = Array[NodePath]([NodePath("Bg")])
+
+[node name="Bg" type="Sprite2D" parent="."]
+texture = ExtResource("2_r")
+centered = false
+position = Vector2(0, 0)
+
+[node name="Ring" type="Node2D" parent="."]
+material = SubResource("AddR_Ring")
+script = ExtResource("3_r")
+position = Vector2(500, 772)
+radius = 300.0
+progress = 0.0
+runes = ExtResource("4_r")
+
+[node name="Hero" parent="." instance=ExtResource("5_r")]
+position = Vector2(500, 600)
+unit_px = 5.4
+face = 1
+ground_y = 792
+torso = 4.0
+head = 10.0
+arm_front_1 = 35.0
+arm_front_2 = 70.0
+arm_back_1 = 25.0
+arm_back_2 = 70.0
+eyes = &"closed"
+
+[node name="Motes" type="CPUParticles2D" parent="."]
+modulate = Color(1, 1, 1, 0.0)
+material = SubResource("AddM_Motes")
+position = Vector2(500, 792)
+amount = 30
+lifetime = 3.0
+preprocess = 3.0
+texture = ExtResource("6_r")
+emission_shape = 3
+emission_rect_extents = Vector2(260.0, 6)
+direction = Vector2(0, -1)
+spread = 6.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 54.6
+initial_velocity_max = 101.4
+scale_amount_min = 0.28
+scale_amount_max = 0.8
+color_ramp = SubResource("G_Motes")
+local_coords = true
+
+[node name="Ripples" type="Node2D" parent="."]
+material = SubResource("AddF_Ripples")
+script = ExtResource("7_r")
+kind = 1
+position = Vector2(500, 470)
+amount = 0.0
+color = Color(0.63, 1, 0.78, 0.25)
+
+[node name="Grain" type="Sprite2D" parent="."]
+texture = ExtResource("9_r")
+centered = false
+position = Vector2(0, 0)
+material = SubResource("Mul")
+scale = Vector2(2, 2)
+
+[node name="Vignette" type="Sprite2D" parent="."]
+texture = ExtResource("10_r")
+centered = false
+position = Vector2(0, 0)
+modulate = Color(1, 1, 1, 0.7)
+
+[node name="Anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("Lib")
+}

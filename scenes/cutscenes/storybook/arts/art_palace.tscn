@@ -1,0 +1,124 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cutscene/storybook/story_art.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/PAL_Troi.jpg" id="2_r"]
+[ext_resource type="Script" path="res://scripts/cutscene/storybook/story_fx.gd" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/PAL_May.png" id="4_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/PAL_CungDien.png" id="5_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Dom_Sang.png" id="6_r"]
+[ext_resource type="Shader" path="res://scripts/cutscene/storybook/story_multiply.gdshader" id="7_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Hat.png" id="8_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Vien.png" id="9_r"]
+
+[sub_resource type="CanvasItemMaterial" id="AddM_Ember"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="G_Ember"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.63, 1, 0.75, 0, 0.63, 1, 0.75, 0.9, 0.63, 1, 0.75, 0)
+
+[sub_resource type="ShaderMaterial" id="Mul"]
+shader = ExtResource("7_r")
+shader_parameter/amount = 0.35
+
+[sub_resource type="Animation" id="A_lia"]
+resource_name = "lia"
+length = 12.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pan:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 12),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [0.0, 160.0]
+}
+
+[sub_resource type="Animation" id="A_than_lua"]
+resource_name = "than_lua"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ember:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="Lib"]
+_data = {
+&"lia": SubResource("A_lia"),
+&"than_lua": SubResource("A_than_lua")
+}
+
+[node name="ArtPalace" type="Node2D"]
+script = ExtResource("1_r")
+
+[node name="Sky" type="Sprite2D" parent="."]
+texture = ExtResource("2_r")
+centered = false
+position = Vector2(0, 0)
+
+[node name="Pan" type="Node2D" parent="."]
+
+[node name="Clouds" type="Node2D" parent="Pan"]
+script = ExtResource("3_r")
+kind = 6
+position = Vector2(0, 0)
+texture = ExtResource("4_r")
+
+[node name="Castle" type="Sprite2D" parent="Pan"]
+texture = ExtResource("5_r")
+centered = false
+position = Vector2(33, -184)
+
+[node name="Birds" type="Node2D" parent="."]
+script = ExtResource("3_r")
+kind = 5
+position = Vector2(0, 0)
+
+[node name="Ember" type="CPUParticles2D" parent="."]
+modulate = Color(1, 1, 1, 0.0)
+material = SubResource("AddM_Ember")
+position = Vector2(500, 880)
+amount = 26
+lifetime = 3.0
+preprocess = 3.0
+texture = ExtResource("6_r")
+emission_shape = 3
+emission_rect_extents = Vector2(150.0, 6)
+direction = Vector2(0, -1)
+spread = 6.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 109.2
+initial_velocity_max = 202.8
+scale_amount_min = 0.28
+scale_amount_max = 0.8
+color_ramp = SubResource("G_Ember")
+local_coords = true
+
+[node name="Grain" type="Sprite2D" parent="."]
+texture = ExtResource("8_r")
+centered = false
+position = Vector2(0, 0)
+material = SubResource("Mul")
+scale = Vector2(2, 2)
+
+[node name="Vignette" type="Sprite2D" parent="."]
+texture = ExtResource("9_r")
+centered = false
+position = Vector2(0, 0)
+modulate = Color(1, 1, 1, 0.6)
+
+[node name="Anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("Lib")
+}

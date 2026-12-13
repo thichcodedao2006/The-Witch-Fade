@@ -1,0 +1,140 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cutscene/storybook/story_art.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/DEC_Nen.jpg" id="2_r"]
+[ext_resource type="Script" path="res://scripts/cutscene/storybook/story_torch.gd" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Duoc_Sang.png" id="4_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Duoc_Gia.png" id="5_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Duoc_Lua1.png" id="6_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Duoc_Lua2.png" id="7_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Duoc_Lua3.png" id="8_r"]
+[ext_resource type="PackedScene" path="res://scenes/cutscenes/storybook/puppets/puppet_guard.tscn" id="9_r"]
+[ext_resource type="PackedScene" path="res://scenes/cutscenes/storybook/puppets/puppet_commander.tscn" id="10_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/DEC_SongSat.png" id="11_r"]
+[ext_resource type="Shader" path="res://scripts/cutscene/storybook/story_multiply.gdshader" id="12_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Hat.png" id="13_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Vien.png" id="14_r"]
+
+[sub_resource type="CanvasItemMaterial" id="Add_Torch"]
+blend_mode = 1
+
+[sub_resource type="ShaderMaterial" id="Mul"]
+shader = ExtResource("12_r")
+shader_parameter/amount = 0.35
+
+[sub_resource type="Animation" id="A_mo_sac_lenh"]
+resource_name = "mo_sac_lenh"
+length = 1.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Commander:scroll")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.4),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="Lib"]
+_data = {
+&"mo_sac_lenh": SubResource("A_mo_sac_lenh")
+}
+
+[node name="ArtDecree" type="Node2D"]
+script = ExtResource("1_r")
+flicker_nodes = Array[NodePath]([NodePath("Bg")])
+
+[node name="Bg" type="Sprite2D" parent="."]
+texture = ExtResource("2_r")
+centered = false
+position = Vector2(0, 0)
+
+[node name="Torch" type="Node2D" parent="."]
+script = ExtResource("3_r")
+position = Vector2(500, 260)
+seed = 3.0
+scale = Vector2(0.9, 0.9)
+
+[node name="Glow" type="Sprite2D" parent="Torch"]
+material = SubResource("Add_Torch")
+texture = ExtResource("4_r")
+centered = false
+offset = Vector2(-300, -330)
+
+[node name="Bracket" type="Sprite2D" parent="Torch"]
+texture = ExtResource("5_r")
+centered = false
+offset = Vector2(-40, -10)
+
+[node name="Flame1" type="Sprite2D" parent="Torch"]
+texture = ExtResource("6_r")
+centered = false
+offset = Vector2(-30, -76)
+
+[node name="Flame2" type="Sprite2D" parent="Torch"]
+texture = ExtResource("7_r")
+centered = false
+offset = Vector2(-30, -76)
+
+[node name="Flame3" type="Sprite2D" parent="Torch"]
+texture = ExtResource("8_r")
+centered = false
+offset = Vector2(-30, -76)
+
+[node name="GuardL" parent="." instance=ExtResource("9_r")]
+position = Vector2(240, 600)
+unit_px = 5.0
+face = -1
+ground_y = 792
+arm_back_1 = 6.0
+arm_back_2 = -8.0
+arm_front_1 = 14.0
+arm_front_2 = 38.0
+
+[node name="GuardR" parent="." instance=ExtResource("9_r")]
+position = Vector2(820, 600)
+unit_px = 5.0
+face = -1
+ground_y = 792
+arm_back_1 = 6.0
+arm_back_2 = -8.0
+arm_front_1 = 14.0
+arm_front_2 = 38.0
+
+[node name="Commander" parent="." instance=ExtResource("10_r")]
+position = Vector2(540, 600)
+unit_px = 5.3
+face = -1
+ground_y = 798
+arm_front_1 = 50.0
+arm_front_2 = 75.0
+arm_back_1 = 40.0
+arm_back_2 = 80.0
+head = 4.0
+scroll = 0.0
+
+[node name="Bars" type="Sprite2D" parent="."]
+texture = ExtResource("11_r")
+centered = false
+position = Vector2(0, 0)
+
+[node name="Grain" type="Sprite2D" parent="."]
+texture = ExtResource("13_r")
+centered = false
+position = Vector2(0, 0)
+material = SubResource("Mul")
+scale = Vector2(2, 2)
+
+[node name="Vignette" type="Sprite2D" parent="."]
+texture = ExtResource("14_r")
+centered = false
+position = Vector2(0, 0)
+modulate = Color(1, 1, 1, 0.6)
+
+[node name="Anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("Lib")
+}
