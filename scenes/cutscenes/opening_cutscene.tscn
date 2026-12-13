@@ -16,9 +16,6 @@
 [node name="OpeningCutscene" type="Node3D" unique_id=1992609552]
 script = ExtResource("1_2t88g")
 play_on_ready = true
-skippable = false
-skip_step_names = PackedStringArray("CircleClose", "EntityAppear", "PlayerAppear", "StandIdle", "BarsOut", "ZoomOut")
-skip_flags = PackedStringArray("story.entity_joined")
 
 [node name="Black" type="Node3D" parent="." unique_id=1911452652]
 script = ExtResource("2_w14cm")

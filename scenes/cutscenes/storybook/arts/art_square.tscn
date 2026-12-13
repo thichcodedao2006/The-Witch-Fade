@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cutscene/storybook/story_art.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/SQU_Nen.jpg" id="2_r"]
+[ext_resource type="PackedScene" path="res://scenes/cutscenes/storybook/puppets/puppet_guard.tscn" id="3_r"]
+[ext_resource type="PackedScene" path="res://scenes/cutscenes/storybook/puppets/puppet_clone.tscn" id="4_r"]
+[ext_resource type="PackedScene" path="res://scenes/cutscenes/storybook/puppets/puppet_commander.tscn" id="5_r"]
+[ext_resource type="Script" path="res://scripts/cutscene/storybook/story_fx.gd" id="6_r"]
+[ext_resource type="Shader" path="res://scripts/cutscene/storybook/story_multiply.gdshader" id="7_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Hat.png" id="8_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Vien.png" id="9_r"]
+
+[sub_resource type="ShaderMaterial" id="Mul"]
+shader = ExtResource("7_r")
+shader_parameter/amount = 0.35
+
+[sub_resource type="Animation" id="A_vo_oa"]
+resource_name = "vo_oa"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crowd:amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="Lib"]
+_data = {
+&"vo_oa": SubResource("A_vo_oa")
+}
+
+[node name="ArtSquare" type="Node2D"]
+script = ExtResource("1_r")
+
+[node name="Bg" type="Sprite2D" parent="."]
+texture = ExtResource("2_r")
+centered = false
+position = Vector2(0, 0)
+
+[node name="GuardL" parent="." instance=ExtResource("3_r")]
+position = Vector2(640, 600)
+unit_px = 3.6
+face = -1
+ground_y = 560
+arm_back_1 = 6.0
+arm_back_2 = -8.0
+arm_front_1 = 14.0
+arm_front_2 = 38.0
+
+[node name="Clone" parent="." instance=ExtResource("4_r")]
+position = Vector2(760, 600)
+unit_px = 3.6
+face = -1
+ground_y = 560
+head = 12.0
+arm_front_1 = -10.0
+arm_front_2 = 10.0
+arm_back_1 = -20.0
+arm_back_2 = 10.0
+modulate = Color(1, 1, 1, 0.95)
+
+[node name="GuardR" parent="." instance=ExtResource("3_r")]
+position = Vector2(880, 600)
+unit_px = 3.6
+face = -1
+ground_y = 560
+arm_back_1 = 6.0
+arm_back_2 = -8.0
+arm_front_1 = 14.0
+arm_front_2 = 38.0
+
+[node name="Commander" parent="." instance=ExtResource("5_r")]
+position = Vector2(250, 600)
+unit_px = 5.0
+face = 1
+ground_y = 832
+arm_front_1 = 50.0
+arm_front_2 = 40.0
+arm_back_1 = 40.0
+arm_back_2 = 30.0
+head = -4.0
+scroll = 1.0
+
+[node name="Crowd" type="Node2D" parent="."]
+script = ExtResource("6_r")
+kind = 4
+position = Vector2(0, 0)
+amount = 0.0
+
+[node name="Grain" type="Sprite2D" parent="."]
+texture = ExtResource("8_r")
+centered = false
+position = Vector2(0, 0)
+material = SubResource("Mul")
+scale = Vector2(2, 2)
+
+[node name="Vignette" type="Sprite2D" parent="."]
+texture = ExtResource("9_r")
+centered = false
+position = Vector2(0, 0)
+modulate = Color(1, 1, 1, 0.55)
+
+[node name="Anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("Lib")
+}

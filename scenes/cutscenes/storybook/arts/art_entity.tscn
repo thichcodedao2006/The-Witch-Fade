@@ -1,0 +1,264 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cutscene/storybook/story_art.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ENT_Nen.jpg" id="2_r"]
+[ext_resource type="Script" path="res://scripts/cutscene/storybook/story_fx.gd" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ENT_MongMat.png" id="4_r"]
+[ext_resource type="Script" path="res://scripts/cutscene/storybook/story_glyph_ring.gd" id="5_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Chu_Rune.png" id="6_r"]
+[ext_resource type="PackedScene" path="res://scenes/cutscenes/storybook/puppets/puppet_hero.tscn" id="7_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Dom_Sang.png" id="8_r"]
+[ext_resource type="Shader" path="res://scripts/cutscene/storybook/story_multiply.gdshader" id="9_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Hat.png" id="10_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Vien.png" id="11_r"]
+
+[sub_resource type="CanvasItemMaterial" id="AddR_Ring"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="AddOrb"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="AddM_Motes"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="G_Motes"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.63, 1, 0.75, 0, 0.63, 1, 0.75, 0.9, 0.63, 1, 0.75, 0)
+
+[sub_resource type="ShaderMaterial" id="Mul"]
+shader = ExtResource("9_r")
+shader_parameter/amount = 0.35
+
+[sub_resource type="Animation" id="A_hien_hinh"]
+resource_name = "hien_hinh"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tentacles:amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Eye:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [40.0, 270.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Eye:open")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 2.7),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="A_da_hien"]
+resource_name = "da_hien"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tentacles:amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Eye:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [270.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Eye:open")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="A_qua_cau"]
+resource_name = "qua_cau"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Orb:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(3.1, 3.1)]
+}
+
+[sub_resource type="Animation" id="A_nhan_qua_cau"]
+resource_name = "nhan_qua_cau"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hero:arm_front_1")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [-20.0, 130.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hero:arm_front_2")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [40.0, 10.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Orb:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [470.0, 530.0]
+}
+
+[sub_resource type="AnimationLibrary" id="Lib"]
+_data = {
+&"hien_hinh": SubResource("A_hien_hinh"),
+&"da_hien": SubResource("A_da_hien"),
+&"qua_cau": SubResource("A_qua_cau"),
+&"nhan_qua_cau": SubResource("A_nhan_qua_cau")
+}
+
+[node name="ArtEntity" type="Node2D"]
+script = ExtResource("1_r")
+flicker_nodes = Array[NodePath]([NodePath("Bg")])
+
+[node name="Bg" type="Sprite2D" parent="."]
+texture = ExtResource("2_r")
+centered = false
+position = Vector2(0, 0)
+
+[node name="Tentacles" type="Node2D" parent="."]
+script = ExtResource("3_r")
+kind = 2
+position = Vector2(0, 0)
+amount = 0.0
+
+[node name="Eye" type="Node2D" parent="."]
+script = ExtResource("3_r")
+kind = 3
+position = Vector2(500, 40)
+amount = 1.0
+open = 0.0
+texture = ExtResource("4_r")
+
+[node name="Ring" type="Node2D" parent="."]
+material = SubResource("AddR_Ring")
+script = ExtResource("5_r")
+position = Vector2(500, 792)
+radius = 260.0
+progress = 1.0
+runes = ExtResource("6_r")
+
+[node name="Hero" parent="." instance=ExtResource("7_r")]
+position = Vector2(560, 600)
+unit_px = 3.6
+face = -1
+ground_y = 782
+torso = -6.0
+head = -22.0
+arm_front_1 = -20.0
+arm_front_2 = 40.0
+arm_back_1 = 10.0
+arm_back_2 = 40.0
+eyes = &"up"
+flare = 3.0
+
+[node name="Orb" type="Sprite2D" parent="."]
+modulate = Color(0.7, 1, 0.8, 1)
+material = SubResource("AddOrb")
+position = Vector2(470, 470)
+scale = Vector2(0, 0)
+texture = ExtResource("8_r")
+
+[node name="Motes" type="CPUParticles2D" parent="."]
+modulate = Color(1, 1, 1, 0.8)
+material = SubResource("AddM_Motes")
+position = Vector2(500, 600)
+amount = 30
+lifetime = 3.0
+preprocess = 3.0
+texture = ExtResource("8_r")
+emission_shape = 3
+emission_rect_extents = Vector2(400.0, 6)
+direction = Vector2(0, -1)
+spread = 6.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 48.5
+initial_velocity_max = 90.1
+scale_amount_min = 0.28
+scale_amount_max = 0.8
+color_ramp = SubResource("G_Motes")
+local_coords = true
+
+[node name="Grain" type="Sprite2D" parent="."]
+texture = ExtResource("10_r")
+centered = false
+position = Vector2(0, 0)
+material = SubResource("Mul")
+scale = Vector2(2, 2)
+
+[node name="Vignette" type="Sprite2D" parent="."]
+texture = ExtResource("11_r")
+centered = false
+position = Vector2(0, 0)
+modulate = Color(1, 1, 1, 0.75)
+
+[node name="Anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("Lib")
+}

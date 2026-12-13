@@ -1,0 +1,194 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cutscene/storybook/story_art.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/HAN_PhongGiam.png" id="2_r"]
+[ext_resource type="PackedScene" path="res://scenes/cutscenes/storybook/puppets/puppet_hero.tscn" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Dom_Sang.png" id="4_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/HAN_SongSat.png" id="5_r"]
+[ext_resource type="Shader" path="res://scripts/cutscene/storybook/story_multiply.gdshader" id="6_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Hat.png" id="7_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/02_Tranh/ART_Vien.png" id="8_r"]
+
+[sub_resource type="Gradient" id="MoteG"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.63, 1, 0.67, 0, 0.63, 1, 0.67, 0.9, 0.63, 1, 0.67, 0)
+
+[sub_resource type="CanvasItemMaterial" id="AddM"]
+blend_mode = 1
+
+[sub_resource type="ShaderMaterial" id="Mul"]
+shader = ExtResource("6_r")
+shader_parameter/amount = 0.35
+
+[sub_resource type="Animation" id="A_nhin_tay"]
+resource_name = "nhin_tay"
+length = 6.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hero:torso")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [-10.0, -4.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hero:head")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [18.0, 32.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Hero:arm_front_1")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [40.0, 65.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Hero:arm_front_2")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [50.0, 40.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Hero:arm_back_1")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [35.0, 55.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Hero:eyes")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"open", &"down"]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Motes:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1, 6),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Motes:emitting")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="Lib"]
+_data = {
+&"nhin_tay": SubResource("A_nhin_tay")
+}
+
+[node name="ArtHands" type="Node2D"]
+script = ExtResource("1_r")
+flicker_nodes = Array[NodePath]([NodePath("Cell")])
+
+[node name="Cell" type="Sprite2D" parent="."]
+texture = ExtResource("2_r")
+centered = false
+position = Vector2(0, 0)
+
+[node name="Hero" parent="." instance=ExtResource("3_r")]
+position = Vector2(430, 666)
+unit_px = 5.6
+face = 1
+ground_y = 792.0
+torso = -10.0
+head = 18.0
+arm_back_1 = 35.0
+arm_back_2 = 55.0
+arm_front_1 = 40.0
+arm_front_2 = 50.0
+leg_back_1 = 92.0
+leg_back_2 = 90.0
+leg_front_1 = 100.0
+leg_front_2 = 95.0
+sit = true
+
+[node name="Motes" type="CPUParticles2D" parent="."]
+material = SubResource("AddM")
+position = Vector2(600, 706)
+amount = 22
+lifetime = 3.0
+preprocess = 3.0
+texture = ExtResource("4_r")
+emission_shape = 3
+emission_rect_extents = Vector2(30, 6)
+direction = Vector2(0, -1)
+spread = 8.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 40.0
+initial_velocity_max = 60.0
+scale_amount_min = 0.25
+scale_amount_max = 0.55
+color_ramp = SubResource("MoteG")
+local_coords = true
+
+[node name="Bars" type="Sprite2D" parent="."]
+texture = ExtResource("5_r")
+centered = false
+position = Vector2(0, 0)
+
+[node name="Grain" type="Sprite2D" parent="."]
+texture = ExtResource("7_r")
+centered = false
+position = Vector2(0, 0)
+material = SubResource("Mul")
+scale = Vector2(2, 2)
+
+[node name="Vignette" type="Sprite2D" parent="."]
+texture = ExtResource("8_r")
+centered = false
+position = Vector2(0, 0)
+modulate = Color(1, 1, 1, 0.7)
+
+[node name="Anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("Lib")
+}
