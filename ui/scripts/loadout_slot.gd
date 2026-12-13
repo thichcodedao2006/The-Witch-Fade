@@ -23,12 +23,18 @@ var skill_id: StringName = &""
 
 func _ready() -> void:
 	drop_fx.visible = false
-	var k := TWFSkillSlot.key_label(key_action)
-	if k != "":
-		key_label.text = k
+	refresh_key_label()
+	TWFSettings.add_keybind_listener(refresh_key_label)
 	mouse_entered.connect(func(): hovered.emit(self, true))
 	mouse_exited.connect(func(): drop_fx.visible = skill_id == &"" and not ult_only; hovered.emit(self, false))
 	set_skill(null)
+
+func refresh_key_label() -> void:
+	if not is_node_ready():
+		return
+	var k := TWFSkillSlot.key_label(key_action)
+	if k != "":
+		key_label.text = k
 
 func set_skill(data: SkillData) -> void:
 	skill_id = data.id if data else &""

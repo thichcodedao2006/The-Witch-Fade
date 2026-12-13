@@ -63,9 +63,10 @@ func _apply() -> void:
 	var owned: bool = bool(entry_data.get("owned", false))
 	var remaining: int = int(entry_data.get("remaining_stock", -1))
 
+	var is_eq: bool = bool(entry_data.get("is_equipment", false))
 	if sold_out:
-		status_label.text = "Đã sở hữu" if owned else "Hết hàng"
-		status_label.add_theme_color_override("font_color", UP if owned else INK_MUTED)
+		status_label.text = "Đã sở hữu" if (owned and is_eq) else "Hết hàng"
+		status_label.add_theme_color_override("font_color", UP if (owned and is_eq) else INK_MUTED)
 		status_label.visible = true
 		price_label.add_theme_color_override("font_color", INK_MUTED)
 		modulate = Color(0.84, 0.82, 0.78, 0.92)
@@ -82,7 +83,7 @@ func _apply() -> void:
 		price_label.add_theme_color_override("font_color", DOWN)
 		modulate = Color.WHITE
 	else:
-		if remaining > 1:
+		if remaining > 0:
 			status_label.text = "Còn %d" % remaining
 			status_label.add_theme_color_override("font_color", INK_MUTED)
 			status_label.visible = true

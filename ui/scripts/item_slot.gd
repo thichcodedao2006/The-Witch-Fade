@@ -62,7 +62,7 @@ func setup(p_item: Dictionary) -> void:
 		var cnt: int = int(item.get("count", 1))
 		level_box.visible = cnt > 1
 		level_label.text = "x%d" % cnt
-	badge_equipped.visible = item.get("equipped", false)
+	badge_equipped.visible = item.get("equipped", false) and ghost_slot == "none"
 	badge_lock.visible = item.get("locked", false)
 	_set_new_badge(not empty and item.get("new", false))
 
