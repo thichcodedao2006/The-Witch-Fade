@@ -44,6 +44,17 @@ const FOCUS_POINT := {Focus.COVER: Vector2(0, 0), Focus.SPREAD: Vector2(0, 0), F
 var is_open := false
 var _pages := {Side.LEFT: null, Side.RIGHT: null}
 var _focus_tween: Tween
+const CAM_ARC := 0.05        ## độ lùi máy giữa đường khi lia xa
+const CAM_DRIFT := 4.0       ## biên độ trôi (px thiết kế)
+const CAM_TILT := 0.18       ## biên độ nghiêng (độ)
+var _cam_z := 1.0
+var _cam_p := Vector2.ZERO
+var _cam_time := 0.0
+var _from_z := 1.0
+var _to_z := 1.0
+var _from_p := Vector2.ZERO
+var _to_p := Vector2.ZERO
+var _arc := 0.0
 
 func _ready() -> void:
 	active = self
@@ -150,17 +161,45 @@ func focus(where: int, duration := 1.5, zoom_mul := 1.0) -> void:
 	if duration <= 0.0:
 		_apply(z, p)
 		return
-	_focus_tween = create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_focus_tween.tween_property(stage, "scale", Vector2(z, z), duration)
-	_focus_tween.tween_property(stage, "position", TWFUI.SCREEN * 0.5 - p * z, duration)
+	_from_z = _cam_z
+	_from_p = _cam_p
+	_to_z = z
+	_to_p = p
+	# Khi lia xa (trái ↔ phải) máy quay lùi ra một chút giữa đường như người cầm máy thật.
+	_arc = clampf(_from_p.distance_to(p) / 600.0, 0.0, 1.0) * CAM_ARC
+	_focus_tween = create_tween()
+	_focus_tween.tween_method(_cam_step, 0.0, 1.0, duration)
 	await _focus_tween.finished
+
+## Đường cong "smootherstep" + lệch pha nhẹ giữa phóng và lia → chuyển động mềm, không đều đều.
+func _cam_step(t: float) -> void:
+	var e_pos := t * t * t * (t * (t * 6.0 - 15.0) + 10.0)
+	var tz := clampf(t * 1.08 - 0.04, 0.0, 1.0)
+	var e_zoom := tz * tz * (3.0 - 2.0 * tz)
+	_cam_p = _from_p.lerp(_to_p, e_pos)
+	_cam_z = lerpf(_from_z, _to_z, e_zoom) - _arc * sin(PI * t)
 
 func _apply_focus(where: int) -> void:
 	_apply(FOCUS_ZOOM[where], FOCUS_POINT[where])
 
 func _apply(z: float, p: Vector2) -> void:
-	stage.scale = Vector2(z, z)
-	stage.position = TWFUI.SCREEN * 0.5 - p * z
+	_cam_z = z
+	_cam_p = p
+	_update_stage()
+
+## Máy quay "thở": trôi rất nhẹ (vài px, ~0.2°) để khung hình không bị đứng cứng.
+func _process(delta: float) -> void:
+	_cam_time += delta
+	_update_stage()
+
+func _update_stage() -> void:
+	var t := _cam_time
+	var drift := Vector2(sin(t * 0.37) * 1.0 + sin(t * 0.91 + 1.3) * 0.45, sin(t * 0.29 + 0.7) * 0.8 + sin(t * 0.77) * 0.35) * CAM_DRIFT
+	var rot := (sin(t * 0.23 + 2.1) * 0.7 + sin(t * 0.61) * 0.3) * deg_to_rad(CAM_TILT)
+	var z := _cam_z * (1.0 + sin(t * 0.19) * 0.004)
+	var xf := Transform2D(rot, Vector2(z, z), 0.0, Vector2.ZERO)
+	xf.origin = TWFUI.SCREEN * 0.5 + drift - xf.basis_xform(_cam_p)
+	stage.transform = xf
 
 # ------------------------------------------------------------------ trang
 func make_art_page(side: int, art: PackedScene, frame: int) -> StoryArtPage:

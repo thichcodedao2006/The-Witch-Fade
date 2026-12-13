@@ -109,10 +109,10 @@ position = Vector2(540, 600)
 unit_px = 5.3
 face = -1
 ground_y = 798
-arm_front_1 = -50.0
-arm_front_2 = -80.0
-arm_back_1 = -40.0
-arm_back_2 = -85.0
+arm_front_1 = 50.0
+arm_front_2 = 75.0
+arm_back_1 = 40.0
+arm_back_2 = 80.0
 head = 4.0
 scroll = 0.0
 

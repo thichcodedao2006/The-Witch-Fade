@@ -9,10 +9,10 @@
 [ext_resource type="PackedScene" path="res://scenes/cutscenes/storybook/arts/art_ritual.tscn" id="7_r"]
 [ext_resource type="Script" path="res://scripts/cutscene/steps/storybook/story_spread_step.gd" id="8_r"]
 [ext_resource type="Script" path="res://scripts/cutscene/steps/storybook/story_focus_step.gd" id="9_r"]
-[ext_resource type="Script" path="res://scripts/cutscene/steps/wait_step.gd" id="10_r"]
-[ext_resource type="Script" path="res://scripts/cutscene/steps/storybook/story_art_step.gd" id="11_r"]
-[ext_resource type="AudioStream" path="res://assets/cutscenes/storybook/04_AmThanh/SFX_C3_tieng_u_vong_phep.ogg" id="12_r"]
-[ext_resource type="AudioStream" path="res://assets/cutscenes/storybook/04_AmThanh/SFX_C3_chuong_vong_phep.ogg" id="13_r"]
+[ext_resource type="Script" path="res://scripts/cutscene/steps/storybook/story_art_step.gd" id="10_r"]
+[ext_resource type="AudioStream" path="res://assets/cutscenes/storybook/04_AmThanh/SFX_C3_tieng_u_vong_phep.ogg" id="11_r"]
+[ext_resource type="AudioStream" path="res://assets/cutscenes/storybook/04_AmThanh/SFX_C3_chuong_vong_phep.ogg" id="12_r"]
+[ext_resource type="Script" path="res://scripts/cutscene/steps/wait_step.gd" id="13_r"]
 [ext_resource type="Script" path="res://scripts/cutscene/steps/storybook/story_text_step.gd" id="14_r"]
 [ext_resource type="AudioStream" path="res://assets/cutscenes/storybook/04_AmThanh/SFX_C3_tieng_thi_tham.ogg" id="15_r"]
 [ext_resource type="PackedScene" path="res://scenes/cutscenes/storybook/arts/art_entity.tscn" id="16_r"]
@@ -63,38 +63,44 @@ turn = false
 [node name="Focus" type="Node" parent="."]
 script = ExtResource("9_r")
 target = 2
-duration = 1.2
+duration = 1.8
+wait = true
+
+[node name="Art_vong_phep" type="Node" parent="."]
+script = ExtResource("10_r")
+animation = &"vong_phep"
+
+[node name="Sfx" type="Node" parent="."]
+script = ExtResource("5_r")
+stream = ExtResource("11_r")
+volume_db = -6.0
+
+[node name="Sfx2" type="Node" parent="."]
+script = ExtResource("5_r")
+stream = ExtResource("12_r")
+volume_db = -6.0
+delay = 0.3
 
 [node name="Wait" type="Node" parent="."]
-script = ExtResource("10_r")
-duration = 0.6
+script = ExtResource("13_r")
+duration = 2.2
 
 [node name="Focus2" type="Node" parent="."]
 script = ExtResource("9_r")
 target = 3
 duration = 1.8
 
-[node name="Art_vong_phep" type="Node" parent="."]
-script = ExtResource("11_r")
-animation = &"vong_phep"
-
-[node name="Sfx" type="Node" parent="."]
-script = ExtResource("5_r")
-stream = ExtResource("12_r")
-volume_db = -6.0
-
-[node name="Sfx2" type="Node" parent="."]
-script = ExtResource("5_r")
-stream = ExtResource("13_r")
-volume_db = -6.0
-delay = 0.3
-
 [node name="Text" type="Node" parent="."]
 script = ExtResource("14_r")
 text = "Bỗng ánh sáng lạ hiện trên nền đá. Ký hiệu cổ xoay quanh chàng."
 
+[node name="Focus3" type="Node" parent="."]
+script = ExtResource("9_r")
+target = 1
+duration = 1.8
+
 [node name="Art_nguoc_len" type="Node" parent="."]
-script = ExtResource("11_r")
+script = ExtResource("10_r")
 animation = &"nguoc_len"
 
 [node name="Sfx3" type="Node" parent="."]
@@ -102,9 +108,18 @@ script = ExtResource("5_r")
 stream = ExtResource("15_r")
 volume_db = -10.0
 
+[node name="Wait2" type="Node" parent="."]
+script = ExtResource("13_r")
+duration = 0.8
+
 [node name="Text2" type="Node" parent="."]
 script = ExtResource("14_r")
 text = "Một giọng nói vang lên: “Thật đáng thương… bị chính chủ nhân của mình vứt bỏ.”"
+
+[node name="Focus4" type="Node" parent="."]
+script = ExtResource("9_r")
+target = 1
+duration = 1.4
 
 [node name="Spread_entity" type="Node" parent="."]
 script = ExtResource("8_r")
@@ -112,8 +127,14 @@ art = ExtResource("16_r")
 art_side = 1
 frame = 2
 
+[node name="Focus5" type="Node" parent="."]
+script = ExtResource("9_r")
+target = 3
+duration = 1.6
+wait = true
+
 [node name="Art_hien_hinh" type="Node" parent="."]
-script = ExtResource("11_r")
+script = ExtResource("10_r")
 animation = &"hien_hinh"
 
 [node name="Sfx4" type="Node" parent="."]
@@ -127,19 +148,14 @@ stream = ExtResource("18_r")
 volume_db = -3.0
 delay = 1.0
 
-[node name="Focus3" type="Node" parent="."]
-script = ExtResource("9_r")
-target = 3
-duration = 1.2
+[node name="Wait3" type="Node" parent="."]
+script = ExtResource("13_r")
+duration = 2.4
 
-[node name="Wait2" type="Node" parent="."]
-script = ExtResource("10_r")
-duration = 1.8
-
-[node name="Focus4" type="Node" parent="."]
+[node name="Focus6" type="Node" parent="."]
 script = ExtResource("9_r")
-target = 2
-duration = 1.8
+target = 1
+duration = 2.2
 
 [node name="Text3" type="Node" parent="."]
 script = ExtResource("14_r")
@@ -150,13 +166,18 @@ talker = &"Hero"
 script = ExtResource("14_r")
 text = "Giọng nói đáp: “Kẻ có thể trả lại sức mạnh cho ngươi… và khiến kẻ phản bội ngươi phải trả giá.”"
 
+[node name="Focus7" type="Node" parent="."]
+script = ExtResource("9_r")
+target = 2
+duration = 1.6
+
 [node name="Text5" type="Node" parent="."]
 script = ExtResource("14_r")
 text = "Chàng hỏi: “Ngươi muốn gì ở ta?”"
 talker = &"Hero"
 
 [node name="Beat" type="Node" parent="."]
-script = ExtResource("10_r")
+script = ExtResource("13_r")
 duration = 1.0
 
 [node name="LookSpread" type="Node" parent="."]

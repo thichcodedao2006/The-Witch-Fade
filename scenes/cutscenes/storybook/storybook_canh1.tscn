@@ -84,25 +84,36 @@ volume_db = -3.0
 [node name="Focus" type="Node" parent="."]
 script = ExtResource("13_r")
 target = 2
-duration = 1.4
+duration = 2.2
+wait = true
 
 [node name="Wait" type="Node" parent="."]
 script = ExtResource("9_r")
-duration = 1.0
+duration = 1.6
 
 [node name="Focus2" type="Node" parent="."]
 script = ExtResource("13_r")
-target = 3
-duration = 2.0
+target = 1
+duration = 2.4
 
 [node name="Text" type="Node" parent="."]
 script = ExtResource("14_r")
 text = "Sâu dưới vương đô, trong căn ngục tối lạnh lẽo, chàng phù thủy ngồi lặng sau song sắt."
 drop_cap = true
 
+[node name="Focus3" type="Node" parent="."]
+script = ExtResource("13_r")
+target = 3
+duration = 2.0
+
 [node name="Text2" type="Node" parent="."]
 script = ExtResource("14_r")
 text = "Chàng nghĩ: “Ta đã mang cả năm Hiện vật Nguyên tố về cho ngài…”"
+
+[node name="Focus4" type="Node" parent="."]
+script = ExtResource("13_r")
+target = 1
+duration = 1.4
 
 [node name="Spread_hands" type="Node" parent="."]
 script = ExtResource("8_r")
@@ -110,10 +121,11 @@ art = ExtResource("15_r")
 art_side = 1
 frame = 1
 
-[node name="Focus3" type="Node" parent="."]
+[node name="Focus5" type="Node" parent="."]
 script = ExtResource("13_r")
 target = 3
-duration = 1.2
+duration = 1.8
+wait = true
 
 [node name="Art_nhin_tay" type="Node" parent="."]
 script = ExtResource("16_r")
@@ -126,16 +138,21 @@ volume_db = -4.0
 
 [node name="Wait2" type="Node" parent="."]
 script = ExtResource("9_r")
-duration = 1.2
+duration = 2.4
 
-[node name="Focus4" type="Node" parent="."]
+[node name="Focus6" type="Node" parent="."]
 script = ExtResource("13_r")
-target = 2
-duration = 1.8
+target = 1
+duration = 2.2
 
 [node name="Text3" type="Node" parent="."]
 script = ExtResource("14_r")
 text = "Dấu vết phép thuật trên đôi tay chàng đã biến mất."
+
+[node name="Focus7" type="Node" parent="."]
+script = ExtResource("13_r")
+target = 2
+duration = 1.8
 
 [node name="Text4" type="Node" parent="."]
 script = ExtResource("14_r")

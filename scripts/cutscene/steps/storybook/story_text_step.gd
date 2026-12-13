@@ -10,13 +10,13 @@ enum Advance { AUTO, INPUT }
 @export_multiline var text := ""
 ## Chữ cái đầu to trong ô đỏ (đoạn mở đầu chương).
 @export var drop_cap := false
-## Ký tự mỗi giây. 0 = tự chọn: 20 cho lời dẫn, 14 cho đoạn có lời thoại (“…”) để kịp lồng tiếng.
+## Ký tự mỗi giây. 0 = tự chọn: 35 cho lời dẫn, 24.5 cho đoạn có lời thoại (“…”) để kịp lồng tiếng.
 @export var chars_per_second := 0.0
 ## Lồng tiếng cho đoạn này (nếu có): chờ tiếng đọc xong mới sang bước sau.
 @export var voice: AudioStream
 @export var advance := Advance.AUTO
-## Nghỉ sau khi chữ hiện hết (giây, chế độ AUTO).
-@export var hold := 0.7
+## Nghỉ sau khi chữ hiện hết (giây, chế độ AUTO). Âm = tự tính theo độ dài để kịp đọc.
+@export var hold := -1.0
 ## Tiếng bút lông sột soạt khi chữ đang hiện.
 @export var quill_sound := true
 ## Tên con rối trong tranh đang mở sẽ mấp máy miệng khi đoạn này hiện (để trống nếu là lời dẫn).
@@ -30,7 +30,7 @@ func run() -> void:
 		return
 	page.show_flourish()
 	var para := page.add_paragraph(text, drop_cap)
-	var cps := chars_per_second if chars_per_second > 0.0 else (14.0 if text.contains("“") else 20.0)
+	var cps := chars_per_second if chars_per_second > 0.0 else (24.5 if text.contains("“") else 35.0)
 	var dur := text.length() / cps
 	var vp: AudioStreamPlayer = null
 	if voice:
@@ -58,4 +58,4 @@ func run() -> void:
 	if advance == Advance.INPUT:
 		await book.advance_pressed
 	else:
-		await get_tree().create_timer(hold).timeout
+		await get_tree().create_timer(hold if hold >= 0.0 else 0.4 + text.length() * 0.009).timeout
