@@ -428,14 +428,14 @@ camera_3d_resource = SubResource("Resource_v0s4m")
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="WaterCamera" type="Node3D" parent="PhantomCamera" unique_id=91671595]
-transform = Transform3D(0.993137, 0.0039432487, 0.11689152, -0.11695786, 0.035534274, 0.9925011, -0.00023997016, -0.99936074, 0.035751596, 449.7614, 9.119532, 175.48206)
+transform = Transform3D(0.2588191, -0.6830127, 0.6830127, 0, 0.7071068, 0.7071068, -0.96592593, -0.18301274, 0.18301274, 491.6875, 9.119532, 67.837616)
 script = ExtResource("2_4hgso")
 tween_resource = SubResource("Resource_4utn3")
 camera_3d_resource = SubResource("Resource_0hgts")
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="WaterCameraEnd" type="Marker3D" parent="PhantomCamera" unique_id=1579773279]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 447.90695, 9.119532, 111.35115)
+transform = Transform3D(0.25881907, -0.4829629, 0.83651626, 0, 0.8660254, 0.5, -0.9659258, -0.12940954, 0.22414389, 426.50345, 9.119532, 68.480804)
 
 [node name="EquipmentShopCam" type="Node3D" parent="PhantomCamera" unique_id=1077975844]
 transform = Transform3D(-1, 0, 0, 0, 0.987688, 0.156434, 0, 0.156434, -0.987688, 194.8, 3.6, 187.5)
@@ -476,7 +476,7 @@ hover_height = 0.08
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.1169395, 0)
 
 [node name="SeaWater" parent="Sea" unique_id=1087729870 instance=ExtResource("sea_water")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 206.59583, 3.0249023, 111.93672)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 206.59583, 5.8166885, 111.93672)
 
 [node name="SeaWater2" parent="Sea" unique_id=334270258 instance=ExtResource("sea_water")]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 345.488, 8, 203.81401)
@@ -1177,6 +1177,7 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 277.6958, 1.1, 174.65675)
 state_flag = "moc.bridge.fire_log_cleared"
 
 [node name="OpeningCutscene" parent="." unique_id=1992609552 instance=ExtResource("65_gatjw")]
+enabled = false
 skip_step_names = []
 skip_flags = []
 

@@ -2,7 +2,7 @@ class_name FlamethrowerSkill
 extends SkillInstance
 
 ## HOA-01 Phóng Hỏa: giữ phím → nón ngắm; thả phím → gồng windup giây → phun lửa duration giây.
-## Vừa đi vừa phun (chậm theo move_speed_mult). Hướng phun và hướng mặt khóa tới khi xong.
+## Vừa đi vừa phun (chậm theo move_speed_mult). Luồng lửa xoay chậm theo con trỏ (turn_speed_deg), thân quay theo 8 hướng.
 ## Dùng skill khác, đánh thường, lướt, chết, bị khóa điều khiển, bị đánh (Hurt) hoặc rơi (Fall)
 ## → lửa tắt (đang gồng thì hủy đòn và trả hồi chiêu).
 ## Hồi chiêu bắt đầu khi lửa tắt.
@@ -126,6 +126,7 @@ func _configure_stream(e: SkillEntity, d: FlamethrowerSkillData, level: int) -> 
 	f.half_angle = deg_to_rad(d.get_cone_angle(level) * 0.5)
 	f.burn_list = _burn_list(d.burn_status, d.burn_per_tick)
 	f.cast_point = data.cast_point
+	f.turn_speed = deg_to_rad(d.turn_speed_deg)
 
 func _physics_process(_delta: float) -> void:
 	if not (_channeling or _winding):
@@ -136,8 +137,10 @@ func _physics_process(_delta: float) -> void:
 	if _caster_interrupted():                   # bị đánh (Hurt), rơi (Fall), chết
 		stop_channel()
 		return
-	if _channeling and _loop_phase:
-		_update_loop_anim()
+	if _channeling:
+		_steer_stream()
+		if _loop_phase:
+			_update_loop_anim()
 
 ## Người dùng đang ở state ngắt chiêu (interrupt_states) không.
 func _caster_interrupted() -> bool:
@@ -162,6 +165,24 @@ func _update_loop_anim() -> void:
 	var remain := _channel_end - _now()
 	if remain > 0.0:
 		caster.play_overlay_animation(String(want), remain)
+
+## Lửa xoay theo con trỏ (chậm, xem turn_speed_deg), thân quay theo lửa theo 8 hướng.
+func _steer_stream() -> void:
+	var d := data as FlamethrowerSkillData
+	if d == null or d.turn_speed_deg <= 0.0 or not is_instance_valid(_stream) or _sc == null:
+		return
+	var want := _sc.get_mouse_aim_dir(caster.global_position)
+	if want != Vector3.ZERO:
+		_stream.set_aim(want)
+	_face_dir(_stream.aim_dir, d.facing_hysteresis_deg)
+
+## Đổi hướng thân khi dir lệch khỏi hướng hiện tại quá 22,5° + hysteresis.
+## (change_direction không bị facing_locked chặn — khóa đó chỉ chặn quay theo phím đi.)
+func _face_dir(dir: Vector3, hysteresis_deg: float) -> void:
+	var cur_fwd := caster.forward()
+	if rad_to_deg(cur_fwd.angle_to(dir)) <= 22.5 + hysteresis_deg:
+		return
+	caster.change_direction(BaseCharacter.direction_to(Vector3.ZERO, dir))
 
 # ---------- Ngắt / kết thúc ----------
 

@@ -17,10 +17,18 @@ extends Resource
 @export var windup := 0.0
 ## true: đứng im khi đánh (vào state Cast). false: vừa đi vừa đánh.
 @export var roots_caster := false
+## Chỉ khi roots_caster = true: đạn bay ra rồi thì được Dash để hủy phần anim còn lại.
+@export var dash_cancel_after_fire := false
 ## Animation riêng của nhịp. Để trống: dùng cast_anim của skill.
 @export var anim: StringName = &""
 ## Hệ số kích thước viên đạn (> 1: đạn to, dùng hiệu ứng nổ lớn).
 @export var visual_scale := 1.0
+
+@export_group("Âm thanh")
+## Hệ số cao độ cho tiếng bắn và tiếng nổ của nhịp này (< 1: trầm, nặng; > 1: cao, mỏng).
+@export_range(0.5, 2.0) var sound_pitch := 1.0
+## Cộng thêm âm lượng (dB) cho tiếng bắn và tiếng nổ của nhịp này.
+@export_range(-12.0, 12.0) var sound_volume_db := 0.0
 
 func get_power(level: int) -> float:
 	var v: Variant = SkillData.pick(power, level)

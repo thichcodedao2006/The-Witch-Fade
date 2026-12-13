@@ -59,13 +59,13 @@ func _ground_move_state() -> FSMState:
 ## Control dash
 ## Can only dash when cooldown <= 0 and đủ thể lực
 ## Bấm dash: kiểm tra hồi chiêu và thể lực. Thể lực bị trừ khi Dash thật sự bắt đầu.
-func control_dash() -> bool:
+func control_dash(ignore_lock := false) -> bool:
 	if not obj.controls_enabled:
 		if not (obj.has_method("has_scripted_move") and obj.has_scripted_move()):
 			obj.velocity.x = 0.0
 			obj.velocity.z = 0.0
 		return false
-	if not Input.is_action_just_pressed("dash") or obj.is_movement_locked():
+	if not Input.is_action_just_pressed("dash") or (obj.is_movement_locked() and not ignore_lock):
 		return false
 	if obj.has_method("is_dash_blocked") and obj.is_dash_blocked():
 		return false                            # vd. đang cầm cầu lửa HOA-07

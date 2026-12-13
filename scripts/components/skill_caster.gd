@@ -39,6 +39,15 @@ signal loadout_changed
 ## camera nhìn chéo xuống, điểm chạm càng cao thì hướng bắn càng lệch về phía camera.
 @export var aim_max_rise := 1.0
 
+@export_group("Ngắm hướng bắn")
+## Con trỏ nằm trên hình quái → ngắm thẳng vào chân quái đó.
+@export var aim_snap_to_enemy := true
+## Layer của HurtArea3D (hurt_area_3d.tscn đang để collision_layer = 4).
+@export_flags_3d_physics var enemy_hurt_mask := 4
+## Không trỏ trúng quái: chiếu chuột lên mặt phẳng cao hơn chân bấy nhiêu mét
+## (≈ tâm thân quái / độ cao đạn bay) thay vì mặt đất.
+@export var aim_dir_height := 1.0
+
 class Aim:
 	var dir := Vector3.MODEL_FRONT
 	var target := Vector3.ZERO
@@ -332,10 +341,15 @@ func _compute_aim(data: SkillData) -> Aim:
 	if mouse == null:
 		return aim
 	var m: Vector3 = mouse
+	# Hướng bắn: theo quái dưới chuột / mặt phẳng ngang thân (xem _mouse_aim_point)
+	var aim_p: Variant = _mouse_aim_point()
+	var to_aim := ((aim_p if aim_p != null else m) as Vector3) - origin
+	to_aim.y = 0.0
+	if to_aim.length() > 0.1:
+		aim.dir = to_aim.normalized()
+	# Điểm rơi / tầm: vẫn đo trên mặt đất như cũ
 	var to := m - origin
 	to.y = 0.0
-	if to.length() > 0.1:
-		aim.dir = to.normalized()
 	if data.target_range > 0.0:
 		if to.length() > data.target_range:
 			# Ngoài tầm: kéo về mép tầm (đo ngang), rồi thả xuống mặt đất ở đó
@@ -368,6 +382,62 @@ func _mouse_ground_point() -> Variant:
 		return hit
 	var plane := Plane(Vector3.UP, feet_y)
 	return plane.intersects_ray(from, dir)
+
+## Điểm dùng để tính HƯỚNG bắn (không dùng cho điểm rơi skill vùng).
+## Quái bay / hình quái cao hơn mặt đất: chiếu xuống sàn sẽ ra điểm phía SAU quái
+## (camera nhìn chéo) → đạn lệch lên trên màn hình. Nên:
+## 1. Con trỏ trên hình quái → ngắm vào chân quái đó.
+## 2. Không thì chiếu lên mặt phẳng cao aim_dir_height so với chân.
+func _mouse_aim_point() -> Variant:
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		return null
+	var mp := get_viewport().get_mouse_position()
+	var from := cam.project_ray_origin(mp)
+	var dir := cam.project_ray_normal(mp)
+	if aim_snap_to_enemy:
+		var enemy := _enemy_under_mouse(from, dir)
+		if enemy:
+			return enemy.global_position
+	var plane := Plane(Vector3.UP, _character.global_position.y + aim_dir_height)
+	var p: Variant = plane.intersects_ray(from, dir)
+	return p if p != null else _mouse_ground_point()
+
+## Tia chuột chạm HurtArea của quái còn sống → trả về quái đó.
+func _enemy_under_mouse(from: Vector3, dir: Vector3) -> EnemyCharacter:
+	var q := PhysicsRayQueryParameters3D.create(from, from + dir * aim_ray_length, enemy_hurt_mask)
+	q.collide_with_areas = true
+	q.collide_with_bodies = false
+	var space := _character.get_world_3d().direct_space_state
+	var excludes: Array[RID] = []
+	for _i in 4:  # bỏ qua hurt area của chính player / quái đã chết, thử tiếp
+		q.exclude = excludes
+		var hit := space.intersect_ray(q)
+		if hit.is_empty():
+			return null
+		var hurt := hit.collider as HurtArea3D
+		var enemy := _find_enemy(hit.collider)
+		if enemy and not (hurt and hurt.health and hurt.health.is_dead):
+			return enemy
+		excludes.append(hit.rid)
+	return null
+
+func _find_enemy(n: Node) -> EnemyCharacter:
+	while n:
+		if n is EnemyCharacter:
+			return n
+		n = n.get_parent()
+	return null
+
+## Hướng ngang từ from tới con trỏ, cho skill vận cần ngắm lại liên tục (vd. Phóng Hỏa).
+## Vector3.ZERO nếu không xác định được.
+func get_mouse_aim_dir(from: Vector3) -> Vector3:
+	var p: Variant = _mouse_aim_point()
+	if p == null:
+		return Vector3.ZERO
+	var to: Vector3 = (p as Vector3) - from
+	to.y = 0.0
+	return to.normalized() if to.length() > 0.1 else Vector3.ZERO
 
 func _face(dir: Vector3) -> void:
 	var origin := _character.global_position
