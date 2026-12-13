@@ -29,7 +29,7 @@ text = "Đây là [hl]đòn đánh thường[/hl]. Nhấn [key]Chuột trái[/ke
 [sub_resource type="Resource" id="Step_slots"]
 script = ExtResource("2_step")
 targets = Array[String](["Root/SkillBar/Slot1", "Root/SkillBar/Slot2", "Root/SkillBar/Slot3", "Root/SkillBar/Slot4"])
-text = "Bốn ô này chứa [hl]phép[/hl] ngươi mang theo, dùng bằng phím [key]1[/key] [key]2[/key] [key]3[/key] [key]4[/key]. Phép mới học và gắn vào ô trong [hl]Cây kỹ năng[/hl] — mở bằng phím [key]K[/key]."
+text = "Bốn ô này chứa [hl]phép[/hl] ngươi mang theo, dùng bằng phím [key]Q[/key] [key]E[/key] [key]R[/key] [key]C[/key]. Phép mới học và gắn vào ô trong [hl]Cây kỹ năng[/hl] — mở Sổ phù thủy bằng phím [key]Tab[/key]."
 
 [sub_resource type="Resource" id="Step_minimap"]
 script = ExtResource("2_step")

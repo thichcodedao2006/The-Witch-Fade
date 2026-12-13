@@ -81,6 +81,7 @@ func _on_equip(item_id: String) -> void:
 	var data := ItemDB.get_item(StringName(item_id)) as EquipmentData
 	var lv := _player.experience.get_level() if _player.experience else 1
 	if data and lv < data.required_level:
+		EventBus.toast_requested.emit(data.icon, data.display_name, "Cần đạt cấp %d để trang bị" % data.required_level, "normal")
 		return
 	var reason := _equipment.equip(StringName(item_id))
 	if reason != &"":
@@ -140,10 +141,21 @@ func _build() -> Dictionary:
 			if raw_data == null or cnt <= 0:
 				continue
 			if raw_data is EquipmentData:
-				var it := _item_dict(raw_data as EquipmentData, cnt)
-				items.append(it)
-				if it.equipped:
-					eq[it.slot] = it
+				var eq_data := raw_data as EquipmentData
+				var is_eq := _equipment != null and _equipment.is_equipped(eq_data.id)
+				if is_eq:
+					var worn := _item_dict(eq_data, 1)
+					worn["equipped"] = true
+					eq[worn.slot] = worn
+					# Chỉ giữ lại trong lưới túi đồ nếu còn bản sao chưa mặc (count > 1).
+					if cnt > 1:
+						var spare := _item_dict(eq_data, cnt - 1)
+						spare["equipped"] = false
+						items.append(spare)
+				else:
+					var it := _item_dict(eq_data, cnt)
+					it["equipped"] = false
+					items.append(it)
 			else:
 				items.append(_normal_item_dict(raw_data, cnt))
 	d["equipped"] = eq
@@ -151,19 +163,7 @@ func _build() -> Dictionary:
 	return d
 
 func _item_dict(data: EquipmentData, count: int) -> Dictionary:
-	var lines: Array = []
-	var mods := {}
-	for m in data.modifiers:
-		if m == null:
-			continue
-		var key := _stat_key(m.stat)
-		var pct := m.op != Constants.ModifierOp.FLAT
-		var v := m.value * (100.0 if pct else 1.0)
-		if m.op == Constants.ModifierOp.MULTIPLY:
-			v = (m.value - 1.0) * 100.0
-		lines.append("%s %+d%s" % [_stat_name(m.stat), roundi(v), "%" if pct else ""])
-		if key != "" and not pct:
-			mods[key] = float(mods.get(key, 0.0)) + m.value
+	var collected := TWFStatFormat.collect_equipment(data, _player.stats if _player else null)
 	return {
 		"id": String(data.id), "name": data.display_name, "is_equipment": true, "category": "equipment",
 		"slot": data.slot_key(), "rarity": data.rarity_key(), "count": count,
@@ -171,7 +171,8 @@ func _item_dict(data: EquipmentData, count: int) -> Dictionary:
 		"equipped": _equipment != null and _equipment.is_equipped(data.id),
 		"locked": WorldState.is_set("equip.lock." + String(data.id)),
 		"new": _inventory != null and _inventory.is_new(data.id),
-		"lines": lines, "mods": mods, "lore": data.description,
+		"lines": collected.lines, "mods": collected.row_mods, "cmp_entries": collected.cmp_entries,
+		"lore": data.description,
 	}
 
 func _normal_item_dict(data: ItemData, count: int) -> Dictionary:
@@ -180,9 +181,10 @@ func _normal_item_dict(data: ItemData, count: int) -> Dictionary:
 		"id": String(data.id), "name": data.display_name, "is_equipment": false, "category": cat,
 		"rarity": "rare" if data.is_quest_item() else "common", "count": count,
 		"icon": data.icon, "value": data.value, "is_quest": data.is_quest_item(),
+		"can_use": ItemUse.can_use(data.id),
 		"equipped": false, "locked": false,
 		"new": _inventory != null and _inventory.is_new(data.id),
-		"lines": [], "mods": {}, "lore": data.description,
+		"lines": [], "mods": {}, "cmp_entries": {}, "lore": data.description,
 	}
 
 func _category_key(cat: ItemData.Category) -> String:
@@ -192,26 +194,3 @@ func _category_key(cat: ItemData.Category) -> String:
 		ItemData.Category.KEY: return "key"
 		ItemData.Category.EQUIPMENT: return "equipment"
 		_: return "material"
-
-func _stat_key(stat: Constants.Stat) -> String:
-	for k in STAT_OF:
-		if STAT_OF[k] == stat:
-			return k
-	return ""
-
-func _stat_name(stat: Constants.Stat) -> String:
-	match stat:
-		Constants.Stat.MAX_HEALTH: return "Máu"
-		Constants.Stat.MAX_MANA: return "Mana"
-		Constants.Stat.MANA_REGEN: return "Hồi mana"
-		Constants.Stat.SPELL_DAMAGE: return "Tấn công"
-		Constants.Stat.DEFENSE: return "Phòng thủ"
-		Constants.Stat.MOVE_SPEED: return "Tốc chạy"
-		Constants.Stat.DAMAGE_DEALT: return "Sát thương"
-		Constants.Stat.DAMAGE_TAKEN: return "Sát thương nhận"
-		Constants.Stat.DAMAGE_KIM: return "Sát thương Kim"
-		Constants.Stat.DAMAGE_MOC: return "Sát thương Mộc"
-		Constants.Stat.DAMAGE_THUY: return "Sát thương Thủy"
-		Constants.Stat.DAMAGE_HOA: return "Sát thương Hỏa"
-		Constants.Stat.DAMAGE_THO: return "Sát thương Thổ"
-	return "Chỉ số"

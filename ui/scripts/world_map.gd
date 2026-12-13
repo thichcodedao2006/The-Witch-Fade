@@ -93,7 +93,14 @@ func _build() -> void:
 	add_child(_title)
 
 	var hint := Label.new()
-	hint.text = "M / Esc: Đóng   ·   Lăn chuột: Phóng to   ·   Kéo chuột: Di chuyển"
+	var map_key := TWFSkillSlot.key_label(&"open_map")
+	if map_key == "":
+		map_key = "M"
+	hint.text = "%s / Esc: Đóng   ·   Lăn chuột: Phóng to   ·   Kéo chuột: Di chuyển" % map_key
+	TWFSettings.add_keybind_listener(func():
+		if is_instance_valid(hint):
+			var k := TWFSkillSlot.key_label(&"open_map")
+			hint.text = "%s / Esc: Đóng   ·   Lăn chuột: Phóng to   ·   Kéo chuột: Di chuyển" % (k if k != "" else "M"))
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	hint.offset_top = -70.0

@@ -7,12 +7,6 @@ extends Node
 @export var shop_ui: TWFShopUI
 @export var hud: TWFHud
 
-const STAT_META := {
-	Constants.Stat.MAX_HEALTH: ["hp", "Máu tối đa"],
-	Constants.Stat.MAX_MANA: ["mp", "Mana tối đa"],
-	Constants.Stat.SPELL_DAMAGE: ["atk", "Sát thương phép"],
-	Constants.Stat.DEFENSE: ["def", "Phòng thủ"],
-}
 const CATEGORY_LABEL := {
 	ItemData.Category.CONSUMABLE: "Vật phẩm tiêu hao",
 	ItemData.Category.MATERIAL: "Nguyên liệu",
@@ -155,7 +149,7 @@ func _set_player_hidden(hidden: bool) -> void:
 		_player_fade.tween_property(sprite, "modulate:a", 1.0, PLAYER_FADE_TIME)
 
 
-func _on_buy_requested(item_id_str: String, equip_now: bool) -> void:
+func _on_buy_requested(item_id_str: String, equip_now: bool, quantity: int = 1) -> void:
 	if not _is_open or _active_shop == null or not _find_player() or _inventory == null:
 		return
 	var item_id := StringName(item_id_str)
@@ -172,24 +166,44 @@ func _on_buy_requested(item_id_str: String, equip_now: bool) -> void:
 	if eq_data and player_lv < eq_data.required_level:
 		return
 
-	var price := entry.get_price()
-	if not _inventory.can_afford(price):
-		return
-	if not _inventory.spend_gold(price):
+	var qty := maxi(1, quantity)
+	if eq_data and equip_now:
+		qty = 1
+	if remaining > 0:
+		qty = mini(qty, remaining)
+	if qty <= 0:
 		return
 
-	_inventory.add(item_id, 1)
-	_active_shop.record_purchase(item_id, 1)
+	var total_price := entry.get_price() * qty
+	if not _inventory.can_afford(total_price):
+		return
+	if not _inventory.spend_gold(total_price):
+		return
+
+	_inventory.add(item_id, qty)
+	_active_shop.record_purchase(item_id, qty)
 
 	var equipped_ok := false
 	if equip_now and eq_data and _equipment:
 		equipped_ok = _equipment.equip(item_id) == &""
 
+	var toast_icon := entry.item.icon
+	if toast_icon == null and eq_data:
+		var sf: String = TWFItemSlot.SLOT_FILE.get(eq_data.slot_key(), "Mu")
+		toast_icon = load(TWFItemSlot.DIR + "03_IconTrangBi/Icon_Item_%s.png" % sf) as Texture2D
+
+	var sub_msg := ""
+	if equipped_ok:
+		sub_msg = "Đã mua & trang bị (-%s vàng)" % TWFUI.fmt_int(total_price)
+	elif qty > 1:
+		sub_msg = "Đã mua ×%d (-%s vàng)" % [qty, TWFUI.fmt_int(total_price)]
+	else:
+		sub_msg = "Đã mua (-%s vàng)" % TWFUI.fmt_int(total_price)
+
 	EventBus.toast_requested.emit(
-		entry.item.icon,
+		toast_icon,
 		entry.item.display_name,
-		"Đã mua & trang bị (-%s vàng)" % TWFUI.fmt_int(price) if equipped_ok \
-			else "Đã mua (-%s vàng)" % TWFUI.fmt_int(price),
+		sub_msg,
 		"normal"
 	)
 	shop_ui.set_data(_build_view_data())
@@ -217,7 +231,8 @@ func _entry_dict(entry: ShopEntry, gold: int, player_lv: int) -> Dictionary:
 	var price := entry.get_price()
 	var remaining := _active_shop.get_remaining_stock(entry)
 	var sold_out := remaining == 0
-	var owned := _inventory != null and _inventory.has(item.id)
+	var owned := (_inventory != null and _inventory.has(item.id)) \
+		or (_equipment != null and _equipment.is_equipped(item.id))
 	var eq := item as EquipmentData
 	var is_eq := eq != null
 
@@ -230,6 +245,7 @@ func _entry_dict(entry: ShopEntry, gold: int, player_lv: int) -> Dictionary:
 		"category_name": CATEGORY_LABEL.get(item.category, "Vật phẩm"),
 		"is_equipment": is_eq,
 		"price": price,
+		"max_stock": entry.stock,
 		"remaining_stock": remaining,
 		"sold_out": sold_out,
 		"owned": owned,
@@ -244,10 +260,11 @@ func _entry_dict(entry: ShopEntry, gold: int, player_lv: int) -> Dictionary:
 	}
 
 	if is_eq:
-		var mods := _collect_mods(eq)
+		var stats_comp := _player.stats if _player else null
+		var mods := TWFStatFormat.collect_equipment(eq, stats_comp)
 		var cur := _equipment.get_equipped(eq.slot) if _equipment else null
-		var cur_mods := _collect_mods(cur) if cur else {}
-		var cmp := _compare_mods(mods.map, cur_mods.map if cur else {})
+		var cur_mods := TWFStatFormat.collect_equipment(cur, stats_comp) if cur else {}
+		var cmp := TWFStatFormat.compare_entries(mods.cmp_entries, cur_mods.get("cmp_entries", {}))
 		base["slot"] = eq.slot_key()
 		base["slot_name"] = EquipmentData.SLOT_NAMES[eq.slot]
 		base["rarity"] = eq.rarity_key()
@@ -264,45 +281,3 @@ func _entry_dict(entry: ShopEntry, gold: int, player_lv: int) -> Dictionary:
 		base["lore"] = ""
 
 	return base
-
-
-func _collect_mods(eq: EquipmentData) -> Dictionary:
-	var lines: Array = []
-	var map := {}
-	if eq == null:
-		return {"lines": lines, "map": map}
-	for m in eq.modifiers:
-		if m == null:
-			continue
-		var meta: Array = STAT_META.get(m.stat, ["", "Chỉ số"])
-		var key: String = meta[0]
-		var stat_label: String = meta[1]
-		var pct := m.op != Constants.ModifierOp.FLAT
-		var v := m.value * (100.0 if pct else 1.0)
-		if m.op == Constants.ModifierOp.MULTIPLY:
-			v = (m.value - 1.0) * 100.0
-		var num := str(roundi(v)) if is_equal_approx(v, roundf(v)) else "%.1f" % v
-		var sign_txt := "+" if v >= 0.0 else ""
-		lines.append("%s%s%s %s" % [sign_txt, num, "%" if pct else "", stat_label])
-		if key != "":
-			map[key] = float(map.get(key, 0.0)) + v
-	return {"lines": lines, "map": map}
-
-
-func _compare_mods(new_map: Dictionary, cur_map: Dictionary) -> Array:
-	var out: Array = []
-	var stat_names := {"hp": "Máu tối đa", "mp": "Mana tối đa", "atk": "Sát thương phép", "def": "Phòng thủ"}
-	var keys := {}
-	for k in new_map:
-		keys[k] = true
-	for k in cur_map:
-		keys[k] = true
-	for k in keys:
-		var dv: float = float(new_map.get(k, 0.0)) - float(cur_map.get(k, 0.0))
-		if is_zero_approx(dv):
-			continue
-		var abs_v := absf(dv)
-		var num := str(roundi(abs_v)) if is_equal_approx(abs_v, roundf(abs_v)) else "%.1f" % abs_v
-		var txt := "%s %s%s" % [stat_names.get(k, k), "+" if dv > 0.0 else "−", num]
-		out.append([txt, dv > 0.0])
-	return out

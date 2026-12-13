@@ -9,5 +9,5 @@ id = &"mat_ong_rung"
 display_name = "Mật Ong Rừng"
 description = "Giọt mật vàng sóng sánh thu được từ các cụm tổ ong rừng, tỏa mùi hương ngọt đậm giàu sinh khí."
 icon = ExtResource("2_icon")
-category = 1
+category = 0
 value = 20

@@ -15,17 +15,17 @@
 [sub_resource type="Resource" id="Entry_1"]
 script = ExtResource("2_entry")
 item = ExtResource("3_binh_hoi_mau_nho")
-stock = -1
+stock = 10
 
 [sub_resource type="Resource" id="Entry_2"]
 script = ExtResource("2_entry")
 item = ExtResource("4_binh_hoi_mau_lon")
-stock = -1
+stock = 5
 
 [sub_resource type="Resource" id="Entry_3"]
 script = ExtResource("2_entry")
 item = ExtResource("5_binh_hoi_mana")
-stock = -1
+stock = 10
 
 [sub_resource type="Resource" id="Entry_4"]
 script = ExtResource("2_entry")

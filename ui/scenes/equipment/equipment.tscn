@@ -483,7 +483,7 @@ offset_bottom = 788.0
 stat_key = "atk"
 icon = ExtResource("22_x")
 fill_texture = ExtResource("23_x")
-stat_name = "Tấn công"
+stat_name = "Sát thương phép"
 
 [node name="def" parent="Left/Stats" unique_id=1481646073 instance=ExtResource("13_x")]
 layout_mode = 0
@@ -1139,7 +1139,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"InkSmall"
 theme_override_font_sizes/font_size = 18
-text = "Kéo bình thuốc vào ô để dùng bằng phím Q / E. Chuột phải để gỡ."
+text = "Kéo bình thuốc vào ô để dùng bằng phím 1 / 2. Chuột phải để gỡ."
 vertical_alignment = 1
 autowrap_mode = 3
 

@@ -70,6 +70,17 @@ func _ready() -> void:
 	if base_style is StyleBoxFlat:
 		_card_style = base_style.duplicate() as StyleBoxFlat
 		card.add_theme_stylebox_override("panel", _card_style)
+	_refresh_key_label()
+	TWFSettings.add_keybind_listener(_refresh_key_label)
+
+
+func _refresh_key_label() -> void:
+	if not is_node_ready() or footer_prompt == null:
+		return
+	var lbl := footer_prompt.get_node_or_null("Key/Label") as Label
+	if lbl:
+		var k := TWFSkillSlot.key_label(&"interact")
+		lbl.text = k if k != "" else "F"
 
 
 func show_discovery(payload: Dictionary) -> void:

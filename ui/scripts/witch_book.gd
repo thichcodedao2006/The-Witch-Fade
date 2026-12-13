@@ -702,17 +702,12 @@ func _unhandled_input(e: InputEvent) -> void:
 		return
 	if e.is_echo():
 		return
-	# Phím mở Sổ là action (đổi được trong Cài đặt → Điều khiển).
-	if e.is_action_pressed(&"open_inventory"):
-		toggle("Túi đồ")
-		get_viewport().set_input_as_handled()
-		return
-	if e.is_action_pressed(&"open_skills"):
-		toggle("Kỹ năng")
-		get_viewport().set_input_as_handled()
-		return
-	if e.is_action_pressed(&"open_journal"):
-		toggle("Nhiệm vụ")
+	# Phím mở Sổ là action (mặc định Tab, đổi được trong Cài đặt → Điều khiển). Luôn mở trang Túi đồ.
+	if e.is_action_pressed(&"open_book"):
+		if visible:
+			close()
+		else:
+			open("Túi đồ")
 		get_viewport().set_input_as_handled()
 		return
 	var k := e as InputEventKey

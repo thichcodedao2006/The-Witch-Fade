@@ -178,6 +178,8 @@ static func key_label(action: StringName) -> String:
 		if k:
 			var code := k.keycode
 			if k.physical_keycode != KEY_NONE:
-				code = DisplayServer.keyboard_get_keycode_from_physical(k.physical_keycode)
+				code = k.physical_keycode
+				if DisplayServer.get_name() != "headless":
+					code = DisplayServer.keyboard_get_keycode_from_physical(k.physical_keycode)
 			return OS.get_keycode_string(code)
 	return ""
