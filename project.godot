@@ -135,6 +135,7 @@ directories/dtl_directory={
 "opening_scout": "res://dialog/timelines/opening_scout.dtl",
 "owl_fire_log_hint": "res://dialog/timelines/owl_fire_log_hint.dtl",
 "owl_fire_log_wrong": "res://dialog/timelines/owl_fire_log_wrong.dtl",
+"queen_bee_defeated": "res://dialog/timelines/queen_bee_defeated.dtl",
 "save_village": "res://dialog/timelines/save_village.dtl",
 "scout_moc03a": "res://dialog/timelines/scout_moc03a.dtl",
 "scout_sq04_before": "res://dialog/timelines/scout_sq04_before.dtl",
