@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cjkb7rbpsf0bn"
 path.bptc="res://.godot/imported/Chest_2.png-d18e842c6c37b4eba7062964066dae85.bptc.ctex"
+path.astc="res://.godot/imported/Chest_2.png-d18e842c6c37b4eba7062964066dae85.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/objects/Chest_2.png"
-dest_files=["res://.godot/imported/Chest_2.png-d18e842c6c37b4eba7062964066dae85.bptc.ctex"]
+dest_files=["res://.godot/imported/Chest_2.png-d18e842c6c37b4eba7062964066dae85.bptc.ctex", "res://.godot/imported/Chest_2.png-d18e842c6c37b4eba7062964066dae85.astc.ctex"]
 
 [params]
 

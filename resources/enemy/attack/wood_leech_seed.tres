@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="QueenSkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/data/enemy/queen_skill_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://scenes/skills/enemy/moc/wood_stag/skills/stag_leech_seed_skill.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_data")
+params = {}
+id = &"MHS-01"
+display_name = "Hạt Ký Sinh"
+element = 2
+power = Array[float]([1.0, 1.0])
+cooldown = Array[float]([12.0, 12.0])
+knockback = Array[float]([0.0, 0.0])
+scene = ExtResource("2_scene")

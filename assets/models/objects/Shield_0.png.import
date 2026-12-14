@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dpk0j0iuc6i2b"
 path.bptc="res://.godot/imported/Shield_0.png-404e25b8b0f4a3ba5a8da5cdadc59f2f.bptc.ctex"
+path.astc="res://.godot/imported/Shield_0.png-404e25b8b0f4a3ba5a8da5cdadc59f2f.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/objects/Shield_0.png"
-dest_files=["res://.godot/imported/Shield_0.png-404e25b8b0f4a3ba5a8da5cdadc59f2f.bptc.ctex"]
+dest_files=["res://.godot/imported/Shield_0.png-404e25b8b0f4a3ba5a8da5cdadc59f2f.bptc.ctex", "res://.godot/imported/Shield_0.png-404e25b8b0f4a3ba5a8da5cdadc59f2f.astc.ctex"]
 
 [params]
 

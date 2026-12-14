@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://p0tyfsf5l43a"
 path.bptc="res://.godot/imported/TWF_CastlePalette.png-1445b46607d5b7b6c3e46a961f44d7d8.bptc.ctex"
+path.astc="res://.godot/imported/TWF_CastlePalette.png-1445b46607d5b7b6c3e46a961f44d7d8.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/01_CastleKit_DoiMau/TWF_CastlePalette.png"
-dest_files=["res://.godot/imported/TWF_CastlePalette.png-1445b46607d5b7b6c3e46a961f44d7d8.bptc.ctex"]
+dest_files=["res://.godot/imported/TWF_CastlePalette.png-1445b46607d5b7b6c3e46a961f44d7d8.bptc.ctex", "res://.godot/imported/TWF_CastlePalette.png-1445b46607d5b7b6c3e46a961f44d7d8.astc.ctex"]
 
 [params]
 

@@ -1,6 +1,6 @@
-[gd_resource type="SpriteFrames" load_steps=16 format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://7yihrjvdprfk"]
 
-[ext_resource type="Texture2D" path="res://assets/monsters/moc/wood_stag/vfx/MHV-SLAM-S/MHV-SLAM-S_p1_sheet.png" id="1_sheet"]
+[ext_resource type="Texture2D" uid="uid://br5lmx5t0iu0n" path="res://assets/monsters/moc/wood_stag/vfx/MHV-SLAM-S/MHV-SLAM-S_p1_sheet.png" id="1_sheet"]
 
 [sub_resource type="AtlasTexture" id="At_1"]
 atlas = ExtResource("1_sheet")
@@ -115,7 +115,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("At_14")
 }],
-"loop": false,
+"loop": 0,
 "name": &"play",
 "speed": 16.0
 }]

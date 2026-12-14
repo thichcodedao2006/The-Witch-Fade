@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bx2736dbyqh2"
 path.bptc="res://.godot/imported/tree_tree.png-b2003fac76130a52db158566b4744bf5.bptc.ctex"
+path.astc="res://.godot/imported/tree_tree.png-b2003fac76130a52db158566b4744bf5.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/models/map/tree_tree.png"
-dest_files=["res://.godot/imported/tree_tree.png-b2003fac76130a52db158566b4744bf5.bptc.ctex"]
+dest_files=["res://.godot/imported/tree_tree.png-b2003fac76130a52db158566b4744bf5.bptc.ctex", "res://.godot/imported/tree_tree.png-b2003fac76130a52db158566b4744bf5.astc.ctex"]
 
 [params]
 

@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bflwks4o8ud1x"
 path.bptc="res://.godot/imported/bench_001_bench_color.png-2d3d710c74c05dd7259f7d1a085a46b7.bptc.ctex"
+path.astc="res://.godot/imported/bench_001_bench_color.png-2d3d710c74c05dd7259f7d1a085a46b7.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/village/bench_001_bench_color.png"
-dest_files=["res://.godot/imported/bench_001_bench_color.png-2d3d710c74c05dd7259f7d1a085a46b7.bptc.ctex"]
+dest_files=["res://.godot/imported/bench_001_bench_color.png-2d3d710c74c05dd7259f7d1a085a46b7.bptc.ctex", "res://.godot/imported/bench_001_bench_color.png-2d3d710c74c05dd7259f7d1a085a46b7.astc.ctex"]
 
 [params]
 

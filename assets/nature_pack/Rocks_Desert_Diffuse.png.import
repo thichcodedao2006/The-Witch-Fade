@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b71iyhax5vc7c"
 path.bptc="res://.godot/imported/Rocks_Desert_Diffuse.png-ed12f5b521bd88a490bb950c2dd5ad71.bptc.ctex"
+path.astc="res://.godot/imported/Rocks_Desert_Diffuse.png-ed12f5b521bd88a490bb950c2dd5ad71.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/nature_pack/Rocks_Desert_Diffuse.png"
-dest_files=["res://.godot/imported/Rocks_Desert_Diffuse.png-ed12f5b521bd88a490bb950c2dd5ad71.bptc.ctex"]
+dest_files=["res://.godot/imported/Rocks_Desert_Diffuse.png-ed12f5b521bd88a490bb950c2dd5ad71.bptc.ctex", "res://.godot/imported/Rocks_Desert_Diffuse.png-ed12f5b521bd88a490bb950c2dd5ad71.astc.ctex"]
 
 [params]
 

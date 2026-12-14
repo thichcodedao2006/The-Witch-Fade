@@ -116,6 +116,7 @@ func _finish(effect_pos: Vector3) -> void:
 	_done = true
 	if hit_effect:
 		var fx: Node3D = hit_effect.instantiate()
+		Vfx.draw_on_top(fx)
 		get_parent().add_child(fx)
 		fx.global_position = effect_pos
 	queue_free()

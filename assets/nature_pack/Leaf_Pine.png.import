@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bcd15tw5v2hd7"
 path.bptc="res://.godot/imported/Leaf_Pine.png-a287dd9ca09d7dbafb53ed754bc72f50.bptc.ctex"
+path.astc="res://.godot/imported/Leaf_Pine.png-a287dd9ca09d7dbafb53ed754bc72f50.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/nature_pack/Leaf_Pine.png"
-dest_files=["res://.godot/imported/Leaf_Pine.png-a287dd9ca09d7dbafb53ed754bc72f50.bptc.ctex"]
+dest_files=["res://.godot/imported/Leaf_Pine.png-a287dd9ca09d7dbafb53ed754bc72f50.bptc.ctex", "res://.godot/imported/Leaf_Pine.png-a287dd9ca09d7dbafb53ed754bc72f50.astc.ctex"]
 
 [params]
 

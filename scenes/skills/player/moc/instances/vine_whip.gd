@@ -179,6 +179,7 @@ func _hit_new_targets() -> void:
 			_targets.append(target)
 		if hit_effect:
 			var fx: Node3D = hit_effect.instantiate()
+			Vfx.draw_on_top(fx)
 			get_parent().add_child(fx)
 			fx.global_position = a.global_position + Vector3.UP * hit_effect_height
 	if hit_any:

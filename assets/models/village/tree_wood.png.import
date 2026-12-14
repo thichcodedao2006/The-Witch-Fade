@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://d1765ldgni4c1"
 path.bptc="res://.godot/imported/tree_wood.png-fcb5eb8c0886c823160c5f10cd98809e.bptc.ctex"
+path.astc="res://.godot/imported/tree_wood.png-fcb5eb8c0886c823160c5f10cd98809e.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/village/tree_wood.png"
-dest_files=["res://.godot/imported/tree_wood.png-fcb5eb8c0886c823160c5f10cd98809e.bptc.ctex"]
+dest_files=["res://.godot/imported/tree_wood.png-fcb5eb8c0886c823160c5f10cd98809e.bptc.ctex", "res://.godot/imported/tree_wood.png-fcb5eb8c0886c823160c5f10cd98809e.astc.ctex"]
 
 [params]
 

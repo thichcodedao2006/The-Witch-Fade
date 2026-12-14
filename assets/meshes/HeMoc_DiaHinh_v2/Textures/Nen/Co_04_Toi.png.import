@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bxj8w8a8v4aj7"
 path.bptc="res://.godot/imported/Co_04_Toi.png-7040ad84ab26cd31c3d0a66bb08f1308.bptc.ctex"
+path.astc="res://.godot/imported/Co_04_Toi.png-7040ad84ab26cd31c3d0a66bb08f1308.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/HeMoc_DiaHinh_v2/Textures/Nen/Co_04_Toi.png"
-dest_files=["res://.godot/imported/Co_04_Toi.png-7040ad84ab26cd31c3d0a66bb08f1308.bptc.ctex"]
+dest_files=["res://.godot/imported/Co_04_Toi.png-7040ad84ab26cd31c3d0a66bb08f1308.bptc.ctex", "res://.godot/imported/Co_04_Toi.png-7040ad84ab26cd31c3d0a66bb08f1308.astc.ctex"]
 
 [params]
 

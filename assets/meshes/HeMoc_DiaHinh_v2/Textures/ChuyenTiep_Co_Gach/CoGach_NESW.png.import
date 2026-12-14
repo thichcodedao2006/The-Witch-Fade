@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c8gb7q6flu4e2"
 path.bptc="res://.godot/imported/CoGach_NESW.png-08306060619ecde3d6524d01c7a18745.bptc.ctex"
+path.astc="res://.godot/imported/CoGach_NESW.png-08306060619ecde3d6524d01c7a18745.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/HeMoc_DiaHinh_v2/Textures/ChuyenTiep_Co_Gach/CoGach_NESW.png"
-dest_files=["res://.godot/imported/CoGach_NESW.png-08306060619ecde3d6524d01c7a18745.bptc.ctex"]
+dest_files=["res://.godot/imported/CoGach_NESW.png-08306060619ecde3d6524d01c7a18745.bptc.ctex", "res://.godot/imported/CoGach_NESW.png-08306060619ecde3d6524d01c7a18745.astc.ctex"]
 
 [params]
 

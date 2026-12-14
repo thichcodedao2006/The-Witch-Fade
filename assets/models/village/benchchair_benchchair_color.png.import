@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://lddihsfpugd1"
 path.bptc="res://.godot/imported/benchchair_benchchair_color.png-4dfdec72d284d8c476cca34b6041a030.bptc.ctex"
+path.astc="res://.godot/imported/benchchair_benchchair_color.png-4dfdec72d284d8c476cca34b6041a030.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/village/benchchair_benchchair_color.png"
-dest_files=["res://.godot/imported/benchchair_benchchair_color.png-4dfdec72d284d8c476cca34b6041a030.bptc.ctex"]
+dest_files=["res://.godot/imported/benchchair_benchchair_color.png-4dfdec72d284d8c476cca34b6041a030.bptc.ctex", "res://.godot/imported/benchchair_benchchair_color.png-4dfdec72d284d8c476cca34b6041a030.astc.ctex"]
 
 [params]
 

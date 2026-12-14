@@ -1,6 +1,6 @@
-[gd_resource type="SpriteFrames" load_steps=24 format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://b2walpuayyae3"]
 
-[ext_resource type="Texture2D" path="res://assets/monsters/moc/wood_stag/vfx/MHV-BLOOM/MHV-BLOOM_p1_sheet.png" id="1_sheet"]
+[ext_resource type="Texture2D" uid="uid://dwqr5464itux7" path="res://assets/monsters/moc/wood_stag/vfx/MHV-BLOOM/MHV-BLOOM_p1_sheet.png" id="1_sheet"]
 
 [sub_resource type="AtlasTexture" id="At_1"]
 atlas = ExtResource("1_sheet")
@@ -181,7 +181,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("At_22")
 }],
-"loop": false,
+"loop": 0,
 "name": &"play",
 "speed": 12.0
 }]

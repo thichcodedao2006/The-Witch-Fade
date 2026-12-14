@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dbq47b7sert8g"
 path.bptc="res://.godot/imported/house3_house3_color.png-house3_alpha.png-f81250e4d6cc3795f7d607dd025e7763.bptc.ctex"
+path.astc="res://.godot/imported/house3_house3_color.png-house3_alpha.png-f81250e4d6cc3795f7d607dd025e7763.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/village/house3_house3_color.png-house3_alpha.png"
-dest_files=["res://.godot/imported/house3_house3_color.png-house3_alpha.png-f81250e4d6cc3795f7d607dd025e7763.bptc.ctex"]
+dest_files=["res://.godot/imported/house3_house3_color.png-house3_alpha.png-f81250e4d6cc3795f7d607dd025e7763.bptc.ctex", "res://.godot/imported/house3_house3_color.png-house3_alpha.png-f81250e4d6cc3795f7d607dd025e7763.astc.ctex"]
 
 [params]
 

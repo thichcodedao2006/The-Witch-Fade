@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dvcofvhol71fb"
 path.bptc="res://.godot/imported/T_UnevenBrick_BaseColor.png-b46179c9e6915c1303c15381ec69c04b.bptc.ctex"
+path.astc="res://.godot/imported/T_UnevenBrick_BaseColor.png-b46179c9e6915c1303c15381ec69c04b.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_UnevenBrick_BaseColor.png"
-dest_files=["res://.godot/imported/T_UnevenBrick_BaseColor.png-b46179c9e6915c1303c15381ec69c04b.bptc.ctex"]
+dest_files=["res://.godot/imported/T_UnevenBrick_BaseColor.png-b46179c9e6915c1303c15381ec69c04b.bptc.ctex", "res://.godot/imported/T_UnevenBrick_BaseColor.png-b46179c9e6915c1303c15381ec69c04b.astc.ctex"]
 
 [params]
 

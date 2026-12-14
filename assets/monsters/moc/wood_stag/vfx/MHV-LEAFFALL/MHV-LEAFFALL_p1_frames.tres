@@ -1,6 +1,6 @@
-[gd_resource type="SpriteFrames" load_steps=18 format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://bqcjk4g0apr2b"]
 
-[ext_resource type="Texture2D" path="res://assets/monsters/moc/wood_stag/vfx/MHV-LEAFFALL/MHV-LEAFFALL_p1_sheet.png" id="1_sheet"]
+[ext_resource type="Texture2D" uid="uid://c47i12xe3505y" path="res://assets/monsters/moc/wood_stag/vfx/MHV-LEAFFALL/MHV-LEAFFALL_p1_sheet.png" id="1_sheet"]
 
 [sub_resource type="AtlasTexture" id="At_1"]
 atlas = ExtResource("1_sheet")
@@ -133,7 +133,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("At_16")
 }],
-"loop": false,
+"loop": 0,
 "name": &"play",
 "speed": 12.0
 }]

@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b7ymm6v3cluxo"
 path.bptc="res://.godot/imported/garden_garden_color.png-57ea88c06ac08cd4b0b0e27120be6f97.bptc.ctex"
+path.astc="res://.godot/imported/garden_garden_color.png-57ea88c06ac08cd4b0b0e27120be6f97.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/village/garden_garden_color.png"
-dest_files=["res://.godot/imported/garden_garden_color.png-57ea88c06ac08cd4b0b0e27120be6f97.bptc.ctex"]
+dest_files=["res://.godot/imported/garden_garden_color.png-57ea88c06ac08cd4b0b0e27120be6f97.bptc.ctex", "res://.godot/imported/garden_garden_color.png-57ea88c06ac08cd4b0b0e27120be6f97.astc.ctex"]
 
 [params]
 

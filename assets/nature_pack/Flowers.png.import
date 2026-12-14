@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b4wwb1grbid8h"
 path.bptc="res://.godot/imported/Flowers.png-67c88420b28564db6347426ccfa83e83.bptc.ctex"
+path.astc="res://.godot/imported/Flowers.png-67c88420b28564db6347426ccfa83e83.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/nature_pack/Flowers.png"
-dest_files=["res://.godot/imported/Flowers.png-67c88420b28564db6347426ccfa83e83.bptc.ctex"]
+dest_files=["res://.godot/imported/Flowers.png-67c88420b28564db6347426ccfa83e83.bptc.ctex", "res://.godot/imported/Flowers.png-67c88420b28564db6347426ccfa83e83.astc.ctex"]
 
 [params]
 

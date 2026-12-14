@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://kisnwddyjg8a"
 path.bptc="res://.godot/imported/flower3_flower3_normal.png-6dab7a0591cb8955c2005f40247928f0.bptc.ctex"
+path.astc="res://.godot/imported/flower3_flower3_normal.png-6dab7a0591cb8955c2005f40247928f0.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/village/flower3_flower3_normal.png"
-dest_files=["res://.godot/imported/flower3_flower3_normal.png-6dab7a0591cb8955c2005f40247928f0.bptc.ctex"]
+dest_files=["res://.godot/imported/flower3_flower3_normal.png-6dab7a0591cb8955c2005f40247928f0.bptc.ctex", "res://.godot/imported/flower3_flower3_normal.png-6dab7a0591cb8955c2005f40247928f0.astc.ctex"]
 
 [params]
 

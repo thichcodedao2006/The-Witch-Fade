@@ -1,6 +1,6 @@
-[gd_resource type="SpriteFrames" load_steps=52 format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://cgc0boea5tggg"]
 
-[ext_resource type="Texture2D" path="res://assets/monsters/moc/wood_stag/vfx/MHV-AURA/MHV-AURA_p2_sheet.png" id="1_sheet"]
+[ext_resource type="Texture2D" uid="uid://gv46xswyf04u" path="res://assets/monsters/moc/wood_stag/vfx/MHV-AURA/MHV-AURA_p2_sheet.png" id="1_sheet"]
 
 [sub_resource type="AtlasTexture" id="At_1"]
 atlas = ExtResource("1_sheet")
@@ -329,7 +329,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("At_25")
 }],
-"loop": true,
+"loop": 1,
 "name": &"back",
 "speed": 7.9577
 }, {
@@ -409,7 +409,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("At_50")
 }],
-"loop": true,
+"loop": 1,
 "name": &"front",
 "speed": 7.9577
 }]
