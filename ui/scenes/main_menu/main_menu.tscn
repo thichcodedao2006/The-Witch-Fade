@@ -19,8 +19,8 @@
 [ext_resource type="Texture2D" uid="uid://sbaro470ikmq" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Vignette.png" id="17_m"]
 [ext_resource type="Texture2D" uid="uid://bwjoe3num3vqt" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Popup_Panel.png" id="18_m"]
 [ext_resource type="Texture2D" uid="uid://d0awfdoqujd57" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Ink_Rule.png" id="19_m"]
-[ext_resource type="FontFile" uid="uid://d1llrof5hg7rw" path="res://assets/ui/04_Fonts/GrenzeGotisch.ttf" id="20_m"]
-[ext_resource type="FontFile" uid="uid://vxdu1h7xgh3s" path="res://assets/ui/04_Fonts/Texturina.ttf" id="21_m"]
+[ext_resource type="FontVariation" path="res://ui/theme/font_title_cormorant_sc_heavy.tres" id="20_m"]
+[ext_resource type="FontVariation" path="res://ui/theme/font_body_fira_600.tres" id="21_m"]
 [ext_resource type="PackedScene" path="res://ui/scenes/settings/settings_page.tscn" id="22_m"]
 
 [sub_resource type="ShaderMaterial" id="WindBack"]
@@ -343,7 +343,7 @@ theme_override_constants/shadow_offset_x = 4
 theme_override_constants/shadow_offset_y = 7
 theme_override_constants/outline_size = 14
 theme_override_fonts/font = ExtResource("20_m")
-theme_override_font_sizes/font_size = 138
+theme_override_font_sizes/font_size = 118
 text = "The Witch Fade"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -410,7 +410,7 @@ theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.03, 1)
 theme_override_constants/shadow_offset_y = 4
 theme_override_constants/outline_size = 8
 theme_override_fonts/font = ExtResource("21_m")
-theme_override_font_sizes/font_size = 52
+theme_override_font_sizes/font_size = 50
 text = "Trò chơi mới"
 vertical_alignment = 1
 
@@ -458,7 +458,7 @@ theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.03, 1)
 theme_override_constants/shadow_offset_y = 4
 theme_override_constants/outline_size = 8
 theme_override_fonts/font = ExtResource("21_m")
-theme_override_font_sizes/font_size = 52
+theme_override_font_sizes/font_size = 50
 text = "Cài đặt"
 vertical_alignment = 1
 
@@ -506,7 +506,7 @@ theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.03, 1)
 theme_override_constants/shadow_offset_y = 4
 theme_override_constants/outline_size = 8
 theme_override_fonts/font = ExtResource("21_m")
-theme_override_font_sizes/font_size = 52
+theme_override_font_sizes/font_size = 50
 text = "Thoát"
 vertical_alignment = 1
 

@@ -39,6 +39,7 @@
 [ext_resource type="PackedScene" uid="uid://di0dwqw6k8kuw" path="res://ui/scenes/equipment/item_tooltip.tscn" id="43_x"]
 [ext_resource type="PackedScene" path="res://ui/scenes/hud/quick_item_slot.tscn" id="44_quick"]
 
+[ext_resource type="FontVariation" path="res://ui/theme/font_body_fira_700.tres" id="tf_b700"]
 [node name="Equipment" type="Control" unique_id=234036038]
 texture_filter = 2
 layout_mode = 3
@@ -184,13 +185,14 @@ scale = Vector2(0.8846, 0.8846)
 ghost_slot = "head"
 
 [node name="head_name" type="Label" parent="Left/Slots" unique_id=1021753961]
+theme_override_fonts/font = ExtResource("tf_b700")
 layout_mode = 0
 offset_left = 285.0
 offset_top = 366.0
 offset_right = 417.0
 offset_bottom = 394.0
 theme_type_variation = &"InkLabel"
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 text = "Mũ"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -215,13 +217,14 @@ scale = Vector2(0.8846, 0.8846)
 ghost_slot = "chest"
 
 [node name="chest_name" type="Label" parent="Left/Slots" unique_id=806195132]
+theme_override_fonts/font = ExtResource("tf_b700")
 layout_mode = 0
 offset_left = 285.0
 offset_top = 488.0
 offset_right = 417.0
 offset_bottom = 516.0
 theme_type_variation = &"InkLabel"
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 text = "Giáp"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -246,13 +249,14 @@ scale = Vector2(0.8846, 0.8846)
 ghost_slot = "gloves"
 
 [node name="gloves_name" type="Label" parent="Left/Slots" unique_id=339259693]
+theme_override_fonts/font = ExtResource("tf_b700")
 layout_mode = 0
 offset_left = 285.0
 offset_top = 610.0
 offset_right = 417.0
 offset_bottom = 638.0
 theme_type_variation = &"InkLabel"
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 text = "Găng"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -277,13 +281,14 @@ scale = Vector2(0.8846, 0.8846)
 ghost_slot = "boots"
 
 [node name="boots_name" type="Label" parent="Left/Slots" unique_id=1378915247]
+theme_override_fonts/font = ExtResource("tf_b700")
 layout_mode = 0
 offset_left = 741.0
 offset_top = 366.0
 offset_right = 873.0
 offset_bottom = 394.0
 theme_type_variation = &"InkLabel"
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 text = "Giày"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -308,13 +313,14 @@ scale = Vector2(0.8846, 0.8846)
 ghost_slot = "ring"
 
 [node name="ring_name" type="Label" parent="Left/Slots" unique_id=1305753907]
+theme_override_fonts/font = ExtResource("tf_b700")
 layout_mode = 0
 offset_left = 741.0
 offset_top = 488.0
 offset_right = 873.0
 offset_bottom = 516.0
 theme_type_variation = &"InkLabel"
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 text = "Nhẫn"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -339,13 +345,14 @@ scale = Vector2(0.8846, 0.8846)
 ghost_slot = "amulet"
 
 [node name="amulet_name" type="Label" parent="Left/Slots" unique_id=1499810099]
+theme_override_fonts/font = ExtResource("tf_b700")
 layout_mode = 0
 offset_left = 741.0
 offset_top = 610.0
 offset_right = 873.0
 offset_bottom = 638.0
 theme_type_variation = &"InkLabel"
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 text = "Dây chuyền"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -372,8 +379,8 @@ offset_left = 300.0
 offset_top = 640.0
 offset_right = 455.0
 offset_bottom = 674.0
-theme_type_variation = &"InkHeadingS"
-theme_override_font_sizes/font_size = 24
+theme_type_variation = &"InkBodyBold"
+theme_override_font_sizes/font_size = 22
 text = "Cấp 1"
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -397,13 +404,14 @@ mouse_filter = 2
 texture_progress = ExtResource("12_x")
 
 [node name="Text" type="Label" parent="Left/Level" unique_id=2007090545]
+theme_override_fonts/font = ExtResource("tf_b700")
 layout_mode = 0
 offset_left = 693.0
 offset_top = 640.0
 offset_right = 913.0
 offset_bottom = 674.0
 theme_type_variation = &"InkLabel"
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 text = "0 / 0 KN"
 vertical_alignment = 1
 
@@ -554,7 +562,7 @@ expand_mode = 1
 custom_minimum_size = Vector2(34, 0)
 layout_mode = 2
 theme_type_variation = &"InkBodyBold"
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 text = "0%"
 
 [node name="moc_icon" type="TextureRect" parent="Left/Resist/Values" unique_id=1116651886]
@@ -569,7 +577,7 @@ expand_mode = 1
 custom_minimum_size = Vector2(34, 0)
 layout_mode = 2
 theme_type_variation = &"InkBodyBold"
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 text = "0%"
 
 [node name="thuy_icon" type="TextureRect" parent="Left/Resist/Values" unique_id=1809849146]
@@ -584,7 +592,7 @@ expand_mode = 1
 custom_minimum_size = Vector2(34, 0)
 layout_mode = 2
 theme_type_variation = &"InkBodyBold"
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 text = "0%"
 
 [node name="hoa_icon" type="TextureRect" parent="Left/Resist/Values" unique_id=1283364317]
@@ -599,7 +607,7 @@ expand_mode = 1
 custom_minimum_size = Vector2(34, 0)
 layout_mode = 2
 theme_type_variation = &"InkBodyBold"
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 text = "0%"
 
 [node name="tho_icon" type="TextureRect" parent="Left/Resist/Values" unique_id=958259818]
@@ -614,7 +622,7 @@ expand_mode = 1
 custom_minimum_size = Vector2(34, 0)
 layout_mode = 2
 theme_type_variation = &"InkBodyBold"
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 text = "0%"
 
 [node name="More" type="Button" parent="Left/Resist" unique_id=1111560710]
@@ -695,7 +703,7 @@ offset_left = 66.0
 offset_right = 216.0
 offset_bottom = 26.0
 theme_type_variation = &"InkBodyBold"
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 21
 text = "Kim"
 vertical_alignment = 1
 
@@ -725,7 +733,7 @@ offset_left = 392.0
 offset_right = 444.0
 offset_bottom = 36.0
 theme_type_variation = &"InkBodyBold"
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 21
 text = "0%"
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -753,7 +761,7 @@ offset_left = 66.0
 offset_right = 216.0
 offset_bottom = 26.0
 theme_type_variation = &"InkBodyBold"
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 21
 text = "Mộc"
 vertical_alignment = 1
 
@@ -783,7 +791,7 @@ offset_left = 392.0
 offset_right = 444.0
 offset_bottom = 36.0
 theme_type_variation = &"InkBodyBold"
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 21
 text = "0%"
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -811,7 +819,7 @@ offset_left = 66.0
 offset_right = 216.0
 offset_bottom = 26.0
 theme_type_variation = &"InkBodyBold"
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 21
 text = "Thủy"
 vertical_alignment = 1
 
@@ -841,7 +849,7 @@ offset_left = 392.0
 offset_right = 444.0
 offset_bottom = 36.0
 theme_type_variation = &"InkBodyBold"
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 21
 text = "0%"
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -869,7 +877,7 @@ offset_left = 66.0
 offset_right = 216.0
 offset_bottom = 26.0
 theme_type_variation = &"InkBodyBold"
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 21
 text = "Hỏa"
 vertical_alignment = 1
 
@@ -899,7 +907,7 @@ offset_left = 392.0
 offset_right = 444.0
 offset_bottom = 36.0
 theme_type_variation = &"InkBodyBold"
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 21
 text = "0%"
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -927,7 +935,7 @@ offset_left = 66.0
 offset_right = 216.0
 offset_bottom = 26.0
 theme_type_variation = &"InkBodyBold"
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 21
 text = "Thổ"
 vertical_alignment = 1
 
@@ -957,7 +965,7 @@ offset_left = 392.0
 offset_right = 444.0
 offset_bottom = 36.0
 theme_type_variation = &"InkBodyBold"
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 21
 text = "0%"
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -969,7 +977,7 @@ offset_top = 340.0
 offset_right = 326.0
 offset_bottom = 366.0
 theme_type_variation = &"InkItalicFaded"
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 15
 text = "Tối đa 15% mỗi hệ"
 vertical_alignment = 1
 
@@ -999,7 +1007,7 @@ offset_top = 198.0
 offset_right = 1666.0
 offset_bottom = 238.0
 theme_type_variation = &"InkLabel"
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 23
 text = "0 / 40"
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -1024,64 +1032,70 @@ mouse_filter = 2
 theme_override_constants/separation = 6
 
 [node name="All" type="Button" parent="Right/Filters" unique_id=890997149]
+theme_override_fonts/font = ExtResource("tf_b700")
 custom_minimum_size = Vector2(78, 46)
 layout_mode = 2
 focus_mode = 0
 theme_type_variation = &"FilterButton"
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 toggle_mode = true
 button_pressed = true
 text = "Tất cả"
 metadata/filter = ""
 
 [node name="Equipment" type="Button" parent="Right/Filters" unique_id=1838954989]
+theme_override_fonts/font = ExtResource("tf_b700")
 custom_minimum_size = Vector2(96, 46)
 layout_mode = 2
 focus_mode = 0
 theme_type_variation = &"FilterButton"
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 toggle_mode = true
 text = "Trang bị"
 metadata/filter = "equipment"
 
 [node name="Consumable" type="Button" parent="Right/Filters" unique_id=1359596319]
+theme_override_fonts/font = ExtResource("tf_b700")
 custom_minimum_size = Vector2(96, 46)
 layout_mode = 2
 focus_mode = 0
 theme_type_variation = &"FilterButton"
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 toggle_mode = true
 text = "Tiêu hao"
 metadata/filter = "consumable"
 
 [node name="Material" type="Button" parent="Right/Filters" unique_id=1264740396]
+theme_override_fonts/font = ExtResource("tf_b700")
 custom_minimum_size = Vector2(118, 46)
 layout_mode = 2
 focus_mode = 0
 theme_type_variation = &"FilterButton"
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 toggle_mode = true
 text = "Nguyên liệu"
 metadata/filter = "material"
 
 [node name="Quest" type="Button" parent="Right/Filters" unique_id=503897488]
+theme_override_fonts/font = ExtResource("tf_b700")
 custom_minimum_size = Vector2(102, 46)
 layout_mode = 2
 focus_mode = 0
 theme_type_variation = &"FilterButton"
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 toggle_mode = true
 text = "Nhiệm vụ"
 metadata/filter = "quest"
 
 [node name="Sort" type="OptionButton" parent="Right" unique_id=409534989]
+theme_override_fonts/font = ExtResource("tf_b700")
 layout_mode = 0
 offset_left = 1536.0
 offset_top = 272.0
 offset_right = 1666.0
 offset_bottom = 316.0
 focus_mode = 0
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 selected = 0
 item_count = 3
 popup/item_0/text = "Loại"
@@ -1117,7 +1131,7 @@ theme_override_constants/separation = 12
 [node name="Title" type="Label" parent="Right/QuickBar"]
 layout_mode = 2
 theme_type_variation = &"InkHeading"
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 22
 text = "Dùng nhanh"
 vertical_alignment = 1
 
@@ -1138,7 +1152,7 @@ count_font_size = 17
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"InkSmall"
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 text = "Kéo bình thuốc vào ô để dùng bằng phím 1 / 2. Chuột phải để gỡ."
 vertical_alignment = 1
 autowrap_mode = 3
@@ -1162,7 +1176,7 @@ color = Color(0.6392, 0.6118, 0.5647, 1)
 [node name="Thường" type="Label" parent="Right/Legend" unique_id=1626225528]
 layout_mode = 2
 theme_type_variation = &"InkLabel"
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 19
 text = "Thường    "
 
 [node name="Hiếm_c" type="ColorRect" parent="Right/Legend" unique_id=9299997]
@@ -1175,7 +1189,7 @@ color = Color(0.3569, 0.5255, 0.6902, 1)
 [node name="Hiếm" type="Label" parent="Right/Legend" unique_id=1636533320]
 layout_mode = 2
 theme_type_variation = &"InkLabel"
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 19
 text = "Hiếm    "
 
 [node name="Sử_thi_c" type="ColorRect" parent="Right/Legend" unique_id=554745758]
@@ -1188,7 +1202,7 @@ color = Color(0.5216, 0.4, 0.7216, 1)
 [node name="Sử_thi" type="Label" parent="Right/Legend" unique_id=1689670319]
 layout_mode = 2
 theme_type_variation = &"InkLabel"
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 19
 text = "Sử thi    "
 
 [node name="Huyền_thoại_c" type="ColorRect" parent="Right/Legend" unique_id=1001801276]
@@ -1201,7 +1215,7 @@ color = Color(0.7843, 0.5647, 0.1804, 1)
 [node name="Huyền_thoại" type="Label" parent="Right/Legend" unique_id=16733406]
 layout_mode = 2
 theme_type_variation = &"InkLabel"
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 19
 text = "Huyền thoại    "
 
 [node name="Tooltip" parent="." unique_id=1292939647 instance=ExtResource("43_x")]

@@ -10,6 +10,7 @@
 ##   LOCKED    – icon tối, ổ khoá.
 extends Control
 class_name TWFSkillNode
+const _FONT_BOLD := preload("res://ui/theme/font_body_fira_700.tres")
 
 signal unlock_requested(node: TWFSkillNode)
 signal basic_requested(node: TWFSkillNode)
@@ -138,7 +139,8 @@ void fragment() {
 	_badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_badge.position = Vector2(50, -14)
 	_badge.size = Vector2(40, 24)
-	_badge.add_theme_font_size_override("font_size", 16)
+	_badge.add_theme_font_size_override("font_size", 15)
+	_badge.add_theme_font_override("font", _FONT_BOLD)
 	_badge.add_theme_constant_override("outline_size", 6)
 	_badge.add_theme_color_override("font_outline_color", Color(0.1, 0.07, 0.04))
 	_badge.visible = false

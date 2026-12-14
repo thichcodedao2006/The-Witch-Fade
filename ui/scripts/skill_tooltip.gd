@@ -8,6 +8,8 @@
 ##   Vẫn nhận BBCode viết tay trong SkillData.description ([b], [color=…]…).
 extends Control
 class_name TWFSkillTooltip
+const _FONT_ITALIC_HEAVY := preload("res://ui/theme/font_body_fira_italic_800.tres")
+const _FONT_ITALIC_BOLD := preload("res://ui/theme/font_body_fira_italic_700.tres")
 
 ## Thời gian chờ trước khi ẩn khi chuột rời nút — đủ để rê sang bảng.
 @export var hide_grace := 0.25
@@ -46,16 +48,9 @@ var _hide_timer := -1.0
 var _was_hovered := false
 
 func _ready() -> void:
-	# Font mô tả: nghiêng như cũ; chữ đậm = nghiêng đậm cùng họ font.
-	var it := get_theme_font("font", &"InkItalic")
-	desc.add_theme_font_override("normal_font", it)
-	if it is FontVariation:
-		var bi := FontVariation.new()
-		bi.base_font = (it as FontVariation).base_font
-		var v: Dictionary = (it as FontVariation).variation_opentype.duplicate()
-		v[2003265652] = 800            # 'wght'
-		bi.variation_opentype = v
-		desc.add_theme_font_override("bold_font", bi)
+	# Font mô tả: nghiêng đậm (chữ nhỏ ≤ 18 px); chữ nhấn mạnh = nghiêng đậm hơn cùng họ font.
+	desc.add_theme_font_override("normal_font", _FONT_ITALIC_BOLD)
+	desc.add_theme_font_override("bold_font", _FONT_ITALIC_HEAVY)
 	set_process(false)
 
 func show_info(info: Dictionary, at: Vector2) -> void:

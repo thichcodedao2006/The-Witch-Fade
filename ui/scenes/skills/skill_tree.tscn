@@ -31,6 +31,7 @@
 [ext_resource type="PackedScene" uid="uid://c7fiswtxx8ksc" path="res://ui/scenes/skills/loadout_slot.tscn" id="29_x"]
 [ext_resource type="PackedScene" uid="uid://bupc0fba3iaok" path="res://ui/scenes/skills/skill_tooltip.tscn" id="30_x"]
 
+[ext_resource type="FontVariation" path="res://ui/theme/font_body_fira_700.tres" id="tf_b700"]
 [node name="SkillTree" type="Control" unique_id=707981601]
 texture_filter = 2
 layout_mode = 3
@@ -276,12 +277,13 @@ offset_bottom = 242.0
 mouse_filter = 2
 
 [node name="Label" type="Label" parent="Right/Points" unique_id=1735033160]
+theme_override_fonts/font = ExtResource("tf_b700")
 layout_mode = 0
 offset_top = 4.0
 offset_right = 236.0
 offset_bottom = 44.0
 theme_type_variation = &"InkLabel"
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 18
 text = "Điểm kỹ năng"
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -337,7 +339,7 @@ offset_top = 160.0
 offset_right = 600.0
 offset_bottom = 220.0
 theme_type_variation = &"InkItalicFaded"
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 21
 text = "Hệ này chưa có cây kỹ năng trong bản demo."
 horizontal_alignment = 1
 vertical_alignment = 1

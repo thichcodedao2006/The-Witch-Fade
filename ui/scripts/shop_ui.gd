@@ -10,6 +10,7 @@
 ## }
 extends Control
 class_name TWFShopUI
+const _FONT_BOLD := preload("res://ui/theme/font_body_fira_700.tres")
 
 signal buy_requested(item_id: String, equip_now: bool, quantity: int)
 signal closed
@@ -97,7 +98,7 @@ func _build_stock_and_qty_controls() -> void:
 	_stock_label = Label.new()
 	_stock_label.name = "StockLabel"
 	_stock_label.theme_type_variation = &"InkBodyBold"
-	_stock_label.add_theme_font_size_override("font_size", 19)
+	_stock_label.add_theme_font_size_override("font_size", 18)
 	_stock_label.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_stock_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	detail_top_row.add_child(_stock_label)
@@ -112,7 +113,7 @@ func _build_stock_and_qty_controls() -> void:
 	_qty_value_label = Label.new()
 	_qty_value_label.custom_minimum_size = Vector2(46, 46)
 	_qty_value_label.theme_type_variation = &"InkTitleS"
-	_qty_value_label.add_theme_font_size_override("font_size", 22)
+	_qty_value_label.add_theme_font_size_override("font_size", 20)
 	_qty_value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_qty_value_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_qty_value_label.text = "×1"
@@ -126,7 +127,8 @@ func _build_stock_and_qty_controls() -> void:
 	_qty_max_btn.custom_minimum_size = Vector2(88, 46)
 	_qty_max_btn.focus_mode = Control.FOCUS_NONE
 	_qty_max_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	_qty_max_btn.add_theme_font_size_override("font_size", 18)
+	_qty_max_btn.add_theme_font_size_override("font_size", 17)
+	_qty_max_btn.add_theme_font_override("font", _FONT_BOLD)
 	_apply_pill_style(
 		_qty_max_btn,
 		Color(0.80, 0.66, 0.38, 0.95),
@@ -157,7 +159,7 @@ func _make_bare_qty_button(symbol: String, cb: Callable) -> Button:
 	btn.custom_minimum_size = Vector2(36, 46)
 	btn.focus_mode = Control.FOCUS_NONE
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	btn.add_theme_font_size_override("font_size", 28)
+	btn.add_theme_font_size_override("font_size", 27)
 	var empty := StyleBoxEmpty.new()
 	for st in ["normal", "hover", "pressed", "disabled", "focus"]:
 		btn.add_theme_stylebox_override(st, empty)

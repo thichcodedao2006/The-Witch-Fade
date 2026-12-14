@@ -1,5 +1,6 @@
 class_name TWFWorldMap
 extends Control
+const _FONT_PLACE := preload("res://ui/theme/font_title_cormorant_sc_heavy.tres")
 
 ## Bản đồ lớn: M để mở / đóng (Esc cũng đóng). Lấy ảnh bản đồ, người chơi và các dấu từ minimap.
 ## Lăn chuột: phóng to quanh con trỏ · Kéo chuột: di chuyển bản đồ.
@@ -19,7 +20,7 @@ const PLAYER_ICON := preload("res://assets/ui/Man_01_HUD/02_Minimap/MM_Player.pn
 @export var show_legend := true
 ## Lấy thẳng từ QuestTarget để luôn trùng màu chấm đỏ.
 @export var legend_quest_color := QuestTarget.MARKER_COLOR
-@export var legend_font_size := 24
+@export var legend_font_size := 23
 @export var legend_icon_size := 36.0
 
 ## Minimap nguồn — HUD gán.
@@ -88,7 +89,8 @@ func _build() -> void:
 	_title.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	_title.offset_top = 20.0
 	_title.offset_bottom = 80.0
-	_title.add_theme_font_size_override("font_size", 40)
+	_title.add_theme_font_size_override("font_size", 38)
+	_title.add_theme_font_override("font", _FONT_PLACE)
 	_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_title)
 
@@ -105,7 +107,7 @@ func _build() -> void:
 	hint.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	hint.offset_top = -70.0
 	hint.offset_bottom = -20.0
-	hint.add_theme_font_size_override("font_size", 26)
+	hint.add_theme_font_size_override("font_size", 25)
 	hint.modulate = Color(1, 1, 1, 0.8)
 	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(hint)
