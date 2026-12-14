@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3crog2ao5be1"
 path.bptc="res://.godot/imported/tex_hive_floor.png-3bc70a924d5d42c58e9c433a20451d6e.bptc.ctex"
+path.astc="res://.godot/imported/tex_hive_floor.png-3bc70a924d5d42c58e9c433a20451d6e.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/beehive/interior/tex_hive_floor.png"
-dest_files=["res://.godot/imported/tex_hive_floor.png-3bc70a924d5d42c58e9c433a20451d6e.bptc.ctex"]
+dest_files=["res://.godot/imported/tex_hive_floor.png-3bc70a924d5d42c58e9c433a20451d6e.bptc.ctex", "res://.godot/imported/tex_hive_floor.png-3bc70a924d5d42c58e9c433a20451d6e.astc.ctex"]
 
 [params]
 

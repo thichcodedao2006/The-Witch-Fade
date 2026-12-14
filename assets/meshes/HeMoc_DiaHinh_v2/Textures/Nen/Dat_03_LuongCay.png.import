@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://chbc2yywbt6fo"
 path.bptc="res://.godot/imported/Dat_03_LuongCay.png-a634b07b7c4c59fd6537357d706b09b9.bptc.ctex"
+path.astc="res://.godot/imported/Dat_03_LuongCay.png-a634b07b7c4c59fd6537357d706b09b9.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/HeMoc_DiaHinh_v2/Textures/Nen/Dat_03_LuongCay.png"
-dest_files=["res://.godot/imported/Dat_03_LuongCay.png-a634b07b7c4c59fd6537357d706b09b9.bptc.ctex"]
+dest_files=["res://.godot/imported/Dat_03_LuongCay.png-a634b07b7c4c59fd6537357d706b09b9.bptc.ctex", "res://.godot/imported/Dat_03_LuongCay.png-a634b07b7c4c59fd6537357d706b09b9.astc.ctex"]
 
 [params]
 

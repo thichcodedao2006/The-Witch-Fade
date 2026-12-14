@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dbu4or83o4o2b"
 path.bptc="res://.godot/imported/LauDai_01_PhaoDaiVuong_PhoiCanh.png-263dff30e90f6c14b7ee4e5044fa2e57.bptc.ctex"
+path.astc="res://.godot/imported/LauDai_01_PhaoDaiVuong_PhoiCanh.png-263dff30e90f6c14b7ee4e5044fa2e57.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/00_Preview/LauDai_01_PhaoDaiVuong_PhoiCanh.png"
-dest_files=["res://.godot/imported/LauDai_01_PhaoDaiVuong_PhoiCanh.png-263dff30e90f6c14b7ee4e5044fa2e57.bptc.ctex"]
+dest_files=["res://.godot/imported/LauDai_01_PhaoDaiVuong_PhoiCanh.png-263dff30e90f6c14b7ee4e5044fa2e57.bptc.ctex", "res://.godot/imported/LauDai_01_PhaoDaiVuong_PhoiCanh.png-263dff30e90f6c14b7ee4e5044fa2e57.astc.ctex"]
 
 [params]
 

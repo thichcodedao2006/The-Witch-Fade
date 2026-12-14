@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://1i7fu4eoojtx"
 path.bptc="res://.godot/imported/Vach_DaCat.png-eab642cc2609e96f9fecc80fe4ff692f.bptc.ctex"
+path.astc="res://.godot/imported/Vach_DaCat.png-eab642cc2609e96f9fecc80fe4ff692f.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/HeMoc_DiaHinh_v2/Textures/Vach/Vach_DaCat.png"
-dest_files=["res://.godot/imported/Vach_DaCat.png-eab642cc2609e96f9fecc80fe4ff692f.bptc.ctex"]
+dest_files=["res://.godot/imported/Vach_DaCat.png-eab642cc2609e96f9fecc80fe4ff692f.bptc.ctex", "res://.godot/imported/Vach_DaCat.png-eab642cc2609e96f9fecc80fe4ff692f.astc.ctex"]
 
 [params]
 

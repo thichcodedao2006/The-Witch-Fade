@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cm76msarmlbf5"
 path.bptc="res://.godot/imported/T_MetalOrnaments_Roughness.png-89e2b408832e4fd6fd8d0bd6dcea53af.bptc.ctex"
+path.astc="res://.godot/imported/T_MetalOrnaments_Roughness.png-89e2b408832e4fd6fd8d0bd6dcea53af.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_MetalOrnaments_Roughness.png"
-dest_files=["res://.godot/imported/T_MetalOrnaments_Roughness.png-89e2b408832e4fd6fd8d0bd6dcea53af.bptc.ctex"]
+dest_files=["res://.godot/imported/T_MetalOrnaments_Roughness.png-89e2b408832e4fd6fd8d0bd6dcea53af.bptc.ctex", "res://.godot/imported/T_MetalOrnaments_Roughness.png-89e2b408832e4fd6fd8d0bd6dcea53af.astc.ctex"]
 
 [params]
 

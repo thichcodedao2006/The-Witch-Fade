@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://d0t8akp6wl3sh"
 path.bptc="res://.godot/imported/Co_02_Hoa.png-ec92c946f5ff0b9d604b4461ef191d77.bptc.ctex"
+path.astc="res://.godot/imported/Co_02_Hoa.png-ec92c946f5ff0b9d604b4461ef191d77.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/HeMoc_DiaHinh_v2/Textures/Nen/Co_02_Hoa.png"
-dest_files=["res://.godot/imported/Co_02_Hoa.png-ec92c946f5ff0b9d604b4461ef191d77.bptc.ctex"]
+dest_files=["res://.godot/imported/Co_02_Hoa.png-ec92c946f5ff0b9d604b4461ef191d77.bptc.ctex", "res://.godot/imported/Co_02_Hoa.png-ec92c946f5ff0b9d604b4461ef191d77.astc.ctex"]
 
 [params]
 

@@ -1,0 +1,3384 @@
+{
+ "BEAM_p1": {
+  "src": "MH-BEAM_p1.png",
+  "effect": "arcane/arcane-beam",
+  "frames": 18,
+  "fps": 15,
+  "loop": true,
+  "w": 225,
+  "h": 85,
+  "cols": 18,
+  "pivot": [
+   10,
+   73
+  ],
+  "origin": "design",
+  "offset": [
+   102.5,
+   30.5
+  ]
+ },
+ "BEAM_p2": {
+  "src": "MH-BEAM_p2.png",
+  "effect": "arcane/arcane-beam",
+  "frames": 18,
+  "fps": 15,
+  "loop": true,
+  "w": 223,
+  "h": 85,
+  "cols": 18,
+  "pivot": [
+   9,
+   73
+  ],
+  "origin": "design",
+  "offset": [
+   102.5,
+   30.5
+  ]
+ },
+ "BEAM_p3": {
+  "src": "MH-BEAM_p3.png",
+  "effect": "arcane/arcane-beam",
+  "frames": 18,
+  "fps": 15,
+  "loop": true,
+  "w": 225,
+  "h": 85,
+  "cols": 18,
+  "pivot": [
+   10,
+   73
+  ],
+  "origin": "design",
+  "offset": [
+   102.5,
+   30.5
+  ]
+ },
+ "BLOOM_p2": {
+  "src": "MH-BLOOM_p2.png",
+  "effect": "nature/healing-bloom",
+  "frames": 51,
+  "fps": 15,
+  "loop": false,
+  "w": 102,
+  "h": 111,
+  "cols": 40,
+  "pivot": [
+   50,
+   104
+  ],
+  "origin": "design",
+  "offset": [
+   1.0,
+   48.5
+  ]
+ },
+ "BURST_p2": {
+  "src": "MH-BURST_p2.png",
+  "effect": "arcane/mana-burst",
+  "frames": 28,
+  "fps": 15,
+  "loop": false,
+  "w": 157,
+  "h": 141,
+  "cols": 26,
+  "pivot": [
+   82,
+   118
+  ],
+  "origin": "design",
+  "offset": [
+   -3.5,
+   47.5
+  ]
+ },
+ "BURST_p3": {
+  "src": "MH-BURST_p3.png",
+  "effect": "arcane/mana-burst",
+  "frames": 28,
+  "fps": 15,
+  "loop": false,
+  "w": 158,
+  "h": 141,
+  "cols": 25,
+  "pivot": [
+   83,
+   118
+  ],
+  "origin": "design",
+  "offset": [
+   -4.0,
+   47.5
+  ]
+ },
+ "CHARGE_p1": {
+  "src": "MH-CHARGE_p1.png",
+  "effect": "arcane/spell-charge",
+  "frames": 24,
+  "fps": 15,
+  "loop": true,
+  "w": 102,
+  "h": 79,
+  "cols": 24,
+  "pivot": [
+   42,
+   75
+  ],
+  "origin": "design",
+  "offset": [
+   9.0,
+   35.5
+  ]
+ },
+ "CHARGE_p2": {
+  "src": "MH-CHARGE_p2.png",
+  "effect": "arcane/spell-charge",
+  "frames": 24,
+  "fps": 15,
+  "loop": true,
+  "w": 101,
+  "h": 78,
+  "cols": 24,
+  "pivot": [
+   42,
+   75
+  ],
+  "origin": "design",
+  "offset": [
+   8.5,
+   36.0
+  ]
+ },
+ "CHARGE_p3": {
+  "src": "MH-CHARGE_p3.png",
+  "effect": "arcane/spell-charge",
+  "frames": 24,
+  "fps": 15,
+  "loop": true,
+  "w": 102,
+  "h": 79,
+  "cols": 24,
+  "pivot": [
+   42,
+   75
+  ],
+  "origin": "design",
+  "offset": [
+   9.0,
+   35.5
+  ]
+ },
+ "CIRCLE_p2": {
+  "src": "MH-CIRCLE_p2.png",
+  "effect": "arcane/magic-circle-cast",
+  "frames": 60,
+  "fps": 15,
+  "loop": false,
+  "w": 160,
+  "h": 218,
+  "cols": 25,
+  "pivot": [
+   80,
+   192
+  ],
+  "origin": "design",
+  "offset": [
+   0.0,
+   83.0
+  ]
+ },
+ "CIRCLE_p3": {
+  "src": "MH-CIRCLE_p3.png",
+  "effect": "arcane/magic-circle-cast",
+  "frames": 60,
+  "fps": 15,
+  "loop": false,
+  "w": 164,
+  "h": 218,
+  "cols": 24,
+  "pivot": [
+   82,
+   192
+  ],
+  "origin": "design",
+  "offset": [
+   0.0,
+   83.0
+  ]
+ },
+ "CLOUD_p1": {
+  "src": "MH-CLOUD_p1.png",
+  "effect": "nature/poison-cloud",
+  "frames": 60,
+  "fps": 15,
+  "loop": true,
+  "w": 212,
+  "h": 54,
+  "cols": 19,
+  "pivot": [
+   106,
+   43
+  ],
+  "origin": "design",
+  "offset": [
+   0.0,
+   16.0
+  ]
+ },
+ "CLOUD_p2": {
+  "src": "MH-CLOUD_p2.png",
+  "effect": "nature/poison-cloud",
+  "frames": 60,
+  "fps": 15,
+  "loop": true,
+  "w": 212,
+  "h": 53,
+  "cols": 19,
+  "pivot": [
+   106,
+   43
+  ],
+  "origin": "design",
+  "offset": [
+   0.0,
+   16.5
+  ]
+ },
+ "CLOUD_p3": {
+  "src": "MH-CLOUD_p3.png",
+  "effect": "nature/poison-cloud",
+  "frames": 60,
+  "fps": 15,
+  "loop": true,
+  "w": 212,
+  "h": 54,
+  "cols": 19,
+  "pivot": [
+   106,
+   43
+  ],
+  "origin": "design",
+  "offset": [
+   0.0,
+   16.0
+  ]
+ },
+ "DRAIN_p2": {
+  "src": "MH-DRAIN_p2.png",
+  "effect": "shadow/life-steal",
+  "frames": 34,
+  "fps": 15,
+  "loop": false,
+  "w": 164,
+  "h": 67,
+  "cols": 24,
+  "pivot": [
+   23,
+   62
+  ],
+  "origin": "design",
+  "offset": [
+   59.0,
+   28.5
+  ]
+ },
+ "HIT_p1": {
+  "src": "MH-HIT_p1.png",
+  "effect": "impacts/hit-spark",
+  "frames": 9,
+  "fps": 15,
+  "loop": false,
+  "w": 110,
+  "h": 66,
+  "cols": 9,
+  "pivot": [
+   26,
+   55
+  ],
+  "origin": "design",
+  "offset": [
+   29.0,
+   22.0
+  ]
+ },
+ "HIT_p2": {
+  "src": "MH-HIT_p2.png",
+  "effect": "impacts/hit-spark",
+  "frames": 9,
+  "fps": 15,
+  "loop": false,
+  "w": 108,
+  "h": 65,
+  "cols": 9,
+  "pivot": [
+   24,
+   55
+  ],
+  "origin": "design",
+  "offset": [
+   30.0,
+   22.5
+  ]
+ },
+ "HIT_p3": {
+  "src": "MH-HIT_p3.png",
+  "effect": "impacts/hit-spark",
+  "frames": 9,
+  "fps": 15,
+  "loop": false,
+  "w": 110,
+  "h": 66,
+  "cols": 9,
+  "pivot": [
+   26,
+   55
+  ],
+  "origin": "design",
+  "offset": [
+   29.0,
+   22.0
+  ]
+ },
+ "HOLE_p2": {
+  "src": "MH-HOLE_p2.png",
+  "effect": "shadow/black-hole",
+  "frames": 60,
+  "fps": 15,
+  "loop": true,
+  "w": 167,
+  "h": 121,
+  "cols": 24,
+  "pivot": [
+   82,
+   118
+  ],
+  "origin": "design",
+  "offset": [
+   1.5,
+   57.5
+  ]
+ },
+ "HOLE_p3": {
+  "src": "MH-HOLE_p3.png",
+  "effect": "shadow/black-hole",
+  "frames": 60,
+  "fps": 15,
+  "loop": true,
+  "w": 167,
+  "h": 123,
+  "cols": 24,
+  "pivot": [
+   82,
+   119
+  ],
+  "origin": "design",
+  "offset": [
+   1.5,
+   57.5
+  ]
+ },
+ "IMPLODE_p2": {
+  "src": "MH-IMPLODE_p2.png",
+  "effect": "explosions/implosion",
+  "frames": 26,
+  "fps": 15,
+  "loop": false,
+  "w": 165,
+  "h": 165,
+  "cols": 24,
+  "pivot": [
+   86,
+   86
+  ],
+  "origin": "design",
+  "offset": [
+   -3.5,
+   3.5
+  ]
+ },
+ "LAND_p3": {
+  "src": "MH-LAND_p3.png",
+  "effect": "impacts/heavy-landing",
+  "frames": 25,
+  "fps": 15,
+  "loop": false,
+  "w": 135,
+  "h": 40,
+  "cols": 25,
+  "pivot": [
+   69,
+   27
+  ],
+  "origin": "design",
+  "offset": [
+   -1.5,
+   7.0
+  ]
+ },
+ "LEAFSTORM_p1": {
+  "src": "MH-LEAFSTORM_p1.png",
+  "effect": "nature/leaf-storm",
+  "frames": 36,
+  "fps": 15,
+  "loop": true,
+  "w": 99,
+  "h": 90,
+  "cols": 36,
+  "pivot": [
+   48,
+   84
+  ],
+  "origin": "design",
+  "offset": [
+   1.5,
+   39.0
+  ]
+ },
+ "LEAFSTORM_p3": {
+  "src": "MH-LEAFSTORM_p3.png",
+  "effect": "nature/leaf-storm",
+  "frames": 36,
+  "fps": 15,
+  "loop": true,
+  "w": 99,
+  "h": 91,
+  "cols": 36,
+  "pivot": [
+   48,
+   84
+  ],
+  "origin": "design",
+  "offset": [
+   1.5,
+   38.5
+  ]
+ },
+ "NOVA_p3": {
+  "src": "MH-NOVA_p3.png",
+  "effect": "shadow/dark-explosion",
+  "frames": 58,
+  "fps": 15,
+  "loop": false,
+  "w": 247,
+  "h": 236,
+  "cols": 16,
+  "pivot": [
+   124,
+   198
+  ],
+  "origin": "design",
+  "offset": [
+   -0.5,
+   80.0
+  ]
+ },
+ "ORB_p2": {
+  "src": "MH-ORB_p2.png",
+  "effect": "shadow/void-orb",
+  "frames": 48,
+  "fps": 15,
+  "loop": true,
+  "w": 127,
+  "h": 137,
+  "cols": 32,
+  "pivot": [
+   63,
+   130
+  ],
+  "origin": "design",
+  "offset": [
+   0.5,
+   61.5
+  ]
+ },
+ "ORB_p3": {
+  "src": "MH-ORB_p3.png",
+  "effect": "shadow/void-orb",
+  "frames": 48,
+  "fps": 15,
+  "loop": true,
+  "w": 128,
+  "h": 138,
+  "cols": 32,
+  "pivot": [
+   64,
+   130
+  ],
+  "origin": "design",
+  "offset": [
+   0.0,
+   61.0
+  ]
+ },
+ "SLAM_p1": {
+  "src": "MH-SLAM_p1.png",
+  "effect": "impacts/ground-slam",
+  "frames": 49,
+  "fps": 15,
+  "loop": false,
+  "w": 235,
+  "h": 168,
+  "cols": 17,
+  "pivot": [
+   118,
+   127
+  ],
+  "origin": "design",
+  "offset": [
+   -0.5,
+   43.0
+  ]
+ },
+ "SLAM_p2": {
+  "src": "MH-SLAM_p2.png",
+  "effect": "impacts/ground-slam",
+  "frames": 49,
+  "fps": 15,
+  "loop": false,
+  "w": 235,
+  "h": 168,
+  "cols": 17,
+  "pivot": [
+   118,
+   127
+  ],
+  "origin": "design",
+  "offset": [
+   -0.5,
+   43.0
+  ]
+ },
+ "SLAM_p3": {
+  "src": "MH-SLAM_p3.png",
+  "effect": "impacts/ground-slam",
+  "frames": 49,
+  "fps": 15,
+  "loop": false,
+  "w": 235,
+  "h": 168,
+  "cols": 17,
+  "pivot": [
+   118,
+   127
+  ],
+  "origin": "design",
+  "offset": [
+   -0.5,
+   43.0
+  ]
+ },
+ "SLEEP": {
+  "src": "MH-SLEEP.png",
+  "effect": "status/sleep",
+  "frames": 36,
+  "fps": 15,
+  "loop": true,
+  "w": 41,
+  "h": 53,
+  "cols": 36,
+  "pivot": [
+   13,
+   68
+  ],
+  "origin": "design",
+  "offset": [
+   7.5,
+   41.5
+  ]
+ },
+ "SNARE_p1": {
+  "src": "MH-SNARE_p1.png",
+  "effect": "nature/root-snare",
+  "frames": 42,
+  "fps": 15,
+  "loop": false,
+  "w": 111,
+  "h": 50,
+  "cols": 36,
+  "pivot": [
+   56,
+   36
+  ],
+  "origin": "design",
+  "offset": [
+   -0.5,
+   11.0
+  ]
+ },
+ "SNARE_p2": {
+  "src": "MH-SNARE_p2.png",
+  "effect": "nature/root-snare",
+  "frames": 42,
+  "fps": 15,
+  "loop": false,
+  "w": 111,
+  "h": 49,
+  "cols": 36,
+  "pivot": [
+   56,
+   36
+  ],
+  "origin": "design",
+  "offset": [
+   -0.5,
+   11.5
+  ]
+ },
+ "SNARE_p3": {
+  "src": "MH-SNARE_p3.png",
+  "effect": "nature/root-snare",
+  "frames": 42,
+  "fps": 15,
+  "loop": false,
+  "w": 111,
+  "h": 50,
+  "cols": 36,
+  "pivot": [
+   56,
+   36
+  ],
+  "origin": "design",
+  "offset": [
+   -0.5,
+   11.0
+  ]
+ },
+ "SPIKE_p3": {
+  "src": "MH-SPIKE_p3.png",
+  "effect": "nature/earth-spike",
+  "frames": 52,
+  "fps": 15,
+  "loop": false,
+  "w": 244,
+  "h": 140,
+  "cols": 16,
+  "pivot": [
+   114,
+   124
+  ],
+  "origin": "design",
+  "offset": [
+   8.0,
+   54.0
+  ]
+ },
+ "SPORE_p1": {
+  "src": "MH-SPORE_p1.png",
+  "effect": "nature/spore-burst",
+  "frames": 49,
+  "fps": 15,
+  "loop": false,
+  "w": 99,
+  "h": 105,
+  "cols": 41,
+  "pivot": [
+   50,
+   93
+  ],
+  "origin": "design",
+  "offset": [
+   -0.5,
+   40.5
+  ]
+ },
+ "SPORE_p2": {
+  "src": "MH-SPORE_p2.png",
+  "effect": "nature/spore-burst",
+  "frames": 49,
+  "fps": 15,
+  "loop": false,
+  "w": 97,
+  "h": 104,
+  "cols": 42,
+  "pivot": [
+   50,
+   93
+  ],
+  "origin": "design",
+  "offset": [
+   -1.5,
+   41.0
+  ]
+ },
+ "STAR_p2": {
+  "src": "MH-STAR_p2.png",
+  "effect": "arcane/star-fall",
+  "frames": 39,
+  "fps": 15,
+  "loop": false,
+  "w": 164,
+  "h": 152,
+  "cols": 24,
+  "pivot": [
+   93,
+   134
+  ],
+  "origin": "design",
+  "offset": [
+   -11.0,
+   58.0
+  ]
+ },
+ "STAR_p3": {
+  "src": "MH-STAR_p3.png",
+  "effect": "arcane/star-fall",
+  "frames": 39,
+  "fps": 15,
+  "loop": false,
+  "w": 167,
+  "h": 153,
+  "cols": 24,
+  "pivot": [
+   94,
+   134
+  ],
+  "origin": "design",
+  "offset": [
+   -10.5,
+   57.5
+  ]
+ },
+ "SUN_p3": {
+  "src": "MH-SUN_p3.png",
+  "effect": "holy/sunburst",
+  "frames": 60,
+  "fps": 15,
+  "loop": true,
+  "w": 104,
+  "h": 103,
+  "cols": 39,
+  "pivot": [
+   53,
+   51
+  ],
+  "origin": "design",
+  "offset": [
+   -1.0,
+   -0.5
+  ]
+ },
+ "THORN_p1": {
+  "src": "MH-THORN_p1.png",
+  "effect": "nature/thorns",
+  "frames": 37,
+  "fps": 15,
+  "loop": false,
+  "w": 192,
+  "h": 68,
+  "cols": 21,
+  "pivot": [
+   19,
+   57
+  ],
+  "origin": "design",
+  "offset": [
+   77.0,
+   23.0
+  ]
+ },
+ "THORN_p2": {
+  "src": "MH-THORN_p2.png",
+  "effect": "nature/thorns",
+  "frames": 37,
+  "fps": 15,
+  "loop": false,
+  "w": 192,
+  "h": 68,
+  "cols": 21,
+  "pivot": [
+   19,
+   57
+  ],
+  "origin": "design",
+  "offset": [
+   77.0,
+   23.0
+  ]
+ },
+ "THORN_p3": {
+  "src": "MH-THORN_p3.png",
+  "effect": "nature/thorns",
+  "frames": 37,
+  "fps": 15,
+  "loop": false,
+  "w": 192,
+  "h": 68,
+  "cols": 21,
+  "pivot": [
+   19,
+   57
+  ],
+  "origin": "design",
+  "offset": [
+   77.0,
+   23.0
+  ]
+ },
+ "TORNADO_p2": {
+  "src": "MH-TORNADO_p2.png",
+  "effect": "nature/tornado",
+  "frames": 30,
+  "fps": 15,
+  "loop": true,
+  "w": 149,
+  "h": 156,
+  "cols": 27,
+  "pivot": [
+   76,
+   147
+  ],
+  "origin": "design",
+  "offset": [
+   -1.5,
+   69.0
+  ]
+ },
+ "AURABACK_p2": {
+  "src": "MH-AURABACK_p2.png",
+  "effect": "mochuou/aura-back",
+  "frames": 36,
+  "fps": 15,
+  "loop": true,
+  "w": 109,
+  "h": 105,
+  "cols": 36,
+  "pivot": [
+   56,
+   97
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   -1.5,
+   44.5
+  ]
+ },
+ "AURAFRONT_p2": {
+  "src": "MH-AURAFRONT_p2.png",
+  "effect": "mochuou/aura-front",
+  "frames": 36,
+  "fps": 15,
+  "loop": true,
+  "w": 105,
+  "h": 109,
+  "cols": 36,
+  "pivot": [
+   54,
+   102
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   -1.5,
+   47.5
+  ]
+ },
+ "BLOOM_p3": {
+  "src": "MH-BLOOM_p3.png",
+  "effect": "nature/healing-bloom",
+  "frames": 51,
+  "fps": 15,
+  "loop": false,
+  "w": 102,
+  "h": 112,
+  "cols": 40,
+  "pivot": [
+   50,
+   104
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   1.0,
+   48.0
+  ]
+ },
+ "DUST_p1": {
+  "src": "MH-DUST_p1.png",
+  "effect": "mochuou/dust-trail",
+  "frames": 18,
+  "fps": 15,
+  "loop": true,
+  "w": 100,
+  "h": 32,
+  "cols": 18,
+  "pivot": [
+   93,
+   28
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   -43.0,
+   12.0
+  ]
+ },
+ "DUST_p2": {
+  "src": "MH-DUST_p2.png",
+  "effect": "mochuou/dust-trail",
+  "frames": 18,
+  "fps": 15,
+  "loop": true,
+  "w": 100,
+  "h": 32,
+  "cols": 18,
+  "pivot": [
+   93,
+   28
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   -43.0,
+   12.0
+  ]
+ },
+ "DUST_p3": {
+  "src": "MH-DUST_p3.png",
+  "effect": "mochuou/dust-trail",
+  "frames": 18,
+  "fps": 15,
+  "loop": true,
+  "w": 100,
+  "h": 32,
+  "cols": 18,
+  "pivot": [
+   93,
+   28
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   -43.0,
+   12.0
+  ]
+ },
+ "IMPACT_p1": {
+  "src": "MH-IMPACT_p1.png",
+  "effect": "impacts/crit-hit",
+  "frames": 15,
+  "fps": 15,
+  "loop": false,
+  "w": 158,
+  "h": 116,
+  "cols": 15,
+  "pivot": [
+   63,
+   89
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   16.0,
+   31.0
+  ]
+ },
+ "IMPACT_p2": {
+  "src": "MH-IMPACT_p2.png",
+  "effect": "impacts/crit-hit",
+  "frames": 15,
+  "fps": 15,
+  "loop": false,
+  "w": 156,
+  "h": 113,
+  "cols": 15,
+  "pivot": [
+   61,
+   87
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   17.0,
+   30.5
+  ]
+ },
+ "IMPACT_p3": {
+  "src": "MH-IMPACT_p3.png",
+  "effect": "impacts/crit-hit",
+  "frames": 15,
+  "fps": 15,
+  "loop": false,
+  "w": 159,
+  "h": 117,
+  "cols": 15,
+  "pivot": [
+   64,
+   90
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   15.5,
+   31.5
+  ]
+ },
+ "LEAFFALL_p2": {
+  "src": "MH-LEAFFALL_p2.png",
+  "effect": "mochuou/leaf-fall",
+  "frames": 31,
+  "fps": 15,
+  "loop": false,
+  "w": 183,
+  "h": 177,
+  "cols": 22,
+  "pivot": [
+   82,
+   52
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   9.5,
+   -36.5
+  ]
+ },
+ "LEAFSTORM_p2": {
+  "src": "MH-LEAFSTORM_p2.png",
+  "effect": "nature/leaf-storm",
+  "frames": 36,
+  "fps": 15,
+  "loop": true,
+  "w": 99,
+  "h": 90,
+  "cols": 36,
+  "pivot": [
+   48,
+   84
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   1.5,
+   39.0
+  ]
+ },
+ "LEAF_p1": {
+  "src": "MH-LEAF_p1.png",
+  "effect": "mochuou/leaf-shot",
+  "frames": 6,
+  "fps": 15,
+  "loop": true,
+  "w": 41,
+  "h": 16,
+  "cols": 6,
+  "pivot": [
+   32,
+   8
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   -11.5,
+   0.0
+  ]
+ },
+ "LEAF_p2": {
+  "src": "MH-LEAF_p2.png",
+  "effect": "mochuou/leaf-shot",
+  "frames": 6,
+  "fps": 15,
+  "loop": true,
+  "w": 41,
+  "h": 16,
+  "cols": 6,
+  "pivot": [
+   32,
+   8
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   -11.5,
+   0.0
+  ]
+ },
+ "PETAL_p3": {
+  "src": "MH-PETAL_p3.png",
+  "effect": "mochuou/leaf-shot",
+  "frames": 6,
+  "fps": 15,
+  "loop": true,
+  "w": 40,
+  "h": 16,
+  "cols": 6,
+  "pivot": [
+   32,
+   8
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   -12.0,
+   0.0
+  ]
+ },
+ "ROAR_p2": {
+  "src": "MH-ROAR_p2.png",
+  "effect": "mochuou/roar",
+  "frames": 16,
+  "fps": 15,
+  "loop": false,
+  "w": 190,
+  "h": 129,
+  "cols": 16,
+  "pivot": [
+   21,
+   65
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   74.0,
+   0.5
+  ]
+ },
+ "ROAR_p3": {
+  "src": "MH-ROAR_p3.png",
+  "effect": "mochuou/roar",
+  "frames": 16,
+  "fps": 15,
+  "loop": false,
+  "w": 190,
+  "h": 129,
+  "cols": 16,
+  "pivot": [
+   21,
+   65
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   74.0,
+   0.5
+  ]
+ },
+ "SEED_p1": {
+  "src": "MH-SEED_p1.png",
+  "effect": "projectiles/plasma-shot",
+  "frames": 12,
+  "fps": 15,
+  "loop": true,
+  "w": 101,
+  "h": 50,
+  "cols": 12,
+  "pivot": [
+   77,
+   25
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   -26.5,
+   0.0
+  ]
+ },
+ "SEED_p2": {
+  "src": "MH-SEED_p2.png",
+  "effect": "projectiles/plasma-shot",
+  "frames": 12,
+  "fps": 15,
+  "loop": true,
+  "w": 97,
+  "h": 48,
+  "cols": 12,
+  "pivot": [
+   76,
+   23
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   -27.5,
+   -1.0
+  ]
+ },
+ "SEED_p3": {
+  "src": "MH-SEED_p3.png",
+  "effect": "projectiles/plasma-shot",
+  "frames": 12,
+  "fps": 15,
+  "loop": true,
+  "w": 100,
+  "h": 49,
+  "cols": 12,
+  "pivot": [
+   76,
+   24
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   -26.0,
+   -0.5
+  ]
+ },
+ "SLASH-A_p1": {
+  "src": "MH-SLASH-A_p1.png",
+  "effect": "melee/claw-swipe",
+  "frames": 15,
+  "fps": 15,
+  "loop": false,
+  "w": 67,
+  "h": 54,
+  "cols": 15,
+  "pivot": [
+   4,
+   46
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   29.5,
+   19.0
+  ]
+ },
+ "SLASH-A_p2": {
+  "src": "MH-SLASH-A_p2.png",
+  "effect": "melee/claw-swipe",
+  "frames": 15,
+  "fps": 15,
+  "loop": false,
+  "w": 64,
+  "h": 52,
+  "cols": 15,
+  "pivot": [
+   4,
+   45
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   28.0,
+   19.0
+  ]
+ },
+ "SLASH-A_p3": {
+  "src": "MH-SLASH-A_p3.png",
+  "effect": "melee/claw-swipe",
+  "frames": 15,
+  "fps": 15,
+  "loop": false,
+  "w": 67,
+  "h": 54,
+  "cols": 15,
+  "pivot": [
+   4,
+   46
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   29.5,
+   19.0
+  ]
+ },
+ "SLASH-B_p1": {
+  "src": "MH-SLASH-B_p1.png",
+  "effect": "melee/scythe-reap",
+  "frames": 33,
+  "fps": 15,
+  "loop": false,
+  "w": 122,
+  "h": 64,
+  "cols": 33,
+  "pivot": [
+   56,
+   58
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   5.0,
+   26.0
+  ]
+ },
+ "SLASH-B_p2": {
+  "src": "MH-SLASH-B_p2.png",
+  "effect": "melee/scythe-reap",
+  "frames": 33,
+  "fps": 15,
+  "loop": false,
+  "w": 120,
+  "h": 63,
+  "cols": 33,
+  "pivot": [
+   55,
+   58
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   5.0,
+   26.5
+  ]
+ },
+ "SLASH-B_p3": {
+  "src": "MH-SLASH-B_p3.png",
+  "effect": "melee/scythe-reap",
+  "frames": 33,
+  "fps": 15,
+  "loop": false,
+  "w": 122,
+  "h": 64,
+  "cols": 33,
+  "pivot": [
+   56,
+   58
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   5.0,
+   26.0
+  ]
+ },
+ "SPIKEFALL_p2": {
+  "src": "MH-SPIKEFALL_p2.png",
+  "effect": "mochuou/spike-fall",
+  "frames": 34,
+  "fps": 15,
+  "loop": false,
+  "w": 139,
+  "h": 205,
+  "cols": 29,
+  "pivot": [
+   79,
+   189
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   -9.5,
+   86.5
+  ]
+ },
+ "SPIKEFALL_p3": {
+  "src": "MH-SPIKEFALL_p3.png",
+  "effect": "mochuou/spike-fall",
+  "frames": 34,
+  "fps": 15,
+  "loop": false,
+  "w": 139,
+  "h": 205,
+  "cols": 29,
+  "pivot": [
+   79,
+   189
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   -9.5,
+   86.5
+  ]
+ },
+ "SPIKESHOT_p1": {
+  "src": "MH-SPIKESHOT_p1.png",
+  "effect": "ice/ice-lance",
+  "frames": 12,
+  "fps": 15,
+  "loop": true,
+  "w": 138,
+  "h": 31,
+  "cols": 12,
+  "pivot": [
+   127,
+   13
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   -58.0,
+   -2.5
+  ]
+ },
+ "SPIKESHOT_p2": {
+  "src": "MH-SPIKESHOT_p2.png",
+  "effect": "ice/ice-lance",
+  "frames": 12,
+  "fps": 15,
+  "loop": true,
+  "w": 138,
+  "h": 31,
+  "cols": 12,
+  "pivot": [
+   127,
+   13
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   -58.0,
+   -2.5
+  ]
+ },
+ "SPIKESHOT_p3": {
+  "src": "MH-SPIKESHOT_p3.png",
+  "effect": "ice/ice-lance",
+  "frames": 12,
+  "fps": 15,
+  "loop": true,
+  "w": 138,
+  "h": 31,
+  "cols": 12,
+  "pivot": [
+   127,
+   13
+  ],
+  "origin": "bo_sung",
+  "offset": [
+   -58.0,
+   -2.5
+  ]
+ },
+ "WALL_p2": {
+  "src": "MH-WALL_p2.png",
+  "effect": "mochuou/root-wall",
+  "frames": 46,
+  "fps": 15,
+  "loop": false,
+  "w": 106,
+  "h": 77,
+  "cols": 38,
+  "pivot": [
+   53,
+   69
+  ],
+  "segments": {
+   "rise": [
+    0,
+    6
+   ],
+   "hold": [
+    7,
+    36
+   ],
+   "retract": [
+    37,
+    45
+   ]
+  },
+  "origin": "bo_sung",
+  "offset": [
+   0.0,
+   30.5
+  ]
+ },
+ "WALL_p3": {
+  "src": "MH-WALL_p3.png",
+  "effect": "mochuou/root-wall",
+  "frames": 46,
+  "fps": 15,
+  "loop": false,
+  "w": 106,
+  "h": 78,
+  "cols": 38,
+  "pivot": [
+   53,
+   69
+  ],
+  "segments": {
+   "rise": [
+    0,
+    6
+   ],
+   "hold": [
+    7,
+    36
+   ],
+   "retract": [
+    37,
+    45
+   ]
+  },
+  "origin": "bo_sung",
+  "offset": [
+   0.0,
+   30.0
+  ]
+ },
+ "ART-LEAFSTORM_p1": {
+  "src": "MH-ART-LEAFSTORM_p1.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 27,
+  "fps": 30,
+  "loop": false,
+  "w": 449,
+  "h": 430,
+  "cols": 9,
+  "rows": 3,
+  "pivot": [
+   224,
+   390
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   175.0
+  ]
+ },
+ "ART-SLASH_p1": {
+  "src": "MH-ART-SLASH_p1.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 12,
+  "fps": 30,
+  "loop": false,
+  "w": 541,
+  "h": 273,
+  "cols": 7,
+  "rows": 2,
+  "pivot": [
+   270,
+   272
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   135.5
+  ]
+ },
+ "ART-LEAFSTORM_p2": {
+  "src": "MH-ART-LEAFSTORM_p2.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 27,
+  "fps": 30,
+  "loop": false,
+  "w": 449,
+  "h": 430,
+  "cols": 9,
+  "rows": 3,
+  "pivot": [
+   224,
+   390
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   175.0
+  ]
+ },
+ "ART-SLASH_p2": {
+  "src": "MH-ART-SLASH_p2.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 12,
+  "fps": 30,
+  "loop": false,
+  "w": 541,
+  "h": 273,
+  "cols": 7,
+  "rows": 2,
+  "pivot": [
+   270,
+   272
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   135.5
+  ]
+ },
+ "ART-LEAFSTORM_p3": {
+  "src": "MH-ART-LEAFSTORM_p3.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 27,
+  "fps": 30,
+  "loop": false,
+  "w": 449,
+  "h": 430,
+  "cols": 9,
+  "rows": 3,
+  "pivot": [
+   224,
+   390
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   175.0
+  ]
+ },
+ "ART-SLASH_p3": {
+  "src": "MH-ART-SLASH_p3.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 12,
+  "fps": 30,
+  "loop": false,
+  "w": 541,
+  "h": 273,
+  "cols": 7,
+  "rows": 2,
+  "pivot": [
+   270,
+   272
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   135.5
+  ]
+ },
+ "ART-SEED_p1": {
+  "src": "MH-ART-SEED_p1.png",
+  "effect": "artifact/mh_vfx.js seed",
+  "frames": 24,
+  "fps": 30,
+  "loop": true,
+  "w": 89,
+  "h": 87,
+  "cols": 24,
+  "rows": 1,
+  "pivot": [
+   44,
+   43
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   -0.5
+  ]
+ },
+ "ART-SEED_p2": {
+  "src": "MH-ART-SEED_p2.png",
+  "effect": "artifact/mh_vfx.js seed",
+  "frames": 24,
+  "fps": 30,
+  "loop": true,
+  "w": 89,
+  "h": 87,
+  "cols": 24,
+  "rows": 1,
+  "pivot": [
+   44,
+   43
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   -0.5
+  ]
+ },
+ "ART-SEED_p3": {
+  "src": "MH-ART-SEED_p3.png",
+  "effect": "artifact/mh_vfx.js seed",
+  "frames": 24,
+  "fps": 30,
+  "loop": true,
+  "w": 89,
+  "h": 87,
+  "cols": 24,
+  "rows": 1,
+  "pivot": [
+   44,
+   43
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   -0.5
+  ]
+ },
+ "ART-SLAMG_p1": {
+  "src": "MH-ART-SLAMG_p1.png",
+  "effect": "artifact/mh_vfx.js ground decal (top-down)",
+  "frames": 26,
+  "fps": 30,
+  "loop": false,
+  "w": 169,
+  "h": 169,
+  "cols": 24,
+  "rows": 2,
+  "pivot": [
+   84,
+   84
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   -0.5
+  ],
+  "ground": true
+ },
+ "ART-SLAMA_p1": {
+  "src": "MH-ART-SLAMA_p1.png",
+  "effect": "artifact/mh_vfx.js billboard",
+  "frames": 26,
+  "fps": 30,
+  "loop": false,
+  "w": 187,
+  "h": 75,
+  "cols": 21,
+  "rows": 2,
+  "pivot": [
+   93,
+   39
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   1.5
+  ],
+  "ground": false
+ },
+ "ART-BURSTG_p1": {
+  "src": "MH-ART-BURSTG_p1.png",
+  "effect": "artifact/mh_vfx.js ground decal (top-down)",
+  "frames": 23,
+  "fps": 30,
+  "loop": false,
+  "w": 199,
+  "h": 199,
+  "cols": 20,
+  "rows": 2,
+  "pivot": [
+   99,
+   99
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   -0.5
+  ],
+  "ground": true
+ },
+ "ART-BURSTA_p1": {
+  "src": "MH-ART-BURSTA_p1.png",
+  "effect": "artifact/mh_vfx.js billboard",
+  "frames": 23,
+  "fps": 30,
+  "loop": false,
+  "w": 157,
+  "h": 107,
+  "cols": 23,
+  "rows": 1,
+  "pivot": [
+   78,
+   72
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   18.5
+  ],
+  "ground": false
+ },
+ "ART-SLAMG_p2": {
+  "src": "MH-ART-SLAMG_p2.png",
+  "effect": "artifact/mh_vfx.js ground decal (top-down)",
+  "frames": 26,
+  "fps": 30,
+  "loop": false,
+  "w": 169,
+  "h": 169,
+  "cols": 24,
+  "rows": 2,
+  "pivot": [
+   84,
+   84
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   -0.5
+  ],
+  "ground": true
+ },
+ "ART-SLAMA_p2": {
+  "src": "MH-ART-SLAMA_p2.png",
+  "effect": "artifact/mh_vfx.js billboard",
+  "frames": 26,
+  "fps": 30,
+  "loop": false,
+  "w": 187,
+  "h": 75,
+  "cols": 21,
+  "rows": 2,
+  "pivot": [
+   93,
+   39
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   1.5
+  ],
+  "ground": false
+ },
+ "ART-BURSTG_p2": {
+  "src": "MH-ART-BURSTG_p2.png",
+  "effect": "artifact/mh_vfx.js ground decal (top-down)",
+  "frames": 23,
+  "fps": 30,
+  "loop": false,
+  "w": 199,
+  "h": 199,
+  "cols": 20,
+  "rows": 2,
+  "pivot": [
+   99,
+   99
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   -0.5
+  ],
+  "ground": true
+ },
+ "ART-BURSTA_p2": {
+  "src": "MH-ART-BURSTA_p2.png",
+  "effect": "artifact/mh_vfx.js billboard",
+  "frames": 23,
+  "fps": 30,
+  "loop": false,
+  "w": 157,
+  "h": 107,
+  "cols": 23,
+  "rows": 1,
+  "pivot": [
+   78,
+   72
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   18.5
+  ],
+  "ground": false
+ },
+ "ART-SLAMG_p3": {
+  "src": "MH-ART-SLAMG_p3.png",
+  "effect": "artifact/mh_vfx.js ground decal (top-down)",
+  "frames": 26,
+  "fps": 30,
+  "loop": false,
+  "w": 169,
+  "h": 169,
+  "cols": 24,
+  "rows": 2,
+  "pivot": [
+   84,
+   84
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   -0.5
+  ],
+  "ground": true
+ },
+ "ART-SLAMA_p3": {
+  "src": "MH-ART-SLAMA_p3.png",
+  "effect": "artifact/mh_vfx.js billboard",
+  "frames": 26,
+  "fps": 30,
+  "loop": false,
+  "w": 187,
+  "h": 75,
+  "cols": 21,
+  "rows": 2,
+  "pivot": [
+   93,
+   39
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   1.5
+  ],
+  "ground": false
+ },
+ "ART-BURSTG_p3": {
+  "src": "MH-ART-BURSTG_p3.png",
+  "effect": "artifact/mh_vfx.js ground decal (top-down)",
+  "frames": 23,
+  "fps": 30,
+  "loop": false,
+  "w": 199,
+  "h": 199,
+  "cols": 20,
+  "rows": 2,
+  "pivot": [
+   99,
+   99
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   -0.5
+  ],
+  "ground": true
+ },
+ "ART-BURSTA_p3": {
+  "src": "MH-ART-BURSTA_p3.png",
+  "effect": "artifact/mh_vfx.js billboard",
+  "frames": 23,
+  "fps": 30,
+  "loop": false,
+  "w": 157,
+  "h": 107,
+  "cols": 23,
+  "rows": 1,
+  "pivot": [
+   78,
+   72
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   18.5
+  ],
+  "ground": false
+ },
+ "ART-SPROUT_p1": {
+  "src": "MH-ART-SPROUT_p1.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 21,
+  "fps": 15,
+  "loop": false,
+  "w": 27,
+  "h": 29,
+  "cols": 21,
+  "rows": 1,
+  "pivot": [
+   13,
+   26
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   11.5
+  ]
+ },
+ "ART-SPOREPOP_p1": {
+  "src": "MH-ART-SPOREPOP_p1.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 26,
+  "fps": 30,
+  "loop": false,
+  "w": 213,
+  "h": 110,
+  "cols": 19,
+  "rows": 2,
+  "pivot": [
+   106,
+   92
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   37.0
+  ]
+ },
+ "ART-HIT_p1": {
+  "src": "MH-ART-HIT_p1.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 10,
+  "fps": 30,
+  "loop": false,
+  "w": 359,
+  "h": 291,
+  "cols": 10,
+  "rows": 1,
+  "pivot": [
+   179,
+   191
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   45.5
+  ]
+ },
+ "ART-SPROUT_p2": {
+  "src": "MH-ART-SPROUT_p2.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 21,
+  "fps": 15,
+  "loop": false,
+  "w": 27,
+  "h": 29,
+  "cols": 21,
+  "rows": 1,
+  "pivot": [
+   13,
+   26
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   11.5
+  ]
+ },
+ "ART-SPOREPOP_p2": {
+  "src": "MH-ART-SPOREPOP_p2.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 26,
+  "fps": 30,
+  "loop": false,
+  "w": 213,
+  "h": 110,
+  "cols": 19,
+  "rows": 2,
+  "pivot": [
+   106,
+   92
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   37.0
+  ]
+ },
+ "ART-HIT_p2": {
+  "src": "MH-ART-HIT_p2.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 10,
+  "fps": 30,
+  "loop": false,
+  "w": 359,
+  "h": 291,
+  "cols": 10,
+  "rows": 1,
+  "pivot": [
+   179,
+   191
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   45.5
+  ]
+ },
+ "ART-SPROUT_p3": {
+  "src": "MH-ART-SPROUT_p3.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 21,
+  "fps": 15,
+  "loop": false,
+  "w": 27,
+  "h": 29,
+  "cols": 21,
+  "rows": 1,
+  "pivot": [
+   13,
+   26
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   11.5
+  ]
+ },
+ "ART-SPOREPOP_p3": {
+  "src": "MH-ART-SPOREPOP_p3.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 26,
+  "fps": 30,
+  "loop": false,
+  "w": 213,
+  "h": 110,
+  "cols": 19,
+  "rows": 2,
+  "pivot": [
+   106,
+   92
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   37.0
+  ]
+ },
+ "ART-HIT_p3": {
+  "src": "MH-ART-HIT_p3.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 10,
+  "fps": 30,
+  "loop": false,
+  "w": 359,
+  "h": 291,
+  "cols": 10,
+  "rows": 1,
+  "pivot": [
+   179,
+   191
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   45.5
+  ]
+ },
+ "ART-SPOREA_p1": {
+  "src": "MH-ART-SPOREA_p1.png",
+  "effect": "artifact/mh_vfx.js billboard",
+  "frames": 61,
+  "fps": 30,
+  "loop": false,
+  "w": 379,
+  "h": 198,
+  "cols": 10,
+  "rows": 7,
+  "pivot": [
+   189,
+   165
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   66.0
+  ],
+  "ground": false
+ },
+ "ART-SPOREG_p1": {
+  "src": "MH-ART-SPOREG_p1.png",
+  "effect": "artifact/mh_vfx.js ground decal (top-down)",
+  "frames": 35,
+  "fps": 30,
+  "loop": false,
+  "w": 79,
+  "h": 89,
+  "cols": 35,
+  "rows": 1,
+  "pivot": [
+   39,
+   44
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   -0.5
+  ],
+  "ground": true
+ },
+ "ART-SPOREA_p2": {
+  "src": "MH-ART-SPOREA_p2.png",
+  "effect": "artifact/mh_vfx.js billboard",
+  "frames": 61,
+  "fps": 30,
+  "loop": false,
+  "w": 379,
+  "h": 198,
+  "cols": 10,
+  "rows": 7,
+  "pivot": [
+   189,
+   165
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   66.0
+  ],
+  "ground": false
+ },
+ "ART-SPOREG_p2": {
+  "src": "MH-ART-SPOREG_p2.png",
+  "effect": "artifact/mh_vfx.js ground decal (top-down)",
+  "frames": 35,
+  "fps": 30,
+  "loop": false,
+  "w": 79,
+  "h": 89,
+  "cols": 35,
+  "rows": 1,
+  "pivot": [
+   39,
+   44
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   -0.5
+  ],
+  "ground": true
+ },
+ "ART-SPOREA_p3": {
+  "src": "MH-ART-SPOREA_p3.png",
+  "effect": "artifact/mh_vfx.js billboard",
+  "frames": 61,
+  "fps": 30,
+  "loop": false,
+  "w": 379,
+  "h": 198,
+  "cols": 10,
+  "rows": 7,
+  "pivot": [
+   189,
+   165
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   66.0
+  ],
+  "ground": false
+ },
+ "ART-SPOREG_p3": {
+  "src": "MH-ART-SPOREG_p3.png",
+  "effect": "artifact/mh_vfx.js ground decal (top-down)",
+  "frames": 35,
+  "fps": 30,
+  "loop": false,
+  "w": 79,
+  "h": 89,
+  "cols": 35,
+  "rows": 1,
+  "pivot": [
+   39,
+   44
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   -0.5
+  ],
+  "ground": true
+ },
+ "ART-SHIFTBODY-DR_p2": {
+  "src": "MH-ART-SHIFTBODY-DR_p2.png",
+  "effect": "shiftgen.py (preview hắc hóa GĐ1→GĐ2)",
+  "frames": 41,
+  "fps": 15,
+  "loop": false,
+  "w": 409,
+  "h": 378,
+  "cols": 9,
+  "rows": 5,
+  "pivot": [
+   220,
+   300
+  ],
+  "origin": "artifact",
+  "offset": [
+   -15.5,
+   111.0
+  ]
+ },
+ "ART-SHATTER-DR_p2": {
+  "src": "MH-ART-SHATTER-DR_p2.png",
+  "effect": "shiftgen.py (preview hắc hóa GĐ1→GĐ2)",
+  "frames": 20,
+  "fps": 15,
+  "loop": false,
+  "w": 952,
+  "h": 589,
+  "cols": 4,
+  "rows": 5,
+  "pivot": [
+   438,
+   533
+  ],
+  "origin": "artifact",
+  "offset": [
+   38.0,
+   238.5
+  ]
+ },
+ "ART-DARKAURA-DR_p2": {
+  "src": "MH-ART-DARKAURA-DR_p2.png",
+  "effect": "shiftgen.py (preview hắc hóa GĐ1→GĐ2)",
+  "frames": 16,
+  "fps": 15,
+  "loop": true,
+  "w": 351,
+  "h": 299,
+  "cols": 11,
+  "rows": 2,
+  "pivot": [
+   160.88223383409536,
+   253.2551273677335
+  ],
+  "origin": "artifact",
+  "offset": [
+   14.61776616590464,
+   103.75512736773351
+  ]
+ },
+ "ART-DARKWAVE_p2": {
+  "src": "MH-ART-DARKWAVE_p2.png",
+  "effect": "shiftgen.py (preview hắc hóa GĐ1→GĐ2)",
+  "frames": 14,
+  "fps": 15,
+  "loop": false,
+  "w": 548,
+  "h": 548,
+  "cols": 7,
+  "rows": 2,
+  "pivot": [
+   274,
+   274
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "ground": true
+ },
+ "ART-SHIFTBODY-DL_p2": {
+  "src": "MH-ART-SHIFTBODY-DL_p2.png",
+  "effect": "shiftgen.py (preview hắc hóa GĐ1→GĐ2)",
+  "frames": 41,
+  "fps": 15,
+  "loop": false,
+  "w": 382,
+  "h": 393,
+  "cols": 10,
+  "rows": 5,
+  "pivot": [
+   204,
+   267
+  ],
+  "origin": "artifact",
+  "offset": [
+   -13.0,
+   70.5
+  ]
+ },
+ "ART-SHATTER-DL_p2": {
+  "src": "MH-ART-SHATTER-DL_p2.png",
+  "effect": "shiftgen.py (preview hắc hóa GĐ1→GĐ2)",
+  "frames": 20,
+  "fps": 15,
+  "loop": false,
+  "w": 1023,
+  "h": 680,
+  "cols": 3,
+  "rows": 7,
+  "pivot": [
+   525,
+   603
+  ],
+  "origin": "artifact",
+  "offset": [
+   -13.5,
+   263.0
+  ]
+ },
+ "ART-DARKAURA-DL_p2": {
+  "src": "MH-ART-DARKAURA-DL_p2.png",
+  "effect": "shiftgen.py (preview hắc hóa GĐ1→GĐ2)",
+  "frames": 16,
+  "fps": 15,
+  "loop": true,
+  "w": 351,
+  "h": 299,
+  "cols": 11,
+  "rows": 2,
+  "pivot": [
+   190.3119317825569,
+   250.23738165402222
+  ],
+  "origin": "artifact",
+  "offset": [
+   -14.811931782556911,
+   100.73738165402222
+  ]
+ },
+ "ART-THORN_p2": {
+  "src": "MH-ART-THORN_p2.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 39,
+  "fps": 30.0,
+  "loop": false,
+  "w": 103,
+  "h": 111,
+  "cols": 38,
+  "rows": 2,
+  "pivot": [
+   51.0,
+   82.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   26.5
+  ]
+ },
+ "ART-BOLTORB_p2": {
+  "src": "MH-ART-BOLTORB_p2.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 1,
+  "fps": 30.0,
+  "loop": true,
+  "w": 36,
+  "h": 36,
+  "cols": 1,
+  "rows": 1,
+  "pivot": [
+   18.0,
+   18.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.0,
+   0.0
+  ]
+ },
+ "ART-BOLTORB_p3": {
+  "src": "MH-ART-BOLTORB_p3.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 1,
+  "fps": 30.0,
+  "loop": true,
+  "w": 36,
+  "h": 36,
+  "cols": 1,
+  "rows": 1,
+  "pivot": [
+   18.0,
+   18.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.0,
+   0.0
+  ]
+ },
+ "ART-THORN_p3": {
+  "src": "MH-ART-THORN_p3.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 39,
+  "fps": 30.0,
+  "loop": false,
+  "w": 103,
+  "h": 111,
+  "cols": 38,
+  "rows": 2,
+  "pivot": [
+   51.0,
+   82.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   26.5
+  ]
+ },
+ "ART-BOLTORB_p1": {
+  "src": "MH-ART-BOLTORB_p1.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 1,
+  "fps": 30.0,
+  "loop": true,
+  "w": 36,
+  "h": 36,
+  "cols": 1,
+  "rows": 1,
+  "pivot": [
+   18.0,
+   18.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.0,
+   0.0
+  ]
+ },
+ "ART-THORN_p1": {
+  "src": "MH-ART-THORN_p1.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 39,
+  "fps": 30.0,
+  "loop": false,
+  "w": 103,
+  "h": 111,
+  "cols": 38,
+  "rows": 2,
+  "pivot": [
+   51.0,
+   82.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   26.5
+  ]
+ },
+ "ART-GUNSEED_p1": {
+  "src": "MH-ART-GUNSEED_p1.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 1,
+  "fps": 30.0,
+  "loop": true,
+  "w": 38,
+  "h": 15,
+  "cols": 1,
+  "rows": 1,
+  "pivot": [
+   28.0,
+   7.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   -9.0,
+   -0.5
+  ]
+ },
+ "ART-GUNSEED_p2": {
+  "src": "MH-ART-GUNSEED_p2.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 1,
+  "fps": 30.0,
+  "loop": true,
+  "w": 38,
+  "h": 15,
+  "cols": 1,
+  "rows": 1,
+  "pivot": [
+   28.0,
+   7.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   -9.0,
+   -0.5
+  ]
+ },
+ "ART-GUNSEED_p3": {
+  "src": "MH-ART-GUNSEED_p3.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 1,
+  "fps": 30.0,
+  "loop": true,
+  "w": 38,
+  "h": 15,
+  "cols": 1,
+  "rows": 1,
+  "pivot": [
+   28.0,
+   7.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   -9.0,
+   -0.5
+  ]
+ },
+ "ART-TORNADO_p2": {
+  "src": "MH-ART-TORNADO_p2.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 60,
+  "fps": 30.0,
+  "loop": true,
+  "w": 222,
+  "h": 288,
+  "cols": 18,
+  "rows": 4,
+  "pivot": [
+   110.0,
+   266.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   1.0,
+   122.0
+  ]
+ },
+ "ART-HOLE_p2": {
+  "src": "MH-ART-HOLE_p2.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 60,
+  "fps": 30.0,
+  "loop": true,
+  "w": 519,
+  "h": 228,
+  "cols": 7,
+  "rows": 9,
+  "pivot": [
+   261.0,
+   115.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   -1.5,
+   1.0
+  ]
+ },
+ "ART-ORB_p2": {
+  "src": "MH-ART-ORB_p2.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 30,
+  "fps": 30.0,
+  "loop": true,
+  "w": 136,
+  "h": 136,
+  "cols": 29,
+  "rows": 2,
+  "pivot": [
+   68.0,
+   68.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.0,
+   0.0
+  ]
+ },
+ "ART-BURSTE_p2": {
+  "src": "MH-ART-BURSTE_p2.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 23,
+  "fps": 30.0,
+  "loop": false,
+  "w": 410,
+  "h": 462,
+  "cols": 9,
+  "rows": 3,
+  "pivot": [
+   205.0,
+   222.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.0,
+   -9.0
+  ]
+ },
+ "ART-CHESTGLOW_p2": {
+  "src": "MH-ART-CHESTGLOW_p2.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 21,
+  "fps": 30.0,
+  "loop": false,
+  "w": 113,
+  "h": 83,
+  "cols": 21,
+  "rows": 1,
+  "pivot": [
+   62.0,
+   42.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   -5.5,
+   0.5
+  ]
+ },
+ "ART-HOLE_p3": {
+  "src": "MH-ART-HOLE_p3.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 60,
+  "fps": 30.0,
+  "loop": true,
+  "w": 519,
+  "h": 228,
+  "cols": 7,
+  "rows": 9,
+  "pivot": [
+   261.0,
+   115.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   -1.5,
+   1.0
+  ]
+ },
+ "ART-ORB_p3": {
+  "src": "MH-ART-ORB_p3.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 30,
+  "fps": 30.0,
+  "loop": true,
+  "w": 136,
+  "h": 136,
+  "cols": 29,
+  "rows": 2,
+  "pivot": [
+   68.0,
+   68.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.0,
+   0.0
+  ]
+ },
+ "ART-BURSTE_p3": {
+  "src": "MH-ART-BURSTE_p3.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 23,
+  "fps": 30.0,
+  "loop": false,
+  "w": 410,
+  "h": 462,
+  "cols": 9,
+  "rows": 3,
+  "pivot": [
+   205.0,
+   222.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.0,
+   -9.0
+  ]
+ },
+ "ART-CHESTGLOW_p3": {
+  "src": "MH-ART-CHESTGLOW_p3.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 21,
+  "fps": 30.0,
+  "loop": false,
+  "w": 113,
+  "h": 83,
+  "cols": 21,
+  "rows": 1,
+  "pivot": [
+   62.0,
+   42.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   -5.5,
+   0.5
+  ]
+ },
+ "ART-THORNLONG_p1": {
+  "src": "MH-ART-THORNLONG_p1.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 81,
+  "fps": 30.0,
+  "loop": false,
+  "w": 103,
+  "h": 112,
+  "cols": 38,
+  "rows": 3,
+  "pivot": [
+   51.0,
+   83.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   27.0
+  ]
+ },
+ "ART-THORNLONG_p2": {
+  "src": "MH-ART-THORNLONG_p2.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 81,
+  "fps": 30.0,
+  "loop": false,
+  "w": 103,
+  "h": 112,
+  "cols": 38,
+  "rows": 3,
+  "pivot": [
+   51.0,
+   83.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   27.0
+  ]
+ },
+ "ART-THORNLONG_p3": {
+  "src": "MH-ART-THORNLONG_p3.png",
+  "effect": "artifact/mh_vfx.js",
+  "frames": 81,
+  "fps": 30.0,
+  "loop": false,
+  "w": 103,
+  "h": 112,
+  "cols": 38,
+  "rows": 3,
+  "pivot": [
+   51.0,
+   83.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   27.0
+  ]
+ },
+ "ART-KNEEL3-DR_p2": {
+  "src": "MH-ART-KNEEL3-DR_p2.png",
+  "effect": "s3gen body.py (gục banh chân, preview chuyển GĐ3)",
+  "frames": 31,
+  "fps": 15,
+  "loop": false,
+  "w": 306,
+  "h": 282,
+  "cols": 6,
+  "rows": 6,
+  "pivot": [
+   119,
+   268
+  ],
+  "origin": "artifact",
+  "offset": [
+   34.0,
+   127.0
+  ],
+  "anims": {
+   "play": 31
+  }
+ },
+ "ART-FLOAT3-DR_p2": {
+  "src": "MH-ART-FLOAT3-DR_p2.png",
+  "effect": "s3gen body.py (bay thõng chân, preview chuyển GĐ3)",
+  "frames": 75,
+  "fps": 15,
+  "loop": false,
+  "w": 306,
+  "h": 270,
+  "cols": 8,
+  "rows": 10,
+  "pivot": [
+   119,
+   255
+  ],
+  "origin": "artifact",
+  "offset": [
+   34.0,
+   120.0
+  ],
+  "anims": {
+   "play": 30,
+   "loop": 45
+  }
+ },
+ "ART-KNEEL3-DL_p2": {
+  "src": "MH-ART-KNEEL3-DL_p2.png",
+  "effect": "s3gen body.py (gục banh chân, preview chuyển GĐ3)",
+  "frames": 31,
+  "fps": 15,
+  "loop": false,
+  "w": 308,
+  "h": 292,
+  "cols": 6,
+  "rows": 6,
+  "pivot": [
+   187,
+   268
+  ],
+  "origin": "artifact",
+  "offset": [
+   -33.0,
+   122.0
+  ],
+  "anims": {
+   "play": 31
+  }
+ },
+ "ART-FLOAT3-DL_p2": {
+  "src": "MH-ART-FLOAT3-DL_p2.png",
+  "effect": "s3gen body.py (bay thõng chân, preview chuyển GĐ3)",
+  "frames": 75,
+  "fps": 15,
+  "loop": false,
+  "w": 307,
+  "h": 278,
+  "cols": 9,
+  "rows": 9,
+  "pivot": [
+   187,
+   255
+  ],
+  "origin": "artifact",
+  "offset": [
+   -33.5,
+   116.0
+  ],
+  "anims": {
+   "play": 30,
+   "loop": 45
+  }
+ },
+ "ART-COCOONB_p3": {
+  "src": "MH-ART-COCOONB_p3.png",
+  "effect": "s3gen fx.py (kén bóng tối, lớp sau)",
+  "frames": 51,
+  "fps": 12,
+  "loop": false,
+  "w": 231,
+  "h": 273,
+  "cols": 8,
+  "rows": 7,
+  "pivot": [
+   120.0,
+   237.5
+  ],
+  "origin": "artifact",
+  "offset": [
+   -4.5,
+   101.0
+  ],
+  "anims": {
+   "play": 51
+  },
+  "px_mul": 2
+ },
+ "ART-COCOONF_p3": {
+  "src": "MH-ART-COCOONF_p3.png",
+  "effect": "s3gen fx.py (kén bóng tối, lớp trước)",
+  "frames": 118,
+  "fps": 12,
+  "loop": false,
+  "w": 251,
+  "h": 276,
+  "cols": 12,
+  "rows": 10,
+  "pivot": [
+   125.0,
+   237.5
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.5,
+   99.5
+  ],
+  "anims": {
+   "play": 51,
+   "loop": 48,
+   "crack": 19
+  },
+  "px_mul": 2
+ },
+ "ART-SHATTER3_p3": {
+  "src": "MH-ART-SHATTER3_p3.png",
+  "effect": "s3gen fx.py (kén vỡ)",
+  "frames": 20,
+  "fps": 15,
+  "loop": false,
+  "w": 760,
+  "h": 393,
+  "cols": 3,
+  "rows": 7,
+  "pivot": [
+   359.0,
+   217.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   21.0,
+   20.5
+  ],
+  "anims": {
+   "play": 20
+  }
+ },
+ "ART-AURA3B_p3": {
+  "src": "MH-ART-AURA3B_p3.png",
+  "effect": "s3gen aura3.py (aura bóng tối GĐ3, sợi khói)",
+  "frames": 36,
+  "fps": 12,
+  "loop": true,
+  "w": 229,
+  "h": 318,
+  "cols": 8,
+  "rows": 5,
+  "pivot": [
+   115.0,
+   347.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   -0.5,
+   188.0
+  ],
+  "anims": {
+   "play": 36
+  }
+ },
+ "ART-AURA3F_p3": {
+  "src": "MH-ART-AURA3F_p3.png",
+  "effect": "s3gen aura3.py (aura bóng tối GĐ3, sợi khói)",
+  "frames": 36,
+  "fps": 12,
+  "loop": true,
+  "w": 231,
+  "h": 291,
+  "cols": 7,
+  "rows": 6,
+  "pivot": [
+   106.0,
+   313.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   9.5,
+   167.5
+  ],
+  "anims": {
+   "play": 36
+  }
+ },
+ "ART-BOLT3_p3": {
+  "src": "MH-ART-BOLT3_p3.png",
+  "effect": "s3gen fx.py (sét đen tím)",
+  "frames": 8,
+  "fps": 30,
+  "loop": false,
+  "w": 67,
+  "h": 685,
+  "cols": 8,
+  "rows": 1,
+  "pivot": [
+   23.5,
+   675.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   10.0,
+   332.5
+  ],
+  "anims": {
+   "play": 8
+  }
+ },
+ "ART-BOLTG3_p3": {
+  "src": "MH-ART-BOLTG3_p3.png",
+  "effect": "s3gen fx.py (vết sét dán đất)",
+  "frames": 16,
+  "fps": 15,
+  "loop": false,
+  "w": 165,
+  "h": 165,
+  "cols": 4,
+  "rows": 4,
+  "pivot": [
+   82.5,
+   82.5
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "anims": {
+   "play": 16
+  },
+  "ground": true
+ },
+ "ART-AURA3G_p3": {
+  "src": "MH-ART-AURA3G_p3.png",
+  "effect": "s3gen aura3.py (vòng bóng tối GĐ3 dán đất)",
+  "frames": 36,
+  "fps": 12,
+  "loop": true,
+  "w": 293,
+  "h": 293,
+  "cols": 6,
+  "rows": 6,
+  "pivot": [
+   146.5,
+   146.5
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "anims": {
+   "play": 36
+  },
+  "ground": true
+ },
+ "ART-PETALSTORM_p1": {
+  "src": "MH-ART-PETALSTORM_p1.png",
+  "effect": "s3gen petal.py (leafStorm của mh_vfx.js, lặp)",
+  "frames": 60,
+  "fps": 30,
+  "loop": true,
+  "w": 446,
+  "h": 412,
+  "cols": 8,
+  "rows": 8,
+  "pivot": [
+   223.0,
+   366.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.0,
+   160.0
+  ],
+  "anims": {
+   "play": 60
+  }
+ },
+ "ART-PETAL_p1": {
+  "src": "MH-ART-PETAL_p1.png",
+  "effect": "s3gen petal.py (đạn cánh hoa MHV.petal, xoay)",
+  "frames": 12,
+  "fps": 23,
+  "loop": true,
+  "w": 30,
+  "h": 30,
+  "cols": 3,
+  "rows": 4,
+  "pivot": [
+   15.0,
+   15.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "anims": {
+   "play": 12
+  }
+ },
+ "ART-PETALSTORM_p2": {
+  "src": "MH-ART-PETALSTORM_p2.png",
+  "effect": "s3gen petal.py (leafStorm của mh_vfx.js, lặp)",
+  "frames": 60,
+  "fps": 30,
+  "loop": true,
+  "w": 446,
+  "h": 412,
+  "cols": 8,
+  "rows": 8,
+  "pivot": [
+   223.0,
+   366.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.0,
+   160.0
+  ],
+  "anims": {
+   "play": 60
+  }
+ },
+ "ART-PETAL_p2": {
+  "src": "MH-ART-PETAL_p2.png",
+  "effect": "s3gen petal.py (đạn cánh hoa MHV.petal, xoay)",
+  "frames": 12,
+  "fps": 23,
+  "loop": true,
+  "w": 30,
+  "h": 30,
+  "cols": 3,
+  "rows": 4,
+  "pivot": [
+   15.0,
+   15.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "anims": {
+   "play": 12
+  }
+ },
+ "ART-PETALSTORM_p3": {
+  "src": "MH-ART-PETALSTORM_p3.png",
+  "effect": "s3gen petal.py (leafStorm của mh_vfx.js, lặp)",
+  "frames": 60,
+  "fps": 30,
+  "loop": true,
+  "w": 446,
+  "h": 412,
+  "cols": 8,
+  "rows": 8,
+  "pivot": [
+   223.0,
+   366.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.0,
+   160.0
+  ],
+  "anims": {
+   "play": 60
+  }
+ },
+ "ART-PETAL_p3": {
+  "src": "MH-ART-PETAL_p3.png",
+  "effect": "s3gen petal.py (đạn cánh hoa MHV.petal, xoay)",
+  "frames": 12,
+  "fps": 23,
+  "loop": true,
+  "w": 30,
+  "h": 30,
+  "cols": 3,
+  "rows": 4,
+  "pivot": [
+   15.0,
+   15.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "anims": {
+   "play": 12
+  }
+ },
+ "ART-NOVAFIELD_p3": {
+  "src": "MH-ART-NOVAFIELD_p3.png",
+  "effect": "s3gen nova.py (vùng hút Siêu Tân Tinh, dán đất, bán kính 200 px)",
+  "frames": 20,
+  "fps": 18,
+  "loop": true,
+  "w": 406,
+  "h": 406,
+  "cols": 4,
+  "rows": 5,
+  "pivot": [
+   203,
+   203
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "anims": {
+   "play": 20
+  },
+  "ground": true
+ },
+ "ART-NOVAFLASH_p3": {
+  "src": "MH-ART-NOVAFLASH_p3.png",
+  "effect": "s3gen nova.py (đĩa sáng lúc nổ, bán kính 200 px)",
+  "frames": 1,
+  "fps": 15,
+  "loop": false,
+  "w": 402,
+  "h": 402,
+  "cols": 1,
+  "rows": 1,
+  "pivot": [
+   201,
+   201
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "anims": {
+   "play": 1
+  },
+  "ground": true
+ },
+ "ART-NOVAG_p3": {
+  "src": "MH-ART-NOVAG_p3.png",
+  "effect": "s3gen nova.py (vòng sóng NOVA, dán đất, nửa độ phân giải: px × 2)",
+  "frames": 24,
+  "fps": 15,
+  "loop": false,
+  "w": 586,
+  "h": 586,
+  "cols": 5,
+  "rows": 5,
+  "pivot": [
+   293.432,
+   293.432
+  ],
+  "origin": "artifact",
+  "offset": [
+   -0.43200000000001637,
+   0.43200000000001637
+  ],
+  "anims": {
+   "play": 24
+  },
+  "ground": true
+ },
+ "ART-NOVASTAR_p3": {
+  "src": "MH-ART-NOVASTAR_p3.png",
+  "effect": "s3gen nova.py (ngôi sao đen của NOVA, cao 60·S)",
+  "frames": 27,
+  "fps": 30,
+  "loop": false,
+  "w": 312,
+  "h": 312,
+  "cols": 5,
+  "rows": 6,
+  "pivot": [
+   156.0,
+   253.2
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.0,
+   97.19999999999999
+  ],
+  "anims": {
+   "play": 27
+  }
+ },
+ "ART-SUN_p3": {
+  "src": "MH-ART-SUN_p3.png",
+  "effect": "Thái Dương Hắc Tinh: mặt trời đen ở đỉnh đầu (sc 1, nửa phân giải)",
+  "frames": 30,
+  "fps": 15,
+  "loop": true,
+  "w": 260,
+  "h": 259,
+  "cols": 5,
+  "rows": 6,
+  "pivot": [
+   128.0,
+   129.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   2.0,
+   -0.5
+  ],
+  "anims": {
+   "play": 30
+  }
+ },
+ "ART-BUSH_p3": {
+  "src": "MH-ART-BUSH_p3.png",
+  "effect": "Bụi dây leo (rootWall sc .85) để núp Thái Dương Hắc Tinh: play / loop / end",
+  "frames": 71,
+  "fps": 30,
+  "loop": false,
+  "w": 332,
+  "h": 276,
+  "cols": 8,
+  "rows": 9,
+  "pivot": [
+   192.0,
+   264.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   -26.0,
+   126.0
+  ],
+  "anims": {
+   "play": 30,
+   "loop": 30,
+   "end": 11
+  }
+ },
+ "ART-STARFALL_p3": {
+  "src": "MH-ART-STARFALL_p3.png",
+  "effect": "Lõi Hắc Tinh: mưa sao rơi quanh người chơi (starfall sc .7)",
+  "frames": 41,
+  "fps": 24,
+  "loop": false,
+  "w": 470,
+  "h": 582,
+  "cols": 7,
+  "rows": 6,
+  "pivot": [
+   282.0,
+   485.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   -47.0,
+   194.0
+  ],
+  "anims": {
+   "play": 41
+  }
+ },
+ "ART-FALLSPIKE_p3": {
+  "src": "MH-ART-FALLSPIKE_p3.png",
+  "effect": "Lõi Hắc Tinh: gai cổ thụ rơi (1 khung, neo tại điểm chạm đất)",
+  "frames": 1,
+  "fps": 1,
+  "loop": false,
+  "w": 42,
+  "h": 95,
+  "cols": 1,
+  "rows": 1,
+  "pivot": [
+   21.0,
+   11.0
+  ],
+  "origin": "artifact",
+  "offset": [
+   0.0,
+   -36.5
+  ],
+  "anims": {
+   "play": 1
+  }
+ }
+}

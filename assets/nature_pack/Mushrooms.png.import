@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bsmcax7npg1r0"
 path.bptc="res://.godot/imported/Mushrooms.png-51cac557fc4a94db09e2e3914db7b2e3.bptc.ctex"
+path.astc="res://.godot/imported/Mushrooms.png-51cac557fc4a94db09e2e3914db7b2e3.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/nature_pack/Mushrooms.png"
-dest_files=["res://.godot/imported/Mushrooms.png-51cac557fc4a94db09e2e3914db7b2e3.bptc.ctex"]
+dest_files=["res://.godot/imported/Mushrooms.png-51cac557fc4a94db09e2e3914db7b2e3.bptc.ctex", "res://.godot/imported/Mushrooms.png-51cac557fc4a94db09e2e3914db7b2e3.astc.ctex"]
 
 [params]
 

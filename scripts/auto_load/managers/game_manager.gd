@@ -229,6 +229,18 @@ func start_game(area_path: String) -> void:
 	if _is_changing or not ResourceLoader.exists(area_path):
 		return
 	_is_changing = true
+	# đầu hàm start_game, sau dòng _is_changing = true
+	var t0 := Time.get_ticks_msec()
+	print("[start_game] bắt đầu")
+
+	# ngay sau: var packed := await _wait_threaded_scene(area_path)
+	print("[start_game] nạp nền xong: %d ms" % (Time.get_ticks_msec() - t0))
+
+	# ngay sau khối: while get_tree().current_scene == null: ...
+	print("[start_game] đổi scene xong: %d ms" % (Time.get_ticks_msec() - t0))
+
+	# ngay sau: await ShaderPrewarm.warm_area(...)
+	print("[start_game] làm nóng shader xong: %d ms" % (Time.get_ticks_msec() - t0))
 	set_state(Constants.GameState.LOADING)
 	set_fade_color(Color.BLACK)
 	_set_fade_alpha(1.0)

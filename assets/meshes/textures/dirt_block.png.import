@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2jw7fc2ynn6k"
 path.bptc="res://.godot/imported/dirt_block.png-7675dade51ae397060e952bee72c92c4.bptc.ctex"
+path.astc="res://.godot/imported/dirt_block.png-7675dade51ae397060e952bee72c92c4.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/textures/dirt_block.png"
-dest_files=["res://.godot/imported/dirt_block.png-7675dade51ae397060e952bee72c92c4.bptc.ctex"]
+dest_files=["res://.godot/imported/dirt_block.png-7675dade51ae397060e952bee72c92c4.bptc.ctex", "res://.godot/imported/dirt_block.png-7675dade51ae397060e952bee72c92c4.astc.ctex"]
 
 [params]
 

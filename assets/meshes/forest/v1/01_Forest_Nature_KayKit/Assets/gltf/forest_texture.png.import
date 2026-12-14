@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cxmnaun2urm3j"
 path.bptc="res://.godot/imported/forest_texture.png-ea4b5eabc68862a67df079af199677a7.bptc.ctex"
+path.astc="res://.godot/imported/forest_texture.png-ea4b5eabc68862a67df079af199677a7.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/forest/v1/01_Forest_Nature_KayKit/Assets/gltf/forest_texture.png"
-dest_files=["res://.godot/imported/forest_texture.png-ea4b5eabc68862a67df079af199677a7.bptc.ctex"]
+dest_files=["res://.godot/imported/forest_texture.png-ea4b5eabc68862a67df079af199677a7.bptc.ctex", "res://.godot/imported/forest_texture.png-ea4b5eabc68862a67df079af199677a7.astc.ctex"]
 
 [params]
 

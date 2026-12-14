@@ -1,0 +1,154 @@
+[gd_resource type="SpriteFrames" load_steps=20 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/monsters/moc/wood_stag/vfx_mh/MH-BEAM_p2.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="At_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 223, 85)
+
+[sub_resource type="AtlasTexture" id="At_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(223, 0, 223, 85)
+
+[sub_resource type="AtlasTexture" id="At_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(446, 0, 223, 85)
+
+[sub_resource type="AtlasTexture" id="At_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(669, 0, 223, 85)
+
+[sub_resource type="AtlasTexture" id="At_4"]
+atlas = ExtResource("1_sheet")
+region = Rect2(892, 0, 223, 85)
+
+[sub_resource type="AtlasTexture" id="At_5"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1115, 0, 223, 85)
+
+[sub_resource type="AtlasTexture" id="At_6"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1338, 0, 223, 85)
+
+[sub_resource type="AtlasTexture" id="At_7"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1561, 0, 223, 85)
+
+[sub_resource type="AtlasTexture" id="At_8"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1784, 0, 223, 85)
+
+[sub_resource type="AtlasTexture" id="At_9"]
+atlas = ExtResource("1_sheet")
+region = Rect2(2007, 0, 223, 85)
+
+[sub_resource type="AtlasTexture" id="At_10"]
+atlas = ExtResource("1_sheet")
+region = Rect2(2230, 0, 223, 85)
+
+[sub_resource type="AtlasTexture" id="At_11"]
+atlas = ExtResource("1_sheet")
+region = Rect2(2453, 0, 223, 85)
+
+[sub_resource type="AtlasTexture" id="At_12"]
+atlas = ExtResource("1_sheet")
+region = Rect2(2676, 0, 223, 85)
+
+[sub_resource type="AtlasTexture" id="At_13"]
+atlas = ExtResource("1_sheet")
+region = Rect2(2899, 0, 223, 85)
+
+[sub_resource type="AtlasTexture" id="At_14"]
+atlas = ExtResource("1_sheet")
+region = Rect2(3122, 0, 223, 85)
+
+[sub_resource type="AtlasTexture" id="At_15"]
+atlas = ExtResource("1_sheet")
+region = Rect2(3345, 0, 223, 85)
+
+[sub_resource type="AtlasTexture" id="At_16"]
+atlas = ExtResource("1_sheet")
+region = Rect2(3568, 0, 223, 85)
+
+[sub_resource type="AtlasTexture" id="At_17"]
+atlas = ExtResource("1_sheet")
+region = Rect2(3791, 0, 223, 85)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("At_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("At_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("At_3")
+},
+{
+"duration": 1.0,
+"texture": SubResource("At_4")
+},
+{
+"duration": 1.0,
+"texture": SubResource("At_5")
+},
+{
+"duration": 1.0,
+"texture": SubResource("At_6")
+},
+{
+"duration": 1.0,
+"texture": SubResource("At_7")
+},
+{
+"duration": 1.0,
+"texture": SubResource("At_8")
+},
+{
+"duration": 1.0,
+"texture": SubResource("At_9")
+},
+{
+"duration": 1.0,
+"texture": SubResource("At_10")
+},
+{
+"duration": 1.0,
+"texture": SubResource("At_11")
+},
+{
+"duration": 1.0,
+"texture": SubResource("At_12")
+},
+{
+"duration": 1.0,
+"texture": SubResource("At_13")
+},
+{
+"duration": 1.0,
+"texture": SubResource("At_14")
+},
+{
+"duration": 1.0,
+"texture": SubResource("At_15")
+},
+{
+"duration": 1.0,
+"texture": SubResource("At_16")
+},
+{
+"duration": 1.0,
+"texture": SubResource("At_17")
+}],
+"loop": true,
+"name": &"play",
+"speed": 15.0
+}]

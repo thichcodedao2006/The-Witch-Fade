@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2p34bp14kjls"
 path.bptc="res://.godot/imported/Leaves_TwistedTree.png-2ae084f1772affc06e034df0326bf931.bptc.ctex"
+path.astc="res://.godot/imported/Leaves_TwistedTree.png-2ae084f1772affc06e034df0326bf931.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/nature_pack/Leaves_TwistedTree.png"
-dest_files=["res://.godot/imported/Leaves_TwistedTree.png-2ae084f1772affc06e034df0326bf931.bptc.ctex"]
+dest_files=["res://.godot/imported/Leaves_TwistedTree.png-2ae084f1772affc06e034df0326bf931.bptc.ctex", "res://.godot/imported/Leaves_TwistedTree.png-2ae084f1772affc06e034df0326bf931.astc.ctex"]
 
 [params]
 

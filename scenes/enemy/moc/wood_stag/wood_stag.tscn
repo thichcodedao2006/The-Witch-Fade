@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://dp56068xonjj3"]
+
+[ext_resource type="PackedScene" uid="uid://d36vt1p0tdpbg" path="res://scenes/enemy/enemy_base.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://ddto6lq8vy003" path="res://scenes/enemy/moc/wood_stag/wood_stag.gd" id="2_script"]
+[ext_resource type="Shader" uid="uid://d3jxdmqjmfl5q" path="res://assets/shaders/enemy/hit_flash.gdshader" id="3_flash"]
+[ext_resource type="Resource" uid="uid://d1141yxl7ontw" path="res://resources/enemy/moc/wood_stag.tres" id="4_data"]
+[ext_resource type="Texture2D" uid="uid://dtogjvli67728" path="res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase1_antler_swipe.png" id="5_hpglx"]
+[ext_resource type="AnimationLibrary" uid="uid://bk3bupsnu6tnv" path="res://assets/monsters/moc/wood_stag/animations/wood_stag_v2_phase1_animations.tres" id="6_l1"]
+[ext_resource type="AnimationLibrary" uid="uid://d38yyqmdav23b" path="res://assets/monsters/moc/wood_stag/animations/wood_stag_v2_phase2_animations.tres" id="7_l2"]
+[ext_resource type="AnimationLibrary" uid="uid://bahi2usvvm0y0" path="res://assets/monsters/moc/wood_stag/animations/wood_stag_v2_phase3_animations.tres" id="8_l3"]
+[ext_resource type="Script" uid="uid://gwnhwv5u2f2j" path="res://scenes/enemy/states/wood_stag_attack.gd" id="9_atk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hpglx"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_flash")
+shader_parameter/sprite_texture = ExtResource("5_hpglx")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
+shader_parameter/dissolve_amount = 0.0
+shader_parameter/dissolve_edge_color = Color(1, 0.74, 0.28, 1)
+shader_parameter/dissolve_edge_width = 0.16
+
+[sub_resource type="CapsuleShape3D" id="Shape_body"]
+radius = 1.3
+height = 3.2
+
+[sub_resource type="SphereShape3D" id="Shape_detect"]
+radius = 22.0
+
+[sub_resource type="CapsuleShape3D" id="Shape_hurt"]
+radius = 1.8
+height = 5.2
+
+[node name="WoodStag" unique_id=34427138 instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+phase_libraries = Array[StringName]([&"phase1", &"phase2", &"phase3"])
+arena_scale = 1.40625
+basic_skill_ids = Array[StringName]([&"MHB-01", &"MHB-02", &"MHB-03", &"MHB-04", &"MHB-05", &"MHB-06"])
+special_gap = Array[float]([1.5, 0.5, 0.25])
+special_first_delay = 3.0
+vfx_pixel_size = 0.0234375
+damage_number_height = 3.5
+player_hit_fx = "ART-HIT"
+player_hit_fx_scale = 1.0
+player_hit_fx_height_px = 34.0
+creep_enabled = true
+creep_min_phase = 1
+creep_interval = 4.0
+creep_first_delay = 2.0
+phase_shift_enabled = true
+phase_shift_dim = 0.55
+phase_shift_aura_time = 3.0
+final_dim = 0.55
+final_dim_p3 = 0.35
+final_cloud_in = 2.0
+final_cloud_p3 = 0.85
+final_bolt_times = Array[float]([3.1, 3.55, 3.95, 4.35, 4.75, 5.15])
+final_bolt_on_player = Array[int]([3, 5])
+final_bolt_tele = 0.55
+final_bolt_radius = 0.7
+final_bolt_power = 4.0
+final_bolt_ring_min = 1.5
+final_bolt_ring_max = 4.0
+final_lift_px = 42.0
+final_bob_px = 5.0
+final_line_1 = "Ánh sáng của ngươi nuốt chửng bóng tối của ta…"
+final_line_2 = "AI QUYẾT ĐỊNH ĐIỀU ĐÓ?"
+final_aura_scale = 1.17
+final_storm = true
+data = ExtResource("4_data")
+anim_run = "walk"
+anim_chase = "walk"
+anim_attack = "antler_swipe"
+anim_die = "death"
+use_8_directions = true
+
+[node name="Sprite3D" parent="." index="0" unique_id=144102049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13664186, 0)
+material_override = SubResource("ShaderMaterial_hpglx")
+offset = Vector2(0, 180)
+pixel_size = 0.03125
+texture = ExtResource("5_hpglx")
+hframes = 7
+vframes = 8
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=1326072137]
+libraries/phase1 = ExtResource("6_l1")
+libraries/phase2 = ExtResource("7_l2")
+libraries/phase3 = ExtResource("8_l3")
+
+[node name="CollisionShape3D" parent="." index="2" unique_id=341062815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+shape = SubResource("Shape_body")
+
+[node name="FrontRayCast3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590) index="0" unique_id=981152585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+target_position = Vector3(0, 0, 2.6)
+
+[node name="DownRayCast3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590) index="1" unique_id=659594651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 2.2)
+target_position = Vector3(0, -1.6, 0)
+
+[node name="CollisionShape3D" parent="Direction/DetectPlayerArea3D" parent_id_path=PackedInt32Array(791235397) index="0" unique_id=1809624183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("Shape_detect")
+
+[node name="CollisionShape3D" parent="Direction/HurtArea3D" parent_id_path=PackedInt32Array(687628246) index="0" unique_id=1376170875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+shape = SubResource("Shape_hurt")
+
+[node name="Attack" parent="States" parent_id_path=PackedInt32Array(761140750) index="4" unique_id=1617929442]
+script = ExtResource("9_atk")
+
+[node name="HeadPoint" parent="." index="10" unique_id=1151875831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.2, 0)
+
+[node name="CenterPoint" parent="." index="11" unique_id=1096127826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)

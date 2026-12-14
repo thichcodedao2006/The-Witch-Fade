@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bxmjae6ihhh1k"
 path.bptc="res://.godot/imported/mdvl_village_cottage_01_0.png-a381b9f1c22fb622fccd3955bdae2d6b.bptc.ctex"
+path.astc="res://.godot/imported/mdvl_village_cottage_01_0.png-a381b9f1c22fb622fccd3955bdae2d6b.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/meshes/village/02_Village_Builder_Avramnia/mdvl_village_cottage_01_0.png"
-dest_files=["res://.godot/imported/mdvl_village_cottage_01_0.png-a381b9f1c22fb622fccd3955bdae2d6b.bptc.ctex"]
+dest_files=["res://.godot/imported/mdvl_village_cottage_01_0.png-a381b9f1c22fb622fccd3955bdae2d6b.bptc.ctex", "res://.godot/imported/mdvl_village_cottage_01_0.png-a381b9f1c22fb622fccd3955bdae2d6b.astc.ctex"]
 
 [params]
 

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="QueenSkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/data/enemy/queen_skill_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://scenes/skills/enemy/moc/wood_stag/skills/stag_razor_leaf_skill.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_data")
+params = {}
+id = &"MHB-02"
+display_name = "Lá Phi Đao"
+element = 2
+power = Array[float]([3.5, 3.5])
+cooldown = Array[float]([1.8, 1.8])
+knockback = Array[float]([2.0, 2.0])
+scene = ExtResource("2_scene")

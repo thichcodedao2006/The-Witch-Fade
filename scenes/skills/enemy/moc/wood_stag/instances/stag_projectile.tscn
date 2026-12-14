@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/skills/enemy/moc/wood_stag/instances/stag_projectile.gd" id="1_proj"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_leaf"]
+radius = 0.45
+
+[node name="StagProjectile" type="Area3D" node_paths=PackedStringArray("sprite", "visual")]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("1_proj")
+sprite = NodePath("Visual/Sprite")
+element = 2
+visual = NodePath("Visual")
+speed = 10.0
+max_distance = 10.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_leaf")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Sprite" type="AnimatedSprite3D" parent="Visual"]
+cast_shadow = 0
+pixel_size = 0.0234375
+double_sided = true
+texture_filter = 0

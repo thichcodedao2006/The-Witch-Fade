@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dh76su6g4ig5y"
 path.bptc="res://.godot/imported/Dat_02_SoiDa.png-f9c38eab0e6eb1982486b4195bf9b7d1.bptc.ctex"
+path.astc="res://.godot/imported/Dat_02_SoiDa.png-f9c38eab0e6eb1982486b4195bf9b7d1.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/HeMoc_DiaHinh_v2/Textures/Nen/Dat_02_SoiDa.png"
-dest_files=["res://.godot/imported/Dat_02_SoiDa.png-f9c38eab0e6eb1982486b4195bf9b7d1.bptc.ctex"]
+dest_files=["res://.godot/imported/Dat_02_SoiDa.png-f9c38eab0e6eb1982486b4195bf9b7d1.bptc.ctex", "res://.godot/imported/Dat_02_SoiDa.png-f9c38eab0e6eb1982486b4195bf9b7d1.astc.ctex"]
 
 [params]
 
