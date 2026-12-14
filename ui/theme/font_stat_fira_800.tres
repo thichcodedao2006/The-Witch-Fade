@@ -1,0 +1,9 @@
+[gd_resource type="FontVariation" format=3]
+
+[ext_resource type="FontFile" path="res://assets/ui/04_Fonts/FiraSans-ExtraBold.ttf" id="1_f"]
+
+[resource]
+base_font = ExtResource("1_f")
+opentype_features = {
+1953396077: 1
+}

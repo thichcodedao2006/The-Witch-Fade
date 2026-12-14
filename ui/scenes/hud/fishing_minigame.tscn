@@ -98,22 +98,24 @@ offset_bottom = -3.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_type_variation = &"KeycapLabel"
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 25
 text = "F"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Text" type="Label" parent="Gauge/Prompt" unique_id=940644249]
+theme_type_variation = &"HudSmall"
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)
 theme_override_colors/font_outline_color = Color(0.06, 0.05, 0.04, 0.95)
 theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 19
 text = "NHẤP!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="CenterText" type="Label" parent="Gauge" unique_id=1967806981]
+theme_type_variation = &"HudHeading"
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -155,12 +157,13 @@ mouse_filter = 2
 script = ExtResource("3_bar")
 
 [node name="Percent" type="Label" parent="ProgressRow" unique_id=1625040410]
+theme_type_variation = &"HudSmall"
 custom_minimum_size = Vector2(62, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.95, 0.9, 1)
 theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.05, 0.95)
 theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 19
 text = "0%"
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -210,15 +213,16 @@ offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_type_variation = &"KeycapLabel"
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 17
 text = "F"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Text" type="Label" parent="HintRow/HintPanel/Items/RecastItem" unique_id=1393342412]
+theme_type_variation = &"HudSmall"
 layout_mode = 2
 theme_override_colors/font_color = Color(0.937255, 0.886275, 0.760784, 1)
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 19
 text = "Thả câu lại"
 vertical_alignment = 1
 
@@ -255,15 +259,16 @@ offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_type_variation = &"KeycapLabel"
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 15
 text = "Esc"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Text" type="Label" parent="HintRow/HintPanel/Items/CancelItem" unique_id=1980665251]
+theme_type_variation = &"HudSmall"
 layout_mode = 2
 theme_override_colors/font_color = Color(0.937255, 0.886275, 0.760784, 1)
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 19
 text = "Dừng câu"
 vertical_alignment = 1
 
@@ -283,6 +288,7 @@ mouse_filter = 2
 theme_override_constants/separation = 6
 
 [node name="Title" type="Label" parent="TutorialPanel/Content"]
+theme_type_variation = &"HudHeading"
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.866667, 0.490196, 1)
 theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.03, 0.95)
@@ -291,8 +297,9 @@ theme_override_font_sizes/font_size = 21
 text = "Hướng dẫn câu cá"
 
 [node name="Body" type="Label" parent="TutorialPanel/Content"]
+theme_type_variation = &"HudSmall"
 layout_mode = 2
 theme_override_colors/font_color = Color(0.956863, 0.921569, 0.839216, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 text = "Quan sát mặt nước và chờ dấu ! hiện lên trên phao."
 autowrap_mode = 3

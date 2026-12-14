@@ -3,6 +3,7 @@
 ## bookmark ruy-băng phân màu dọc cạnh phải, và dòng gợi ý phím ở chân sách.
 extends Control
 class_name TWFBookFrame
+const _FONT_BOLD := preload("res://ui/theme/font_body_fira_700.tres")
 
 signal tab_pressed(tab_name: String)
 
@@ -281,5 +282,6 @@ func _create_tab_new_badge() -> Label:
 	lbl.add_theme_constant_override("shadow_offset_x", 1)
 	lbl.add_theme_constant_override("shadow_offset_y", 2)
 	lbl.add_theme_constant_override("outline_size", 5)
-	lbl.add_theme_font_size_override("font_size", 15)
+	lbl.add_theme_font_size_override("font_size", 14)
+	lbl.add_theme_font_override("font", _FONT_BOLD)
 	return lbl

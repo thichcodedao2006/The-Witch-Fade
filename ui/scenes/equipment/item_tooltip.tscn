@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://2bhwtcxdtvf5" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Tooltip_Panel.png" id="2_x"]
 [ext_resource type="PackedScene" uid="uid://dfflcw7robmri" path="res://ui/scenes/equipment/item_slot.tscn" id="3_x"]
 
+[ext_resource type="FontVariation" path="res://ui/theme/font_body_fira_700.tres" id="tf_b700"]
+[ext_resource type="FontVariation" path="res://ui/theme/font_body_fira_italic_700.tres" id="tf_i700"]
 [node name="ItemTooltip" type="Control" unique_id=135094633]
 visible = false
 layout_mode = 3
@@ -60,29 +62,31 @@ offset_top = 94.0
 offset_right = 424.0
 offset_bottom = 124.0
 theme_type_variation = &"InkBodyBold"
-theme_override_font_sizes/font_size = 21
+theme_override_font_sizes/font_size = 20
 text = "Sử thi · Mũ"
 vertical_alignment = 1
 
 [node name="LevelLine" type="Label" parent="." unique_id=1925581576]
+theme_override_fonts/font = ExtResource("tf_b700")
 layout_mode = 0
 offset_left = 124.0
 offset_top = 122.0
 offset_right = 424.0
 offset_bottom = 150.0
 theme_type_variation = &"InkLabel"
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 18
 text = "Cấp vật phẩm 1"
 vertical_alignment = 1
 
 [node name="ReqLine" type="Label" parent="." unique_id=402210810]
+theme_override_fonts/font = ExtResource("tf_b700")
 layout_mode = 0
 offset_left = 124.0
 offset_top = 148.0
 offset_right = 424.0
 offset_bottom = 176.0
 theme_type_variation = &"InkLabel"
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 18
 text = "Yêu cầu: Cấp 1"
 vertical_alignment = 1
 
@@ -101,16 +105,18 @@ mouse_filter = 2
 theme_override_constants/separation = 2
 
 [node name="Lore" type="Label" parent="Body" unique_id=1898318041]
+theme_override_fonts/font = ExtResource("tf_i700")
 custom_minimum_size = Vector2(392, 0)
 layout_mode = 2
 theme_type_variation = &"InkItalic"
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 autowrap_mode = 3
 
 [node name="CompareHead" type="Label" parent="Body" unique_id=1355780427]
+theme_override_fonts/font = ExtResource("tf_i700")
 layout_mode = 2
 theme_type_variation = &"InkItalic"
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 18
 text = "So với đang mặc"
 
 [node name="Compare" type="VBoxContainer" parent="Body" unique_id=2122462971]

@@ -10,6 +10,7 @@
 ##          lines: [String], mods: {stat_key: float}, lore }
 extends Control
 class_name TWFEquipmentScreen
+const _FONT_BOLD := preload("res://ui/theme/font_body_fira_700.tres")
 
 signal equip_requested(item_id: String)
 signal unequip_requested(slot_key: String)
@@ -112,6 +113,7 @@ func _make_popup_button(label_text: String, primary: bool, disabled_btn: bool, c
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	btn.mouse_default_cursor_shape = Control.CURSOR_ARROW if disabled_btn else Control.CURSOR_POINTING_HAND
 	btn.add_theme_font_size_override("font_size", 18)
+	btn.add_theme_font_override("font", _FONT_BOLD)
 	var bg := StyleBoxFlat.new()
 	bg.content_margin_left = 18.0
 	bg.content_margin_right = 18.0

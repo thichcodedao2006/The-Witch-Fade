@@ -1,18 +1,15 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/cutscene/storybook/story_text_page.gd" id="1_r"]
-[ext_resource type="FontFile" path="res://assets/ui/04_Fonts/Texturina.ttf" id="2_r"]
+[ext_resource type="FontVariation" path="res://ui/theme/font_body_fira_500.tres" id="2_r"]
+[ext_resource type="FontVariation" path="res://ui/theme/font_title_cormorant_sc_heavy.tres" id="5_r"]
 [ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/01_Sach/SB_Fleuron.png" id="3_r"]
 [ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/01_Sach/SB_Text_Flourish.png" id="4_r"]
-
-[sub_resource type="FontVariation" id="Cap"]
-base_font = ExtResource("2_r")
-variation_embolden = 0.9
 
 [node name="TextPage" type="Node2D"]
 script = ExtResource("1_r")
 font = ExtResource("2_r")
-cap_font = SubResource("Cap")
+cap_font = ExtResource("5_r")
 fleuron_texture = ExtResource("3_r")
 
 [node name="Parchment" type="Sprite2D" parent="."]

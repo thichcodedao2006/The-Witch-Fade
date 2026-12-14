@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://djs7jd2y36g5h" path="res://assets/ui/Man_02_SoNhiemVu/QJ_Icon_Tracked.png" id="4_x"]
 [ext_resource type="Texture2D" uid="uid://cgdwtrpb131fl" path="res://assets/ui/Man_02_SoNhiemVu/QJ_Row_Divider.png" id="5_x"]
 
+[ext_resource type="FontVariation" path="res://ui/theme/font_body_fira_italic_700.tres" id="tf_i700"]
 [node name="QuestListItem" type="Button" unique_id=1547787765]
 custom_minimum_size = Vector2(674, 92)
 offset_right = 674.0
@@ -62,7 +63,7 @@ offset_top = 12.0
 offset_right = 660.0
 offset_bottom = 52.0
 theme_type_variation = &"InkLabel"
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 21
 text = "Đang làm"
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -99,10 +100,11 @@ theme_override_constants/separation = 6
 alignment = 2
 
 [node name="Label" type="Label" parent="Tracked" unique_id=510763209]
+theme_override_fonts/font = ExtResource("tf_i700")
 layout_mode = 2
 theme_type_variation = &"InkItalic"
 theme_override_colors/font_color = Color(0.5569, 0.1216, 0.1333, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 text = "Theo dõi"
 
 [node name="Eye" type="TextureRect" parent="Tracked" unique_id=1731497733]

@@ -180,10 +180,10 @@ texture = ExtResource("13_x")
 
 [node name="HPLabel" type="Label" parent="Bars" unique_id=171539424]
 layout_mode = 0
-offset_left = 404.0
+offset_left = 358.26666
 offset_top = 69.0
 offset_right = 600.0
-offset_bottom = 99.0
+offset_bottom = 106.0
 theme_type_variation = &"HudValue"
 text = "100 / 100"
 horizontal_alignment = 2
@@ -215,10 +215,10 @@ texture = ExtResource("15_x")
 
 [node name="ManaLabel" type="Label" parent="Bars" unique_id=263208687]
 layout_mode = 0
-offset_left = 404.0
+offset_left = 384.40002
 offset_top = 111.0
 offset_right = 600.0
-offset_bottom = 141.0
+offset_bottom = 144.0
 theme_type_variation = &"HudValue"
 text = "100 / 100"
 horizontal_alignment = 2

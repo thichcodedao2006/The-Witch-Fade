@@ -79,7 +79,7 @@ theme_override_constants/separation = 4
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"InkHeading"
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 22
 text = "Tên trang bị"
 text_overrun_behavior = 3
 
@@ -87,7 +87,7 @@ text_overrun_behavior = 3
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"InkSmall"
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 text = "Mũ · Cấp 1"
 
 [node name="Bottom" type="HBoxContainer" parent="Margin/Row/Info"]
@@ -107,7 +107,7 @@ stretch_mode = 5
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"InkBodyBold"
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 21
 text = "100"
 
 [node name="Spacer" type="Control" parent="Margin/Row/Info/Bottom"]
@@ -120,6 +120,6 @@ visible = false
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"InkSmall"
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 text = "Đã sở hữu"
 horizontal_alignment = 2

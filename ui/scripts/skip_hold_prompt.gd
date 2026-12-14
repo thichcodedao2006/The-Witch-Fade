@@ -4,6 +4,7 @@
 ## Dùng: var p := SkipHoldPrompt.new(); p.skipped.connect(...); add_child(p)  — xong thì queue_free().
 class_name SkipHoldPrompt
 extends CanvasLayer
+const _FONT_BOLD := preload("res://ui/theme/font_body_fira_700.tres")
 
 signal skipped
 
@@ -113,7 +114,7 @@ func _build() -> void:
 	var label := Label.new()
 	label.text = text
 	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	label.add_theme_font_size_override("font_size", 30)
+	label.add_theme_font_size_override("font_size", 29)
 	label.add_theme_color_override("font_color", GOLD)
 	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
 	label.add_theme_constant_override("outline_size", 8)
@@ -131,6 +132,7 @@ func _build() -> void:
 	key.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	key.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	key.add_theme_font_size_override("font_size", 22)
+	key.add_theme_font_override("font", _FONT_BOLD)
 	key.add_theme_color_override("font_color", GOLD)
 	key.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
 	key.add_theme_constant_override("outline_size", 6)
