@@ -1,0 +1,171 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/rest_point.gd" id="1_3trxa"]
+[ext_resource type="Script" path="res://scripts/objects/checkpoint_pillar_visual.gd" id="2_da3pp"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/checkpoint/checkpoint_pillar_base.tres" id="3_tc1ff"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/checkpoint/checkpoint_pillar_capstone.tres" id="4_r1sqc"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/checkpoint/checkpoint_pillar_crystal.tres" id="5_4mvxk"]
+[ext_resource type="Texture2D" path="res://assets/meshes/checkpoint/tex_checkpoint_sparkle.tres" id="6_h4rl4"]
+[ext_resource type="Script" path="res://scripts/area/interactable.gd" id="7_dq41d"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_diljy"]
+resource_name = "Checkpoint_Crystal"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.98, 0.69, 0.18, 1)
+metallic = 0.05
+metallic_specular = 0.65
+roughness = 0.18
+emission_enabled = true
+emission = Color(0.99, 0.76, 0.3, 1)
+emission_energy_multiplier = 0.78
+
+[sub_resource type="Gradient" id="Gradient_u0ogt"]
+offsets = PackedFloat32Array(0, 0.22, 0.72, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.95, 1, 1, 1, 0.8, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7123e"]
+gradient = SubResource("Gradient_u0ogt")
+
+[sub_resource type="Curve" id="Curve_8w54c"]
+_data = [Vector2(0, 0.25), 0.0, 0.0, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.15), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_7co7g"]
+curve = SubResource("Curve_8w54c")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2dri7"]
+lifetime_randomness = 0.35
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.52
+emission_ring_radius = 0.44
+emission_ring_inner_radius = 0.26
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 1, 0)
+spread = 22.0
+initial_velocity_min = 0.12
+initial_velocity_max = 0.28
+gravity = Vector3(0, 0.05, 0)
+scale_min = 0.65
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_7co7g")
+color_ramp = SubResource("GradientTexture1D_7123e")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kudeg"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.95, 0.76, 1)
+albedo_texture = ExtResource("6_h4rl4")
+texture_filter = 0
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_gni63"]
+material = SubResource("StandardMaterial3D_kudeg")
+size = Vector2(0.18, 0.18)
+
+[sub_resource type="Gradient" id="Gradient_ed832"]
+offsets = PackedFloat32Array(0, 0.56, 0.74, 0.88, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0.95, 1, 1, 1, 0.25, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fetg7"]
+gradient = SubResource("Gradient_ed832")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t7jgr"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1, 0.72, 0.26, 0)
+albedo_texture = SubResource("GradientTexture2D_fetg7")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_lpjgl"]
+size = Vector2(1.8, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_afjqn"]
+size = Vector3(1.18, 1.6, 1.18)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_lh8rv"]
+radius = 1.95
+
+[node name="CheckpointPillar" type="Node3D" unique_id=137818699 node_paths=PackedStringArray("interactable", "respawn_marker")]
+script = ExtResource("1_3trxa")
+interactable = NodePath("Interactable")
+respawn_marker = NodePath("RespawnPoint")
+
+[node name="Visuals" type="Node3D" parent="." unique_id=1933991082 node_paths=PackedStringArray("rest_point", "capstone_node", "crystal_node", "crystal_light", "sparkles_particles", "pulse_ring_mesh")]
+script = ExtResource("2_da3pp")
+rest_point = NodePath("..")
+capstone_node = NodePath("FloatingCapstone")
+crystal_node = NodePath("DiamondCrystal")
+crystal_light = NodePath("CrystalLight")
+sparkles_particles = NodePath("StarSparkles")
+pulse_ring_mesh = NodePath("PulseRing")
+
+[node name="StoneBase" type="MeshInstance3D" parent="Visuals" unique_id=523987303]
+mesh = ExtResource("3_tc1ff")
+
+[node name="FloatingCapstone" type="MeshInstance3D" parent="Visuals" unique_id=1458816194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.82, 0)
+mesh = ExtResource("4_r1sqc")
+
+[node name="DiamondCrystal" type="MeshInstance3D" parent="Visuals" unique_id=81081324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.39, 0)
+material_override = SubResource("StandardMaterial3D_diljy")
+cast_shadow = 0
+mesh = ExtResource("5_4mvxk")
+
+[node name="CrystalLight" type="OmniLight3D" parent="Visuals" unique_id=658447195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.39, 0)
+light_color = Color(1, 0.72, 0.26, 1)
+light_energy = 1.65
+omni_range = 5.5
+omni_attenuation = 1.6
+
+[node name="StarSparkles" type="GPUParticles3D" parent="Visuals" unique_id=851786711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 0)
+cast_shadow = 0
+amount = 10
+lifetime = 1.65
+preprocess = 0.4
+process_material = SubResource("ParticleProcessMaterial_2dri7")
+draw_pass_1 = SubResource("QuadMesh_gni63")
+
+[node name="PulseRing" type="MeshInstance3D" parent="Visuals" unique_id=776319050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_t7jgr")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_lpjgl")
+
+[node name="BlockerBody" type="StaticBody3D" parent="." unique_id=89978941]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BlockerBody" unique_id=559694362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_afjqn")
+
+[node name="PromptPoint" type="Marker3D" parent="." unique_id=1496239982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 0)
+
+[node name="Interactable" type="Area3D" parent="." unique_id=2094787517 node_paths=PackedStringArray("prompt_marker")]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("7_dq41d")
+prompt_text = "Nghỉ ngơi"
+prompt_marker = NodePath("../PromptPoint")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable" unique_id=470701548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_lh8rv")
+
+[node name="RespawnPoint" type="Marker3D" parent="." unique_id=2037619743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 1.55)
