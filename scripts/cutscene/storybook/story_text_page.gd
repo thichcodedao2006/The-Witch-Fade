@@ -9,7 +9,8 @@ const MAX_W := 944.0
 const FIRST_BASELINE := 330.0
 const LINE_H := 80.0
 const PARA_GAP := 36.0
-const FONT_SIZE := 58
+const FONT_SIZE := 56
+const CAP_SIZE := 146              ## chữ hoa đầu đoạn (Cormorant SC, cao bằng chữ Texturina 130 cũ)
 const INK := Color("1d3338")
 const RED := Color("9e3b36")
 const GOLD := Color("c39a48")
@@ -132,13 +133,13 @@ func _make_cap(ch: String, at: Vector2) -> Control:
 	var l := Label.new()
 	l.text = ch
 	l.add_theme_font_override(&"font", cap_font if cap_font else font)
-	l.add_theme_font_size_override(&"font_size", 130)
+	l.add_theme_font_size_override(&"font_size", CAP_SIZE)
 	l.add_theme_color_override(&"font_color", CREAM)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.size = Vector2(150, 150)
 	# đường chân chữ cách mép trên ô 122 px (như bản video)
 	var cf: Font = cap_font if cap_font else font
-	l.position = Vector2(0, 122.0 - cf.get_ascent(130))
+	l.position = Vector2(0, 122.0 - cf.get_ascent(CAP_SIZE))
 	box.add_child(l)
 	box.modulate.a = 0.0
 	return box

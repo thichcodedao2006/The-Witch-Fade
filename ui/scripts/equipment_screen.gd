@@ -10,6 +10,7 @@
 ##          lines: [String], mods: {stat_key: float}, lore }
 extends Control
 class_name TWFEquipmentScreen
+const _FONT_BOLD := preload("res://ui/theme/font_body_fira_700.tres")
 
 signal equip_requested(item_id: String)
 signal unequip_requested(slot_key: String)
@@ -108,13 +109,13 @@ func _build_action_popup() -> void:
 
 	_action_title = Label.new()
 	_action_title.theme_type_variation = &"InkHeading"
-	_action_title.add_theme_font_size_override("font_size", 22)
+	_action_title.add_theme_font_size_override("font_size", 20)
 	_action_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vbox.add_child(_action_title)
 
 	_action_sub = Label.new()
 	_action_sub.theme_type_variation = &"InkSmall"
-	_action_sub.add_theme_font_size_override("font_size", 16)
+	_action_sub.add_theme_font_size_override("font_size", 15)
 	vbox.add_child(_action_sub)
 
 	var sep := HSeparator.new()
@@ -132,7 +133,8 @@ func _make_popup_button(label_text: String, primary: bool, disabled_btn: bool, c
 	btn.disabled = disabled_btn
 	btn.custom_minimum_size = Vector2(216, 40)
 	btn.mouse_default_cursor_shape = Control.CURSOR_ARROW if disabled_btn else Control.CURSOR_POINTING_HAND
-	btn.add_theme_font_size_override("font_size", 19)
+	btn.add_theme_font_size_override("font_size", 18)
+	btn.add_theme_font_override("font", _FONT_BOLD)
 	var bg := StyleBoxFlat.new()
 	bg.corner_radius_top_left = 6
 	bg.corner_radius_top_right = 6

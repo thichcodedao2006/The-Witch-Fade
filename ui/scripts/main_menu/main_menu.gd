@@ -368,7 +368,7 @@ func _bar_label(t: String, align: HorizontalAlignment) -> Label:
 	var l := Label.new()
 	l.text = t
 	l.horizontal_alignment = align
-	l.add_theme_font_size_override("font_size", 26)
+	l.add_theme_font_size_override("font_size", 25)
 	l.add_theme_color_override("font_color", Color("#E4D6A9"))
 	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
 	l.add_theme_constant_override("outline_size", 6)

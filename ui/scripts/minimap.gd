@@ -191,6 +191,19 @@ func set_zoom(z: float) -> void:
 
 func set_area_name(n: String) -> void:
 	_area_label.text = n
+	_fit_area_label()
+
+## Tên khu vực dài thì thu nhỏ cỡ chữ cho vừa bảng gỗ (không tràn khung).
+func _fit_area_label() -> void:
+	_area_label.remove_theme_font_size_override("font_size")
+	var font := _area_label.get_theme_font("font")
+	var base := _area_label.get_theme_font_size("font_size")
+	var room := _area_label.size.x - 10.0
+	var sz := base
+	while sz > 14 and font.get_string_size(_area_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x > room:
+		sz -= 1
+	if sz != base:
+		_area_label.add_theme_font_size_override("font_size", sz)
 
 ## vị trí người chơi trên mặt đất (x, z)
 func set_player_position(world_xz: Vector2) -> void:

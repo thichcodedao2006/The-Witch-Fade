@@ -1,8 +1,5 @@
 [gd_resource type="Theme" format=3 uid="uid://cn2xph4q8xklx"]
 
-[ext_resource type="FontFile" uid="uid://vxdu1h7xgh3s" path="res://assets/ui/04_Fonts/Texturina.ttf" id="1_x"]
-[ext_resource type="FontFile" uid="uid://c881os144oxb0" path="res://assets/ui/04_Fonts/Texturina-Italic.ttf" id="2_x"]
-[ext_resource type="FontFile" uid="uid://d1llrof5hg7rw" path="res://assets/ui/04_Fonts/GrenzeGotisch.ttf" id="3_x"]
 [ext_resource type="Texture2D" uid="uid://bt7qtquvq2crm" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Tab_Inactive.png" id="14_x"]
 [ext_resource type="Texture2D" uid="uid://cckef4pcu1da7" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Tab_Hover.png" id="16_x"]
 [ext_resource type="Texture2D" uid="uid://d1v46njqmc7od" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Tab_Active.png" id="19_x"]
@@ -26,26 +23,15 @@
 [ext_resource type="Texture2D" uid="uid://cmxcvo6qx4mbp" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Scroll_Track.png" id="54_x"]
 [ext_resource type="Texture2D" uid="uid://u64capvpmpvy" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Scroll_Grabber.png" id="56_x"]
 [ext_resource type="Texture2D" uid="uid://2bhwtcxdtvf5" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Tooltip_Panel.png" id="58_x"]
-
-[sub_resource type="FontVariation" id="FontVariation_11"]
-base_font = ExtResource("3_x")
-variation_opentype = {
-2003265652: 700
-}
-
-[sub_resource type="FontVariation" id="FontVariation_5"]
-base_font = ExtResource("1_x")
-variation_opentype = {
-1869640570: 24,
-2003265652: 600
-}
-
-[sub_resource type="FontVariation" id="FontVariation_8"]
-base_font = ExtResource("2_x")
-variation_opentype = {
-1869640570: 24,
-2003265652: 500
-}
+[ext_resource type="FontVariation" path="res://ui/theme/font_body_fira_500.tres" id="tf_b500"]
+[ext_resource type="FontVariation" path="res://ui/theme/font_body_fira_600.tres" id="tf_b600"]
+[ext_resource type="FontVariation" path="res://ui/theme/font_body_fira_700.tres" id="tf_b700"]
+[ext_resource type="FontVariation" path="res://ui/theme/font_title_cormorant_sc_heavy.tres" id="tf_H"]
+[ext_resource type="FontVariation" path="res://ui/theme/font_body_fira_italic_500.tres" id="tf_i500"]
+[ext_resource type="FontVariation" path="res://ui/theme/font_body_fira_italic_700.tres" id="tf_i700"]
+[ext_resource type="FontVariation" path="res://ui/theme/font_stat_fira_600.tres" id="tf_s600"]
+[ext_resource type="FontVariation" path="res://ui/theme/font_stat_fira_700.tres" id="tf_s700"]
+[ext_resource type="FontVariation" path="res://ui/theme/font_title_cormorant_sc_bold.tres" id="tf_T"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_18"]
 content_margin_left = 8.0
@@ -110,13 +96,6 @@ expand_margin_top = 4.0
 expand_margin_right = 4.0
 expand_margin_bottom = 4.0
 
-[sub_resource type="FontVariation" id="FontVariation_6"]
-base_font = ExtResource("1_x")
-variation_opentype = {
-1869640570: 24,
-2003265652: 700
-}
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_28"]
 content_margin_left = 22.0
 content_margin_top = 8.0
@@ -161,19 +140,6 @@ texture_margin_top = 16.0
 texture_margin_right = 16.0
 texture_margin_bottom = 16.0
 
-[sub_resource type="FontVariation" id="FontVariation_7"]
-base_font = ExtResource("1_x")
-variation_opentype = {
-1869640570: 24,
-2003265652: 800
-}
-
-[sub_resource type="FontVariation" id="FontVariation_12"]
-base_font = ExtResource("3_x")
-variation_opentype = {
-2003265652: 800
-}
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_37"]
 content_margin_left = 10.0
 content_margin_top = 6.0
@@ -206,12 +172,6 @@ texture_margin_left = 6.0
 texture_margin_top = 6.0
 texture_margin_right = 6.0
 texture_margin_bottom = 6.0
-
-[sub_resource type="FontVariation" id="FontVariation_10"]
-base_font = ExtResource("3_x")
-variation_opentype = {
-2003265652: 600
-}
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_49"]
 content_margin_left = 14.0
@@ -296,20 +256,6 @@ texture_margin_top = 8.0
 texture_margin_right = 8.0
 texture_margin_bottom = 8.0
 
-[sub_resource type="FontVariation" id="FontVariation_9"]
-base_font = ExtResource("2_x")
-variation_opentype = {
-1869640570: 24,
-2003265652: 600
-}
-
-[sub_resource type="FontVariation" id="FontVariation_4"]
-base_font = ExtResource("1_x")
-variation_opentype = {
-1869640570: 24,
-2003265652: 500
-}
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_59"]
 content_margin_left = 24.0
 content_margin_top = 20.0
@@ -340,32 +286,32 @@ texture_margin_right = 2.0
 texture_margin_bottom = 6.0
 
 [resource]
-default_font = SubResource("FontVariation_5")
-default_font_size = 22
+default_font = ExtResource("tf_b500")
+default_font_size = 21
 BannerKind/base_type = &"Label"
 BannerKind/colors/font_color = Color(0.5569, 0.1216, 0.1333, 1)
-BannerKind/font_sizes/font_size = 19
-BannerKind/fonts/font = SubResource("FontVariation_11")
+BannerKind/font_sizes/font_size = 17
+BannerKind/fonts/font = ExtResource("tf_b700")
 BannerSub/base_type = &"Label"
 BannerSub/colors/font_color = Color(0.8039, 0.7216, 0.5804, 1)
 BannerSub/colors/font_outline_color = Color(0.0549, 0.0392, 0.0471, 1)
 BannerSub/constants/outline_size = 4
-BannerSub/font_sizes/font_size = 21
-BannerSub/fonts/font = SubResource("FontVariation_5")
+BannerSub/font_sizes/font_size = 20
+BannerSub/fonts/font = ExtResource("tf_b500")
 BannerSubInk/base_type = &"Label"
 BannerSubInk/colors/font_color = Color(0.2275, 0.1647, 0.1098, 1)
-BannerSubInk/font_sizes/font_size = 20
-BannerSubInk/fonts/font = SubResource("FontVariation_8")
+BannerSubInk/font_sizes/font_size = 19
+BannerSubInk/fonts/font = ExtResource("tf_i700")
 BannerTitle/base_type = &"Label"
 BannerTitle/colors/font_color = Color(0.851, 0.7961, 0.6902, 1)
 BannerTitle/colors/font_outline_color = Color(0.0549, 0.0392, 0.0471, 1)
 BannerTitle/constants/outline_size = 6
-BannerTitle/font_sizes/font_size = 50
-BannerTitle/fonts/font = SubResource("FontVariation_11")
+BannerTitle/font_sizes/font_size = 47
+BannerTitle/fonts/font = ExtResource("tf_H")
 BannerTitleInk/base_type = &"Label"
 BannerTitleInk/colors/font_color = Color(0.102, 0.0706, 0.0549, 1)
-BannerTitleInk/font_sizes/font_size = 40
-BannerTitleInk/fonts/font = SubResource("FontVariation_11")
+BannerTitleInk/font_sizes/font_size = 36
+BannerTitleInk/fonts/font = ExtResource("tf_T")
 BookTab/base_type = &"Button"
 BookTab/colors/font_color = Color(0.8784, 0.8118, 0.6588, 1)
 BookTab/colors/font_disabled_color = Color(0.5412, 0.4784, 0.3843, 1)
@@ -373,8 +319,8 @@ BookTab/colors/font_focus_color = Color(0.8784, 0.8118, 0.6588, 1)
 BookTab/colors/font_hover_color = Color(0.9569, 0.902, 0.7686, 1)
 BookTab/colors/font_hover_pressed_color = Color(0.102, 0.0706, 0.0549, 1)
 BookTab/colors/font_pressed_color = Color(0.102, 0.0706, 0.0549, 1)
-BookTab/font_sizes/font_size = 25
-BookTab/fonts/font = SubResource("FontVariation_11")
+BookTab/font_sizes/font_size = 23
+BookTab/fonts/font = ExtResource("tf_b600")
 BookTab/styles/disabled = SubResource("StyleBoxTexture_18")
 BookTab/styles/focus = SubResource("StyleBoxEmpty_13")
 BookTab/styles/hover = SubResource("StyleBoxTexture_17")
@@ -385,14 +331,14 @@ BookTitle/base_type = &"Label"
 BookTitle/colors/font_color = Color(0.851, 0.7961, 0.6902, 1)
 BookTitle/colors/font_outline_color = Color(0.0549, 0.0392, 0.0471, 1)
 BookTitle/constants/outline_size = 5
-BookTitle/font_sizes/font_size = 44
-BookTitle/fonts/font = SubResource("FontVariation_11")
+BookTitle/font_sizes/font_size = 40
+BookTitle/fonts/font = ExtResource("tf_T")
 BossName/base_type = &"Label"
 BossName/colors/font_color = Color(0.851, 0.7961, 0.6902, 1)
 BossName/colors/font_outline_color = Color(0.0549, 0.0392, 0.0471, 1)
 BossName/constants/outline_size = 5
-BossName/font_sizes/font_size = 32
-BossName/fonts/font = SubResource("FontVariation_11")
+BossName/font_sizes/font_size = 29
+BossName/fonts/font = ExtResource("tf_T")
 Button/colors/font_color = Color(0.851, 0.7961, 0.6902, 1)
 Button/colors/font_disabled_color = Color(0.5412, 0.4784, 0.3843, 1)
 Button/colors/font_focus_color = Color(0.851, 0.7961, 0.6902, 1)
@@ -402,8 +348,8 @@ Button/colors/font_outline_color = Color(0.0549, 0.0392, 0.0471, 1)
 Button/colors/font_pressed_color = Color(0.8039, 0.7216, 0.5804, 1)
 Button/constants/h_separation = 12
 Button/constants/outline_size = 4
-Button/font_sizes/font_size = 22
-Button/fonts/font = SubResource("FontVariation_6")
+Button/font_sizes/font_size = 21
+Button/fonts/font = ExtResource("tf_b600")
 Button/styles/disabled = SubResource("StyleBoxTexture_28")
 Button/styles/focus = SubResource("StyleBoxEmpty_13")
 Button/styles/hover = SubResource("StyleBoxTexture_24")
@@ -413,12 +359,12 @@ CapsLabel/base_type = &"Label"
 CapsLabel/colors/font_color = Color(0.7255, 0.651, 0.9412, 1)
 CapsLabel/colors/font_outline_color = Color(0.0549, 0.0392, 0.0471, 1)
 CapsLabel/constants/outline_size = 4
-CapsLabel/font_sizes/font_size = 17
-CapsLabel/fonts/font = SubResource("FontVariation_11")
+CapsLabel/font_sizes/font_size = 16
+CapsLabel/fonts/font = ExtResource("tf_b700")
 CaptionLabel/base_type = &"Label"
 CaptionLabel/colors/font_color = Color(0.102, 0.0706, 0.0549, 1)
-CaptionLabel/font_sizes/font_size = 17
-CaptionLabel/fonts/font = SubResource("FontVariation_6")
+CaptionLabel/font_sizes/font_size = 16
+CaptionLabel/fonts/font = ExtResource("tf_b700")
 CheckBox/colors/font_color = Color(0.102, 0.0706, 0.0549, 1)
 CheckBox/colors/font_focus_color = Color(0.102, 0.0706, 0.0549, 1)
 CheckBox/colors/font_hover_color = Color(0.102, 0.0706, 0.0549, 1)
@@ -426,8 +372,8 @@ CheckBox/colors/font_hover_pressed_color = Color(0.102, 0.0706, 0.0549, 1)
 CheckBox/colors/font_pressed_color = Color(0.102, 0.0706, 0.0549, 1)
 CheckBox/constants/h_separation = 10
 CheckBox/constants/outline_size = 0
-CheckBox/font_sizes/font_size = 21
-CheckBox/fonts/font = SubResource("FontVariation_6")
+CheckBox/font_sizes/font_size = 20
+CheckBox/fonts/font = ExtResource("tf_b600")
 CheckBox/icons/checked = ExtResource("46_x")
 CheckBox/icons/unchecked = ExtResource("47_x")
 CheckBox/styles/focus = SubResource("StyleBoxEmpty_13")
@@ -439,24 +385,24 @@ CooldownLabel/base_type = &"Label"
 CooldownLabel/colors/font_color = Color(0.851, 0.7961, 0.6902, 1)
 CooldownLabel/colors/font_outline_color = Color(0.0549, 0.0392, 0.0471, 1)
 CooldownLabel/constants/outline_size = 6
-CooldownLabel/font_sizes/font_size = 46
-CooldownLabel/fonts/font = SubResource("FontVariation_11")
+CooldownLabel/font_sizes/font_size = 38
+CooldownLabel/fonts/font = ExtResource("tf_s700")
 CostLabel/base_type = &"Label"
 CostLabel/colors/font_color = Color(0.6118, 0.7529, 0.9412, 1)
 CostLabel/colors/font_outline_color = Color(0.0549, 0.0392, 0.0471, 1)
 CostLabel/constants/outline_size = 4
-CostLabel/font_sizes/font_size = 16
-CostLabel/fonts/font = SubResource("FontVariation_7")
+CostLabel/font_sizes/font_size = 15
+CostLabel/fonts/font = ExtResource("tf_s700")
 DropCap/base_type = &"Label"
 DropCap/colors/font_color = Color(0.5569, 0.1216, 0.1333, 1)
 DropCap/colors/font_outline_color = Color(0.102, 0.0706, 0.0549, 1)
 DropCap/constants/outline_size = 2
 DropCap/font_sizes/font_size = 70
-DropCap/fonts/font = SubResource("FontVariation_12")
+DropCap/fonts/font = ExtResource("tf_H")
 ElementName/base_type = &"Label"
 ElementName/colors/font_color = Color(0.102, 0.0706, 0.0549, 1)
-ElementName/font_sizes/font_size = 26
-ElementName/fonts/font = SubResource("FontVariation_11")
+ElementName/font_sizes/font_size = 23
+ElementName/fonts/font = ExtResource("tf_T")
 FilterButton/base_type = &"Button"
 FilterButton/colors/font_color = Color(0.2275, 0.1647, 0.1098, 1)
 FilterButton/colors/font_focus_color = Color(0.2275, 0.1647, 0.1098, 1)
@@ -464,8 +410,8 @@ FilterButton/colors/font_hover_color = Color(0.102, 0.0706, 0.0549, 1)
 FilterButton/colors/font_hover_pressed_color = Color(0.102, 0.0706, 0.0549, 1)
 FilterButton/colors/font_pressed_color = Color(0.102, 0.0706, 0.0549, 1)
 FilterButton/constants/outline_size = 0
-FilterButton/font_sizes/font_size = 22
-FilterButton/fonts/font = SubResource("FontVariation_6")
+FilterButton/font_sizes/font_size = 21
+FilterButton/fonts/font = ExtResource("tf_b600")
 FilterButton/styles/focus = SubResource("StyleBoxEmpty_13")
 FilterButton/styles/hover = SubResource("StyleBoxTexture_37")
 FilterButton/styles/hover_pressed = SubResource("StyleBoxTexture_39")
@@ -475,105 +421,105 @@ GoldLabel/base_type = &"Label"
 GoldLabel/colors/font_color = Color(0.9098, 0.7882, 0.4941, 1)
 GoldLabel/colors/font_outline_color = Color(0.0549, 0.0392, 0.0471, 1)
 GoldLabel/constants/outline_size = 4
-GoldLabel/font_sizes/font_size = 24
-GoldLabel/fonts/font = SubResource("FontVariation_6")
+GoldLabel/font_sizes/font_size = 23
+GoldLabel/fonts/font = ExtResource("tf_s600")
 HintLabel/base_type = &"Label"
 HintLabel/colors/font_color = Color(0.851, 0.7961, 0.6902, 1)
 HintLabel/colors/font_outline_color = Color(0.0549, 0.0392, 0.0471, 1)
 HintLabel/constants/outline_size = 4
-HintLabel/font_sizes/font_size = 22
-HintLabel/fonts/font = SubResource("FontVariation_5")
+HintLabel/font_sizes/font_size = 21
+HintLabel/fonts/font = ExtResource("tf_b500")
 HudTitle/base_type = &"Label"
 HudTitle/colors/font_color = Color(0.851, 0.7961, 0.6902, 1)
 HudTitle/colors/font_outline_color = Color(0.0549, 0.0392, 0.0471, 1)
 HudTitle/constants/outline_size = 4
-HudTitle/font_sizes/font_size = 26
-HudTitle/fonts/font = SubResource("FontVariation_10")
+HudTitle/font_sizes/font_size = 25
+HudTitle/fonts/font = ExtResource("tf_H")
 HudValue/base_type = &"Label"
 HudValue/colors/font_color = Color(0.851, 0.7961, 0.6902, 1)
 HudValue/colors/font_outline_color = Color(0.0549, 0.0392, 0.0471, 1)
 HudValue/constants/outline_size = 4
-HudValue/font_sizes/font_size = 19
-HudValue/fonts/font = SubResource("FontVariation_6")
+HudValue/font_sizes/font_size = 18
+HudValue/fonts/font = ExtResource("tf_s700")
 InkBody/base_type = &"Label"
 InkBody/colors/font_color = Color(0.102, 0.0706, 0.0549, 1)
-InkBody/font_sizes/font_size = 22
-InkBody/fonts/font = SubResource("FontVariation_5")
+InkBody/font_sizes/font_size = 21
+InkBody/fonts/font = ExtResource("tf_b500")
 InkBodyBold/base_type = &"Label"
 InkBodyBold/colors/font_color = Color(0.102, 0.0706, 0.0549, 1)
-InkBodyBold/font_sizes/font_size = 20
-InkBodyBold/fonts/font = SubResource("FontVariation_7")
+InkBodyBold/font_sizes/font_size = 19
+InkBodyBold/fonts/font = ExtResource("tf_b700")
 InkBodyL/base_type = &"Label"
 InkBodyL/colors/font_color = Color(0.102, 0.0706, 0.0549, 1)
-InkBodyL/font_sizes/font_size = 30
-InkBodyL/fonts/font = SubResource("FontVariation_6")
+InkBodyL/font_sizes/font_size = 29
+InkBodyL/fonts/font = ExtResource("tf_b600")
 InkHeading/base_type = &"Label"
 InkHeading/colors/font_color = Color(0.102, 0.0706, 0.0549, 1)
-InkHeading/font_sizes/font_size = 30
-InkHeading/fonts/font = SubResource("FontVariation_11")
+InkHeading/font_sizes/font_size = 27
+InkHeading/fonts/font = ExtResource("tf_T")
 InkHeadingS/base_type = &"Label"
 InkHeadingS/colors/font_color = Color(0.102, 0.0706, 0.0549, 1)
-InkHeadingS/font_sizes/font_size = 26
-InkHeadingS/fonts/font = SubResource("FontVariation_11")
+InkHeadingS/font_sizes/font_size = 23
+InkHeadingS/fonts/font = ExtResource("tf_T")
 InkItalic/base_type = &"Label"
 InkItalic/colors/font_color = Color(0.2275, 0.1647, 0.1098, 1)
-InkItalic/font_sizes/font_size = 21
-InkItalic/fonts/font = SubResource("FontVariation_8")
+InkItalic/font_sizes/font_size = 20
+InkItalic/fonts/font = ExtResource("tf_i500")
 InkItalicFaded/base_type = &"Label"
 InkItalicFaded/colors/font_color = Color(0.4157, 0.3529, 0.2824, 1)
-InkItalicFaded/font_sizes/font_size = 18
-InkItalicFaded/fonts/font = SubResource("FontVariation_8")
+InkItalicFaded/font_sizes/font_size = 17
+InkItalicFaded/fonts/font = ExtResource("tf_i700")
 InkKind/base_type = &"Label"
 InkKind/colors/font_color = Color(0.5569, 0.1216, 0.1333, 1)
-InkKind/font_sizes/font_size = 19
-InkKind/fonts/font = SubResource("FontVariation_11")
+InkKind/font_sizes/font_size = 17
+InkKind/fonts/font = ExtResource("tf_b700")
 InkLabel/base_type = &"Label"
 InkLabel/colors/font_color = Color(0.2275, 0.1647, 0.1098, 1)
-InkLabel/font_sizes/font_size = 21
-InkLabel/fonts/font = SubResource("FontVariation_6")
+InkLabel/font_sizes/font_size = 20
+InkLabel/fonts/font = ExtResource("tf_b600")
 InkLabelFaded/base_type = &"Label"
 InkLabelFaded/colors/font_color = Color(0.4157, 0.3529, 0.2824, 1)
-InkLabelFaded/font_sizes/font_size = 19
-InkLabelFaded/fonts/font = SubResource("FontVariation_6")
+InkLabelFaded/font_sizes/font_size = 18
+InkLabelFaded/fonts/font = ExtResource("tf_b700")
 InkSmall/base_type = &"Label"
 InkSmall/colors/font_color = Color(0.4157, 0.3529, 0.2824, 1)
-InkSmall/font_sizes/font_size = 15
-InkSmall/fonts/font = SubResource("FontVariation_5")
+InkSmall/font_sizes/font_size = 14
+InkSmall/fonts/font = ExtResource("tf_b700")
 InkTitle/base_type = &"Label"
 InkTitle/colors/font_color = Color(0.102, 0.0706, 0.0549, 1)
-InkTitle/font_sizes/font_size = 46
-InkTitle/fonts/font = SubResource("FontVariation_11")
+InkTitle/font_sizes/font_size = 41
+InkTitle/fonts/font = ExtResource("tf_T")
 InkTitleL/base_type = &"Label"
 InkTitleL/colors/font_color = Color(0.102, 0.0706, 0.0549, 1)
-InkTitleL/font_sizes/font_size = 54
-InkTitleL/fonts/font = SubResource("FontVariation_11")
+InkTitleL/font_sizes/font_size = 49
+InkTitleL/fonts/font = ExtResource("tf_T")
 InkTitleS/base_type = &"Label"
 InkTitleS/colors/font_color = Color(0.102, 0.0706, 0.0549, 1)
-InkTitleS/font_sizes/font_size = 40
-InkTitleS/fonts/font = SubResource("FontVariation_11")
+InkTitleS/font_sizes/font_size = 36
+InkTitleS/fonts/font = ExtResource("tf_T")
 JournalLabel/base_type = &"Label"
 JournalLabel/colors/font_color = Color(0.2275, 0.1647, 0.1098, 1)
-JournalLabel/font_sizes/font_size = 23
-JournalLabel/fonts/font = SubResource("FontVariation_8")
+JournalLabel/font_sizes/font_size = 22
+JournalLabel/fonts/font = ExtResource("tf_i500")
 KeyTabLabel/base_type = &"Label"
 KeyTabLabel/colors/font_color = Color(0.0549, 0.0392, 0.0471, 1)
-KeyTabLabel/font_sizes/font_size = 19
-KeyTabLabel/fonts/font = SubResource("FontVariation_12")
+KeyTabLabel/font_sizes/font_size = 16
+KeyTabLabel/fonts/font = ExtResource("tf_s700")
 KeycapLabel/base_type = &"Label"
 KeycapLabel/colors/font_color = Color(0.851, 0.7961, 0.6902, 1)
-KeycapLabel/font_sizes/font_size = 18
-KeycapLabel/fonts/font = SubResource("FontVariation_11")
+KeycapLabel/font_sizes/font_size = 16
+KeycapLabel/fonts/font = ExtResource("tf_s700")
 Label/colors/font_color = Color(0.851, 0.7961, 0.6902, 1)
-Label/font_sizes/font_size = 22
-Label/fonts/font = SubResource("FontVariation_5")
+Label/font_sizes/font_size = 21
+Label/fonts/font = ExtResource("tf_b500")
 LevelNumber/base_type = &"Label"
 LevelNumber/colors/font_color = Color(0.102, 0.0706, 0.0549, 1)
-LevelNumber/font_sizes/font_size = 22
-LevelNumber/fonts/font = SubResource("FontVariation_7")
+LevelNumber/font_sizes/font_size = 20
+LevelNumber/fonts/font = ExtResource("tf_s700")
 LevelSmall/base_type = &"Label"
 LevelSmall/colors/font_color = Color(0.102, 0.0706, 0.0549, 1)
-LevelSmall/font_sizes/font_size = 13
-LevelSmall/fonts/font = SubResource("FontVariation_11")
+LevelSmall/font_sizes/font_size = 14
+LevelSmall/fonts/font = ExtResource("tf_b700")
 OptionButton/colors/font_color = Color(0.102, 0.0706, 0.0549, 1)
 OptionButton/colors/font_focus_color = Color(0.102, 0.0706, 0.0549, 1)
 OptionButton/colors/font_hover_color = Color(0.102, 0.0706, 0.0549, 1)
@@ -581,8 +527,8 @@ OptionButton/colors/font_hover_pressed_color = Color(0.102, 0.0706, 0.0549, 1)
 OptionButton/colors/font_pressed_color = Color(0.102, 0.0706, 0.0549, 1)
 OptionButton/constants/arrow_margin = 12
 OptionButton/constants/outline_size = 0
-OptionButton/font_sizes/font_size = 21
-OptionButton/fonts/font = SubResource("FontVariation_5")
+OptionButton/font_sizes/font_size = 20
+OptionButton/fonts/font = ExtResource("tf_b500")
 OptionButton/icons/arrow = ExtResource("50_x")
 OptionButton/styles/focus = SubResource("StyleBoxTexture_49")
 OptionButton/styles/hover = SubResource("StyleBoxTexture_49")
@@ -594,16 +540,16 @@ PaperButton/colors/font_focus_color = Color(0.102, 0.0706, 0.0549, 1)
 PaperButton/colors/font_hover_color = Color(0.102, 0.0706, 0.0549, 1)
 PaperButton/colors/font_pressed_color = Color(0.102, 0.0706, 0.0549, 1)
 PaperButton/constants/outline_size = 0
-PaperButton/font_sizes/font_size = 19
-PaperButton/fonts/font = SubResource("FontVariation_6")
+PaperButton/font_sizes/font_size = 18
+PaperButton/fonts/font = ExtResource("tf_b700")
 PaperButton/styles/focus = SubResource("StyleBoxEmpty_13")
 PaperButton/styles/hover = SubResource("StyleBoxTexture_45")
 PaperButton/styles/normal = SubResource("StyleBoxTexture_45")
 PaperButton/styles/pressed = SubResource("StyleBoxTexture_45")
 PopupMenu/colors/font_color = Color(0.102, 0.0706, 0.0549, 1)
 PopupMenu/colors/font_hover_color = Color(0.5569, 0.1216, 0.1333, 1)
-PopupMenu/font_sizes/font_size = 21
-PopupMenu/fonts/font = SubResource("FontVariation_5")
+PopupMenu/font_sizes/font_size = 20
+PopupMenu/fonts/font = ExtResource("tf_b500")
 PopupMenu/styles/hover = SubResource("StyleBoxFlat_53")
 PopupMenu/styles/panel = SubResource("StyleBoxTexture_52")
 PrimaryButton/base_type = &"Button"
@@ -618,14 +564,14 @@ PromptAction/base_type = &"Label"
 PromptAction/colors/font_color = Color(0.851, 0.7961, 0.6902, 1)
 PromptAction/colors/font_outline_color = Color(0.0549, 0.0392, 0.0471, 1)
 PromptAction/constants/outline_size = 3
-PromptAction/font_sizes/font_size = 22
-PromptAction/fonts/font = SubResource("FontVariation_6")
+PromptAction/font_sizes/font_size = 21
+PromptAction/fonts/font = ExtResource("tf_b600")
 PromptTarget/base_type = &"Label"
 PromptTarget/colors/font_color = Color(0.8039, 0.7216, 0.5804, 1)
 PromptTarget/colors/font_outline_color = Color(0.0549, 0.0392, 0.0471, 1)
 PromptTarget/constants/outline_size = 3
-PromptTarget/font_sizes/font_size = 17
-PromptTarget/fonts/font = SubResource("FontVariation_8")
+PromptTarget/font_sizes/font_size = 16
+PromptTarget/fonts/font = ExtResource("tf_i700")
 QuestListItem/base_type = &"Button"
 QuestListItem/styles/focus = SubResource("StyleBoxEmpty_13")
 QuestListItem/styles/hover = SubResource("StyleBoxTexture_41")
@@ -634,59 +580,59 @@ QuestListItem/styles/normal = SubResource("StyleBoxEmpty_13")
 QuestListItem/styles/pressed = SubResource("StyleBoxTexture_43")
 TagLabel/base_type = &"Label"
 TagLabel/colors/font_color = Color(0.9098, 0.8667, 0.7529, 1)
-TagLabel/font_sizes/font_size = 15
-TagLabel/fonts/font = SubResource("FontVariation_9")
+TagLabel/font_sizes/font_size = 14
+TagLabel/fonts/font = ExtResource("tf_i700")
 TagNewLabel/base_type = &"Label"
 TagNewLabel/colors/font_color = Color(0.851, 0.7961, 0.6902, 1)
-TagNewLabel/font_sizes/font_size = 20
-TagNewLabel/fonts/font = SubResource("FontVariation_6")
+TagNewLabel/font_sizes/font_size = 19
+TagNewLabel/fonts/font = ExtResource("tf_b600")
 TimerLabel/base_type = &"Label"
 TimerLabel/colors/font_color = Color(0.851, 0.7961, 0.6902, 1)
 TimerLabel/colors/font_outline_color = Color(0.0549, 0.0392, 0.0471, 1)
 TimerLabel/constants/outline_size = 4
-TimerLabel/font_sizes/font_size = 16
-TimerLabel/fonts/font = SubResource("FontVariation_6")
+TimerLabel/font_sizes/font_size = 15
+TimerLabel/fonts/font = ExtResource("tf_s700")
 ToastSub/base_type = &"Label"
 ToastSub/colors/font_color = Color(0.8039, 0.7216, 0.5804, 1)
 ToastSub/colors/font_outline_color = Color(0.0549, 0.0392, 0.0471, 1)
 ToastSub/constants/outline_size = 3
-ToastSub/font_sizes/font_size = 17
-ToastSub/fonts/font = SubResource("FontVariation_4")
+ToastSub/font_sizes/font_size = 16
+ToastSub/fonts/font = ExtResource("tf_b700")
 ToastTitle/base_type = &"Label"
 ToastTitle/colors/font_color = Color(0.851, 0.7961, 0.6902, 1)
 ToastTitle/colors/font_outline_color = Color(0.0549, 0.0392, 0.0471, 1)
 ToastTitle/constants/outline_size = 3
-ToastTitle/font_sizes/font_size = 22
-ToastTitle/fonts/font = SubResource("FontVariation_6")
+ToastTitle/font_sizes/font_size = 21
+ToastTitle/fonts/font = ExtResource("tf_b600")
 TooltipCode/base_type = &"Label"
 TooltipCode/colors/font_color = Color(0.8471, 0.8, 0.7216, 1)
-TooltipCode/font_sizes/font_size = 16
-TooltipCode/fonts/font = SubResource("FontVariation_6")
+TooltipCode/font_sizes/font_size = 15
+TooltipCode/fonts/font = ExtResource("tf_b700")
 TooltipLabel/colors/font_color = Color(0.102, 0.0706, 0.0549, 1)
 TooltipName/base_type = &"Label"
 TooltipName/colors/font_color = Color(0.9569, 0.9176, 0.8392, 1)
 TooltipName/colors/font_outline_color = Color(0.0549, 0.0392, 0.0471, 1)
 TooltipName/constants/outline_size = 3
-TooltipName/font_sizes/font_size = 32
-TooltipName/fonts/font = SubResource("FontVariation_11")
+TooltipName/font_sizes/font_size = 29
+TooltipName/fonts/font = ExtResource("tf_T")
 TooltipPanel/base_type = &"PanelContainer"
 TooltipPanel/styles/panel = SubResource("StyleBoxTexture_59")
 TrackerKind/base_type = &"Label"
 TrackerKind/colors/font_color = Color(0.5569, 0.1216, 0.1333, 1)
-TrackerKind/font_sizes/font_size = 20
-TrackerKind/fonts/font = SubResource("FontVariation_11")
+TrackerKind/font_sizes/font_size = 18
+TrackerKind/fonts/font = ExtResource("tf_b700")
 TrackerText/base_type = &"Label"
 TrackerText/colors/font_color = Color(0.102, 0.0706, 0.0549, 1)
-TrackerText/font_sizes/font_size = 23
-TrackerText/fonts/font = SubResource("FontVariation_5")
+TrackerText/font_sizes/font_size = 22
+TrackerText/fonts/font = ExtResource("tf_b500")
 TrackerTextBold/base_type = &"Label"
 TrackerTextBold/colors/font_color = Color(0.102, 0.0706, 0.0549, 1)
-TrackerTextBold/font_sizes/font_size = 23
-TrackerTextBold/fonts/font = SubResource("FontVariation_6")
+TrackerTextBold/font_sizes/font_size = 22
+TrackerTextBold/fonts/font = ExtResource("tf_s600")
 TrackerTitle/base_type = &"Label"
 TrackerTitle/colors/font_color = Color(0.102, 0.0706, 0.0549, 1)
-TrackerTitle/font_sizes/font_size = 40
-TrackerTitle/fonts/font = SubResource("FontVariation_11")
+TrackerTitle/font_sizes/font_size = 36
+TrackerTitle/fonts/font = ExtResource("tf_T")
 VScrollBar/styles/grabber = SubResource("StyleBoxTexture_57")
 VScrollBar/styles/grabber_highlight = SubResource("StyleBoxTexture_57")
 VScrollBar/styles/grabber_pressed = SubResource("StyleBoxTexture_57")
@@ -695,11 +641,11 @@ ValueLabel/base_type = &"Label"
 ValueLabel/colors/font_color = Color(0.851, 0.7961, 0.6902, 1)
 ValueLabel/colors/font_outline_color = Color(0.0549, 0.0392, 0.0471, 1)
 ValueLabel/constants/outline_size = 4
-ValueLabel/font_sizes/font_size = 19
-ValueLabel/fonts/font = SubResource("FontVariation_6")
+ValueLabel/font_sizes/font_size = 18
+ValueLabel/fonts/font = ExtResource("tf_s700")
 WhisperLabel/base_type = &"Label"
 WhisperLabel/colors/font_color = Color(0.9373, 0.8902, 0.949, 1)
 WhisperLabel/colors/font_outline_color = Color(0.0549, 0.0392, 0.0471, 1)
 WhisperLabel/constants/outline_size = 5
-WhisperLabel/font_sizes/font_size = 28
-WhisperLabel/fonts/font = SubResource("FontVariation_9")
+WhisperLabel/font_sizes/font_size = 27
+WhisperLabel/fonts/font = ExtResource("tf_i500")

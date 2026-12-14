@@ -9,7 +9,7 @@
 [ext_resource type="MeshLibrary" uid="uid://bb2j4sswll752" path="res://assets/meshes/map_object_library.meshlib" id="7_2a27j"]
 [ext_resource type="Shader" uid="uid://d3jxdmqjmfl5q" path="res://assets/shaders/enemy/hit_flash.gdshader" id="7_swhve"]
 [ext_resource type="Texture2D" uid="uid://bi7h01j3372lv" path="res://assets/characters/new_witch/spritesheets/new_witch_cast_ground.png" id="8_swhve"]
-[ext_resource type="PackedScene" uid="uid://b0s74132jvx2x" path="res://ui/scenes/hud/hud.tscn" id="13_f8gpv"]
+[ext_resource type="PackedScene" uid="uid://b6mm0ank7bul3" path="res://ui/scenes/hud/HUD.tscn" id="13_f8gpv"]
 [ext_resource type="Script" uid="uid://c1rvafamyl7fi" path="res://scripts/utils/tile_seam_fix.gd" id="13_n7tmx"]
 [ext_resource type="MeshLibrary" uid="uid://d2rox15qvxcc8" path="res://assets/meshes/HeMoc_DiaHinh_v2/HeMoc_DiaHinh_v2.meshlib" id="15_fcgcq"]
 [ext_resource type="MeshLibrary" uid="uid://cgxyy4vn4fiod" path="res://assets/meshes/drought_world_v2.meshlib" id="15_hyica"]
@@ -1178,8 +1178,6 @@ state_flag = "moc.bridge.fire_log_cleared"
 
 [node name="OpeningCutscene" parent="." unique_id=1992609552 instance=ExtResource("65_gatjw")]
 enabled = false
-skip_step_names = []
-skip_flags = []
 
 [node name="WaterCut" parent="OpeningCutscene" index="4" unique_id=1203457018 node_paths=PackedStringArray("pcam")]
 pcam = NodePath("../../PhantomCamera/WaterCamera")

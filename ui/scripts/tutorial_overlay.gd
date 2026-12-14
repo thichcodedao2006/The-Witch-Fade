@@ -7,6 +7,7 @@
 ## Nhấp chuột / Space / Enter / F: hiện hết chữ → sang bước sau. Giữ ESC: bỏ qua cả chuỗi.
 class_name TutorialOverlay
 extends CanvasLayer
+const _FONT_BOLD := preload("res://ui/theme/font_body_fira_700.tres")
 
 signal finished
 
@@ -30,8 +31,8 @@ static var active: TutorialOverlay = null
 @export var move_time := 0.45
 @export var chars_per_second := 45.0
 @export var talk_fps := 8.0
-@export var text_font_size := 26
-@export var name_font_size := 24
+@export var text_font_size := 25
+@export var name_font_size := 23
 @export var panel_width := 780.0
 @export var portrait_size := 150.0
 ## Khoảng cách khung thoại tới khung sáng / mép màn hình.
@@ -464,22 +465,21 @@ func _build() -> void:
 	# Chữ đậm cho [key] / [hl]: theme không có font đậm riêng thì làm đậm từ font thường.
 	var base_font := _text.get_theme_font("normal_font")
 	if base_font:
-		var bold := FontVariation.new()
-		bold.base_font = base_font
-		bold.variation_embolden = 0.9
-		_text.add_theme_font_override("bold_font", bold)
+		_text.add_theme_font_override("bold_font", _FONT_BOLD)
 
 	var foot := HBoxContainer.new()
 	col.add_child(foot)
 	_counter = Label.new()
-	_counter.add_theme_font_size_override("font_size", 18)
+	_counter.add_theme_font_size_override("font_size", 17)
+	_counter.add_theme_font_override("font", _FONT_BOLD)
 	_counter.add_theme_color_override("font_color", Color(1, 1, 1, 0.45))
 	foot.add_child(_counter)
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	foot.add_child(spacer)
 	_hint = Label.new()
-	_hint.add_theme_font_size_override("font_size", 18)
+	_hint.add_theme_font_size_override("font_size", 17)
+	_hint.add_theme_font_override("font", _FONT_BOLD)
 	_hint.add_theme_color_override("font_color", frame_color)
 	foot.add_child(_hint)
 	_layout_shades()
