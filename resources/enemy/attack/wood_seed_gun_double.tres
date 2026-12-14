@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QueenSkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/data/enemy/queen_skill_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://scenes/skills/enemy/moc/wood_stag/skills/stag_seed_gun_skill.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_data")
+params = {
+"gun_count": 2
+}
+id = &"MHB-06"
+display_name = "Súng Máy Hạt Đôi"
+element = 2
+power = Array[float]([1.2, 1.2])
+cooldown = Array[float]([2.5, 2.5])
+knockback = Array[float]([0.0, 0.0])
+scene = ExtResource("2_scene")

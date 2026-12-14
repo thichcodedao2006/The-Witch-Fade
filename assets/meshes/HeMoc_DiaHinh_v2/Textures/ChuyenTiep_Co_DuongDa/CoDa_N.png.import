@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://rm4v1a4b4yo6"
 path.bptc="res://.godot/imported/CoDa_N.png-62528fd85dcf4b12aa2b39e346b80955.bptc.ctex"
+path.astc="res://.godot/imported/CoDa_N.png-62528fd85dcf4b12aa2b39e346b80955.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/HeMoc_DiaHinh_v2/Textures/ChuyenTiep_Co_DuongDa/CoDa_N.png"
-dest_files=["res://.godot/imported/CoDa_N.png-62528fd85dcf4b12aa2b39e346b80955.bptc.ctex"]
+dest_files=["res://.godot/imported/CoDa_N.png-62528fd85dcf4b12aa2b39e346b80955.bptc.ctex", "res://.godot/imported/CoDa_N.png-62528fd85dcf4b12aa2b39e346b80955.astc.ctex"]
 
 [params]
 

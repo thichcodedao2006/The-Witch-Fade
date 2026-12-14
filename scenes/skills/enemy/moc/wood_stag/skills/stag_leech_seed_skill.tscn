@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/skills/enemy/moc/wood_stag/skills/stag_leech_seed_skill.gd" id="1_s"]
+[ext_resource type="Resource" path="res://resources/combat/status/leech_stag.tres" id="2_st"]
+[ext_resource type="Resource" uid="uid://ctulsf28u5p6q" path="res://resources/combat/status/root.tres" id="3_root"]
+
+[node name="stag_leech_seed_skill" type="Node"]
+script = ExtResource("1_s")
+leech_status = ExtResource("2_st")
+root_status = ExtResource("3_root")

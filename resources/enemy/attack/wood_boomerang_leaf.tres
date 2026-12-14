@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="QueenSkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/data/enemy/queen_skill_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://scenes/skills/enemy/moc/wood_stag/skills/stag_boomerang_leaf_skill.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_data")
+params = {}
+id = &"MHS-05"
+display_name = "Lá Hồi Chuyển"
+element = 2
+power = Array[float]([3.5, 3.5])
+cooldown = Array[float]([10.0, 10.0])
+knockback = Array[float]([2.0, 2.0])
+scene = ExtResource("2_scene")

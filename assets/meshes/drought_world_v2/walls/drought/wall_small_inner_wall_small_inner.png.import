@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b17mqgm62kihr"
 path.bptc="res://.godot/imported/wall_small_inner_wall_small_inner.png-8833b4b4498dcadf3ca28e47a71cb92b.bptc.ctex"
+path.astc="res://.godot/imported/wall_small_inner_wall_small_inner.png-8833b4b4498dcadf3ca28e47a71cb92b.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/drought_world_v2/walls/drought/wall_small_inner_wall_small_inner.png"
-dest_files=["res://.godot/imported/wall_small_inner_wall_small_inner.png-8833b4b4498dcadf3ca28e47a71cb92b.bptc.ctex"]
+dest_files=["res://.godot/imported/wall_small_inner_wall_small_inner.png-8833b4b4498dcadf3ca28e47a71cb92b.bptc.ctex", "res://.godot/imported/wall_small_inner_wall_small_inner.png-8833b4b4498dcadf3ca28e47a71cb92b.astc.ctex"]
 
 [params]
 

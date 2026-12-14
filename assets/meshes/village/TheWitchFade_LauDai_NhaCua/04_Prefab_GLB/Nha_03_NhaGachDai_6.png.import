@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dsrni5epi57r8"
 path.bptc="res://.godot/imported/Nha_03_NhaGachDai_6.png-c5b1a1827881efd50958ad71b21287f5.bptc.ctex"
+path.astc="res://.godot/imported/Nha_03_NhaGachDai_6.png-c5b1a1827881efd50958ad71b21287f5.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/04_Prefab_GLB/Nha_03_NhaGachDai_6.png"
-dest_files=["res://.godot/imported/Nha_03_NhaGachDai_6.png-c5b1a1827881efd50958ad71b21287f5.bptc.ctex"]
+dest_files=["res://.godot/imported/Nha_03_NhaGachDai_6.png-c5b1a1827881efd50958ad71b21287f5.bptc.ctex", "res://.godot/imported/Nha_03_NhaGachDai_6.png-c5b1a1827881efd50958ad71b21287f5.astc.ctex"]
 
 [params]
 

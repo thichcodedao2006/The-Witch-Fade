@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cyroldrinkfh0"
 path.bptc="res://.godot/imported/forest_texture.png-5806ae8e5b7d3b344e631238377a06c1.bptc.ctex"
+path.astc="res://.godot/imported/forest_texture.png-5806ae8e5b7d3b344e631238377a06c1.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/forest/v1/01_Forest_Nature_KayKit/Textures/forest_texture.png"
-dest_files=["res://.godot/imported/forest_texture.png-5806ae8e5b7d3b344e631238377a06c1.bptc.ctex"]
+dest_files=["res://.godot/imported/forest_texture.png-5806ae8e5b7d3b344e631238377a06c1.bptc.ctex", "res://.godot/imported/forest_texture.png-5806ae8e5b7d3b344e631238377a06c1.astc.ctex"]
 
 [params]
 

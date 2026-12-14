@@ -214,7 +214,9 @@ func _on_damage_dealt(target: Node, result: DamageResult) -> void:
 	if result.packet and result.packet.is_reaction:
 		kind = "chi_mang"
 	
-	hud.spawn_damage(node.global_position + Vector3.UP, int(roundi(result.amount)), kind)
+	var h: Variant = node.get("damage_number_height")   # quái to (boss) tự khai báo độ cao số
+	var up := float(h) if h != null else 1.0
+	hud.spawn_damage(node.global_position + Vector3.UP * up, int(roundi(result.amount)), kind)
 
 func _on_prompt_shown(anchor: Node3D, text: String, name_text: String) -> void:
 	var key := TWFSkillSlot.key_label(&"interact")

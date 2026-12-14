@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://p4pqdbe3wxm0"
 path.bptc="res://.godot/imported/mdvl_village_ceiling_beam_01_0.png-1a8140b013bfed3ad3edfee8a3c6cea2.bptc.ctex"
+path.astc="res://.godot/imported/mdvl_village_ceiling_beam_01_0.png-1a8140b013bfed3ad3edfee8a3c6cea2.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/meshes/village/02_Village_Builder_Avramnia/mdvl_village_ceiling_beam_01_0.png"
-dest_files=["res://.godot/imported/mdvl_village_ceiling_beam_01_0.png-1a8140b013bfed3ad3edfee8a3c6cea2.bptc.ctex"]
+dest_files=["res://.godot/imported/mdvl_village_ceiling_beam_01_0.png-1a8140b013bfed3ad3edfee8a3c6cea2.bptc.ctex", "res://.godot/imported/mdvl_village_ceiling_beam_01_0.png-1a8140b013bfed3ad3edfee8a3c6cea2.astc.ctex"]
 
 [params]
 

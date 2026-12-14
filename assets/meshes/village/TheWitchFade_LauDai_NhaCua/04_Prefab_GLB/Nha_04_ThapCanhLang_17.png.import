@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://danhih5px4o4b"
 path.bptc="res://.godot/imported/Nha_04_ThapCanhLang_17.png-48bf2afb696ac2f3b4412b2c98064b5b.bptc.ctex"
+path.astc="res://.godot/imported/Nha_04_ThapCanhLang_17.png-48bf2afb696ac2f3b4412b2c98064b5b.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/04_Prefab_GLB/Nha_04_ThapCanhLang_17.png"
-dest_files=["res://.godot/imported/Nha_04_ThapCanhLang_17.png-48bf2afb696ac2f3b4412b2c98064b5b.bptc.ctex"]
+dest_files=["res://.godot/imported/Nha_04_ThapCanhLang_17.png-48bf2afb696ac2f3b4412b2c98064b5b.bptc.ctex", "res://.godot/imported/Nha_04_ThapCanhLang_17.png-48bf2afb696ac2f3b4412b2c98064b5b.astc.ctex"]
 
 [params]
 

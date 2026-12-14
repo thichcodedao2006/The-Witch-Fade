@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c1l11c1jre1iv"
 path.bptc="res://.godot/imported/benchwood_benchwood_color.png-beb6c5fdcd9fe9ef93a3277bc8fb9c7f.bptc.ctex"
+path.astc="res://.godot/imported/benchwood_benchwood_color.png-beb6c5fdcd9fe9ef93a3277bc8fb9c7f.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/village/benchwood_benchwood_color.png"
-dest_files=["res://.godot/imported/benchwood_benchwood_color.png-beb6c5fdcd9fe9ef93a3277bc8fb9c7f.bptc.ctex"]
+dest_files=["res://.godot/imported/benchwood_benchwood_color.png-beb6c5fdcd9fe9ef93a3277bc8fb9c7f.bptc.ctex", "res://.godot/imported/benchwood_benchwood_color.png-beb6c5fdcd9fe9ef93a3277bc8fb9c7f.astc.ctex"]
 
 [params]
 

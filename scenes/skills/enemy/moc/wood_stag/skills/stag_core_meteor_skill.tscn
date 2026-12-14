@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/skills/enemy/moc/wood_stag/skills/stag_core_meteor_skill.gd" id="1_s"]
+[ext_resource type="Resource" uid="uid://bcotqfati5myn" path="res://resources/combat/status/poison.tres" id="2_poison"]
+[ext_resource type="Script" uid="uid://gprm48dq260n" path="res://resources/combat/status_data.gd" id="3_sd"]
+
+[node name="stag_core_meteor_skill" type="Node"]
+script = ExtResource("1_s")
+statuses = Array[ExtResource("3_sd")]([ExtResource("2_poison")])

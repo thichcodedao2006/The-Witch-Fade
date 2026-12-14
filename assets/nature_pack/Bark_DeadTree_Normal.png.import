@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://drv2hpgqm6tcn"
 path.bptc="res://.godot/imported/Bark_DeadTree_Normal.png-e72ec1bfa792e2f7c370933e6689eeed.bptc.ctex"
+path.astc="res://.godot/imported/Bark_DeadTree_Normal.png-e72ec1bfa792e2f7c370933e6689eeed.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/nature_pack/Bark_DeadTree_Normal.png"
-dest_files=["res://.godot/imported/Bark_DeadTree_Normal.png-e72ec1bfa792e2f7c370933e6689eeed.bptc.ctex"]
+dest_files=["res://.godot/imported/Bark_DeadTree_Normal.png-e72ec1bfa792e2f7c370933e6689eeed.bptc.ctex", "res://.godot/imported/Bark_DeadTree_Normal.png-e72ec1bfa792e2f7c370933e6689eeed.astc.ctex"]
 
 [params]
 

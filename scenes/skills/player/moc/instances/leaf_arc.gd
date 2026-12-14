@@ -72,6 +72,7 @@ func hit(hurt_area: Area3D) -> bool:
 func _on_hitted(area: Area3D) -> void:
 	if hit_effect:
 		var fx: Node3D = hit_effect.instantiate()
+		Vfx.draw_on_top(fx)
 		get_parent().add_child(fx)
 		fx.global_position = area.global_position + Vector3.UP * hit_effect_height
 

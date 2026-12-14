@@ -1,0 +1,276 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://d1141yxl7ontw"]
+
+[ext_resource type="Script" uid="uid://dbdhpf6wia4xe" path="res://scripts/enemy/data/enemy_attack.gd" id="1_atk"]
+[ext_resource type="Script" uid="uid://bf8c01vytth2w" path="res://scripts/enemy/data/enemy_data.gd" id="3_data"]
+[ext_resource type="Script" uid="uid://chvgrbydp4o5k" path="res://scripts/enemy/data/enemy_phase.gd" id="8_0d1dp"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/wood_leaf_swipe.tres" id="s0"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/wood_razor_leaf.tres" id="s1"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/wood_leech_seed.tres" id="s2"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/wood_seed_bomb.tres" id="s3"]
+[ext_resource type="Resource" uid="uid://c0fmogxhe2aqb" path="res://resources/enemy/attack/wood_solar_beam.tres" id="s4"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/wood_sleep_spore.tres" id="s5"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/wood_root_stomp.tres" id="s6"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/wood_seed_gun.tres" id="s7"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/wood_boomerang_leaf.tres" id="s8"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/wood_solar_track.tres" id="s9"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/wood_twister.tres" id="s10"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/wood_drain.tres" id="s11"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/wood_black_hole.tres" id="s12"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/wood_core_pulse.tres" id="s13"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/wood_gore_stomp.tres" id="s14"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/wood_seed_gun_double.tres" id="s15"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/wood_petal_storm.tres" id="s16"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/wood_frenzy_thorn.tres" id="s17"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/wood_solar_hunt.tres" id="s18"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/wood_black_hole3.tres" id="s19"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/wood_core_meteor.tres" id="s20"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/wood_supernova.tres" id="s21"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/wood_leap.tres" id="s22"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/wood_sun_ult.tres" id="s23"]
+
+[sub_resource type="Resource" id="Atk_0"]
+script = ExtResource("1_atk")
+skill = ExtResource("s0")
+anim = "antler_swipe"
+max_range = 3.5
+windup = 0.0
+recover = 0.15
+max_phase = 0
+
+[sub_resource type="Resource" id="Atk_1"]
+script = ExtResource("1_atk")
+skill = ExtResource("s1")
+anim = "antler_swipe"
+max_range = 9.8
+windup = 0.0
+recover = 0.15
+max_phase = 0
+
+[sub_resource type="Resource" id="Atk_2"]
+script = ExtResource("1_atk")
+skill = ExtResource("s2")
+anim = "throw"
+max_range = 40
+windup = 0.0
+recover = 0.2
+max_phase = 0
+
+[sub_resource type="Resource" id="Atk_3"]
+script = ExtResource("1_atk")
+skill = ExtResource("s3")
+anim = "throw"
+max_range = 40
+windup = 0.0
+recover = 0.2
+max_phase = 0
+
+[sub_resource type="Resource" id="Atk_4"]
+script = ExtResource("1_atk")
+skill = ExtResource("s4")
+anim = "shockwave"
+max_range = 40
+windup = 0.0
+recover = 0.2
+max_phase = 0
+
+[sub_resource type="Resource" id="Atk_5"]
+script = ExtResource("1_atk")
+skill = ExtResource("s5")
+anim = "shockwave"
+max_range = 40
+windup = 0.0
+recover = 0.2
+max_phase = 0
+
+[sub_resource type="Resource" id="Atk_6"]
+script = ExtResource("1_atk")
+skill = ExtResource("s6")
+anim = "root_summon"
+max_range = 6.0
+windup = 0.0
+recover = 0.1
+min_phase = 1
+max_phase = 1
+
+[sub_resource type="Resource" id="Atk_7"]
+script = ExtResource("1_atk")
+skill = ExtResource("s7")
+anim = "beam"
+max_range = 9.8
+windup = 0.0
+recover = 0.15
+min_phase = 1
+max_phase = 1
+
+[sub_resource type="Resource" id="Atk_8"]
+script = ExtResource("1_atk")
+skill = ExtResource("s8")
+anim = "antler_swipe"
+max_range = 40
+windup = 0.0
+recover = 0.2
+min_phase = 1
+
+[sub_resource type="Resource" id="Atk_9"]
+script = ExtResource("1_atk")
+skill = ExtResource("s9")
+anim = "shockwave"
+max_range = 40
+windup = 0.0
+recover = 0.2
+min_phase = 1
+max_phase = 1
+
+[sub_resource type="Resource" id="Atk_10"]
+script = ExtResource("1_atk")
+skill = ExtResource("s10")
+anim = "enrage"
+max_range = 40
+windup = 0.0
+recover = 0.2
+min_phase = 1
+
+[sub_resource type="Resource" id="Atk_11"]
+script = ExtResource("1_atk")
+skill = ExtResource("s11")
+anim = "beam"
+max_range = 40
+windup = 0.0
+recover = 0.2
+min_phase = 1
+
+[sub_resource type="Resource" id="Atk_12"]
+script = ExtResource("1_atk")
+skill = ExtResource("s12")
+anim = "shockwave"
+max_range = 40
+windup = 0.0
+recover = 0.2
+min_phase = 1
+max_phase = 1
+
+[sub_resource type="Resource" id="Atk_13"]
+script = ExtResource("1_atk")
+skill = ExtResource("s13")
+anim = "shockwave"
+max_range = 40
+windup = 0.0
+recover = 0.2
+min_phase = 1
+
+[sub_resource type="Resource" id="Atk_14"]
+script = ExtResource("1_atk")
+skill = ExtResource("s14")
+anim = "antler_swipe"
+max_range = 4.5
+windup = 0.0
+recover = 0.1
+min_phase = 2
+
+[sub_resource type="Resource" id="Atk_15"]
+script = ExtResource("1_atk")
+skill = ExtResource("s15")
+anim = "beam"
+max_range = 9.8
+windup = 0.0
+recover = 0.15
+min_phase = 2
+
+[sub_resource type="Resource" id="Atk_16"]
+script = ExtResource("1_atk")
+skill = ExtResource("s16")
+anim = "shockwave"
+max_range = 40
+windup = 0.0
+recover = 0.2
+min_phase = 2
+
+[sub_resource type="Resource" id="Atk_17"]
+script = ExtResource("1_atk")
+skill = ExtResource("s17")
+anim = "root_summon"
+max_range = 40
+windup = 0.0
+recover = 0.2
+min_phase = 2
+
+[sub_resource type="Resource" id="Atk_18"]
+script = ExtResource("1_atk")
+skill = ExtResource("s18")
+anim = "shockwave"
+max_range = 40
+windup = 0.0
+recover = 0.2
+min_phase = 2
+
+[sub_resource type="Resource" id="Atk_19"]
+script = ExtResource("1_atk")
+skill = ExtResource("s19")
+anim = "enrage"
+max_range = 40
+windup = 0.0
+recover = 0.2
+min_phase = 2
+
+[sub_resource type="Resource" id="Atk_20"]
+script = ExtResource("1_atk")
+skill = ExtResource("s20")
+anim = "enrage"
+max_range = 40
+windup = 0.0
+recover = 0.2
+min_phase = 2
+
+[sub_resource type="Resource" id="Atk_21"]
+script = ExtResource("1_atk")
+skill = ExtResource("s21")
+anim = "enrage"
+max_range = 40
+windup = 0.0
+recover = 0.2
+min_phase = 2
+
+[sub_resource type="Resource" id="Atk_22"]
+script = ExtResource("1_atk")
+skill = ExtResource("s22")
+anim = "leap"
+max_range = 40
+windup = 0.0
+recover = 0.2
+min_phase = 2
+
+[sub_resource type="Resource" id="Atk_23"]
+script = ExtResource("1_atk")
+skill = ExtResource("s23")
+anim = "enrage"
+max_range = 40
+windup = 0.0
+recover = 0.2
+min_phase = 2
+
+[sub_resource type="Resource" id="Resource_ur0kb"]
+script = ExtResource("8_0d1dp")
+below_health_ratio = 0.66
+metadata/_custom_type_script = "uid://chvgrbydp4o5k"
+
+[sub_resource type="Resource" id="Resource_a6e8p"]
+script = ExtResource("8_0d1dp")
+below_health_ratio = 0.33
+metadata/_custom_type_script = "uid://chvgrbydp4o5k"
+
+[resource]
+script = ExtResource("3_data")
+id = &"wood_stag"
+display_name = "Mộc Hươu"
+element = 2
+max_health = 6000.0
+defense = 10.0
+move_speed = 3.1
+lose_range = 60.0
+leash_range = 80.0
+attacks = Array[ExtResource("1_atk")]([SubResource("Atk_0"), SubResource("Atk_1"), SubResource("Atk_2"), SubResource("Atk_3"), SubResource("Atk_4"), SubResource("Atk_5"), SubResource("Atk_6"), SubResource("Atk_7"), SubResource("Atk_8"), SubResource("Atk_9"), SubResource("Atk_10"), SubResource("Atk_11"), SubResource("Atk_12"), SubResource("Atk_13"), SubResource("Atk_14"), SubResource("Atk_15"), SubResource("Atk_16"), SubResource("Atk_17"), SubResource("Atk_18"), SubResource("Atk_19"), SubResource("Atk_20"), SubResource("Atk_21"), SubResource("Atk_22"), SubResource("Atk_23")])
+phases = Array[ExtResource("8_0d1dp")]([SubResource("Resource_ur0kb"), SubResource("Resource_a6e8p")])
+hold_at_attack_range = true
+stagger_immune = true
+xp = 150
+is_boss = true

@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dfc3gow3r8564"
 path.bptc="res://.godot/imported/street_light_street_light_normal.png-244f3ab78a8c19e102c3e83a0aee93cc.bptc.ctex"
+path.astc="res://.godot/imported/street_light_street_light_normal.png-244f3ab78a8c19e102c3e83a0aee93cc.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/village/street_light_street_light_normal.png"
-dest_files=["res://.godot/imported/street_light_street_light_normal.png-244f3ab78a8c19e102c3e83a0aee93cc.bptc.ctex"]
+dest_files=["res://.godot/imported/street_light_street_light_normal.png-244f3ab78a8c19e102c3e83a0aee93cc.bptc.ctex", "res://.godot/imported/street_light_street_light_normal.png-244f3ab78a8c19e102c3e83a0aee93cc.astc.ctex"]
 
 [params]
 

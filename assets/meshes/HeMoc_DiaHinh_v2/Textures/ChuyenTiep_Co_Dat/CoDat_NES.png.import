@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dheo2ui28dsro"
 path.bptc="res://.godot/imported/CoDat_NES.png-e0a87674db1042805ff9685bae502987.bptc.ctex"
+path.astc="res://.godot/imported/CoDat_NES.png-e0a87674db1042805ff9685bae502987.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/HeMoc_DiaHinh_v2/Textures/ChuyenTiep_Co_Dat/CoDat_NES.png"
-dest_files=["res://.godot/imported/CoDat_NES.png-e0a87674db1042805ff9685bae502987.bptc.ctex"]
+dest_files=["res://.godot/imported/CoDat_NES.png-e0a87674db1042805ff9685bae502987.bptc.ctex", "res://.godot/imported/CoDat_NES.png-e0a87674db1042805ff9685bae502987.astc.ctex"]
 
 [params]
 

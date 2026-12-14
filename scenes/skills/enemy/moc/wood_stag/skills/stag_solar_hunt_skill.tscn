@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/skills/enemy/moc/wood_stag/skills/stag_solar_track_skill.gd" id="1_s"]
+[ext_resource type="Resource" uid="uid://bcotqfati5myn" path="res://resources/combat/status/poison.tres" id="2_poison"]
+[ext_resource type="Script" uid="uid://gprm48dq260n" path="res://resources/combat/status_data.gd" id="3_sd"]
+
+[node name="stag_solar_hunt_skill" type="Node"]
+script = ExtResource("1_s")
+turn_rate = 1.05
+fire_shake = 5.0
+hold_shake = 1.5
+beam_statuses = Array[ExtResource("3_sd")]([ExtResource("2_poison")])
+fire_time = 2.8
+width = 1.7

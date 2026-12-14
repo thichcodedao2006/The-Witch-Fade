@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://tot2sfywusan"
 path.bptc="res://.godot/imported/LauDai_02_ThanhLuyTron_TrenXuong.png-088ba582cc4a8fb166aa6e1762990af9.bptc.ctex"
+path.astc="res://.godot/imported/LauDai_02_ThanhLuyTron_TrenXuong.png-088ba582cc4a8fb166aa6e1762990af9.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/00_Preview/LauDai_02_ThanhLuyTron_TrenXuong.png"
-dest_files=["res://.godot/imported/LauDai_02_ThanhLuyTron_TrenXuong.png-088ba582cc4a8fb166aa6e1762990af9.bptc.ctex"]
+dest_files=["res://.godot/imported/LauDai_02_ThanhLuyTron_TrenXuong.png-088ba582cc4a8fb166aa6e1762990af9.bptc.ctex", "res://.godot/imported/LauDai_02_ThanhLuyTron_TrenXuong.png-088ba582cc4a8fb166aa6e1762990af9.astc.ctex"]
 
 [params]
 

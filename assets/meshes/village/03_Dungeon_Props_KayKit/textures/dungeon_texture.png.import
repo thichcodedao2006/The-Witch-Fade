@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dur6wi5qsnfbk"
 path.bptc="res://.godot/imported/dungeon_texture.png-8910dd8e45ec24122d318f739e54fccc.bptc.ctex"
+path.astc="res://.godot/imported/dungeon_texture.png-8910dd8e45ec24122d318f739e54fccc.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/village/03_Dungeon_Props_KayKit/textures/dungeon_texture.png"
-dest_files=["res://.godot/imported/dungeon_texture.png-8910dd8e45ec24122d318f739e54fccc.bptc.ctex"]
+dest_files=["res://.godot/imported/dungeon_texture.png-8910dd8e45ec24122d318f739e54fccc.bptc.ctex", "res://.godot/imported/dungeon_texture.png-8910dd8e45ec24122d318f739e54fccc.astc.ctex"]
 
 [params]
 

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/skills/enemy/moc/wood_stag/skills/stag_sleep_spore_skill.gd" id="1_s"]
+[ext_resource type="Resource" path="res://resources/combat/status/sleep.tres" id="2_st"]
+
+[node name="stag_sleep_spore_skill" type="Node"]
+script = ExtResource("1_s")
+sleep_status = ExtResource("2_st")
