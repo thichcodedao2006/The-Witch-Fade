@@ -1,0 +1,122 @@
+[gd_resource type="SpriteFrames" load_steps=16 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/monsters/moc/wood_stag/vfx/MHV-SLAM-L/MHV-SLAM-L_p1_sheet.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="At_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1968, 226, 284, 87)
+margin = Rect2(137, 74, 269, 135)
+
+[sub_resource type="AtlasTexture" id="At_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(2254, 226, 284, 87)
+margin = Rect2(137, 74, 269, 135)
+
+[sub_resource type="AtlasTexture" id="At_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1682, 226, 284, 103)
+margin = Rect2(137, 59, 269, 119)
+
+[sub_resource type="AtlasTexture" id="At_4"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1351, 226, 329, 134)
+margin = Rect2(112, 44, 224, 88)
+
+[sub_resource type="AtlasTexture" id="At_5"]
+atlas = ExtResource("1_sheet")
+region = Rect2(956, 226, 393, 158)
+margin = Rect2(80, 32, 160, 64)
+
+[sub_resource type="AtlasTexture" id="At_6"]
+atlas = ExtResource("1_sheet")
+region = Rect2(507, 226, 447, 178)
+margin = Rect2(53, 22, 106, 44)
+
+[sub_resource type="AtlasTexture" id="At_7"]
+atlas = ExtResource("1_sheet")
+region = Rect2(2701, 2, 485, 194)
+margin = Rect2(34, 14, 68, 28)
+
+[sub_resource type="AtlasTexture" id="At_8"]
+atlas = ExtResource("1_sheet")
+region = Rect2(2186, 2, 513, 205)
+margin = Rect2(20, 9, 40, 17)
+
+[sub_resource type="AtlasTexture" id="At_9"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1651, 2, 533, 212)
+margin = Rect2(10, 5, 20, 10)
+
+[sub_resource type="AtlasTexture" id="At_10"]
+atlas = ExtResource("1_sheet")
+region = Rect2(557, 2, 545, 218)
+margin = Rect2(4, 2, 8, 4)
+
+[sub_resource type="AtlasTexture" id="At_11"]
+atlas = ExtResource("1_sheet")
+region = Rect2(2, 2, 553, 222)
+
+[sub_resource type="AtlasTexture" id="At_12"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1104, 2, 545, 214)
+margin = Rect2(0, 1, 8, 8)
+
+[sub_resource type="AtlasTexture" id="At_13"]
+atlas = ExtResource("1_sheet")
+region = Rect2(2, 226, 503, 181)
+margin = Rect2(25, 27, 50, 41)
+
+[sub_resource type="AtlasTexture" id="At_14"]
+atlas = ExtResource("1_sheet")
+region = Rect2(3188, 2, 505, 181)
+margin = Rect2(24, 27, 48, 41)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_14")
+}],
+"loop": false,
+"name": &"play",
+"speed": 16.0
+}]

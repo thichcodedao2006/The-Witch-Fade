@@ -93,8 +93,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_m")
 script = ExtResource("1_m")
-editor_video_dir = "D:/Truongpham-code/Godot/Asset/Video/TheWitchFade"
-web_build = true
 
 [node name="Screen" type="Control" parent="." unique_id=757162568]
 texture_filter = 2
