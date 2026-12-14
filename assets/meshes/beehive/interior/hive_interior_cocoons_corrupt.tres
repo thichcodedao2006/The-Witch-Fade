@@ -12,6 +12,10 @@ shader_parameter/min_emission = 0.18
 shader_parameter/max_emission = 0.52
 shader_parameter/rim_power = 2.2
 shader_parameter/roughness_val = 0.35
+shader_parameter/enable_see_through = true
+shader_parameter/fade_opacity = 0.0
+shader_parameter/cutout_radius = 9.5
+shader_parameter/view_slope = 1.732
 
 [resource]
 _surfaces = [{

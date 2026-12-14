@@ -54,6 +54,8 @@ var _duck_tween: Tween
 
 var _pool_2d: Array[AudioStreamPlayer] = []
 var _pool_3d: Array[AudioStreamPlayer3D] = []
+var _dialog_voice: AudioStreamPlayer
+var _dialog_voice_streams: Dictionary = {}  # AudioStream -> bản sao đã bật loop
 var _last_time: Dictionary = {}             # SoundCue -> giây
 var _listener: AudioListener3D
 var _player: Node3D
@@ -89,6 +91,11 @@ func _ready() -> void:
 		p3.panning_strength = PANNING_STRENGTH
 		add_child(p3)
 		_pool_3d.append(p3)
+	_dialog_voice = AudioStreamPlayer.new()
+	_dialog_voice.name = "DialogVoice"
+	_dialog_voice.bus = "Voice"
+	_dialog_voice.volume_db = -80.0
+	add_child(_dialog_voice)
 	_listener = AudioListener3D.new()
 	add_child(_listener)
 	_setup_duck()
@@ -205,6 +212,57 @@ func stop_sound(id: StringName, fade := 0.1) -> void:
 		return
 	for p in _playing_of(cue):
 		_fade(p, -80.0, fade, true)
+
+# ======================= Voice hội thoại =======================
+
+## Phát voice hội thoại liên tục trong lúc chữ đang chạy:
+## - Chọn điểm bắt đầu ngẫu nhiên trong clip (tránh lặp cứng đầu file) + biến thiên nhẹ cao độ.
+## - Bật loop trên bản sao stream để câu dài hơn độ dài clip vẫn chạy mượt.
+func play_dialog_voice(id: StringName, fade_in := 0.03) -> void:
+	var cue := _cue(id)
+	if cue == null or _dialog_voice == null:
+		stop_dialog_voice(0.05)
+		return
+	var base_stream := cue.pick()
+	if base_stream == null:
+		stop_dialog_voice(0.05)
+		return
+	var stream := _get_looping_voice_stream(base_stream)
+	var old_tw: Variant = _dialog_voice.get_meta(&"fade", null)
+	if old_tw is Tween and (old_tw as Tween).is_valid():
+		(old_tw as Tween).kill()
+	_dialog_voice.remove_meta(&"fade")
+	_dialog_voice.stop()
+	_dialog_voice.stream = stream
+	_dialog_voice.bus = cue.bus
+	_dialog_voice.pitch_scale = cue.pitch * (1.0 + randf_range(-cue.random_pitch, cue.random_pitch))
+	var target_db := cue.volume_db + randf_range(-cue.random_volume_db, cue.random_volume_db)
+	var length := stream.get_length()
+	var start_pos := randf_range(0.0, maxf(0.0, length - 0.35)) if length > 0.5 else 0.0
+	_dialog_voice.volume_db = -80.0 if fade_in > 0.0 else target_db
+	_dialog_voice.play(start_pos)
+	if fade_in > 0.0:
+		_fade(_dialog_voice, target_db, fade_in)
+
+func stop_dialog_voice(fade_out := 0.08) -> void:
+	if _dialog_voice == null or not _dialog_voice.playing:
+		return
+	_fade(_dialog_voice, -80.0, fade_out, true)
+
+func _get_looping_voice_stream(base_stream: AudioStream) -> AudioStream:
+	if _dialog_voice_streams.has(base_stream):
+		return _dialog_voice_streams[base_stream]
+	var dup := base_stream.duplicate() as AudioStream
+	if dup == null:
+		return base_stream
+	if dup is AudioStreamMP3:
+		(dup as AudioStreamMP3).loop = true
+	elif dup is AudioStreamOggVorbis:
+		(dup as AudioStreamOggVorbis).loop = true
+	elif dup is AudioStreamWAV:
+		(dup as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD
+	_dialog_voice_streams[base_stream] = dup
+	return dup
 
 func play_cue(cue: SoundCue) -> AudioStreamPlayer:
 	if not _can_play(cue):

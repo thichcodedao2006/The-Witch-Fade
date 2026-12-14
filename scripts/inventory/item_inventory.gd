@@ -139,4 +139,5 @@ func load_save_data(saved: Dictionary) -> void:
 			_new_items[k] = true
 	gold = int(saved.get("gold", 0))
 	gold_changed.emit(gold, 0)
+	EventBus.gold_changed.emit(self, gold, 0)
 	new_items_changed.emit(has_new_items())

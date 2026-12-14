@@ -24,6 +24,10 @@
 [ext_resource type="Resource" path="res://resources/audio/cues/enemy/enemy_aggro_bee.tres" id="c_enemy_aggro_bee"]
 [ext_resource type="Resource" path="res://resources/audio/cues/enemy/enemy_aggro_elite_bee.tres" id="c_enemy_aggro_elite_bee"]
 [ext_resource type="Resource" path="res://resources/audio/cues/enemy/queen_bee_roar.tres" id="c_queen_bee_roar"]
+[ext_resource type="Resource" path="res://resources/audio/cues/dialog/dialog_voice_main.tres" id="c_dialog_voice_main"]
+[ext_resource type="Resource" path="res://resources/audio/cues/dialog/dialog_voice_man.tres" id="c_dialog_voice_man"]
+[ext_resource type="Resource" path="res://resources/audio/cues/dialog/dialog_voice_woman.tres" id="c_dialog_voice_woman"]
+[ext_resource type="Resource" path="res://resources/audio/cues/dialog/dialog_voice_entity.tres" id="c_dialog_voice_entity"]
 
 [resource]
 script = ExtResource("1_lib")
@@ -49,6 +53,10 @@ cues = Dictionary[StringName, ExtResource("2_cue")]({
 &"player_dash": ExtResource("c_player_dash"),
 &"enemy_aggro_bee": ExtResource("c_enemy_aggro_bee"),
 &"enemy_aggro_elite_bee": ExtResource("c_enemy_aggro_elite_bee"),
-&"queen_bee_roar": ExtResource("c_queen_bee_roar")
+&"queen_bee_roar": ExtResource("c_queen_bee_roar"),
+&"dialog_voice_main": ExtResource("c_dialog_voice_main"),
+&"dialog_voice_man": ExtResource("c_dialog_voice_man"),
+&"dialog_voice_woman": ExtResource("c_dialog_voice_woman"),
+&"dialog_voice_entity": ExtResource("c_dialog_voice_entity")
 })
 metadata/_custom_type_script = "uid://k183g7vmgbum"
