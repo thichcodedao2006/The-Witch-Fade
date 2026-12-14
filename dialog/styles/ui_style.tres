@@ -31,7 +31,7 @@ overrides = {
 "box_modulate_global_color": "false",
 "box_panel": "\"res://dialog/styles/dialog_panel.tres\"",
 "box_size": "Vector2(448, 76)",
-"name_label_color_mode": "2",
+"name_label_color_mode": "1",
 "name_label_custom_color": "Color(0.28104097, 0.925, 0.15609375, 1)",
 "name_label_custom_size": "10.0",
 "name_label_use_global_size": "false",

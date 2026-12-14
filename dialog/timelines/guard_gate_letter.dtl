@@ -1,8 +1,8 @@
 # Lính canh cổng Mộc Thành — tiếp nhận Thư giới thiệu từ người chơi (MQ-MOC-06 mục tiêu 1).
 
-gate_guard_old: Ngươi là ai? Vì sao lại tới cổng Mộc Thành?
-witch: Tôi tới đây để gặp Chủ thành. Đây là thư giới thiệu của tôi từ Trưởng làng Giao Thương.
-gate_guard_old (surprised): Hừm... đúng là dấu ấn của Trưởng làng Giao Thương.
+gate_guard_old: Ngươi là ai? Vì sao lại tới cổng [b][color=#1B5E3A]Mộc Thành[/color][/b]?
+witch: Tôi tới đây để gặp [b][color=#7A1C3E]Chủ thành[/color][/b]. Đây là [b][color=#8A4B08]thư giới thiệu[/color][/b] của tôi từ [b][color=#7A1C3E]Trưởng làng[/color][/b] Giao Thương.
+gate_guard_old (surprised): Hừm... đúng là dấu ấn của [b][color=#7A1C3E]Trưởng làng[/color][/b] Giao Thương.
 gate_guard_old: Ngài đứng đây chờ một lát để chúng tôi mang thư vào xác nhận.
 [signal arg="item:take:thu_gioi_thieu:1"]
 [signal arg="quest:objective:mq_moc_06:0"]

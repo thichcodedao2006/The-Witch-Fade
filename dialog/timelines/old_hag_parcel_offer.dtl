@@ -1,8 +1,8 @@
-old_hag: À phải rồi, cậu có định ghé qua làng Giao Thương không?
-old_hag: Tôi có một bọc quà nhỏ muốn gửi cho trưởng làng bên đó. Từ ngày lũ ong kéo về, chẳng ai trong làng dám đi xa nữa.
-old_hag: Cậu mang qua giúp tôi được chứ? Làng ấy ở phía Tây, cứ qua cây cầu là tới.
+old_hag: À phải rồi, cậu có định ghé qua [b][color=#1B5E3A]làng Giao Thương[/color][/b] không?
+old_hag: Tôi có một bọc quà nhỏ muốn gửi cho [b][color=#7A1C3E]trưởng làng[/color][/b] bên đó. Từ ngày [b][color=#7A1C3E]lũ ong[/color][/b] kéo về, chẳng ai trong làng dám đi xa nữa.
+old_hag: Cậu mang qua giúp tôi được chứ? Làng ấy ở [b][color=#1B5E3A]phía Tây[/color][/b], cứ qua cây cầu là tới.
 - Được thôi, để tôi mang qua.
-	old_hag: Cảm ơn cậu nhiều lắm. Nhớ trao tận tay trưởng làng giúp tôi nhé.
+	old_hag: Cảm ơn cậu nhiều lắm. Nhớ trao tận tay [b][color=#7A1C3E]trưởng làng[/color][/b] giúp tôi nhé.
 	[signal arg="item:give:qua_truong_lao:1"]
 	[signal arg="quest:start:sq_moc_06"]
 - Để lúc khác vậy.

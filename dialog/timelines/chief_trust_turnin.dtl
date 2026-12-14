@@ -2,6 +2,6 @@
 
 village_chief: Khỏi cần cậu nói, tiếng lành đồn nhanh lắm — bà con vừa sang kể cậu xông xáo giúp họ gọn gàng thế nào.
 witch: Vậy giờ dân làng đã yên tâm chưa?
-village_chief: Hoàn toàn rồi. Quả thật trước đây tôi có phần đa nghi, mong cậu bỏ qua. Cầm lấy chút tiền công này gọi là tấm lòng của Làng Giao Thương.
+village_chief: Hoàn toàn rồi. Quả thật trước đây tôi có phần đa nghi, mong cậu bỏ qua. Cầm lấy chút tiền công này gọi là tấm lòng của [b][color=#1B5E3A]Làng Giao Thương[/color][/b].
 [signal arg="quest:complete:mq_moc_02"]
-village_chief: Giờ tôi có thể tin tưởng giao việc lớn cho cậu được rồi. Cậu cứ nghỉ chân lấy sức đi, lát nữa tôi sẽ bàn với cậu chuyện lần tìm manh mối bầy ong trong Rừng Mật Tây.
+village_chief: Giờ tôi có thể tin tưởng giao việc lớn cho cậu được rồi. Cậu cứ nghỉ chân lấy sức đi, lát nữa tôi sẽ bàn với cậu chuyện lần tìm manh mối [b][color=#7A1C3E]bầy ong[/color][/b] trong [b][color=#1B5E3A]Rừng Mật Tây[/color][/b].

@@ -1177,7 +1177,6 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 277.6958, 1.1, 174.65675)
 state_flag = "moc.bridge.fire_log_cleared"
 
 [node name="OpeningCutscene" parent="." unique_id=1992609552 instance=ExtResource("65_gatjw")]
-enabled = false
 skip_step_names = []
 skip_flags = []
 

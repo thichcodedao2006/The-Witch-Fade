@@ -1,9 +1,9 @@
 # Trưởng làng Giao Thương — nhận lại MQ-MOC-03B nếu người chơi hoãn ở lần trước.
 
-village_chief: Cậu sẵn sàng đi thu thập nguyên liệu chế Thuốc Mỡ Sáp Thảo Dược chưa? Cần 3 Thảo Dược Đậm Mùi và 4 Sáp Ong Cứng ở Rừng Mật Tây, rồi nhờ Thợ Thủ Công chế thuốc.
+village_chief: Cậu sẵn sàng đi thu thập nguyên liệu chế [b][color=#8A4B08]Thuốc Mỡ Sáp Thảo Dược[/color][/b] chưa? Cần 3 [b][color=#8A4B08]Thảo Dược Đậm Mùi[/color][/b] và 4 [b][color=#8A4B08]Sáp Ong Cứng[/color][/b] ở [b][color=#1B5E3A]Rừng Mật Tây[/color][/b], rồi nhờ [b][color=#7A1C3E]Thợ Thủ Công[/color][/b] chế thuốc.
 
 - Tôi đi chuẩn bị ngay đây.
-	village_chief: Tốt lắm. Dùng phép Hỏa đốt các tổ ong nhỏ sẽ lấy được Sáp Ong Cứng nhanh hơn đấy.
+	village_chief: Tốt lắm. Dùng phép Hỏa đốt các [b][color=#1B5E3A]tổ ong[/color][/b] nhỏ sẽ lấy được [b][color=#8A4B08]Sáp Ong Cứng[/color][/b] nhanh hơn đấy.
 	[signal arg="quest:start:mq_moc_03b"]
 - Chờ tôi thêm lát nữa.
 	village_chief: Không sao, khi nào tiện hãy quay lại nhận.
