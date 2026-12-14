@@ -36,3 +36,9 @@ SFX:
 - Tiếng chim: mixkit-forest-birds-ambience-1210
 - Tiếng ếch: freesound_community-frogs-and-birds-chirping-in-the-background-26050
 - Tiếng dân làng nói chuyện trong làng: freesound_community-farmers-market-18075
+
+- Voice hội thoại (bus Voice):
++ Nhân vật chính (Witch / Malric): main_voice_dialog
++ NPC nam: man_voice_dialog
++ NPC nữ: woman_voice_dialog
++ Thực thể (???): entity_voice_dialog
