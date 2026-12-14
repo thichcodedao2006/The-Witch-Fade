@@ -5,6 +5,10 @@ render_mode unshaded, cull_disabled;
 uniform sampler2D sprite_texture : source_color, filter_nearest;
 uniform vec4 flash_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
 uniform float flash_amount : hint_range(0.0, 1.0) = 0.0;
+// Tan biến khi Boss bị hạ (0 = nguyên vẹn, 1 = tan biến hoàn toàn).
+uniform float dissolve_amount : hint_range(0.0, 1.0) = 0.0;
+uniform vec4 dissolve_edge_color : source_color = vec4(1.0, 0.74, 0.28, 1.0);
+uniform float dissolve_edge_width : hint_range(0.01, 0.35) = 0.16;
 
 // Làm tối toàn cảnh (ulti, cutscene). 0 = bình thường, 1 = tối hẳn.
 // Đăng ký trong Project Settings → Shader Globals (tên world_dim, kiểu float, mặc định 0).
@@ -12,10 +16,27 @@ global uniform float world_dim;
 // 1 = sprite này không bị làm tối (Player trong lúc ulti).
 // Đặt riêng cho từng sprite ở mục Instance Shader Parameters.
 instance uniform float dim_exempt = 0.0;
+// Nghiêng sprite trong mặt phẳng màn hình (radian) — dùng cho lúc Ong Chúa bay lảo đảo.
+instance uniform float sprite_tilt = 0.0;
 
 varying float depth_pull;
+varying vec2 v_local_xy;
+
+float hash21(vec2 p) {
+	p = fract(p * vec2(123.34, 456.21));
+	p += dot(p, p + 45.32);
+	return fract(p.x * p.y);
+}
 
 void vertex() {
+	v_local_xy = VERTEX.xy;
+	if (abs(sprite_tilt) > 0.0001) {
+		float c = cos(sprite_tilt);
+		float s = sin(sprite_tilt);
+		vec2 pivot = vec2(0.0, 2.0);
+		vec2 rel = VERTEX.xy - pivot;
+		VERTEX.xy = vec2(rel.x * c - rel.y * s, rel.x * s + rel.y * c) + pivot;
+	}
 	float scale_x = length(MODEL_MATRIX[0].xyz);
 	float scale_y = length(MODEL_MATRIX[1].xyz);
 	float scale_z = length(MODEL_MATRIX[2].xyz);
@@ -43,6 +64,24 @@ void fragment() {
 
 	// Màu gốc (nhân modulate) → chớp trắng khi trúng đòn
 	vec3 col = mix(tex.rgb * COLOR.rgb, flash_color.rgb, flash_amount);
+
+	// Hiệu ứng tan biến pixel-art kèm viền sáng rực (Ong Chúa bị hạ gục)
+	if (dissolve_amount > 0.001) {
+		float n_fine = hash21(floor(v_local_xy * 12.0));
+		float n_coarse = hash21(floor(v_local_xy * 4.5));
+		float noise = n_fine * 0.62 + n_coarse * 0.38;
+		float height_bias = clamp(v_local_xy.y * 0.16, 0.0, 1.0);
+		float mask = noise * 0.62 + height_bias * 0.38;
+		float cut = dissolve_amount * (1.0 + dissolve_edge_width);
+		float edge = mask - cut;
+		if (edge < 0.0) {
+			discard;
+		}
+		if (edge < dissolve_edge_width) {
+			float glow = 1.0 - (edge / dissolve_edge_width);
+			col = mix(col, dissolve_edge_color.rgb * 2.2, smoothstep(0.0, 0.75, glow));
+		}
+	}
 
 	// Làm tối toàn cảnh, trừ sprite được miễn
 	col *= 1.0 - world_dim * (1.0 - dim_exempt);

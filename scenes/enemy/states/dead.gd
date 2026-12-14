@@ -9,7 +9,6 @@ func _enter() -> void:
 	var e := enemy()
 	e.stop_horizontal()
 	e.velocity = Vector3.ZERO
-	e.play_anim(e.anim_die)
 
 	# Không nhận đòn, không phát hiện người chơi, không cản đường nữa
 	if e.hurt_area:
@@ -19,6 +18,13 @@ func _enter() -> void:
 	if body_shape:
 		e.gravity_enabled = false                          # tắt va chạm thì phải tắt cả trọng lực
 		body_shape.set_deferred("disabled", true)
+
+	# Boss có cutscene chết riêng: không phát sớm anim_die để tránh lặp 2 lần
+	if e.has_method("handles_custom_death") and e.handles_custom_death():
+		e.start_custom_death()
+		return
+
+	e.play_anim(e.anim_die)
 
 	if e.data and e.data.defeat_flag != "":
 		WorldState.set_flag(e.data.defeat_flag, true)
