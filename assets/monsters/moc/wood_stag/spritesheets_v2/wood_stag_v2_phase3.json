@@ -1,0 +1,141 @@
+{
+ "frame_size": 448,
+ "ground_y": 418,
+ "pivot": [
+  224,
+  418
+ ],
+ "direction_order": [
+  "down",
+  "down_right",
+  "right",
+  "up_right",
+  "up",
+  "up_left",
+  "left",
+  "down_left"
+ ],
+ "note": "Mỗi animation một file PNG: hàng = hướng, cột = khung. Sinh từ rig_mh3 + mh_anim.js",
+ "animations": {
+  "idle": {
+   "file": "wood_stag_v2_phase3_idle.png",
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "hit_time": null,
+   "desc": "đứng thở (theo rig gốc)"
+  },
+  "paw": {
+   "file": "wood_stag_v2_phase3_paw.png",
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "hit_time": null,
+   "desc": "cào đất (theo rig gốc)"
+  },
+  "walk": {
+   "file": "wood_stag_v2_phase3_walk.png",
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "hit_time": null,
+   "desc": "đi 4 nhịp: sau-trái → trước-trái → sau-phải → trước-phải, đầu gật theo bước"
+  },
+  "charge": {
+   "file": "wood_stag_v2_phase3_charge.png",
+   "frames": 6,
+   "fps": 14,
+   "loop": true,
+   "hit_time": null,
+   "desc": "phi nước đại: cúi gạc chĩa tới, thân bập bênh, có pha bốn chân rời đất"
+  },
+  "charge_windup": {
+   "file": "wood_stag_v2_phase3_charge_windup.png",
+   "frames": 10,
+   "fps": 12,
+   "loop": false,
+   "hit_time": null,
+   "desc": "ngẩng nhẹ lấy đà → cúi gạc chĩa tới, lùi trọng tâm, chân trước cào đất liên tục cho tới khi lao"
+  },
+  "skid": {
+   "file": "wood_stag_v2_phase3_skid.png",
+   "frames": 5,
+   "fps": 12,
+   "loop": false,
+   "hit_time": null,
+   "desc": "phanh gấp sau cú lao: chân trước chống, hông hạ, bụi văng"
+  },
+  "antler_swipe": {
+   "file": "wood_stag_v2_phase3_antler_swipe.png",
+   "frames": 7,
+   "fps": 14,
+   "loop": false,
+   "hit_time": 0.2,
+   "desc": "ngửa đầu vặn gạc về sau (lấy đà) → quét gạc xuống chéo cực nhanh (khung trúng 0,2 s) → giữ 1 nhịp → thu về"
+  },
+  "root_summon": {
+   "file": "wood_stag_v2_phase3_root_summon.png",
+   "frames": 10,
+   "fps": 12,
+   "loop": false,
+   "hit_time": 0.45,
+   "desc": "hạ người → chồm hai chân trước lên cao → nện xuống (khung chạm đất 0,45 s), đầu cúi theo lực → hồi"
+  },
+  "shockwave": {
+   "file": "wood_stag_v2_phase3_shockwave.png",
+   "frames": 8,
+   "fps": 10,
+   "loop": false,
+   "hit_time": null,
+   "desc": "thu người rồi ưỡn ngực, ngẩng gạc, chân trụ dạng ra, thân rung — tư thế niệm phép (phấn hoa, bào tử, xả hạt, lõi ngực)"
+  },
+  "beam": {
+   "file": "wood_stag_v2_phase3_beam.png",
+   "frames": 8,
+   "fps": 12,
+   "loop": false,
+   "hit_time": null,
+   "desc": "ngửa đầu tụ sáng → đẩy đầu và gạc thẳng tới, chống chân trước, bị giật lùi liên tục khi tia bắn"
+  },
+  "throw": {
+   "file": "wood_stag_v2_phase3_throw.png",
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "hit_time": 0.25,
+   "desc": "cúi đầu xúc → hất gạc lên ném hạt/khối năng lượng (khung nhả 0,25 s)"
+  },
+  "enrage": {
+   "file": "wood_stag_v2_phase3_enrage.png",
+   "frames": 12,
+   "fps": 12,
+   "loop": false,
+   "hit_time": null,
+   "desc": "hạ người → chồm cao, ngửa cổ gầm, hai chân trước quẫy so le → nện xuống → hồi"
+  },
+  "leap": {
+   "file": "wood_stag_v2_phase3_leap.png",
+   "frames": 17,
+   "fps": 12,
+   "loop": false,
+   "hit_time": 1.1,
+   "desc": "nhún sâu → bật nhảy, chân sau duỗi → co bốn chân trên không → chúi mũi tiếp đất (khung chạm 1,1 s), lún người → hồi. Độ cao cung nhảy do game điều khiển"
+  },
+  "hurt": {
+   "file": "wood_stag_v2_phase3_hurt.png",
+   "frames": 4,
+   "fps": 12,
+   "loop": false,
+   "hit_time": null,
+   "desc": "giật bật ra sau, đầu hất lên"
+  },
+  "death": {
+   "file": "wood_stag_v2_phase3_death.png",
+   "frames": 16,
+   "fps": 10,
+   "loop": false,
+   "hit_time": null,
+   "desc": "loạng choạng ngửa ra → khuỵu gối trước → sụp chân sau → gục cổ xuống đất"
+  }
+ }
+}

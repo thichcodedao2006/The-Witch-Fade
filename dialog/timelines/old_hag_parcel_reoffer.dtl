@@ -1,6 +1,6 @@
-old_hag: Cậu định qua làng Giao Thương rồi sao? Bọc quà tôi nhờ hôm trước vẫn còn đây.
+old_hag: Cậu định qua [b][color=#1B5E3A]làng Giao Thương[/color][/b] rồi sao? Bọc quà tôi nhờ hôm trước vẫn còn đây.
 - Được, đưa tôi mang qua cho.
-	old_hag: Tốt quá. Trao tận tay trưởng làng giúp tôi nhé.
+	old_hag: Tốt quá. Trao tận tay [b][color=#7A1C3E]trưởng làng[/color][/b] giúp tôi nhé.
 	[signal arg="item:give:qua_truong_lao:1"]
 	[signal arg="quest:start:sq_moc_06"]
 - Chưa đâu bà.

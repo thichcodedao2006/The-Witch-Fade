@@ -11,11 +11,17 @@ extends CanvasLayer
 signal finished
 
 const THEME_PATH := "res://ui/theme/twf_theme.tres"
+const KEYCAP_TEX := preload("res://assets/ui/01_HUD/06_TuongTac/HUD_Keycap.png")
+const LMB_TEX := preload("res://assets/ui/Man_01_HUD/03_ThanhKyNang/SB_Key_LMB.png")
 ## Phím bấm [key]…[/key] và thông tin quan trọng [hl]…[/hl].
 const KEY_COLOR := "#FFD34D"
 const KEY_BG := "#4A3416"
 const HL_COLOR := "#7FE3D4"
 const ADVANCE_KEYS := [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER, KEY_F]
+const KEYBOARD_KEY_SET := ["Shift", "Space", "Tab", "Esc", "Ctrl", "Alt", "Enter"]
+
+static var _keycap_cache: Dictionary = {}
+static var _rmb_tex_cache: Texture2D = null
 
 ## Màn hướng dẫn đang chiếu (null = không có) — để hai chuỗi không chồng lên nhau.
 static var active: TutorialOverlay = null
@@ -152,14 +158,16 @@ func _move_spot(target: Variant) -> void:
 	_place_panel.call_deferred()
 
 func _show_text(step: TutorialStep) -> void:
-	_text.text = format_text(step.text)
-	_text.visible_ratio = 0.0
 	_portrait.texture = step.portrait if step.portrait else sequence.portrait
 	_name.text = sequence.speaker_name
 	if _type_tween and _type_tween.is_valid():
 		_type_tween.kill()
 	_typing = true
 	_hint.modulate.a = 0.0
+	_text.visible_ratio = 0.0
+	await _set_rich_content(step.text)
+	if not is_inside_tree() or _done:
+		return
 	_talk_timer.start()
 	var secs := maxf(0.1, _text.get_parsed_text().length() / maxf(chars_per_second, 1.0))
 	_type_tween = create_tween()
@@ -484,13 +492,118 @@ func _build() -> void:
 	foot.add_child(_hint)
 	_layout_shades()
 
-## [key]…[/key] → ô phím vàng đậm; [hl]…[/hl] → chữ xanh ngọc đậm.
+## [key]…[/key] → ô phím vàng đậm; [hl]…[/hl] → chữ xanh ngọc đậm (fallback thuần BBCode).
 static func format_text(s: String) -> String:
 	s = s.replace("[key]", "[b][bgcolor=%s][color=%s] " % [KEY_BG, KEY_COLOR])
 	s = s.replace("[/key]", " [/color][/bgcolor][/b]")
 	s = s.replace("[hl]", "[b][color=%s]" % HL_COLOR)
 	s = s.replace("[/hl]", "[/color][/b]")
 	return s
+
+static func _format_hl(s: String) -> String:
+	s = s.replace("[hl]", "[b][color=%s]" % HL_COLOR)
+	s = s.replace("[/hl]", "[/color][/b]")
+	return s
+
+static func _get_rmb_tex() -> Texture2D:
+	if _rmb_tex_cache != null:
+		return _rmb_tex_cache
+	var img := LMB_TEX.get_image()
+	if img:
+		var flipped := img.duplicate() as Image
+		flipped.flip_x()
+		_rmb_tex_cache = ImageTexture.create_from_image(flipped)
+	else:
+		_rmb_tex_cache = LMB_TEX
+	return _rmb_tex_cache
+
+static func _is_keyboard_key(label: String) -> bool:
+	return label.length() <= 2 or label in KEYBOARD_KEY_SET
+
+func _set_rich_content(raw_text: String) -> void:
+	_text.clear()
+	var pos := 0
+	while pos < raw_text.length():
+		var start := raw_text.find("[key]", pos)
+		if start == -1:
+			_text.append_text(_format_hl(raw_text.substr(pos)))
+			break
+		if start > pos:
+			_text.append_text(_format_hl(raw_text.substr(pos, start - pos)))
+		var end := raw_text.find("[/key]", start + 5)
+		if end == -1:
+			_text.append_text(_format_hl(raw_text.substr(start)))
+			break
+		var tag := raw_text.substr(start + 5, end - (start + 5)).strip_edges()
+		await _append_key_token(tag)
+		pos = end + 6
+
+func _append_key_token(tag: String) -> void:
+	match tag:
+		"Chuột trái":
+			_text.add_image(LMB_TEX, 34, 34, Color.WHITE, INLINE_ALIGNMENT_CENTER)
+		"Chuột phải":
+			_text.add_image(_get_rmb_tex(), 34, 34, Color.WHITE, INLINE_ALIGNMENT_CENTER)
+		"Giữ chuột trái":
+			_text.append_text("[b][color=%s]Giữ [/color][/b]" % KEY_COLOR)
+			_text.add_image(LMB_TEX, 34, 34, Color.WHITE, INLINE_ALIGNMENT_CENTER)
+		"Kéo":
+			_text.add_image(LMB_TEX, 34, 34, Color.WHITE, INLINE_ALIGNMENT_CENTER)
+			_text.append_text("[b][color=%s] Kéo[/color][/b]" % KEY_COLOR)
+		_:
+			if _is_keyboard_key(tag):
+				var tex := await _get_keycap_tex(tag)
+				if tex:
+					_text.add_image(tex, 0, 0, Color.WHITE, INLINE_ALIGNMENT_CENTER)
+				else:
+					_text.append_text("[b][bgcolor=%s][color=%s] %s [/color][/bgcolor][/b]" % [KEY_BG, KEY_COLOR, tag])
+			else:
+				_text.append_text("[b][bgcolor=%s][color=%s] %s [/color][/bgcolor][/b]" % [KEY_BG, KEY_COLOR, tag])
+
+func _get_keycap_tex(label: String) -> Texture2D:
+	if _keycap_cache.has(label):
+		return _keycap_cache[label] as Texture2D
+	if not is_inside_tree():
+		return null
+	var w := 36 if label.length() == 1 else maxi(52, label.length() * 14 + 22)
+	var h := 36
+	var vp := SubViewport.new()
+	vp.size = Vector2i(w, h)
+	vp.transparent_bg = true
+	vp.disable_3d = true
+	vp.gui_disable_input = true
+	vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+	var bg := NinePatchRect.new()
+	bg.texture = KEYCAP_TEX
+	bg.patch_margin_left = 10
+	bg.patch_margin_top = 10
+	bg.patch_margin_right = 10
+	bg.patch_margin_bottom = 10
+	bg.size = Vector2(w, h)
+	vp.add_child(bg)
+
+	var lbl := Label.new()
+	lbl.text = label
+	lbl.size = Vector2(w, h - 3)
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lbl.add_theme_font_size_override("font_size", 20 if label.length() <= 2 else 17)
+	lbl.add_theme_color_override("font_color", Color("#FFE7B0"))
+	var bold_f := _text.get_theme_font("bold_font")
+	if bold_f:
+		lbl.add_theme_font_override("font", bold_f)
+	vp.add_child(lbl)
+
+	add_child(vp)
+	await RenderingServer.frame_post_draw
+	var img := vp.get_texture().get_image()
+	vp.queue_free()
+	if img == null or img.is_empty():
+		return null
+	var tex := ImageTexture.create_from_image(img)
+	_keycap_cache[label] = tex
+	return tex
 
 # =================== Nội bộ ===================
 

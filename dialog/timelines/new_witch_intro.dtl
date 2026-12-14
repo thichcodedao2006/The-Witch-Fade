@@ -13,9 +13,9 @@ entity: Vậy thì đừng để những vùng đất khác chịu chung số ph
 new_witch (angry): Ta sẽ không để hắn chặt thêm một cái cây nào nữa.
 entity: Bình tĩnh đã. Với sức cậu bây giờ, xông thẳng vào kinh thành chỉ là tự sát.
 new_witch (disappointed): ...Ngươi nói đúng. Đến cả một ngọn lửa nhỏ ta còn điều khiển chưa vững.
-entity: Phía nam là vùng đất của nguyên tố Mộc. Nếu tìm được nơi Mộc còn tụ lại, cậu sẽ mạnh lên.
-new_witch (talk_0): Vậy thì đi về phía nam.
+entity: [b][color=#1B5E3A]Phía nam[/color][/b] là vùng đất của nguyên tố Mộc. Nếu tìm được nơi Mộc còn tụ lại, cậu sẽ mạnh lên.
+new_witch (talk_0): Vậy thì đi về [b][color=#1B5E3A]phía nam[/color][/b].
 entity: Nhớ kéo mũ trùm lên. Cái áo choàng đó trông còn đáng ngờ hơn cả cậu.
 new_witch (funny): Ngươi chê áo của ta đấy à? Nó vừa cứu ta khỏi ba mũi tên đấy nhé.
 new_witch (happy): Đi thôi. Lần này ta sẽ không chạy trốn nữa.
-new_witch (neutral): ...Mà khoan, phía nam là hướng nào nhỉ?
+new_witch (neutral): ...Mà khoan, [b][color=#1B5E3A]phía nam[/color][/b] là hướng nào nhỉ?

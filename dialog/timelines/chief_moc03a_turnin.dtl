@@ -1,16 +1,16 @@
 # Trưởng làng Giao Thương — hoàn thành MQ-MOC-03A và mở MQ-MOC-03B.
 
-witch: Tôi đã leo hết ba tầng Rừng Mật Tây, cứu anh tiều phu trên tầng hai và đánh tan đội Ong Tinh Anh canh giữ trên đỉnh rồi.
+witch: Tôi đã leo hết ba tầng [b][color=#1B5E3A]Rừng Mật Tây[/color][/b], cứu anh tiều phu trên tầng hai và đánh tan đội [b][color=#7A1C3E]Ong Tinh Anh[/color][/b] canh giữ trên đỉnh rồi.
 village_chief: Cậu tìm thấy tổ chính của chúng rồi sao?
-witch: Con Ong Tinh Anh cuối cùng hoảng loạn bay rút thẳng vào một cửa hang ngụy trang kỹ ngay dưới tán cây lá vàng lớn trên tầng ba. Xung quanh gốc cây bị cày xới nặng lắm — có luồng ma lực tha hóa làm chấn động hang ngầm bên dưới.
-entity: Khí tức tha hóa và hơi nọc từ cửa hang đó đậm đặc đến mức không thể bước vào tay không được. Cả bầy đang dốc sức bảo vệ Ong Chúa bên trong.
-village_chief: Thảo nào... Nếu hơi nọc dày đặc đến thế mà cậu xông thẳng vào hang lúc này thì rất dễ kiệt sức trước khi tới được chỗ Ong Chúa.
+witch: [b][color=#7A1C3E]Con Ong Tinh Anh[/color][/b] cuối cùng hoảng loạn bay rút thẳng vào một cửa hang ngụy trang kỹ ngay dưới tán cây lá vàng lớn trên tầng ba. Xung quanh gốc cây bị cày xới nặng lắm — có luồng ma lực tha hóa làm chấn động hang ngầm bên dưới.
+entity: Khí tức tha hóa và hơi nọc từ cửa hang đó đậm đặc đến mức không thể bước vào tay không được. Cả bầy đang dốc sức bảo vệ [b][color=#7A1C3E]Ong Chúa[/color][/b] bên trong.
+village_chief: Thảo nào... Nếu hơi nọc dày đặc đến thế mà cậu xông thẳng vào hang lúc này thì rất dễ kiệt sức trước khi tới được chỗ [b][color=#7A1C3E]Ong Chúa[/color][/b].
 [signal arg="quest:complete:mq_moc_03a"]
-village_chief: Trước kia Thợ Thủ Công trong làng từng chế được một loại Thuốc Mỡ Sáp Thảo Dược — mùi hăng của nó át được luồng khí nọc ngoài cửa hang, lại giảm hẳn độ rát của nọc Ong Chúa.
-village_chief: Nguyên liệu đều nằm ngay trong Rừng Mật Tây thôi\: 3 bó Thảo Dược Đậm Mùi và 4 mảng Sáp Ong Cứng. Nếu lúc nãy trên đường leo rừng cậu đã gom sẵn được một ít thì càng đỡ công đấy — gom đủ rồi mang sang nhờ Thợ Thủ Công nấu giúp một lọ nhé!
+village_chief: Trước kia [b][color=#7A1C3E]Thợ Thủ Công[/color][/b] trong làng từng chế được một loại [b][color=#8A4B08]Thuốc Mỡ Sáp Thảo Dược[/color][/b] — mùi hăng của nó át được luồng khí nọc ngoài cửa hang, lại giảm hẳn độ rát của nọc [b][color=#7A1C3E]Ong Chúa[/color][/b].
+village_chief: Nguyên liệu đều nằm ngay trong [b][color=#1B5E3A]Rừng Mật Tây[/color][/b] thôi\: [b][color=#1A4A7A]3 bó[/color][/b] [b][color=#8A4B08]Thảo Dược Đậm Mùi[/color][/b] và [b][color=#1A4A7A]4 mảng[/color][/b] [b][color=#8A4B08]Sáp Ong Cứng[/color][/b]. Nếu lúc nãy trên đường leo rừng cậu đã gom sẵn được một ít thì càng đỡ công đấy — gom đủ rồi mang sang nhờ [b][color=#7A1C3E]Thợ Thủ Công[/color][/b] nấu giúp một lọ nhé!
 
 - Ý hay đấy, tôi đi kiểm tra nguyên liệu và chế thuốc ngay.
-	village_chief: Cứ ghé tầng 2 hái thêm thảo dược hoặc đốt các cụm tổ sáp nhỏ nếu còn thiếu nhé. Chế xong thuốc mỡ thì báo tôi một tiếng.
+	village_chief: Cứ ghé [b][color=#1B5E3A]tầng 2[/color][/b] hái thêm [b][color=#8A4B08]thảo dược[/color][/b] hoặc đốt các cụm tổ sáp nhỏ nếu còn thiếu nhé. Chế xong thuốc mỡ thì báo tôi một tiếng.
 	[signal arg="quest:start:mq_moc_03b"]
 - Để tôi chuẩn bị thêm chút nữa rồi nhận.
 	village_chief: Được thôi, chuẩn bị kỹ vẫn hơn. Khi nào muốn chế thuốc cứ quay lại bảo tôi.
