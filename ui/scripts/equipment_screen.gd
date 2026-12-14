@@ -45,8 +45,6 @@ var _slot_filter := ""
 var _equip_slots := {}     # slot_key -> TWFItemSlot
 var _stat_rows := {}       # stat_key -> TWFStatRow
 var _action_popup: PanelContainer
-var _action_title: Label
-var _action_sub: Label
 var _action_buttons: VBoxContainer
 var _selected_slot: TWFItemSlot = null
 var _selected_item: Dictionary = {}
@@ -90,40 +88,21 @@ func _build_action_popup() -> void:
 	_action_popup.name = "ActionPopup"
 	_action_popup.visible = false
 	_action_popup.z_index = 25
-	_action_popup.custom_minimum_size = Vector2(256, 0)
 	var sb := StyleBoxTexture.new()
 	sb.texture = POPUP_TEX
 	sb.texture_margin_left = 18.0
 	sb.texture_margin_top = 18.0
 	sb.texture_margin_right = 18.0
 	sb.texture_margin_bottom = 18.0
-	sb.content_margin_left = 18.0
-	sb.content_margin_top = 14.0
-	sb.content_margin_right = 18.0
-	sb.content_margin_bottom = 16.0
+	sb.content_margin_left = 20.0
+	sb.content_margin_top = 18.0
+	sb.content_margin_right = 20.0
+	sb.content_margin_bottom = 18.0
 	_action_popup.add_theme_stylebox_override("panel", sb)
-
-	var vbox := VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 8)
-	_action_popup.add_child(vbox)
-
-	_action_title = Label.new()
-	_action_title.theme_type_variation = &"InkHeading"
-	_action_title.add_theme_font_size_override("font_size", 20)
-	_action_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	vbox.add_child(_action_title)
-
-	_action_sub = Label.new()
-	_action_sub.theme_type_variation = &"InkSmall"
-	_action_sub.add_theme_font_size_override("font_size", 15)
-	vbox.add_child(_action_sub)
-
-	var sep := HSeparator.new()
-	vbox.add_child(sep)
 
 	_action_buttons = VBoxContainer.new()
 	_action_buttons.add_theme_constant_override("separation", 6)
-	vbox.add_child(_action_buttons)
+	_action_popup.add_child(_action_buttons)
 
 	add_child(_action_popup)
 
@@ -131,11 +110,15 @@ func _make_popup_button(label_text: String, primary: bool, disabled_btn: bool, c
 	var btn := Button.new()
 	btn.text = label_text
 	btn.disabled = disabled_btn
-	btn.custom_minimum_size = Vector2(216, 40)
+	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	btn.mouse_default_cursor_shape = Control.CURSOR_ARROW if disabled_btn else Control.CURSOR_POINTING_HAND
 	btn.add_theme_font_size_override("font_size", 18)
 	btn.add_theme_font_override("font", _FONT_BOLD)
 	var bg := StyleBoxFlat.new()
+	bg.content_margin_left = 18.0
+	bg.content_margin_right = 18.0
+	bg.content_margin_top = 5.0
+	bg.content_margin_bottom = 5.0
 	bg.corner_radius_top_left = 6
 	bg.corner_radius_top_right = 6
 	bg.corner_radius_bottom_left = 6
@@ -190,46 +173,35 @@ func _open_action_popup(s: TWFItemSlot, is_equipped_slot: bool) -> void:
 		_action_buttons.remove_child(c)
 		c.queue_free()
 
-	_action_title.text = String(item.get("name", ""))
 	var player_lv: int = int(_data.get("level", 1))
 
 	if is_eq:
-		var slot_name: String = TWFItemTooltip.SLOT_NAME.get(String(item.get("slot", "")), "")
-		_action_sub.text = "Đang trang bị · %s" % slot_name if is_equipped_slot else "Trang bị · %s" % slot_name
 		if is_equipped_slot:
 			var slot_key := String(item.get("slot", ""))
-			_action_buttons.add_child(_make_popup_button("Tháo trang bị", true, false, func():
+			_action_buttons.add_child(_make_popup_button("Tháo", true, false, func():
 				unequip_requested.emit(slot_key)))
 		else:
 			var req: int = int(item.get("req_level", 1))
 			var lv_ok := player_lv >= req
-			var lbl := "Mặc trang bị" if lv_ok else "Mặc (Cần Cấp %d)" % req
+			var lbl := "Mặc" if lv_ok else "Mặc (Cấp %d)" % req
 			_action_buttons.add_child(_make_popup_button(lbl, true, not lv_ok, func():
 				equip_requested.emit(id)))
 		var locked: bool = bool(item.get("locked", false))
-		_action_buttons.add_child(_make_popup_button("Mở khoá" if locked else "Khoá trang bị", false, false, func():
+		_action_buttons.add_child(_make_popup_button("Mở khoá" if locked else "Khoá", false, false, func():
 			lock_toggled.emit(id)))
 		_preview_equipment_stats(item)
 	else:
-		var cnt: int = int(item.get("count", 1))
-		_action_sub.text = "Vật phẩm tiêu hao · ×%d" % cnt
-		_action_buttons.add_child(_make_popup_button("Dùng ngay", true, false, func():
+		_action_buttons.add_child(_make_popup_button("Dùng", true, false, func():
 			use_requested.emit(id)))
-		var k1 := TWFSkillSlot.key_label(QuickSlots.ACTIONS[0])
-		var k2 := TWFSkillSlot.key_label(QuickSlots.ACTIONS[1])
-		_action_buttons.add_child(_make_popup_button("Gán ô nhanh [%s]" % (k1 if k1 != "" else "1"), false, false, func():
-			QuickSlots.set_id(0, StringName(id))))
-		_action_buttons.add_child(_make_popup_button("Gán ô nhanh [%s]" % (k2 if k2 != "" else "2"), false, false, func():
-			QuickSlots.set_id(1, StringName(id))))
 
 	_action_popup.modulate.a = 0.0
 	_action_popup.visible = true
-	_action_popup.size = Vector2(256, 0)
+	_action_popup.size = Vector2.ZERO
 	_action_popup.reset_size()
 	await get_tree().process_frame
 	if not is_instance_valid(_action_popup) or not _action_popup.visible or not is_instance_valid(s):
 		return
-	_action_popup.size = Vector2(256, 0)
+	_action_popup.size = Vector2.ZERO
 	_action_popup.reset_size()
 	var slot_w := book.control_width_in_page(s, self)
 	var at := book.control_to_page_local(s, self) + Vector2(slot_w + 14.0, -8.0)

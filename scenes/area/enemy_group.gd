@@ -74,8 +74,8 @@ var _harass_timer := 0.0
 var _respawned := 0
 
 func _ready() -> void:
-	if _is_finished():
-		queue_free()                     # đã dọn sạch / quest đã xong
+	if _is_finished() or _is_blocked():
+		queue_free()                     # đã dọn sạch / quest đã xong / bị chặn bởi block_flags
 		return
 	var dead := _dead_slots()
 	var index := 0
@@ -250,14 +250,17 @@ func _can_respawn(slot: Slot) -> bool:
 		return false
 	return not _is_on_screen(slot.pos)
 
+func _is_blocked() -> bool:
+	for f in block_flags:
+		if WorldState.is_set(f):
+			return true
+	return false
+
 func _flags_allow() -> bool:
 	for f in require_flags:
 		if not WorldState.is_set(f):
 			return false
-	for f in block_flags:
-		if WorldState.is_set(f):
-			return false
-	return true
+	return not _is_blocked()
 
 ## Chỗ sinh (kể cả lề quanh nó) có lọt vào khung hình camera không.
 func _is_on_screen(pos: Vector3) -> bool:

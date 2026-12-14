@@ -38,7 +38,7 @@ overrides = {
 "custom_bold_italic_font": "\"res://ui/theme/font_body_fira_italic_700.tres\"",
 "custom_italic_font": "\"res://ui/theme/font_body_fira_italic_500.tres\"",
 "custom_normal_font": "\"res://ui/theme/font_body_fira_500.tres\"",
-"name_label_color_mode": "2",
+"name_label_color_mode": "1",
 "name_label_custom_color": "Color(0.28104097, 0.925, 0.15609375, 1)",
 "name_label_custom_size": "10.0",
 "name_label_customfont": "\"res://ui/theme/font_body_fira_700.tres\"",

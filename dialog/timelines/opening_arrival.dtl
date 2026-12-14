@@ -1,4 +1,4 @@
-entity: Vùng đất ngươi đang đặt chân được gọi là Mộc Quốc. Nhưng kể từ khi nhà vua lên nắm quyền, Mộc Quốc đã dần mất đi chính sức sống của nó.
+entity: Vùng đất ngươi đang đặt chân được gọi là [b][color=#1B5E3A]Mộc Quốc[/color][/b]. Nhưng kể từ khi nhà vua lên nắm quyền, [b][color=#1B5E3A]Mộc Quốc[/color][/b] đã dần mất đi chính sức sống của nó.
 entity: Từ bây giờ, ngươi sẽ có một khởi đầu mới. Nhưng đừng quên khế ước của chúng ta.
 entity: Ta sẽ đi cùng ngươi, và theo dõi từng phần năng lượng mà ngươi thu được.
 [signal arg="flag:story.entity_joined"]
