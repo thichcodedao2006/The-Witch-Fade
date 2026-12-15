@@ -17,7 +17,7 @@ Yêu cầu người chơi chứng minh năng lực trước khi được Trưở
 
 Điều tra nguyên nhân bầy Ong rừng tấn công và tiến vào dungeon tổ Ong chúa.
 
-Hoàn thành tuyến nhiệm vụ mở đầu để tiếp tục hành trình đến Mộc Thành, xin phép tiến vào Rừng Linh Mộc, tìm Người giữ lễ ẩn cư, chuẩn bị nghi lễ triệu hiện và đối đầu Mộc Hươu để nhận Mảnh chìa khóa Mộc.
+Hoàn thành tuyến nhiệm vụ mở đầu để tiếp tục hành trình đến Mộc Thành, xin phép tiến vào Rừng Mộc Linh, tìm Người giữ lễ ẩn cư trong hang động, lấy Nước Thần, chuẩn bị nghi lễ triệu hiện tại miếu thờ trên núi và đối đầu Mộc Hươu trên đỉnh núi cao nhất để nhận Mảnh chìa khóa Mộc.
 
 **2\. Chú thích vị trí trên bản đồ**
 
@@ -28,9 +28,9 @@ Hoàn thành tuyến nhiệm vụ mở đầu để tiếp tục hành trình đ
 | 3 | Làng Giao Thương | Khu vực gặp Trưởng làng, nhận nhiệm vụ và điều tra bầy Ong. |
 | 4 | Khu rừng 1 | Khu vực khám phá, chiến đấu và thực hiện nhiệm vụ. |
 | 5 | Mộc Thành | Kinh đô hệ Mộc, nơi tiếp tục tuyến nhiệm vụ chính. |
-| 6 | Rừng Linh Mộc | Cánh rừng cổ linh thiêng phía sau Mộc Thành (lãnh địa của Mộc Hươu), nơi khám phá, tìm Người giữ lễ ẩn cư, thu thập nguyên liệu nghi lễ và chuẩn bị đối đầu Boss. |
-| 7 | Chỗ vào đánh Boss | Khu vực lối vào di tích cổ và địa điểm cử hành nghi lễ dẫn tới trận chiến Boss. |
-| 8 | Chỗ đánh Boss cuối | Khu vực diễn ra trận chiến với Boss cuối (Mộc Hươu). |
+| 6 | Rừng Mộc Linh | Cánh rừng cổ linh thiêng phía sau Mộc Thành (lãnh địa của Mộc Hươu). Gồm khe suối dưới chân thác (lối vào hang động của Người giữ lễ) và đồng cỏ quanh hồ suối thiêng (khu vực thu thập nguyên liệu nghi lễ). |
+| 7 | Miếu thờ trên núi | Miếu cổ trên bãi bằng của cụm núi giữa (lên bằng cầu/bậc gỗ), gần đỉnh núi cao nhất; nơi cử hành nghi lễ triệu hiện Mộc Hươu. |
+| 8 | Đỉnh núi cao nhất | Cao nguyên lớn phía Tây, bao quanh bởi vách đá; đấu trường Boss cuối (Mộc Hươu). |
 
 Các địa điểm phụ chưa có số riêng:
 
@@ -40,7 +40,9 @@ E – Khu vực nhiệm vụ phụ: Các điểm thu thập vật phẩm, tiêu 
 
 F – Dungeon tổ Ong chúa: Khu vực hang động dưới lòng đất, nơi diễn ra trận chiến với Ong chúa.
 
-Các ký hiệu A, E, F chỉ dùng để phân biệt địa điểm phụ, không thay thế các vị trí 1–8.
+H – Hang động Người giữ lễ (scene riêng): lối vào ở khe suối dưới chân thác thuộc vị trí 6; bên trong có nơi ẩn náu của Người giữ lễ, cánh cửa cổ có cơ quan giải đố và giếng thiêng chứa Nước Thần.
+
+Các ký hiệu A, E, F, H chỉ dùng để phân biệt địa điểm phụ, không thay thế các vị trí 1–8.
 
 **3\. Quest Flow – Tổng quan tuyến nhiệm vụ**
 
@@ -55,11 +57,13 @@ Các ký hiệu A, E, F chỉ dùng để phân biệt địa điểm phụ, kh�
 | 7 | 4 / F | Chuẩn bị và tiến vào dungeon tổ Ong | Được phép tiếp cận khu vực Ong chúa. |
 | 8 | F | Đánh bại Ong chúa | Hoàn thành tuyến nhiệm vụ Ong rừng. |
 | 9 | 3 | Quay về báo cáo Trưởng làng | Nhận thư giới thiệu đến Mộc Thành. |
-| 10 | 5 | Tiến vào Mộc Thành và xin phép vào Rừng Linh Mộc (MQ-MOC-06) | Được Chủ thành cho phép vào Rừng Linh Mộc và mở tuyến nhiệm vụ Mộc Hươu. |
-| 11 | 5 / 6 | Tìm Người giữ lễ ẩn cư (MQ-MOC-06A), chuẩn bị đồ tế lễ (MQ-MOC-06B), trang phục biểu diễn (MQ-MOC-06C) và mở lối vào nơi triệu hiện (MQ-MOC-06D) | Hoàn thành đầy đủ các điều kiện chuẩn bị cho nghi lễ triệu hiện Mộc Hươu. |
-| 12 | 7 | Cử hành nghi lễ triệu hiện Mộc Hươu (MQ-MOC-07) | Triệu hiện thành công Mộc Hươu và mở trận chiến Boss. |
-| 13 | 8 | Đối đầu và đánh bại Mộc Hươu (MQ-MOC-08) | Chấm dứt mối đe dọa trực tiếp từ Mộc Hươu. |
-| 14 | 5 | Quay về Mộc Thành báo cáo Chủ thành (MQ-MOC-09) | Nhận Mảnh chìa khóa Mộc và mở tiến trình sang khu vực nguyên tố tiếp theo. |
+| 10 | 5 | Tiến vào Mộc Thành và xin phép vào Rừng Mộc Linh (MQ-MOC-06) | Được Chủ thành cho phép vào Rừng Mộc Linh và mở tuyến nhiệm vụ Mộc Hươu. |
+| 11 | 6 / H | Tìm Người giữ lễ ẩn cư trong hang động sau khe suối và vượt thử thách đánh đuổi Lợn rừng (MQ-MOC-06A) | Người giữ lễ đồng ý tổ chức nghi lễ. |
+| 12 | H | Giải đố cánh cửa cổ sâu trong hang, lấy Nước Thần từ giếng thiêng (MQ-MOC-06B) | Có Nước Thần cho nghi lễ. |
+| 13 | 6 / 7 | Thu thập nguyên liệu lễ vật và lễ phục ở đồng cỏ, mang lên miếu (MQ-MOC-06C) | Hoàn tất chuẩn bị nghi lễ. |
+| 14 | 7 | Cử hành nghi lễ triệu hiện Mộc Hươu tại miếu (MQ-MOC-07) | Đất rung nhưng không có gì xuất hiện; Người giữ lễ chỉ đường lên đỉnh núi. |
+| 15 | 8 | Lên đỉnh núi, Mộc Hươu xuất hiện; đối đầu và đánh bại Mộc Hươu (MQ-MOC-08) | Chấm dứt mối đe dọa trực tiếp từ Mộc Hươu. |
+| 16 | 5 | Quay về Mộc Thành báo cáo Chủ thành (MQ-MOC-09) | Nhận Mảnh chìa khóa Mộc và mở tiến trình sang khu vực nguyên tố tiếp theo. |
 
 Lưu ý: Các nhiệm vụ tại vị trí 5–8 thuộc phần tiến triển cốt truyện Mộc Thành. Tuyến Ong chúa là phần mở đầu và không thay thế trận chiến Boss cuối tại vị trí 8\.
 
@@ -562,7 +566,7 @@ Mở tuyến nhiệm vụ tiếp theo tại vị trí 5\.
 
 Không cần tạo thêm sự kiện lớn sau khi Ong chúa bị tiêu diệt.
 
-**4.12. MQ-MOC-06 – Xin phép vào Rừng Linh Mộc**  
+**4.12. MQ-MOC-06 – Xin phép vào Rừng Mộc Linh**  
 **Vị trí:** 5 – Mộc Thành.
 
 **Mục đích:** Đưa người chơi đến Mộc Thành và thiết lập mục tiêu chính của khu vực.
@@ -583,199 +587,194 @@ Chờ lính canh xác nhận và cho phép vào thành.
 
 Gặp Chủ thành tại tòa thành chính.
 
-Xin phép vào Rừng Linh Mộc đang bị phong tỏa.
+Xin phép vào Rừng Mộc Linh đang bị phong tỏa.
 
 Chấp nhận nhiệm vụ giải quyết vấn đề liên quan đến Mộc Hươu.
 
-**Điều kiện hoàn thành:** Chủ thành cho phép người chơi vào Rừng Linh Mộc và giao nhiệm vụ.
+**Điều kiện hoàn thành:** Chủ thành cho phép người chơi vào Rừng Mộc Linh và giao nhiệm vụ.
 
-**Phần thưởng / mở khóa:** Mở quyền vào Rừng Linh Mộc và mở nhiệm vụ MQ-MOC-06A – Tìm người giữ lễ ẩn cư.
+**Phần thưởng / mở khóa:** Mở quyền vào Rừng Mộc Linh và mở nhiệm vụ MQ-MOC-06A – Tìm người giữ lễ ẩn cư.
 
-**Điểm kế tiếp:** 5 – Mộc Thành / 6 – Rừng Linh Mộc, tìm kiếm Người giữ lễ ẩn cư theo thông tin từ Chủ thành.
+**Điểm kế tiếp:** 5 – Mộc Thành / 6 – Rừng Mộc Linh, tìm kiếm Người giữ lễ ẩn cư theo thông tin từ Chủ thành.
 
 **Ghi chú thiết kế:** Khi ở riêng với người chơi, Chủ thành nói rõ lệnh chặt phá rừng vô tội vạ của Ilvaran đã phá hủy môi trường sống và xâm phạm vùng đất linh thiêng, khiến Mộc Hươu nổi giận.
 
 **4.13. MQ-MOC-06A – Tìm người giữ lễ ẩn cư**  
-**Vị trí:** 5 – Mộc Thành và 6 – Rừng Linh Mộc.
+**Vị trí:** 5 – Mộc Thành, 6 – Rừng Mộc Linh (khe suối dưới chân thác) và Hang động của Người giữ lễ (scene riêng).
 
-**Mục đích:** Tìm và thuyết phục người từng trông coi các nghi lễ thờ phụng Mộc Hươu tham gia tổ chức buổi lễ triệu hiện.
+**Mục đích:** Tìm và thuyết phục người từng trông coi các nghi lễ thờ phụng Mộc Hươu đứng ra tổ chức buổi lễ triệu hiện.
 
-**Điểm bắt đầu:** Mộc Thành; tiếp tục tại nơi ẩn náu trong Rừng Linh Mộc.
+**Điểm bắt đầu:** Mộc Thành; tiếp tục tại hang động phía sau khe suối trong Rừng Mộc Linh.
 
 **NPC nhận nhiệm vụ:** Chủ thành tại Mộc Thành.
 
-**NPC trả nhiệm vụ:** Người giữ lễ ẩn cư.
+**NPC trả nhiệm vụ:** Người giữ lễ ẩn cư (trong hang động).
 
-**Điều kiện mở khóa:** Hoàn thành MQ-MOC-06 – Xin phép vào Rừng Linh Mộc.
+**Điều kiện mở khóa:** Hoàn thành MQ-MOC-06 – Xin phép vào Rừng Mộc Linh.
 
-**Bối cảnh:** Sau khi Chúa Đế ban lệnh cấm thờ phụng các vị thần khác, việc trông coi điện thờ và tổ chức nghi lễ cho Mộc Hươu bị xem là hành vi cấm kỵ. Người từng phụ trách các nghi lễ buộc phải rời khỏi nơi ở cũ và sống ẩn mình trong rừng để tránh sự truy bắt.
-
-**Mục tiêu:**
-
-Nói chuyện với Chủ thành để nhận thông tin về người từng phụ trách nghi lễ Mộc Hươu.
-
-Tìm nơi ẩn náu của Người giữ lễ trong Rừng Linh Mộc dựa trên dấu hiệu được Chủ thành cung cấp.
-
-Thuyết phục Người giữ lễ tham gia tổ chức nghi lễ triệu hiện Mộc Hươu.
-
-Chấp nhận thử thách chứng minh năng lực do Người giữ lễ đưa ra.
-
-Đánh bại nhóm quái vật rừng đang đe dọa khu vực ẩn náu, sau đó quay lại nói chuyện với Người giữ lễ.
-
-**Điều kiện hoàn thành:** Người chơi vượt qua thử thách chiến đấu và Người giữ lễ đồng ý đứng ra tổ chức nghi lễ.
-
-**Phần thưởng / mở khóa:** Người giữ lễ trở thành NPC phụ trách nghi lễ; mở đồng thời các nhiệm vụ MQ-MOC-06B (Chuẩn bị đồ tế lễ), MQ-MOC-06C (Chuẩn bị trang phục biểu diễn) và MQ-MOC-06D (Mở lối vào nơi triệu hiện).
-
-**Điểm kế tiếp:** 5 – Mộc Thành (gặp Người chế biến lễ vật, Người biểu diễn nghi lễ) và 6 – Rừng Linh Mộc (lối vào di tích cổ).
-
-**Ghi chú thiết kế:** NPC được gọi là “Người giữ lễ ẩn cư” thay cho “Người tổ chức lễ”, nhằm thể hiện vai trò trông coi nghi thức cũ và tình trạng phải sống ẩn mình. Thử thách sức mạnh nên sử dụng các loại quái vật rừng đã có trong game để tránh phát sinh thêm loại kẻ địch mới.
-
-**4.14. MQ-MOC-06B – Chuẩn bị đồ tế lễ**  
-**Vị trí:** 5 – Mộc Thành và 6 – Rừng Linh Mộc.
-
-**Mục đích:** Thu thập nguyên liệu để chuẩn bị các món ăn dâng lễ và những vật phẩm cần thiết cho nghi thức triệu hiện Mộc Hươu.
-
-**Điểm bắt đầu:** Mộc Thành.
-
-**NPC nhận nhiệm vụ:** Người chế biến lễ vật tại Mộc Thành.
-
-**NPC trả nhiệm vụ:** Người chế biến lễ vật tại Mộc Thành.
-
-**Điều kiện mở khóa:** Hoàn thành MQ-MOC-06A – Tìm người giữ lễ ẩn cư.
-
-**Bối cảnh:** Người giữ lễ cho biết buổi lễ cần có các món ăn dâng cúng và vật phẩm tế lễ được chuẩn bị đúng cách. Người chơi được giới thiệu đến một người chuyên chế biến thức ăn và chuẩn bị lễ vật cho các nghi thức truyền thống. Tuy nhiên, do việc thờ phụng Mộc Hươu đã bị cấm, người này không còn dự trữ đủ nguyên liệu.
+**Bối cảnh:** Sau khi Chúa Đế ban lệnh cấm thờ phụng các vị thần khác, việc trông coi điện thờ và tổ chức nghi lễ cho Mộc Hươu bị xem là hành vi cấm kỵ. Người từng phụ trách các nghi lễ buộc phải rời khỏi nơi ở cũ và ẩn mình trong một hang động phía sau khe suối để tránh sự truy bắt của Tòa Dị Giáo.
 
 **Mục tiêu:**
 
-Tìm và nói chuyện với Người chế biến lễ vật tại Mộc Thành.
+Nói chuyện với Chủ thành để nhận thông tin về người từng phụ trách nghi lễ Mộc Hươu (gợi ý: “nơi dòng suối đổ xuống từ vách đá”).
 
-Nhận danh sách nguyên liệu cần thiết để chuẩn bị món ăn dâng lễ và đồ tế lễ.
+Đến khe suối dưới chân thác trong Rừng Mộc Linh và tìm lối vào hang động.
 
-Thu thập 3 Quả Mộc Chín tại các khu vực có cây ăn quả trong Rừng Linh Mộc.
+Tiến vào hang động, gặp và thuyết phục Người giữ lễ tham gia tổ chức nghi lễ triệu hiện Mộc Hươu.
 
-Thu thập 2 Nấm Sương và 2 Nhánh Hương Mộc tại các khu vực được đánh dấu.
+Nhận thử thách chứng minh năng lực: ra ngoài đánh đuổi đàn Lợn rừng hóa dữ đang phá phách khu vực khe suối.
 
-Mang toàn bộ nguyên liệu trở về giao cho Người chế biến lễ vật.
+Đánh bại đàn Lợn rừng (5 con), sau đó quay lại hang báo cho Người giữ lễ.
 
-Chờ NPC hoàn tất việc chế biến và nhận bộ đồ tế lễ.
+**Điều kiện hoàn thành:** Người chơi đánh bại đàn Lợn rừng, quay lại báo cáo và Người giữ lễ đồng ý đứng ra tổ chức nghi lễ.
 
-**Điều kiện hoàn thành:** Người chơi giao đủ nguyên liệu và nhận được bộ đồ tế lễ đã chuẩn bị.
+**Phần thưởng / mở khóa:** Người giữ lễ trở thành NPC phụ trách nghi lễ; mở MQ-MOC-06B – Mở cánh cửa giếng thiêng. Đề xuất: 120 vàng, 300 XP.
 
-**Phần thưởng / mở khóa:** Nhận Đồ Tế Lễ; hoàn thành một trong các điều kiện chuẩn bị cho MQ-MOC-07 – Cử hành nghi lễ triệu hiện Mộc Hươu.
+**Điểm kế tiếp:** Phần sâu bên trong hang động.
 
-**Ghi chú thiết kế:** Tên và số lượng nguyên liệu là đề xuất ban đầu, có thể điều chỉnh theo mật độ tài nguyên và thời lượng di chuyển. NPC đảm nhiệm cả phần chế biến món ăn dâng lễ lẫn chuẩn bị vật phẩm tế lễ.
+**Ghi chú thiết kế:**
 
-**4.15. MQ-MOC-06C – Chuẩn bị trang phục biểu diễn**  
-**Vị trí:** 5 – Mộc Thành và 6 – Rừng Linh Mộc.
+Hang động là scene riêng; lối vào đặt ở khe suối dưới chân thác (góc Đông Bắc của Rừng Mộc Linh, gần Mộc Thành).
 
-**Mục đích:** Tìm người biểu diễn cho buổi lễ và hỗ trợ họ chuẩn bị trang phục nghi lễ.
+Thử thách chỉ dùng Lợn rừng (quái đã có trong game), không tạo kẻ địch mới. Đàn Lợn rừng chỉ xuất hiện quanh khe suối khi người chơi đã nhận thử thách; nếu lưu/tải giữa chừng thì xuất hiện lại phần còn thiếu.
 
-**Điểm bắt đầu:** Mộc Thành.
+Khoảng cách từ cửa hang tới nơi Người giữ lễ ngồi cần ngắn, để việc ra ngoài đánh quái rồi quay lại báo không gây mệt.
 
-**NPC nhận nhiệm vụ:** Người biểu diễn nghi lễ tại Mộc Thành.
+**4.14. MQ-MOC-06B – Mở cánh cửa giếng thiêng**  
+**Vị trí:** Hang động của Người giữ lễ (phần sâu bên trong).
 
-**NPC trả nhiệm vụ:** Người biểu diễn nghi lễ tại Mộc Thành.
+**Mục đích:** Mở cánh cửa cổ sâu trong hang và lấy Nước Thần – nguyên liệu không thể thiếu của nghi lễ triệu hiện.
 
-**Điều kiện mở khóa:** Hoàn thành MQ-MOC-06A – Tìm người giữ lễ ẩn cư.
-
-**Bối cảnh:** Buổi lễ triệu hiện Mộc Hươu cần có một tiết mục biểu diễn theo nghi thức cổ. Người giữ lễ giới thiệu người chơi đến một người từng biểu diễn trong các buổi lễ trước đây. Tuy nhiên, trang phục biểu diễn cũ đã thất lạc hoặc hư hỏng, khiến người này không thể tham gia nếu chưa có bộ trang phục mới.
-
-**Mục tiêu:**
-
-Tìm và nói chuyện với Người biểu diễn nghi lễ tại Mộc Thành.
-
-Nghe yêu cầu về những vật liệu cần thiết để may lại trang phục biểu diễn.
-
-Thu thập 3 Sợi Dây Leo từ các Dây leo ký sinh trong Rừng Linh Mộc.
-
-Tìm 2 Chùm Lông Rừng tại các điểm có tổ chim hoặc khu vực sinh sống của chim rừng.
-
-Mang đủ vật liệu trở về giao cho Người biểu diễn nghi lễ.
-
-Chờ NPC hoàn thiện trang phục và xác nhận tham gia buổi lễ.
-
-**Điều kiện hoàn thành:** Người biểu diễn nhận đủ vật liệu, hoàn thiện trang phục và đồng ý tham gia nghi lễ.
-
-**Phần thưởng / mở khóa:** Hoàn thành phần chuẩn bị biểu diễn cho MQ-MOC-07 – Cử hành nghi lễ triệu hiện Mộc Hươu.
-
-**Ghi chú thiết kế:** Các vật liệu Sợi Dây Leo và Chùm Lông Rừng là đề xuất. Có thể thay đổi nguồn thu thập để phù hợp với hệ thống quái vật và tài nguyên đã triển khai. Nhiệm vụ này tập trung vào thu thập, không yêu cầu người chơi thực hiện minigame may vá.
-
-**4.16. MQ-MOC-06D – Mở lối vào nơi triệu hiện**  
-**Vị trí:** 6 – Rừng Linh Mộc và 7 – Chỗ vào đánh Boss (lối vào di tích cổ).
-
-**Mục đích:** Mở cánh cửa cổ dẫn đến địa điểm tổ chức nghi lễ và đấu trường nơi Mộc Hươu sẽ xuất hiện.
-
-**Điểm bắt đầu:** Rừng Linh Mộc, tại lối vào di tích cổ.
+**Điểm bắt đầu:** Hang động, tại chỗ Người giữ lễ.
 
 **NPC nhận nhiệm vụ:** Người giữ lễ ẩn cư.
 
-**NPC trả nhiệm vụ:** Không cần NPC trả nhiệm vụ; nhiệm vụ hoàn thành trực tiếp khi cơ quan mở cửa được kích hoạt.
+**NPC trả nhiệm vụ:** Không cần NPC trả nhiệm vụ; nhiệm vụ hoàn thành khi người chơi lấy được Nước Thần từ giếng thiêng.
 
 **Điều kiện mở khóa:** Hoàn thành MQ-MOC-06A – Tìm người giữ lễ ẩn cư.
 
-**Bối cảnh:** Người giữ lễ cho biết nơi triệu hiện Mộc Hươu nằm sau một cánh cửa cổ đã bị phong ấn từ lâu. Cánh cửa được bảo vệ bởi một cơ quan dùng các biểu tượng mô tả quá trình sinh trưởng của cây cối. Người chơi phải giải được câu đố để mở lối vào.
+**Bối cảnh:** Người giữ lễ cho biết sâu trong hang có một cánh cửa cổ đã bị phong ấn từ lâu. Phía sau là giếng chứa nước thần, thứ nước dùng trong mọi nghi lễ dâng lên Mộc Hươu. Cánh cửa được bảo vệ bởi một cơ quan dùng các biểu tượng mô tả quá trình sinh trưởng của cây cối.
 
 **Mục tiêu:**
 
-Đi đến lối vào di tích cổ trong Rừng Linh Mộc theo chỉ dẫn của Người giữ lễ.
+Đi sâu vào hang động tới cánh cửa cổ.
 
-Quan sát bức phù điêu và các biểu tượng được khắc trên bệ đá gần cánh cửa.
+Quan sát bức phù điêu và các biểu tượng được khắc trên 4 bệ đá gần cánh cửa.
 
-Tương tác với các biểu tượng đá và sắp xếp chúng theo đúng trình tự phát triển của cây: Hạt giống → Nảy mầm → Cây non → Cây trưởng thành.
+Tương tác với các bệ đá và sắp xếp biểu tượng theo đúng trình tự phát triển của cây: Hạt giống → Nảy mầm → Cây non → Cây trưởng thành.
 
-Kích hoạt cơ quan sau khi các biểu tượng được sắp xếp chính xác.
+Đi qua cánh cửa vừa mở, tiến đến giếng thiêng và lấy Nước Thần.
 
-Tiến đến kiểm tra cánh cửa và xác nhận lối vào đã được mở.
+**Điều kiện hoàn thành:** Câu đố được giải đúng, cánh cửa mở và người chơi lấy được Nước Thần.
 
-**Điều kiện hoàn thành:** Câu đố được giải đúng và cánh cửa cổ dẫn đến địa điểm triệu hiện được mở.
+**Phần thưởng / mở khóa:** Nhận Nước Thần (vật phẩm nhiệm vụ, giữ tới nghi lễ); mở MQ-MOC-06C – Chuẩn bị lễ vật và lễ phục. Đề xuất: 60 vàng, 150 XP.
 
-**Phần thưởng / mở khóa:** Mở lối vào khu vực nghi lễ và địa điểm xuất hiện của Mộc Hươu.
+**Điểm kế tiếp:** Nói chuyện với Người giữ lễ tại giếng thiêng.
 
-**Ghi chú thiết kế:** Đây là câu đố trình tự đơn giản, không yêu cầu vật phẩm hoặc chiến đấu. Bức phù điêu phải thể hiện rõ thứ tự gợi ý để người chơi có thể suy luận mà không cần thử ngẫu nhiên.
+**Ghi chú thiết kế:**
 
-**4.17. MQ-MOC-07 – Cử hành nghi lễ triệu hiện Mộc Hươu**  
-**Vị trí:** 7 – Địa điểm nghi lễ phía sau cánh cửa cổ trong Rừng Linh Mộc.
+Đây là câu đố trình tự đơn giản, không yêu cầu vật phẩm hoặc chiến đấu. Bức phù điêu phải thể hiện rõ thứ tự để người chơi suy luận được mà không cần thử ngẫu nhiên.
 
-**Mục đích:** Tập hợp các thành phần đã chuẩn bị và thực hiện nghi lễ cổ để triệu hiện Mộc Hươu.
+Mỗi lần bấm E vào một bệ đá sẽ xoay sang biểu tượng kế tiếp. Biểu tượng ban đầu được xáo trộn cố định (không ngẫu nhiên mỗi lần tải). Cửa đã mở thì mở vĩnh viễn; trạng thái các bệ không cần lưu.
 
-**Điểm bắt đầu:** Địa điểm nghi lễ phía sau cánh cửa cổ trong Rừng Linh Mộc.
+Khi cửa mở, Người giữ lễ đi theo vào và chờ sẵn bên giếng thiêng, để người chơi nhận nhiệm vụ tiếp theo ngay tại chỗ, không phải quay lại.
+
+**4.15. MQ-MOC-06C – Chuẩn bị lễ vật và lễ phục**  
+**Vị trí:** 6 – Rừng Mộc Linh (đồng cỏ quanh hồ suối thiêng) và 7 – Miếu thờ trên núi.
+
+**Mục đích:** Thu thập nguyên liệu để Người giữ lễ chế biến lễ vật dâng cúng và may lại lễ phục cho nghi lễ triệu hiện Mộc Hươu.
+
+**Điểm bắt đầu:** Giếng thiêng trong hang động.
+
+**NPC nhận nhiệm vụ:** Người giữ lễ ẩn cư (tại giếng thiêng).
+
+**NPC trả nhiệm vụ:** Người giữ lễ ẩn cư (tại miếu thờ trên núi).
+
+**Điều kiện mở khóa:** Hoàn thành MQ-MOC-06B – Mở cánh cửa giếng thiêng.
+
+**Bối cảnh:** Ngoài Nước Thần, buổi lễ còn cần các món dâng cúng và bộ lễ phục của người chủ lễ. Bộ lễ phục cũ đã thất lạc khi Người giữ lễ phải trốn chạy Tòa Dị Giáo. Ông có thể tự chế biến lễ vật và may lại lễ phục nếu có đủ nguyên liệu. Ông sẽ lên miếu thờ trên núi trước để chuẩn bị tế đàn.
+
+**Mục tiêu:**
+
+Nghe Người giữ lễ dặn danh sách nguyên liệu.
+
+Thu thập 3 Quả Mộc Chín và 2 Nấm Sương để làm lễ vật.
+
+Thu thập 3 Sợi Dây Leo và 2 Chùm Lông Rừng để may lễ phục.
+
+Lên miếu thờ trên núi và giao toàn bộ nguyên liệu cho Người giữ lễ.
+
+**Điều kiện hoàn thành:** Người chơi giao đủ nguyên liệu; Người giữ lễ hoàn tất lễ vật và khoác lễ phục.
+
+**Phần thưởng / mở khóa:** Mở MQ-MOC-07 – Cử hành nghi lễ triệu hiện Mộc Hươu. Đề xuất: 100 vàng, 250 XP.
+
+**Điểm kế tiếp:** 7 – Miếu thờ trên núi.
+
+**Ghi chú thiết kế:**
+
+Nói chuyện xong tại giếng, Người giữ lễ đi ra khỏi màn hình rồi mới ẩn khỏi hang; từ đó ông xuất hiện tại miếu.
+
+Các điểm thu thập đặt ở đồng cỏ quanh hồ suối thiêng, nằm trên đường từ khe suối tới chân núi, để người chơi vừa đi vừa thu thập, không phải quay lại hang hay về Mộc Thành.
+
+Tất cả nguyên liệu lấy từ điểm thu hoạch (bấm E hoặc đánh để rơi): bụi quả, nấm, dây leo ký sinh quấn thân cây, tổ chim. Đặt nhiều hơn số cần (đề xuất 5 / 3 / 5 / 3 điểm); mỗi điểm lưu riêng trạng thái đã thu hoạch để không mất khi tải lại.
+
+Quái Dây leo (đang được làm riêng) nếu hoàn thành có thể rơi thêm Sợi Dây Leo, nhưng nhiệm vụ không phụ thuộc vào quái này.
+
+Nguyên liệu nhặt trước khi nhận nhiệm vụ vẫn được tính. Không yêu cầu minigame may vá.
+
+Trụ checkpoint tại miếu bắt đầu hoạt động khi Người giữ lễ đã lên miếu.
+
+**4.16. MQ-MOC-07 – Cử hành nghi lễ triệu hiện Mộc Hươu**  
+**Vị trí:** 7 – Miếu thờ trên núi (gần đỉnh núi cao nhất).
+
+**Mục đích:** Tập hợp các thành phần đã chuẩn bị và cử hành nghi lễ cổ để triệu hiện Mộc Hươu.
+
+**Điểm bắt đầu:** Miếu thờ trên núi.
 
 **NPC nhận nhiệm vụ:** Người giữ lễ ẩn cư.
 
-**NPC trả nhiệm vụ:** Không có NPC trả nhiệm vụ; hoàn thành khi nghi lễ được cử hành và Mộc Hươu xuất hiện.
+**NPC trả nhiệm vụ:** Không có NPC trả nhiệm vụ; hoàn thành khi nghi lễ kết thúc và Người giữ lễ chỉ đường lên đỉnh núi.
 
-**Điều kiện mở khóa:** Hoàn thành MQ-MOC-06A, MQ-MOC-06B, MQ-MOC-06C và MQ-MOC-06D.
+**Điều kiện mở khóa:** Hoàn thành MQ-MOC-06A, MQ-MOC-06B và MQ-MOC-06C.
 
 **Mục tiêu:**
 
-Tiến vào địa điểm nghi lễ sau khi lối vào cổ được mở.
+Nói chuyện với Người giữ lễ tại miếu.
 
-Giao Đồ Tế Lễ cho Người giữ lễ và đặt các vật phẩm vào đúng vị trí trên tế đàn.
+Giao Nước Thần và đặt lễ vật lên tế đàn.
 
-Xác nhận Người biểu diễn nghi lễ đã có mặt và sẵn sàng biểu diễn.
+Tương tác với tế đàn để bắt đầu nghi thức.
 
-Nghe Người giữ lễ hướng dẫn, sau đó tương tác với tế đàn để bắt đầu nghi thức.
+Theo dõi Người giữ lễ cử hành nghi lễ.
 
-Theo dõi tiết mục biểu diễn và quá trình cử hành nghi lễ.
+Nghe Người giữ lễ chỉ dẫn lên đỉnh núi cao nhất.
 
-Khi nghi lễ hoàn tất, kích hoạt sự kiện Mộc Hươu xuất hiện tại đấu trường.
+**Diễn biến nghi lễ (cutscene):**
 
-**Điều kiện hoàn thành:** Các phần chuẩn bị được xác nhận đầy đủ, nghi lễ được cử hành thành công và Mộc Hươu xuất hiện.
+Màn hình chuyển sang khung điện ảnh, camera hướng vào tế đàn.
 
-**Phần thưởng / mở khóa:** Mở trận Boss Mộc Hươu.
+Người giữ lễ khoác lễ phục, khấn vái và múa nghi thức cổ; ánh sáng nguyên tố Mộc tỏa lên từ tế đàn, lá cây bay quanh miếu.
 
-**Điểm kế tiếp:** 8 – Đấu trường Boss Mộc Hươu trong Rừng Linh Mộc.
+Mặt đất rung lên dữ dội… rồi tất cả im bặt. Không có gì xuất hiện.
 
-**Ghi chú thiết kế:** Đây là nhiệm vụ tổng hợp các nhánh chuẩn bị. Người chơi không cần thực hiện lại các bước thu thập; hệ thống chỉ kiểm tra trạng thái hoàn thành của từng nhiệm vụ trước khi cho phép bắt đầu nghi lễ.
+Người giữ lễ bối rối, không hiểu vì sao nghi lễ không có kết quả. Ông cảm nhận được linh khí đang dồn về đỉnh núi cao nhất và bảo người chơi lên đó; bản thân ông ở lại giữ miếu.
 
-**4.18. MQ-MOC-08 – Đối đầu Mộc Hươu**  
-**Vị trí:** 8 – Đấu trường Boss Mộc Hươu trong Rừng Linh Mộc.
+**Điều kiện hoàn thành:** Nghi lễ được cử hành xong và người chơi nhận chỉ dẫn lên đỉnh núi.
 
-**Mục đích:** Đối đầu với Mộc Hươu sau khi nghi lễ triệu hiện thành công và kết thúc thử thách chính tại khu vực Mộc.
+**Phần thưởng / mở khóa:** Mở MQ-MOC-08 – Đối đầu Mộc Hươu.
 
-**Điểm bắt đầu:** Đấu trường Boss Mộc Hươu trong Rừng Linh Mộc.
+**Điểm kế tiếp:** 8 – Đỉnh núi cao nhất.
 
-**NPC nhận nhiệm vụ:** Không nhận từ NPC; nhiệm vụ bắt đầu sau khi Mộc Hươu xuất hiện trong MQ-MOC-07.
+**Ghi chú thiết kế:** Không giải thích lý do Mộc Hươu không xuất hiện tại miếu, giữ yếu tố bí ẩn; Người giữ lễ chỉ cảm nhận được linh khí ở đỉnh núi. Hệ thống chỉ kiểm tra trạng thái hoàn thành của các nhiệm vụ chuẩn bị, người chơi không phải thu thập lại. Nước Thần bị lấy khỏi túi khi giao.
+
+**4.17. MQ-MOC-08 – Đối đầu Mộc Hươu**  
+**Vị trí:** 8 – Đỉnh núi cao nhất trong Rừng Mộc Linh (đấu trường Boss).
+
+**Mục đích:** Đối đầu với Mộc Hươu và kết thúc thử thách chính tại khu vực Mộc.
+
+**Điểm bắt đầu:** Miếu thờ trên núi, ngay sau MQ-MOC-07.
+
+**NPC nhận nhiệm vụ:** Không nhận từ NPC; nhiệm vụ tự bắt đầu sau khi hoàn thành MQ-MOC-07.
 
 **NPC trả nhiệm vụ:** Chủ thành tại Mộc Thành, sau khi người chơi quay về báo cáo.
 
@@ -783,28 +782,38 @@ Khi nghi lễ hoàn tất, kích hoạt sự kiện Mộc Hươu xuất hiện t
 
 **Mục tiêu:**
 
-Tiến vào đấu trường sau khi Mộc Hươu xuất hiện.
+Leo lên đỉnh núi cao nhất.
+
+Chứng kiến Mộc Hươu xuất hiện.
 
 Đối đầu và đánh bại Mộc Hươu.
 
 Quay lại Mộc Thành để báo cáo kết quả với Chủ thành.
 
-**Điều kiện hoàn thành:** Mộc Hươu bị đánh bại và người chơi quay lại Mộc Thành để bắt đầu bước báo cáo.
+**Diễn biến:**
 
-**Phần thưởng / mở khóa:** Đủ điều kiện nhận Mảnh chìa khóa Mộc sau khi báo cáo với Chủ thành.
+Khi người chơi bước lên đỉnh núi: trời đất tối sầm lại, mặt đất rung chuyển, Mộc Hươu hiện ra. Lối ra khỏi đấu trường bị khóa lại.
+
+Khi thắng: Mộc Hươu khựng lại, phát sáng rồi tan dần vào rừng (không chết hẳn), trời sáng trở lại, lối ra mở.
+
+Nếu người chơi gục ngã: hồi sinh tại checkpoint ở miếu; Mộc Hươu hồi đầy máu và biến mất, lối ra đấu trường mở. Khi người chơi lên lại đỉnh, chỉ phát cảnh trời tối rút gọn (vài giây) rồi Mộc Hươu xuất hiện lại, không xem lại nghi lễ.
+
+**Điều kiện hoàn thành:** Mộc Hươu bị đánh bại và người chơi quay lại Mộc Thành báo cáo.
+
+**Phần thưởng / mở khóa:** Đủ điều kiện nhận Mảnh chìa khóa Mộc sau khi báo cáo với Chủ thành. Đề xuất: 300 vàng, 800 XP.
 
 **Điểm kế tiếp:** 5 – Mộc Thành (Tòa thành chính).
 
-**Ghi chú thiết kế:** Mộc Hươu là linh thú bảo hộ bị chọc giận bởi nạn chặt phá rừng và việc xâm phạm vùng đất linh thiêng. Đánh bại Mộc Hươu chấm dứt mối nguy trước mắt, không đồng nghĩa hệ sinh thái được phục hồi ngay lập tức.
+**Ghi chú thiết kế:** Mộc Hươu là linh thú bảo hộ bị chọc giận bởi nạn chặt phá rừng và việc xâm phạm vùng đất linh thiêng. Đánh bại Mộc Hươu chấm dứt mối nguy trước mắt, không đồng nghĩa hệ sinh thái được phục hồi ngay lập tức. Sau trận, Người giữ lễ ở miếu có thoại cảm ơn tùy chọn; người chơi không bắt buộc ghé lại.
 
-**4.19. MQ-MOC-09 – Nhận Mảnh chìa khóa Mộc**  
+**4.18. MQ-MOC-09 – Nhận Mảnh chìa khóa Mộc**  
 **Vị trí:** 5 – Mộc Thành (Tòa thành chính).
 
 **Mục đích:** Trao phần thưởng cốt truyện sau khi người chơi hoàn thành thử thách tại Mộc Thành và mở đường đến khu vực nguyên tố tiếp theo.
 
 **Điểm bắt đầu:** Tòa thành chính tại Mộc Thành.
 
-**NPC nhận nhiệm vụ:** Chủ thành; tiếp tục sau khi người chơi báo cáo đã đánh bại Mộc Hươu.
+**NPC nhận nhiệm vụ:** Chủ thành; tiếp nối ngay trong cuộc trò chuyện báo cáo MQ-MOC-08.
 
 **NPC trả nhiệm vụ:** Chủ thành.
 
@@ -814,7 +823,7 @@ Quay lại Mộc Thành để báo cáo kết quả với Chủ thành.
 
 Gặp Chủ thành tại tòa thành chính.
 
-Báo cáo việc nghi lễ đã triệu hiện Mộc Hươu và người chơi đã đánh bại linh thú.
+Báo cáo việc nghi lễ đã được cử hành và người chơi đã đánh bại Mộc Hươu trên đỉnh núi.
 
 Nghe Chủ thành xác nhận kết quả và nhận Mảnh chìa khóa Mộc.
 
@@ -824,15 +833,18 @@ Nghe Chủ thành xác nhận kết quả và nhận Mảnh chìa khóa Mộc.
 
 **Điểm kế tiếp:** Khu vực nguyên tố tiếp theo (chưa xác định trong tài liệu).
 
+**Ghi chú thiết kế:** MQ-MOC-08 được trả và MQ-MOC-09 được nhận, trả trong cùng một cuộc hội thoại. Chủ thành nhắc lại rằng “thứ thực sự gây ra cuộc khủng hoảng vẫn còn tồn tại”, khớp với lời cảnh báo ở MQ-MOC-06.
+
 **5\. Tuyến nhiệm vụ tiếp theo tại Mộc Thành**  
-Phần này sử dụng các vị trí trên bản đồ Mộc Thành để xác định địa điểm cho chuỗi nhiệm vụ từ MQ-MOC-06 đến MQ-MOC-09 (đã mô tả chi tiết ở các mục 4.12–4.19).
+Phần này sử dụng các vị trí trên bản đồ Mộc Thành để xác định địa điểm cho chuỗi nhiệm vụ từ MQ-MOC-06 đến MQ-MOC-09 (đã mô tả chi tiết ở các mục 4.12–4.18).
 
 | Vị trí | Địa điểm | Vai trò trong tuyến nhiệm vụ |
 | :---- | :---- | :---- |
-| 5 | Mộc Thành | Tiếp tục cốt truyện chính, gặp Chủ thành, Người chế biến lễ vật, Người biểu diễn nghi lễ và nhận Mảnh chìa khóa Mộc. |
-| 6 | Rừng Linh Mộc | Khám phá rừng, tìm nơi ẩn náu của Người giữ lễ ẩn cư, thu thập nguyên liệu tế lễ/trang phục và tiếp cận di tích cổ. |
-| 7 | Chỗ vào đánh Boss | Lối vào cánh cửa cổ có cơ quan giải đố và khu vực tế đàn cử hành nghi lễ triệu hiện Mộc Hươu. |
-| 8 | Chỗ đánh Boss cuối | Đấu trường diễn ra trận chiến Boss cuối Mộc Hươu của khu vực Mộc. |
+| 5 | Mộc Thành | Tiếp tục cốt truyện chính, gặp Chủ thành xin phép vào rừng, nhận manh mối về Người giữ lễ ẩn cư và quay về nhận Mảnh chìa khóa Mộc sau khi thắng Boss. |
+| 6 | Rừng Mộc Linh | Khe suối dưới chân thác (lối vào hang động, khu vực đánh đuổi đàn Lợn rừng) và đồng cỏ quanh hồ suối thiêng (thu thập nguyên liệu lễ vật & lễ phục trên đường lên núi). |
+| H | Hang động Người giữ lễ (scene riêng) | Nơi ẩn náu của Người giữ lễ, cánh cửa cổ có cơ quan giải đố trình tự sinh trưởng và giếng thiêng chứa Nước Thần. |
+| 7 | Miếu thờ trên núi | Miếu cổ trên bãi bằng của cụm núi giữa (có trụ checkpoint), nơi nộp nguyên liệu và cử hành nghi lễ triệu hiện Mộc Hươu. |
+| 8 | Đỉnh núi cao nhất | Cao nguyên phía Tây bao quanh bởi vách đá; nơi trời tối sầm, Mộc Hươu xuất hiện và diễn ra trận chiến Boss cuối của khu vực Mộc. |
 
 Giữ nguyên tuyến nhiệm vụ Mộc Thành đã xây dựng.
 
@@ -855,14 +867,13 @@ Không thay đổi nguyên nhân, diễn biến hoặc kết quả cốt truyệ
 | MQ-MOC-03B | Chuẩn bị đẩy lùi bầy Ong | Giao đủ nguyên liệu và nhận vật dụng | bee\_preparation\_complete \= true |
 | MQ-MOC-04 | Tiêu diệt Ong chúa | Hoàn thành 03A và 03B; đánh bại Ong chúa | queen\_bee\_defeated \= true |
 | MQ-MOC-05 | Báo cáo và nhận thư giới thiệu | Báo cáo sau khi tiêu diệt Ong chúa | moc\_thanh\_introduction \= true |
-| MQ-MOC-06 | Xin phép vào Rừng Linh Mộc | Trình thư giới thiệu và gặp Chủ thành | linh\_moc\_forest\_unlocked \= true |
-| MQ-MOC-06A | Tìm người giữ lễ ẩn cư | Tìm nơi ẩn náu, vượt thử thách chiến đấu và thuyết phục Người giữ lễ | ritual\_keeper\_recruited \= true |
-| MQ-MOC-06B | Chuẩn bị đồ tế lễ | Giao 3 Quả Mộc Chín, 2 Nấm Sương, 2 Nhánh Hương Mộc và nhận Đồ Tế Lễ | ritual\_offerings\_ready \= true |
-| MQ-MOC-06C | Chuẩn bị trang phục biểu diễn | Giao 3 Sợi Dây Leo, 2 Chùm Lông Rừng và Người biểu diễn xác nhận tham gia | ritual\_performer\_ready \= true |
-| MQ-MOC-06D | Mở lối vào nơi triệu hiện | Giải đúng câu đố trình tự phát triển của cây và mở cánh cửa cổ | summon\_gate\_opened \= true |
-| MQ-MOC-07 | Cử hành nghi lễ triệu hiện Mộc Hươu | Hoàn thành 06A, 06B, 06C, 06D và kích hoạt nghi lễ tại tế đàn | moc\_huou\_summoned \= true (Spawn Boss Mộc Hươu) |
-| MQ-MOC-08 | Đối đầu Mộc Hươu | Đánh bại Mộc Hươu tại đấu trường Boss | moc\_huou\_defeated \= true |
-| MQ-MOC-09 | Nhận Mảnh chìa khóa Mộc | Quay về Mộc Thành báo cáo với Chủ thành | moc\_key\_fragment\_obtained \= true |
+| MQ-MOC-06 | Xin phép vào Rừng Mộc Linh | Trình thư giới thiệu và gặp Chủ thành | moc\_linh\_forest\_unlocked \= true |
+| MQ-MOC-06A | Tìm người giữ lễ ẩn cư | Tìm hang động sau khe suối, đánh bại 5 Lợn rừng và thuyết phục Người giữ lễ | ritual\_keeper\_recruited \= true |
+| MQ-MOC-06B | Mở cánh cửa giếng thiêng | Giải đúng câu đố trình tự phát triển của cây sâu trong hang và lấy Nước Thần | sacred\_water\_obtained \= true |
+| MQ-MOC-06C | Chuẩn bị lễ vật và lễ phục | Giao 3 Quả Mộc Chín, 2 Nấm Sương, 3 Sợi Dây Leo, 2 Chùm Lông Rừng cho Người giữ lễ tại miếu | ritual\_preparation\_ready \= true |
+| MQ-MOC-07 | Cử hành nghi lễ triệu hiện Mộc Hươu | Hoàn thành 06A, 06B, 06C và cử hành nghi lễ tại miếu thờ trên núi | moc\_huou\_ritual\_done \= true (Mở sự kiện trên đỉnh núi) |
+| MQ-MOC-08 | Đối đầu Mộc Hươu | Lên đỉnh núi, đánh bại Mộc Hươu và quay về Mộc Thành báo cáo | moc\_huou\_defeated \= true |
+| MQ-MOC-09 | Nhận Mảnh chìa khóa Mộc | Quay về Mộc Thành báo cáo với Chủ thành (cùng cuộc thoại trả MQ-MOC-08) | moc\_key\_fragment\_obtained \= true |
 
 **7\. Danh sách NPC**
 
@@ -879,10 +890,8 @@ Không thay đổi nguyên nhân, diễn biến hoặc kết quả cốt truyệ
 | E | NPC giao nhiệm vụ phụ | Giao nhiệm vụ thu thập, chiến đấu hoặc phá hủy vật cản. |
 | F | Lính canh | Kiểm tra điều kiện và cho phép người chơi tiến vào dungeon tổ Ong. |
 | 5 | Lính canh cổng Mộc Thành | Tiếp nhận thư giới thiệu, xác nhận và hướng dẫn người chơi vào thành. |
-| 5 | Chủ thành Mộc Thành | Cấp phép vào Rừng Linh Mộc, cung cấp manh mối về Người giữ lễ ẩn cư, giao nhiệm vụ xử lý Mộc Hươu và trao Mảnh chìa khóa Mộc. |
-| 5 | Người chế biến lễ vật | Giao và trả nhiệm vụ chuẩn bị đồ tế lễ (MQ-MOC-06B), chế biến món ăn dâng lễ và vật phẩm tế lễ. |
-| 5 | Người biểu diễn nghi lễ | Giao và trả nhiệm vụ chuẩn bị trang phục biểu diễn (MQ-MOC-06C) và biểu diễn trong nghi lễ triệu hiện. |
-| 6 / 7 | Người giữ lễ ẩn cư | Trả nhiệm vụ tìm người giữ lễ (MQ-MOC-06A), giao nhiệm vụ mở lối vào nơi triệu hiện (MQ-MOC-06D) và chủ trì nghi lễ triệu hiện Mộc Hươu (MQ-MOC-07). |
+| 5 | Chủ thành Mộc Thành | Cấp phép vào Rừng Mộc Linh, cung cấp manh mối về Người giữ lễ ẩn cư, giao nhiệm vụ xử lý Mộc Hươu và trao Mảnh chìa khóa Mộc. |
+| H / 7 | Người giữ lễ ẩn cư | Trả nhiệm vụ tìm người giữ lễ (MQ-MOC-06A), giao mở cánh cửa giếng thiêng (MQ-MOC-06B), giao/trả chuẩn bị lễ vật & lễ phục (MQ-MOC-06C) và chủ trì nghi lễ triệu hiện Mộc Hươu tại miếu (MQ-MOC-07). |
 
 **8\. Side Quest – Khu vực khởi đầu**  
 Các nhiệm vụ phụ được thiết kế nhằm bổ sung hoạt động khám phá, chiến đấu và tương tác môi trường. Ngoại trừ những nhiệm vụ được sử dụng làm điều kiện chứng minh năng lực tại Làng Giao Thương, các nhiệm vụ còn lại không bắt buộc để hoàn thành tuyến nhiệm vụ chính.
@@ -946,9 +955,9 @@ Cơ chế khóa lối ra và mở lối thoát sau trận chiến Ong chúa.
 
 Phần thưởng cụ thể sau khi đánh bại Ong chúa.
 
-Rà soát đồng bộ mã nhiệm vụ (MQ-MOC-06 đến MQ-MOC-09) và tên địa điểm Rừng Linh Mộc với tài liệu kịch bản và tài nguyên trong project game.
+Rà soát đồng bộ mã nhiệm vụ (MQ-MOC-06 đến MQ-MOC-09) và tên địa điểm Rừng Mộc Linh với tài liệu kịch bản và tài nguyên trong project game.
 
-Chốt mật độ phân bố và số lượng nguyên liệu cho chuỗi chuẩn bị nghi lễ (Quả Mộc Chín, Nấm Sương, Nhánh Hương Mộc, Sợi Dây Leo, Chùm Lông Rừng) cùng vị trí cụ thể của nơi ẩn náu Người giữ lễ và cánh cửa cổ trong Rừng Linh Mộc.
+Chốt mật độ phân bố các điểm thu hoạch (Quả Mộc Chín, Nấm Sương, Sợi Dây Leo, Chùm Lông Rừng) quanh đồng cỏ giữa, thiết kế scene Hang động Người giữ lễ (cửa cổ + giếng thiêng) và bố cục miếu thờ cùng trụ checkpoint trên cụm núi giữa.
 
 **10\. Ghi chú về bố cục bản đồ và triển khai**  
 Vị trí 1 – Làng Tân Thủ: Thu nhỏ quy mô, giữ lại các công trình và NPC cần thiết cho phần mở đầu.
@@ -959,13 +968,15 @@ Vị trí 3 – Làng Giao Thương: Là trung tâm giao nhiệm vụ, điều t
 
 Vị trí 4 – Khu rừng 1: Bố trí các khu vực khám phá, nhiệm vụ phụ và đường dẫn đến dungeon tổ Ong.
 
-Vị trí 5 – Mộc Thành: Giữ vai trò trung tâm của tuyến nhiệm vụ Mộc Thành (Chủ thành, Người chế biến lễ vật, Người biểu diễn nghi lễ).
+Vị trí 5 – Mộc Thành: Giữ vai trò đầu và cuối của tuyến nhiệm vụ Mộc Thành (Chủ thành cấp phép vào rừng, gợi ý về Người giữ lễ và trao Mảnh chìa khóa Mộc sau khi đánh bại Mộc Hươu; người chơi không phải quay về thành giữa chừng).
 
-Vị trí 6 – Rừng Linh Mộc: Bố trí nơi ẩn náu của Người giữ lễ ẩn cư, các khu vực thu thập nguyên liệu nghi lễ và đường dẫn tới di tích cổ.
+Vị trí 6 – Rừng Mộc Linh: Khe suối dưới chân thác (góc Đông Bắc) đặt lối vào hang động và khu vực đàn Lợn rừng thử thách; đồng cỏ quanh hồ suối thiêng ở giữa đặt các điểm thu hoạch nguyên liệu lễ vật & lễ phục dọc đường tiến về núi.
 
-Vị trí 7 – Chỗ vào đánh Boss: Bố trí cánh cửa cổ có cơ quan giải đố trình tự sinh trưởng và khu vực tế đàn cử hành nghi lễ triệu hiện Mộc Hươu.
+Vị trí H – Hang động Người giữ lễ (scene riêng): Bố trí nơi ẩn náu gần cửa hang (giảm quãng đường quay lại sau khi đánh Lợn rừng), cánh cửa cổ kèm phù điêu + 4 bệ đá giải đố ở phía sâu và giếng thiêng chứa Nước Thần phía sau cánh cửa.
 
-Vị trí 8 – Chỗ đánh Boss cuối: Là khu vực đấu trường diễn ra trận chiến Boss cuối (Mộc Hươu).
+Vị trí 7 – Miếu thờ trên núi: Bố trí miếu thờ, tế đàn cử hành nghi lễ triệu hiện và trụ checkpoint (hoạt động sau khi Người giữ lễ lên miếu) trên bãi bằng cụm núi giữa.
+
+Vị trí 8 – Đỉnh núi cao nhất: Cao nguyên lớn phía Tây bao quanh bởi vách đá, là đấu trường diễn ra trận chiến Boss cuối (Mộc Hươu).
 
 Định hướng chung: Giữ nguyên cốt truyện lớn của The Witch Fade. Tuyến nhiệm vụ Ong rừng chỉ đóng vai trò mở đầu, giúp người chơi làm quen với khu vực và tạo động lực tiến đến Mộc Thành. Không bổ sung các tình tiết mới làm thay đổi nguyên nhân bầy Ong tấn công hoặc liên kết tùy tiện chúng với cốt truyện Mộc Hươu.
 
