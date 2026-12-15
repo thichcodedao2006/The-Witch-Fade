@@ -1,0 +1,635 @@
+[gd_scene format=3]
+
+[ext_resource type="FontVariation" path="res://ui/theme/font_body_fira_500.tres" id="f_body"]
+[ext_resource type="FontVariation" path="res://ui/theme/font_title_cormorant_sc_bold.tres" id="f_sc"]
+[ext_resource type="FontVariation" path="res://ui/theme/font_title_cormorant_bold.tres" id="f_title"]
+[ext_resource type="PackedScene" path="res://ui/scenes/loading/loading_progress_bar.tscn" id="p_bar"]
+[ext_resource type="Shader" path="res://ui/shaders/loading/loading_scroll.gdshader" id="sh_scroll"]
+[ext_resource type="Shader" path="res://ui/shaders/loading/loading_window_flicker.gdshader" id="sh_win"]
+[ext_resource type="Script" path="res://ui/scripts/loading/loading_screen.gd" id="s_ls"]
+[ext_resource type="Script" path="res://ui/scripts/loading/loading_world.gd" id="s_world"]
+[ext_resource type="Theme" path="res://ui/theme/twf_theme.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/03_HieuUng/LD_FX_Bird.png" id="t_bird"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/03_HieuUng/LD_FX_Cloud_01.png" id="t_c1"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/03_HieuUng/LD_FX_Cloud_02.png" id="t_c2"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/03_HieuUng/LD_FX_Cloud_03.png" id="t_c3"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/03_HieuUng/LD_FX_Cloud_04.png" id="t_c4"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/03_HieuUng/LD_FX_Ember.png" id="t_ember"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/03_HieuUng/LD_FX_Firefly.png" id="t_ff"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/03_HieuUng/LD_FX_Flame.png" id="t_flame"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/03_HieuUng/LD_FX_Glow.png" id="t_glow"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/01_NenCanh/LD_BG_Land.png" id="t_land"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/03_HieuUng/LD_FX_WindmillBlades.png" id="t_mill"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/03_HieuUng/LD_FX_Mist.png" id="t_mist"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/03_HieuUng/LD_FX_SkyCloud_01.png" id="t_sc1"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/03_HieuUng/LD_FX_SkyCloud_02.png" id="t_sc2"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/03_HieuUng/LD_FX_SkyCloud_03.png" id="t_sc3"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/03_HieuUng/LD_FX_SkyCloud_04.png" id="t_sc4"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/03_HieuUng/LD_FX_SkyCloud_05.png" id="t_sc5"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/03_HieuUng/LD_FX_SkyCloud_06.png" id="t_sc6"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/03_HieuUng/LD_FX_SkyCloud_07.png" id="t_sc7"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/03_HieuUng/LD_FX_SkyCloud_08.png" id="t_sc8"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/01_NenCanh/LD_BG_Sky.png" id="t_sky"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/03_HieuUng/LD_FX_WindowGlow.png" id="t_win"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/02_UI/LD_UI_IconBook.png" id="u_book"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_05_MenuChinh/03_Nut/MM_Title_Logo.png" id="u_logo"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/02_UI/LD_UI_LogoShade.png" id="u_lshade"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/02_UI/LD_UI_OrnamentTop.png" id="u_orn"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/02_UI/LD_UI_Panel.png" id="u_panel"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/02_UI/LD_UI_OrnamentSide.png" id="u_side"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_06_Loading/02_UI/LD_UI_Star.png" id="u_star"]
+
+[sub_resource type="ShaderMaterial" id="WinMat"]
+shader = ExtResource("sh_win")
+shader_parameter/base_strength = 0.35
+shader_parameter/flicker_strength = 0.3
+shader_parameter/speed = 1.6
+shader_parameter/cells = Vector2(96, 54)
+
+[sub_resource type="ShaderMaterial" id="MistMat"]
+shader = ExtResource("sh_scroll")
+shader_parameter/speed = 0.012
+shader_parameter/bob = 0.004
+shader_parameter/opacity = 0.55
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="EmberG"]
+offsets = PackedFloat32Array(0, 0.2, 1)
+colors = PackedColorArray(1, 0.9, 0.6, 0, 1, 0.7, 0.3, 1, 1, 0.35, 0.1, 0)
+
+[sub_resource type="Gradient" id="FireflyG"]
+offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75, 1)
+colors = PackedColorArray(1, 0.9, 0.55, 0, 1, 0.9, 0.55, 0.9, 1, 0.9, 0.55, 0.35, 1, 0.9, 0.55, 0.9, 1, 0.9, 0.55, 0)
+
+[sub_resource type="Gradient" id="VignetteG"]
+offsets = PackedFloat32Array(0, 0.7, 1)
+colors = PackedColorArray(0.04, 0.02, 0.05, 0, 0.04, 0.02, 0.05, 0.2, 0.04, 0.02, 0.05, 0.7)
+
+[sub_resource type="GradientTexture2D" id="VignetteT"]
+gradient = SubResource("VignetteG")
+width = 4
+height = 256
+fill_to = Vector2(0, 1)
+
+[node name="LoadingScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+process_mode = 3
+mouse_filter = 0
+theme = ExtResource("theme")
+script = ExtResource("s_ls")
+
+[node name="Screen" type="Control" parent="."]
+texture_filter = 2
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(0.25, 0.25)
+mouse_filter = 2
+
+[node name="Background" type="Control" parent="Screen"]
+clip_contents = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="World" type="Control" parent="Screen/Background" node_paths=PackedStringArray("drift_clouds", "sway_clouds", "windmill", "flame", "flame_glow", "birds")]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+pivot_offset = Vector2(960, 540)
+mouse_filter = 2
+script = ExtResource("s_world")
+drift_clouds = [NodePath("FarClouds/Cloud1"), NodePath("FarClouds/Cloud2"), NodePath("FarClouds/Cloud3"), NodePath("FarClouds/Cloud4")]
+sway_clouds = [NodePath("SkyClouds/SkyCloud01"), NodePath("SkyClouds/SkyCloud02"), NodePath("SkyClouds/SkyCloud03"), NodePath("SkyClouds/SkyCloud04"), NodePath("SkyClouds/SkyCloud05"), NodePath("SkyClouds/SkyCloud06"), NodePath("SkyClouds/SkyCloud07"), NodePath("SkyClouds/SkyCloud08")]
+windmill = NodePath("Windmill")
+flame = NodePath("Flame")
+flame_glow = NodePath("FlameGlow")
+birds = [NodePath("Birds/Bird1"), NodePath("Birds/Bird2")]
+
+[node name="Sky" type="TextureRect" parent="Screen/Background/World"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+texture = ExtResource("t_sky")
+expand_mode = 1
+
+[node name="FarClouds" type="Control" parent="Screen/Background/World"]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="Cloud1" type="TextureRect" parent="Screen/Background/World/FarClouds"]
+layout_mode = 0
+offset_left = 700.0
+offset_top = 70.0
+offset_right = 956.0
+offset_bottom = 150.0
+mouse_filter = 2
+texture = ExtResource("t_c1")
+expand_mode = 1
+modulate = Color(1, 1, 1, 0.55)
+
+[node name="Cloud2" type="TextureRect" parent="Screen/Background/World/FarClouds"]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 24.0
+offset_right = 704.0
+offset_bottom = 84.0
+mouse_filter = 2
+texture = ExtResource("t_c2")
+expand_mode = 1
+modulate = Color(1, 1, 1, 0.6)
+
+[node name="Cloud3" type="TextureRect" parent="Screen/Background/World/FarClouds"]
+layout_mode = 0
+offset_left = 1000.0
+offset_top = 250.0
+offset_right = 1344.0
+offset_bottom = 346.0
+mouse_filter = 2
+texture = ExtResource("t_c3")
+expand_mode = 1
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="Cloud4" type="TextureRect" parent="Screen/Background/World/FarClouds"]
+layout_mode = 0
+offset_left = 1500.0
+offset_top = 330.0
+offset_right = 1644.0
+offset_bottom = 378.0
+mouse_filter = 2
+texture = ExtResource("t_c4")
+expand_mode = 1
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="SkyClouds" type="Control" parent="Screen/Background/World"]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="SkyCloud01" type="TextureRect" parent="Screen/Background/World/SkyClouds"]
+layout_mode = 0
+offset_left = 1368.0
+offset_top = 0.0
+offset_right = 1920.0
+offset_bottom = 332.0
+mouse_filter = 2
+texture = ExtResource("t_sc1")
+expand_mode = 1
+
+[node name="SkyCloud02" type="TextureRect" parent="Screen/Background/World/SkyClouds"]
+layout_mode = 0
+offset_left = 600.0
+offset_top = 212.0
+offset_right = 932.0
+offset_bottom = 312.0
+mouse_filter = 2
+texture = ExtResource("t_sc2")
+expand_mode = 1
+
+[node name="SkyCloud03" type="TextureRect" parent="Screen/Background/World/SkyClouds"]
+layout_mode = 0
+offset_left = 832.0
+offset_top = 136.0
+offset_right = 1000.0
+offset_bottom = 188.0
+mouse_filter = 2
+texture = ExtResource("t_sc3")
+expand_mode = 1
+
+[node name="SkyCloud04" type="TextureRect" parent="Screen/Background/World/SkyClouds"]
+layout_mode = 0
+offset_left = 1288.0
+offset_top = 60.0
+offset_right = 1432.0
+offset_bottom = 112.0
+mouse_filter = 2
+texture = ExtResource("t_sc4")
+expand_mode = 1
+
+[node name="SkyCloud05" type="TextureRect" parent="Screen/Background/World/SkyClouds"]
+layout_mode = 0
+offset_left = 760.0
+offset_top = 276.0
+offset_right = 948.0
+offset_bottom = 384.0
+mouse_filter = 2
+texture = ExtResource("t_sc5")
+expand_mode = 1
+
+[node name="SkyCloud06" type="TextureRect" parent="Screen/Background/World/SkyClouds"]
+layout_mode = 0
+offset_left = 1616.0
+offset_top = 0.0
+offset_right = 1652.0
+offset_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource("t_sc6")
+expand_mode = 1
+
+[node name="SkyCloud07" type="TextureRect" parent="Screen/Background/World/SkyClouds"]
+layout_mode = 0
+offset_left = 1340.0
+offset_top = 180.0
+offset_right = 1400.0
+offset_bottom = 204.0
+mouse_filter = 2
+texture = ExtResource("t_sc7")
+expand_mode = 1
+
+[node name="SkyCloud08" type="TextureRect" parent="Screen/Background/World/SkyClouds"]
+layout_mode = 0
+offset_left = 744.0
+offset_top = 392.0
+offset_right = 920.0
+offset_bottom = 456.0
+mouse_filter = 2
+texture = ExtResource("t_sc8")
+expand_mode = 1
+
+[node name="Birds" type="Node2D" parent="Screen/Background/World"]
+
+[node name="Bird1" type="Sprite2D" parent="Screen/Background/World/Birds"]
+visible = false
+position = Vector2(-40, 210)
+texture = ExtResource("t_bird")
+hframes = 4
+
+[node name="Bird2" type="Sprite2D" parent="Screen/Background/World/Birds"]
+visible = false
+position = Vector2(-40, 270)
+texture = ExtResource("t_bird")
+hframes = 4
+
+[node name="Land" type="TextureRect" parent="Screen/Background/World"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+texture = ExtResource("t_land")
+expand_mode = 1
+
+[node name="WindowGlow" type="TextureRect" parent="Screen/Background/World"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+texture = ExtResource("t_win")
+expand_mode = 1
+material = SubResource("WinMat")
+
+[node name="Mist" type="TextureRect" parent="Screen/Background/World"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 600.0
+offset_right = 1920.0
+offset_bottom = 760.0
+mouse_filter = 2
+texture = ExtResource("t_mist")
+expand_mode = 1
+material = SubResource("MistMat")
+texture_repeat = 2
+modulate = Color(1, 1, 1, 0.8)
+
+[node name="Windmill" type="Sprite2D" parent="Screen/Background/World"]
+position = Vector2(1830, 494)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("t_mill")
+
+[node name="FlameGlow" type="Sprite2D" parent="Screen/Background/World"]
+modulate = Color(1, 0.6, 0.25, 0.35)
+texture_filter = 2
+material = SubResource("Add")
+position = Vector2(497, 445)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("t_glow")
+
+[node name="Flame" type="Sprite2D" parent="Screen/Background/World"]
+position = Vector2(497, 458)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t_flame")
+offset = Vector2(0, -48)
+hframes = 6
+
+[node name="Embers" type="CPUParticles2D" parent="Screen/Background/World"]
+position = Vector2(497, 425)
+amount = 10
+lifetime = 1.6
+texture = ExtResource("t_ember")
+emission_shape = 1
+emission_sphere_radius = 6.0
+direction = Vector2(0, -1)
+spread = 25.0
+gravity = Vector2(0, -20)
+initial_velocity_min = 20.0
+initial_velocity_max = 45.0
+scale_amount_min = 0.5
+scale_amount_max = 1.0
+color_ramp = SubResource("EmberG")
+
+[node name="Fireflies" type="CPUParticles2D" parent="Screen/Background/World"]
+position = Vector2(980, 790)
+amount = 22
+lifetime = 5.0
+preprocess = 5.0
+texture = ExtResource("t_ff")
+emission_shape = 3
+emission_rect_extents = Vector2(900, 170)
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 14.0
+scale_amount_min = 0.35
+scale_amount_max = 0.6
+color_ramp = SubResource("FireflyG")
+
+[node name="Vignette" type="TextureRect" parent="Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("VignetteT")
+expand_mode = 1
+
+[node name="UI" type="Control" parent="Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Logo" type="Control" parent="Screen/UI"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -560.0
+offset_bottom = 320.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="Shade" type="TextureRect" parent="Screen/UI/Logo"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = -30.0
+offset_right = 600.0
+offset_bottom = 270.0
+mouse_filter = 2
+texture = ExtResource("u_lshade")
+expand_mode = 1
+
+[node name="Title" type="TextureRect" parent="Screen/UI/Logo"]
+layout_mode = 0
+offset_left = 93.0
+offset_top = 20.0
+offset_right = 524.0
+offset_bottom = 303.0
+mouse_filter = 2
+texture = ExtResource("u_logo")
+expand_mode = 1
+
+[node name="Chapter" type="Control" parent="Screen/UI"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -210.0
+offset_right = 500.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Panel" type="NinePatchRect" parent="Screen/UI/Chapter"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 40.0
+offset_right = 464.0
+offset_bottom = 138.0
+mouse_filter = 2
+texture = ExtResource("u_panel")
+patch_margin_left = 30
+patch_margin_top = 30
+patch_margin_right = 30
+patch_margin_bottom = 30
+
+[node name="SideL" type="TextureRect" parent="Screen/UI/Chapter"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 54.0
+offset_right = 44.0
+offset_bottom = 124.0
+mouse_filter = 2
+texture = ExtResource("u_side")
+expand_mode = 1
+
+[node name="SideR" type="TextureRect" parent="Screen/UI/Chapter"]
+layout_mode = 0
+offset_left = 452.0
+offset_top = 54.0
+offset_right = 486.0
+offset_bottom = 124.0
+mouse_filter = 2
+texture = ExtResource("u_side")
+expand_mode = 1
+flip_h = true
+
+[node name="TagPanel" type="NinePatchRect" parent="Screen/UI/Chapter"]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 0.0
+offset_right = 386.0
+offset_bottom = 56.0
+mouse_filter = 2
+texture = ExtResource("u_panel")
+patch_margin_left = 30
+patch_margin_top = 30
+patch_margin_right = 30
+patch_margin_bottom = 30
+
+[node name="Ornament" type="TextureRect" parent="Screen/UI/Chapter"]
+layout_mode = 0
+offset_left = 168.0
+offset_top = 124.0
+offset_right = 328.0
+offset_bottom = 150.0
+mouse_filter = 2
+texture = ExtResource("u_orn")
+expand_mode = 1
+flip_v = true
+
+[node name="ChapterLabel" type="Label" parent="Screen/UI/Chapter"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 118.0
+offset_top = 8.0
+offset_right = 378.0
+offset_bottom = 48.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.91, 0.77, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.03, 0.05, 0.85)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("f_sc")
+theme_override_font_sizes/font_size = 28
+text = "CHƯƠNG I"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Screen/UI/Chapter"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 40.0
+offset_top = 48.0
+offset_right = 456.0
+offset_bottom = 130.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.91, 0.77, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.03, 0.05, 0.85)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("f_title")
+theme_override_font_sizes/font_size = 58
+text = "Vùng đất Mộc"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Center" type="Control" parent="Screen/UI"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -210.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Tip" type="Control" parent="Screen/UI/Center"]
+layout_mode = 0
+offset_left = -272.0
+offset_top = 34.0
+offset_right = 292.0
+offset_bottom = 128.0
+mouse_filter = 2
+
+[node name="Panel" type="NinePatchRect" parent="Screen/UI/Center/Tip"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 564.0
+offset_bottom = 94.0
+mouse_filter = 2
+texture = ExtResource("u_panel")
+patch_margin_left = 30
+patch_margin_top = 30
+patch_margin_right = 30
+patch_margin_bottom = 30
+
+[node name="Icon" type="TextureRect" parent="Screen/UI/Center/Tip"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 22.0
+offset_right = 113.0
+offset_bottom = 72.0
+mouse_filter = 2
+texture = ExtResource("u_book")
+expand_mode = 1
+
+[node name="TipLabel" type="Label" parent="Screen/UI/Center/Tip"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 132.0
+offset_top = 12.0
+offset_right = 556.0
+offset_bottom = 82.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.94, 0.886, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.03, 0.05, 0.85)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("f_body")
+theme_override_font_sizes/font_size = 22
+text = "Mẹo: Hãy khám phá mọi ngóc ngách,
+biết đâu bạn sẽ tìm thấy điều bất ngờ."
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_constants/line_spacing = 2
+
+[node name="ProgressBar" parent="Screen/UI/Center" instance=ExtResource("p_bar")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -490.0
+offset_top = 124.0
+offset_right = 660.0
+offset_bottom = 180.0
+
+[node name="Badge" type="Control" parent="Screen/UI"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = -210.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Panel" type="NinePatchRect" parent="Screen/UI/Badge"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 58.0
+offset_right = 196.0
+offset_bottom = 124.0
+mouse_filter = 2
+texture = ExtResource("u_panel")
+patch_margin_left = 30
+patch_margin_top = 30
+patch_margin_right = 30
+patch_margin_bottom = 30
+
+[node name="BadgeLabel" type="Label" parent="Screen/UI/Badge"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 66.0
+offset_right = 176.0
+offset_bottom = 116.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.91, 0.77, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.03, 0.05, 0.85)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("f_sc")
+theme_override_font_sizes/font_size = 28
+text = "ĐANG TẢI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Star" type="Sprite2D" parent="Screen/UI/Badge"]
+unique_name_in_owner = true
+position = Vector2(250, 91)
+texture = ExtResource("u_star")
