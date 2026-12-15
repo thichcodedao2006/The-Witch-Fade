@@ -1,0 +1,9 @@
+# Người giữ lễ ẩn cư — phát ngay trong cutscene cuối MQ-MOC-07 sau khi mặt đất rung rồi im bặt.
+
+ritual_keeper (surprised): Ơ... lạ thật?! Mặt đất vừa rung chuyển dữ dội như thế... tại sao [b][color=#7A1C3E]Mộc Hươu[/color][/b] lại không hiện ra ở đây?!
+witch: Nghi lễ gặp trục trặc gì sao ông? Hay là thiếu nguyên liệu?
+ritual_keeper (disappointed): Không! Mọi bước khấn nguyện, lễ vật lẫn Nước Thần đều trọn vẹn không một sai sót... Khoan đã, ngươi có cảm nhận thấy không?
+ritual_keeper (surprised): Luồng linh khí Mộc vừa đáp lại lời triệu hồi không tụ ở ngôi miếu này — nó đang cuộn xoáy dữ dội lên [b][color=#7A1C3E]đỉnh núi cao nhất phía Tây[/color][/b]!
+[signal arg="npc_anim:point:0.85"]
+ritual_keeper (neutral): Đi mau lên [b][color=#7A1C3E]đỉnh núi cao nhất[/color][/b] đi! Nếu ngươi muốn đối mặt với Mộc Hươu, chắc chắn nó đang chờ trên đó! Lão già này sẽ ở lại trông coi miếu thờ và giữ sáng trụ linh thạch phòng khi ngươi cần hồi sức!
+witch: Được, tôi sẽ lên đỉnh núi ngay!

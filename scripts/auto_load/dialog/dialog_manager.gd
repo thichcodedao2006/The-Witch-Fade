@@ -36,6 +36,7 @@ const VOICE_CUE_BY_CHARACTER := {
 	"gate_guard_old": &"dialog_voice_man",
 	"gate_guard_young": &"dialog_voice_man",
 	"merchant": &"dialog_voice_man",
+	"ritual_keeper": &"dialog_voice_man",
 	"trade_chief": &"dialog_voice_man",
 	"trade_sidekick_01": &"dialog_voice_man",
 	"trade_sidekick_02": &"dialog_voice_man",

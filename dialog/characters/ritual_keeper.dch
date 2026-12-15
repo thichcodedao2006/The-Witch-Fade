@@ -1,0 +1,103 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+&"_translation_id": "",
+&"color": Color(0.24, 0.56, 0.36, 1),
+&"custom_info": {
+"prefix": "",
+"sound_mood_default": "",
+"sound_moods": {},
+"style": "",
+"suffix": ""
+},
+&"default_portrait": "default",
+&"description": "Người giữ lễ ẩn cư từng trông coi nghi lễ thờ phụng Mộc Hươu",
+&"display_name": "Người giữ lễ",
+&"mirror": false,
+&"nicknames": [""],
+&"offset": Vector2(0, 0),
+&"portraits": {
+"angry": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC05_nghi_le/dialog_portraits/nghi_le_angry.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"default": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC05_nghi_le/dialog_portraits/nghi_le_neutral_v1.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"disappointed": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC05_nghi_le/dialog_portraits/nghi_le_disappointed.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"funny": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC05_nghi_le/dialog_portraits/nghi_le_funny.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"happy": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC05_nghi_le/dialog_portraits/nghi_le_happy.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"indifferent": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC05_nghi_le/dialog_portraits/nghi_le_indifferent.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"neutral": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC05_nghi_le/dialog_portraits/nghi_le_neutral_v1.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"sad": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC05_nghi_le/dialog_portraits/nghi_le_sad.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"surprised": {
+"export_overrides": {
+"image": "\"res://assets/characters/npc_v1/NPC05_nghi_le/dialog_portraits/nghi_le_surprised.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+}
+},
+&"scale": 1.0
+}

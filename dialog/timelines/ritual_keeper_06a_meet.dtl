@@ -1,0 +1,14 @@
+# Người giữ lễ ẩn cư — gặp lần đầu trong Hang động (MQ-MOC-06A mục tiêu 1 → giao thử thách Lợn rừng).
+
+ritual_keeper (surprised): Khoan đã! Ngươi là ai? Tại sao lại tìm ra được tận hang đá sau thác nước này?!
+ritual_keeper (angry): Nếu ngươi là tay sai của Tòa Dị Giáo thì đi ngay đi! Từ ngày lệnh cấm thờ phụng ban xuống, lão đã rời bỏ điện thờ mà sống chui lủi ở đây rồi!
+witch: Bình tĩnh đi ông ơi, tôi không phải người của Tòa Dị Giáo. Chính Chủ thành Mộc Thành đã chỉ tôi đến tìm ông.
+ritual_keeper (indifferent): Chủ thành sao... Ông ta còn nhớ đến lão già này cơ à? Mà có chuyện gì mà phải lặn lội vào tận Rừng Mộc Linh?
+witch: [b][color=#7A1C3E]Mộc Hươu[/color][/b] đang nổi giận và tấn công bất kỳ ai lại gần khu rừng. Tôi cần triệu hiện nó để xoa dịu cơn thịnh nộ này — nhưng chỉ ông mới biết nghi thức cổ.
+ritual_keeper (sad): Hừm... Mộc Hươu vốn là linh thú hiền hòa bảo hộ khu rừng này hàng trăm năm. Chính lũ người của Ilvaran chặt phá rừng thiêng mới chọc giận nó...
+ritual_keeper (disappointed): Nghi thức triệu hiện linh thú không phải trò đùa. Nếu người đứng đối mặt với Mộc Hươu quá yếu ớt, triệu hiện ra chỉ chuốc lấy họa diệt thân.
+witch: Tôi đủ sức đối đầu với nó. Ông cần tôi làm gì để chứng minh?
+ritual_keeper (neutral): Ngoài khe suối trước cửa hang lúc này có một đàn [b][color=#7A1C3E]Lợn rừng hóa dữ[/color][/b] bị linh khí ô nhiễm làm điên loạn, suốt mấy hôm nay cứ phá phách ầm ĩ.
+ritual_keeper: Hãy ra ngoài đánh đuổi hết [b][color=#7A1C3E]5 con Lợn rừng[/color][/b] quanh khe suối rồi quay lại đây gặp lão. Làm được, lão sẽ tin ngươi và đứng ra chủ trì nghi lễ!
+[signal arg="flag:moc.cave.keeper_met"]
+[signal arg="flag:moc.cave.boars_trial_active"]

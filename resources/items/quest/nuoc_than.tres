@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/icon_nuoc_than.tres" id="1_pffb3"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"nuoc_than"
+display_name = "Nước Thần"
+description = "Làn nước linh thiêng ánh ngọc lấy từ Giếng Thiêng phía sau cánh cửa cổ trong hang của Người giữ lễ — nguyên liệu không thể thiếu của nghi lễ triệu hiện Mộc Hươu."
+icon = ExtResource("1_pffb3")
+category = 2
+max_stack = 1
+can_discard = false

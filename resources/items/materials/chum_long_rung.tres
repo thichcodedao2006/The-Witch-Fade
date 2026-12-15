@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/icon_chum_long_rung.tres" id="1_n3ire"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"chum_long_rung"
+display_name = "Chùm Lông Rừng"
+description = "Chùm lông chim rừng mượt óng ánh rơi quanh ổ chim trong đồng cỏ, dùng điểm xuyết lễ phục nghi thức cổ."
+icon = ExtResource("1_n3ire")
+max_stack = 20
+can_discard = false
