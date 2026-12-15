@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://d02ck1fhhioe7"]
+
+[ext_resource type="PackedScene" uid="uid://d36vt1p0tdpbg" path="res://scenes/enemy/enemy_base.tscn" id="1_base"]
+[ext_resource type="Shader" uid="uid://d3jxdmqjmfl5q" path="res://assets/shaders/enemy/hit_flash.gdshader" id="2_flash"]
+[ext_resource type="Script" uid="uid://b37soa74lmgnr" path="res://scenes/enemy/moc/boar.gd" id="3_script"]
+[ext_resource type="Resource" uid="uid://ch23cu4rw2ckn" path="res://resources/enemy/moc/boar.tres" id="4_data"]
+[ext_resource type="Texture2D" uid="uid://brv50r3tfo1fu" path="res://assets/monsters/moc/boar/spritesheets/boar_spritesheet.png" id="5_tex"]
+[ext_resource type="AnimationLibrary" uid="uid://dyn56x2xarcdv" path="res://assets/monsters/moc/boar/animations/boar_animations.tres" id="6_anims"]
+[ext_resource type="SpriteFrames" uid="uid://dxeqwnfv31231" path="res://assets/monsters/moc/boar/vfx/BOAR-02/BOAR-02_frames.tres" id="7_snort"]
+[ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="8_hit"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wdgul"]
+resource_local_to_scene = true
+render_priority = 1
+shader = ExtResource("2_flash")
+shader_parameter/sprite_texture = ExtResource("5_tex")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
+shader_parameter/depth_bias = 1.0
+shader_parameter/depth_bias_height = 0.7
+shader_parameter/dissolve_amount = 0.0
+shader_parameter/dissolve_edge_color = Color(1, 0.74, 0.28, 1)
+shader_parameter/dissolve_edge_width = 0.16
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.8
+height = 1.8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_detect"]
+radius = 9.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hurt"]
+radius = 0.95
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_charge"]
+radius = 1.0
+
+[node name="Boar" unique_id=1774841685 instance=ExtResource("1_base")]
+script = ExtResource("3_script")
+anim_angry = "idle_angry"
+snort_frames = ExtResource("7_snort")
+snort_anim = &"snort"
+vfx_pixel_size = 0.03125
+snort_interval = 2.5
+data = ExtResource("4_data")
+anim_run = "walk"
+anim_chase = "walk"
+anim_attack = "gore"
+anim_die = "death"
+use_8_directions = true
+
+[node name="Sprite3D" parent="." index="0" unique_id=144102049]
+material_override = SubResource("ShaderMaterial_wdgul")
+offset = Vector2(0, 70)
+pixel_size = 0.03125
+texture = ExtResource("5_tex")
+hframes = 8
+vframes = 60
+frame = 256
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=1326072137]
+libraries/ = ExtResource("6_anims")
+
+[node name="CollisionShape3D" parent="." index="2" unique_id=341062815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="FrontRayCast3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590) index="0" unique_id=981152585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.8)
+exclude_parent = false
+target_position = Vector3(0, 0, 1)
+
+[node name="DownRayCast3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590) index="1" unique_id=659594651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 1.4)
+exclude_parent = false
+target_position = Vector3(0, -1.2, 0)
+
+[node name="CollisionShape3D" parent="Direction/DetectPlayerArea3D" parent_id_path=PackedInt32Array(791235397) index="0" unique_id=1809624183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("SphereShape3D_detect")
+
+[node name="CollisionShape3D" parent="Direction/HurtArea3D" parent_id_path=PackedInt32Array(687628246) index="0" unique_id=1376170875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_hurt")
+
+[node name="ChargeHitArea3D" type="Area3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590) index="4" unique_id=773280302]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("8_hit")
+element = 2
+auto_hit_on_enter = false
+metadata/_custom_type_script = "uid://bvv36o7f0oebf"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/ChargeHitArea3D" index="0" unique_id=335189434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.7)
+shape = SubResource("SphereShape3D_charge")
+
+[node name="HeadPoint" parent="." index="10" unique_id=1151875831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+
+[node name="CenterPoint" parent="." index="11" unique_id=1096127826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)

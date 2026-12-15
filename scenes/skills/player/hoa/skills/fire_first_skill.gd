@@ -155,17 +155,31 @@ func _hit(d: FireFistSkillData, level: int, dir: Vector3, primary: HurtArea3D,
 	b.knockup = data.get_knockup(level) + d.charge_knockup * k
 	b.knockback_origin = caster.global_position
 	var blast_at := primary.global_position if primary else Vector3(center.x, contact.y, center.z)
+	var creatures := _creature_count(b, blast_at, primary)   # đếm trước khi nổ (sau nổ mục tiêu chết bị loại)
 	var count := b.detonate(caster, blast_at, primary)
 
+	# Dừng hình chỉ khi trúng sinh vật: đấm vào vật cản (khúc gỗ, bụi gai…) không đứng hình,
+	# tránh cảm giác giật mỗi lần đánh vật cản.
 	var stop := hitstop_miss
-	if count > 0:
-		stop = minf(hitstop_time + hitstop_per_extra * (count - 1), hitstop_max)
+	if creatures > 0:
+		stop = minf(hitstop_time + hitstop_per_extra * (creatures - 1), hitstop_max)
 		stop *= 1.0 + charge_hitstop_bonus * k
 	if stop > 0.0:
 		ScreenFX.hitstop(stop)
 	var shake := (shake_strength if count > 0 else shake_strength * 0.4) * (1.0 + charge_shake_bonus * k)
 	get_tree().call_group(Constants.Groups.CAMERA_RIG, &"shake", shake,
 		shake_duration * (1.0 + 0.5 * k))
+
+## Số mục tiêu không phải vật cản (ObstacleHurtArea3D) mà vụ nổ sẽ trúng.
+func _creature_count(b: AreaBlast, at: Vector3, primary: HurtArea3D) -> int:
+	var targets := b.find_targets(caster, at)
+	if primary and b._is_target(primary) and not targets.has(primary):
+		targets.append(primary)
+	var n := 0
+	for h in targets:
+		if not (h is ObstacleHurtArea3D):
+			n += 1
+	return n
 
 ## Bán kính nổ theo cấp và mức tụ lực (0..1).
 func _radius(d: FireFistSkillData, level: int, k: float) -> float:
