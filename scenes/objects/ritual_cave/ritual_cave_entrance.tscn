@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/ritual_cave/cave_entrance_arch.tres" id="1_qgyis"]
+[ext_resource type="Script" path="res://scripts/area/area_transition_zone.gd" id="2_cuqmk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hchb6"]
+size = Vector3(1.5, 3.2, 2.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h6e8o"]
+size = Vector3(1.5, 3.2, 2.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_212fm"]
+size = Vector3(4.2, 3.6, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kf8n0"]
+size = Vector3(3, 2.4, 1.5)
+
+[node name="RitualCaveEntrance" type="Node3D" unique_id=678634356]
+
+[node name="CaveArchMesh" type="MeshInstance3D" parent="." unique_id=373097420]
+mesh = ExtResource("1_qgyis")
+
+[node name="CaveMouthGlow" type="OmniLight3D" parent="." unique_id=1872372859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0.35)
+light_color = Color(0.95, 0.68, 0.34, 1)
+light_energy = 1.05
+omni_range = 6.8
+omni_attenuation = 1.25
+
+[node name="BlockerBody" type="StaticBody3D" parent="." unique_id=194530087]
+collision_mask = 0
+
+[node name="LeftPillarCol" type="CollisionShape3D" parent="BlockerBody" unique_id=275492561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 1.6, 0)
+shape = SubResource("BoxShape3D_hchb6")
+
+[node name="RightPillarCol" type="CollisionShape3D" parent="BlockerBody" unique_id=406898887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 1.6, 0)
+shape = SubResource("BoxShape3D_h6e8o")
+
+[node name="TunnelBackCol" type="CollisionShape3D" parent="BlockerBody" unique_id=2091316271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -0.85)
+shape = SubResource("BoxShape3D_212fm")
+
+[node name="EnterTransition" type="Area3D" parent="." unique_id=91602794 node_paths=PackedStringArray("walk_target", "disable_collider_on_walk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.15)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("2_cuqmk")
+target_scene_path = "res://levels/level1/ritual_keeper_cave.tscn"
+target_spawn_id = "FromExterior"
+required_flag = "moc.forest2.unlocked"
+play_transition_cutscene = true
+walk_target = NodePath("WalkInTarget")
+fade_delay = 0.3
+fade_out_time = 0.45
+fade_in_time = 0.45
+disable_collider_on_walk = NodePath("../BlockerBody/TunnelBackCol")
+locked_repel_timeline = "ritual_cave_locked"
+locked_repel_distance = 2.4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EnterTransition" unique_id=1315167515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_kf8n0")
+
+[node name="WalkInTarget" type="Marker3D" parent="EnterTransition" unique_id=2143302755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.6)
+
+[node name="SpawnPoints" type="Node3D" parent="." unique_id=1425263974]
+
+[node name="FromRitualCave" type="Marker3D" parent="SpawnPoints" unique_id=1585039612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 1.45)
+
+[node name="WalkTarget" type="Marker3D" parent="SpawnPoints/FromRitualCave" unique_id=852893469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.55)
