@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3 uid="uid://x3yadx2hqdae"]
+
+[ext_resource type="Script" uid="uid://db4u6jdu8mgbc" path="res://scripts/audio/sound_cue.gd" id="1_dk33c"]
+[ext_resource type="AudioStream" uid="uid://cs71wegv4ejgg" path="res://assets/audio/sfx/ui/litupsubway-ui-hover-sfx-513360.mp3" id="2_lm2d2"]
+
+[resource]
+script = ExtResource("1_dk33c")
+streams = Array[AudioStream]([ExtResource("2_lm2d2")])
+volume_db = -3.0
+max_instances = 1
+metadata/_custom_type_script = "uid://db4u6jdu8mgbc"

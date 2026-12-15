@@ -22,6 +22,7 @@
 [ext_resource type="FontVariation" path="res://ui/theme/font_title_cormorant_sc_heavy.tres" id="20_m"]
 [ext_resource type="FontVariation" path="res://ui/theme/font_body_fira_600.tres" id="21_m"]
 [ext_resource type="PackedScene" path="res://ui/scenes/settings/settings_page.tscn" id="22_m"]
+[ext_resource type="Texture2D" uid="uid://c26l45lqxs41v" path="res://assets/ui/Man_05_MenuChinh/03_Nut/MM_Title_Logo.png" id="23_logo"]
 
 [sub_resource type="ShaderMaterial" id="WindBack"]
 shader = ExtResource("5_m")
@@ -331,6 +332,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Title" type="Label" parent="Screen/Menu" unique_id=1643105764]
+visible = false
 layout_mode = 0
 offset_right = 900.0
 offset_bottom = 190.0
@@ -347,6 +349,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Ornament" type="TextureRect" parent="Screen/Menu" unique_id=579971961]
+visible = false
 layout_mode = 0
 offset_left = 60.0
 offset_top = 180.0
@@ -354,6 +357,16 @@ offset_right = 840.0
 offset_bottom = 284.0
 mouse_filter = 2
 texture = ExtResource("15_m")
+expand_mode = 1
+
+[node name="TitleLogo" type="TextureRect" parent="Screen/Menu" unique_id=1632930732]
+layout_mode = 0
+offset_left = 91.0
+offset_top = -116.0
+offset_right = 809.0
+offset_bottom = 356.0
+mouse_filter = 2
+texture = ExtResource("23_logo")
 expand_mode = 1
 
 [node name="Buttons" type="VBoxContainer" parent="Screen/Menu" unique_id=374618397]

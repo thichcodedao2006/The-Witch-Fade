@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3 uid="uid://de6hjwakc0oqw"]
+
+[ext_resource type="Script" uid="uid://db4u6jdu8mgbc" path="res://scripts/audio/sound_cue.gd" id="1_iexkk"]
+[ext_resource type="AudioStream" uid="uid://c4qgcs6jqx3je" path="res://assets/audio/sfx/ui/ui_paper_flip.wav" id="2_ohvn1"]
+
+[resource]
+script = ExtResource("1_iexkk")
+streams = Array[AudioStream]([ExtResource("2_ohvn1")])
+volume_db = -3.0
+metadata/_custom_type_script = "uid://db4u6jdu8mgbc"

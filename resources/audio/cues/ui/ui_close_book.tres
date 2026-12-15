@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3 uid="uid://cjaqo66gtwhru"]
+
+[ext_resource type="Script" uid="uid://db4u6jdu8mgbc" path="res://scripts/audio/sound_cue.gd" id="1_dtyyl"]
+[ext_resource type="AudioStream" uid="uid://ccxnhluingb0r" path="res://assets/audio/sfx/ui/oxidvideos-book-closing-466850.mp3" id="2_pgrqw"]
+
+[resource]
+script = ExtResource("1_dtyyl")
+streams = Array[AudioStream]([ExtResource("2_pgrqw")])
+volume_db = -3.0
+metadata/_custom_type_script = "uid://db4u6jdu8mgbc"
