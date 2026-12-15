@@ -653,15 +653,15 @@ Khoảng cách từ cửa hang tới nơi Người giữ lễ ngồi cần ngắ
 
 **Điều kiện mở khóa:** Hoàn thành MQ-MOC-06A – Tìm người giữ lễ ẩn cư.
 
-**Bối cảnh:** Người giữ lễ cho biết sâu trong hang có một cánh cửa cổ đã bị phong ấn từ lâu. Phía sau là giếng chứa nước thần, thứ nước dùng trong mọi nghi lễ dâng lên Mộc Hươu. Cánh cửa được bảo vệ bởi một cơ quan dùng các biểu tượng mô tả quá trình sinh trưởng của cây cối.
+**Bối cảnh:** Người giữ lễ cho biết sâu trong hang có một cánh cửa cổ đã bị phong ấn từ lâu. Phía sau là giếng chứa nước thần, thứ nước dùng trong mọi nghi lễ dâng lên Mộc Hươu. Cánh cửa được bảo vệ bởi một bức tranh Mộc Hươu khắc trên vách đã bị xáo trộn; chỉ khi ghép lại đúng bức tranh, cánh cửa mới hạ xuống.
 
 **Mục tiêu:**
 
 Đi sâu vào hang động tới cánh cửa cổ.
 
-Quan sát bức phù điêu và các biểu tượng được khắc trên 4 bệ đá gần cánh cửa.
+Xem bức tranh gốc Mộc Hươu treo trên vách bên trái cánh cửa.
 
-Tương tác với các bệ đá và sắp xếp biểu tượng theo đúng trình tự phát triển của cây: Hạt giống → Nảy mầm → Cây non → Cây trưởng thành.
+Tương tác với bức tranh bên phải cánh cửa và ghép lại 8 mảnh (bàn 3x3, 1 ô trống) cho giống bức tranh gốc.
 
 Đi qua cánh cửa vừa mở, tiến đến giếng thiêng và lấy Nước Thần.
 
@@ -673,9 +673,9 @@ Tương tác với các bệ đá và sắp xếp biểu tượng theo đúng tr
 
 **Ghi chú thiết kế:**
 
-Đây là câu đố trình tự đơn giản, không yêu cầu vật phẩm hoặc chiến đấu. Bức phù điêu phải thể hiện rõ thứ tự để người chơi suy luận được mà không cần thử ngẫu nhiên.
+Đây là câu đố ghép tranh trượt (sliding puzzle) 3x3, không yêu cầu vật phẩm hoặc chiến đấu. Panel ghép không có ảnh gợi ý hay bộ đếm bước: muốn đối chiếu, người chơi quay lại xem bức tranh gốc bên trái cửa. Khung tranh bên phải trên vách luôn hiện đúng thứ tự mảnh hiện tại.
 
-Mỗi lần bấm E vào một bệ đá sẽ xoay sang biểu tượng kế tiếp. Biểu tượng ban đầu được xáo trộn cố định (không ngẫu nhiên mỗi lần tải). Cửa đã mở thì mở vĩnh viễn; trạng thái các bệ không cần lưu.
+Bấm chuột vào mảnh cạnh ô trống, hoặc dùng WASD / phím mũi tên / D-pad để trượt mảnh. Thứ tự xáo cố định và luôn giải được (không ngẫu nhiên mỗi lần tải); thoát panel rồi mở lại vẫn giữ nguyên vị trí các mảnh cho tới khi rời hang. Cửa đã mở thì mở vĩnh viễn; trạng thái các mảnh không cần lưu.
 
 Khi cửa mở, Người giữ lễ đi theo vào và chờ sẵn bên giếng thiêng, để người chơi nhận nhiệm vụ tiếp theo ngay tại chỗ, không phải quay lại.
 
@@ -842,7 +842,7 @@ Phần này sử dụng các vị trí trên bản đồ Mộc Thành để xác
 | :---- | :---- | :---- |
 | 5 | Mộc Thành | Tiếp tục cốt truyện chính, gặp Chủ thành xin phép vào rừng, nhận manh mối về Người giữ lễ ẩn cư và quay về nhận Mảnh chìa khóa Mộc sau khi thắng Boss. |
 | 6 | Rừng Mộc Linh | Khe suối dưới chân thác (lối vào hang động, khu vực đánh đuổi đàn Lợn rừng) và đồng cỏ quanh hồ suối thiêng (thu thập nguyên liệu lễ vật & lễ phục trên đường lên núi). |
-| H | Hang động Người giữ lễ (scene riêng) | Nơi ẩn náu của Người giữ lễ, cánh cửa cổ có cơ quan giải đố trình tự sinh trưởng và giếng thiêng chứa Nước Thần. |
+| H | Hang động Người giữ lễ (scene riêng) | Nơi ẩn náu của Người giữ lễ, cánh cửa cổ mở bằng câu đố ghép tranh Mộc Hươu và giếng thiêng chứa Nước Thần. |
 | 7 | Miếu thờ trên núi | Miếu cổ trên bãi bằng của cụm núi giữa (có trụ checkpoint), nơi nộp nguyên liệu và cử hành nghi lễ triệu hiện Mộc Hươu. |
 | 8 | Đỉnh núi cao nhất | Cao nguyên phía Tây bao quanh bởi vách đá; nơi trời tối sầm, Mộc Hươu xuất hiện và diễn ra trận chiến Boss cuối của khu vực Mộc. |
 
@@ -972,7 +972,7 @@ Vị trí 5 – Mộc Thành: Giữ vai trò đầu và cuối của tuyến nhi
 
 Vị trí 6 – Rừng Mộc Linh: Khe suối dưới chân thác (góc Đông Bắc) đặt lối vào hang động và khu vực đàn Lợn rừng thử thách; đồng cỏ quanh hồ suối thiêng ở giữa đặt các điểm thu hoạch nguyên liệu lễ vật & lễ phục dọc đường tiến về núi.
 
-Vị trí H – Hang động Người giữ lễ (scene riêng): Bố trí nơi ẩn náu gần cửa hang (giảm quãng đường quay lại sau khi đánh Lợn rừng), cánh cửa cổ kèm phù điêu + 4 bệ đá giải đố ở phía sâu và giếng thiêng chứa Nước Thần phía sau cánh cửa.
+Vị trí H – Hang động Người giữ lễ (scene riêng): Bố trí nơi ẩn náu gần cửa hang (giảm quãng đường quay lại sau khi đánh Lợn rừng), cánh cửa cổ kèm 2 bức tranh Mộc Hươu (tranh gốc bên trái, tranh ghép bên phải) ở phía sâu và giếng thiêng chứa Nước Thần phía sau cánh cửa.
 
 Vị trí 7 – Miếu thờ trên núi: Bố trí miếu thờ, tế đàn cử hành nghi lễ triệu hiện và trụ checkpoint (hoạt động sau khi Người giữ lễ lên miếu) trên bãi bằng cụm núi giữa.
 

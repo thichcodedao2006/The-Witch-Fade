@@ -7,7 +7,7 @@
 [sub_resource type="Resource" id="Obj_open_door"]
 script = ExtResource("2_flag")
 flag = "moc.cave.door_opened"
-description = "Giải câu đố 4 bệ đá sinh trưởng (Hạt giống → Nảy mầm → Cây non → Cây trưởng thành) để mở cánh cửa cổ"
+description = "Ghép lại bức tranh Mộc Hươu cạnh cánh cửa cổ để mở cửa"
 metadata/_custom_type_script = "uid://bjjm27e3cg61e"
 
 [sub_resource type="Resource" id="Obj_sacred_water"]
@@ -20,7 +20,7 @@ metadata/_custom_type_script = "uid://bjjm27e3cg61e"
 script = ExtResource("3_quest")
 id = &"mq_moc_06b"
 title = "Mở cánh cửa giếng thiêng"
-summary = "Người giữ lễ đã đồng ý đứng ra chủ trì nghi lễ, nhưng trước hết cần lấy Nước Thần ở giếng cổ sâu trong hang. Hãy quan sát bia phù điêu, sắp xếp 4 bệ đá theo đúng trình tự sinh trưởng của cây để mở cánh cửa đá cổ và lấy Nước Thần."
+summary = "Người giữ lễ đã đồng ý đứng ra chủ trì nghi lễ, nhưng trước hết cần lấy Nước Thần ở giếng cổ sâu trong hang. Hãy xem bức tranh gốc bên trái cánh cửa đá cổ, rồi ghép lại bức tranh bị xáo trộn bên phải để mở cửa và lấy Nước Thần."
 objectives = Array[ExtResource("1_obj")]([SubResource("Obj_open_door"), SubResource("Obj_sacred_water")])
 sequential = true
 require_flags = Array[String](["quest.mq_moc_06a.done"])

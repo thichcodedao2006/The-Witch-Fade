@@ -67,7 +67,7 @@ func _ready() -> void:
 	await get_tree().process_frame            # chờ Player, HUD @onready và các component _ready xong
 	if hud.book:
 		hud.book.can_open = func() -> bool:
-			return not (hud.shop_binder and hud.shop_binder.is_shop_open())
+			return not (hud.shop_binder and hud.shop_binder.is_shop_open()) and not _picture_panel_open()
 		if hud.book_button:
 			hud.book.set_dock_control(hud.book_button)
 			hud.book_button.pressed.connect(func(): hud.book.toggle("Túi đồ"))
@@ -139,7 +139,8 @@ func _setup_world_map() -> void:
 			and not DialogManager.is_running() \
 			and not CutsceneDirector.is_playing() \
 			and not (hud.book and hud.book.visible) \
-			and not (hud.shop_binder and hud.shop_binder.is_shop_open())
+			and not (hud.shop_binder and hud.shop_binder.is_shop_open()) \
+			and not _picture_panel_open()
 	if hud.book:
 		hud.book.opened.connect(func(_page: String) -> void: hud.world_map.close())
 
@@ -402,7 +403,14 @@ func _can_use_items() -> bool:
 		return false
 	if hud.shop_binder and hud.shop_binder.is_shop_open():
 		return false
+	if _picture_panel_open():
+		return false
 	return true
+
+
+## Đang mở panel xem / ghép tranh (câu đố cửa hang): chặn Sổ, Bản đồ, dùng vật phẩm nhanh.
+func _picture_panel_open() -> bool:
+	return hud.picture_binder != null and hud.picture_binder.is_open()
 
 
 func _use_quick_slot(index: int) -> void:
