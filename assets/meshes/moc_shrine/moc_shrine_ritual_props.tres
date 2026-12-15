@@ -1,6 +1,6 @@
-[gd_resource type="ArrayMesh" format=4]
+[gd_resource type="ArrayMesh" format=4 uid="uid://bu8ecl65m0as0"]
 
-[ext_resource type="Texture2D" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_Plaster_Normal.png" id="1_nnvw4"]
+[ext_resource type="Texture2D" uid="uid://cbpq6qo61n74l" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_Plaster_Normal.png" id="1_nnvw4"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5yiac"]
 resource_name = "MocShrine_SacredWater"

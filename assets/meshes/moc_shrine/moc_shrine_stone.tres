@@ -1,8 +1,8 @@
-[gd_resource type="ArrayMesh" format=4]
+[gd_resource type="ArrayMesh" format=4 uid="uid://bwp0cnajnf751"]
 
-[ext_resource type="Texture2D" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_RockTrim_BaseColor.png" id="1_mkdbl"]
-[ext_resource type="Texture2D" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_Plaster_ORM.png" id="2_t3q8m"]
-[ext_resource type="Texture2D" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_Plaster_Normal.png" id="3_j5dbb"]
+[ext_resource type="Texture2D" uid="uid://cjkvnccfnq4st" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_RockTrim_BaseColor.png" id="1_mkdbl"]
+[ext_resource type="Texture2D" uid="uid://b7wfygj1jyrn6" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_Plaster_ORM.png" id="2_t3q8m"]
+[ext_resource type="Texture2D" uid="uid://cbpq6qo61n74l" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_Plaster_Normal.png" id="3_j5dbb"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cw37f"]
 resource_name = "MocShrine_AncientStone"

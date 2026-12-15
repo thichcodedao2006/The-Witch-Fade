@@ -1,7 +1,7 @@
-[gd_resource type="ArrayMesh" format=4]
+[gd_resource type="ArrayMesh" format=4 uid="uid://b3n1g2hh7ho4a"]
 
-[ext_resource type="Texture2D" path="res://assets/nature_pack/Bark_TwistedTree.png" id="1_gst3g"]
-[ext_resource type="Texture2D" path="res://assets/nature_pack/Bark_TwistedTree_Normal.png" id="2_pdft0"]
+[ext_resource type="Texture2D" uid="uid://dc5itta21v7wf" path="res://assets/nature_pack/Bark_TwistedTree.png" id="1_gst3g"]
+[ext_resource type="Texture2D" uid="uid://c10277ayeklm1" path="res://assets/nature_pack/Bark_TwistedTree_Normal.png" id="2_pdft0"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tb38l"]
 resource_name = "MocShrine_AncientRoots"
