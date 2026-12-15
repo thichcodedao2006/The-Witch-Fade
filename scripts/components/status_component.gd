@@ -243,6 +243,9 @@ func _spawn_vfx(s: ActiveStatus) -> void:
 		s.data.vfx_pixel_size, s.data.vfx_offset)
 	sprite.position = _vfx_position(s.data)
 	sprite.sorting_offset = 0.1               # vẽ đè lên sprite nhân vật
+	# Sprite nhân vật kéo độ sâu về phía camera (hit_flash: depth_pull / depth_bias) → bỏ depth test
+	# để biểu tượng hiệu ứng không bị chính thân mục tiêu che.
+	sprite.no_depth_test = true
 	owner.add_child(sprite)
 	sprite.play(s.data.vfx_animation)
 	s.vfx = sprite

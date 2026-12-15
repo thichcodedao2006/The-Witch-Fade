@@ -9,6 +9,12 @@ uniform float flash_amount : hint_range(0.0, 1.0) = 0.0;
 uniform float dissolve_amount : hint_range(0.0, 1.0) = 0.0;
 uniform vec4 dissolve_edge_color : source_color = vec4(1.0, 0.74, 0.28, 1.0);
 uniform float dissolve_edge_width : hint_range(0.01, 0.35) = 0.16;
+// Kéo cả sprite về phía camera chừng này mét khi so độ sâu: vẽ nổi trên môi trường (đất, cỏ,
+// bậc địa hình) thay vì bị lún mất. 0 = như cũ.
+uniform float depth_bias : hint_range(0.0, 4.0) = 0.0;
+// depth_bias chỉ áp cho dải chân cao chừng này mét (giảm dần về 0 ở mép trên), để thân trên
+// vẫn bị cây / tường phía trước che đúng. 0 = áp cả sprite.
+uniform float depth_bias_height : hint_range(0.0, 4.0) = 0.0;
 
 // Làm tối toàn cảnh (ulti, cutscene). 0 = bình thường, 1 = tối hẳn.
 // Đăng ký trong Project Settings → Shader Globals (tên world_dim, kiểu float, mặc định 0).
@@ -20,6 +26,7 @@ instance uniform float dim_exempt = 0.0;
 instance uniform float sprite_tilt = 0.0;
 
 varying float depth_pull;
+varying float foot_h;
 varying vec2 v_local_xy;
 
 float hash21(vec2 p) {
@@ -47,6 +54,7 @@ void vertex() {
 	float horiz_len = length(vec2(cam_back.x, cam_back.z));
 	float tan_pitch = min(max(cam_back.y, 0.0) / max(horiz_len, 0.25), 2.5);
 	depth_pull = max(VERTEX.y * scale_y, 0.0) * tan_pitch;
+	foot_h = VERTEX.y * scale_y;
 
 	// Billboard giữ scale. Xóa khối này nếu Sprite3D không dùng billboard.
 	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(
@@ -91,8 +99,12 @@ void fragment() {
 	ALPHA_SCISSOR_THRESHOLD = 0.5;
 
 	// Chỉ dịch độ sâu với camera phối cảnh (tránh làm lệch shadow map trực giao).
-	if (depth_pull > 0.0001 && PROJECTION_MATRIX[3][3] < 0.5) {
-		float pull = min(depth_pull, length(VERTEX) * 0.5);
+	float bias = depth_bias;
+	if (depth_bias_height > 0.0) {
+		bias *= 1.0 - clamp(foot_h / depth_bias_height, 0.0, 1.0);
+	}
+	if (depth_pull + bias > 0.0001 && PROJECTION_MATRIX[3][3] < 0.5) {
+		float pull = min(depth_pull + bias, length(VERTEX) * 0.5);
 		vec3 p = VERTEX - normalize(VERTEX) * pull;
 		vec4 clip = PROJECTION_MATRIX * vec4(p, 1.0);
 		float ndc_z = clip.z / clip.w;
