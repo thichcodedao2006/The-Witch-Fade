@@ -1,0 +1,109 @@
+[gd_resource type="Theme" format=3 uid="uid://bjtkfbuskiyeu"]
+
+[ext_resource type="FontVariation" path="res://ui/theme/font_body_fira_500.tres" id="1_f"]
+[ext_resource type="FontVariation" path="res://ui/theme/font_body_fira_600.tres" id="2_f"]
+[ext_resource type="FontVariation" path="res://ui/theme/font_body_fira_700.tres" id="3_f"]
+[ext_resource type="FontVariation" path="res://ui/theme/font_body_fira_italic_500.tres" id="4_f"]
+[ext_resource type="FontVariation" path="res://ui/theme/font_body_fira_italic_700.tres" id="5_f"]
+[ext_resource type="FontVariation" path="res://ui/theme/font_stat_fira_600.tres" id="6_f"]
+[ext_resource type="FontVariation" path="res://ui/theme/font_stat_fira_700.tres" id="7_f"]
+[ext_resource type="FontVariation" path="res://ui/theme/font_title_cormorant_sc_bold.tres" id="8_f"]
+[ext_resource type="FontVariation" path="res://ui/theme/font_title_cormorant_sc_heavy.tres" id="9_f"]
+
+[resource]
+default_font = ExtResource("1_f")
+BannerKind/base_type = &"Label"
+BannerKind/font_sizes/font_size = 17
+BannerKind/fonts/font = ExtResource("3_f")
+BannerSub/base_type = &"Label"
+BannerSub/font_sizes/font_size = 20
+BannerSub/fonts/font = ExtResource("1_f")
+BannerSubInk/base_type = &"Label"
+BannerSubInk/font_sizes/font_size = 19
+BannerSubInk/fonts/font = ExtResource("5_f")
+BannerTitle/base_type = &"Label"
+BannerTitle/font_sizes/font_size = 47
+BannerTitle/fonts/font = ExtResource("9_f")
+BannerTitleInk/base_type = &"Label"
+BannerTitleInk/font_sizes/font_size = 33
+BannerTitleInk/fonts/font = ExtResource("8_f")
+BossName/base_type = &"Label"
+BossName/font_sizes/font_size = 29
+BossName/fonts/font = ExtResource("8_f")
+CapsLabel/base_type = &"Label"
+CapsLabel/font_sizes/font_size = 16
+CapsLabel/fonts/font = ExtResource("3_f")
+CooldownLabel/base_type = &"Label"
+CooldownLabel/font_sizes/font_size = 38
+CooldownLabel/fonts/font = ExtResource("7_f")
+GoldLabel/base_type = &"Label"
+GoldLabel/font_sizes/font_size = 23
+GoldLabel/fonts/font = ExtResource("6_f")
+HudHeading/base_type = &"Label"
+HudHeading/font_sizes/font_size = 26
+HudHeading/fonts/font = ExtResource("8_f")
+HudSmall/base_type = &"Label"
+HudSmall/font_sizes/font_size = 16
+HudSmall/fonts/font = ExtResource("3_f")
+HudTitle/base_type = &"Label"
+HudTitle/font_sizes/font_size = 25
+HudTitle/fonts/font = ExtResource("9_f")
+HudValue/base_type = &"Label"
+HudValue/font_sizes/font_size = 18
+HudValue/fonts/font = ExtResource("7_f")
+KeyTabLabel/base_type = &"Label"
+KeyTabLabel/font_sizes/font_size = 16
+KeyTabLabel/fonts/font = ExtResource("7_f")
+KeycapLabel/base_type = &"Label"
+KeycapLabel/font_sizes/font_size = 16
+KeycapLabel/fonts/font = ExtResource("7_f")
+Label/font_sizes/font_size = 21
+Label/fonts/font = ExtResource("1_f")
+LevelNumber/base_type = &"Label"
+LevelNumber/font_sizes/font_size = 20
+LevelNumber/fonts/font = ExtResource("7_f")
+LevelSmall/base_type = &"Label"
+LevelSmall/font_sizes/font_size = 14
+LevelSmall/fonts/font = ExtResource("3_f")
+MinimapKey/base_type = &"Label"
+MinimapKey/font_sizes/font_size = 15
+MinimapKey/fonts/font = ExtResource("7_f")
+MinimapNorth/base_type = &"Label"
+MinimapNorth/font_sizes/font_size = 19
+MinimapNorth/fonts/font = ExtResource("8_f")
+PromptAction/base_type = &"Label"
+PromptAction/font_sizes/font_size = 21
+PromptAction/fonts/font = ExtResource("2_f")
+PromptTarget/base_type = &"Label"
+PromptTarget/font_sizes/font_size = 16
+PromptTarget/fonts/font = ExtResource("5_f")
+TagLabel/base_type = &"Label"
+TagLabel/font_sizes/font_size = 14
+TagLabel/fonts/font = ExtResource("5_f")
+TimerLabel/base_type = &"Label"
+TimerLabel/font_sizes/font_size = 15
+TimerLabel/fonts/font = ExtResource("7_f")
+ToastSub/base_type = &"Label"
+ToastSub/font_sizes/font_size = 16
+ToastSub/fonts/font = ExtResource("3_f")
+ToastTitle/base_type = &"Label"
+ToastTitle/font_sizes/font_size = 21
+ToastTitle/fonts/font = ExtResource("2_f")
+TrackerKind/base_type = &"Label"
+TrackerKind/font_sizes/font_size = 18
+TrackerKind/fonts/font = ExtResource("3_f")
+TrackerText/base_type = &"Label"
+TrackerText/font_sizes/font_size = 22
+TrackerText/fonts/font = ExtResource("1_f")
+TrackerTextBold/base_type = &"Label"
+TrackerTextBold/font_sizes/font_size = 22
+TrackerTextBold/fonts/font = ExtResource("6_f")
+TrackerTitle/base_type = &"Label"
+TrackerTitle/font_sizes/font_size = 36
+TrackerTitle/fonts/font = ExtResource("8_f")
+ValueLabel/base_type = &"Label"
+ValueLabel/font_sizes/font_size = 18
+ValueLabel/fonts/font = ExtResource("7_f")
+WhisperLabel/base_type = &"Label"
+WhisperLabel/font_sizes/font_size = 27
+WhisperLabel/fonts/font = ExtResource("4_f")

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b03hh2bipnef3"
 path.bptc="res://.godot/imported/DuongDa_01_CuoiSang.png-918b8e7b816f2e05abee278146bbd00c.bptc.ctex"
+path.astc="res://.godot/imported/DuongDa_01_CuoiSang.png-918b8e7b816f2e05abee278146bbd00c.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/HeMoc_DiaHinh_v2/Textures/Nen/DuongDa_01_CuoiSang.png"
-dest_files=["res://.godot/imported/DuongDa_01_CuoiSang.png-918b8e7b816f2e05abee278146bbd00c.bptc.ctex"]
+dest_files=["res://.godot/imported/DuongDa_01_CuoiSang.png-918b8e7b816f2e05abee278146bbd00c.bptc.ctex", "res://.godot/imported/DuongDa_01_CuoiSang.png-918b8e7b816f2e05abee278146bbd00c.astc.ctex"]
 
 [params]
 

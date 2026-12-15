@@ -59,13 +59,15 @@ texture = ExtResource("4_x")
 [node name="Text" type="Label" parent="Header" unique_id=856693734]
 layout_mode = 0
 offset_left = 38.0
-offset_right = 358.0
-offset_bottom = 32.0
+offset_top = -8.0
+offset_right = 478.0
+offset_bottom = 36.0
 theme_type_variation = &"TrackerKind"
 text = "NHIỆM VỤ CHÍNH"
 vertical_alignment = 1
 
 [node name="Key" type="TextureRect" parent="." unique_id=145089407]
+visible = false
 layout_mode = 0
 offset_left = 406.0
 offset_top = 44.0

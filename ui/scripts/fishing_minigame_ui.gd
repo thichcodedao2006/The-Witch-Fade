@@ -58,6 +58,25 @@ func _ready() -> void:
 	prompt.pivot_offset = prompt.size * 0.5
 	center_text.pivot_offset = center_text.size * 0.5
 	center_text.visible = false
+	_refresh_key_labels()
+	TWFSettings.add_keybind_listener(_refresh_key_labels)
+
+
+func _interact_key_text() -> String:
+	var k := TWFSkillSlot.key_label(&"interact")
+	return k if k != "" else "F"
+
+
+func _refresh_key_labels() -> void:
+	if not is_node_ready():
+		return
+	var k := _interact_key_text()
+	var prompt_lbl := prompt_key.get_node_or_null("Label") as Label
+	if prompt_lbl:
+		prompt_lbl.text = k
+	var recast_lbl := hint_recast.get_node_or_null("Key/Label") as Label
+	if recast_lbl:
+		recast_lbl.text = k
 
 
 func show_state(state: StringName, payload: Dictionary) -> void:
@@ -121,24 +140,25 @@ func _set_tutorial(step: StringName) -> void:
 	if not changed:
 		return
 
+	var k := _interact_key_text()
 	var title := ""
 	var body := ""
 	match step:
 		&"wait":
 			title = "Bước 1/3 · Chờ cá cắn"
-			body = "Quan sát mặt nước và chờ dấu [!] hiện trên phao. Đừng vội bấm [E] sớm!"
+			body = "Quan sát mặt nước và chờ dấu [!] hiện trên phao. Đừng vội bấm [%s] sớm!" % k
 		&"wait_early":
 			title = "Bước 1/3 · Khoan đã!"
-			body = "Chưa có cá cắn đâu! Hãy chờ phao chìm hẳn và dấu [!] bật lên rồi mới nhấn [E]."
+			body = "Chưa có cá cắn đâu! Hãy chờ phao chìm hẳn và dấu [!] bật lên rồi mới nhấn [%s]." % k
 		&"bite":
 			title = "Bước 2/3 · Giật cần!"
-			body = "Cá cắn mồi rồi! Nhấn [E] ngay để giật cần (đang tạm dừng chờ bạn thao tác)."
+			body = "Cá cắn mồi rồi! Nhấn [%s] ngay để giật cần (đang tạm dừng chờ bạn thao tác)." % k
 		&"reel":
 			title = "Bước 3/3 · Kéo cá vào bờ"
-			body = "Nhấp [E] liên tục để đẩy kim vào vùng sáng trên vòng tròn cho tới khi đầy thanh kéo."
+			body = "Nhấp [%s] liên tục để đẩy kim vào vùng sáng trên vòng tròn cho tới khi đầy thanh kéo." % k
 		&"reel_in_zone":
 			title = "Bước 3/3 · Giữ vững nhịp!"
-			body = "Đúng rồi! Tiếp tục nhấp [E] đều tay giữ kim trong vùng sáng để kéo cá lên bờ."
+			body = "Đúng rồi! Tiếp tục nhấp [%s] đều tay giữ kim trong vùng sáng để kéo cá lên bờ." % k
 		_:
 			tutorial_panel.visible = false
 			return

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bxmphei5xg1uc"
 path.bptc="res://.godot/imported/Cat_04_NutKho.png-0a79610191ad59cd3db3cba2d1c8b836.bptc.ctex"
+path.astc="res://.godot/imported/Cat_04_NutKho.png-0a79610191ad59cd3db3cba2d1c8b836.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/HeMoc_DiaHinh_v2/Textures/Nen_SaMac/Cat_04_NutKho.png"
-dest_files=["res://.godot/imported/Cat_04_NutKho.png-0a79610191ad59cd3db3cba2d1c8b836.bptc.ctex"]
+dest_files=["res://.godot/imported/Cat_04_NutKho.png-0a79610191ad59cd3db3cba2d1c8b836.bptc.ctex", "res://.godot/imported/Cat_04_NutKho.png-0a79610191ad59cd3db3cba2d1c8b836.astc.ctex"]
 
 [params]
 

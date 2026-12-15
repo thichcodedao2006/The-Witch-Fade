@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QueenSkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/data/enemy/queen_skill_data.gd" id="2_d6ey7"]
+[ext_resource type="PackedScene" path="res://scenes/skills/enemy/moc/skills/queen_swarm_skill.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("2_d6ey7")
+params = {
+&"bee_count": 6,
+&"bee_interval": 0.6,
+&"circle_radius": 3.3,
+&"fly_distance": 11.0,
+&"fly_max_time": 2.5,
+&"fly_speed": 12.0,
+&"hold_time": 5.0,
+&"max_alive": 8,
+&"spawn_radius_max": 2.3,
+&"spawn_radius_min": 1.25
+}
+id = &"QBEE-12"
+display_name = "Triệu hồi đàn ong"
+element = 2
+power = Array[float]([8.0, 8.0])
+cooldown = Array[float]([18.0, 18.0])
+scene = ExtResource("2_scene")

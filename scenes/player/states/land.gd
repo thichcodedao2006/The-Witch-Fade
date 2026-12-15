@@ -32,6 +32,7 @@ func _update(delta: float) -> void:
 	if not _shaken and _time >= impact_time:
 		_shaken = true
 		get_tree().call_group(Constants.Groups.CAMERA_RIG, &"shake", shake_strength, shake_time)
+		AudioManager.play_at(&"player_land", obj.global_position)
 	if not obj.is_on_floor():
 		change_state(fsm.states.fall)
 		return

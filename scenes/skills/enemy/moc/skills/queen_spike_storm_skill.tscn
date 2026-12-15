@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/skills/enemy/moc/skills/queen_spike_volley_skill.gd" id="1_s"]
+[ext_resource type="PackedScene" path="res://scenes/skills/enemy/moc/instances/queen_ground_marker.tscn" id="2_m"]
+[ext_resource type="SpriteFrames" path="res://assets/monsters/moc/queen_bee/vfx/QBEE-02/QBEE-02_frames.tres" id="3_f"]
+[ext_resource type="PackedScene" path="res://scenes/skills/enemy/moc/instances/queen_spike_poison.tscn" id="4_sp"]
+
+[node name="queen_spike_storm_skill" type="Node"]
+script = ExtResource("1_s")
+marker_scene = ExtResource("2_m")
+vfx_frames = ExtResource("3_f")
+spike_scene = ExtResource("4_sp")
+waves = 3
+spikes_per_wave = 5
+fan_deg = 50.0
+odd_wave_offset_deg = 6.25
+lead_time = 0.3
+charge_dur = 0.25
+warn_time = 0.25
+wave_gap = 0.35
+warn_color = Color(0.65, 0.3, 1, 0.9)
+bloom_count = 12

@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://muyqkyxfioj"
 path.bptc="res://.godot/imported/mdvl_village_wall_plain_01_0.png-d7a4849f533bef029b51d642fda88061.bptc.ctex"
+path.astc="res://.godot/imported/mdvl_village_wall_plain_01_0.png-d7a4849f533bef029b51d642fda88061.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/meshes/village/02_Village_Builder_Avramnia/mdvl_village_wall_plain_01_0.png"
-dest_files=["res://.godot/imported/mdvl_village_wall_plain_01_0.png-d7a4849f533bef029b51d642fda88061.bptc.ctex"]
+dest_files=["res://.godot/imported/mdvl_village_wall_plain_01_0.png-d7a4849f533bef029b51d642fda88061.bptc.ctex", "res://.godot/imported/mdvl_village_wall_plain_01_0.png-d7a4849f533bef029b51d642fda88061.astc.ctex"]
 
 [params]
 

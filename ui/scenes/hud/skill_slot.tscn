@@ -94,10 +94,9 @@ texture = ExtResource("7_x")
 
 [node name="Label" type="Label" parent="Key" unique_id=1251276855]
 layout_mode = 0
-offset_left = 4.0
 offset_top = 2.0
-offset_right = 34.0
-offset_bottom = 28.0
+offset_right = 40.0
+offset_bottom = 36.666668
 theme_type_variation = &"KeyTabLabel"
 text = "1"
 horizontal_alignment = 1

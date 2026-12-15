@@ -1,0 +1,24 @@
+[gd_resource type="ArrayMesh" format=4 uid="uid://bud8i1o7p0k67"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wj8wr"]
+resource_name = "Checkpoint_Crystal"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.98, 0.69, 0.18, 1)
+metallic = 0.05
+metallic_specular = 0.65
+roughness = 0.18
+emission_enabled = true
+emission = Color(0.99, 0.76, 0.3, 1)
+emission_energy_multiplier = 0.78
+
+[resource]
+_surfaces = [{
+"aabb": AABB(-0.17324117, -0.285, -0.17324117, 0.34648234, 0.59000003, 0.34648234),
+"attribute_data": PackedByteArray("///e6gAAAAAAAAA////e6gAAgD8AAAA//////wAAAD8AAAAAe1cnxgAAAD8AAIA/rXs4/wAAgD8AAAA/rXs4/wAAAAAAAAA/6tOf6gAAAAAAAAA/6tOf6gAAgD8AAAA////C/wAAAD8AAAAAWTcXxgAAAD8AAIA/fk4h/wAAgD8AAAA/fk4h/wAAAAAAAAA/wKRr6gAAAAAAAAA/wKRr6gAAgD8AAAA/6seD/wAAAD8AAAAARysTxgAAAD8AAIA/ZD0c/wAAgD8AAAA/ZD0c/wAAAAAAAAA//++26gAAAAAAAAA//++26gAAgD8AAAA////e/wAAAD8AAAAAa0cfxgAAAD8AAIA/l2Qs/wAAgD8AAAA/l2Qs/wAAAAAAAAA/"),
+"format": 34359738399,
+"material": SubResource("StandardMaterial3D_wj8wr"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("ImYxPgAAAAAiZjE+ImYxvgAAAAAiZjE+AAAAAPYonD4AAAAAAAAAAIXrkb4AAAAAImYxvgAAAAAiZjE+ImYxPgAAAAAiZjE+ImYxvgAAAAAiZjE+ImYxvgAAAAAiZjG+AAAAAPYonD4AAAAAAAAAAIXrkb4AAAAAImYxvgAAAAAiZjG+ImYxvgAAAAAiZjE+ImYxvgAAAAAiZjG+ImYxPgAAAAAiZjG+AAAAAPYonD4AAAAAAAAAAIXrkb4AAAAAImYxPgAAAAAiZjG+ImYxvgAAAAAiZjG+ImYxPgAAAAAiZjG+ImYxPgAAAAAiZjE+AAAAAPYonD4AAAAAAAAAAIXrkb4AAAAAImYxPgAAAAAiZjE+ImYxPgAAAAAiZjG+/39dridqJZ7/f12uJ2olnv9/Xa4naiWe/3+bT7tA9Yv/f5tPu0D1i/9/m0+7QPWLXS5dridqxaxdLl2uJ2rFrF0uXa4nasWsYzCbTxRoq9NjMJtPFGir02Mwm08UaKvTodH//7ND64qh0f//s0PriqHR//+zQ+uKm88AABRooZ+bzwAAFGihn5vPAAAUaKGfodFdridqOdOh0V2uJ2o506HRXa4najnTm8+bTxRoUqybz5tPFGhSrJvPm08UaFKs")
+}]

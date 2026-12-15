@@ -12,6 +12,11 @@ extends SkillData
 @export_range(0, 10) var burn_per_tick := 1
 ## Hệ số tốc độ di chuyển khi đang phun (0.5 = chậm 50%).
 @export_range(0.1, 1.0) var move_speed_mult := 0.5
+## Tốc độ xoay luồng lửa theo con trỏ khi đang phun (độ/giây). 0 = khóa hướng như cũ.
+@export var turn_speed_deg := 90.0
+## Thân nhân vật chỉ đổi hướng khi luồng lửa lệch quá ranh giới ô 45° thêm chừng này độ
+## (tránh nhấp nháy giữa hai hướng sprite).
+@export_range(0.0, 20.0) var facing_hysteresis_deg := 8.0
 
 func get_tick_count(level: int) -> int:
 	return _i(tick_count, level, 1)

@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bk587hmuuvvkc"
 path.bptc="res://.godot/imported/cart_cart_color.png-7732f67a2001a1fd4e9378d6736e5c11.bptc.ctex"
+path.astc="res://.godot/imported/cart_cart_color.png-7732f67a2001a1fd4e9378d6736e5c11.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/village/cart_cart_color.png"
-dest_files=["res://.godot/imported/cart_cart_color.png-7732f67a2001a1fd4e9378d6736e5c11.bptc.ctex"]
+dest_files=["res://.godot/imported/cart_cart_color.png-7732f67a2001a1fd4e9378d6736e5c11.bptc.ctex", "res://.godot/imported/cart_cart_color.png-7732f67a2001a1fd4e9378d6736e5c11.astc.ctex"]
 
 [params]
 

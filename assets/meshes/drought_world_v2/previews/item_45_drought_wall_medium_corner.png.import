@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://5o0xlpyawsvo"
 path.bptc="res://.godot/imported/item_45_drought_wall_medium_corner.png-5a903fb1229bc68c46592763db4f82b6.bptc.ctex"
+path.astc="res://.godot/imported/item_45_drought_wall_medium_corner.png-5a903fb1229bc68c46592763db4f82b6.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/drought_world_v2/previews/item_45_drought_wall_medium_corner.png"
-dest_files=["res://.godot/imported/item_45_drought_wall_medium_corner.png-5a903fb1229bc68c46592763db4f82b6.bptc.ctex"]
+dest_files=["res://.godot/imported/item_45_drought_wall_medium_corner.png-5a903fb1229bc68c46592763db4f82b6.bptc.ctex", "res://.godot/imported/item_45_drought_wall_medium_corner.png-5a903fb1229bc68c46592763db4f82b6.astc.ctex"]
 
 [params]
 

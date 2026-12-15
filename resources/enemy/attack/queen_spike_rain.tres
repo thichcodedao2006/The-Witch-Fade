@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="QueenSkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/data/enemy/queen_skill_data.gd" id="2_blcws"]
+[ext_resource type="PackedScene" path="res://scenes/skills/enemy/moc/skills/queen_spike_rain_skill.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("2_blcws")
+params = {
+&"planted_time": 1.0,
+&"rings": Array[float]([7.0, 4.0, 1.6]),
+&"spike_radius": 0.8,
+&"spikes_per_ring": 15,
+&"warn_time": 0.8,
+&"wave_gap": 0.35
+}
+id = &"QBEE-22"
+display_name = "Mưa gai thu lưới"
+element = 2
+power = Array[float]([14.0, 14.0])
+cooldown = Array[float]([13.0, 13.0])
+knockback = Array[float]([3.0, 3.0])
+scene = ExtResource("2_scene")

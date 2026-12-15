@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="QueenSkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/data/enemy/queen_skill_data.gd" id="2_d11al"]
+[ext_resource type="PackedScene" path="res://scenes/skills/enemy/moc/skills/queen_gale_skill.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("2_d11al")
+params = {
+&"big_spike_size": 1.4,
+&"fan_count": 3,
+&"fan_deg": 30.0,
+&"fan_interval": 1.0,
+&"gale_radius": 11.0,
+&"impact_power_ratio": 0.8,
+&"impact_radius": 3.5,
+&"max_speed": 34.0,
+&"orbit_period": 2.5,
+&"orbit_radius": 10.0,
+&"orbit_time": 5.0,
+&"punish_time": 2.0,
+&"spike_interval": 0.25,
+&"spike_lead": 0.45,
+&"spike_power_ratio": 0.25,
+&"spike_range": 22.0,
+&"spike_speed": 15.0,
+&"sting_overshoot": 4.0,
+&"sting_speed": 28.0,
+&"sting_width": 2.0,
+&"sting_windup": 0.8
+}
+id = &"QBEE-13"
+display_name = "Cuồng phong ong chúa"
+element = 2
+power = Array[float]([30.0, 30.0])
+cooldown = Array[float]([16.0, 16.0])
+knockback = Array[float]([12.0, 12.0])
+scene = ExtResource("2_scene")

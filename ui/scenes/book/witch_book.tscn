@@ -40,3 +40,108 @@ layout_mode = 0
 
 [node name="Binder" type="Node" parent="Journal" unique_id=1435764710]
 script = ExtResource("7_x")
+
+[node name="FocusPoint" type="Control" parent="." unique_id=420534835]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="TabQuest" type="ReferenceRect" parent="FocusPoint" unique_id=1752277365]
+visible = false
+layout_mode = 0
+offset_left = 72.0
+offset_top = 71.0
+offset_right = 205.0
+offset_bottom = 85.0
+mouse_filter = 2
+
+[node name="DetailQuest" type="ReferenceRect" parent="FocusPoint" unique_id=1539647394]
+visible = false
+layout_mode = 0
+offset_left = 242.0
+offset_top = 54.0
+offset_right = 375.0
+offset_bottom = 206.0
+mouse_filter = 2
+
+[node name="ElementOverview" type="ReferenceRect" parent="FocusPoint" unique_id=140268665]
+visible = false
+layout_mode = 0
+offset_left = 67.0
+offset_top = 50.0
+offset_right = 213.0
+offset_bottom = 217.0
+mouse_filter = 2
+
+[node name="SkillPoint" type="ReferenceRect" parent="FocusPoint" unique_id=886896951]
+visible = false
+layout_mode = 0
+offset_left = 315.0
+offset_top = 54.0
+offset_right = 379.0
+offset_bottom = 69.0
+mouse_filter = 2
+
+[node name="SkillOverview" type="ReferenceRect" parent="FocusPoint" unique_id=2127330629]
+visible = false
+layout_mode = 0
+offset_left = 240.0
+offset_top = 67.0
+offset_right = 374.0
+offset_bottom = 173.0
+mouse_filter = 2
+
+[node name="SkillSlotOverview" type="ReferenceRect" parent="FocusPoint" unique_id=580595129]
+visible = false
+layout_mode = 0
+offset_left = 240.0
+offset_top = 174.0
+offset_right = 375.0
+offset_bottom = 214.0
+mouse_filter = 2
+
+[node name="BaseSkillOverview" type="ReferenceRect" parent="FocusPoint" unique_id=584799334]
+visible = false
+layout_mode = 0
+offset_left = 294.0
+offset_top = 69.0
+offset_right = 319.0
+offset_bottom = 92.0
+mouse_filter = 2
+
+[node name="WeaponSlotOverview" type="ReferenceRect" parent="FocusPoint" unique_id=1704400299]
+visible = false
+layout_mode = 0
+offset_left = 78.0
+offset_top = 69.0
+offset_right = 201.0
+offset_bottom = 154.0
+mouse_filter = 2
+
+[node name="StatOverview" type="ReferenceRect" parent="FocusPoint" unique_id=1205823110]
+visible = false
+layout_mode = 0
+offset_left = 73.0
+offset_top = 155.0
+offset_right = 210.0
+offset_bottom = 215.0
+mouse_filter = 2
+
+[node name="WeaponOverview" type="ReferenceRect" parent="FocusPoint" unique_id=1548042461]
+visible = false
+layout_mode = 0
+offset_left = 241.0
+offset_top = 67.0
+offset_right = 380.0
+offset_bottom = 179.0
+mouse_filter = 2
+
+[node name="QuickUseOverview" type="ReferenceRect" parent="FocusPoint" unique_id=1561175293]
+visible = false
+layout_mode = 0
+offset_left = 240.0
+offset_top = 180.0
+offset_right = 380.0
+offset_bottom = 213.0
+mouse_filter = 2

@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dfs6oecl7uv62"
 path.bptc="res://.godot/imported/LauDai_02_ThanhLuyTron_14.png-23a2a01851c3c8574aeef03d047b9c0a.bptc.ctex"
+path.astc="res://.godot/imported/LauDai_02_ThanhLuyTron_14.png-23a2a01851c3c8574aeef03d047b9c0a.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/04_Prefab_GLB/LauDai_02_ThanhLuyTron_14.png"
-dest_files=["res://.godot/imported/LauDai_02_ThanhLuyTron_14.png-23a2a01851c3c8574aeef03d047b9c0a.bptc.ctex"]
+dest_files=["res://.godot/imported/LauDai_02_ThanhLuyTron_14.png-23a2a01851c3c8574aeef03d047b9c0a.bptc.ctex", "res://.godot/imported/LauDai_02_ThanhLuyTron_14.png-23a2a01851c3c8574aeef03d047b9c0a.astc.ctex"]
 
 [params]
 

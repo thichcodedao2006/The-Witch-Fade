@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://t5i4yc5a8dl7"
 path.bptc="res://.godot/imported/tex_hive_comb.png-6e683a6de876918bf7668917b4b116ab.bptc.ctex"
+path.astc="res://.godot/imported/tex_hive_comb.png-6e683a6de876918bf7668917b4b116ab.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/beehive/tex_hive_comb.png"
-dest_files=["res://.godot/imported/tex_hive_comb.png-6e683a6de876918bf7668917b4b116ab.bptc.ctex"]
+dest_files=["res://.godot/imported/tex_hive_comb.png-6e683a6de876918bf7668917b4b116ab.bptc.ctex", "res://.godot/imported/tex_hive_comb.png-6e683a6de876918bf7668917b4b116ab.astc.ctex"]
 
 [params]
 

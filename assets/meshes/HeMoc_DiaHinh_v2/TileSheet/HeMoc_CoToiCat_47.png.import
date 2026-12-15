@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://coklm814tisko"
 path.bptc="res://.godot/imported/HeMoc_CoToiCat_47.png-e0a20d0de25b645ff4fd7e77259de6bd.bptc.ctex"
+path.astc="res://.godot/imported/HeMoc_CoToiCat_47.png-e0a20d0de25b645ff4fd7e77259de6bd.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/HeMoc_DiaHinh_v2/TileSheet/HeMoc_CoToiCat_47.png"
-dest_files=["res://.godot/imported/HeMoc_CoToiCat_47.png-e0a20d0de25b645ff4fd7e77259de6bd.bptc.ctex"]
+dest_files=["res://.godot/imported/HeMoc_CoToiCat_47.png-e0a20d0de25b645ff4fd7e77259de6bd.bptc.ctex", "res://.godot/imported/HeMoc_CoToiCat_47.png-e0a20d0de25b645ff4fd7e77259de6bd.astc.ctex"]
 
 [params]
 

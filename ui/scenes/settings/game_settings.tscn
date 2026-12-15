@@ -1,0 +1,710 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/scripts/settings/game_settings.gd" id="1_g"]
+[ext_resource type="Theme" path="res://ui/theme/twf_theme.tres" id="2_g"]
+[ext_resource type="PackedScene" path="res://ui/scenes/book/book_frame.tscn" id="3_g"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Ink_Rule.png" id="4_g"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Bar_Track.png" id="5_g"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_03_TrangBi/04_ChiSo/Stat_Fill_atk.png" id="6_g"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Seal.png" id="7_g"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Keycap.png" id="8_g"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Popup_Panel.png" id="9_g"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Icon_Sound.svg" id="10_g"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Icon_Controls.svg" id="11_g"]
+[ext_resource type="AudioStream" path="res://assets/audio/CleytonRX - Battle RPG Theme.mp3" id="12_g"]
+[ext_resource type="AudioStream" path="res://assets/audio/spell-cast.ogg" id="13_g"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Tooltip_Panel.png" id="14_tip"]
+
+[sub_resource type="StyleBoxTexture" id="Track"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+texture = ExtResource("5_g")
+texture_margin_left = 6.0
+texture_margin_top = 5.0
+texture_margin_right = 6.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="Fill"]
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+texture = ExtResource("6_g")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="Theme" id="SliderTheme"]
+HSlider/icons/grabber = ExtResource("7_g")
+HSlider/icons/grabber_highlight = ExtResource("7_g")
+HSlider/icons/grabber_disabled = ExtResource("7_g")
+HSlider/styles/slider = SubResource("Track")
+HSlider/styles/grabber_area = SubResource("Fill")
+HSlider/styles/grabber_area_highlight = SubResource("Fill")
+
+[sub_resource type="StyleBoxTexture" id="Keycap"]
+content_margin_left = 14.0
+content_margin_top = 2.0
+content_margin_right = 14.0
+content_margin_bottom = 4.0
+texture = ExtResource("8_g")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="KeycapHover"]
+content_margin_left = 14.0
+content_margin_top = 2.0
+content_margin_right = 14.0
+content_margin_bottom = 4.0
+texture = ExtResource("8_g")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+modulate_color = Color(1.15, 1.1, 1.05, 1)
+
+[sub_resource type="StyleBoxTexture" id="TipPanel"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+texture = ExtResource("14_tip")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="Theme" id="BindTheme"]
+Button/colors/font_color = Color(0.851, 0.7961, 0.6902, 1)
+Button/colors/font_hover_color = Color(0.957, 0.902, 0.769, 1)
+Button/colors/font_pressed_color = Color(0.957, 0.902, 0.769, 1)
+Button/colors/font_focus_color = Color(0.957, 0.902, 0.769, 1)
+Button/font_sizes/font_size = 19
+Button/styles/normal = SubResource("Keycap")
+Button/styles/hover = SubResource("KeycapHover")
+Button/styles/pressed = SubResource("KeycapHover")
+Button/styles/focus = SubResource("KeycapHover")
+TooltipLabel/font_sizes/font_size = 6
+TooltipPanel/styles/panel = SubResource("TipPanel")
+
+[sub_resource type="StyleBoxTexture" id="Popup"]
+content_margin_left = 44.0
+content_margin_top = 34.0
+content_margin_right = 44.0
+content_margin_bottom = 38.0
+texture = ExtResource("9_g")
+texture_margin_left = 24.0
+texture_margin_top = 24.0
+texture_margin_right = 24.0
+texture_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxFlat" id="PadBox"]
+bg_color = Color(0, 0, 0, 0.03)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.42, 0.337, 0.25, 0.67)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="GameSettings" type="Control"]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 0
+texture_filter = 2
+theme = ExtResource("2_g")
+script = ExtResource("1_g")
+music_sample = ExtResource("12_g")
+sfx_sample = ExtResource("13_g")
+
+[node name="Book" parent="." instance=ExtResource("3_g")]
+active_tab = "Âm thanh"
+hints = PackedStringArray("Esc|Đóng", "Tab|Đổi mục", "Chuột trái|Chọn")
+disabled_tabs = PackedStringArray()
+enable_page_warp = false
+
+[node name="Audio" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="DropCap" type="Label" parent="Audio"]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 160.0
+offset_right = 370.0
+offset_bottom = 260.0
+theme_type_variation = &"DropCap"
+text = "Â"
+vertical_alignment = 1
+
+[node name="TitleRest" type="Label" parent="Audio"]
+layout_mode = 0
+offset_left = 352.0
+offset_top = 180.0
+offset_right = 846.0
+offset_bottom = 244.0
+theme_type_variation = &"InkTitle"
+text = "m lượng"
+vertical_alignment = 1
+
+[node name="Rule" type="TextureRect" parent="Audio"]
+layout_mode = 0
+offset_left = 306.0
+offset_top = 245.0
+offset_right = 846.0
+offset_bottom = 259.0
+mouse_filter = 2
+texture = ExtResource("4_g")
+expand_mode = 1
+
+[node name="Rows" type="VBoxContainer" parent="Audio"]
+layout_mode = 0
+offset_left = 306.0
+offset_top = 292.0
+offset_right = 806.0
+offset_bottom = 500.0
+theme_override_constants/separation = 20
+
+[node name="Master" type="HBoxContainer" parent="Audio/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Audio/Rows/Master"]
+custom_minimum_size = Vector2(215, 0)
+layout_mode = 2
+theme_type_variation = &"InkLabel"
+text = "Âm lượng tổng"
+
+[node name="Slider" type="HSlider" parent="Audio/Rows/Master"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = SubResource("SliderTheme")
+value = 100.0
+
+[node name="Value" type="Label" parent="Audio/Rows/Master"]
+custom_minimum_size = Vector2(58, 0)
+layout_mode = 2
+theme_type_variation = &"InkBodyBold"
+text = "100"
+horizontal_alignment = 2
+
+[node name="Music" type="HBoxContainer" parent="Audio/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Audio/Rows/Music"]
+custom_minimum_size = Vector2(215, 0)
+layout_mode = 2
+theme_type_variation = &"InkLabel"
+text = "Nhạc nền"
+
+[node name="Slider" type="HSlider" parent="Audio/Rows/Music"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = SubResource("SliderTheme")
+value = 80.0
+
+[node name="Value" type="Label" parent="Audio/Rows/Music"]
+custom_minimum_size = Vector2(58, 0)
+layout_mode = 2
+theme_type_variation = &"InkBodyBold"
+text = "80"
+horizontal_alignment = 2
+
+[node name="Sfx" type="HBoxContainer" parent="Audio/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Audio/Rows/Sfx"]
+custom_minimum_size = Vector2(215, 0)
+layout_mode = 2
+theme_type_variation = &"InkLabel"
+text = "Hiệu ứng"
+
+[node name="Slider" type="HSlider" parent="Audio/Rows/Sfx"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = SubResource("SliderTheme")
+value = 90.0
+
+[node name="Value" type="Label" parent="Audio/Rows/Sfx"]
+custom_minimum_size = Vector2(58, 0)
+layout_mode = 2
+theme_type_variation = &"InkBodyBold"
+text = "90"
+horizontal_alignment = 2
+
+[node name="Note" type="Label" parent="Audio"]
+layout_mode = 0
+offset_left = 306.0
+offset_top = 520.0
+offset_right = 806.0
+offset_bottom = 600.0
+theme_type_variation = &"InkItalicFaded"
+text = "Nhạc nền và Hiệu ứng được nhân với Âm lượng tổng. Kéo về 0 để tắt hẳn kênh đó."
+autowrap_mode = 3
+
+[node name="Home" type="Button" parent="Audio"]
+layout_mode = 0
+offset_left = 306.0
+offset_top = 792.0
+offset_right = 576.0
+offset_bottom = 850.0
+text = "← Về màn hình chính"
+
+[node name="DropCap2" type="Label" parent="Audio"]
+layout_mode = 0
+offset_left = 952.0
+offset_top = 160.0
+offset_right = 1022.0
+offset_bottom = 260.0
+theme_type_variation = &"DropCap"
+text = "N"
+vertical_alignment = 1
+
+[node name="TitleRest2" type="Label" parent="Audio"]
+layout_mode = 0
+offset_left = 1004.0
+offset_top = 180.0
+offset_right = 1498.0
+offset_bottom = 244.0
+theme_type_variation = &"InkTitle"
+text = "ghe thử"
+vertical_alignment = 1
+
+[node name="Rule2" type="TextureRect" parent="Audio"]
+layout_mode = 0
+offset_left = 958.0
+offset_top = 245.0
+offset_right = 1498.0
+offset_bottom = 259.0
+mouse_filter = 2
+texture = ExtResource("4_g")
+expand_mode = 1
+
+[node name="Preview" type="VBoxContainer" parent="Audio"]
+layout_mode = 0
+offset_left = 958.0
+offset_top = 292.0
+offset_right = 1458.0
+offset_bottom = 700.0
+theme_override_constants/separation = 14
+
+[node name="Note" type="Label" parent="Audio/Preview"]
+layout_mode = 2
+theme_type_variation = &"InkItalicFaded"
+text = "Bấm để nghe một đoạn ngắn ở mức âm lượng thực tế."
+autowrap_mode = 3
+
+[node name="PlayMusic" type="Button" parent="Audio/Preview"]
+custom_minimum_size = Vector2(260, 46)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"PaperButton"
+text = "▶  Giai điệu nhạc nền"
+alignment = 0
+
+[node name="PlaySfx" type="Button" parent="Audio/Preview"]
+custom_minimum_size = Vector2(260, 46)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"PaperButton"
+text = "▶  Tiếng phép thuật"
+alignment = 0
+
+[node name="Heading" type="Label" parent="Audio/Preview"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_type_variation = &"InkHeadingS"
+text = "Mức thực tế"
+vertical_alignment = 2
+
+[node name="EffMusic" type="HBoxContainer" parent="Audio/Preview"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Audio/Preview/EffMusic"]
+custom_minimum_size = Vector2(215, 0)
+layout_mode = 2
+theme_type_variation = &"InkLabel"
+text = "Nhạc nền"
+
+[node name="Value" type="Label" parent="Audio/Preview/EffMusic"]
+layout_mode = 2
+theme_type_variation = &"InkBodyBold"
+text = "80%"
+
+[node name="EffSfx" type="HBoxContainer" parent="Audio/Preview"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Audio/Preview/EffSfx"]
+custom_minimum_size = Vector2(215, 0)
+layout_mode = 2
+theme_type_variation = &"InkLabel"
+text = "Hiệu ứng"
+
+[node name="Value" type="Label" parent="Audio/Preview/EffSfx"]
+layout_mode = 2
+theme_type_variation = &"InkBodyBold"
+text = "90%"
+
+[node name="Buttons" type="HBoxContainer" parent="Audio"]
+layout_mode = 0
+offset_left = 958.0
+offset_top = 792.0
+offset_right = 1458.0
+offset_bottom = 850.0
+theme_override_constants/separation = 16
+
+[node name="Defaults" type="Button" parent="Audio/Buttons"]
+custom_minimum_size = Vector2(220, 58)
+layout_mode = 2
+text = "Mặc định"
+
+[node name="Done" type="Button" parent="Audio/Buttons"]
+custom_minimum_size = Vector2(220, 58)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Xong"
+
+[node name="Controls" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="DropCap" type="Label" parent="Controls"]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 160.0
+offset_right = 370.0
+offset_bottom = 260.0
+theme_type_variation = &"DropCap"
+text = "P"
+vertical_alignment = 1
+
+[node name="TitleRest" type="Label" parent="Controls"]
+layout_mode = 0
+offset_left = 352.0
+offset_top = 180.0
+offset_right = 846.0
+offset_bottom = 244.0
+theme_type_variation = &"InkTitle"
+text = "hím tắt"
+vertical_alignment = 1
+
+[node name="Rule" type="TextureRect" parent="Controls"]
+layout_mode = 0
+offset_left = 306.0
+offset_top = 245.0
+offset_right = 846.0
+offset_bottom = 259.0
+mouse_filter = 2
+texture = ExtResource("4_g")
+expand_mode = 1
+
+[node name="Binds" type="ScrollContainer" parent="Controls"]
+layout_mode = 0
+offset_left = 306.0
+offset_top = 292.0
+offset_right = 826.0
+offset_bottom = 712.0
+horizontal_scroll_mode = 0
+
+[node name="List" type="MarginContainer" parent="Controls/Binds"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_right = 18
+
+[node name="VBox" type="VBoxContainer" parent="Controls/Binds/List"]
+layout_mode = 2
+theme_override_constants/separation = 4
+theme = SubResource("BindTheme")
+
+[node name="Message" type="Label" parent="Controls"]
+layout_mode = 0
+offset_left = 306.0
+offset_top = 724.0
+offset_right = 846.0
+offset_bottom = 780.0
+theme_type_variation = &"InkItalicFaded"
+text = "Bấm vào ô phím rồi nhấn phím mới. Esc để huỷ, Backspace để xoá."
+autowrap_mode = 3
+
+[node name="Home" type="Button" parent="Controls"]
+layout_mode = 0
+offset_left = 306.0
+offset_top = 792.0
+offset_right = 576.0
+offset_bottom = 850.0
+text = "← Về màn hình chính"
+
+[node name="DropCap2" type="Label" parent="Controls"]
+layout_mode = 0
+offset_left = 952.0
+offset_top = 160.0
+offset_right = 1022.0
+offset_bottom = 260.0
+theme_type_variation = &"DropCap"
+text = "C"
+vertical_alignment = 1
+
+[node name="TitleRest2" type="Label" parent="Controls"]
+layout_mode = 0
+offset_left = 1004.0
+offset_top = 180.0
+offset_right = 1498.0
+offset_bottom = 244.0
+theme_type_variation = &"InkTitle"
+text = "huột"
+vertical_alignment = 1
+
+[node name="Rule2" type="TextureRect" parent="Controls"]
+layout_mode = 0
+offset_left = 958.0
+offset_top = 245.0
+offset_right = 1498.0
+offset_bottom = 259.0
+mouse_filter = 2
+texture = ExtResource("4_g")
+expand_mode = 1
+
+[node name="Rows" type="VBoxContainer" parent="Controls"]
+layout_mode = 0
+offset_left = 958.0
+offset_top = 292.0
+offset_right = 1458.0
+offset_bottom = 720.0
+theme_override_constants/separation = 14
+
+[node name="Sens" type="HBoxContainer" parent="Controls/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Controls/Rows/Sens"]
+custom_minimum_size = Vector2(215, 0)
+layout_mode = 2
+theme_type_variation = &"InkLabel"
+text = "Độ nhạy chuột"
+
+[node name="Slider" type="HSlider" parent="Controls/Rows/Sens"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = SubResource("SliderTheme")
+min_value = 0.1
+max_value = 3.0
+step = 0.05
+value = 1.0
+
+[node name="Value" type="Label" parent="Controls/Rows/Sens"]
+custom_minimum_size = Vector2(58, 0)
+layout_mode = 2
+theme_type_variation = &"InkBodyBold"
+text = "1.00"
+horizontal_alignment = 2
+
+[node name="Invert" type="HBoxContainer" parent="Controls/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Controls/Rows/Invert"]
+custom_minimum_size = Vector2(215, 0)
+layout_mode = 2
+theme_type_variation = &"InkLabel"
+text = "Đảo trục dọc"
+
+[node name="Check" type="CheckBox" parent="Controls/Rows/Invert"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Bật"
+
+[node name="Heading" type="Label" parent="Controls/Rows"]
+layout_mode = 2
+theme_type_variation = &"InkHeadingS"
+text = "Thử độ nhạy"
+
+[node name="Pad" type="Panel" parent="Controls/Rows"]
+clip_contents = true
+custom_minimum_size = Vector2(500, 230)
+layout_mode = 2
+theme_override_styles/panel = SubResource("PadBox")
+
+[node name="Trail" type="Line2D" parent="Controls/Rows/Pad"]
+width = 2.0
+default_color = Color(0.557, 0.122, 0.133, 0.5)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Cross" type="TextureRect" parent="Controls/Rows/Pad"]
+layout_mode = 0
+offset_left = 233.0
+offset_top = 98.0
+offset_right = 267.0
+offset_bottom = 132.0
+mouse_filter = 2
+texture = ExtResource("7_g")
+expand_mode = 1
+
+[node name="Hint" type="Label" parent="Controls/Rows/Pad"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"InkItalicFaded"
+text = "Rê chuột trong khung này"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Controls"]
+layout_mode = 0
+offset_left = 958.0
+offset_top = 792.0
+offset_right = 1458.0
+offset_bottom = 850.0
+theme_override_constants/separation = 16
+
+[node name="Defaults" type="Button" parent="Controls/Buttons"]
+custom_minimum_size = Vector2(220, 58)
+layout_mode = 2
+text = "Mặc định"
+
+[node name="Done" type="Button" parent="Controls/Buttons"]
+custom_minimum_size = Vector2(220, 58)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Xong"
+
+[node name="Toast" type="Label" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 958.0
+offset_top = 862.0
+offset_right = 1458.0
+offset_bottom = 892.0
+theme_type_variation = &"InkItalic"
+theme_override_colors/font_color = Color(0.557, 0.122, 0.133, 1)
+text = "Đã trả về mặc định."
+
+[node name="Modal" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="Dim" type="ColorRect" parent="Modal"]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.055, 0.039, 0.047, 0.72)
+
+[node name="Box" type="PanelContainer" parent="Modal"]
+layout_mode = 0
+offset_left = 630.0
+offset_top = 370.0
+offset_right = 1290.0
+offset_bottom = 710.0
+theme_override_styles/panel = SubResource("Popup")
+
+[node name="VBox" type="VBoxContainer" parent="Modal/Box"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Modal/Box/VBox"]
+layout_mode = 2
+theme_type_variation = &"InkTitle"
+text = "Rời cuộc hành trình?"
+horizontal_alignment = 1
+
+[node name="Rule" type="TextureRect" parent="Modal/Box/VBox"]
+custom_minimum_size = Vector2(460, 14)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("4_g")
+expand_mode = 1
+
+[node name="Body" type="Label" parent="Modal/Box/VBox"]
+layout_mode = 2
+theme_type_variation = &"InkItalic"
+text = "Tiến trình từ lần lưu gần nhất sẽ mất.
+Các cài đặt vừa chỉnh vẫn được giữ."
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Modal/Box/VBox"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Stay" type="Button" parent="Modal/Box/VBox/Buttons"]
+custom_minimum_size = Vector2(220, 58)
+layout_mode = 2
+size_flags_vertical = 8
+text = "Ở lại"
+
+[node name="Go" type="Button" parent="Modal/Box/VBox/Buttons"]
+custom_minimum_size = Vector2(280, 58)
+layout_mode = 2
+size_flags_vertical = 8
+theme_type_variation = &"PrimaryButton"
+text = "Về màn hình chính"
+
+[node name="PreviewPlayer" type="AudioStreamPlayer" parent="."]
+bus = &"Music"
+
+[node name="Tab1" parent="Book/Tabs" index="0"]
+metadata/tab_name = "Âm thanh"
+
+[node name="Icon" parent="Book/Tabs/Tab1/Visual/Content" index="0"]
+texture = ExtResource("10_g")
+
+[node name="Label" parent="Book/Tabs/Tab1/Visual/Content" index="1"]
+text = "Âm thanh"
+
+[node name="Tab2" parent="Book/Tabs" index="1"]
+metadata/tab_name = "Điều khiển"
+
+[node name="Icon" parent="Book/Tabs/Tab2/Visual/Content" index="0"]
+texture = ExtResource("11_g")
+
+[node name="Label" parent="Book/Tabs/Tab2/Visual/Content" index="1"]
+text = "Điều khiển"
+
+[node name="Tab3" parent="Book/Tabs" index="2"]
+visible = false
+
+[node name="Tab4" parent="Book/Tabs" index="3"]
+visible = false
+
+[node name="Tab5" parent="Book/Tabs" index="4"]
+visible = false
+
+[node name="Title" parent="Book/TitlePanel" index="0"]
+text = "Cài đặt"
+
+[editable path="Book"]

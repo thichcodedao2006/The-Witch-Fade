@@ -18,6 +18,62 @@ region = Rect2(108, 4, 48, 48)
 atlas = ExtResource("1_sheet")
 region = Rect2(160, 4, 48, 48)
 
+[sub_resource type="AtlasTexture" id="At_Bl1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(4, 636, 128, 128)
+
+[sub_resource type="AtlasTexture" id="At_Bl2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(136, 636, 128, 128)
+
+[sub_resource type="AtlasTexture" id="At_Bl3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(268, 636, 128, 128)
+
+[sub_resource type="AtlasTexture" id="At_Bl4"]
+atlas = ExtResource("1_sheet")
+region = Rect2(400, 636, 128, 128)
+
+[sub_resource type="AtlasTexture" id="At_Bl5"]
+atlas = ExtResource("1_sheet")
+region = Rect2(532, 636, 128, 128)
+
+[sub_resource type="AtlasTexture" id="At_Bl6"]
+atlas = ExtResource("1_sheet")
+region = Rect2(664, 636, 128, 128)
+
+[sub_resource type="AtlasTexture" id="At_Bl7"]
+atlas = ExtResource("1_sheet")
+region = Rect2(796, 636, 128, 128)
+
+[sub_resource type="AtlasTexture" id="At_Bl8"]
+atlas = ExtResource("1_sheet")
+region = Rect2(928, 636, 128, 128)
+
+[sub_resource type="AtlasTexture" id="At_Bg1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(4, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="At_Bg2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(136, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="At_Bg3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(268, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="At_Bg4"]
+atlas = ExtResource("1_sheet")
+region = Rect2(400, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="At_Bg5"]
+atlas = ExtResource("1_sheet")
+region = Rect2(532, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="At_Bg6"]
+atlas = ExtResource("1_sheet")
+region = Rect2(664, 768, 128, 128)
+
 [sub_resource type="AtlasTexture" id="At_11"]
 atlas = ExtResource("1_sheet")
 region = Rect2(4, 124, 96, 96)
@@ -41,6 +97,34 @@ region = Rect2(404, 124, 96, 96)
 [sub_resource type="AtlasTexture" id="At_16"]
 atlas = ExtResource("1_sheet")
 region = Rect2(504, 124, 96, 96)
+
+[sub_resource type="AtlasTexture" id="At_Ch1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(4, 472, 160, 160)
+
+[sub_resource type="AtlasTexture" id="At_Ch2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(168, 472, 160, 160)
+
+[sub_resource type="AtlasTexture" id="At_Ch3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(332, 472, 160, 160)
+
+[sub_resource type="AtlasTexture" id="At_Ch4"]
+atlas = ExtResource("1_sheet")
+region = Rect2(496, 472, 160, 160)
+
+[sub_resource type="AtlasTexture" id="At_Ch5"]
+atlas = ExtResource("1_sheet")
+region = Rect2(660, 472, 160, 160)
+
+[sub_resource type="AtlasTexture" id="At_Ch6"]
+atlas = ExtResource("1_sheet")
+region = Rect2(824, 472, 160, 160)
+
+[sub_resource type="AtlasTexture" id="At_Ch7"]
+atlas = ExtResource("1_sheet")
+region = Rect2(988, 472, 160, 160)
 
 [sub_resource type="AtlasTexture" id="At_40"]
 atlas = ExtResource("1_sheet")
@@ -191,6 +275,58 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("At_Bl1")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_Bl2")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_Bl3")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_Bl4")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_Bl5")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_Bl6")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_Bl7")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_Bl8")
+}],
+"loop": 0,
+"name": &"blast",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At_Bg1")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_Bg2")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_Bg3")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_Bg4")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_Bg5")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_Bg6")
+}],
+"loop": 0,
+"name": &"blast_ground",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("At_11")
 }, {
 "duration": 1.0,
@@ -210,6 +346,32 @@ animations = [{
 }],
 "loop": 0,
 "name": &"crack",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At_Ch1")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_Ch2")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_Ch3")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_Ch4")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_Ch5")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_Ch6")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_Ch7")
+}],
+"loop": 0,
+"name": &"crack_heavy",
 "speed": 18.0
 }, {
 "frames": [{

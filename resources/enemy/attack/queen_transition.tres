@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="QueenSkillData" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/skills/enemy/moc/skills/queen_transition_skill.tscn" id="2_scene"]
+[ext_resource type="Script" path="res://scripts/skills/data/enemy/queen_skill_data.gd" id="2_shx6o"]
+
+[resource]
+script = ExtResource("2_shx6o")
+params = {
+&"blast_radius": 4.0,
+&"build_time": 1.3,
+&"roar_time": 0.9
+}
+id = &"QBEE-2T"
+display_name = "Tổ vỡ"
+element = 2
+power = Array[float]([25.0, 25.0])
+knockback = Array[float]([14.0, 14.0])
+scene = ExtResource("2_scene")

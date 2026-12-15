@@ -7,6 +7,7 @@ class_name TWFSkillTree
 signal element_selected(element: String)
 signal element_unlock_requested(element: String)
 signal node_unlock_requested(node: TWFSkillNode)
+signal node_basic_requested(node: TWFSkillNode)
 signal loadout_drop(slot_index: int, skill_id: StringName)
 signal loadout_clear(slot_index: int)
 signal tab_changed(tab_name: String)
@@ -41,6 +42,7 @@ func _ready() -> void:
 		m.unlock_requested.connect(func(el: String): element_unlock_requested.emit(el))
 	for n in all_nodes():
 		n.unlock_requested.connect(func(node: TWFSkillNode): node_unlock_requested.emit(node))
+		n.basic_requested.connect(func(node: TWFSkillNode): node_basic_requested.emit(node))
 		n.hovered.connect(_on_node_hover)
 	for s in loadout:
 		s.skill_dropped.connect(func(i: int, id: StringName): loadout_drop.emit(i, id))
@@ -107,7 +109,7 @@ func _local(c: Control) -> Vector2:
 
 func _on_node_hover(n: TWFSkillNode, on: bool) -> void:
 	if not on or not info_provider.is_valid():
-		tooltip.visible = false
+		tooltip.request_hide()   # chờ một chút để kịp rê chuột sang bảng
 		return
 	var node_w := book.control_width_in_page(n, self)
 	var at := _local(n) + Vector2(-480, -40)
@@ -116,7 +118,7 @@ func _on_node_hover(n: TWFSkillNode, on: bool) -> void:
 
 func _on_slot_hover(s: TWFLoadoutSlot, on: bool) -> void:
 	if not on or s.skill_id == &"" or not skill_info_provider.is_valid():
-		tooltip.visible = false
+		tooltip.request_hide()
 		return
 	tooltip.show_info(skill_info_provider.call(s.skill_id), _local(s) + Vector2(-40, -580))
 

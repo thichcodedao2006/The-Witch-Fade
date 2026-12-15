@@ -1,11 +1,11 @@
 # Thợ Thủ Công — chế Thuốc Mỡ Sáp Thảo Dược khi đủ 3 Thảo Dược Đậm Mùi + 4 Sáp Ong Cứng.
 
-witch: Tôi gom đủ 3 bó Thảo Dược Đậm Mùi với 4 mảng Sáp Ong Cứng rồi đây!
+witch: Tôi gom đủ [b][color=#1A4A7A]3 bó[/color][/b] [b][color=#8A4B08]Thảo Dược Đậm Mùi[/color][/b] với [b][color=#1A4A7A]4 mảng[/color][/b] [b][color=#8A4B08]Sáp Ong Cứng[/color][/b] rồi đây!
 craftsman (happy): Nhanh tay thật đấy! Đưa tôi nấu luôn cho còn nóng.
-craftsman: Đun chảy sáp ong cho quện lại, giã nát phần lá đậm mùi rồi lọc qua vải thưa... Mùi hăng xộc lên thế này là chuẩn bài rồi!
+craftsman: Đun chảy [b][color=#8A4B08]sáp ong[/color][/b] cho quện lại, giã nát phần lá đậm mùi rồi lọc qua vải thưa... Mùi hăng xộc lên thế này là chuẩn bài rồi!
 [signal arg="item:take:thao_duoc_dam_mui:3"]
 [signal arg="item:take:sap_ong_cung:4"]
 [signal arg="item:give:thuoc_mo_khang_ong:1"]
 [signal arg="flag:moc.prep.crafted"]
-craftsman (happy): Xong rồi, lọ Thuốc Mỡ Sáp Thảo Dược của cô đây! Cô có thể bấm phím [F] để bôi ngay lúc chuẩn bị đánh, hoặc đứng trước cửa hang Ong Chúa dùng thẳng luôn. Nó giúp giảm 20% sát thương từ đòn của Ong Chúa suốt cả trận đấy!
-witch: Đa tạ bác. Giờ tôi quay lại báo cho Trưởng làng biết để chuẩn bị vào hang.
+craftsman (happy): Xong rồi, lọ [b][color=#8A4B08]Thuốc Mỡ Sáp Thảo Dược[/color][/b] của cậu đây! Cậu có thể gán vào ô dùng nhanh [b][color=#1A4A7A][1][/color][/b]/[b][color=#1A4A7A][2][/color][/b] để bôi ngay lúc chuẩn bị đánh, hoặc đứng trước cửa hang [b][color=#7A1C3E]Ong Chúa[/color][/b] dùng thẳng luôn. Nó giúp giảm [b][color=#1A4A7A]20% sát thương[/color][/b] từ đòn của [b][color=#7A1C3E]Ong Chúa[/color][/b] suốt cả trận đấy!
+witch: Đa tạ bác. Giờ tôi quay lại báo cho [b][color=#7A1C3E]Trưởng làng[/color][/b] biết để chuẩn bị vào hang.

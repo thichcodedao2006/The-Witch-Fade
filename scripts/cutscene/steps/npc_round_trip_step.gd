@@ -7,6 +7,8 @@ extends CutsceneStep
 
 @export var npc: NPCCharacter
 @export var target_point: Node3D
+## Các điểm trung gian đi qua theo thứ tự ở lượt đi (và đi ngược lại ở lượt về),
+@export var waypoints: Array[Node3D] = []
 @export var use_run_speed: bool = true
 @export_range(0.0, 5.0, 0.1) var wait_at_target: float = 0.9
 @export_range(1.0, 15.0, 0.5) var max_leg_time: float = 6.0
@@ -31,8 +33,12 @@ func run() -> void:
 		speed = npc.data.run_speed if use_run_speed else npc.data.walk_speed
 	var move_anim: String = npc.anim_run if use_run_speed else npc.anim_walk
 
-	# Lượt đi: chạy vào trong xác nhận
-	await _walk_leg(target_point.global_position, speed, move_anim)
+	# Lượt đi: đi qua các waypoint trung gian (nếu có) rồi tới điểm xác nhận
+	var wp_arrive := minf(arrive_distance, 0.25)
+	for wp in waypoints:
+		if wp != null and is_instance_valid(wp):
+			await _walk_leg(wp.global_position, speed, move_anim, wp_arrive)
+	await _walk_leg(target_point.global_position, speed, move_anim, arrive_distance)
 
 	# Dừng một nhịp ở điểm xác nhận
 	if is_instance_valid(npc):
@@ -41,8 +47,12 @@ func run() -> void:
 	if wait_at_target > 0.0:
 		await get_tree().create_timer(wait_at_target).timeout
 
-	# Lượt về: chạy ngược lại cổng
-	await _walk_leg(start_pos, speed, move_anim)
+	# Lượt về: đi ngược lại các waypoint rồi về vị trí ban đầu
+	for i in range(waypoints.size() - 1, -1, -1):
+		var wp := waypoints[i]
+		if wp != null and is_instance_valid(wp):
+			await _walk_leg(wp.global_position, speed, move_anim, wp_arrive)
+	await _walk_leg(start_pos, speed, move_anim, arrive_distance)
 
 	if is_instance_valid(npc):
 		npc.stop_horizontal()
@@ -56,14 +66,14 @@ func run() -> void:
 			npc.interactable.enabled = true
 
 
-func _walk_leg(dest: Vector3, speed: float, move_anim: String) -> void:
+func _walk_leg(dest: Vector3, speed: float, move_anim: String, tol: float = arrive_distance) -> void:
 	var elapsed: float = 0.0
 	if is_instance_valid(npc):
 		npc.play(move_anim)
 	while elapsed < max_leg_time:
 		if not is_instance_valid(npc) or not npc.is_inside_tree():
 			return
-		var arrived: bool = npc.move_to_point(dest, speed, arrive_distance)
+		var arrived: bool = npc.move_to_point(dest, speed, tol)
 		if arrived:
 			return
 		await get_tree().physics_frame

@@ -1,0 +1,90 @@
+[gd_resource type="SpriteFrames" load_steps=12 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/monsters/moc/wood_stag/vfx_mh/MH-ART-HIT_p3.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="At_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 359, 291)
+
+[sub_resource type="AtlasTexture" id="At_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(359, 0, 359, 291)
+
+[sub_resource type="AtlasTexture" id="At_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(718, 0, 359, 291)
+
+[sub_resource type="AtlasTexture" id="At_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1077, 0, 359, 291)
+
+[sub_resource type="AtlasTexture" id="At_4"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1436, 0, 359, 291)
+
+[sub_resource type="AtlasTexture" id="At_5"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1795, 0, 359, 291)
+
+[sub_resource type="AtlasTexture" id="At_6"]
+atlas = ExtResource("1_sheet")
+region = Rect2(2154, 0, 359, 291)
+
+[sub_resource type="AtlasTexture" id="At_7"]
+atlas = ExtResource("1_sheet")
+region = Rect2(2513, 0, 359, 291)
+
+[sub_resource type="AtlasTexture" id="At_8"]
+atlas = ExtResource("1_sheet")
+region = Rect2(2872, 0, 359, 291)
+
+[sub_resource type="AtlasTexture" id="At_9"]
+atlas = ExtResource("1_sheet")
+region = Rect2(3231, 0, 359, 291)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("At_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("At_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("At_3")
+},
+{
+"duration": 1.0,
+"texture": SubResource("At_4")
+},
+{
+"duration": 1.0,
+"texture": SubResource("At_5")
+},
+{
+"duration": 1.0,
+"texture": SubResource("At_6")
+},
+{
+"duration": 1.0,
+"texture": SubResource("At_7")
+},
+{
+"duration": 1.0,
+"texture": SubResource("At_8")
+},
+{
+"duration": 1.0,
+"texture": SubResource("At_9")
+}],
+"loop": false,
+"name": &"play",
+"speed": 30.0
+}]

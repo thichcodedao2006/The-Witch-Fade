@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dicle28di5byf"
 path.bptc="res://.godot/imported/DaPhien_01.png-9f89fa979c6f25b1534e83508f216e0c.bptc.ctex"
+path.astc="res://.godot/imported/DaPhien_01.png-9f89fa979c6f25b1534e83508f216e0c.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/HeMoc_DiaHinh_v2/Textures/Nen/DaPhien_01.png"
-dest_files=["res://.godot/imported/DaPhien_01.png-9f89fa979c6f25b1534e83508f216e0c.bptc.ctex"]
+dest_files=["res://.godot/imported/DaPhien_01.png-9f89fa979c6f25b1534e83508f216e0c.bptc.ctex", "res://.godot/imported/DaPhien_01.png-9f89fa979c6f25b1534e83508f216e0c.astc.ctex"]
 
 [params]
 

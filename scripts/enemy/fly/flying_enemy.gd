@@ -33,6 +33,12 @@ const ARRIVE_MIN_SPEED := 0.8
 @export var level_height := 2.0
 ## Leo tối đa mấy tầng so với mặt đất dưới thân. Cao hơn là tường.
 @export var max_climb_levels := 1
+## Leo hết max_climb_levels tầng mà tia trước vẫn đụng (hàng rào, bậc thấp trên đỉnh tầng):
+## leo tiếp từng nấc climb_step, tối đa thêm chừng này mét, cho tới khi tia trước hết đụng.
+## Cao hơn nữa mới tính là tường. 0 = tắt (như cũ).
+@export var climb_extra_height := 0.0
+## Mỗi nấc leo thêm (mét) trong phần climb_extra_height.
+@export var climb_step := 0.5
 ## Tia trước hết đụng rồi vẫn giữ độ cao đã leo thêm chừng này giây (để kịp bay qua mép).
 @export var climb_hold := 0.6
 ## Đi tuần có leo không. false: tia trước đụng gì cũng coi là tường, chọn điểm khác.
@@ -177,7 +183,8 @@ func _read_ground() -> void:
 		_ground_y = down_ray.get_collision_point().y
 	# Không chạm gì (đang ở trên vực): giữ độ cao cũ, bay ngang qua.
 
-## PA1: tia trước đụng vật cản → leo từng tầng; leo tối đa rồi vẫn đụng (hoặc không được leo) → tường.
+## PA1: tia trước đụng vật cản → leo từng tầng; hết tầng mà vẫn đụng thì leo tiếp từng nấc nhỏ
+## (climb_extra_height, vd. hàng rào trên đỉnh tầng); leo tối đa rồi vẫn đụng (hoặc không được leo) → tường.
 func _read_front() -> void:
 	_wall_ahead = false
 	if front_ray == null or not front_ray.is_colliding():
@@ -193,13 +200,16 @@ func _read_front() -> void:
 	var now := _now()
 	var can_climb := max_climb_levels > 0 and (climb_on_patrol or not _is_patrolling())
 	if can_climb:
-		var cap := _ground_y + level_height * max_climb_levels
+		var level_cap := _ground_y + level_height * max_climb_levels
+		var cap := level_cap + maxf(climb_extra_height, 0.0)
 		var climbing := now < _climb_until
 		var reached := global_position.y >= _climb_y + hover_height - 0.1
 		if not climbing:
 			_climb_y = _ground_y + level_height          # bắt đầu leo 1 tầng
+		elif reached and _climb_y < level_cap - 0.01:
+			_climb_y = minf(_climb_y + level_height, level_cap) # lên tới rồi vẫn đụng: thêm 1 tầng
 		elif reached and _climb_y < cap - 0.01:
-			_climb_y = minf(_climb_y + level_height, cap) # lên tới rồi vẫn đụng: thêm 1 tầng
+			_climb_y = minf(_climb_y + maxf(climb_step, 0.1), cap) # hết tầng vẫn đụng: nhích thêm 1 nấc
 		elif reached:
 			_wall_ahead = true                           # leo tối đa vẫn đụng: tường
 		_climb_until = now + climb_hold

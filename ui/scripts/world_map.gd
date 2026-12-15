@@ -1,12 +1,12 @@
 class_name TWFWorldMap
 extends Control
+const _FONT_PLACE := preload("res://ui/theme/font_title_cormorant_sc_heavy.tres")
 
 ## Bản đồ lớn: M để mở / đóng (Esc cũng đóng). Lấy ảnh bản đồ, người chơi và các dấu từ minimap.
 ## Lăn chuột: phóng to quanh con trỏ · Kéo chuột: di chuyển bản đồ.
 
 const PLAYER_ICON := preload("res://assets/ui/Man_01_HUD/02_Minimap/MM_Player.png")
 
-@export var key_toggle: Key = KEY_M
 @export var pause_game := true
 ## Lề quanh khung bản đồ (px trong khung thiết kế 1920×1080).
 @export var margin := 90.0
@@ -18,10 +18,9 @@ const PLAYER_ICON := preload("res://assets/ui/Man_01_HUD/02_Minimap/MM_Player.pn
 @export_group("Chú thích")
 ## Bảng chú thích dấu nhiệm vụ ở góc dưới-trái bản đồ.
 @export var show_legend := true
-## Phải trùng màu với QuestIndicator.MAIN_COLOR / SIDE_COLOR.
-@export var legend_main_color := Color("#FF4A3D")
-@export var legend_side_color := Color("#5BE36A")
-@export var legend_font_size := 24
+## Lấy thẳng từ QuestTarget để luôn trùng màu chấm đỏ.
+@export var legend_quest_color := QuestTarget.MARKER_COLOR
+@export var legend_font_size := 23
 @export var legend_icon_size := 36.0
 
 ## Minimap nguồn — HUD gán.
@@ -33,6 +32,9 @@ var _view: Control
 var _layer: Control
 var _map: TextureRect
 var _markers_root: Control
+## Lớp vẽ vòng sóng quanh dấu nhiệm vụ (dưới icon).
+var _rings: Control
+var _has_rings := false
 var _player_icon: TextureRect
 var _title: Label
 var _fit := 1.0
@@ -70,6 +72,10 @@ func _build() -> void:
 	_map = TextureRect.new()
 	_map.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_layer.add_child(_map)
+	_rings = Control.new()
+	_rings.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_rings.draw.connect(_draw_rings)
+	_layer.add_child(_rings)
 	_markers_root = Control.new()
 	_markers_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_layer.add_child(_markers_root)
@@ -83,17 +89,25 @@ func _build() -> void:
 	_title.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	_title.offset_top = 20.0
 	_title.offset_bottom = 80.0
-	_title.add_theme_font_size_override("font_size", 40)
+	_title.add_theme_font_size_override("font_size", 38)
+	_title.add_theme_font_override("font", _FONT_PLACE)
 	_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_title)
 
 	var hint := Label.new()
-	hint.text = "M / Esc: Đóng   ·   Lăn chuột: Phóng to   ·   Kéo chuột: Di chuyển"
+	var map_key := TWFSkillSlot.key_label(&"open_map")
+	if map_key == "":
+		map_key = "M"
+	hint.text = "%s / Esc: Đóng   ·   Lăn chuột: Phóng to   ·   Kéo chuột: Di chuyển" % map_key
+	TWFSettings.add_keybind_listener(func():
+		if is_instance_valid(hint):
+			var k := TWFSkillSlot.key_label(&"open_map")
+			hint.text = "%s / Esc: Đóng   ·   Lăn chuột: Phóng to   ·   Kéo chuột: Di chuyển" % (k if k != "" else "M"))
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	hint.offset_top = -70.0
 	hint.offset_bottom = -20.0
-	hint.add_theme_font_size_override("font_size", 26)
+	hint.add_theme_font_size_override("font_size", 25)
 	hint.modulate = Color(1, 1, 1, 0.8)
 	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(hint)
@@ -143,6 +157,7 @@ func _to_map(w: Vector2) -> Vector2:
 func _rebuild_markers() -> void:
 	for c in _markers_root.get_children():
 		c.queue_free()
+	_has_rings = false
 	for d in source.get_markers():
 		var m := TextureRect.new()
 		m.texture = d["texture"]
@@ -151,7 +166,22 @@ func _rebuild_markers() -> void:
 		m.size = m.texture.get_size()
 		m.pivot_offset = m.size * 0.5
 		m.set_meta("p", _to_map(d["pos"]))
+		m.set_meta("ring", d.get("ring", false))
+		_has_rings = _has_rings or d.get("ring", false)
 		_markers_root.add_child(m)
+	for d in source.get_place_labels():
+		var l := Label.new()
+		l.text = d["text"]
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		l.theme_type_variation = &"HudTitle"
+		l.add_theme_font_size_override("font_size", source.place_font_size)
+		l.add_theme_color_override("font_color", source.place_color)
+		l.add_theme_constant_override("outline_size", 5)
+		l.set_meta("p", _to_map(d["pos"]))
+		_markers_root.add_child(l)
+		_markers_root.move_child(l, 0)          # dưới các icon
+		l.reset_size()                          # đo lại khi đã vào cây (đã có font theme)
+		l.pivot_offset = l.size * 0.5
 	_player_icon.size = PLAYER_ICON.get_size()
 	_player_icon.pivot_offset = _player_icon.size * 0.5
 	_player_icon.rotation = source.get_player_rotation()
@@ -191,16 +221,26 @@ func _zoom_at(local_pos: Vector2, factor: float) -> void:
 	var s := _fit * _zoom
 	_apply(s, in_view - map_pt * s)
 
+func _process(_d: float) -> void:
+	if visible and _has_rings:
+		_rings.queue_redraw()
+
+## Vòng sóng như minimap (thông số lấy từ minimap nguồn). Cỡ vòng nhân icon_scale cho khớp icon.
+func _draw_rings() -> void:
+	if source == null:
+		return
+	for m in _markers_root.get_children():
+		if m.is_queued_for_deletion() or not m.get_meta("ring", false):
+			continue
+		source.draw_rings_at(_rings, m.get_meta("p"), m.modulate, icon_scale / _scale)
+
 # =================== Nhập liệu ===================
 
 func _unhandled_input(e: InputEvent) -> void:
-	var k := e as InputEventKey
-	if k and k.pressed and not k.echo:
-		var code: Key = k.physical_keycode if k.physical_keycode != KEY_NONE else k.keycode
-		if code == key_toggle:
-			toggle()
-			get_viewport().set_input_as_handled()
-			return
+	if e.is_action_pressed(&"open_map") and not e.is_echo():   # đổi được trong Cài đặt → Điều khiển
+		toggle()
+		get_viewport().set_input_as_handled()
+		return
 	if not visible:
 		return
 	if e.is_action_pressed("ui_cancel"):
@@ -243,24 +283,8 @@ func _build_legend() -> void:
 	rows.add_theme_constant_override("separation", 8)
 	panel.add_child(rows)
 
-	var diamond: Texture2D = TWFMinimap.ICONS["new_quest"]
-	var dot: Texture2D = TWFMinimap.ICONS["goal"]
-	rows.add_child(_legend_row([_legend_icon(diamond, legend_main_color),
-		_legend_icon(diamond, legend_side_color)], "Nhận nhiệm vụ mới"))
-	rows.add_child(_legend_row([_legend_icon(dot, legend_main_color),
-		_legend_icon(dot, legend_side_color)], "Nơi cần đến"))
-
-	var colors := HBoxContainer.new()
-	colors.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	colors.add_theme_constant_override("separation", 8)
-	colors.add_child(_legend_swatch(legend_main_color))
-	colors.add_child(_legend_label("Nhiệm vụ chính"))
-	var gap := Control.new()
-	gap.custom_minimum_size = Vector2(20, 0)
-	colors.add_child(gap)
-	colors.add_child(_legend_swatch(legend_side_color))
-	colors.add_child(_legend_label("Nhiệm vụ phụ"))
-	rows.add_child(colors)
+	rows.add_child(_legend_row([_legend_icon(TWFMinimap.get_icon(QuestTarget.MARKER_KIND), legend_quest_color)],
+		"Mục tiêu nhiệm vụ đang theo dõi"))
 
 func _legend_row(icons: Array, text: String) -> HBoxContainer:
 	var row := HBoxContainer.new()

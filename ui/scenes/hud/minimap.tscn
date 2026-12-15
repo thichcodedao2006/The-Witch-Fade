@@ -5,9 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://cnbj8lpx1ud7v" path="res://assets/ui/Man_01_HUD/02_Minimap/MM_Background.png" id="3_x"]
 [ext_resource type="Texture2D" uid="uid://dmf5gmeyf47xq" path="res://assets/ui/Man_01_HUD/02_Minimap/MM_Vignette.png" id="4_x"]
 [ext_resource type="Texture2D" uid="uid://ytgeyjcnsjyh" path="res://assets/ui/Man_01_HUD/02_Minimap/MM_Player.png" id="5_x"]
-[ext_resource type="Texture2D" uid="uid://dhbhimo8k0j0x" path="res://assets/ui/Man_01_HUD/02_Minimap/MM_Frame.png" id="6_x"]
+[ext_resource type="Texture2D" uid="uid://qf5dull0cnh6" path="res://assets/ui/Man_01_HUD/02_Minimap/MM_Frame_Blank.png" id="6_x"]
 [ext_resource type="Texture2D" uid="uid://c3la6lad0cfpn" path="res://assets/ui/Man_01_HUD/02_Minimap/MM_Area_Plate.png" id="7_x"]
-[ext_resource type="Texture2D" uid="uid://rnw23msna5y" path="res://assets/ui/Man_01_HUD/02_Minimap/MM_Map_Wood.png" id="8_map"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_01_HUD/02_Minimap/MM_Map_Wood_Painted.png" id="8_map"]
 
 [node name="Minimap" type="Control" unique_id=2117813508]
 layout_mode = 3
@@ -80,6 +80,30 @@ offset_right = 308.0
 offset_bottom = 308.0
 mouse_filter = 2
 texture = ExtResource("6_x")
+
+[node name="North" type="Label" parent="Frame" unique_id=1134040123]
+layout_mode = 0
+offset_left = 144.5
+offset_top = 7.5
+offset_right = 172.5
+offset_bottom = 35.5
+theme_type_variation = &"MinimapNorth"
+theme_override_colors/font_color = Color(0.851, 0.663, 0.392, 1)
+text = "B"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MapKey" type="Label" parent="Frame" unique_id=120174287]
+layout_mode = 0
+offset_left = 259.0
+offset_top = 260.0
+offset_right = 280.0
+offset_bottom = 280.0
+theme_type_variation = &"MinimapKey"
+theme_override_colors/font_color = Color(0.902, 0.859, 0.761, 1)
+text = "M"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="AreaLabel" type="TextureRect" parent="." unique_id=1176981919]
 layout_mode = 0

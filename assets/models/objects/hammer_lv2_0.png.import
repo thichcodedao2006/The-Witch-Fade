@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://53yqbc8qfj70"
 path.bptc="res://.godot/imported/hammer_lv2_0.png-62857660ace0b8f672d4e64d78ffbd06.bptc.ctex"
+path.astc="res://.godot/imported/hammer_lv2_0.png-62857660ace0b8f672d4e64d78ffbd06.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/objects/hammer_lv2_0.png"
-dest_files=["res://.godot/imported/hammer_lv2_0.png-62857660ace0b8f672d4e64d78ffbd06.bptc.ctex"]
+dest_files=["res://.godot/imported/hammer_lv2_0.png-62857660ace0b8f672d4e64d78ffbd06.bptc.ctex", "res://.godot/imported/hammer_lv2_0.png-62857660ace0b8f672d4e64d78ffbd06.astc.ctex"]
 
 [params]
 

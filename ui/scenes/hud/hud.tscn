@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://b0s74132jvx2x"]
+[gd_scene format=3 uid="uid://dgsbpffradbpq"]
 
 [ext_resource type="Script" uid="uid://hw1c56egw07t" path="res://ui/scripts/hud.gd" id="1_x"]
 [ext_resource type="Theme" uid="uid://cn2xph4q8xklx" path="res://ui/theme/twf_theme.tres" id="2_x"]
@@ -20,6 +20,15 @@
 [ext_resource type="PackedScene" uid="uid://821dissv03dg" path="res://ui/scenes/hud/fish_discovery_card.tscn" id="18_discovery"]
 [ext_resource type="PackedScene" uid="uid://bmpsmqluqkbp1" path="res://ui/scenes/hud/book_button.tscn" id="19_book_btn"]
 [ext_resource type="Script" uid="uid://dnbji2qj71xhw" path="res://ui/scripts/world_map.gd" id="20_worldmap"]
+[ext_resource type="PackedScene" path="res://ui/scenes/shop/shop_ui.tscn" id="21_shop_ui"]
+[ext_resource type="Script" uid="uid://cd26qu85kfuir" path="res://ui/scripts/shop_binder.gd" id="22_shop_binder"]
+[ext_resource type="PackedScene" uid="uid://dojnuh5jddf7i" path="res://ui/scenes/hud/quick_item_slot.tscn" id="23_quick_slot"]
+[ext_resource type="PackedScene" path="res://ui/scenes/settings/game_settings.tscn" id="game_settings"]
+[ext_resource type="Theme" uid="uid://bjtkfbuskiyeu" path="res://ui/theme/twf_theme_hud.tres" id="hud_font_theme"]
+[ext_resource type="Script" uid="uid://cwjok3l0f7bu2" path="res://scripts/tutorial/book_tutorial_trigger.gd" id="tut_book"]
+[ext_resource type="Resource" uid="uid://4fk4p2sqwaw7" path="res://resources/tutorials/tutorial_book_inventory.tres" id="tut_inv"]
+[ext_resource type="Resource" uid="uid://bohfrb0mua461" path="res://resources/tutorials/tutorial_book_journal.tres" id="tut_journal"]
+[ext_resource type="Resource" uid="uid://b3v26piflnj86" path="res://resources/tutorials/tutorial_book_skills.tres" id="tut_skills"]
 
 [node name="HUD" type="CanvasLayer" unique_id=2012168031]
 script = ExtResource("1_x")
@@ -66,6 +75,7 @@ offset_right = 510.0
 offset_bottom = 179.0
 grow_vertical = 2
 scale = Vector2(0.7, 0.7)
+theme = ExtResource("hud_font_theme")
 
 [node name="PlayerFrame" parent="Root" unique_id=688292762 instance=ExtResource("5_x")]
 layout_mode = 1
@@ -73,6 +83,35 @@ offset_left = 30.0
 offset_top = 30.0
 offset_right = 710.0
 offset_bottom = 300.0
+scale = Vector2(0.75, 0.75)
+theme = ExtResource("hud_font_theme")
+
+[node name="QuickItems" type="HBoxContainer" parent="Root" unique_id=696684991]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 44.0
+offset_top = -150.0
+offset_right = 244.0
+offset_bottom = -62.0
+grow_vertical = 0
+mouse_filter = 2
+theme = ExtResource("hud_font_theme")
+theme_override_constants/separation = 16
+
+[node name="Q" parent="Root/QuickItems" unique_id=1446969298 instance=ExtResource("23_quick_slot")]
+layout_mode = 2
+theme = ExtResource("hud_font_theme")
+key_font_size = 17
+count_font_size = 18
+
+[node name="E" parent="Root/QuickItems" unique_id=261066710 instance=ExtResource("23_quick_slot")]
+layout_mode = 2
+theme = ExtResource("hud_font_theme")
+slot_index = 1
+key_font_size = 17
+count_font_size = 18
 
 [node name="Minimap" parent="Root" unique_id=1606787884 instance=ExtResource("6_x")]
 layout_mode = 1
@@ -85,28 +124,34 @@ offset_right = 30.0
 offset_bottom = 424.0
 grow_horizontal = 0
 scale = Vector2(0.7, 0.7)
+theme = ExtResource("hud_font_theme")
+place_font_size = 21
 
 [node name="AreaBanner" parent="Root" unique_id=262632399 instance=ExtResource("7_x")]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -380.0
-offset_top = 290.0
-offset_right = 380.0
-offset_bottom = 422.0
+offset_left = -264.0
+offset_top = 136.0
+offset_right = 496.0
+offset_bottom = 268.0
 grow_horizontal = 2
+scale = Vector2(0.75, 0.75)
+theme = ExtResource("hud_font_theme")
 
 [node name="QuestBanner" parent="Root" unique_id=1313352840 instance=ExtResource("8_x")]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -320.0
-offset_top = 200.0
-offset_right = 320.0
-offset_bottom = 350.0
+offset_left = -212.0
+offset_top = 204.00002
+offset_right = 428.0
+offset_bottom = 354.0
 grow_horizontal = 2
+scale = Vector2(0.75, 0.75)
+theme = ExtResource("hud_font_theme")
 
 [node name="BossBar" parent="Root" unique_id=1660556590 instance=ExtResource("9_x")]
 layout_mode = 1
@@ -115,12 +160,14 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -450.0
-offset_top = -340.0
-offset_right = 450.0
-offset_bottom = -210.0
+offset_left = -336.0
+offset_top = -312.0
+offset_right = 564.0
+offset_bottom = -182.0
 grow_horizontal = 2
 grow_vertical = 0
+scale = Vector2(0.8, 0.8)
+theme = ExtResource("hud_font_theme")
 
 [node name="SkillBar" parent="Root" unique_id=1989387303 instance=ExtResource("10_x")]
 layout_mode = 1
@@ -136,6 +183,7 @@ offset_bottom = 22.0
 grow_horizontal = 2
 grow_vertical = 0
 scale = Vector2(0.7, 0.7)
+theme = ExtResource("hud_font_theme")
 
 [node name="Whisper" type="VBoxContainer" parent="Root" unique_id=2028359991]
 visible = false
@@ -146,12 +194,13 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -520.0
-offset_top = -470.0
+offset_top = -288.0
 offset_right = 520.0
-offset_bottom = -360.0
+offset_bottom = -178.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
+theme = ExtResource("hud_font_theme")
 theme_override_constants/separation = 2
 alignment = 2
 
@@ -182,6 +231,9 @@ text = "“Lời thì thầm”"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="ShopUI" parent="Root" unique_id=1148666210 instance=ExtResource("21_shop_ui")]
+layout_mode = 1
+
 [node name="ToastStack" type="VBoxContainer" parent="Root" unique_id=786846543]
 layout_mode = 1
 anchors_preset = -1
@@ -196,12 +248,14 @@ offset_bottom = -210.0
 grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 2
+theme = ExtResource("hud_font_theme")
 theme_override_constants/separation = 8
 alignment = 2
 script = ExtResource("12_x")
 
 [node name="InteractPrompt" parent="Root" unique_id=1346924311 instance=ExtResource("13_x")]
 layout_mode = 0
+theme = ExtResource("hud_font_theme")
 
 [node name="FishingMinigame" parent="Root" unique_id=825344750 instance=ExtResource("16_fishing")]
 layout_mode = 1
@@ -213,6 +267,7 @@ offset_top = -205.0
 offset_right = 400.0
 offset_bottom = 205.0
 grow_vertical = 2
+theme = ExtResource("hud_font_theme")
 
 [node name="FishDiscoveryCard" parent="Root" unique_id=181751245 instance=ExtResource("18_discovery")]
 layout_mode = 1
@@ -227,6 +282,7 @@ offset_right = -60.0
 offset_bottom = 290.0
 grow_horizontal = 0
 grow_vertical = 2
+theme = ExtResource("hud_font_theme")
 
 [node name="ConsumableSlot" parent="Root" unique_id=838248912 instance=ExtResource("17_consumable")]
 layout_mode = 1
@@ -241,6 +297,7 @@ offset_right = 590.0
 offset_bottom = -58.0
 grow_horizontal = 2
 grow_vertical = 0
+theme = ExtResource("hud_font_theme")
 
 [node name="BookButton" parent="Root" unique_id=1988426693 instance=ExtResource("19_book_btn")]
 layout_mode = 1
@@ -255,6 +312,7 @@ offset_right = -32.0
 offset_bottom = -32.0
 grow_horizontal = 0
 grow_vertical = 0
+theme = ExtResource("hud_font_theme")
 
 [node name="WorldMap" type="Control" parent="Root" unique_id=1691732950]
 visible = false
@@ -270,3 +328,16 @@ script = ExtResource("20_worldmap")
 
 [node name="HUDBinder" type="Node" parent="." unique_id=1804237236]
 script = ExtResource("15_x")
+
+[node name="ShopBinder" type="Node" parent="." unique_id=1590396172 node_paths=PackedStringArray("shop_ui", "hud")]
+script = ExtResource("22_shop_binder")
+shop_ui = NodePath("../Root/ShopUI")
+hud = NodePath("..")
+
+[node name="BookTutorials" type="Node" parent="." unique_id=279358952]
+script = ExtResource("tut_book")
+inventory_sequence = ExtResource("tut_inv")
+skills_sequence = ExtResource("tut_skills")
+journal_sequence = ExtResource("tut_journal")
+
+[node name="GameSettings" parent="." unique_id=1572752038 instance=ExtResource("game_settings")]

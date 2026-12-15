@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="QueenSkillData" format=3 uid="uid://c0fmogxhe2aqb"]
+
+[ext_resource type="Script" uid="uid://dfsuhcp61ui34" path="res://scripts/skills/data/enemy/queen_skill_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://scenes/skills/enemy/moc/wood_stag/skills/stag_solar_beam_skill.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_data")
+params = {
+"tick": 0.8
+}
+id = &"MHS-03"
+display_name = "Tia Thái Dương"
+element = 2
+power = Array[float]([9.0, 9.0])
+cooldown = Array[float]([18.0, 18.0])
+scene = ExtResource("2_scene")

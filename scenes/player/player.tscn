@@ -33,8 +33,8 @@
 [ext_resource type="Texture2D" uid="uid://bh3f3bygqnqnv" path="res://assets/sprites/dust/dust_clump.png" id="25_5q8fn"]
 [ext_resource type="Script" uid="uid://ck3aodwlw50qf" path="res://scripts/camera/player/see_through_point.gd" id="25_6cv16"]
 [ext_resource type="Script" uid="uid://cx5axqwydxt15" path="res://scripts/shaders/hit_flash.gd" id="25_007i1"]
-[ext_resource type="PackedScene" uid="uid://c1x6a4c0av33u" path="res://scenes/skills/player/moc/skills/leaf_cast_skill.tscn" id="27_bbmj2"]
 [ext_resource type="Script" uid="uid://ood1otiv0faj" path="res://scripts/inventory/equipment_component.gd" id="28_equip"]
+[ext_resource type="PackedScene" uid="uid://cveg5g618gyn6" path="res://scenes/skills/player/hoa/skills/ember_skill.tscn" id="30_bbmj2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tffgl"]
 resource_local_to_scene = true
@@ -52,7 +52,7 @@ radius = 0.6699219
 height = 2.0825195
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ql73s"]
-size = Vector3(1, 1.2462158, 1.1293945)
+size = Vector3(1.145752, 1.2462158, 1.1293945)
 
 [node name="Player" type="CharacterBody3D" unique_id=1928380781 groups=["player"]]
 collision_layer = 2
@@ -62,13 +62,13 @@ floor_max_angle = 0.87266463
 floor_snap_length = 0.2
 script = ExtResource("1_gmlin")
 use_8_directions = true
+sprint_multiplier = 1.3
 metadata/_custom_type_script = "uid://clw03abs2j8ss"
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=604982565]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2394915, 0.82243204)
 material_override = SubResource("ShaderMaterial_tffgl")
 instance_shader_parameters/dim_exempt = 1.0
-offset = Vector2(0, 0.57)
+offset = Vector2(0, 57)
 pixel_size = 0.0234375
 billboard = 1
 shaded = true
@@ -107,7 +107,6 @@ collision_layer = 4
 collision_mask = 0
 monitoring = false
 script = ExtResource("4_qek5x")
-element = 4
 metadata/_custom_type_script = "uid://coy8holsj103m"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/HurtArea3D" unique_id=826242385]
@@ -122,7 +121,7 @@ script = ExtResource("5_cnsyf")
 metadata/_custom_type_script = "uid://h5klldt70rah"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/Interactor" unique_id=2079766835]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87888163, 0.9979625)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.032104492, 0.87888163, 0.87632143)
 shape = SubResource("BoxShape3D_ql73s")
 
 [node name="States" type="Node" parent="." unique_id=1365175893]
@@ -156,6 +155,9 @@ script = ExtResource("14_007i1")
 script = ExtResource("15_kxw46")
 
 [node name="Dash" parent="." unique_id=259426976 instance=ExtResource("9_5gtgg")]
+cooldown = 0.0
+iframe_time = 0.6
+stamina_cost = 20.0
 
 [node name="HealthComponent" type="Node3D" parent="." unique_id=381889848]
 script = ExtResource("12_ugbui")
@@ -167,6 +169,7 @@ metadata/_custom_type_script = "uid://dfsajn5c41g4h"
 
 [node name="StatsComponent" type="Node3D" parent="." unique_id=1331576187]
 script = ExtResource("14_myrg7")
+base_move_speed = 8.0
 metadata/_custom_type_script = "uid://xe60xdto00vl"
 
 [node name="ExperienceComponent" type="Node3D" parent="." unique_id=657033974]
@@ -182,11 +185,12 @@ script = ExtResource("21_tffgl")
 puff_scene = ExtResource("22_bbmj2")
 ring_scene = ExtResource("24_5q8fn")
 textures = Array[Texture2D]([ExtResource("23_kxw46"), ExtResource("24_8qxvo"), ExtResource("25_5q8fn")])
+step_sounds = true
 metadata/_custom_type_script = "uid://c0o75mklxvf40"
 
 [node name="SkillCaster" type="Node" parent="." unique_id=931318437]
 script = ExtResource("20_skcast")
-basic_scene = ExtResource("27_bbmj2")
+basic_scene = ExtResource("30_bbmj2")
 
 [node name="SkillInventory" type="Node" parent="." unique_id=69961387]
 script = ExtResource("19_lgqa7")

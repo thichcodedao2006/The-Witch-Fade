@@ -19,8 +19,11 @@ summary = "Một đàn Ong rừng đang tụ tập vo ve trên gò đồi cao ph
 type = 1
 objectives = Array[ExtResource("1_obj")]([SubResource("Obj_kill_bees")])
 require_flags = Array[String](["moc.trial.unlocked"])
-reward_gold = 40
+reward_gold = 100
 reward_xp = 60
+reward_items = Dictionary[StringName, int]({
+&"binh_hoi_mana": 1
+})
 reward_flags = Array[String](["clear_area_complete"])
 reward_counters = Array[String](["moc.trust.trials_done"])
 metadata/_custom_type_script = "uid://boc5lo5v53qj5"

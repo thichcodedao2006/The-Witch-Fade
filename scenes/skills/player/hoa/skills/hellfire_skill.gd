@@ -288,6 +288,7 @@ func _explode(d: HellfireSkillData, center: Vector3, broken: bool) -> void:
 	if is_instance_valid(_orb):
 		_orb.queue_free()
 	_spawn_impact(center, r, broken)
+	AudioManager.play_at(&"HOA-07_explode", center)
 	ScreenFX.flash(break_flash if broken else flash_strength)
 	get_tree().call_group(Constants.Groups.CAMERA_RIG, &"shake",
 		break_shake if broken else shake_strength, shake_duration)

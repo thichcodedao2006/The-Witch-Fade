@@ -1,5 +1,5 @@
 ## Màn hình chính (Main Menu): nền khu rừng Mộc làm mờ lay theo gió, nhân vật chính giữ quả cầu lửa ở góc phải,
-## tên game + 3 nút (Bắt đầu chơi / Cài đặt / Thoát) ở bên trái. Cài đặt mở trang sách TWFSettingsPage.
+## tên game + các nút (Chơi tiếp – chỉ khi có file save / Bắt đầu chơi / Cài đặt / Thoát) ở bên trái. Cài đặt mở trang sách TWFSettingsPage.
 ##
 ## Cấu trúc: MainMenu (Control phủ cửa sổ, không scale)
 ##   ├─ Screen   (khung thiết kế 1920×1080, được TWFUI.fit_control thu về viewport 480×270 – đường viền xanh trong editor)
@@ -15,6 +15,9 @@ class_name TWFMainMenu
 ## Âm thanh khi rê/bấm nút (tuỳ chọn) – phát qua bus "SFX".
 @export var hover_sound: AudioStream
 @export var click_sound: AudioStream
+## Cutscene mở đầu (scene có node gốc là Cutscene, vd. Sổ chuyện), chiếu khi bấm "Bắt đầu chơi",
+## xong mới nạp start_scene. Trống: vào thẳng game.
+@export_file("*.tscn") var intro_cutscene := "res://scenes/cutscenes/storybook/storybook_full.tscn"
 
 @onready var screen: Control = $Screen
 @onready var buttons: VBoxContainer = $Screen/Menu/Buttons
@@ -32,6 +35,8 @@ class_name TWFMainMenu
 @onready var sfx: AudioStreamPlayer = $Sfx
 
 var _busy := false
+## Nút "Chơi tiếp": tạo lúc chạy bằng cách nhân bản nút Start (không cần sửa main_menu.tscn).
+var btn_continue: Button
 var _btn_tweens: Dictionary = {}
 var _t := 0.0
 
@@ -39,28 +44,33 @@ func _ready() -> void:
 	TWFUI.fit_control(screen, TWFUI.screen_size(self))
 	if Engine.is_editor_hint():
 		return
+	# KHÔNG preload wood ở đây: Compatibility vẫn đẩy texture / mesh lên GPU ở luồng chính → menu giật, đơ.
+	# Map được nạp dưới màn đen sau khi bấm chơi (GameManager.start_game / SaveManager tự nạp).
 	get_viewport().size_changed.connect(func(): TWFUI.fit_control(screen, TWFUI.screen_size(self)))
 	TWFSettings.ensure_loaded(get_tree())
 	get_tree().paused = false
 	settings.visible = false
 	confirm.visible = false
 	settings.closed.connect(_on_settings_closed)
+	_make_continue_button()
 	for b in buttons.get_children():
 		var btn := b as Button
-		btn.mouse_entered.connect(func(): btn.grab_focus())
+		btn.mouse_entered.connect(func():
+			if btn.focus_mode != Control.FOCUS_NONE:
+				btn.grab_focus())
 		btn.focus_entered.connect(_on_btn_focus.bind(btn, true))
 		btn.focus_exited.connect(_on_btn_focus.bind(btn, false))
 		_on_btn_focus(btn, false, true)
 	btn_start.pressed.connect(_on_start)
+	if btn_continue:
+		btn_continue.pressed.connect(_on_continue)
 	btn_settings.pressed.connect(_on_settings)
 	btn_quit.pressed.connect(_on_quit)
 	($Screen/QuitConfirm/Panel/Box/Buttons/Yes as Button).pressed.connect(func(): _click(); get_tree().quit())
 	($Screen/QuitConfirm/Panel/Box/Buttons/No as Button).pressed.connect(_close_confirm)
 	music.bus = "Music"
 	sfx.bus = "SFX"
-	if menu_music:
-		music.stream = menu_music
-		music.play()
+	AudioManager.play_music(menu_music)       # vào game thì AreaAudio của map tự chuyển bài
 	_intro()
 
 func _process(dt: float) -> void:
@@ -87,7 +97,7 @@ func _intro() -> void:
 	tw.tween_property(fade, "modulate:a", 0.0, 1.2)
 	tw.parallel().tween_property(menu, "modulate:a", 1.0, 1.0).set_delay(0.5)
 	tw.parallel().tween_property(menu, "position:x", menu.position.x + 40.0, 1.0).set_delay(0.5)
-	tw.tween_callback(func(): fade.visible = false; btn_start.grab_focus())
+	tw.tween_callback(func(): fade.visible = false; (btn_continue if btn_continue and not btn_continue.disabled else btn_start).grab_focus())
 
 # ---------------------------------------------------------------- nút
 func _on_btn_focus(btn: Button, on: bool, immediate := false) -> void:
@@ -119,9 +129,70 @@ func _on_start() -> void:
 	fade.visible = true
 	var tw := create_tween()
 	tw.tween_property(fade, "modulate:a", 1.0, 0.8)
-	if music.playing:
-		tw.parallel().tween_property(music, "volume_db", -40.0, 0.8)
-	tw.tween_callback(func(): get_tree().change_scene_to_file(start_scene))
+	tw.tween_callback(_play_intro_then_start)
+
+## Menu đã tối hẳn → tắt nhạc menu → chiếu cutscene mở đầu (node) → màn đen GameManager → nạp game.
+## wood.tscn chỉ bắt đầu nạp SAU cutscene (trong start_game), để cutscene không bị giật vì nạp map song song.
+func _play_intro_then_start() -> void:
+	AudioManager.stop_music(0.5)
+	WorldState.reset()                       # game mới: bỏ tiến trình trong bộ nhớ (file save chưa bị đụng tới)
+	await _play_intro_cutscene()
+	GameManager.set_fade_alpha(1.0)          # màn đen GameManager (layer 100) che tiếp khi menu bị gỡ
+	GameManager.start_game(start_scene)
+
+## Tạo node Cutscene làm con của menu (StoryBook tự gắn vào current_scene = menu), để CutsceneDirector
+## chiếu như cảnh trong map, rồi chờ chiếu xong. Lỗi / cảnh bị tắt (enabled = false) → bỏ qua.
+func _play_intro_cutscene() -> void:
+	if intro_cutscene == "":
+		return
+	var packed := load(intro_cutscene) as PackedScene
+	if packed == null:
+		push_warning("MainMenu: không nạp được cutscene mở đầu '%s' → vào thẳng game" % intro_cutscene)
+		return
+	var node := packed.instantiate()
+	var cs := node as Cutscene
+	if cs == null:
+		push_warning("MainMenu: node gốc của '%s' không phải Cutscene → vào thẳng game" % intro_cutscene)
+		node.free()
+		return
+	cs.play_on_ready = true                  # tự chiếu khi vào cây, không cần trigger_flag
+	add_child(cs)
+	if cs.is_queued_for_deletion():          # enabled = false
+		return
+	while true:
+		var ended: Node = await EventBus.cutscene_ended
+		if ended == cs:
+			break
+	await get_tree().process_frame           # để CutsceneDirector dọn nốt (HUD, giữ thế giới…)
+
+## Có file save: thêm nút "Chơi tiếp" lên đầu danh sách.
+## Không có save (hoặc save hỏng): nút vẫn hiện nhưng mờ, không bấm / chọn được.
+func _make_continue_button() -> void:
+	btn_continue = btn_start.duplicate() as Button
+	btn_continue.name = "Continue"
+	(btn_continue.get_node("Label") as Label).text = "Chơi tiếp"
+	buttons.add_child(btn_continue)
+	buttons.move_child(btn_continue, 0)
+	if not SaveManager.is_save_valid():
+		btn_continue.disabled = true
+		btn_continue.focus_mode = Control.FOCUS_NONE
+		btn_continue.mouse_default_cursor_shape = Control.CURSOR_ARROW
+		btn_continue.modulate.a = 0.4
+
+## Nạp file save: về đúng trạng thái lúc nghỉ ở checkpoint gần nhất.
+func _on_continue() -> void:
+	if _busy or btn_continue.disabled: return
+	_busy = true
+	_click()
+	fade.visible = true
+	var tw := create_tween()
+	tw.tween_property(fade, "modulate:a", 1.0, 0.8)
+	tw.tween_callback(_load_save)
+
+## Không await: SaveManager đổi scene nên menu này bị gỡ giữa chừng.
+func _load_save() -> void:
+	GameManager.set_fade_alpha(1.0)           # màn đen GameManager che tiếp khi menu bị gỡ
+	SaveManager.load_game()
 
 func _on_settings() -> void:
 	if _busy: return

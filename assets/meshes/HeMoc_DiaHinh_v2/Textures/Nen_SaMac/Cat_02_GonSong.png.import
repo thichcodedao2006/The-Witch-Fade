@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bg1x5ixk055yr"
 path.bptc="res://.godot/imported/Cat_02_GonSong.png-1cb53b57ecc4fba11a2a2520f08824c4.bptc.ctex"
+path.astc="res://.godot/imported/Cat_02_GonSong.png-1cb53b57ecc4fba11a2a2520f08824c4.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/HeMoc_DiaHinh_v2/Textures/Nen_SaMac/Cat_02_GonSong.png"
-dest_files=["res://.godot/imported/Cat_02_GonSong.png-1cb53b57ecc4fba11a2a2520f08824c4.bptc.ctex"]
+dest_files=["res://.godot/imported/Cat_02_GonSong.png-1cb53b57ecc4fba11a2a2520f08824c4.bptc.ctex", "res://.godot/imported/Cat_02_GonSong.png-1cb53b57ecc4fba11a2a2520f08824c4.astc.ctex"]
 
 [params]
 

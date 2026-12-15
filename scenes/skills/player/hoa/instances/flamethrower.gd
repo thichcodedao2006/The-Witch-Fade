@@ -28,7 +28,10 @@ var reach := 4.0
 var half_angle := deg_to_rad(45.0)
 var burn_list: Array[StatusData] = []
 var cast_point: StringName = &"CastPoint"   # FlamethrowerSkill gán từ data.cast_point
-var _hand := Vector3(0.0, 0.8, 0.0)          # tay so với chân người dùng, tính 1 lần lúc sinh
+var _hand := Vector3(0.0, 0.8, 0.0)          # tay so với chân người dùng, tính lại mỗi frame theo aim_dir
+## Tốc độ xoay tối đa (rad/s). 0 = không xoay. FlamethrowerSkill gán.
+var turn_speed := 0.0
+var _want_dir := Vector3.ZERO                # hướng con trỏ muốn, aim_dir xoay dần tới
 
 var _elapsed := 0.0
 var _ticks_done := 0
@@ -41,15 +44,18 @@ func _ready() -> void:
 		_play(start_anim if _has(start_anim) else loop_anim)
 	_update_pose()
 
+## Hướng con trỏ muốn phun tới. aim_dir sẽ xoay dần theo turn_speed.
 func set_aim(dir: Vector3) -> void:
 	var flat := Vector3(dir.x, 0.0, dir.z)
 	if flat.length() > 0.01:
-		aim_dir = flat.normalized()
+		_want_dir = flat.normalized()
 
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(caster):
 		queue_free()
 		return
+	if not _stopping:
+		_turn(delta)
 	_update_pose()
 	if _stopping:
 		return
@@ -60,6 +66,16 @@ func _physics_process(delta: float) -> void:
 		_ticks_done += 1
 	if _elapsed >= tick_count * tick_interval:
 		stop()
+
+## Xoay aim_dir về _want_dir, tối đa turn_speed rad/s.
+func _turn(delta: float) -> void:
+	if turn_speed <= 0.0 or _want_dir == Vector3.ZERO:
+		return
+	var ang := aim_dir.signed_angle_to(_want_dir, Vector3.UP)
+	var max_step := turn_speed * delta
+	var step := clampf(ang, -max_step, max_step)
+	if absf(step) > 0.0001:
+		aim_dir = aim_dir.rotated(Vector3.UP, step).normalized()
 
 func stop() -> void:
 	if _stopping:
@@ -86,6 +102,7 @@ func _deal_tick() -> void:
 		hurt.receive_hit(_make_packet(hurt))
 		if hit_effect:
 			var fx := hit_effect.instantiate() as Node3D
+			Vfx.draw_on_top(fx)
 			get_parent().add_child(fx)
 			fx.global_position = hurt.global_position + Vector3.UP * 0.5
 
@@ -110,7 +127,8 @@ func _make_packet(hurt: HurtArea3D) -> DamagePacket:
 # ---------- Hình ảnh ----------
 
 func _update_pose() -> void:
-	# Hướng mặt bị khóa nên vị trí tay so với chân không đổi: chỉ cần bám theo người.
+	# Hướng phun xoay được nên tính lại tay mỗi frame (theo aim_dir, mượt chứ không nhảy 8 hướng).
+	_hand = caster.get_cast_origin(cast_point, aim_dir) - caster.global_position
 	var origin := caster.global_position + _hand
 	global_position = origin
 	if visual:

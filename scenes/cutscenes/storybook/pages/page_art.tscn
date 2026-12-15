@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://scripts/cutscene/storybook/story_art_mask.gdshader" id="1_r"]
+[ext_resource type="Script" path="res://scripts/cutscene/storybook/story_art_page.gd" id="2_r"]
+
+[sub_resource type="ShaderMaterial" id="Mask"]
+shader = ExtResource("1_r")
+
+[node name="ArtPage" type="Node2D"]
+script = ExtResource("2_r")
+
+[node name="Parchment" type="Sprite2D" parent="."]
+centered = false
+
+[node name="Viewport" type="SubViewport" parent="."]
+size = Vector2i(1000, 920)
+render_target_update_mode = 4
+canvas_item_default_texture_filter = 3
+
+[node name="View" type="Sprite2D" parent="."]
+material = SubResource("Mask")
+centered = false
+
+[node name="Frame" type="Sprite2D" parent="."]
+centered = false

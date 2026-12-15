@@ -27,6 +27,9 @@ var _suppress_fish_toast: StringName = &""
 var quest_marker_interval := 0.25
 var _quest_marker_timer := 0.0
 var _quest_marker_ids := {}
+## Vùng khám phá người chơi đang đứng trong (mới nhất ở cuối) và tên khu vực trước khi vào.
+var _zone_stack: Array = []
+var _base_area_name := ""
 	
 func _ready() -> void:
 	if hud == null:
@@ -53,14 +56,21 @@ func _ready() -> void:
 	EventBus.fishing_state_changed.connect(_on_fishing_state_changed)
 	EventBus.flag_changed.connect(_on_flag_changed)
 	EventBus.area_change_finished.connect(_refresh_consumable_slot.unbind(1))
-	if hud.consumable_slot:
-		hud.consumable_slot.use_requested.connect(_try_use_ointment)
+	for s in hud.quick_slots:
+		if s:
+			s.use_requested.connect(_use_quick_slot)
 	EventBus.reaction_triggered.connect(_on_reaction_triggered)
+	EventBus.discovery_zone_entered.connect(_on_discovery_zone_entered)
+	EventBus.discovery_zone_exited.connect(_on_discovery_zone_exited)
+	EventBus.area_change_started.connect(_on_area_change_started.unbind(1))
 
 	await get_tree().process_frame            # chờ Player, HUD @onready và các component _ready xong
-	if hud.book and hud.book_button:
-		hud.book.set_dock_control(hud.book_button)
-		hud.book_button.pressed.connect(func(): hud.book.toggle("Túi đồ"))
+	if hud.book:
+		hud.book.can_open = func() -> bool:
+			return not (hud.shop_binder and hud.shop_binder.is_shop_open())
+		if hud.book_button:
+			hud.book.set_dock_control(hud.book_button)
+			hud.book_button.pressed.connect(func(): hud.book.toggle("Túi đồ"))
 	bind_player(get_tree().get_first_node_in_group(Constants.Groups.PLAYER) as PlayerCharacter)
 	_redraw_tracker()
 	_refresh_consumable_slot()
@@ -90,6 +100,11 @@ func bind_player(p: PlayerCharacter) -> void:
 		p.experience.xp_changed.connect(hud.set_xp)
 		p.experience.level_changed.connect(hud.set_level)
 		p.experience.leveled_up.connect(hud.show_level_up)
+		# Vẽ ngay giá trị đang có (WorldState giữ cấp / XP qua hồi sinh, đổi khu, load save).
+		# Không chờ signal: ExperienceComponent phát _emit_all ở cuối frame đầu, TRƯỚC khi
+		# binder này kịp nối (binder đợi 1 process_frame) → HUD kẹt ở cấp 1.
+		hud.set_level(p.experience.get_level())
+		hud.set_xp(p.experience.get_xp(), p.experience.xp_to_next())
 	if p.skill_caster:
 		hud.bind_skills(p.skill_caster)
 	if _inventory:
@@ -114,6 +129,7 @@ func _process(delta: float) -> void:
 	if _quest_marker_timer <= 0.0:
 		_quest_marker_timer = quest_marker_interval
 		_sync_quest_markers()
+		_sync_place_labels()
 
 func _setup_world_map() -> void:
 	if hud.world_map == null:
@@ -122,7 +138,8 @@ func _setup_world_map() -> void:
 		return GameManager.state == Constants.GameState.PLAYING \
 			and not DialogManager.is_running() \
 			and not CutsceneDirector.is_playing() \
-			and not (hud.book and hud.book.visible)
+			and not (hud.book and hud.book.visible) \
+			and not (hud.shop_binder and hud.shop_binder.is_shop_open())
 	if hud.book:
 		hud.book.opened.connect(func(_page: String) -> void: hud.world_map.close())
 
@@ -143,7 +160,48 @@ func _sync_quest_markers() -> void:
 			hud.minimap.remove_marker(id)
 	_quest_marker_ids = seen
 
+## Ghi tên các DiscoveryZone đã khám phá lên minimap; gỡ tên của vùng không còn (đổi map).
+func _sync_place_labels() -> void:
+	var seen := {}
+	for z in get_tree().get_nodes_in_group(Constants.Groups.DISCOVERY_ZONE):
+		var zone := z as DiscoveryZone
+		if zone == null or not zone.show_on_map or zone.area_name == "" or not zone.is_discovered():
+			continue
+		var id := "place_%d" % zone.get_instance_id()
+		hud.minimap.set_place_label(id, zone.area_name, zone.get_map_position())
+		seen[id] = true
+	for id in hud.minimap.get_place_ids():
+		if not seen.has(id):
+			hud.minimap.remove_place_label(id)
+
 # =================== Nghe EventBus ===================
+
+func _on_discovery_zone_entered(z: Node, show_banner: bool) -> void:
+	var zone := z as DiscoveryZone
+	if zone == null:
+		return
+	if show_banner and zone.area_name != "":
+		hud.area_banner.show_banner(zone.area_name, zone.sub_text, "", -1.0)
+	_sync_place_labels()                       # tên hiện lên bản đồ ngay, không đợi lượt quét
+	if zone.set_area_label and zone.area_name != "":
+		if _zone_stack.is_empty():
+			_base_area_name = hud.minimap.get_area_name()
+		_zone_stack.erase(zone)
+		_zone_stack.append(zone)
+		hud.minimap.set_area_name(zone.area_name)
+
+func _on_discovery_zone_exited(z: Node) -> void:
+	if not _zone_stack.has(z):
+		return
+	_zone_stack.erase(z)
+	_zone_stack = _zone_stack.filter(func(x): return is_instance_valid(x))
+	hud.minimap.set_area_name(_zone_stack.back().area_name if not _zone_stack.is_empty() else _base_area_name)
+
+## Đổi map: bỏ hết vùng đang đứng, trả nhãn tên khu vực về như cũ.
+func _on_area_change_started() -> void:
+	if not _zone_stack.is_empty():
+		_zone_stack.clear()
+		hud.minimap.set_area_name(_base_area_name)
 
 func _on_damage_dealt(target: Node, result: DamageResult) -> void:
 	var node := target as Node3D
@@ -156,10 +214,13 @@ func _on_damage_dealt(target: Node, result: DamageResult) -> void:
 	if result.packet and result.packet.is_reaction:
 		kind = "chi_mang"
 	
-	hud.spawn_damage(node.global_position + Vector3.UP, int(roundi(result.amount)), kind)
+	var h: Variant = node.get("damage_number_height")   # quái to (boss) tự khai báo độ cao số
+	var up := float(h) if h != null else 1.0
+	hud.spawn_damage(node.global_position + Vector3.UP * up, int(roundi(result.amount)), kind)
 
 func _on_prompt_shown(anchor: Node3D, text: String, name_text: String) -> void:
-	hud.prompt.show_for(anchor, text, name_text)
+	var key := TWFSkillSlot.key_label(&"interact")
+	hud.prompt.show_for(anchor, text, name_text, key if key != "" else "F")
 
 func _on_prompt_hidden() -> void:
 	hud.prompt.hide()
@@ -179,6 +240,8 @@ func _on_item_changed(inventory: Node, item_id: StringName, _total: int, delta: 
 		return
 	if item_id == _suppress_fish_toast:
 		_suppress_fish_toast = &""
+		return
+	if hud.shop_binder and hud.shop_binder.is_shop_open():
 		return
 	var data := ItemDB.get_item(item_id)
 	if data:
@@ -309,7 +372,9 @@ func _on_fishing_state_changed(state: StringName, payload: Dictionary) -> void:
 		hud.fishing_ui.show_state(state, payload)
 
 
-# =================== Ô dùng nhanh Thuốc Mỡ Sáp Thảo Dược ===================
+# =================== Ô trạng thái buff Thuốc Mỡ Sáp ===================
+# Thuốc mỡ giờ dùng qua 2 ô dùng nhanh Q / E như mọi vật phẩm tiêu hao;
+# ConsumableSlot chỉ còn báo buff đang có hiệu lực.
 
 func _on_flag_changed(flag_name: String, _value: Variant) -> void:
 	if flag_name == "moc.buff.queen_resist":
@@ -319,26 +384,50 @@ func _on_flag_changed(flag_name: String, _value: Variant) -> void:
 func _refresh_consumable_slot() -> void:
 	if hud.consumable_slot == null:
 		return
-	var cnt: int = _inventory.amount(&"thuoc_mo_khang_ong") if _inventory else 0
 	var active := WorldState.is_set("moc.buff.queen_resist")
 	var data := ItemDB.get_item(&"thuoc_mo_khang_ong")
-	hud.consumable_slot.set_state(cnt, active, data.icon if data else null)
+	hud.consumable_slot.set_state(0, active, data.icon if data else null)
 
 
-func _try_use_ointment() -> void:
+# =================== 2 ô dùng nhanh vật phẩm (Q / E) ===================
+
+func _can_use_items() -> bool:
 	if _player == null or not is_instance_valid(_player) or not _player.controls_enabled:
-		return
+		return false
 	if GameManager.state != Constants.GameState.PLAYING or DialogManager.is_running():
+		return false
+	if CutsceneDirector.is_playing():
+		return false
+	if hud.book and hud.book.visible:
+		return false
+	if hud.shop_binder and hud.shop_binder.is_shop_open():
+		return false
+	return true
+
+
+func _use_quick_slot(index: int) -> void:
+	if not _can_use_items():
 		return
-	DialogManager.use_queen_resist_ointment()
+	var slot: TWFQuickItemSlot = hud.quick_slots[index] if index < hud.quick_slots.size() else null
+	var id := QuickSlots.get_id(index)
+	if id == &"":
+		if slot:
+			slot.flash(false)
+		return
+	var err := ItemUse.use(_player, id)
+	if slot:
+		slot.flash(err == "")
+	if err != "":
+		var data := ItemDB.get_item(id)
+		hud.toast(data.icon if data else null, data.display_name if data else "Ô dùng nhanh", err)
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	var k := event as InputEventKey
-	if k == null or not k.pressed or k.echo:
+	if event is InputEventKey and (event as InputEventKey).echo:
 		return
-	var code: Key = k.physical_keycode if k.physical_keycode != KEY_NONE else k.keycode
-	if code == KEY_F and _inventory and _inventory.has(&"thuoc_mo_khang_ong") \
-			and not WorldState.is_set("moc.buff.queen_resist"):
-		_try_use_ointment()
-		get_viewport().set_input_as_handled()
+	for i in QuickSlots.COUNT:
+		if event.is_action_pressed(QuickSlots.ACTIONS[i]):
+			if _can_use_items():
+				_use_quick_slot(i)
+				get_viewport().set_input_as_handled()
+			return

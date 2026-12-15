@@ -1,0 +1,137 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cutscene/storybook/story_book.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/01_Sach/SB_Book_Base.png" id="2_r"]
+[ext_resource type="PackedScene" path="res://scenes/cutscenes/storybook/pages/page_art.tscn" id="3_r"]
+[ext_resource type="PackedScene" path="res://scenes/cutscenes/storybook/pages/page_text.tscn" id="4_r"]
+[ext_resource type="AudioStream" path="res://assets/cutscenes/storybook/04_AmThanh/SFX_Bia_Dap.ogg" id="5_r"]
+[ext_resource type="AudioStream" path="res://assets/cutscenes/storybook/04_AmThanh/SFX_Lat_Trang.ogg" id="6_r"]
+[ext_resource type="AudioStream" path="res://assets/cutscenes/storybook/04_AmThanh/SFX_But_Long.ogg" id="7_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/01_Sach/SB_Ban_Go.jpg" id="8_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/01_Sach/SB_Cover.png" id="9_r"]
+
+[sub_resource type="Gradient" id="ShG"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0, 0, 0, 0.75, 0, 0, 0, 0.45, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="ShT"]
+gradient = SubResource("ShG")
+width = 256
+height = 256
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="VgG"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.05, 0.02, 0.01, 0.25, 0.03, 0.01, 0.0, 0.85)
+
+[sub_resource type="GradientTexture2D" id="VgT"]
+gradient = SubResource("VgG")
+width = 512
+height = 288
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
+[node name="StoryBook" type="CanvasLayer"]
+layer = 40
+script = ExtResource("1_r")
+base_texture = ExtResource("2_r")
+art_page_scene = ExtResource("3_r")
+text_page_scene = ExtResource("4_r")
+land_sound = ExtResource("5_r")
+flip_sound = ExtResource("6_r")
+quill_sound = ExtResource("7_r")
+
+[node name="Screen" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(0.25, 0.25)
+mouse_filter = 2
+texture_filter = 4
+
+[node name="Black" type="ColorRect" parent="Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -400.0
+offset_right = 400.0
+offset_bottom = 400.0
+mouse_filter = 2
+color = Color(0.03, 0.02, 0.015, 1)
+
+[node name="Stage" type="Node2D" parent="Screen"]
+position = Vector2(960, 540)
+
+[node name="Table" type="Sprite2D" parent="Screen/Stage"]
+texture = ExtResource("8_r")
+scale = Vector2(1.1, 1.1)
+
+[node name="Book" type="Node2D" parent="Screen/Stage"]
+
+[node name="Shadow" type="Sprite2D" parent="Screen/Stage/Book"]
+position = Vector2(20, 30)
+scale = Vector2(7.6, 4.6)
+texture = SubResource("ShT")
+
+[node name="BaseL" type="Sprite2D" parent="Screen/Stage/Book"]
+texture = ExtResource("2_r")
+centered = false
+offset = Vector2(-748, -430)
+region_enabled = true
+region_rect = Rect2(0, 0, 748, 860)
+
+[node name="BaseR" type="Sprite2D" parent="Screen/Stage/Book"]
+texture = ExtResource("2_r")
+centered = false
+offset = Vector2(0, -430)
+region_enabled = true
+region_rect = Rect2(748, 0, 752, 860)
+
+[node name="PageL" type="Node2D" parent="Screen/Stage/Book"]
+position = Vector2(-668, -394)
+
+[node name="PageR" type="Node2D" parent="Screen/Stage/Book"]
+position = Vector2(0, -394)
+
+[node name="Turn" type="Node2D" parent="Screen/Stage/Book"]
+
+[node name="Cover" type="Node2D" parent="Screen/Stage/Book"]
+
+[node name="Front" type="Sprite2D" parent="Screen/Stage/Book/Cover"]
+texture = ExtResource("9_r")
+centered = false
+offset = Vector2(0, -430)
+
+[node name="Inner" type="Sprite2D" parent="Screen/Stage/Book/Cover"]
+visible = false
+texture = ExtResource("2_r")
+centered = false
+offset = Vector2(0, -430)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 748, 860)
+
+[node name="Vignette" type="TextureRect" parent="Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("VgT")
+expand_mode = 1
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+bus = &"Music"
+
+[node name="Ambience" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
+
+[node name="Quill" type="AudioStreamPlayer" parent="."]
+volume_db = -14.0
+bus = &"SFX"

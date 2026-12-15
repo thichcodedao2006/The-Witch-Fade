@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://mfdbxpmovvcl"
 path.bptc="res://.godot/imported/billboard2_billboard2_color.png-ce48eac623d45b1606a3b625281bad1c.bptc.ctex"
+path.astc="res://.godot/imported/billboard2_billboard2_color.png-ce48eac623d45b1606a3b625281bad1c.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/village/billboard2_billboard2_color.png"
-dest_files=["res://.godot/imported/billboard2_billboard2_color.png-ce48eac623d45b1606a3b625281bad1c.bptc.ctex"]
+dest_files=["res://.godot/imported/billboard2_billboard2_color.png-ce48eac623d45b1606a3b625281bad1c.bptc.ctex", "res://.godot/imported/billboard2_billboard2_color.png-ce48eac623d45b1606a3b625281bad1c.astc.ctex"]
 
 [params]
 

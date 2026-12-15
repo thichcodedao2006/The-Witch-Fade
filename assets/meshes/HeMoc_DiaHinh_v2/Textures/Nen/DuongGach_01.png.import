@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cc28c0ge62mbc"
 path.bptc="res://.godot/imported/DuongGach_01.png-dea9ec46b62617f5bce6a3f2554fbfff.bptc.ctex"
+path.astc="res://.godot/imported/DuongGach_01.png-dea9ec46b62617f5bce6a3f2554fbfff.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/HeMoc_DiaHinh_v2/Textures/Nen/DuongGach_01.png"
-dest_files=["res://.godot/imported/DuongGach_01.png-dea9ec46b62617f5bce6a3f2554fbfff.bptc.ctex"]
+dest_files=["res://.godot/imported/DuongGach_01.png-dea9ec46b62617f5bce6a3f2554fbfff.bptc.ctex", "res://.godot/imported/DuongGach_01.png-dea9ec46b62617f5bce6a3f2554fbfff.astc.ctex"]
 
 [params]
 

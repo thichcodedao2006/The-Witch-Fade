@@ -31,7 +31,8 @@ func run() -> void:
 			break
 	if auto_advance:
 		_set_auto(false)
-	CutsceneDirector.hold_controls()     # DialogManager vừa mở khóa, cảnh chưa xong
+	if not skipped:
+		CutsceneDirector.hold_controls()     # DialogManager vừa mở khóa, cảnh chưa xong
 
 func _set_auto(on: bool) -> void:
 	var inputs = Dialogic.Inputs

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/throw/throw_arc.gd" id="1_arc"]
+
+[node name="StagSeedArc" type="Node3D" node_paths=PackedStringArray("body")]
+script = ExtResource("1_arc")
+speed = 9.0
+min_flight_time = 0.6
+max_flight_time = 0.9
+arc_height = 3.2
+body = NodePath("Body")
+
+[node name="Body" type="AnimatedSprite3D" parent="."]
+cast_shadow = 0
+pixel_size = 0.0234375
+billboard = 1
+texture_filter = 0
+render_priority = 1

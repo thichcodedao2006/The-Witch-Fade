@@ -10,9 +10,6 @@
 radius = 0.27783203
 height = 1.3826294
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_5hv0g"]
-size = Vector3(0.52441406, 0.9375, 0.5683594)
-
 [node name="VillageChief" unique_id=667874076 node_paths=PackedStringArray("interactable") instance=ExtResource("1_ybn7f")]
 script = ExtResource("2_5hv0g")
 avoid_obstacles = true
@@ -30,12 +27,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72439575, 0)
 shape = SubResource("CapsuleShape3D_bojde")
 
 [node name="Interactable" parent="Direction" parent_id_path=PackedInt32Array(1502360629) index="0" unique_id=827355837]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.161162, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34814405, 0)
 monitoring = false
-
-[node name="CollisionShape3D" parent="Direction/Interactable" index="0" unique_id=559674431]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.041503906, -1.4826436, 0.5188793)
-shape = SubResource("BoxShape3D_5hv0g")
 
 [node name="AnimationPlayer" parent="." index="3" unique_id=1921030827]
 libraries/ = ExtResource("4_1ort8")

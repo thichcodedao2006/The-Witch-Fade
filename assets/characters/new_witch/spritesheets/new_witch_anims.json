@@ -362,5 +362,12 @@
   "loop": false,
   "size": 160,
   "impact_frame": -1
+ },
+ "shoulder_bash": {
+  "frames": 8,
+  "fps": 16,
+  "loop": false,
+  "size": 160,
+  "impact_frame": 2
  }
 }

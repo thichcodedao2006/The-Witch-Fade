@@ -5,13 +5,14 @@
 [ext_resource type="Texture2D" uid="uid://rbwky5jklkci" path="res://assets/ui/Man_04_KyNang/01_NutCay/Node_Mask_Skill.png" id="3_x"]
 [ext_resource type="Texture2D" uid="uid://bmjpg1qketdpa" path="res://assets/ui/Man_04_KyNang/01_NutCay/Node_Skill_Owned.png" id="4_x"]
 
+[ext_resource type="FontVariation" path="res://ui/theme/font_body_fira_700.tres" id="tf_b700"]
 [node name="SkillTooltip" type="Control" unique_id=234179566]
 visible = false
+z_index = 10
 layout_mode = 3
 anchors_preset = 0
 offset_right = 460.0
 offset_bottom = 560.0
-mouse_filter = 2
 script = ExtResource("1_x")
 
 [node name="Panel" type="NinePatchRect" parent="." unique_id=675159815]
@@ -91,17 +92,18 @@ offset_right = 444.0
 offset_bottom = 124.0
 theme_type_variation = &"InkBodyBold"
 theme_override_colors/font_color = Color(0.1412, 0.2863, 0.1059, 1)
-theme_override_font_sizes/font_size = 21
+theme_override_font_sizes/font_size = 20
 vertical_alignment = 1
 
 [node name="LevelLine" type="Label" parent="." unique_id=990747755]
+theme_override_fonts/font = ExtResource("tf_b700")
 layout_mode = 0
 offset_left = 124.0
 offset_top = 122.0
 offset_right = 444.0
 offset_bottom = 150.0
 theme_type_variation = &"InkLabel"
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 18
 vertical_alignment = 1
 
 [node name="StatusLine" type="Label" parent="." unique_id=583989811]
@@ -111,7 +113,7 @@ offset_top = 148.0
 offset_right = 444.0
 offset_bottom = 176.0
 theme_type_variation = &"InkBodyBold"
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 18
 vertical_alignment = 1
 
 [node name="Body" type="VBoxContainer" parent="." unique_id=1804012201]
@@ -137,11 +139,15 @@ theme_type_variation = &"InkBodyBold"
 theme_override_colors/font_color = Color(0.1412, 0.2863, 0.1059, 1)
 autowrap_mode = 3
 
-[node name="Desc" type="Label" parent="Body" unique_id=689950007]
+[node name="Desc" type="RichTextLabel" parent="Body" unique_id=689950007]
+theme_override_fonts/normal_font = ExtResource("tf_b700")
 custom_minimum_size = Vector2(412, 0)
 layout_mode = 2
-theme_type_variation = &"InkItalic"
-theme_override_font_sizes/font_size = 18
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.2275, 0.1647, 0.1098, 1)
+theme_override_font_sizes/normal_font_size = 17
+theme_override_font_sizes/bold_font_size = 17
+bbcode_enabled = true
 autowrap_mode = 3
 
 [node name="Footer" type="Label" parent="." unique_id=1539661959]
@@ -151,6 +157,6 @@ offset_top = 514.0
 offset_right = 450.0
 offset_bottom = 548.0
 theme_type_variation = &"InkSmall"
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 15
 horizontal_alignment = 1
 vertical_alignment = 1

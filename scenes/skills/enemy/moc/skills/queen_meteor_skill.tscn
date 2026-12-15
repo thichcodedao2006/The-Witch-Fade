@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/skills/enemy/moc/skills/queen_meteor_skill.gd" id="1_s"]
+[ext_resource type="PackedScene" path="res://scenes/skills/enemy/moc/instances/queen_ground_marker.tscn" id="2_m"]
+[ext_resource type="SpriteFrames" path="res://assets/monsters/moc/queen_bee/vfx/QBEE-02/QBEE-02_frames.tres" id="3_f"]
+[ext_resource type="SpriteFrames" path="res://assets/monsters/moc/queen_bee/vfx/QBEE-04/QBEE-04_frames.tres" id="5_b"]
+[ext_resource type="PackedScene" path="res://scenes/skills/enemy/moc/instances/queen_venom_orb.tscn" id="4_o"]
+[ext_resource type="PackedScene" path="res://scenes/skills/enemy/moc/instances/queen_venom_puddle.tscn" id="6_p"]
+[ext_resource type="Resource" path="res://resources/combat/status/slow_honey.tres" id="7_slow"]
+
+[node name="queen_meteor_skill" type="Node"]
+script = ExtResource("1_s")
+marker_scene = ExtResource("2_m")
+vfx_frames = ExtResource("3_f")
+orb_scene = ExtResource("4_o")
+puddle_scene = ExtResource("6_p")
+puddle_status = ExtResource("7_slow")
+burst_frames = ExtResource("5_b")

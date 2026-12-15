@@ -26,6 +26,19 @@ static func make_sprite(frames: SpriteFrames, anim: StringName, pixel_size := DE
 	s.billboard = BaseMaterial3D.BILLBOARD_ENABLED if billboard else BaseMaterial3D.BILLBOARD_DISABLED
 	return s
 
+## Cho mọi sprite đứng (billboard) trong node hiệu ứng vẽ đè lên trên, không bị thân quái
+## (sprite billboard to, cùng chiều sâu) che mất. Sprite nằm dán đất (billboard tắt) giữ nguyên.
+static func draw_on_top(node: Node) -> void:
+	if node == null:
+		return
+	var list: Array[Node] = [node]
+	list.append_array(node.find_children("*", "SpriteBase3D", true, false))
+	for n in list:
+		var s := n as SpriteBase3D
+		if s and s.billboard != BaseMaterial3D.BILLBOARD_DISABLED:
+			s.no_depth_test = true
+			s.render_priority = 1
+
 ## Thêm sprite vào parent tại vị trí toàn cục và phát animation.
 static func spawn(parent: Node, frames: SpriteFrames, anim: StringName, global_pos: Vector3,
 		pixel_size := DEFAULT_PIXEL_SIZE, offset_px := Vector2.ZERO, billboard := true) -> AnimatedSprite3D:

@@ -22,6 +22,8 @@ const GROUP := &"projectile"
 
 @export_group("Va chạm tường")
 @export var destroy_on_wall := true
+## Xuyên mục tiêu: trúng vẫn bay tiếp tới hết tầm / tường.
+@export var pierce := false
 @export_flags_3d_physics var wall_mask := 1
 
 @export_group("Hiệu ứng")
@@ -53,7 +55,7 @@ func _ready() -> void:
 	if visual:
 		_visual_scale = visual.scale
 		_orient_visual()
-	
+
 
 ## Skill gọi để viên này mang thêm hiệu ứng đặc biệt.
 func enable_bonus_status() -> void:
@@ -94,6 +96,8 @@ func hit(hurt_area: Area3D) -> bool:
 	return super.hit(hurt_area)
 
 func _on_hitted(area: Area3D) -> void:
+	if pierce:
+		return
 	_finish(area.global_position + Vector3.UP * hit_effect_height)
 
 ## Bắn tia ngang theo quãng sắp bay thay vì dùng body_entered:
@@ -112,6 +116,7 @@ func _finish(effect_pos: Vector3) -> void:
 	_done = true
 	if hit_effect:
 		var fx: Node3D = hit_effect.instantiate()
+		Vfx.draw_on_top(fx)
 		get_parent().add_child(fx)
 		fx.global_position = effect_pos
 	queue_free()

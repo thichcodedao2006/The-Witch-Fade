@@ -23,6 +23,14 @@ extends Node3D
 @export var prewarm_puffs := 12
 @export var prewarm_rings := 2
 
+@export_group("Tiếng bước chân")
+## Bật để kêu tiếng bước chân theo mặt đất (cue "step_<loại>" trong SoundLibrary). Chỉ Player bật.
+@export var step_sounds := false
+## Chỉ các mức này kêu tiếng (lộn / tiếp đất có tiếng riêng).
+@export var sound_tiers: PackedStringArray = ["walk", "sprint"]
+## Lớp va chạm của mặt đất (mặc định lớp 1 "world").
+@export_flags_3d_physics var ground_mask := 1
+
 var _last_anim := &""
 var _last_u := 0.0
 var _tier_cache: Dictionary = {}          # tên anim đầy đủ → DustTier hoặc null
@@ -63,6 +71,8 @@ func _physics_process(_delta: float) -> void:
 		for p in tier.phases:
 			if _crossed(p, _last_u, u):
 				_spawn(tier)
+				if step_sounds and sound_tiers.has(tier.anim):
+					_play_step()
 	_last_u = u
 
 ## Mốc p nằm trong đoạn (a, b]. b < a nghĩa là anim vừa lặp lại vòng mới.
@@ -126,6 +136,10 @@ func _spawn(tier: DustTier) -> void:
 	puff.one_shot = true
 	PoolManager.release_on(puff, &"finished")
 	puff.restart()
+
+func _play_step() -> void:
+	var surface := FootstepSurface.detect(self, ground_mask)
+	AudioManager.play_at(StringName("step_" + String(surface)), global_position, &"step_dirt")
 
 func _default_tiers() -> Array[DustTier]:
 	var list: Array[DustTier] = []

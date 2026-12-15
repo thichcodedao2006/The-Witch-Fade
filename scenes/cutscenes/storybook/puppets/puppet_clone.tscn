@@ -1,0 +1,100 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://scripts/cutscene/storybook/story_shadow_group.gdshader" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/03_Roi/ROI_clone_head_open.png" id="2_r"]
+[ext_resource type="Script" path="res://scripts/cutscene/storybook/story_puppet.gd" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/03_Roi/ROI_clone_cloak.png" id="4_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/03_Roi/ROI_clone_cloak_sit.png" id="5_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/03_Roi/ROI_clone_arm.png" id="6_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/03_Roi/ROI_clone_fore.png" id="7_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/03_Roi/ROI_clone_thigh.png" id="8_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/03_Roi/ROI_clone_shin.png" id="9_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/03_Roi/ROI_clone_torso_back.png" id="10_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/03_Roi/ROI_clone_torso_front.png" id="11_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/storybook/03_Roi/ROI_clone_pin.png" id="12_r"]
+
+[sub_resource type="ShaderMaterial" id="Shadow"]
+shader = ExtResource("1_r")
+shader_parameter/offset_px = Vector2(10, 7)
+shader_parameter/blur_lod = 2.5
+shader_parameter/shadow_color = Color(0.1, 0.04, 0, 0.45)
+
+[node name="PuppetClone" type="Node2D"]
+script = ExtResource("3_r")
+head_textures = {"open": ExtResource("2_r")}
+cloak_texture = ExtResource("4_r")
+cloak_sit_texture = ExtResource("5_r")
+
+[node name="Group" type="CanvasGroup" parent="."]
+material = SubResource("Shadow")
+fit_margin = 40.0
+clear_margin = 40.0
+use_mipmaps = true
+
+[node name="Body" type="Node2D" parent="Group"]
+scale = Vector2(0.625, 0.625)
+
+[node name="Cloak" type="Sprite2D" parent="Group/Body"]
+texture = ExtResource("4_r")
+centered = false
+offset = Vector2(-124, -230)
+
+[node name="ArmB" type="Sprite2D" parent="Group/Body"]
+texture = ExtResource("6_r")
+centered = false
+offset = Vector2(-27, -27)
+
+[node name="ForeB" type="Sprite2D" parent="Group/Body"]
+texture = ExtResource("7_r")
+centered = false
+offset = Vector2(-24, -24)
+
+[node name="ThighB" type="Sprite2D" parent="Group/Body"]
+texture = ExtResource("8_r")
+centered = false
+offset = Vector2(-35, -35)
+
+[node name="ShinB" type="Sprite2D" parent="Group/Body"]
+texture = ExtResource("9_r")
+centered = false
+offset = Vector2(-34, -30)
+
+[node name="TorsoBack" type="Sprite2D" parent="Group/Body"]
+texture = ExtResource("10_r")
+centered = false
+offset = Vector2(-67, -254)
+
+[node name="ThighF" type="Sprite2D" parent="Group/Body"]
+texture = ExtResource("8_r")
+centered = false
+offset = Vector2(-35, -35)
+
+[node name="ShinF" type="Sprite2D" parent="Group/Body"]
+texture = ExtResource("9_r")
+centered = false
+offset = Vector2(-34, -30)
+
+[node name="TorsoFront" type="Sprite2D" parent="Group/Body"]
+texture = ExtResource("11_r")
+centered = false
+offset = Vector2(-64, -234)
+
+[node name="Head" type="Sprite2D" parent="Group/Body"]
+texture = ExtResource("2_r")
+centered = false
+offset = Vector2(-128, -230)
+
+[node name="ArmF" type="Sprite2D" parent="Group/Body"]
+texture = ExtResource("6_r")
+centered = false
+offset = Vector2(-27, -27)
+
+[node name="ForeF" type="Sprite2D" parent="Group/Body"]
+texture = ExtResource("7_r")
+centered = false
+offset = Vector2(-24, -24)
+
+[node name="PinF" type="Sprite2D" parent="Group/Body"]
+texture = ExtResource("12_r")
+centered = false
+offset = Vector2(-12, -12)

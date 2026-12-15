@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4ub1o7svln88"
 path.bptc="res://.godot/imported/Co_03_CoBaLa.png-1450f3722d70998576c815a58b450fb9.bptc.ctex"
+path.astc="res://.godot/imported/Co_03_CoBaLa.png-1450f3722d70998576c815a58b450fb9.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/HeMoc_DiaHinh_v2/Textures/Nen/Co_03_CoBaLa.png"
-dest_files=["res://.godot/imported/Co_03_CoBaLa.png-1450f3722d70998576c815a58b450fb9.bptc.ctex"]
+dest_files=["res://.godot/imported/Co_03_CoBaLa.png-1450f3722d70998576c815a58b450fb9.bptc.ctex", "res://.godot/imported/Co_03_CoBaLa.png-1450f3722d70998576c815a58b450fb9.astc.ctex"]
 
 [params]
 

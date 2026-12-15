@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://clh4752sw0lc0"
 path.bptc="res://.godot/imported/HeMoc_CoGach_47.png-d1efbdd142f54c9204d79f268c314db2.bptc.ctex"
+path.astc="res://.godot/imported/HeMoc_CoGach_47.png-d1efbdd142f54c9204d79f268c314db2.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/HeMoc_DiaHinh_v2/TileSheet/HeMoc_CoGach_47.png"
-dest_files=["res://.godot/imported/HeMoc_CoGach_47.png-d1efbdd142f54c9204d79f268c314db2.bptc.ctex"]
+dest_files=["res://.godot/imported/HeMoc_CoGach_47.png-d1efbdd142f54c9204d79f268c314db2.bptc.ctex", "res://.godot/imported/HeMoc_CoGach_47.png-d1efbdd142f54c9204d79f268c314db2.astc.ctex"]
 
 [params]
 

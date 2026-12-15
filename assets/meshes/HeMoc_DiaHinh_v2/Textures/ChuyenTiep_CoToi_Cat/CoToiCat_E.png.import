@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bwhlty7giukxq"
 path.bptc="res://.godot/imported/CoToiCat_E.png-bb61c0fdea6424d9643adce67c26551b.bptc.ctex"
+path.astc="res://.godot/imported/CoToiCat_E.png-bb61c0fdea6424d9643adce67c26551b.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/HeMoc_DiaHinh_v2/Textures/ChuyenTiep_CoToi_Cat/CoToiCat_E.png"
-dest_files=["res://.godot/imported/CoToiCat_E.png-bb61c0fdea6424d9643adce67c26551b.bptc.ctex"]
+dest_files=["res://.godot/imported/CoToiCat_E.png-bb61c0fdea6424d9643adce67c26551b.bptc.ctex", "res://.godot/imported/CoToiCat_E.png-bb61c0fdea6424d9643adce67c26551b.astc.ctex"]
 
 [params]
 

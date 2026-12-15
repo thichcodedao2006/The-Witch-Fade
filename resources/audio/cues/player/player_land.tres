@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3]
+
+[ext_resource type="Script" uid="uid://db4u6jdu8mgbc" path="res://scripts/audio/sound_cue.gd" id="1_cue"]
+[ext_resource type="AudioStream" path="res://assets/audio/land_2.wav" id="2_snd"]
+
+[resource]
+script = ExtResource("1_cue")
+streams = Array[AudioStream]([ExtResource("2_snd")])
+volume_db = -6.0
+random_volume_db = 1.5
+random_pitch = 0.08
+max_instances = 1
+min_interval = 0.2
+metadata/_custom_type_script = "uid://db4u6jdu8mgbc"

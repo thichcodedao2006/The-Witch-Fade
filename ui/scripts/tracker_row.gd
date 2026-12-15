@@ -26,5 +26,7 @@ func setup(text: String, prog: String, done: bool, pre: bool, highlight: bool) -
 	if done:
 		label.add_theme_color_override("font_color", DONE_COLOR)
 		# gạch ngang đúng bằng độ dài chữ
-		strike.size.x = label.get_theme_font("font").get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1,
+		var tw := label.get_theme_font("font").get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1,
 			label.get_theme_font_size("font_size")).x + 4
+		# Chữ dài bị cắt "…" theo bề ngang Label: gạch không được dài quá vùng chữ.
+		strike.size.x = minf(tw, label.size.x + 2.0)

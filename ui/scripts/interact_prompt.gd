@@ -1,4 +1,4 @@
-## Gợi ý tương tác (phím E) bám theo một Node3D trong thế giới.
+## Gợi ý tương tác (phím F) bám theo một Node3D trong thế giới.
 extends Control
 class_name TWFInteractPrompt
 
@@ -9,7 +9,7 @@ class_name TWFInteractPrompt
 @onready var target_name: Label = $Panel/Row/Text/Target
 var target: Node3D
 
-func show_for(t: Node3D, action_text: String, name_text: String, key_text := "E") -> void:
+func show_for(t: Node3D, action_text: String, name_text: String, key_text := "F") -> void:
 	target = t
 	key.text = key_text
 	action.text = action_text

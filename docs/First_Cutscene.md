@@ -177,20 +177,22 @@
 **Diễn biến:**
 
 * Máy quay quay trở lại nhân vật chính.  
-* Nhân vật chính xuất hiện giữa một vùng đất yên tĩnh, gần một ngôi làng nhỏ.  
-* Nhân vật chính ngã xuống vì kiệt sức sau khi được dịch chuyển.  
-* Giọng nói của thực thể bí ẩn vang lên lần cuối.
+* Một vòng phép thuật mở ra giữa một vùng đất yên tĩnh, gần một ngôi làng nhỏ.  
+* Thực thể bí ẩn hiện hình lần đầu tiên dưới dạng một con cú, bay lơ lửng cạnh vòng phép.  
+* Nhân vật chính xuất hiện từ vòng phép, ngã xuống vì kiệt sức sau khi được dịch chuyển.  
+* Thực thể bí ẩn cất tiếng.
 
 **Thực thể bí ẩn:**  
-"Vùng đất ngươi đang đặt chân được gọi là Mộc Quốc. Nhưng kể từ khi tay nhà vua lên nắm quyền, Mộc Quốc đã dần mất đi chính sức sống của nó."
-
-"Nguyên tố Mộc ở đây ngày càng khan hiếm nên hãy đi xung quanh để tìm hiểu nguyên do."
+"Vùng đất ngươi đang đặt chân được gọi là Mộc Quốc. Nhưng kể từ khi nhà vua lên nắm quyền, Mộc Quốc đã dần mất đi chính sức sống của nó."
 
 "Từ bây giờ, ngươi sẽ có một khởi đầu mới."
 
 "Nhưng đừng quên khế ước của chúng ta."
 
-"Ta sẽ chờ đợi nguồn năng lượng mà ngươi mang về."
+"Ta sẽ đi cùng ngươi, và theo dõi từng phần năng lượng mà ngươi thu được."
+
+* Vòng phép khép lại. Thực thể bí ẩn không biến mất mà ở lại bên cạnh nhân vật chính.  
+* Nhân vật chính gượng đứng dậy.
 
 **Nhân vật chính:**  
 "Ilvaran..."
@@ -199,9 +201,21 @@
 
 "Và lần này, chính ta sẽ quyết định kết cục của ngươi."
 
+**Thực thể bí ẩn:**  
+"Bây giờ ngươi đang ở khu vực tập trung của nguyên tố Mộc. Nhưng theo ta thấy, vùng đất quanh đây đang bị tàn phá nên nguyên tố Mộc rất thưa thớt."
+
+**Nhân vật chính:**  
+"Vậy ta cần làm gì?"
+
+**Thực thể bí ẩn:**  
+"Hãy đi xung quanh tìm kiếm. Có lẽ ngươi sẽ tìm được nơi có nguồn năng lượng Mộc tập trung hơn."
+
+**Nhân vật chính:**  
+"Ta hiểu rồi. Trước tiên, ta cần biết nơi này đang xảy ra chuyện gì."
+
 * Máy quay từ từ rời xa nhân vật chính, hướng về phía ngôi làng.  
 * Màn hình tối dần.
 
 **HIỆN TÊN GAME: THE WITCH FADE**
 
-**Kết thúc cutscene – Bắt đầu gameplay.**
+**Kết thúc cutscene – Bắt đầu gameplay.** Từ đây, thực thể bí ẩn (con cú) bay theo nhân vật chính suốt hành trình và đóng vai trò người hướng dẫn.

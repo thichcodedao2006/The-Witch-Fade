@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bu3sp5kxesynh"
 path.bptc="res://.godot/imported/T_MetalOrnaments_BaseColor.png-63865c3317c1f0c1c995f8c679a96879.bptc.ctex"
+path.astc="res://.godot/imported/T_MetalOrnaments_BaseColor.png-63865c3317c1f0c1c995f8c679a96879.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_MetalOrnaments_BaseColor.png"
-dest_files=["res://.godot/imported/T_MetalOrnaments_BaseColor.png-63865c3317c1f0c1c995f8c679a96879.bptc.ctex"]
+dest_files=["res://.godot/imported/T_MetalOrnaments_BaseColor.png-63865c3317c1f0c1c995f8c679a96879.bptc.ctex", "res://.godot/imported/T_MetalOrnaments_BaseColor.png-63865c3317c1f0c1c995f8c679a96879.astc.ctex"]
 
 [params]
 

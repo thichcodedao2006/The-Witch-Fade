@@ -1,0 +1,184 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cutscene/cutscene.gd" id="1_r"]
+[ext_resource type="Script" path="res://scripts/cutscene/steps/fade_step.gd" id="2_r"]
+[ext_resource type="Script" path="res://scripts/cutscene/steps/storybook/story_book_step.gd" id="3_r"]
+[ext_resource type="AudioStream" path="res://assets/cutscenes/storybook/04_AmThanh/BGM_Hop_Nhac_Loop.ogg" id="4_r"]
+[ext_resource type="Script" path="res://scripts/cutscene/steps/storybook/story_sound_step.gd" id="5_r"]
+[ext_resource type="AudioStream" path="res://assets/cutscenes/storybook/04_AmThanh/AMB_Nguc_Loop.ogg" id="6_r"]
+[ext_resource type="PackedScene" path="res://scenes/cutscenes/storybook/arts/art_corridor.tscn" id="7_r"]
+[ext_resource type="Script" path="res://scripts/cutscene/steps/storybook/story_spread_step.gd" id="8_r"]
+[ext_resource type="Script" path="res://scripts/cutscene/steps/wait_step.gd" id="9_r"]
+[ext_resource type="AudioStream" path="res://assets/cutscenes/storybook/04_AmThanh/SFX_Mo_Bia.ogg" id="10_r"]
+[ext_resource type="AudioStream" path="res://assets/cutscenes/storybook/04_AmThanh/SFX_Chuong_Mo_Sach.ogg" id="11_r"]
+[ext_resource type="AudioStream" path="res://assets/cutscenes/storybook/04_AmThanh/SFX_Buoc_Chan_Linh.ogg" id="12_r"]
+[ext_resource type="Script" path="res://scripts/cutscene/steps/storybook/story_focus_step.gd" id="13_r"]
+[ext_resource type="Script" path="res://scripts/cutscene/steps/storybook/story_text_step.gd" id="14_r"]
+[ext_resource type="PackedScene" path="res://scenes/cutscenes/storybook/arts/art_hands.tscn" id="15_r"]
+[ext_resource type="Script" path="res://scripts/cutscene/steps/storybook/story_art_step.gd" id="16_r"]
+[ext_resource type="AudioStream" path="res://assets/cutscenes/storybook/04_AmThanh/SFX_Phep_Tat_Dan.ogg" id="17_r"]
+
+[node name="StorybookCanh1" type="Node"]
+script = ExtResource("1_r")
+play_on_ready = true
+save_id = "storybook_canh1"
+
+[node name="Black" type="Node" parent="."]
+script = ExtResource("2_r")
+alpha = 1.0
+instant = true
+
+[node name="BookShow" type="Node" parent="."]
+script = ExtResource("3_r")
+mode = 0
+
+[node name="Music" type="Node" parent="."]
+script = ExtResource("5_r")
+kind = 1
+stream = ExtResource("4_r")
+volume_db = -11.0
+fade = 3.0
+
+[node name="Ambience" type="Node" parent="."]
+script = ExtResource("5_r")
+kind = 2
+stream = ExtResource("6_r")
+volume_db = -10.0
+fade = 3.0
+
+[node name="FadeIn" type="Node" parent="."]
+script = ExtResource("2_r")
+duration = 1.5
+
+[node name="Spread_corridor" type="Node" parent="."]
+script = ExtResource("8_r")
+art = ExtResource("7_r")
+art_side = 0
+frame = 0
+turn = false
+
+[node name="Hold" type="Node" parent="."]
+script = ExtResource("9_r")
+duration = 0.6
+
+[node name="SfxOpen" type="Node" parent="."]
+script = ExtResource("5_r")
+stream = ExtResource("10_r")
+volume_db = -6.0
+
+[node name="SfxChime" type="Node" parent="."]
+script = ExtResource("5_r")
+stream = ExtResource("11_r")
+volume_db = -10.0
+
+[node name="BookOpen" type="Node" parent="."]
+script = ExtResource("3_r")
+mode = 1
+duration = 2.4
+
+[node name="Sfx" type="Node" parent="."]
+script = ExtResource("5_r")
+stream = ExtResource("12_r")
+volume_db = -3.0
+
+[node name="Focus" type="Node" parent="."]
+script = ExtResource("13_r")
+target = 2
+duration = 2.2
+wait = true
+
+[node name="Wait" type="Node" parent="."]
+script = ExtResource("9_r")
+duration = 1.6
+
+[node name="Focus2" type="Node" parent="."]
+script = ExtResource("13_r")
+target = 1
+duration = 2.4
+
+[node name="Text" type="Node" parent="."]
+script = ExtResource("14_r")
+text = "Sâu dưới vương đô, trong căn ngục tối lạnh lẽo, chàng phù thủy ngồi lặng sau song sắt."
+drop_cap = true
+
+[node name="Focus3" type="Node" parent="."]
+script = ExtResource("13_r")
+target = 3
+duration = 2.0
+
+[node name="Text2" type="Node" parent="."]
+script = ExtResource("14_r")
+text = "Chàng nghĩ: “Ta đã mang cả năm Hiện vật Nguyên tố về cho ngài…”"
+
+[node name="Focus4" type="Node" parent="."]
+script = ExtResource("13_r")
+target = 1
+duration = 1.4
+
+[node name="Spread_hands" type="Node" parent="."]
+script = ExtResource("8_r")
+art = ExtResource("15_r")
+art_side = 1
+frame = 1
+
+[node name="Focus5" type="Node" parent="."]
+script = ExtResource("13_r")
+target = 3
+duration = 1.8
+wait = true
+
+[node name="Art_nhin_tay" type="Node" parent="."]
+script = ExtResource("16_r")
+animation = &"nhin_tay"
+
+[node name="Sfx2" type="Node" parent="."]
+script = ExtResource("5_r")
+stream = ExtResource("17_r")
+volume_db = -4.0
+
+[node name="Wait2" type="Node" parent="."]
+script = ExtResource("9_r")
+duration = 2.4
+
+[node name="Focus6" type="Node" parent="."]
+script = ExtResource("13_r")
+target = 1
+duration = 2.2
+
+[node name="Text3" type="Node" parent="."]
+script = ExtResource("14_r")
+text = "Dấu vết phép thuật trên đôi tay chàng đã biến mất."
+
+[node name="Focus7" type="Node" parent="."]
+script = ExtResource("13_r")
+target = 2
+duration = 1.8
+
+[node name="Text4" type="Node" parent="."]
+script = ExtResource("14_r")
+text = "“Hóa ra, ngay từ đầu, ta chỉ là một quân cờ trong kế hoạch của hắn.”"
+
+[node name="Beat" type="Node" parent="."]
+script = ExtResource("9_r")
+duration = 1.0
+
+[node name="LookSpread" type="Node" parent="."]
+script = ExtResource("13_r")
+target = 1
+duration = 2.0
+wait = true
+
+[node name="FadeOut" type="Node" parent="."]
+script = ExtResource("2_r")
+alpha = 1.0
+duration = 1.5
+wait = false
+
+[node name="BookHide" type="Node" parent="."]
+script = ExtResource("3_r")
+mode = 3
+duration = 1.5
+
+[node name="FadeBack" type="Node" parent="."]
+script = ExtResource("2_r")
+duration = 0.8

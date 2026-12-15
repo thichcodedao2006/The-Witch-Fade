@@ -14,6 +14,9 @@
 [sub_resource type="Resource" id="Resource_ptulb"]
 script = ExtResource("2_j5fgl")
 scene = ExtResource("1_kr8g0")
+overrides = {
+"global_font": "\"res://ui/theme/font_body_fira_500.tres\""
+}
 
 [sub_resource type="Resource" id="Resource_j4jjf"]
 script = ExtResource("2_j5fgl")
@@ -29,18 +32,25 @@ scene = ExtResource("5_tcw7p")
 overrides = {
 "box_modulate_custom_color": "Color(1, 1, 1, 1)",
 "box_modulate_global_color": "false",
-"box_panel": "\"res://dialog/styles/dialog_panel.tres\"",
-"box_size": "Vector2(448, 76)",
-"name_label_color_mode": "2",
-"name_label_custom_color": "Color(0.28104097, 0.925, 0.15609375, 1)",
+"box_panel": "\"res://dialog/styles/dialog_panel_v1.tres\"",
+"box_size": "Vector2(448, 84)",
+"custom_bold_font": "\"res://ui/theme/font_body_fira_700.tres\"",
+"custom_bold_italic_font": "\"res://ui/theme/font_body_fira_italic_700.tres\"",
+"custom_italic_font": "\"res://ui/theme/font_body_fira_italic_500.tres\"",
+"custom_normal_font": "\"res://ui/theme/font_body_fira_500.tres\"",
+"name_label_color_mode": "1",
+"name_label_custom_color": "Color(0.478, 0.282, 0.11, 1)",
 "name_label_custom_size": "10.0",
+"name_label_customfont": "\"res://ui/theme/font_body_fira_700.tres\"",
+"name_label_use_global_font": "false",
 "name_label_use_global_size": "false",
 "portrait_bg_modulate": "Color(0, 0, 0, 0)",
-"portrait_stretch_factor": "0.22",
-"text_custom_color": "Color(0.033515636, 0.034375012, 0.03382679, 1)",
+"portrait_stretch_factor": "0.2075",
+"text_custom_color": "Color(0.169, 0.118, 0.082, 1)",
 "text_custom_size": "8.0",
 "text_use_global_color": "false",
-"text_use_global_size": "false"
+"text_use_global_size": "false",
+"use_global_fonts": "false"
 }
 
 [sub_resource type="Resource" id="Resource_jl567"]

@@ -33,6 +33,7 @@ func _ready() -> void:
 	screen.skill_info_provider = _skill_info
 	screen.visibility_changed.connect(_refresh_if_open)
 	screen.node_unlock_requested.connect(_on_unlock)
+	screen.node_basic_requested.connect(_on_basic)
 	screen.element_unlock_requested.connect(_on_element_unlock)
 	screen.loadout_drop.connect(_on_drop)
 	screen.loadout_clear.connect(_on_clear)
@@ -66,7 +67,7 @@ func _spent(el: String) -> int:
 func _owned(n: TWFSkillNode) -> bool:
 	match n.kind:
 		TWFSkillNode.Kind.ROOT:
-			return SkillDB.has_skill(n.skill_id)
+			return SkillDB.has_skill(n.skill_id) and _element_unlocked(_elem_of(n))
 		TWFSkillNode.Kind.UNLOCK, TWFSkillNode.Kind.ULT:
 			return _skills != null and _skills.has_skill(n.skill_id)
 		TWFSkillNode.Kind.UPGRADE:
@@ -112,6 +113,7 @@ func _refresh_if_open() -> void:
 				n.set_state(TWFSkillNode.State.AVAILABLE)
 			else:
 				n.set_state(TWFSkillNode.State.LOCKED)
+			n.set_active_basic(n.kind == TWFSkillNode.Kind.ROOT and _is_current_basic(n.skill_id))
 	screen.redraw_links()
 	for i in 4:
 		var data: SkillData = null
@@ -147,6 +149,24 @@ func _on_unlock(n: TWFSkillNode) -> void:
 	_apply_power(el)
 	n.play_unlock()
 	_refresh_if_open()
+
+## Nhấp nút gốc (đòn nền) của một hệ → đổi đòn đánh thường (chuột trái).
+func _on_basic(n: TWFSkillNode) -> void:
+	if not _find_player() or _caster == null or not _owned(n):
+		n.reject()
+		return
+	if _is_current_basic(n.skill_id):
+		return
+	var reason := _caster.set_basic(n.skill_id)
+	if reason != &"":
+		push_warning("Không đổi được đòn nền sang %s: %s" % [n.skill_id, reason])
+		n.reject()
+		return
+	n.play_unlock()
+	_refresh_if_open()
+
+func _is_current_basic(id: StringName) -> bool:
+	return _caster != null and _caster.basic != null and _caster.basic.skill_id == id
 
 func _on_element_unlock(el: String) -> void:
 	if not WorldState.is_set("skilltree.element.%s.available" % el):
@@ -211,14 +231,20 @@ func _node_info(n: TWFSkillNode) -> Dictionary:
 			"status_line": status, "status_good": good, "rows": [], "desc": "", "footer": ""}
 	var d := SkillDB.get_skill(n.skill_id)
 	if d == null:
-		return {"name": n.caption, "code": String(n.skill_id), "header_color": Color(ELEM_COLOR.get(el, "#1d3a30")), "icon": _icon_of(n),
+		return {"name": n.caption, "code": "", "header_color": Color(ELEM_COLOR.get(el, "#1d3a30")), "icon": _icon_of(n),
 			"type_line": "Chưa có dữ liệu kỹ năng", "level_line": "", "status_line": "Chưa mở trong bản demo", "status_good": false,
 			"rows": [], "desc": "", "footer": ""}
 	var lv := _skills.get_level(n.skill_id) if _skills else 0
 	var show_lv := 2 if n.kind == TWFSkillNode.Kind.UPGRADE else maxi(lv, d.min_level)
 	if n.kind == TWFSkillNode.Kind.ULT and not owned:
 		status = "Nhận từ rương Tối thượng"
+	var is_root := n.kind == TWFSkillNode.Kind.ROOT
+	if is_root and owned:
+		status = "Đang dùng làm đòn đánh thường" if _is_current_basic(n.skill_id) else "Đòn nền · chưa dùng"
 	var info := _info_for(d, show_lv, owned, status, good)
+	if is_root and owned:
+		info["footer"] = "Chuột trái trong trận: đòn đánh thường" if _is_current_basic(n.skill_id) \
+			else "Nhấp chuột trái để đổi thành đòn đánh thường"
 	info["header_color"] = Color(ELEM_COLOR.get(el, "#1d3a30"))
 	return info
 
@@ -233,7 +259,7 @@ func _info_for(d: SkillData, lv: int, owned: bool, status: String, good: bool) -
 	var el_name := ""
 	for k in ELEM_ENUM:
 		if ELEM_ENUM[k] == d.element: el_name = TWFSkillTree.ELEM_NAME[k]
-	return {"name": d.display_name, "code": String(d.id), "icon": TWFSkillIcons.get_icon(d),
+	return {"name": d.display_name, "code": "", "icon": TWFSkillIcons.get_icon(d),
 		"type_line": "%s · %s" % [el_name, CATEGORY_NAME[clampi(d.category, 0, CATEGORY_NAME.size() - 1)]],
 		"level_line": "Cấp %d / %d" % [lv, d.max_level],
 		"status_line": status if status != "" else ("Đã học" if owned else "Chưa học"), "status_good": good,

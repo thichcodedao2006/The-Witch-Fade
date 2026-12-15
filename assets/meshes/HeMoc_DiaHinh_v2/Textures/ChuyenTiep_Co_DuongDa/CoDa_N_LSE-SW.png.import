@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bog5utfln41pb"
 path.bptc="res://.godot/imported/CoDa_N_LSE-SW.png-2861534d1a5552abf505f0266f253637.bptc.ctex"
+path.astc="res://.godot/imported/CoDa_N_LSE-SW.png-2861534d1a5552abf505f0266f253637.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/HeMoc_DiaHinh_v2/Textures/ChuyenTiep_Co_DuongDa/CoDa_N_LSE-SW.png"
-dest_files=["res://.godot/imported/CoDa_N_LSE-SW.png-2861534d1a5552abf505f0266f253637.bptc.ctex"]
+dest_files=["res://.godot/imported/CoDa_N_LSE-SW.png-2861534d1a5552abf505f0266f253637.bptc.ctex", "res://.godot/imported/CoDa_N_LSE-SW.png-2861534d1a5552abf505f0266f253637.astc.ctex"]
 
 [params]
 

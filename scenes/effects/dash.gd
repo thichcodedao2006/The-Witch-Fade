@@ -6,7 +6,7 @@ signal dash_started(direction: Vector3)
 signal dash_finished
 
 ## Quãng đường một cú lộn (mét).
-@export var distance := 4.5
+@export var distance := 5.5
 ## Thời gian lộn mặc định. State Dash truyền độ dài anim dash_roll vào để khớp anim.
 @export var duration := 0.6
 ## Hồi chiêu tính từ lúc bắt đầu lộn. Luôn tối thiểu = thời gian lộn + 0.05 s.
@@ -21,11 +21,26 @@ signal dash_finished
 @export_group("Stamina")
 @export var stamina_cost := 30.0             # mỗi lần lộn tốn bấy nhiêu
 
+@export_group("Xuyên địch")
+## Lớp vật lý Player bỏ qua trong lúc lộn (layer 4 "enemy"). Để trống = không xuyên.
+## Chỉ tắt bit trong collision_MASK của Player, không đụng collision_layer → Area3D
+## (vùng nhạc, trigger cutscene, tầm phát hiện của quái…) vẫn thấy Player bình thường.
+@export_flags_3d_physics var pass_through_mask := 8
+## Hết lộn mà còn chồng lên quái: đẩy Player ra (m/s) cho tới khi tách hẳn rồi mới bật lại va chạm.
+@export var unstuck_speed := 6.0
+## Quá thời gian này vẫn chưa tách được (kẹt giữa tường và quái…) thì bật lại luôn.
+@export var unstuck_timeout := 1.0
+
 @onready var duration_timer: Timer = $Duration
 @onready var cooldown_timer: Timer = $Cooldown
 
 var direction := Vector3.ZERO
 var _duration := 0.6
+
+var _body: CharacterBody3D
+var _shape: CollisionShape3D
+var _ghost := false                          # đang tắt va chạm với quái
+var _unstuck_t := 0.0
 
 
 func _ready() -> void:
@@ -34,6 +49,14 @@ func _ready() -> void:
 		t.autostart = false
 		t.process_callback = Timer.TIMER_PROCESS_PHYSICS
 	duration_timer.timeout.connect(_on_duration_timeout)
+	_body = get_parent() as CharacterBody3D
+	if _body:
+		for c in _body.get_children():
+			if c is CollisionShape3D:
+				_shape = c
+				break
+	dash_finished.connect(_end_ghost)
+	set_physics_process(false)
 
 func can_dash() -> bool:
 	return cooldown_timer.is_stopped() and not is_dashing()
@@ -44,6 +67,7 @@ func start_dash(dir: Vector3, length := -1.0) -> void:
 	_duration = length if length > 0.0 else duration
 	duration_timer.start(_duration)
 	cooldown_timer.start(maxf(cooldown, _duration + 0.05))
+	_begin_ghost()
 	dash_started.emit(direction)
 
 func is_dashing() -> bool:
@@ -78,3 +102,63 @@ func cancel() -> void:
 
 func _on_duration_timeout() -> void:
 	dash_finished.emit()
+
+# =================== Xuyên qua quái ===================
+
+func _begin_ghost() -> void:
+	if _body == null or pass_through_mask == 0:
+		return
+	_body.collision_mask &= ~pass_through_mask
+	_ghost = true
+	set_physics_process(false)               # trong lúc lộn: cứ xuyên, chưa cần kiểm tra
+
+## Hết lộn (hoặc bị huỷ): KHÔNG bật lại va chạm ngay, chờ tách khỏi quái ở _physics_process.
+func _end_ghost() -> void:
+	if not _ghost:
+		return
+	_unstuck_t = 0.0
+	set_physics_process(true)
+
+func _restore_collision() -> void:
+	if _body:
+		_body.collision_mask |= pass_through_mask
+	_ghost = false
+	set_physics_process(false)
+
+func _physics_process(delta: float) -> void:
+	if not _ghost or _body == null or not _body.is_inside_tree():
+		_restore_collision()
+		return
+	var push: Variant = _overlap_push()
+	if push == null or _unstuck_t >= unstuck_timeout:
+		_restore_collision()
+		return
+	_unstuck_t += delta
+	# Mask lúc này không có lớp quái → chỉ tường / địa hình chặn cú đẩy.
+	_body.move_and_collide((push as Vector3) * unstuck_speed * delta)
+
+## Hướng ngang để đẩy Player ra khỏi các quái đang chồng lên. null = không chồng.
+func _overlap_push() -> Variant:
+	if _shape == null or _shape.shape == null:
+		return null
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = _shape.shape
+	q.transform = _shape.global_transform
+	q.collision_mask = pass_through_mask
+	q.exclude = [_body.get_rid()]
+	var hits := _body.get_world_3d().direct_space_state.intersect_shape(q, 8)
+	if hits.is_empty():
+		return null
+	var away := Vector3.ZERO
+	for h in hits:
+		var c := h.get("collider") as Node3D
+		if c == null:
+			continue
+		var d := _body.global_position - c.global_position
+		d.y = 0.0
+		# Trùng tâm: đi tiếp theo hướng vừa lộn.
+		away += d.normalized() if d.length() > 0.05 else direction
+	away.y = 0.0
+	if away.length() < 0.01:
+		away = direction if direction != Vector3.ZERO else Vector3.FORWARD
+	return away.normalized()

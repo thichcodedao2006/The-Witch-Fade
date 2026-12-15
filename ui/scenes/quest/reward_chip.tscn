@@ -37,6 +37,6 @@ stretch_mode = 5
 [node name="Label" type="Label" parent="Row" unique_id=1370409285]
 layout_mode = 2
 theme_type_variation = &"InkBodyBold"
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 21
 text = "120 KN"
 vertical_alignment = 1

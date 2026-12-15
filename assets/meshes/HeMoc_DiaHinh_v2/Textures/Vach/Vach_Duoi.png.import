@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://br7v8o74x6sxj"
 path.bptc="res://.godot/imported/Vach_Duoi.png-e88f4966c171de11c7bd8425dacfd802.bptc.ctex"
+path.astc="res://.godot/imported/Vach_Duoi.png-e88f4966c171de11c7bd8425dacfd802.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/HeMoc_DiaHinh_v2/Textures/Vach/Vach_Duoi.png"
-dest_files=["res://.godot/imported/Vach_Duoi.png-e88f4966c171de11c7bd8425dacfd802.bptc.ctex"]
+dest_files=["res://.godot/imported/Vach_Duoi.png-e88f4966c171de11c7bd8425dacfd802.bptc.ctex", "res://.godot/imported/Vach_Duoi.png-e88f4966c171de11c7bd8425dacfd802.astc.ctex"]
 
 [params]
 

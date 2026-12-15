@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://csd86hgost7av"
 path.bptc="res://.godot/imported/stair_small_left_stair_small_left.png-75e44715369716530d2edbf91c9bd788.bptc.ctex"
+path.astc="res://.godot/imported/stair_small_left_stair_small_left.png-75e44715369716530d2edbf91c9bd788.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/drought_world_v2/walls/forest/stair_small_left_stair_small_left.png"
-dest_files=["res://.godot/imported/stair_small_left_stair_small_left.png-75e44715369716530d2edbf91c9bd788.bptc.ctex"]
+dest_files=["res://.godot/imported/stair_small_left_stair_small_left.png-75e44715369716530d2edbf91c9bd788.bptc.ctex", "res://.godot/imported/stair_small_left_stair_small_left.png-75e44715369716530d2edbf91c9bd788.astc.ctex"]
 
 [params]
 

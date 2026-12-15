@@ -31,4 +31,7 @@ sequential = false
 exploration = true
 reward_gold = 100
 reward_xp = 150
+reward_items = Dictionary[StringName, int]({
+&"day_chuyen_da": 1
+})
 reward_flags = Array[String](["moc.fishing.completed"])

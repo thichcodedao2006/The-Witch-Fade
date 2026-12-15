@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://d14w3q3vy8sgs" path="res://scenes/skills/enemy/moc/skills/melee_skill.gd" id="1_skill"]
+[ext_resource type="PackedScene" uid="uid://cedkarbo7h0iw" path="res://scenes/skills/enemy/moc/instances/melee_hit.tscn" id="2_hit"]
+[ext_resource type="SpriteFrames" uid="uid://5jyh4ypq22pe" path="res://assets/monsters/moc/boar/vfx/BOAR-01/BOAR-01_frames.tres" id="3_vfx"]
+
+[node name="BoarGoreSkill" type="Node3D"]
+script = ExtResource("1_skill")
+hit_scene = ExtResource("2_hit")
+reach = 1.3
+hit_height = 0.8
+vfx_frames = ExtResource("3_vfx")
+vfx_anim = &"gore_arc"

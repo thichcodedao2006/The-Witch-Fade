@@ -16,6 +16,8 @@ timeline = "woodcutter_t2_rescued"
 require_flags = Array[String](["moc.khu1.t2_rescue_cleared"])
 forbid_flags = Array[String](["moc.khu1.t2_rescued"])
 priority = 20
+marker = 2
+quest_id = &"mq_moc_03a"
 metadata/_custom_type_script = "uid://cjapja56xd75c"
 
 [sub_resource type="Resource" id="Dlg_scared"]

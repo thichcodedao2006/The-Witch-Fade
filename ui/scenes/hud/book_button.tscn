@@ -5,9 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://c8fs74y08th34" path="res://assets/ui/01_HUD/06_TuongTac/HUD_Keycap.png" id="3_key"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_key"]
-content_margin_left = 12.0
+content_margin_left = 10.0
 content_margin_top = 2.0
-content_margin_right = 12.0
+content_margin_right = 10.0
 content_margin_bottom = 4.0
 texture = ExtResource("3_key")
 texture_margin_left = 10.0
@@ -34,22 +34,24 @@ stretch_mode = 5
 
 [node name="KeyBadge" type="PanelContainer" parent="." unique_id=896724679]
 layout_mode = 0
-offset_left = 96.0
+offset_left = 74.0
 offset_top = 98.0
 offset_right = 140.0
 offset_bottom = 140.0
+grow_horizontal = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_key")
 
 [node name="Label" type="Label" parent="KeyBadge" unique_id=1965295586]
 layout_mode = 2
 theme_type_variation = &"KeycapLabel"
-theme_override_font_sizes/font_size = 20
-text = "I"
+theme_override_font_sizes/font_size = 16
+text = "Tab"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="NewBadge" type="Label" parent="." unique_id=381688962]
+theme_type_variation = &"HudSmall"
 visible = false
 layout_mode = 0
 offset_left = 70.0
@@ -63,7 +65,7 @@ theme_override_colors/font_outline_color = Color(0.05, 0.03, 0.02, 1)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 2
 theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 19
 text = "NEW!"
 horizontal_alignment = 2
 vertical_alignment = 1

@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://brdxlppgusjlf"
 path.bptc="res://.godot/imported/TWF_Castle_Gate_1_0.png-d60cff109d4f3fe16f88fc6577156d9b.bptc.ctex"
+path.astc="res://.godot/imported/TWF_Castle_Gate_1_0.png-d60cff109d4f3fe16f88fc6577156d9b.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/01_CastleKit_DoiMau/GLB/TWF_Castle_Gate_1_0.png"
-dest_files=["res://.godot/imported/TWF_Castle_Gate_1_0.png-d60cff109d4f3fe16f88fc6577156d9b.bptc.ctex"]
+dest_files=["res://.godot/imported/TWF_Castle_Gate_1_0.png-d60cff109d4f3fe16f88fc6577156d9b.bptc.ctex", "res://.godot/imported/TWF_Castle_Gate_1_0.png-d60cff109d4f3fe16f88fc6577156d9b.astc.ctex"]
 
 [params]
 

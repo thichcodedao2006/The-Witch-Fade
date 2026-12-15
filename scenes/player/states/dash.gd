@@ -15,6 +15,7 @@ func _enter() -> void:
 	obj.dash.start_dash(obj.get_dash_direction(), length)
 	obj.change_animation(roll_anim)
 	obj.gravity_enabled = false
+	AudioManager.play_at(&"player_dash", obj.global_position)
 
 	# Bất tử nhưng không nhấp nháy (nhấp nháy để dành cho lúc trúng đòn).
 	obj.start_invulnerable(obj.dash.iframe_time, false)

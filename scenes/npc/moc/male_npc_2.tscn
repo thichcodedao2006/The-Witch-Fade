@@ -9,9 +9,6 @@
 radius = 0.2998047
 height = 1.9321289
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_yobgw"]
-size = Vector3(0.55718994, 1.3461914, 0.60668945)
-
 [sub_resource type="SphereShape3D" id="SphereShape3D_24mt2"]
 radius = 9.0
 
@@ -35,8 +32,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86063635, 0)
 shape = SubResource("CapsuleShape3D_8fqkg")
 
 [node name="CollisionShape3D" parent="Direction/Interactable" parent_id_path=PackedInt32Array(827355837) index="0" unique_id=559674431]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011871338, 0.8876325, 0.4219122)
-shape = SubResource("BoxShape3D_yobgw")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20776391, 0)
 
 [node name="CollisionShape3D" parent="ThreatArea" parent_id_path=PackedInt32Array(119365859) index="0" unique_id=1112709858]
 shape = SubResource("SphereShape3D_24mt2")
@@ -45,7 +41,6 @@ shape = SubResource("SphereShape3D_24mt2")
 libraries/ = ExtResource("3_g2ve5")
 
 [node name="Sprite3D" parent="." index="4" unique_id=680664117]
-offset = Vector2(0, 56)
 texture = ExtResource("4_iej1x")
 hframes = 16
 vframes = 38

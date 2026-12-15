@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ca32pwhxvk8yw"
 path.bptc="res://.godot/imported/Co_05_ToiHoa.png-363e4a013c0ca03295cefe05453072aa.bptc.ctex"
+path.astc="res://.godot/imported/Co_05_ToiHoa.png-363e4a013c0ca03295cefe05453072aa.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/meshes/HeMoc_DiaHinh_v2/Textures/Nen/Co_05_ToiHoa.png"
-dest_files=["res://.godot/imported/Co_05_ToiHoa.png-363e4a013c0ca03295cefe05453072aa.bptc.ctex"]
+dest_files=["res://.godot/imported/Co_05_ToiHoa.png-363e4a013c0ca03295cefe05453072aa.bptc.ctex", "res://.godot/imported/Co_05_ToiHoa.png-363e4a013c0ca03295cefe05453072aa.astc.ctex"]
 
 [params]
 

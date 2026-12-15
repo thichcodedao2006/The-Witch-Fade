@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QueenSkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/data/enemy/queen_skill_data.gd" id="2_juerc"]
+[ext_resource type="PackedScene" path="res://scenes/skills/enemy/moc/skills/queen_honey_bomb_skill.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("2_juerc")
+params = {
+&"after_wait": 1.0,
+&"bomb_count": 3,
+&"bomb_gap": 0.12,
+&"charge_dur": 0.6,
+&"flight_step": 0.12,
+&"flight_time": 0.7,
+&"pool_duration": 6.0,
+&"spacing": 4.5
+}
+id = &"QBEE-14"
+display_name = "Mật độc lan tràn"
+element = 2
+power = Array[float]([14.0, 14.0])
+cooldown = Array[float]([11.0, 11.0])
+knockback = Array[float]([3.0, 3.0])
+area_shape = 1
+area_size = Array[Vector2]([Vector2(3, 0), Vector2(3, 0)])
+scene = ExtResource("2_scene")

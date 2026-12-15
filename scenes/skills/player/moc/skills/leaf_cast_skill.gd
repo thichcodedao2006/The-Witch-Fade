@@ -37,6 +37,11 @@ func get_cooldown_delay() -> float:
 	# Hồi chiêu tính từ lúc lá bay ra, không phải lúc bấm.
 	return _current.fire_delay if _current else 0.0
 
+func get_dash_cancel_delay() -> float:
+	if _current == null or not _current.dash_cancel_after_fire:
+		return -1.0
+	return _current.fire_delay      # lá bay ra rồi mới cho lướt
+
 # ---------- Thi triển ----------
 
 func _execute(level: int, dir: Vector3, target: Vector3) -> void:
@@ -81,6 +86,8 @@ func _fire(d: LeafSkillData, step: LeafComboStep, level: int, dir: Vector3) -> v
 		flat = Vector3.MODEL_FRONT
 	var origin := get_cast_origin(flat)
 	spawn_effect(fire_effect, origin)
+	# Tiếng theo nhịp (không dùng cue "MOC-00" tự kêu lúc cast vì nhịp 4 khác tiếng và bắn trễ)
+	AudioManager.play_at(&"moc_basic_whirl" if step.kind == LeafComboStep.Kind.WHIRL else &"moc_basic", origin)
 	match step.kind:
 		LeafComboStep.Kind.FAN:
 			_fire_fan(d, step, level, flat, origin)

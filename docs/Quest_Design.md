@@ -87,7 +87,7 @@ Nói chuyện với chủ thương sau khi giải cứu.
 
 **Phần thưởng / mở khóa:**
 
-Nhận vàng hoặc vật phẩm tiêu hao.
+Nhận vàng hoặc vật phẩm tiêu hao: **Mũ gác rừng và 300 vàng**.
 
 Biết được Làng Tân Thủ đang bị bầy Ong bao vây.
 
@@ -144,7 +144,7 @@ Chủ thương: Chúc cậu bình an trên con đường sắp tới, còn giờ
 
 **NPC trả nhiệm vụ:** NPC đại diện trong làng.
 
-**Điều kiện mở khóa:** Hoàn thành SQ-MOC-01 – Giải cứu thương đội.
+**Điều kiện mở khóa:** không
 
 **Mục tiêu:**
 
@@ -160,7 +160,7 @@ Nói chuyện với NPC đại diện sau khi giải cứu.
 
 **Phần thưởng / mở khóa:**
 
-Nhận vàng hoặc vật phẩm tiêu hao.
+Nhận vàng hoặc vật phẩm tiêu hao: **500 vàng** (Nhẫn độc mộc chuyển sang phần thưởng Ong chúa – MQ-MOC-04).
 
 Nhận danh tiếng giải cứu Làng Tân Thủ.
 
@@ -227,7 +227,7 @@ Bắt cá và giao cá hoặc nhận phần thưởng tương ứng.
 
 **Phần thưởng / mở khóa:**
 
-Nhận vàng tùy theo loại cá.
+Nhận vàng tùy theo loại cá hoặc trang bị: **Dây chuyền đá và 100 vàng**.
 
 Có thể nhận vật phẩm tiêu hao hoặc phần thưởng đặc biệt nếu câu được cá hiếm.
 
@@ -311,7 +311,7 @@ Quay lại giao vật phẩm cho NPC.
 
 **Phần thưởng / mở khóa:**
 
-Nhận vàng hoặc vật phẩm tiêu hao.
+Nhận vàng hoặc vật phẩm tiêu hao: **200 vàng**.
 
 **Ghi chú thiết kế:**
 
@@ -344,7 +344,7 @@ Quay lại báo cáo với NPC.
 
 **Phần thưởng / mở khóa:**
 
-Nhận vàng hoặc vật phẩm tiêu hao.
+Nhận vàng hoặc vật phẩm tiêu hao: **Bình hồi mana và 100 vàng**.
 
 **Ghi chú thiết kế:**
 
@@ -377,7 +377,7 @@ Quay lại báo cáo với NPC.
 
 **Phần thưởng / mở khóa:**
 
-Nhận vàng hoặc vật phẩm tiêu hao.
+Nhận vàng hoặc vật phẩm tiêu hao: **200 vàng**.
 
 **Ghi chú thiết kế:**
 
@@ -455,13 +455,13 @@ Nhận vật phẩm hỗ trợ và quay lại báo cáo với Trưởng làng.
 
 **Phần thưởng / mở khóa:**
 
-Nhận vật phẩm hỗ trợ nhiệm vụ.
+Nhận vật phẩm hỗ trợ nhiệm vụ: **đồ giảm dame Ong chúa (là đồ chỉ dùng cho nhiệm vụ này)**.
 
 Mở điều kiện tiến vào dungeon tổ Ong chúa.
 
 **Ghi chú thiết kế:**
 
-Vật phẩm hỗ trợ có thể giúp người chơi giảm số lượng Ong nhỏ trên đường tiếp cận dungeon hoặc mở thêm lối đi an toàn.
+Vật phẩm hỗ trợ có thể giúp người chơi giảm dame của Ong.
 
 Không nên làm giảm quá nhiều độ khó của trận chiến Ong chúa.
 
@@ -498,7 +498,7 @@ Quay lại Làng Giao Thương để báo cáo.
 
 **Phần thưởng / mở khóa:**
 
-Nhận phần thưởng từ Ong chúa.
+Nhận phần thưởng từ Ong chúa: **Nhẫn độc mộc, Găng linh mộc**.
 
 Nhận thư giới thiệu đến Mộc Thành.
 

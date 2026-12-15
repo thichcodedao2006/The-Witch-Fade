@@ -18,13 +18,17 @@ const EXTRA_SCENES: PackedStringArray = [
 ]
 
 static var _vfx_warmed := false
+## Số mẫu vẽ mỗi đợt khi làm nóng. Shader chưa có cache thì mỗi mẫu mới tốn thời gian biên dịch;
+## dồn hết vào 1 khung có thể làm khung đó kéo dài vài giây (Windows báo "Not Responding").
+## Chia đợt để mỗi khung chỉ biên dịch ít shader, cửa sổ vẫn phản hồi.
+const BATCH_SIZE := 16
 
 ## Quét 6 hướng quanh `origin` bằng camera tạm. Lần gọi đầu tiên trong phiên chơi còn vẽ thêm VFX.
 static func warm_area(area: Node3D, origin: Vector3) -> void:
 	if area == null or not area.is_inside_tree():
 		return
 	var vp := area.get_viewport()
-	var old_cam := vp.get_camera_3d()
+	var old_cam: Camera3D = vp.get_camera_3d()
 
 	var cam := Camera3D.new()
 	cam.name = "_PrewarmCamera"
@@ -38,26 +42,156 @@ static func warm_area(area: Node3D, origin: Vector3) -> void:
 	area.add_child(cam)
 	cam.global_position = origin + Vector3.UP * 1.5
 
-	var holders: Array[Node3D] = []
+	var holders: Array = [_spawn_area_samples(area)]
 	if not _vfx_warmed:
 		_vfx_warmed = true
-		holders = _spawn_warm_scenes(area)
+		holders.append_array(_spawn_warm_scenes(area))
 
 	cam.make_current()
+	# 1) Từng đợt nhỏ: chỉ hiện BATCH_SIZE mẫu trước camera, vẽ 2 khung rồi ẩn đi.
+	# Lưu ý: mẫu (hoặc cả khu) có thể bị free trong lúc await (VFX tự queue_free, đổi map…),
+	# nên biến lặp KHÔNG khai kiểu (gán instance đã free vào biến có kiểu sẽ báo lỗi) và kiểm tra trước khi dùng.
+	cam.look_at(cam.global_position + Vector3.FORWARD, Vector3.UP)
+	var samples: Array = []
+	for h in holders:
+		h.global_position = cam.global_position - cam.global_basis.z * 3.0
+		for c in h.get_children():
+			if c is Node3D:
+				(c as Node3D).visible = false
+				samples.append(c)
+	var i := 0
+	while i < samples.size():
+		var batch := samples.slice(i, i + BATCH_SIZE)
+		for n in batch:
+			if is_instance_valid(n):
+				(n as Node3D).visible = true
+				_restart_particles(n)
+		await RenderingServer.frame_post_draw
+		await RenderingServer.frame_post_draw
+		if not is_instance_valid(area) or not is_instance_valid(cam):
+			_cleanup(cam, holders, old_cam)
+			return
+		for n in batch:
+			if is_instance_valid(n):
+				(n as Node3D).visible = false
+		i += BATCH_SIZE
+	for n in samples:
+		if is_instance_valid(n):
+			(n as Node3D).visible = true
+	# 2) Quét 6 hướng như cũ (shader đã có sẵn nên nhanh): bắt nốt vật thể thật của khu, môi trường.
 	var dirs := [Vector3.FORWARD, Vector3.BACK, Vector3.LEFT, Vector3.RIGHT, Vector3.DOWN, Vector3.UP]
 	for d: Vector3 in dirs:
 		var up := Vector3.FORWARD if absf(d.y) > 0.9 else Vector3.UP
 		cam.look_at(cam.global_position + d, up)
 		for h in holders:
-			h.global_position = cam.global_position - cam.global_basis.z * 3.0
+			if is_instance_valid(h):
+				(h as Node3D).global_position = cam.global_position - cam.global_basis.z * 3.0
 		await RenderingServer.frame_post_draw
 		await RenderingServer.frame_post_draw
+		if not is_instance_valid(area) or not is_instance_valid(cam):
+			_cleanup(cam, holders, old_cam)
+			return
 
+	_cleanup(cam, holders, old_cam)
+
+## Dọn camera tạm + các node mẫu, trả lại camera cũ. An toàn khi một phần đã bị free.
+## Tham số không khai kiểu: camera có thể đã bị free, gán vào tham số có kiểu sẽ báo lỗi.
+static func _cleanup(cam, holders: Array, old_cam) -> void:
 	for h in holders:
-		h.queue_free()
-	if old_cam and is_instance_valid(old_cam):
-		old_cam.make_current()
-	cam.queue_free()
+		if is_instance_valid(h):
+			(h as Node).queue_free()
+	if is_instance_valid(old_cam) and (old_cam as Camera3D).is_inside_tree():
+		(old_cam as Camera3D).make_current()
+	if is_instance_valid(cam):
+		(cam as Node).queue_free()
+
+static func _restart_particles(n: Node) -> void:
+	if n is GPUParticles3D:
+		(n as GPUParticles3D).restart()
+	elif n is CPUParticles3D:
+		(n as CPUParticles3D).restart()
+	for c in n.get_children():
+		_restart_particles(c)
+
+## Thuộc tính quyết định shader của Sprite3D / AnimatedSprite3D (ảnh không ảnh hưởng).
+const SPRITE_PROPS := ["billboard", "transparent", "shaded", "double_sided", "no_depth_test",
+	"fixed_size", "alpha_cut", "alpha_antialiasing_mode", "texture_filter", "render_priority"]
+
+## Mỗi khu: 1 bản sao cho từng mesh trong GridMap / MeshInstance3D và từng kiểu Sprite3D,
+## đặt trước camera làm nóng → shader của cả chỗ ở xa (làng, lâu đài…) cũng được biên dịch.
+static func _spawn_area_samples(area: Node3D) -> Node3D:
+	var holder := Node3D.new()
+	holder.name = "_PrewarmArea"
+	holder.scale = Vector3.ONE * 0.1             # thu nhỏ cho lọt khung hình (không ảnh hưởng shader)
+	var seen := {}
+	for gm: GridMap in area.find_children("*", "GridMap", true, false):
+		if gm.mesh_library == null:
+			continue
+		for id in gm.mesh_library.get_item_list():
+			var mesh := gm.mesh_library.get_item_mesh(id)
+			if mesh == null or seen.has(mesh):
+				continue
+			seen[mesh] = true
+			var gmi := MeshInstance3D.new()
+			gmi.mesh = mesh
+			holder.add_child(gmi)
+	for src: MeshInstance3D in area.find_children("*", "MeshInstance3D", true, false):
+		if src.mesh == null:
+			continue
+		var key := [src.mesh, src.material_override, src.material_overlay]
+		if seen.has(key):
+			continue
+		seen[key] = true
+		var mi := MeshInstance3D.new()
+		mi.mesh = src.mesh
+		mi.material_override = src.material_override
+		mi.material_overlay = src.material_overlay
+		mi.cast_shadow = src.cast_shadow
+		for i in src.get_surface_override_material_count():
+			mi.set_surface_override_material(i, src.get_surface_override_material(i))
+		holder.add_child(mi)
+	for src: SpriteBase3D in area.find_children("*", "SpriteBase3D", true, false):
+		var skey := "sprite"
+		for p in SPRITE_PROPS:
+			skey += "|" + str(src.get(p))
+		if seen.has(skey):
+			continue
+		var tex: Texture2D = null
+		if src is Sprite3D:
+			tex = (src as Sprite3D).texture
+		elif src is AnimatedSprite3D and (src as AnimatedSprite3D).sprite_frames:
+			var a := src as AnimatedSprite3D
+			if a.sprite_frames.has_animation(a.animation) and a.sprite_frames.get_frame_count(a.animation) > 0:
+				tex = a.sprite_frames.get_frame_texture(a.animation, 0)
+		if tex == null:
+			continue
+		seen[skey] = true
+		var s := Sprite3D.new()
+		s.texture = tex
+		for p in SPRITE_PROPS:
+			s.set(p, src.get(p))
+		holder.add_child(s)
+	for src: GPUParticles3D in area.find_children("*", "GPUParticles3D", true, false):
+		var pkey := ["particles", src.process_material, src.draw_pass_1, src.material_override,
+			src.transform_align, src.local_coords]
+		if seen.has(pkey) or src.process_material == null:
+			continue
+		seen[pkey] = true
+		var gp := GPUParticles3D.new()
+		gp.process_material = src.process_material
+		gp.material_override = src.material_override
+		gp.draw_passes = src.draw_passes
+		for k in src.draw_passes:
+			gp.set_draw_pass_mesh(k, src.get_draw_pass_mesh(k))
+		gp.transform_align = src.transform_align
+		gp.local_coords = src.local_coords
+		gp.amount = mini(src.amount, 8)
+		gp.lifetime = src.lifetime
+		gp.one_shot = false
+		gp.emitting = true
+		holder.add_child(gp)
+	area.add_child(holder)
+	return holder
 
 static func _spawn_warm_scenes(parent: Node) -> Array[Node3D]:
 	var vfx := Node3D.new()

@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/skills/enemy/moc/instances/queen_spike.gd" id="1_proj"]
+[ext_resource type="SpriteFrames" path="res://assets/monsters/moc/queen_bee/vfx/v23/qbee_v23_frames.tres" id="2_fr"]
+[ext_resource type="Script" uid="uid://gprm48dq260n" path="res://resources/combat/status_data.gd" id="4_sd"]
+[ext_resource type="Resource" uid="uid://bcotqfati5myn" path="res://resources/combat/status/poison.tres" id="3_poison"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_spike"]
+radius = 0.35
+
+[node name="QueenSpike_poison" type="Area3D" node_paths=PackedStringArray("visual")]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("1_proj")
+element = 2
+statuses_on_hit = Array[ExtResource("4_sd")]([ExtResource("3_poison")])
+visual = NodePath("Visual")
+speed = 15.0
+max_distance = 22.5
+color = Color(0.7, 0.35, 1, 1)
+poison_fx = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_spike")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Sprite" type="AnimatedSprite3D" parent="Visual"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+cast_shadow = 0
+offset = Vector2(-8, 0)
+pixel_size = 0.0417
+double_sided = true
+texture_filter = 0
+sprite_frames = ExtResource("2_fr")
+animation = &"spr_spike_poison"
+autoplay = "spr_spike_poison"
