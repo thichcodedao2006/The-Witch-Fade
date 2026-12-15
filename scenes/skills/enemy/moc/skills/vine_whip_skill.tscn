@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/skills/enemy/moc/skills/vine_whip_skill.gd" id="1_skill"]
+[ext_resource type="PackedScene" path="res://scenes/skills/enemy/moc/instances/vine_whip_hit.tscn" id="2_hit"]
+[ext_resource type="SpriteFrames" path="res://assets/monsters/moc/vine/vfx/VINE-01/VINE-01_frames.tres" id="3_vfx"]
+
+[node name="VineWhipSkill" type="Node3D"]
+script = ExtResource("1_skill")
+hit_scene = ExtResource("2_hit")
+hit_height = 0.8
+vfx_frames = ExtResource("3_vfx")
+vfx_anim = &"whip"
+vfx_pixel_size = 0.04

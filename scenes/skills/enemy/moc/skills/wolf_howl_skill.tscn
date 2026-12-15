@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/skills/enemy/moc/skills/wolf_howl_skill.gd" id="1_skill"]
+[ext_resource type="SpriteFrames" path="res://assets/monsters/moc/wolf/vfx/WOLF-03/WOLF-03_frames.tres" id="2_vfx"]
+
+[node name="WolfHowlSkill" type="Node"]
+script = ExtResource("1_skill")
+vfx_frames = ExtResource("2_vfx")
+vfx_anim = &"howl"

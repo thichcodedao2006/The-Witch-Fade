@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://cjabux105kyvx"]
+
+[ext_resource type="Script" uid="uid://dbdhpf6wia4xe" path="res://scripts/enemy/data/enemy_attack.gd" id="1_atk"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/wolf_bite.tres" id="2_bite"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/wolf_pounce.tres" id="3_pounce"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/wolf_howl.tres" id="4_howl"]
+[ext_resource type="Script" uid="uid://bf8c01vytth2w" path="res://scripts/enemy/data/enemy_data.gd" id="5_data"]
+[ext_resource type="Script" uid="uid://chvgrbydp4o5k" path="res://scripts/enemy/data/enemy_phase.gd" id="5_tmbnm"]
+
+[sub_resource type="Resource" id="Resource_bite"]
+script = ExtResource("1_atk")
+skill = ExtResource("2_bite")
+anim = "bite"
+max_range = 1.9
+windup = 0.25
+recover = 1.45
+metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
+
+[sub_resource type="Resource" id="Resource_pounce"]
+script = ExtResource("1_atk")
+skill = ExtResource("3_pounce")
+anim = "idle"
+min_range = 3.2
+max_range = 7.5
+weight = 1.5
+windup = 0.4
+recover = 1.1
+metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
+
+[sub_resource type="Resource" id="Resource_howl"]
+script = ExtResource("1_atk")
+skill = ExtResource("4_howl")
+anim = "howl"
+max_range = 0.0
+weight = 0.0
+windup = 0.1
+recover = 0.75
+metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
+
+[resource]
+script = ExtResource("5_data")
+id = &"wolf"
+display_name = "Sói rừng"
+element = 2
+max_health = 170.0
+defense = 2.0
+move_speed = 5.2
+lose_range = 16.0
+leash_range = 24.0
+wander_radius = 5.0
+attacks = Array[ExtResource("1_atk")]([SubResource("Resource_bite"), SubResource("Resource_pounce"), SubResource("Resource_howl")])
+rest_after_attack = 0.35
+xp = 12
+metadata/_custom_type_script = "uid://bf8c01vytth2w"
