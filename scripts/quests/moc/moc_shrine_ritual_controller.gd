@@ -5,12 +5,22 @@ extends Node3D
 ## 1. Ẩn Người giữ lễ tại Miếu & khóa trụ Checkpoint cạnh Miếu cho đến khi bật cờ "moc.keeper.at_shrine".
 ## 2. Khi xong MQ-MOC-06C (cờ "moc.shrine.offerings_placed"): hiện lễ vật trên Đài tế đàn + hào quang nhẹ quanh Người giữ lễ.
 ## 3. Khi MQ-MOC-07 đang mở: bật tương tác Đài tế đàn → tiêu thụ Nước Thần, kích hoạt Checkpoint Miếu,
-##    chạy cutscene nghi lễ (Letterbox + góc máy tế đàn + anim pray/ritual + sáng rune & lá bay + rung đất dữ dội
-##    rồi im bặt + đối thoại ritual_keeper_07_aftermath chỉ lên đỉnh núi) → hoàn thành MQ-MOC-07 → tự mở MQ-MOC-08!
+##    chạy cutscene nghi lễ → hoàn thành MQ-MOC-07 → tự mở MQ-MOC-08.
+##
+## Cutscene nghi lễ (CinematicCamera, Letterbox):
+##   1. Toàn cảnh: máy cẩu hạ dần từ trên cao xuống Miếu trong lúc Người chơi & Người giữ lễ vào vị trí.
+##   2. Khấn vái: góc thấp cạnh Người giữ lễ, máy đẩy chậm vào; Đài tế đàn sáng rune, đất rung khẽ.
+##   3. Cao trào: máy bay vòng cung quanh Đài tế đàn, lốc lá xoáy quanh Miếu, trời tối dần, rung đất dữ dội.
+##   4. Im bặt: cắt cảnh sang góc rộng tĩnh, trời sáng lại, một nhịp lặng → thoại phần 1 (nghi lễ như thất bại).
+##   5. Xoay camera theo vòng cung ra sau lưng hai người đang nhìn về hướng đỉnh núi cao nhất, rồi cẩu máy
+##      vượt lên vách đá phía Tây Miếu (đỉnh núi hiện ra phía xa) và zoom tele:
+##      linh khí xoáy + sấm sét trên đỉnh núi → thoại phần 2.
+##   6. Máy vòng về Miếu → thoại phần 3 (chỉ đường) → Người giữ lễ về chỗ canh, trả camera.
 
 @export var shrine: MocShrine
 @export var keeper_npc: NPCCharacter
 @export var shrine_checkpoint: RestPoint
+## Góc máy kết thúc cú cẩu toàn cảnh (để trống = dùng cam_establish_to tính từ Đài tế đàn).
 @export var ritual_focus_cam: Node3D
 @export var ritual_aura_light: OmniLight3D
 
@@ -20,10 +30,55 @@ extends Node3D
 @export var altar_started_flag: String = "moc.ritual.altar_started"
 @export var cutscene_finished_flag: String = "moc.ritual.cutscene_finished"
 @export var ritual_done_flag: String = "moc.ritual.done"
+
+@export_group("Thoại cutscene")
+## Phần 1: sau khi mặt đất im bặt (nghi lễ như thất bại).
 @export var aftermath_timeline: String = "ritual_keeper_07_aftermath"
+## Phần 2: trong lúc camera nhìn về đỉnh núi.
+@export var summit_timeline: String = "ritual_keeper_07_summit"
+## Phần 3: camera quay về Miếu, Người giữ lễ chỉ đường.
+@export var send_off_timeline: String = "ritual_keeper_07_send_off"
+
+@export_group("Đỉnh núi (hướng camera xoay tới)")
+## Điểm trên đỉnh núi cao nhất (vd. MQ_MOC_08/BossSpawnPoint). Để trống = dùng summit_fallback_position.
+@export var summit_marker: Node3D
+@export var summit_fallback_position := Vector3(54.0, 33.0, 66.0)
+## Kích thước lốc linh khí trên đỉnh núi (pixel_size của VFX) — nhìn từ xa ~100 m nên cần to.
+@export var summit_vortex_pixel_size := 0.0625
+@export var summit_light_color := Color(0.5, 1.0, 0.7)
+
+@export_group("Góc máy (tính từ tâm Đài tế đàn)")
+@export var cam_fov := 30.0
+@export var cam_establish_from := Vector3(0.0, 13.0, 27.0)
+@export var cam_establish_to := Vector3(0.0, 7.9, 20.4)
+@export var cam_establish_time := 3.4
+@export var cam_prayer_from := Vector3(-6.8, 2.4, 8.2)
+@export var cam_prayer_to := Vector3(-5.0, 2.1, 6.2)
+@export var cam_prayer_fov := 26.0
+@export var cam_orbit_radius := 11.5
+@export var cam_orbit_height := 5.2
+@export var cam_orbit_from_deg := 132.0
+@export var cam_orbit_to_deg := 48.0
+@export var cam_silence := Vector3(7.5, 7.5, 17.5)
+@export var cam_two_shot := Vector3(1.2, 4.0, 10.0)
+## Góc sau lưng hai nhân vật (lùi / cao / lệch ngang, m) khi cả hai quay về hướng đỉnh núi:
+## nhìn chếch xuống qua vai họ về phía vách đá phía Tây Miếu.
+@export var summit_cam_back := 6.0
+@export var summit_cam_height := 4.2
+@export var summit_cam_side := 0.0
+## Vách đá phía Tây Miếu che đỉnh núi ở tầm mắt → cẩu máy lên cao vượt vách (lùi / cao so với hai người)
+## để đỉnh núi hiện ra phía xa, rồi zoom tele.
+@export var summit_crane_back := 3.0
+@export var summit_crane_height := 11.0
+@export var summit_fov := 16.0
+
+@export_group("Âm thanh (id SoundCue, để trống = im)")
+@export var quake_cue: StringName = &""
+@export var thunder_cue: StringName = &""
 
 var _running_ritual: bool = false
 var _keeper_home: Vector3 = Vector3.ZERO
+var _omen_nodes: Array[Node] = []
 
 
 func _ready() -> void:
@@ -131,75 +186,161 @@ func _run_ritual_cutscene(player_node: Node3D) -> void:
 
 	# Khóa điều khiển & mở khung điện ảnh
 	var player := player_node if player_node != null else get_tree().get_first_node_in_group(Constants.Groups.PLAYER) as Node3D
-	if player != null and player.has_method("set_controls_enabled"):
-		player.set_controls_enabled(false)
+	_set_player_controls(player, false)
 	CutsceneDirector.hold_world(self)
 	CutsceneDirector.protect_player(self)
 	CutsceneDirector.hide_hud(self)
+	CinematicCamera.set_gameplay_hud_hidden(self, true)
 	EventBus.interact_prompt_hidden.emit()
 
 	var lb := _get_letterbox()
-	lb.show_bars(0.11, 0.45)
+	lb.show_bars(0.12, 0.6)
 
-	if ritual_focus_cam != null and ritual_focus_cam.has_method("set_priority"):
-		ritual_focus_cam.set(&"priority", 50)
+	var altar := _altar_position()
+	var world := get_tree().current_scene
+	var cam := CinematicCamera.create(self, cam_fov)
 
-	# Đưa Người chơi & Người giữ lễ vào đúng vị trí đứng nghi lễ trên Đài tế đàn
-	var move_tw := create_tween().set_parallel(true)
-	if player != null and shrine != null and shrine.player_stand_point != null:
-		move_tw.tween_property(player, "global_position", shrine.player_stand_point.global_position, 0.65) \
-			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	if keeper_npc != null and shrine != null and shrine.keeper_stand_point != null:
-		keeper_npc.face_direction(shrine.keeper_stand_point.global_position - keeper_npc.global_position, true)
-		keeper_npc.play("walk")
-		move_tw.tween_property(keeper_npc, "global_position", shrine.keeper_stand_point.global_position, 0.75) \
-			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	await move_tw.finished
-	if not is_inside_tree():
+	# ---- 1. Toàn cảnh: máy cẩu hạ dần xuống Miếu, hai người bước vào vị trí nghi lễ ----
+	var est_end_pos := altar + cam_establish_to
+	var est_end_look := altar + Vector3.UP * 0.8
+	if ritual_focus_cam != null:
+		est_end_pos = ritual_focus_cam.global_position
+		est_end_look = est_end_pos - ritual_focus_cam.global_basis.z * 20.0
+	await cam.begin(altar + cam_establish_from, altar + Vector3.UP * 0.5, 1.1)
+	if not _alive():
+		return
+	cam.move_to(est_end_pos, est_end_look, cam_establish_time)
+	await _move_actors_to_stand_points(player)
+	if not _alive():
+		return
+	await _wait(maxf(cam_establish_time - 0.75, 0.4))
+	if not _alive():
 		return
 
-	# Bước 1: Khấn vái + ánh sáng tế đàn bừng lên
-	if keeper_npc != null and shrine != null:
-		keeper_npc.face_direction(shrine.global_position - keeper_npc.global_position, true)
+	# ---- 2. Khấn vái: góc thấp cạnh Người giữ lễ, máy đẩy chậm vào, rune tế đàn bừng sáng ----
+	if keeper_npc != null:
+		keeper_npc.face_direction(altar - keeper_npc.global_position, true)
 		keeper_npc.play("pray")
 	if shrine != null:
 		shrine.start_ritual(false)
-	await get_tree().create_timer(1.35).timeout
-	if not is_inside_tree():
+	var keeper_head := (keeper_npc.global_position if keeper_npc != null else altar) + Vector3.UP * 1.4
+	cam.cut(altar + cam_prayer_from, keeper_head, cam_prayer_fov)
+	cam.move_to(altar + cam_prayer_to, keeper_head + Vector3.UP * 0.1, 2.6)
+	ScreenFX.rumble(1.2, 2.4)
+	CinematicFx.light_pulse(world, altar + Vector3.UP * 1.2, Color(0.55, 1.0, 0.74), 2.5, 10.0, 1.8, 0.8)
+	await _wait(2.4)
+	if not _alive():
 		return
 
-	# Bước 2: Múa nghi thức cổ + linh khí dâng cao + rung đất dữ dội
+	# ---- 3. Cao trào: máy bay vòng quanh Đài tế đàn, lốc lá xoáy quanh Miếu, trời tối, đất rung dữ dội ----
 	if keeper_npc != null:
 		keeper_npc.play("ritual")
+	cam.zoom_to(cam_fov, 0.6)
+	cam.orbit(altar, cam_orbit_radius, cam_orbit_height, cam_orbit_from_deg, cam_orbit_to_deg, 3.5,
+		Vector3.UP * 1.4)
 	ScreenFX.flash(0.45, 0.55, Color(0.55, 1.0, 0.74))
-	ScreenFX.dim_world(0.28, 0.85)
-	ScreenFX.rumble(5.8, 2.2)
+	ScreenFX.dim_world(0.3, 0.9)
+	ScreenFX.rumble(3.5, 1.2)
+	ScreenFX.shake(6.0)
+	_play_cue(quake_cue, altar)
+	var swirl := StagFx.spawn(world, "ART-PETALSTORM", 0, altar, CinematicFx.STAG_PX * 1.4, false, 3.3)
+	_track_omen(swirl)
+	CinematicFx.light_pulse(world, altar + Vector3.UP * 2.0, Color(0.55, 1.0, 0.74), 4.5, 18.0, 2.6, 0.6)
+	await _wait(1.2)
+	if not _alive():
+		return
 	ScreenFX.shake(8.5)
-	await get_tree().create_timer(1.25).timeout
-	if not is_inside_tree():
+	ScreenFX.rumble(5.0, 1.15)
+	await _wait(1.15)
+	if not _alive():
 		return
 	ScreenFX.shake(11.0)
-	await get_tree().create_timer(1.15).timeout
-	if not is_inside_tree():
+	ScreenFX.rumble(6.5, 1.1)
+	await _wait(1.1)
+	if not _alive():
 		return
 
-	# Bước 3: Bỗng im bặt — không có gì xuất hiện tại Miếu!
+	# ---- 4. Im bặt: cắt sang góc rộng tĩnh, trời sáng lại, một nhịp lặng ----
 	if shrine != null:
 		shrine.stop_ritual(true, false)
-	await ScreenFX.undim(0.65)
+	cam.cut(altar + cam_silence, altar + Vector3(-0.5, 1.0, 0.0), cam_fov)
+	ScreenFX.undim(0.9)
 	if keeper_npc != null:
 		keeper_npc.play("idle")
-	await get_tree().create_timer(0.85).timeout
-	if not is_inside_tree():
+	await _wait(1.1)
+	if not _alive():
+		return
+	ScreenFX.shake(1.5)                                   # dư chấn cuối cùng rồi tắt hẳn
+	await _wait(0.9)
+	if not _alive():
 		return
 
-	# Bước 4: Người giữ lễ bối rối, cảm nhận linh khí trên đỉnh núi cao nhất & chỉ đường
+	# ---- Thoại phần 1: nghi lễ như thất bại ----
+	var mid := _actors_midpoint(player, altar)
 	if keeper_npc != null and player != null:
 		keeper_npc.face_direction(player.global_position - keeper_npc.global_position, true)
-		DialogManager.speaker_npc = keeper_npc
-	DialogManager.start(aftermath_timeline)
-	await DialogManager.dialog_ended
-	if not is_inside_tree():
+	await cam.move_to(altar + cam_two_shot, mid + Vector3.UP * 1.3, 1.3)
+	if not _alive():
+		return
+	await _play_dialog(aftermath_timeline, player)
+	if not _alive():
+		return
+
+	# ---- 5. Xoay camera ra sau lưng hai người, hướng về đỉnh núi cao nhất ----
+	var summit := _summit_position()
+	var to_summit := summit - mid
+	to_summit.y = 0.0
+	to_summit = to_summit.normalized() if to_summit.length_squared() > 0.01 else Vector3.LEFT
+	var side := to_summit.cross(Vector3.UP).normalized()
+	var summit_cam_pos := mid - to_summit * summit_cam_back + side * summit_cam_side + Vector3.UP * summit_cam_height
+	var behind_look := mid + to_summit * 6.0 + Vector3.UP * 2.2   # hai người ở 1/3 dưới khung, vách đá phía trước
+	var crane_pos := mid - to_summit * summit_crane_back + Vector3.UP * summit_crane_height
+	var summit_look := summit + Vector3.UP * 9.0
+	if keeper_npc != null:
+		keeper_npc.face_direction(summit - keeper_npc.global_position, true)
+	if player is BaseCharacter:
+		(player as BaseCharacter).change_direction(CinematicFx.direction_towards(player.global_position, summit))
+	_spawn_summit_omen(world, summit)
+	ScreenFX.rumble(1.0, 2.8)
+	await cam.arc_to(mid, summit_cam_pos, behind_look, 2.4)
+	if not _alive():
+		return
+	await _wait(0.45)
+	if not _alive():
+		return
+	# Cẩu máy vượt lên vách đá: hai người khuất dần dưới khung, đỉnh núi cuộn linh khí hiện ra phía xa
+	await cam.move_to(crane_pos, summit_look, 2.6)
+	if not _alive():
+		return
+	cam.zoom_to(summit_fov, 2.0)
+	await _wait(0.5)
+	if not _alive():
+		return
+	CinematicFx.lightning(world, summit + Vector3(2.5, 0.0, -1.5), null, 2.2, 0.7, Color(0.9, 1.0, 0.92), thunder_cue)
+	await _wait(1.1)
+	if not _alive():
+		return
+	CinematicFx.lightning(world, summit + Vector3(-3.0, 0.0, 2.0), null, 2.6, 0.85, Color(0.9, 1.0, 0.92), thunder_cue)
+	await _wait(0.6)
+	if not _alive():
+		return
+	await _play_dialog(summit_timeline, player)
+	if not _alive():
+		return
+
+	# ---- 6. Máy vòng về Miếu, Người giữ lễ chỉ đường ----
+	_fade_omen(1.6)
+	cam.zoom_to(cam_fov, 1.6)
+	mid = _actors_midpoint(player, altar)
+	if keeper_npc != null and player != null:
+		keeper_npc.face_direction(player.global_position - keeper_npc.global_position, true)
+	if player is BaseCharacter and keeper_npc != null:
+		(player as BaseCharacter).change_direction(CinematicFx.direction_towards(player.global_position, keeper_npc.global_position))
+	await cam.arc_to(mid, altar + cam_two_shot, mid + Vector3.UP * 1.3, 2.2)
+	if not _alive():
+		return
+	await _play_dialog(send_off_timeline, player)
+	if not _alive():
 		return
 
 	# Đưa Người giữ lễ về đứng canh cạnh Miếu
@@ -215,18 +356,140 @@ func _run_ritual_cutscene(player_node: Node3D) -> void:
 			keeper_npc.play("idle")
 
 	# Trả camera, HUD, điều khiển & hoàn thành MQ-MOC-07 (tự mở MQ-MOC-08)
-	if ritual_focus_cam != null and ritual_focus_cam.has_method("set_priority"):
-		ritual_focus_cam.set(&"priority", 0)
-	await lb.hide_bars(0.4)
+	lb.hide_bars(0.6)
+	await cam.end()
 	CutsceneDirector.show_hud(self)
+	if not CutsceneDirector.is_hud_hidden():
+		CinematicCamera.set_gameplay_hud_hidden(self, false)
 	CutsceneDirector.unprotect_player(self)
 	CutsceneDirector.release_world(self)
-	if player != null and player.has_method("set_controls_enabled"):
-		player.set_controls_enabled(true)
+	_set_player_controls(player, true)
 
 	_running_ritual = false
 	WorldState.set_flag(cutscene_finished_flag, true)
 	_sync_shrine_state()
+
+
+## Người chơi & Người giữ lễ bước vào đúng vị trí đứng nghi lễ trên Đài tế đàn.
+func _move_actors_to_stand_points(player: Node3D) -> void:
+	var move_tw := create_tween().set_parallel(true)
+	var moved := false
+	if player != null and shrine != null and shrine.player_stand_point != null:
+		move_tw.tween_property(player, "global_position", shrine.player_stand_point.global_position, 0.75) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		moved = true
+	if keeper_npc != null and shrine != null and shrine.keeper_stand_point != null:
+		keeper_npc.face_direction(shrine.keeper_stand_point.global_position - keeper_npc.global_position, true)
+		keeper_npc.play("walk")
+		move_tw.tween_property(keeper_npc, "global_position", shrine.keeper_stand_point.global_position, 0.75) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		moved = true
+	if not moved:
+		move_tw.kill()
+		return
+	await move_tw.finished
+	if keeper_npc != null and is_instance_valid(keeper_npc):
+		keeper_npc.play("idle")
+
+
+## Lốc linh khí + đèn xanh lục bảo trên đỉnh núi (thấy được từ Miếu cách ~100 m).
+func _spawn_summit_omen(world: Node, summit: Vector3) -> void:
+	var vortex := StagFx.spawn(world, "ART-PETALSTORM", 0, summit, summit_vortex_pixel_size)
+	if vortex:
+		vortex.no_depth_test = true
+		vortex.modulate = Color(1.0, 1.0, 1.0, 0.0)
+		vortex.create_tween().tween_property(vortex, "modulate:a", 1.0, 1.2)
+		_track_omen(vortex)
+	var glow := OmniLight3D.new()
+	glow.light_color = summit_light_color
+	glow.omni_range = 46.0
+	glow.light_energy = 0.0
+	glow.shadow_enabled = false
+	world.add_child(glow)
+	glow.global_position = summit + Vector3.UP * 12.0
+	glow.create_tween().tween_property(glow, "light_energy", 6.0, 1.6).set_trans(Tween.TRANS_SINE)
+	_track_omen(glow)
+
+
+func _track_omen(n: Node) -> void:
+	if n != null:
+		_omen_nodes.append(n)
+
+
+func _fade_omen(time: float) -> void:
+	for n in _omen_nodes:
+		if not is_instance_valid(n):
+			continue
+		if n is OmniLight3D:
+			var tw := n.create_tween()
+			tw.tween_property(n, "light_energy", 0.0, time)
+			tw.tween_callback(n.queue_free)
+		elif n is Node3D:
+			StagFx.fade_out(n as Node3D, time, time)
+	_omen_nodes.clear()
+
+
+func _exit_tree() -> void:
+	_fade_omen(0.01)
+
+
+## Chạy một timeline và chờ đúng timeline đó kết thúc; DialogManager mở lại điều khiển khi hết thoại
+## nên khóa lại ngay (cutscene vẫn đang chạy).
+func _play_dialog(timeline: String, player: Node3D) -> void:
+	if timeline == "":
+		return
+	if keeper_npc != null:
+		DialogManager.speaker_npc = keeper_npc
+	DialogManager.start(timeline)
+	while DialogManager.is_running():
+		var finished: String = await DialogManager.dialog_ended
+		if finished == timeline or "/" + timeline + "." in finished:
+			break
+	_set_player_controls(player, false)
+
+
+func _set_player_controls(player: Node3D, on: bool) -> void:
+	if player != null and is_instance_valid(player) and player.has_method("set_controls_enabled"):
+		player.set_controls_enabled(on)
+
+
+func _altar_position() -> Vector3:
+	if shrine != null:
+		if shrine.altar_center != null:
+			return shrine.altar_center.global_position
+		return shrine.global_position + Vector3.UP * 1.5
+	return global_position
+
+
+func _summit_position() -> Vector3:
+	return summit_marker.global_position if summit_marker != null else summit_fallback_position
+
+
+func _actors_midpoint(player: Node3D, fallback: Vector3) -> Vector3:
+	var pts: Array[Vector3] = []
+	if player != null and is_instance_valid(player):
+		pts.append(player.global_position)
+	if keeper_npc != null and is_instance_valid(keeper_npc):
+		pts.append(keeper_npc.global_position)
+	if pts.is_empty():
+		return fallback
+	var sum := Vector3.ZERO
+	for p in pts:
+		sum += p
+	return sum / float(pts.size())
+
+
+func _play_cue(cue: StringName, pos: Vector3) -> void:
+	if cue != &"":
+		AudioManager.play_at(cue, pos)
+
+
+func _wait(seconds: float) -> void:
+	await get_tree().create_timer(seconds).timeout
+
+
+func _alive() -> bool:
+	return is_inside_tree()
 
 
 func _get_letterbox() -> Letterbox:
