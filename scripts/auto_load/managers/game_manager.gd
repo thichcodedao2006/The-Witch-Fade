@@ -229,24 +229,15 @@ func start_game(area_path: String) -> void:
 	if _is_changing or not ResourceLoader.exists(area_path):
 		return
 	_is_changing = true
-	# đầu hàm start_game, sau dòng _is_changing = true
 	var t0 := Time.get_ticks_msec()
 	print("[start_game] bắt đầu")
-
-	# ngay sau: var packed := await _wait_threaded_scene(area_path)
-	print("[start_game] nạp nền xong: %d ms" % (Time.get_ticks_msec() - t0))
-
-	# ngay sau khối: while get_tree().current_scene == null: ...
-	print("[start_game] đổi scene xong: %d ms" % (Time.get_ticks_msec() - t0))
-
-	# ngay sau: await ShaderPrewarm.warm_area(...)
-	print("[start_game] làm nóng shader xong: %d ms" % (Time.get_ticks_msec() - t0))
 	set_state(Constants.GameState.LOADING)
 	set_fade_color(Color.BLACK)
 	_set_fade_alpha(1.0)
 	preload_area(area_path)
 
 	var packed := await _wait_threaded_scene(area_path)
+	print("[start_game] nạp nền xong: %d ms" % (Time.get_ticks_msec() - t0))
 	var err: Error = get_tree().change_scene_to_packed(packed) if packed \
 		else get_tree().change_scene_to_file(area_path)
 	if err != OK:
@@ -261,6 +252,7 @@ func start_game(area_path: String) -> void:
 		await get_tree().process_frame
 
 	_current_area = get_tree().current_scene
+	print("[start_game] đổi scene xong: %d ms" % (Time.get_ticks_msec() - t0))
 	current_area_path = area_path
 	current_spawn_id = "Default"
 	_player = get_tree().get_first_node_in_group(Constants.Groups.PLAYER) as Node3D
@@ -275,6 +267,7 @@ func start_game(area_path: String) -> void:
 	await get_tree().process_frame
 	if _player != null:
 		await ShaderPrewarm.warm_area(_current_area as Node3D, _player.global_position)
+		print("[start_game] làm nóng shader xong: %d ms" % (Time.get_ticks_msec() - t0))
 		if is_instance_valid(_player) and _player.has_method("set_controls_enabled"):
 			_player.set_controls_enabled(true)   # bật TRƯỚC khi cutscene chạy để cutscene khóa lại được
 		CutsceneDirector.unprotect_player(self)

@@ -109,6 +109,11 @@ func _collect_meshes(node: Node) -> void:
 				mi.set_surface_override_material(s, copy)
 				var tinted := copy.albedo_color * base_tint
 				copy.albedo_color = tinted
+				# Bật emission sẵn (cường độ 0) để lúc trúng đòn chỉ đổi số, không đổi biến thể shader
+				# → không biên dịch shader giữa trận (gây khựng); ShaderPrewarm làm nóng luôn biến thể này.
+				copy.emission_enabled = true
+				copy.emission = burn_tint
+				copy.emission_energy_multiplier = 0.0
 				_surface_mats.append(copy)
 				_surface_base_colors.append(tinted)
 	for child in node.get_children():
@@ -275,7 +280,5 @@ func _apply_mesh_tint(tint: Color, emission_strength: float) -> void:
 		if not is_instance_valid(mat):
 			continue
 		mat.albedo_color = _surface_base_colors[i] * tint
-		mat.emission_enabled = emission_strength > 0.02
-		if mat.emission_enabled:
-			mat.emission = burn_tint
-			mat.emission_energy_multiplier = emission_strength
+		mat.emission = burn_tint
+		mat.emission_energy_multiplier = emission_strength if emission_strength > 0.02 else 0.0
