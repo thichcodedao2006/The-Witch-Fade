@@ -16,8 +16,8 @@
 [ext_resource type="Texture2D" uid="uid://c2ak2br6rnsdc" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Icon_Quest.png" id="14_x"]
 [ext_resource type="Texture2D" uid="uid://cktjmb1w37c1w" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Icon_Map.png" id="15_x"]
 [ext_resource type="Texture2D" uid="uid://pfqwga15maxn" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Icon_Docs.png" id="16_x"]
-
 [ext_resource type="FontVariation" path="res://ui/theme/font_body_fira_700.tres" id="tf_b700"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tab"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
@@ -113,11 +113,11 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Label" type="Label" parent="Tabs/Tab1/Visual/Content" unique_id=833081842]
-theme_override_fonts/font = ExtResource("tf_b700")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.9, 0.8, 1)
 theme_override_colors/font_outline_color = Color(0.12, 0.07, 0.05, 0.9)
 theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("tf_b700")
 theme_override_font_sizes/font_size = 17
 text = "Túi đồ"
 horizontal_alignment = 1
@@ -168,11 +168,11 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Label" type="Label" parent="Tabs/Tab2/Visual/Content" unique_id=1627186697]
-theme_override_fonts/font = ExtResource("tf_b700")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.9, 0.8, 1)
 theme_override_colors/font_outline_color = Color(0.12, 0.07, 0.05, 0.9)
 theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("tf_b700")
 theme_override_font_sizes/font_size = 17
 text = "Kỹ năng"
 horizontal_alignment = 1
@@ -223,11 +223,11 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Label" type="Label" parent="Tabs/Tab3/Visual/Content" unique_id=1278076704]
-theme_override_fonts/font = ExtResource("tf_b700")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.9, 0.8, 1)
 theme_override_colors/font_outline_color = Color(0.12, 0.07, 0.05, 0.9)
 theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("tf_b700")
 theme_override_font_sizes/font_size = 17
 text = "Nhiệm vụ"
 horizontal_alignment = 1
@@ -278,11 +278,11 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Label" type="Label" parent="Tabs/Tab4/Visual/Content" unique_id=2089335643]
-theme_override_fonts/font = ExtResource("tf_b700")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.9, 0.8, 1)
 theme_override_colors/font_outline_color = Color(0.12, 0.07, 0.05, 0.9)
 theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("tf_b700")
 theme_override_font_sizes/font_size = 17
 text = "Bản đồ"
 horizontal_alignment = 1
@@ -333,11 +333,11 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Label" type="Label" parent="Tabs/Tab5/Visual/Content" unique_id=1665288166]
-theme_override_fonts/font = ExtResource("tf_b700")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.9, 0.8, 1)
 theme_override_colors/font_outline_color = Color(0.12, 0.07, 0.05, 0.9)
 theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("tf_b700")
 theme_override_font_sizes/font_size = 17
 text = "Tài liệu"
 horizontal_alignment = 1
