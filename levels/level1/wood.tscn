@@ -9,7 +9,7 @@
 [ext_resource type="MeshLibrary" uid="uid://bb2j4sswll752" path="res://assets/meshes/map_object_library.meshlib" id="7_2a27j"]
 [ext_resource type="Shader" uid="uid://d3jxdmqjmfl5q" path="res://assets/shaders/enemy/hit_flash.gdshader" id="7_swhve"]
 [ext_resource type="Texture2D" uid="uid://bi7h01j3372lv" path="res://assets/characters/new_witch/spritesheets/new_witch_cast_ground.png" id="8_swhve"]
-[ext_resource type="PackedScene" uid="uid://b6mm0ank7bul3" path="res://ui/scenes/hud/HUD.tscn" id="13_f8gpv"]
+[ext_resource type="PackedScene" uid="uid://dgsbpffradbpq" path="res://ui/scenes/hud/HUD.tscn" id="13_f8gpv"]
 [ext_resource type="Script" uid="uid://c1rvafamyl7fi" path="res://scripts/utils/tile_seam_fix.gd" id="13_n7tmx"]
 [ext_resource type="MeshLibrary" uid="uid://d2rox15qvxcc8" path="res://assets/meshes/HeMoc_DiaHinh_v2/HeMoc_DiaHinh_v2.meshlib" id="15_fcgcq"]
 [ext_resource type="MeshLibrary" uid="uid://cgxyy4vn4fiod" path="res://assets/meshes/drought_world_v2.meshlib" id="15_hyica"]
@@ -166,7 +166,7 @@ near = 0.2
 far = 300.0
 metadata/_custom_type_script = "uid://b8hhnqsugykly"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_073pj"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f3nmo"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("7_swhve")
@@ -237,7 +237,7 @@ shader_parameter/wind_direction = Vector2(1, 0.35)
 shader_parameter/box_half_extents = Vector3(80, 40, 80)
 shader_parameter/edge_fade = 12.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ey5nl"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_073pj"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -266,7 +266,7 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_leaf_life"]
 gradient = SubResource("Gradient_leaf_life")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_avqhf"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ey5nl"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -284,7 +284,7 @@ scale_max = 1.25
 color_ramp = SubResource("GradientTexture1D_leaf_life")
 anim_offset_max = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_pw5i6"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_avqhf"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -306,7 +306,7 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ektva"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pw5i6"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -324,7 +324,7 @@ scale_max = 1.25
 color_ramp = SubResource("GradientTexture1D_leaf_life")
 anim_offset_max = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_vycy0"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ektva"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -346,7 +346,7 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_373nc"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vycy0"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -452,7 +452,7 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 374.19482, 7.4849005, 35.562656)
 
 [node name="Sprite3D" parent="Player" index="0" unique_id=604982565]
-material_override = SubResource("ShaderMaterial_073pj")
+material_override = SubResource("ShaderMaterial_f3nmo")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=542862913 groups=["sun"]]
 transform = Transform3D(0.819, 0.329, -0.469, 0, 0.819, 0.574, 0.573, -0.47, 0.671, 0, 11, 0)
@@ -623,22 +623,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 346, 3, 197)
 
 [node name="FallingLeaves" parent="Leaves" unique_id=224373069 instance=ExtResource("17_84jg4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 240.13065, 14.790894, 48.789673)
-material_override = SubResource("ShaderMaterial_ey5nl")
+material_override = SubResource("ShaderMaterial_073pj")
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_avqhf")
+process_material = SubResource("ParticleProcessMaterial_ey5nl")
 
 [node name="FallingLeaves3" parent="Leaves" unique_id=1538924119 instance=ExtResource("17_84jg4")]
 transform = Transform3D(4.5, 0, 0, 0, 1.5, 0, 0, 0, 3, 96.16794, 33.184937, 52.37142)
-material_override = SubResource("ShaderMaterial_pw5i6")
+material_override = SubResource("ShaderMaterial_avqhf")
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_ektva")
+process_material = SubResource("ParticleProcessMaterial_pw5i6")
 
 [node name="FallingLeaves2" parent="Leaves" unique_id=311733118 instance=ExtResource("17_84jg4")]
 transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 353.9499, 14.791, 98.17208)
-material_override = SubResource("ShaderMaterial_vycy0")
+material_override = SubResource("ShaderMaterial_ektva")
 lifetime = 20.0
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_373nc")
+process_material = SubResource("ParticleProcessMaterial_vycy0")
 
 [node name="HUD" parent="." unique_id=238904527 instance=ExtResource("13_f8gpv")]
 
@@ -1187,8 +1187,6 @@ state_flag = "moc.bridge.fire_log_cleared"
 
 [node name="OpeningCutscene" parent="." unique_id=1992609552 instance=ExtResource("65_gatjw")]
 enabled = false
-skip_step_names = []
-skip_flags = []
 
 [node name="WaterCut" parent="OpeningCutscene" index="4" unique_id=1203457018 node_paths=PackedStringArray("pcam")]
 pcam = NodePath("../../PhantomCamera/WaterCamera")

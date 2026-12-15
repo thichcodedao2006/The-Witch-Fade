@@ -19,7 +19,7 @@
 &"portraits": {
 "default": {
 "export_overrides": {
-"image": "\"res://assets/characters/owl/dialog_portraits/neutral.png\""
+"image": "\"res://assets/characters/owl/dialog_portraits/owl_neutral_v1.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
