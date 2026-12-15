@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://b6mm0ank7bul3"]
+[gd_scene format=3 uid="uid://dgsbpffradbpq"]
 
 [ext_resource type="Script" uid="uid://hw1c56egw07t" path="res://ui/scripts/hud.gd" id="1_x"]
 [ext_resource type="Theme" uid="uid://cn2xph4q8xklx" path="res://ui/theme/twf_theme.tres" id="2_x"]
@@ -128,7 +128,6 @@ theme = ExtResource("hud_font_theme")
 place_font_size = 21
 
 [node name="AreaBanner" parent="Root" unique_id=262632399 instance=ExtResource("7_x")]
-visible = true
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5

@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cjqeiwq3pjafk" path="res://ui/scenes/book/book_frame.tscn" id="3_x"]
 [ext_resource type="Texture2D" uid="uid://d0awfdoqujd57" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Ink_Rule.png" id="4_x"]
 [ext_resource type="Texture2D" uid="uid://uixmgt8c4l65" path="res://assets/ui/Man_03_TrangBi/05_NhanVat/Character_Card_BG.png" id="5_x"]
-[ext_resource type="Texture2D" uid="uid://dunv2s3fjp4s7" path="res://assets/characters/new_witch/dialog_portraits/nobg/new_witch_neutral.png" id="6_c886n"]
+[ext_resource type="Texture2D" path="res://assets/characters/new_witch/dialog_portraits/nobg/new_witch_front_v1.png" id="6_c886n"]
 [ext_resource type="Texture2D" uid="uid://deitjhwvw6nti" path="res://assets/ui/Man_03_TrangBi/05_NhanVat/Character_Name_Band.png" id="7_x"]
 [ext_resource type="Texture2D" uid="uid://cn66sv0fps3m8" path="res://assets/ui/Man_03_TrangBi/05_NhanVat/Character_Card_Frame.png" id="8_x"]
 [ext_resource type="PackedScene" uid="uid://dfflcw7robmri" path="res://ui/scenes/equipment/item_slot.tscn" id="9_x"]
