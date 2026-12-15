@@ -325,7 +325,9 @@ func _play_open_sequence(page_name: String) -> void:
 	_trans_closed_book.visible = true
 	_trans_backdrop.color.a = 0.0
 	_trans_layer.visible = true
-
+	
+	#Phát tiếng lật sách
+	AudioManager.play_ui(&"ui_paper_flip")
 	# Bay từ góc dưới-phải ra giữa theo đường cong nhẹ + phóng to (0.28s)
 	_trans_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_trans_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
@@ -415,7 +417,9 @@ func _play_close_sequence() -> void:
 	_trans_closed_book.visible = true
 	_trans_backdrop.color.a = 0.72
 	_trans_layer.visible = true
-
+	
+	#Phát tiếng
+	AudioManager.play_ui(&"ui_close_book")
 	var page: Control = pages.get(current)
 	var tw := create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
@@ -582,6 +586,7 @@ func _flip_to(target_name: String, forced_dir: int) -> void:
 	_flip_3d_display.visible = true
 	_flip_layer.visible = true
 
+	AudioManager.play_ui(&"ui_paper_flip")
 	_flip_tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	_flip_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	_flip_tween.tween_method(

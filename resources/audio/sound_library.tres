@@ -1,62 +1,92 @@
-[gd_resource type="Resource" script_class="SoundLibrary" format=3]
+[gd_resource type="Resource" script_class="SoundLibrary" format=3 uid="uid://dtmsrxiv2jrvc"]
 
 [ext_resource type="Script" uid="uid://k183g7vmgbum" path="res://scripts/audio/sound_library.gd" id="1_lib"]
 [ext_resource type="Script" uid="uid://db4u6jdu8mgbc" path="res://scripts/audio/sound_cue.gd" id="2_cue"]
+[ext_resource type="Resource" uid="uid://de6hjwakc0oqw" path="res://resources/audio/cues/ui/ui_paper_flip.tres" id="28_p58vs"]
+[ext_resource type="Resource" uid="uid://cjaqo66gtwhru" path="res://resources/audio/cues/ui/ui_close_book.tres" id="29_qqb8v"]
+[ext_resource type="Resource" uid="uid://x3yadx2hqdae" path="res://resources/audio/cues/ui/ui_mouse_hover.tres" id="30_mfa87"]
+[ext_resource type="AudioStream" uid="uid://1cty4waamxow" path="res://assets/audio/sfx/ui/mouse_holder.wav" id="31_oroaa"]
+[ext_resource type="Resource" uid="uid://d2od8rgirqev2" path="res://resources/audio/cues/dialog/dialog_voice_entity.tres" id="c_dialog_voice_entity"]
+[ext_resource type="Resource" path="res://resources/audio/cues/dialog/dialog_voice_main.tres" id="c_dialog_voice_main"]
+[ext_resource type="Resource" path="res://resources/audio/cues/dialog/dialog_voice_man.tres" id="c_dialog_voice_man"]
+[ext_resource type="Resource" path="res://resources/audio/cues/dialog/dialog_voice_woman.tres" id="c_dialog_voice_woman"]
+[ext_resource type="Resource" path="res://resources/audio/cues/enemy/enemy_aggro_bee.tres" id="c_enemy_aggro_bee"]
+[ext_resource type="Resource" uid="uid://r57wxu4x2irt" path="res://resources/audio/cues/enemy/enemy_aggro_elite_bee.tres" id="c_enemy_aggro_elite_bee"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_00_ember.tres" id="c_hoa_00_ember"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_00_explode.tres" id="c_hoa_00_explode"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_01_flamethrower.tres" id="c_hoa_01_flamethrower"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_03_fire_spin.tres" id="c_hoa_03_fire_spin"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_07_charge.tres" id="c_hoa_07_charge"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_07_explode.tres" id="c_hoa_07_explode"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_09_fire_fist.tres" id="c_hoa_09_fire_fist"]
 [ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_00_leaf_cast.tres" id="c_moc_00_leaf_cast"]
 [ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_00_whirl.tres" id="c_moc_00_whirl"]
 [ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_01_vine_whip.tres" id="c_moc_01_vine_whip"]
 [ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_04_spike_trap.tres" id="c_moc_04_spike_trap"]
 [ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_07_spore_sleep.tres" id="c_moc_07_spore_sleep"]
 [ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_09_jungle.tres" id="c_moc_09_jungle"]
-[ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_00_ember.tres" id="c_hoa_00_ember"]
-[ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_01_flamethrower.tres" id="c_hoa_01_flamethrower"]
-[ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_03_fire_spin.tres" id="c_hoa_03_fire_spin"]
-[ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_07_charge.tres" id="c_hoa_07_charge"]
-[ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_07_explode.tres" id="c_hoa_07_explode"]
-[ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_00_explode.tres" id="c_hoa_00_explode"]
-[ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_09_fire_fist.tres" id="c_hoa_09_fire_fist"]
-[ext_resource type="Resource" path="res://resources/audio/cues/footsteps/step_grass.tres" id="c_step_grass"]
-[ext_resource type="Resource" path="res://resources/audio/cues/footsteps/step_dirt.tres" id="c_step_dirt"]
-[ext_resource type="Resource" path="res://resources/audio/cues/footsteps/step_cement.tres" id="c_step_cement"]
-[ext_resource type="Resource" path="res://resources/audio/cues/footsteps/step_dungeon.tres" id="c_step_dungeon"]
-[ext_resource type="Resource" path="res://resources/audio/cues/player/player_land.tres" id="c_player_land"]
 [ext_resource type="Resource" path="res://resources/audio/cues/player/player_dash.tres" id="c_player_dash"]
-[ext_resource type="Resource" path="res://resources/audio/cues/enemy/enemy_aggro_bee.tres" id="c_enemy_aggro_bee"]
-[ext_resource type="Resource" path="res://resources/audio/cues/enemy/enemy_aggro_elite_bee.tres" id="c_enemy_aggro_elite_bee"]
+[ext_resource type="Resource" path="res://resources/audio/cues/player/player_land.tres" id="c_player_land"]
 [ext_resource type="Resource" path="res://resources/audio/cues/enemy/queen_bee_roar.tres" id="c_queen_bee_roar"]
-[ext_resource type="Resource" path="res://resources/audio/cues/dialog/dialog_voice_main.tres" id="c_dialog_voice_main"]
-[ext_resource type="Resource" path="res://resources/audio/cues/dialog/dialog_voice_man.tres" id="c_dialog_voice_man"]
-[ext_resource type="Resource" path="res://resources/audio/cues/dialog/dialog_voice_woman.tres" id="c_dialog_voice_woman"]
-[ext_resource type="Resource" path="res://resources/audio/cues/dialog/dialog_voice_entity.tres" id="c_dialog_voice_entity"]
+[ext_resource type="Resource" path="res://resources/audio/cues/footsteps/step_cement.tres" id="c_step_cement"]
+[ext_resource type="Resource" path="res://resources/audio/cues/footsteps/step_dirt.tres" id="c_step_dirt"]
+[ext_resource type="Resource" path="res://resources/audio/cues/footsteps/step_dungeon.tres" id="c_step_dungeon"]
+[ext_resource type="Resource" path="res://resources/audio/cues/footsteps/step_grass.tres" id="c_step_grass"]
+
+[sub_resource type="Resource" id="Resource_5eott"]
+script = ExtResource("2_cue")
+metadata/_custom_type_script = "uid://db4u6jdu8mgbc"
+
+[sub_resource type="Resource" id="Resource_x3pan"]
+script = ExtResource("2_cue")
+streams = Array[AudioStream]([ExtResource("31_oroaa")])
+volume_db = -3.0
+max_instances = 1
+metadata/_custom_type_script = "uid://db4u6jdu8mgbc"
+
+[sub_resource type="Resource" id="Resource_h1e86"]
+script = ExtResource("2_cue")
+metadata/_custom_type_script = "uid://db4u6jdu8mgbc"
 
 [resource]
 script = ExtResource("1_lib")
 cues = Dictionary[StringName, ExtResource("2_cue")]({
-&"moc_basic": ExtResource("c_moc_00_leaf_cast"),
-&"moc_basic_whirl": ExtResource("c_moc_00_whirl"),
-&"MOC-01": ExtResource("c_moc_01_vine_whip"),
-&"MOC-04": ExtResource("c_moc_04_spike_trap"),
-&"MOC-07": ExtResource("c_moc_07_spore_sleep"),
-&"MOC-09": ExtResource("c_moc_09_jungle"),
-&"hoa_basic": ExtResource("c_hoa_00_ember"),
-&"hoa_basic_explode": ExtResource("c_hoa_00_explode"),
 &"HOA-01": ExtResource("c_hoa_01_flamethrower"),
 &"HOA-03": ExtResource("c_hoa_03_fire_spin"),
 &"HOA-07": ExtResource("c_hoa_07_charge"),
 &"HOA-07_explode": ExtResource("c_hoa_07_explode"),
 &"HOA-09": ExtResource("c_hoa_09_fire_fist"),
-&"step_grass": ExtResource("c_step_grass"),
-&"step_dirt": ExtResource("c_step_dirt"),
-&"step_cement": ExtResource("c_step_cement"),
-&"step_dungeon": ExtResource("c_step_dungeon"),
-&"player_land": ExtResource("c_player_land"),
-&"player_dash": ExtResource("c_player_dash"),
-&"enemy_aggro_bee": ExtResource("c_enemy_aggro_bee"),
-&"enemy_aggro_elite_bee": ExtResource("c_enemy_aggro_elite_bee"),
-&"queen_bee_roar": ExtResource("c_queen_bee_roar"),
+&"MOC-01": ExtResource("c_moc_01_vine_whip"),
+&"MOC-04": ExtResource("c_moc_04_spike_trap"),
+&"MOC-07": ExtResource("c_moc_07_spore_sleep"),
+&"MOC-09": ExtResource("c_moc_09_jungle"),
+&"dialog_voice_entity": ExtResource("c_dialog_voice_entity"),
 &"dialog_voice_main": ExtResource("c_dialog_voice_main"),
 &"dialog_voice_man": ExtResource("c_dialog_voice_man"),
 &"dialog_voice_woman": ExtResource("c_dialog_voice_woman"),
-&"dialog_voice_entity": ExtResource("c_dialog_voice_entity")
+&"enemy_aggro_bee": ExtResource("c_enemy_aggro_bee"),
+&"enemy_aggro_elite_bee": ExtResource("c_enemy_aggro_elite_bee"),
+&"hoa_basic": ExtResource("c_hoa_00_ember"),
+&"hoa_basic_explode": ExtResource("c_hoa_00_explode"),
+&"moc_basic": ExtResource("c_moc_00_leaf_cast"),
+&"moc_basic_whirl": ExtResource("c_moc_00_whirl"),
+&"player_dash": ExtResource("c_player_dash"),
+&"player_land": ExtResource("c_player_land"),
+&"queen_bee_roar": ExtResource("c_queen_bee_roar"),
+&"step_cement": ExtResource("c_step_cement"),
+&"step_dirt": ExtResource("c_step_dirt"),
+&"step_dungeon": ExtResource("c_step_dungeon"),
+&"step_grass": ExtResource("c_step_grass"),
+&"ui_close_book": ExtResource("29_qqb8v"),
+&"ui_is_close": null,
+&"ui_is_open": null,
+&"ui_lock": null,
+&"ui_mouse_click": SubResource("Resource_5eott"),
+&"ui_mouse_click_hold": SubResource("Resource_x3pan"),
+&"ui_mouse_drag": null,
+&"ui_mouse_hover": ExtResource("30_mfa87"),
+&"ui_paper_flip": ExtResource("28_p58vs"),
+&"ui_unlock": SubResource("Resource_h1e86"),
+&"ui_use_item": null
 })
 metadata/_custom_type_script = "uid://k183g7vmgbum"
