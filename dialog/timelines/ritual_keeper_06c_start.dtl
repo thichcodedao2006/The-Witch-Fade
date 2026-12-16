@@ -2,10 +2,10 @@
 
 ritual_keeper (happy): Tuyệt vời! Cánh cửa cổ sau bao năm cuối cùng cũng mở, và [b][color=#1B5E3A]Nước Thần[/color][/b] vẫn còn trong vắt linh khí như thuở xưa!
 witch: Giờ có Nước Thần rồi, chúng ta có thể lên miếu cử hành nghi lễ ngay được chưa?
-ritual_keeper (sad): Vẫn còn thiếu hai thứ nữa: mâm lễ vật dâng Mộc Hươu và bộ lễ phục cổ của người chủ lễ. Bộ lễ phục cũ lão đã đánh rơi khi chạy trốn Tòa Dị Giáo.
-ritual_keeper (neutral): Đừng lo, lão tự tay chế biến lễ vật và khâu lại lễ phục được — chỉ cần ngươi giúp lão gom đủ nguyên liệu trên đường tiến về núi:
+ritual_keeper (sad): Vẫn còn thiếu hai thứ nữa: mâm lễ vật dâng Mộc Hươu và bộ lễ phục cổ của người chủ lễ. Bộ lễ phục cũ ta đã đánh rơi khi chạy trốn Tòa Dị Giáo.
+ritual_keeper (neutral): Đừng lo, ta tự tay chế biến lễ vật và khâu lại lễ phục được — chỉ cần ngươi giúp ta gom đủ nguyên liệu trên đường tiến về núi:
 ritual_keeper: Để làm lễ vật cần [b][color=#1B5E3A]3 Quả Mộc Chín[/color][/b] và [b][color=#1B5E3A]2 Nấm Sương[/color][/b]. Để may lại lễ phục cần [b][color=#1B5E3A]3 Sợi Dây Leo[/color][/b] và [b][color=#1B5E3A]2 Chùm Lông Rừng[/color][/b].
 ritual_keeper (happy): Tất cả đều mọc ngay quanh [b][color=#1B5E3A]đồng cỏ hồ suối thiêng[/color][/b] nằm trên đường từ khe suối tới chân núi — ngươi cứ vừa đi vừa thu thập, không cần quay lại hang hay về thành làm gì cho nhọc công.
-ritual_keeper: Lão sẽ lên trước [b][color=#1B5E3A]Miếu thờ trên cụm núi giữa[/color][/b] để dọn dẹp tế đàn và nhóm lại trụ linh thạch nghỉ chân. Gom đủ đồ rồi thì mang thẳng lên Miếu giao cho lão nhé!
+ritual_keeper: Ta sẽ lên trước [b][color=#1B5E3A]Miếu thờ trên cụm núi giữa[/color][/b] để dọn dẹp tế đàn và nhóm lại trụ linh thạch nghỉ chân. Gom đủ đồ rồi thì mang thẳng lên Miếu giao cho ta nhé!
 [signal arg="quest:start:mq_moc_06c"]
 [signal arg="flag:moc.keeper.at_shrine"]

@@ -80,7 +80,10 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_tick_cooldowns(delta)
-	if input_enabled:
+	var blocked_by_dialog := DialogManager.is_running() or CutsceneDirector.is_playing()
+	if blocked_by_dialog and _aiming_slot != -1:
+		cancel_aim()
+	if input_enabled and not blocked_by_dialog:
 		_read_input()
 	if _aiming_slot != -1:
 		_update_aim()
@@ -90,6 +93,9 @@ func _physics_process(delta: float) -> void:
 ## Lý do không dùng được skill, hoặc &"" nếu được.
 func can_cast(data: SkillData) -> StringName:
 	if data == null or not _character.can_use_skills():
+		return &"locked"
+	if _character.is_in_group(Constants.Groups.PLAYER) \
+			and (DialogManager.is_running() or CutsceneDirector.is_playing()):
 		return &"locked"
 	if _cooldowns.has(data.id):
 		return &"cooldown"
