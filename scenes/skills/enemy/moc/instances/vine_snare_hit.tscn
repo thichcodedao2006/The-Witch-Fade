@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://dq0wwyf7jirk4" path="res://scenes/skills/enemy/moc/instances/melee_hit.gd" id="1_melee"]
+[ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="2_hit"]
+[ext_resource type="Script" uid="uid://gprm48dq260n" path="res://resources/combat/status_data.gd" id="3_status"]
+[ext_resource type="Resource" path="res://resources/combat/status/vine_snare.tres" id="4_snare"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_snare"]
+
+[node name="VineSnareHit" type="Node3D"]
+script = ExtResource("1_melee")
+statuses_on_hit = Array[ExtResource("3_status")]([ExtResource("4_snare")])
+
+[node name="HitArea3D" type="Area3D" parent="."]
+script = ExtResource("2_hit")
+metadata/_custom_type_script = "uid://bvv36o7f0oebf"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitArea3D"]
+shape = SubResource("SphereShape3D_snare")

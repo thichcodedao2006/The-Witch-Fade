@@ -16,6 +16,10 @@ func _enter() -> void:
 	# Đi lòng vòng: thời gian đứng chờ lệch ngẫu nhiên để nhiều con không cùng nhịp
 	if e.patrol_points.is_empty():
 		_wait *= randf_range(0.6, 1.4)
+	# Vừa bị chặn khi đi tuần: chỉ khựng lại một chút rồi quay đầu
+	if e.quick_turn:
+		e.quick_turn = false
+		_wait = minf(_wait, randf_range(0.3, 0.6))
 
 func _update(delta: float) -> void:
 	if can_see_player():
