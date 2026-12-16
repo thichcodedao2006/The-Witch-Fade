@@ -25,6 +25,8 @@ const DISTANCE_SCALE := 2.0
 const DISTANCE_MUFFLE_DB := -6.0
 ## Độ lệch trái/phải theo vị trí (mặc định 1 = lệch hẳn một bên). 0.5: vẫn biết hướng mà không bị hụt tai.
 const PANNING_STRENGTH := 0.5
+## Trần âm lượng của tiếng 3D (mặc định Godot = 3 dB, cue đặt volume_db cao hơn sẽ bị chặn).
+const MAX_3D_DB := 6.0
 const DUCK_PAUSED := -10.0                   # hạ nhạc khi tạm dừng
 const DUCK_DIALOGUE := -6.0                  # hạ nhạc khi hội thoại
 const DUCK_TIME := 0.35
@@ -89,6 +91,7 @@ func _ready() -> void:
 		p3.process_mode = Node.PROCESS_MODE_PAUSABLE   # pause game → tiếng trong thế giới dừng theo
 		p3.attenuation_filter_db = DISTANCE_MUFFLE_DB
 		p3.panning_strength = PANNING_STRENGTH
+		p3.max_db = MAX_3D_DB
 		add_child(p3)
 		_pool_3d.append(p3)
 	_dialog_voice = AudioStreamPlayer.new()
@@ -273,7 +276,7 @@ func play_cue(cue: SoundCue) -> AudioStreamPlayer:
 	p.volume_db = cue.volume_db + randf_range(-cue.random_volume_db, cue.random_volume_db)
 	p.pitch_scale = cue.pitch * (1.0 + randf_range(-cue.random_pitch, cue.random_pitch))
 	_mark(p, cue)
-	p.play()
+	p.play(cue.start_time)
 	return p
 
 func play_cue_at(cue: SoundCue, pos: Vector3) -> AudioStreamPlayer3D:
@@ -288,7 +291,7 @@ func play_cue_at(cue: SoundCue, pos: Vector3) -> AudioStreamPlayer3D:
 	p.unit_size = cue.unit_size * DISTANCE_SCALE
 	p.global_position = pos
 	_mark(p, cue)
-	p.play()
+	p.play(cue.start_time)
 	return p
 
 func play_cue_follow(cue: SoundCue, target: Node3D) -> AudioStreamPlayer3D:

@@ -32,6 +32,7 @@
 [ext_resource type="Script" uid="uid://clve025c41h1i" path="res://scripts/cutscene/steps/dialog_step.gd" id="dialog_step"]
 [ext_resource type="Script" uid="uid://cb7dog5r6xuck" path="res://scripts/cutscene/steps/letterbox_step.gd" id="letterbox_step"]
 [ext_resource type="Script" uid="uid://bkmmm0jysaqx7" path="res://scripts/quests/quest_target.gd" id="qt_script"]
+[ext_resource type="Script" path="res://scripts/cutscene/steps/sound_step.gd" id="sound_step"]
 
 [sub_resource type="Environment" id="Environment_7w1u4"]
 background_mode = 1
@@ -472,10 +473,21 @@ script = ExtResource("18_ypsrx")
 trigger_flag = "moc.hive.queen_intro"
 save_id = "moc_hive_queen_intro"
 
+[node name="MusicFadeOut" type="Node" parent="QueenIntroCutScene"]
+script = ExtResource("sound_step")
+kind = 1
+fade = 2.5
+restore_fade = 2.5
+
 [node name="BarsIn" type="Node" parent="QueenIntroCutScene" unique_id=556074201]
 script = ExtResource("letterbox_step")
 duration = 0.45
 wait = false
+
+[node name="HorrorSound" type="Node" parent="QueenIntroCutScene"]
+script = ExtResource("sound_step")
+sound_id = &"queen_intro_horror"
+stop_on_end = true
 
 [node name="FocusQueen" type="Node" parent="QueenIntroCutScene" unique_id=127332070 node_paths=PackedStringArray("pcam")]
 script = ExtResource("19_5na3i")
@@ -499,6 +511,10 @@ hold_after = 0.45
 [node name="RefocusQueen" type="Node" parent="QueenIntroCutScene" unique_id=556074205 node_paths=PackedStringArray("pcam")]
 script = ExtResource("19_5na3i")
 pcam = NodePath("../../GameCamera/QueenIntroCam")
+
+[node name="DescendScreech" type="Node" parent="QueenIntroCutScene"]
+script = ExtResource("sound_step")
+sound_id = &"queen_intro_screech"
 
 [node name="QueenRevealDescend" type="Node" parent="QueenIntroCutScene" unique_id=1848733221 node_paths=PackedStringArray("boss", "landing_point")]
 script = ExtResource("20_ivqdx")

@@ -54,6 +54,7 @@ func _throw(center: Vector3, t: float) -> void:
 	orb.max_flight_time = t
 	var from := _mouth_pos()
 	add_to_world(orb, from)
+	AudioManager.play_at(&"queen_energy_bullet", from)
 	QueenFx.muzzle(world(), from, _flat(center - from), &"poison")
 	var body := orb.body as AnimatedSprite3D
 	if body:

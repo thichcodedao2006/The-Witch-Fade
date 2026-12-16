@@ -28,9 +28,14 @@ func _run(_dir: Vector3, _target: Vector3) -> void:
 			pts.append(p)
 			_circle(p, spike_radius, COL_POISON, warn_time)
 			_drop_spike(p)
+		_play_sword_appear(center, warn_time * 0.35)
 		if not await _wait(warn_time):
 			return
 		var last := w == rings.size() - 1
+		var hit := AudioManager.play_at(&"queen_sword_impact", center)
+		if hit and last:
+			hit.volume_db += 2.0          # lượt cuối: kiếm cắm lại, nặng hơn
+			hit.pitch_scale *= 0.9
 		for p in pts:
 			_blast(p, spike_radius, data.get_power(_level), data.get_knockback(_level), [], &"poison")
 			QueenFx.once(world(), &"fx_droplet_splat_poison", _on_ground(p), 2.0)
@@ -41,6 +46,12 @@ func _run(_dir: Vector3, _target: Vector3) -> void:
 			return
 	await _wait(planted_time)
 	_anim(q.anim_idle)
+
+## Cả vòng kiếm hiện ra cùng lúc (sau delay giây) → 1 tiếng laser_sword cho cả lượt.
+func _play_sword_appear(center: Vector3, delay: float) -> void:
+	if delay > 0.0 and not await _wait(delay):
+		return
+	AudioManager.play_at(&"queen_laser_sword", center + Vector3.UP * 3.0)
 
 ## Gai mưa rơi thẳng từ trên cao trong 65% cuối thời gian báo.
 func _drop_spike(p: Vector3) -> void:

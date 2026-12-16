@@ -1,7 +1,7 @@
 class_name HudVisibilityStep
 extends CutsceneStep
 
-## Ẩn / hiện phần HUD gameplay (máu, minimap, ô skill…). Bảng nhiệm vụ và banner nhiệm vụ vẫn hiện.
+## Ẩn / hiện phần HUD gameplay (máu, minimap, ô skill…). Chỉ banner khu vực / nhiệm vụ còn hiện.
 @export var hud_visible := false
 ## 0 = đổi ngay.
 @export var duration := 0.4

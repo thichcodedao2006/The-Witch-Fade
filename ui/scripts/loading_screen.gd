@@ -13,6 +13,8 @@ const _FONT_TITLE := preload("res://ui/theme/font_title_cormorant_sc_bold.tres")
 const _FONT_BODY := preload("res://ui/theme/font_body_fira_600.tres")
 const GOLD := Color("#FFE7B0")
 const DIM := Color("#E4D6A9")
+## Nền động (hoàng hôn, lâu đài) dùng lại từ màn loading mới; chỉ lấy phần World + Vignette.
+const BG_SCENE_PATH := "res://ui/scenes/loading/loading_screen.tscn"
 
 ## Thanh chạy theo tiến độ thật nhưng mượt (tốc độ tối đa mỗi giây).
 @export var fill_speed := 1.2
@@ -26,6 +28,7 @@ var _status: Label
 var _percent: Label
 var _dots_t := 0.0
 var _title: Label
+var _bg: Control
 
 ## Thanh ngang: rãnh tối + viền mờ, phần đã tải màu vàng nhạt, đầu thanh có chấm sáng.
 class Bar extends Control:
@@ -75,8 +78,10 @@ func finish() -> void:
 		t += get_process_delta_time()
 		await get_tree().process_frame
 	await get_tree().create_timer(0.25).timeout
-	var tw := create_tween()
+	var tw := create_tween().set_parallel(true)
 	tw.tween_property(_screen, "modulate:a", 0.0, 0.35)
+	if is_instance_valid(_bg):
+		tw.tween_property(_bg, "modulate:a", 0.0, 0.35)
 	await tw.finished
 	queue_free()
 
@@ -93,18 +98,42 @@ func _process(dt: float) -> void:
 		_title.text = "Đang tải" + ".".repeat(int(_dots_t * 2.5) % 4)
 
 # ------------------------------------------------------------ giao diện
+## Gắn tranh nền động phía sau giao diện. Thêm vào CanvasLayer TRƯỚC _screen để vẽ ở dưới.
+## Không đặt vào trong _screen, vì scene nền tự fit_control khung 1920×1080, nếu lồng vào sẽ bị thu nhỏ hai lần.
+func _build_background() -> void:
+	if not ResourceLoader.exists(BG_SCENE_PATH):
+		return
+	var packed := load(BG_SCENE_PATH) as PackedScene
+	if packed == null:
+		return
+	_bg = packed.instantiate() as Control
+	if _bg == null:
+		return
+	_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_bg)
+	# Ẩn UI riêng của scene nền (tên chương, mẹo, thanh, huy hiệu): đã có UI của LoadingScreen.
+	# Giữ lại Logo tên game ở góc trên phải.
+	var ui := _bg.get_node_or_null("Screen/UI")
+	if ui:
+		for child in ui.get_children():
+			if child is CanvasItem and child.name != "Logo":
+				(child as CanvasItem).hide()
+
 func _build() -> void:
+	_build_background()
+
 	_screen = Control.new()
 	_screen.mouse_filter = Control.MOUSE_FILTER_STOP     # chặn chuột lọt xuống bên dưới
 	if ResourceLoader.exists(THEME_PATH):
 		_screen.theme = load(THEME_PATH)
 	add_child(_screen)
 
-	var bg := ColorRect.new()
-	bg.color = Color("#0b0906")
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_screen.add_child(bg)
+	if _bg == null:                                      # dự phòng: không có tranh thì dùng nền tối như cũ
+		var bg := ColorRect.new()
+		bg.color = Color("#0b0906")
+		bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+		bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_screen.add_child(bg)
 
 	var box := VBoxContainer.new()
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE

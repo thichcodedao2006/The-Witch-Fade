@@ -45,6 +45,13 @@ extends FlyingEnemy
 ## Hàng rào cửa phòng Boss (dùng để khóa an toàn nếu tái đấu hoặc mở khi chết).
 @export var arena_barrier: BossArenaBarrier
 
+@export_group("Âm thanh")
+## Tiếng kêu của Ong Chúa phát ngẫu nhiên trong lúc giao chiến (SoundLibrary id).
+@export var screech_sound: StringName = &"queen_bee_screech"
+## Khoảng nghỉ ngẫu nhiên giữa 2 lần kêu (giây).
+@export var screech_interval_min := 5.0
+@export var screech_interval_max := 10.0
+
 const AURA_SHADER := preload("res://assets/shaders/enemy/aura_ground_lift.gdshader")
 
 @onready var contact_hit_area: HitArea3D = get_node_or_null("Direction/HitArea3D") as HitArea3D
@@ -70,6 +77,8 @@ var _visual_phase := 0
 var _summoned_bees: Array[Node] = []
 ## Lớp thêm của hào quang GĐ2 (tàn lửa bốc từ vòng + quầng cam quanh thân), tạo khi bật aura.
 var _aura_extras: Array[Node] = []
+## Tăng mỗi lần bắt đầu trận → vòng lặp tiếng kêu cũ tự dừng khi trận mới bắt đầu.
+var _screech_gen := 0
 
 func _ready() -> void:
 	if data and data.defeat_flag != "" and WorldState.is_set(data.defeat_flag):
@@ -773,6 +782,7 @@ func play_death_cinematic(arena_center: Node3D = null, death_cam: PhantomCamera3
 		anim_player.play(die_anim)
 		anim_player.advance(0.0)
 		_sync_hit_flash_texture()
+	AudioManager.play_at(&"queen_insect_death", global_position)
 
 	var floor_y := _sample_floor_y()
 	var fall_end := Vector3(center_pos.x + (0.45 if prev_x >= center_pos.x else -0.45), floor_y + 0.02, center_pos.z + 0.35)
@@ -884,6 +894,9 @@ func _sample_floor_y() -> float:
 	return _ground_y
 
 func _on_died() -> void:
+	# Có cutscene hạ gục thì tiếng chết phát lúc chạy anim death trong cutscene (play_death_cinematic).
+	if not handles_custom_death():
+		AudioManager.play_at(&"queen_insect_death", global_position)
 	_intro_flying = false
 	_intro_playing = false
 	_engage_on_unprotect = false
@@ -902,12 +915,30 @@ func _begin_boss_fight() -> void:
 		return
 	_boss_fight_active = true
 	EventBus.boss_fight_started.emit(self)
+	_screech_loop()
 
 func _end_boss_fight() -> void:
 	if not _boss_fight_active:
 		return
 	_boss_fight_active = false
 	EventBus.boss_fight_ended.emit(self)
+
+## Trong lúc giao chiến: thỉnh thoảng kêu một tiếng (ngẫu nhiên). Bỏ qua khi bị giữ (cutscene / hội thoại).
+func _screech_loop() -> void:
+	if screech_sound == &"":
+		return
+	_screech_gen += 1
+	var gen := _screech_gen
+	while true:
+		var wait := randf_range(screech_interval_min, maxf(screech_interval_min, screech_interval_max))
+		await get_tree().create_timer(wait, false).timeout
+		if gen != _screech_gen or not is_inside_tree() or not _boss_fight_active:
+			return
+		if health and health.is_dead:
+			return
+		if _held or _intro_playing or _death_cinematic_active or CutsceneDirector.is_playing():
+			continue
+		AudioManager.play_follow(screech_sound, self)
 
 func _engage_player_now() -> void:
 	if is_targeting_player() or not can_target_player():
