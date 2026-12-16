@@ -75,6 +75,16 @@ func reset_solved() -> void:
 	changed.emit()
 
 
+## Ghép xong ngay lập tức (nút "Hoàn thành" để test).
+## Khác reset_solved(): có phát solved → CaveDoorPuzzleController mở cửa như khi người chơi tự ghép.
+func force_solve() -> void:
+	if is_solved():
+		return
+	_fill_solved()
+	changed.emit()
+	solved.emit()
+
+
 func _fill_solved() -> void:
 	var count := grid_size * grid_size
 	cells.resize(count)

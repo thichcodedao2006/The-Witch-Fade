@@ -98,7 +98,7 @@ func _ready() -> void:
 		_bind.duration = _lifetime + 0.5      # giới hạn an toàn; code tự gỡ lúc rễ héo
 
 	setup_hit_area(hit_area, data.get_power(level))
-	hit_area.ground_only = true                # quái bay không bị rễ đâm / trói
+	hit_area.ground_only = false               # rễ trồi cao: quái bay thấp cũng bị đâm / trói
 	fit_hit_area(hit_area)
 	_setup_wall()
 	_setup_bed()

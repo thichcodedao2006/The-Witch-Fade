@@ -52,13 +52,23 @@ func _ready() -> void:
 		return
 	if GameManager.current_spawn_id != "" and GameManager.current_spawn_id != "Default":
 		return
-	# Không ghi đè nếu người chơi đang Load Save cũ (WorldState đã có dữ liệu)
-	if not WorldState.to_dict().is_empty():
+	# Không ghi đè nếu người chơi đang Load Save cũ (WorldState đã có tiến độ thật).
+	# Bỏ qua cờ "cutscene.*": New Game từ Main Menu chiếu cutscene mở đầu (storybook_full)
+	# và cutscene đó bật cờ "cutscene.storybook_full" TRƯỚC khi wood.tscn được nạp.
+	if _has_real_progress():
 		return
 
 	_applied_this_boot = true
 	_apply_world_flags_sync()
 	call_deferred("_apply_post_ready")
+
+
+## WorldState có cờ nào ngoài cờ "đã xem cutscene" không (có → đang chơi tiếp / load save).
+func _has_real_progress() -> bool:
+	for key in WorldState.to_dict().keys():
+		if not String(key).begins_with("cutscene."):
+			return true
+	return false
 
 
 ## Đặt sẵn toàn bộ cờ WorldState đồng bộ ngay trước khi NPC / EnemyGroup / Cutscene / QuestPack chạy _ready().

@@ -24,6 +24,9 @@ const BIND_GROUPS := [
 ]
 
 @export var music_sample: AudioStream
+## Mục "Chuột" (độ nhạy, đảo trục Y, ô thử) ở trang Điều khiển. Tạm ẩn: game ngắm theo vị trí con trỏ
+## nên hai tuỳ chọn này chưa có tác dụng. Bật lại khi có camera xoay / kéo bằng chuột.
+@export var show_mouse_options := false
 @export var sfx_sample: AudioStream
 
 @onready var book: TWFBookFrame = $Book
@@ -58,6 +61,7 @@ var _preview_timer: SceneTreeTimer
 var _slots := {}            # action -> [Button, Button]
 var _labels := {}           # action -> nhãn tiếng Việt
 var _wait: Array = []       # [action, slot] đang chờ phím mới
+var _hover: Array = []      # [action, slot] ô phím đang rê chuột (hiện mô tả ở dòng Message)
 var _pad_pos := PAD_SIZE * 0.5
 var _trail_fade := 0.0
 
@@ -90,6 +94,10 @@ func _ready() -> void:
 		if not _syncing:
 			TWFSettings.set_value("controls", "invert_y", on))
 	pad.gui_input.connect(_on_pad_input)
+	for path in ["Controls/DropCap2", "Controls/TitleRest2", "Controls/Rule2", "Controls/Rows"]:
+		var n := get_node_or_null(path) as CanvasItem
+		if n:
+			n.visible = show_mouse_options
 	pad.mouse_entered.connect(func(): pad_hint.visible = false; Input.mouse_mode = Input.MOUSE_MODE_HIDDEN)
 	pad.mouse_exited.connect(_leave_pad)
 	# Nút chung
@@ -152,6 +160,7 @@ func close() -> void:
 func _finish_closing() -> void:
 	TWFSettings.save_settings()
 	_wait.clear()
+	_hover.clear()
 	_refresh_binds()
 	modal.visible = false
 	preview.stop()
@@ -256,7 +265,10 @@ func _build_binds() -> void:
 				b.custom_minimum_size = Vector2(96, 44)
 				b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 				b.clip_text = true
-				b.tooltip_text = "%s – phím %d" % [a[1], i + 1]
+				# Không dùng tooltip mặc định của Godot (khung TooltipPanel của theme dành cho
+				# bảng thông tin lớn, co nhỏ bị vỡ): mô tả hiện ở dòng Message dưới danh sách.
+				b.mouse_entered.connect(_on_bind_hover.bind(action, i, true))
+				b.mouse_exited.connect(_on_bind_hover.bind(action, i, false))
 				b.pressed.connect(_start_wait.bind(action, i))
 				row.add_child(b)
 				btns.append(b)
@@ -299,9 +311,25 @@ func _refresh_binds() -> void:
 			b.text = "…" if waiting else (txt if ev else "—")
 			b.modulate = Color(1, 1, 1, 0.45) if ev == null and not waiting \
 				else (CONFLICT_TINT if clashes.has(txt) else Color.WHITE)
+	_refresh_message(clashes)
+
+func _on_bind_hover(action: StringName, slot: int, on: bool) -> void:
+	if on:
+		_hover = [action, slot]
+	elif _hover.size() == 2 and _hover[0] == action and _hover[1] == slot:
+		_hover = []
+	_refresh_message(TWFSettings.conflicts())
+
+## Dòng hướng dẫn dưới danh sách phím. Ưu tiên: đang chờ phím > đang rê ô phím > phím trùng > gợi ý chung.
+func _refresh_message(clashes: Dictionary) -> void:
 	bind_msg.remove_theme_color_override("font_color")
 	if not _wait.is_empty():
 		bind_msg.text = "Nhấn phím mới cho “%s”… (Esc huỷ, Backspace xoá)" % _labels.get(_wait[0], _wait[0])
+	elif _hover.size() == 2:
+		var ev := TWFSettings.get_slot(_hover[0], _hover[1])
+		bind_msg.text = "%s · %s: %s — bấm để đổi." % [_labels.get(_hover[0], String(_hover[0])),
+			"Phím chính" if _hover[1] == 0 else "Phím phụ",
+			TWFSettings.event_text(ev) if ev else "(trống)"]
 	elif not clashes.is_empty():
 		var key: String = clashes.keys()[0]
 		var names: Array = (clashes[key] as Array).map(func(a): return _labels.get(a, String(a)))

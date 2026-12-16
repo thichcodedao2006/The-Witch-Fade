@@ -132,6 +132,21 @@ func stop_music(fade := DEFAULT_FADE) -> void:
 	_overrides.clear()
 	set_area_music(null, 0.0, fade)
 
+## Rời gameplay (về Main Menu): tắt sạch tiếng của thế giới — nhạc khu + nhạc đè (boss, cutscene),
+## âm môi trường, mọi SFX 2D/3D đang kêu, voice hội thoại. Nhạc menu do Main Menu tự bật sau đó.
+func stop_world_audio(fade := 0.5) -> void:
+	stop_music(fade)
+	for i in AMBIENCE_LAYERS:
+		set_ambience(null, 0.0, fade, i)
+	for p in _pool_3d:
+		if p.playing:
+			p.remove_meta(&"follow")
+			_fade(p, -80.0, fade, true)
+	for p in _pool_2d:
+		if p.playing:
+			_fade(p, -80.0, fade, true)
+	stop_dialog_voice(fade)
+
 ## Nhạc tạm đè lên nhạc khu (boss, vùng đặc biệt, cutscene). key để gỡ đúng cái.
 func push_music(key: StringName, stream: AudioStream, volume_db := 0.0, fade := 1.0) -> void:
 	_remove_override(key)

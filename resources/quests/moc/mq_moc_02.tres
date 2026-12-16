@@ -8,13 +8,13 @@
 script = ExtResource("2_flag")
 flag = "moc.trust.trials_done"
 required_count = 2
-description = "Hoàn thành 2 nhiệm vụ phụ giúp dân Làng Giao Thương rồi báo cáo Trưởng làng"
+description = "Hoàn thành 2 nhiệm vụ phụ giúp dân Xóm Giao Thương rồi báo cáo Trưởng làng"
 metadata/_custom_type_script = "uid://bjjm27e3cg61e"
 
 [resource]
 script = ExtResource("3_quest")
 id = &"mq_moc_02"
-title = "Chứng minh năng lực tại Làng Giao Thương"
+title = "Chứng minh năng lực tại Xóm Giao Thương"
 summary = "Trưởng làng Giao Thương cần thấy năng lực thực sự của cậu trước khi giao việc trọng đại. Hãy hoàn thành ít nhất 2 trong 3 nhiệm vụ phụ quanh làng (Thợ Thủ Công, Tráng Đinh hoặc Thợ Mộc) rồi quay lại báo cáo."
 objectives = Array[ExtResource("1_obj")]([SubResource("Obj_trials")])
 require_flags = Array[String](["quest.mq_moc_01.done"])

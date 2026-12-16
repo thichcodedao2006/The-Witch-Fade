@@ -133,7 +133,8 @@ func open() -> void:
 		return
 	_map.texture = source.map_texture
 	_map.size = source.map_texture.get_size()
-	_title.text = source.get_area_name()
+	var area := source.get_area_name()
+	_title.text = area if area != "" else "Bản đồ"     # ngoài mọi khu vực: tiêu đề chung
 	_rebuild_markers()
 	visible = true
 	if pause_game and GameManager.state == Constants.GameState.PLAYING:

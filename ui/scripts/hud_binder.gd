@@ -27,9 +27,9 @@ var _suppress_fish_toast: StringName = &""
 var quest_marker_interval := 0.25
 var _quest_marker_timer := 0.0
 var _quest_marker_ids := {}
-## Vùng khám phá người chơi đang đứng trong (mới nhất ở cuối) và tên khu vực trước khi vào.
+## Vùng khám phá người chơi đang đứng trong (mới nhất ở cuối). Nhãn tên dưới minimap = vùng mới nhất,
+## không đứng trong vùng nào thì để trống.
 var _zone_stack: Array = []
-var _base_area_name := ""
 	
 func _ready() -> void:
 	if hud == null:
@@ -191,8 +191,6 @@ func _on_discovery_zone_entered(z: Node, show_banner: bool) -> void:
 		hud.area_banner.show_banner(zone.area_name, zone.sub_text, "", -1.0)
 	_sync_place_labels()                       # tên hiện lên bản đồ ngay, không đợi lượt quét
 	if zone.set_area_label and zone.area_name != "":
-		if _zone_stack.is_empty():
-			_base_area_name = hud.minimap.get_area_name()
 		_zone_stack.erase(zone)
 		_zone_stack.append(zone)
 		hud.minimap.set_area_name(zone.area_name)
@@ -202,13 +200,12 @@ func _on_discovery_zone_exited(z: Node) -> void:
 		return
 	_zone_stack.erase(z)
 	_zone_stack = _zone_stack.filter(func(x): return is_instance_valid(x))
-	hud.minimap.set_area_name(_zone_stack.back().area_name if not _zone_stack.is_empty() else _base_area_name)
+	hud.minimap.set_area_name(_zone_stack.back().area_name if not _zone_stack.is_empty() else "")
 
-## Đổi map: bỏ hết vùng đang đứng, trả nhãn tên khu vực về như cũ.
+## Đổi map: bỏ hết vùng đang đứng, nhãn tên khu vực về trống.
 func _on_area_change_started() -> void:
-	if not _zone_stack.is_empty():
-		_zone_stack.clear()
-		hud.minimap.set_area_name(_base_area_name)
+	_zone_stack.clear()
+	hud.minimap.set_area_name("")
 
 func _on_damage_dealt(target: Node, result: DamageResult) -> void:
 	var node := target as Node3D

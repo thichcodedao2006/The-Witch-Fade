@@ -16,6 +16,8 @@ var _tween: Tween
 
 func _ready() -> void:
 	autoplay = false
+	if bus == &"Master":
+		bus = &"SFX"                            # chịu thanh trượt Hiệu ứng trong Cài đặt
 	EventBus.flag_changed.connect(_on_flag_changed)
 	_refresh()
 
