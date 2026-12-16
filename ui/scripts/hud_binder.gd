@@ -142,6 +142,7 @@ func _setup_world_map() -> void:
 		return
 	hud.world_map.can_open = func() -> bool:
 		return GameManager.state == Constants.GameState.PLAYING \
+			and hud.minimap_enabled \
 			and not DialogManager.is_running() \
 			and not CutsceneDirector.is_playing() \
 			and not (hud.book and hud.book.visible) \

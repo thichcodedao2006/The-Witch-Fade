@@ -113,6 +113,8 @@ const FEET_OFFSET := [Vector2(0, 162), Vector2(0, 162), Vector2(0, 194)]
 @export var final_letterbox_ratio := 0.12
 ## Người chơi không thể chết vì sét trong cảnh (máu tối thiểu 1).
 @export var final_bolt_nonlethal := true
+## Tiếng sấm mỗi tia sét của cảnh chuyển GĐ3 (id cue trong SoundLibrary; trống = im lặng).
+@export var final_bolt_cue: StringName = &"thunder_close"
 ## Aura bóng tối quanh thân suốt GĐ3 (ART-AURA3B/F billboard + vòng ART-AURA3G dán đất): hệ số so với pixel_size thân.
 @export var final_aura_scale := 1.17
 ## Tắt: GĐ3 không có mây đen / aura.
@@ -129,6 +131,8 @@ var _boss_fight_active := false
 var _visual_phase := 0
 var _shift_pending := false
 var _shifting := false
+## Cảnh chuyển GĐ3: kén vỡ, Mộc Hươu GĐ3 hiện ra (SummitWoodStagController bật nhạc GĐ3 tại đây).
+signal final_cocoon_burst
 var _shift_gen := 0
 var _shift_nodes: Array[Node] = []
 var _shift_min_health := 0.0
@@ -171,7 +175,7 @@ func _on_damage_dealt(target: Node, result: DamageResult) -> void:
 	if t == null or not t.is_in_group(Constants.Groups.PLAYER):
 		return
 	var pos := t.global_position + Vector3.UP * (player_hit_fx_height_px * 1.2 * vfx_pixel_size)
-	var spr := StagFx.spawn(get_tree().current_scene, player_hit_fx, phase, pos,
+	var spr := StagFx.spawn_pooled(get_tree().current_scene, player_hit_fx, phase, pos,
 			vfx_pixel_size * player_hit_fx_scale, randf() < 0.5)
 	if spr:
 		spr.no_depth_test = true
@@ -788,6 +792,7 @@ func _play_final_shift(gen: int, tag: String, px: float) -> void:
 	if not await _shift_wait(0.5, gen): return
 
 	# ---- vỡ kén, GĐ3 ----
+	final_cocoon_burst.emit()
 	ScreenFX.flash(1.0, 1.0, Color(1, 1, 1))
 	ScreenFX.shake(10.0)
 	var burst_at := lift_root.global_position
@@ -936,7 +941,9 @@ func _final_bolt(gen: int, index: int, delay: float, px: float) -> void:
 	if bolt:
 		bolt.no_depth_test = true
 		bolt.render_priority = 1
-	StagFx.spawn_ground(world, "ART-BOLTG3", 2, pos, px)
+	StagFx.spawn_ground_pooled(world, "ART-BOLTG3", 2, pos, px)
+	if final_bolt_cue != &"":
+		AudioManager.play_at(final_bolt_cue, pos)
 	ScreenFX.flash(0.22, 0.25, Color(0.91, 0.84, 1.0))
 	ScreenFX.shake(4.0)
 	if _storm:

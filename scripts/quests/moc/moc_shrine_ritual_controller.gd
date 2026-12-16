@@ -377,6 +377,9 @@ func _run_ritual_cutscene(player_node: Node3D) -> void:
 
 	# Trả camera, HUD, điều khiển & hoàn thành MQ-MOC-07 (tự mở MQ-MOC-08)
 	lb.hide_bars(0.6)
+	# Chuyển thẳng sang nhạc căng thẳng của đỉnh núi (SummitWoodStagController), không quay về nhạc khu.
+	# Đẩy nhạc mới lên trước rồi mới gỡ nhạc nghi lễ → chỉ crossfade 1 lần.
+	get_tree().call_group(&"moc_summit_controller", &"start_tension_audio", 2.0)
 	AudioManager.pop_music(RITUAL_MUSIC_KEY, 2.0)
 	await cam.end()
 	CutsceneDirector.show_hud(self)

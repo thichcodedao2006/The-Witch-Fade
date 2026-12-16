@@ -149,6 +149,13 @@ func _fx(base: String, pos: Vector3, mult := 1.0, flip := false, life := 0.0, ke
 		_spawned.append(spr)
 	return spr
 
+## VFX bắn-rồi-quên lấy từ pool (không trả về sprite → không ai giữ tham chiếu).
+func _fx_once(base: String, pos: Vector3, mult := 1.0, flip := false, life := 0.0) -> void:
+	StagFx.spawn_pooled(world(), base, _phase(), pos, _px(mult), flip, life)
+
+func _fx_ground_once(base: String, center: Vector3, mult := 1.0, life := 0.0) -> void:
+	StagFx.spawn_ground_pooled(world(), base, _phase(), _ground(center), _px(mult), life)
+
 ## VFX dán phẳng trên đất (mã ART-*G, vẽ từ trên xuống) tại center (đặt về cao độ sàn).
 func _fx_ground(base: String, center: Vector3, mult := 1.0, life := 0.0) -> AnimatedSprite3D:
 	return StagFx.spawn_ground(world(), base, _phase(), _ground(center), _px(mult), life)
@@ -227,9 +234,12 @@ func _apply_status(target: Node, st: StatusData) -> void:
 ## speed, range_m tính theo mét của artifact (đã đổi qua _m()).
 func _shoot(base: String, kind: StringName, dir: Vector3, speed: float, range_m: float, power: float,
 		mult := 1.0, pierce := false, statuses: Array[StatusData] = [], from := Vector3.INF) -> StagProjectile:
-	var p := PROJECTILE.instantiate() as StagProjectile
 	var origin := s.emit_point(kind) if from == Vector3.INF else from
 	var body_pos := Vector3(origin.x, s.global_position.y + CHEST, origin.z)
+	# Lấy từ kho PoolManager (đã nằm trong World tại body_pos); cấu hình xong mới launch().
+	var p := PoolManager.acquire(PROJECTILE, world(), body_pos) as StagProjectile
+	if p == null:
+		return null
 	p.direction = dir
 	p.speed = _m(speed)
 	p.max_distance = _m(range_m)
@@ -244,7 +254,7 @@ func _shoot(base: String, kind: StringName, dir: Vector3, speed: float, range_m:
 	p.statuses_on_hit = statuses
 	p.lift = maxf(origin.y - body_pos.y, 0.0) if from == Vector3.INF else 0.0
 	p.setup_visual(base, _phase(), _px(mult))
-	add_to_world(p, body_pos)
+	p.launch()
 	return p
 
 ## Ném 1 hạt MH-SEED theo vòng cung từ đỉnh đầu tới to (mặt đất), bay đúng t giây. Trả ThrowArc.

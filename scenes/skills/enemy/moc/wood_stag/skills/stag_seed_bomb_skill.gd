@@ -53,11 +53,11 @@ func _mine(pos: Vector3, land_in: float) -> void:
 	await get_tree().create_timer(fuse_time, false).timeout
 	if not is_instance_valid(s) or (s.health and s.health.is_dead):
 		return
-	StagFx.spawn(world(), "ART-HIT", phase, pos, _px())
-	StagFx.spawn(world(), "ART-SPOREPOP", phase, pos, _px())   # vỏ bào tử bung (sporePod từ 1,25 s)
+	StagFx.spawn_pooled(world(), "ART-HIT", phase, pos, _px())
+	StagFx.spawn_pooled(world(), "ART-SPOREPOP", phase, pos, _px())   # vỏ bào tử bung (sporePod từ 1,25 s)
 	# Nổ trên đất (groundBurst của artifact): vòng + vết nứt dán phẳng, cột sáng / bụi / mảnh billboard.
-	StagFx.spawn_ground(world(), "ART-BURSTG", phase, Vector3(pos.x, s.global_position.y, pos.z), _px())
-	StagFx.spawn(world(), "ART-BURSTA", phase, pos, _px())
+	StagFx.spawn_ground_pooled(world(), "ART-BURSTG", phase, Vector3(pos.x, s.global_position.y, pos.z), _px())
+	StagFx.spawn_pooled(world(), "ART-BURSTA", phase, pos, _px())
 	_blast(pos, _m(blast_radius), data.get_power(_level))
 	ScreenFX.shake(1.5)
 	var none: Array[StatusData] = []

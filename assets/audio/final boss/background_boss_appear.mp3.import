@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c0bkm5rgqe1k4"
+path="res://.godot/imported/background_boss_appear.mp3-6b55b5cd75f556a92d50f32f95628f9d.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/final boss/background_boss_appear.mp3"
+dest_files=["res://.godot/imported/background_boss_appear.mp3-6b55b5cd75f556a92d50f32f95628f9d.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -40,8 +40,13 @@ static func follow(parent: Node, node: Node3D, phase: int, pixel_size: float) ->
 	t._main = cs[0]
 	t._light = cs[1]
 	t._px = pixel_size
+	# Hạt / đạn pooled về kho thì rời cây (không bị free): thôi bám ngay, kẻo bám theo lượt dùng lại sau.
+	node.tree_exiting.connect(t._on_target_exiting, CONNECT_ONE_SHOT)
 	parent.add_child(t)
 	return t
+
+func _on_target_exiting() -> void:
+	target = null
 
 func _ready() -> void:
 	top_level = true
@@ -67,7 +72,7 @@ func _physics_process(delta: float) -> void:
 		_times.pop_back()
 	if _pts.size() < 2:
 		_imesh.clear_surfaces()
-		if not is_instance_valid(target):
+		if target == null or not is_instance_valid(target):
 			queue_free()
 		return
 	_draw()

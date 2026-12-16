@@ -73,10 +73,10 @@ func _fly(from: Vector3, to: Vector3) -> bool:
 
 func _land(at: Vector3) -> void:
 	_shake(shake_amount)
-	_fx_ground("ART-BURSTG", at, burst_scale)
-	_fx("ART-BURSTA", at, burst_scale)
-	_fx_ground("ART-SLAMG", at, slam_scale)
-	_fx("ART-SLAMA", at, slam_scale)
+	_fx_ground_once("ART-BURSTG", at, burst_scale)
+	_fx_once("ART-BURSTA", at, burst_scale)
+	_fx_ground_once("ART-SLAMG", at, slam_scale)
+	_fx_once("ART-SLAMA", at, slam_scale)
 	_blast(at, _m(stomp_radius), data.get_power(_level), data.get_knockback(_level))
 	for i in root_count:
 		var a := TAU * i / root_count

@@ -121,10 +121,10 @@ func _hole(pos: Vector3) -> void:
 		spr.queue_free()
 	# Nổ: groundBurst + SLAM (boom STAG-03) và nổ năng lượng BURST.
 	ScreenFX.shake(6.0)
-	StagFx.spawn_ground(world(), "ART-BURSTG", phase, _ground(pos), _px(burst_scale))
-	StagFx.spawn(world(), "ART-BURSTA", phase, pos, _px(burst_scale))
-	StagFx.spawn_ground(world(), "ART-SLAMG", phase, _ground(pos), _px(slam_scale))
-	StagFx.spawn(world(), "ART-SLAMA", phase, pos, _px(slam_scale))
+	StagFx.spawn_ground_pooled(world(), "ART-BURSTG", phase, _ground(pos), _px(burst_scale))
+	StagFx.spawn_pooled(world(), "ART-BURSTA", phase, pos, _px(burst_scale))
+	StagFx.spawn_ground_pooled(world(), "ART-SLAMG", phase, _ground(pos), _px(slam_scale))
+	StagFx.spawn_pooled(world(), "ART-SLAMA", phase, pos, _px(slam_scale))
 	var be := StagFx.spawn(world(), "ART-BURSTE", phase, pos, _px(burste_scale))
 	if be:
 		be.no_depth_test = true

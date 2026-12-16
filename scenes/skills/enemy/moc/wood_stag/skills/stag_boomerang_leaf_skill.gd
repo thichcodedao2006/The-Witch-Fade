@@ -38,6 +38,7 @@ func _run(_dir: Vector3, _target: Vector3) -> void:
 	var d := _dir_to(_target_pos())
 	var none: Array[StatusData] = []
 	var leaves: Array[StagProjectile] = []
+	var gens: Array[int] = []
 	for i in leaf_count:
 		var a := (i - (leaf_count - 1) * 0.5) * leaf_spread
 		# Tầm để rộng: lá tự hủy theo leaf_life / khi về tới boss (do _steer quản lý).
@@ -46,16 +47,17 @@ func _run(_dir: Vector3, _target: Vector3) -> void:
 		if p == null:
 			continue
 		leaves.append(p)
+		gens.append(p.pool_gen)
 		if p.sprite:
 			var tr := StagSeedTrail.follow(world(), p.sprite, _phase(), s.vfx_pixel_size)
 			if tr:
 				tr.width_px = trail_width_px
 	_shake(1.5)
-	_steer(leaves)
+	_steer(leaves, gens)
 	await _wait(after_wait)
 
 ## Lái lá quay về boss. Chạy độc lập với chiêu (chiêu xong lá vẫn bay về); chiêu bị hủy thì xóa lá.
-func _steer(leaves: Array[StagProjectile]) -> void:
+func _steer(leaves: Array[StagProjectile], gens: Array[int]) -> void:
 	var t := 0.0
 	while t < leaf_life:
 		await get_tree().physics_frame
@@ -65,8 +67,9 @@ func _steer(leaves: Array[StagProjectile]) -> void:
 			break
 		var home := s.global_position
 		var alive := false
-		for p in leaves:
-			if not is_instance_valid(p) or p.is_queued_for_deletion():
+		for i in leaves.size():
+			var p = leaves[i]
+			if not StagProjectile.is_live(p, gens[i]):   # trúng / hết tầm / đã về kho
 				continue
 			alive = true
 			if t <= return_delay:
@@ -78,9 +81,9 @@ func _steer(leaves: Array[StagProjectile]) -> void:
 				p._velocity += to / dist * _m(return_accel) * dt
 			p._velocity *= pow(return_damp, dt * 60.0)
 			if dist < _m(catch_radius) and t > catch_time:
-				p.queue_free()
+				p.despawn()
 		if not alive:
 			return
-	for p in leaves:
-		if is_instance_valid(p) and not p.is_queued_for_deletion():
-			p.queue_free()
+	for i in leaves.size():
+		if StagProjectile.is_live(leaves[i], gens[i]):
+			leaves[i].despawn()

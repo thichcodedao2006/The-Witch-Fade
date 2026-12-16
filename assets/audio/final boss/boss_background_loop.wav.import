@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bi86rr85sau0d"
+path="res://.godot/imported/boss_background_loop.wav-924e98accf93c9d2f7f9000bf3b4146c.sample"
+
+[deps]
+
+source_file="res://assets/audio/final boss/boss_background_loop.wav"
+dest_files=["res://.godot/imported/boss_background_loop.wav-924e98accf93c9d2f7f9000bf3b4146c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=2
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

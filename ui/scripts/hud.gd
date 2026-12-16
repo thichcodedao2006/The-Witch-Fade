@@ -40,6 +40,15 @@ const REACTION := preload("res://ui/scenes/hud/reaction_text.tscn")
 ## Khi chạy game: khung Root phủ kín cửa sổ và thu phóng đồng đều sao cho vùng thiết kế
 ## luôn tối thiểu 1920×1080 → tỉ lệ giữa các thành phần giữ nguyên.
 @export var fit_viewport := true
+## Khu dạng dungeon (tổ ong, hang…): ẩn minimap và không mở được bản đồ lớn (phím M).
+## Thêm đường dẫn scene vào đây, hoặc đặt metadata "hide_minimap" = true trên node gốc của scene.
+## (Ghi ở script thay vì trong từng level vì beehive / cave được dựng lại bằng tool.)
+@export var no_minimap_scenes: PackedStringArray = [
+	"res://levels/level1/beehive_interior.tscn",
+	"res://levels/level1/ritual_keeper_cave.tscn",
+]
+## false khi đang ở dungeon: minimap ẩn, phím M bị khóa (HudBinder đọc khi mở bản đồ).
+var minimap_enabled := true
 
 var _fishing_hud_hidden := false
 var _hud_fade_tween: Tween
@@ -57,8 +66,21 @@ func _ready() -> void:
 		CutsceneDirector.hud_hidden_changed.connect(_on_cutscene_hud_hidden_changed)
 		if world_map:
 			world_map.source = minimap
+		minimap_enabled = not _area_hides_minimap()
+		if minimap and not minimap_enabled:
+			minimap.visible = false
 		if CutsceneDirector.is_hud_hidden():
 			_apply_cutscene_hud_hidden(true, true)
+
+
+## HUD nằm ngay dưới node gốc của level: xét đường dẫn scene / metadata của node đó.
+func _area_hides_minimap() -> bool:
+	var area := get_parent()
+	if area == null:
+		return false
+	if area.get_meta(&"hide_minimap", false):
+		return true
+	return area.scene_file_path != "" and area.scene_file_path in no_minimap_scenes
 
 
 func _on_cutscene_hud_hidden_changed(hidden: bool) -> void:

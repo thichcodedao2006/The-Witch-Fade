@@ -48,13 +48,14 @@ func _run(_dir: Vector3, _target: Vector3) -> void:
 
 ## Dẫn một khối về phía người chơi. Chạy độc lập với chiêu; boss chết / chiêu bị hủy thì xóa khối.
 func _home(p: StagProjectile) -> void:
+	var gen := p.pool_gen
 	var t := 0.0
 	while t < orb_life:
 		await get_tree().physics_frame
-		if not is_instance_valid(p) or p.is_queued_for_deletion():
+		if not StagProjectile.is_live(p, gen):           # đã về kho / bị chiêu khác lấy lại
 			return
 		if _cancelled or not is_instance_valid(s) or (s.health and s.health.is_dead):
-			p.queue_free()
+			p.despawn()
 			return
 		var dt := get_physics_process_delta_time()
 		t += dt
@@ -71,5 +72,5 @@ func _home(p: StagProjectile) -> void:
 				var turn := clampf(cur.signed_angle_to(want.normalized(), Vector3.UP), -turn_rate * dt, turn_rate * dt)
 				cur = cur.rotated(Vector3.UP, turn)
 		p._velocity = cur * sp
-	if is_instance_valid(p):
-		p.queue_free()
+	if StagProjectile.is_live(p, gen):
+		p.despawn()
