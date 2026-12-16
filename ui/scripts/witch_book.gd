@@ -77,6 +77,7 @@ func _ready() -> void:
 	_setup_flip_rig()
 	_setup_transition_rig()
 	get_viewport().size_changed.connect(_fit_flip_layer)
+	DialogManager.dialog_started.connect(func(_t: String) -> void: close())
 	EventBus.game_state_changed.connect(_on_game_state_changed)
 
 func set_dock_control(ctrl: Control) -> void:
@@ -281,8 +282,13 @@ func _fit_flip_layer() -> void:
 func is_open() -> bool:
 	return visible
 
+## Đang hội thoại / cutscene: không cho mở sổ (chặn ngay tại sổ, không phụ thuộc can_open).
+func _blocked_by_story() -> bool:
+	return DialogManager.is_running() or CutsceneDirector.is_playing()
+
 func open(page_name: String) -> void:
-	if not visible and can_open.is_valid() and not bool(can_open.call()):
+	if not visible and (_blocked_by_story() \
+			or (can_open.is_valid() and not bool(can_open.call()))):
 		return
 	if not pages.has(page_name):
 		push_warning("TWFWitchBook: không có trang '%s'" % page_name)
@@ -730,6 +736,8 @@ func _input(e: InputEvent) -> void:
 func _unhandled_input(e: InputEvent) -> void:
 	# Esc không đóng sổ (Esc dành cho Cài đặt): Tab (open_book) vừa mở vừa đóng.
 	if e.is_echo():
+		return
+	if not visible and _blocked_by_story():
 		return
 	# Phím mở Sổ là action (mặc định Tab, đổi được trong Cài đặt → Điều khiển). Luôn mở trang Túi đồ.
 	if e.is_action_pressed(&"open_book"):

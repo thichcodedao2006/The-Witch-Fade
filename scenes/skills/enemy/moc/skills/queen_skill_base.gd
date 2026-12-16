@@ -295,6 +295,7 @@ func _fire(scene: PackedScene, dir: Vector3, speed: float, power: float, range_m
 	if p is QueenSpike and spr:
 		(p as QueenSpike).set_trail_points(10 if spr.animation == &"spr_spike_poison_big" else 7)
 	add_to_world(p, _sting_pos())
+	AudioManager.play_at(&"queen_energy_bullet", _sting_pos())
 	var kind := &"honey" if spr and spr.animation == &"spr_spike_honey" else &"poison"
 	QueenFx.muzzle(world(), _sting_pos() + dir * 0.4, dir, kind, size)
 	# Quầng tại STING r 22 px, a 0,9.

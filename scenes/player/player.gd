@@ -78,6 +78,7 @@ func _ready() -> void:
 func _on_leveled_up(_level: int, _points: int) -> void:
 	var vfx := LEVEL_UP_VFX.instantiate() as Node3D
 	add_child(vfx)
+	AudioManager.play_ui(&"player_level_up")   # tiếng lên cấp (không vị trí, luôn nghe rõ)
 		
 func _on_skill_cast(data: SkillData, _level: int) -> void:
 	if health and health.is_dead:

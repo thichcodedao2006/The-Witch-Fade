@@ -40,7 +40,9 @@
 [ext_resource type="Script" path="res://scripts/quests/quest_target.gd" id="38_iq85t"]
 [ext_resource type="Script" path="res://scripts/area/area_transition_zone.gd" id="39_fko1y"]
 [ext_resource type="Script" path="res://scripts/audio/area_audio.gd" id="40_wcoad"]
-[ext_resource type="AudioStream" path="res://assets/audio/Dfrank - A mysterious pass.wav" id="41_susy3"]
+[ext_resource type="AudioStream" path="res://assets/audio/cave/wind_cave_ambience.mp3" id="cave_wind"]
+[ext_resource type="AudioStream" path="res://assets/audio/cave/water_dropping_cave.mp3" id="cave_drip"]
+[ext_resource type="AudioStream" path="res://assets/audio/cave/river_flow_cave.mp3" id="cave_river"]
 
 [sub_resource type="Environment" id="Environment_sggl6"]
 background_mode = 1
@@ -899,7 +901,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.8)
 
 [node name="AreaAudio" type="Node" parent="." unique_id=1156372561]
 script = ExtResource("40_wcoad")
-music = ExtResource("41_susy3")
-music_volume_db = -2.0
+music = ExtResource("cave_river")
+music_volume_db = 6.0
+ambience = ExtResource("cave_wind")
+ambience_volume_db = -4.0
+ambience_2 = ExtResource("cave_drip")
+ambience_2_volume_db = -10.0
 
 [editable path="GameCamera"]
