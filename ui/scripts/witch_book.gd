@@ -7,6 +7,7 @@ class_name TWFWitchBook
 
 signal opened(page_name: String)
 signal closed
+signal open_denied
 
 const CURL_3D_SHADER := preload("res://ui/shaders/book_page_curl_3d.gdshader")
 const STATIC_3D_SHADER := preload("res://ui/shaders/book_page_static_3d.gdshader")
@@ -287,9 +288,12 @@ func _blocked_by_story() -> bool:
 	return DialogManager.is_running() or CutsceneDirector.is_playing()
 
 func open(page_name: String) -> void:
-	if not visible and (_blocked_by_story() \
-			or (can_open.is_valid() and not bool(can_open.call()))):
-		return
+	if not visible:
+		if _blocked_by_story():
+			return
+		if can_open.is_valid() and not bool(can_open.call()):
+			open_denied.emit()
+			return
 	if not pages.has(page_name):
 		push_warning("TWFWitchBook: không có trang '%s'" % page_name)
 		return

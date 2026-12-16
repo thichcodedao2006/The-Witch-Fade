@@ -1,7 +1,7 @@
-[gd_resource type="ArrayMesh" format=4]
+[gd_resource type="ArrayMesh" format=4 uid="uid://dpou2j8f5icw7"]
 
-[ext_resource type="Shader" path="res://assets/shaders/world/cave_rock_see_through.gdshader" id="1_fny72"]
-[ext_resource type="Texture2D" path="res://assets/nature_pack/Rocks_Diffuse.png" id="2_pylna"]
+[ext_resource type="Shader" uid="uid://dsywxo8t32g83" path="res://assets/shaders/world/cave_rock_see_through.gdshader" id="1_fny72"]
+[ext_resource type="Texture2D" uid="uid://da0hdb7eubvgb" path="res://assets/nature_pack/Rocks_Diffuse.png" id="2_pylna"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tatiq"]
 resource_name = "RitualCave_RockSeeThrough"

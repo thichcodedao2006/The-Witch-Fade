@@ -40,12 +40,15 @@ const REACTION := preload("res://ui/scenes/hud/reaction_text.tscn")
 ## Khi chạy game: khung Root phủ kín cửa sổ và thu phóng đồng đều sao cho vùng thiết kế
 ## luôn tối thiểu 1920×1080 → tỉ lệ giữa các thành phần giữ nguyên.
 @export var fit_viewport := true
+## Tắt ở dungeon / hang động để ẩn minimap và không cho mở bản đồ lớn (M).
+@export var map_enabled := true
 
 var _fishing_hud_hidden := false
 var _hud_fade_tween: Tween
 var _saved_hud_alphas: Dictionary = {}
 var _cutscene_hud_hidden := false
 var _cutscene_hud_tween: Tween
+var _map_enabled := true
 
 
 func _ready() -> void:
@@ -57,8 +60,20 @@ func _ready() -> void:
 		CutsceneDirector.hud_hidden_changed.connect(_on_cutscene_hud_hidden_changed)
 		if world_map:
 			world_map.source = minimap
+		set_map_enabled(map_enabled)
 		if CutsceneDirector.is_hud_hidden():
 			_apply_cutscene_hud_hidden(true, true)
+
+## Bật / tắt hệ thống bản đồ (minimap + bản đồ lớn M). Dùng để tắt trong dungeon và hang động.
+func set_map_enabled(enabled: bool) -> void:
+	_map_enabled = enabled
+	if minimap:
+		minimap.visible = enabled
+	if not enabled and world_map and world_map.visible:
+		world_map.close()
+
+func is_map_enabled() -> bool:
+	return _map_enabled
 
 
 func _on_cutscene_hud_hidden_changed(hidden: bool) -> void:
@@ -84,6 +99,8 @@ func _gameplay_hud_parts() -> Array[Control]:
 ## Các phần mà minigame câu cá cũng đang ẩn — hiện lại sau cutscene thì giữ ẩn nếu vẫn đang câu.
 func _gameplay_alpha(c: Control, hidden: bool) -> float:
 	if hidden:
+		return 0.0
+	if c == minimap and not _map_enabled:
 		return 0.0
 	if _fishing_hud_hidden and c in [tracker, player, minimap, skills, consumable_slot, quick_items, book_button, prompt, whisper_box]:
 		return 0.0

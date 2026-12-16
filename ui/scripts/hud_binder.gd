@@ -19,6 +19,13 @@ extends Node
 ## Độ cao chữ so với chân mục tiêu (m). Cao hơn số sát thương (1 m) để không đè nhau.
 @export var reaction_height := 2.0
 
+## Từ khóa đường dẫn scene thuộc dungeon / hang động: tự ẩn minimap và khóa phím M.
+const MAP_DISABLED_PATH_KEYWORDS: PackedStringArray = [
+	"cave",
+	"dungeon",
+	"interior",
+]
+
 var _player: PlayerCharacter
 var _inventory: ItemInventory
 var _boss: EnemyCharacter = null
@@ -56,6 +63,7 @@ func _ready() -> void:
 	EventBus.fishing_state_changed.connect(_on_fishing_state_changed)
 	EventBus.flag_changed.connect(_on_flag_changed)
 	EventBus.area_change_finished.connect(_refresh_consumable_slot.unbind(1))
+	EventBus.area_change_finished.connect(_refresh_map_availability.unbind(1))
 	for s in hud.quick_slots:
 		if s:
 			s.use_requested.connect(_use_quick_slot)
@@ -68,18 +76,22 @@ func _ready() -> void:
 	if hud.book:
 		# Chỉ mở sổ khi đang chơi bình thường: mở lúc chuyển map / cutscene / hội thoại thì
 		# các bước đó kết thúc sẽ set PLAYING → bỏ pause trong khi sổ vẫn mở.
+		# Trong trận đấu Boss (cú tạm biến mất): khóa mở Sổ Phù Thủy để không đổi chiêu/trang bị.
 		hud.book.can_open = func() -> bool:
 			return GameManager.state == Constants.GameState.PLAYING \
 				and not GameManager.is_changing_area() \
 				and not CutsceneDirector.is_playing() \
 				and not DialogManager.is_running() \
+				and _boss == null \
 				and not (hud.shop_binder and hud.shop_binder.is_shop_open())
+		hud.book.open_denied.connect(_on_book_open_denied)
 		if hud.book_button:
 			hud.book.set_dock_control(hud.book_button)
 			hud.book_button.pressed.connect(func(): hud.book.toggle("Túi đồ"))
 	bind_player(get_tree().get_first_node_in_group(Constants.Groups.PLAYER) as PlayerCharacter)
 	_redraw_tracker()
 	_refresh_consumable_slot()
+	_refresh_map_availability()
 	_setup_world_map.call_deferred()      # đợi HUD gán xong @onready
 
 # =================== Thuộc về Player: nối trực tiếp ===================
@@ -126,6 +138,8 @@ func _on_new_items_changed(has_new: bool) -> void:
 		hud.book.set_tab_new("Túi đồ", has_new)
 
 func _process(delta: float) -> void:
+	if not hud.is_map_enabled():
+		return
 	if _player and is_instance_valid(_player):
 		hud.minimap.set_player_position(
 			Vector2(_player.global_position.x, _player.global_position.z))
@@ -141,7 +155,8 @@ func _setup_world_map() -> void:
 	if hud.world_map == null:
 		return
 	hud.world_map.can_open = func() -> bool:
-		return GameManager.state == Constants.GameState.PLAYING \
+		return hud.is_map_enabled() \
+			and GameManager.state == Constants.GameState.PLAYING \
 			and not DialogManager.is_running() \
 			and not CutsceneDirector.is_playing() \
 			and not (hud.book and hud.book.visible) \
@@ -149,6 +164,29 @@ func _setup_world_map() -> void:
 			and not _picture_panel_open()
 	if hud.book:
 		hud.book.opened.connect(func(_page: String) -> void: hud.world_map.close())
+
+func _refresh_map_availability() -> void:
+	var enabled := hud.map_enabled and not _is_map_disabled_area()
+	hud.set_map_enabled(enabled)
+
+func _is_map_disabled_area() -> bool:
+	var area_path := GameManager.current_area_path
+	if area_path.is_empty():
+		var cur := get_tree().current_scene
+		if cur:
+			area_path = cur.scene_file_path
+	var lower := area_path.to_lower()
+	for kw in MAP_DISABLED_PATH_KEYWORDS:
+		if kw in lower:
+			return true
+	return false
+
+func _on_book_open_denied() -> void:
+	if _boss != null and is_instance_valid(_boss) \
+			and GameManager.state == Constants.GameState.PLAYING \
+			and not CutsceneDirector.is_playing() \
+			and not DialogManager.is_running():
+		hud.whisper("Không thể mở Sổ Phù Thủy khi đang giao chiến với Boss!", 2.2)
 
 ## Vẽ dấu nhiệm vụ (QuestIndicator trên NPC, QuestTarget trong level) lên minimap.
 func _sync_quest_markers() -> void:
@@ -314,6 +352,12 @@ func _on_boss_fight_started(boss: Node) -> void:
 		return
 	_unbind_boss()
 	_boss = e
+	if hud.book and hud.book.is_open():
+		hud.book.close()
+	if hud.world_map and hud.world_map.visible:
+		hud.world_map.close()
+	if hud.book_button and hud.book_button.book_icon:
+		hud.book_button.book_icon.modulate = Color(0.55, 0.55, 0.55, 0.85)
 	var boss_name := e.data.display_name if (e.data and e.data.display_name != "") else String(e.name)
 	var phase_percents: Array = []
 	if e.data:
@@ -336,6 +380,8 @@ func _on_boss_fight_ended(boss: Node) -> void:
 	if boss != _boss:
 		return
 	_unbind_boss()
+	if hud.book_button and hud.book_button.book_icon:
+		hud.book_button.book_icon.modulate = Color.WHITE
 	if hud.boss:
 		hud.boss.visible = false
 

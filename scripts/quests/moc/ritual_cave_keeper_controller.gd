@@ -15,6 +15,12 @@ extends Node3D
 @export var door_opened_flag: String = "moc.cave.door_opened"
 @export var at_shrine_flag: String = "moc.keeper.at_shrine"
 @export var start_06c_timeline: String = "ritual_keeper_06c_start"
+@export_group("Ghế ngồi Khoang 1")
+## Đặt Người giữ lễ ngồi đúng lên chiếc ghế đẩu gỗ cạnh đống lửa Khoang 1 (mesh tại (-3.25, 0.24, 7.35), cao 0.48 m).
+## Tắt nếu muốn dùng nguyên tọa độ của hideout_point.
+@export var use_stool_seat: bool = true
+@export var stool_seat_position: Vector3 = Vector3(-3.25, 0.30, 7.50)
+@export var stool_seat_direction: String = "down_right"
 
 var _moving_to_well: bool = false
 var _leaving_cave: bool = false
@@ -44,15 +50,27 @@ func _ready() -> void:
 
 
 func _place_at_hideout_immediate() -> void:
-	if hideout_point != null:
-		keeper_npc.global_position = hideout_point.global_position
-		keeper_npc.home_position = hideout_point.global_position
+	var seat_pos: Vector3
+	if use_stool_seat:
+		seat_pos = stool_seat_position
+	elif hideout_point != null:
+		seat_pos = hideout_point.global_position
+	else:
+		seat_pos = keeper_npc.global_position
+	# Tắt trọng lực trong lúc ngồi trên ghế đẩu (ghế không có collider riêng) để không tụt xuống sàn.
+	keeper_npc.gravity_enabled = not use_stool_seat
+	keeper_npc.velocity = Vector3.ZERO
+	keeper_npc.global_position = seat_pos
+	keeper_npc.home_position = seat_pos
+	if keeper_npc.has_method("reset_physics_interpolation"):
+		keeper_npc.reset_physics_interpolation()
 	keeper_npc.anim_idle = "sit"
-	keeper_npc.change_direction("down_right")
+	keeper_npc.change_direction(stool_seat_direction if stool_seat_direction != "" else "down_right")
 	keeper_npc.play("sit")
 
 
 func _place_at_well_immediate() -> void:
+	keeper_npc.gravity_enabled = true
 	if well_point != null:
 		keeper_npc.global_position = well_point.global_position
 		keeper_npc.home_position = well_point.global_position
@@ -76,6 +94,7 @@ func _move_keeper_to_well() -> void:
 	if well_point == null:
 		return
 	_moving_to_well = true
+	keeper_npc.gravity_enabled = true
 	keeper_npc.anim_idle = "idle"
 	# Chờ cánh cửa hạ xuống hẳn rồi đưa ông bước vào mật thất chờ sẵn cạnh Giếng Thiêng
 	await get_tree().create_timer(1.85).timeout
@@ -83,8 +102,9 @@ func _move_keeper_to_well() -> void:
 		return
 
 	var target_pos: Vector3 = well_point.global_position
-	# Bước qua khung cửa (0, 0.05, -15.6) rồi tiến tới cạnh Giếng Thiêng (-2.6, 0.05, -22.6)
+	# Bước xuống khỏi ghế (né đống lửa) → qua khung cửa (0, 0.05, -15.6) → cạnh Giếng Thiêng (-2.6, 0.05, -22.6)
 	var waypoints: Array[Vector3] = [
+		Vector3(-2.1, target_pos.y, 7.6),
 		Vector3(0.0, target_pos.y, -11.0),
 		Vector3(0.0, target_pos.y, -17.5),
 		target_pos,
