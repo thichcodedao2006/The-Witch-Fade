@@ -121,6 +121,47 @@ extends Node3D
 ## Tiếng gầm (file dài): nhỏ dần rồi tắt ngay trước thoại cuối.
 @export var roar_cue: StringName = &"wood_stag_roar"
 
+@export_group("Nhạc & tiếng nền")
+## Sau nghi lễ MQ-MOC-07 cho tới khi hạ Mộc Hươu: thay nhạc khu, tắt tiếng chim / côn trùng (lớp ambience).
+@export var tension_music: AudioStream = preload("res://assets/audio/final boss/fast_paced_dramatic.mp3")
+@export_range(-40.0, 12.0) var tension_music_db := -4.0
+## Bước qua ranh giới đỉnh núi: nhạc nhỏ dần rồi tắt hẳn trong bấy nhiêu giây.
+@export var tension_fade_out := 1.2
+## Tiếng tim đập (lặp) lúc người chơi bước vào đỉnh núi, tắt khi thực thể nói xong.
+@export var heartbeat_sound: AudioStream = preload("res://assets/audio/character/hearbeat.mp3")
+@export_range(-40.0, 12.0) var heartbeat_db := 0.0
+@export var heartbeat_fade_in := 0.8
+## Phát ngay sau câu "...ngay dưới chân ngươi." (cuối timeline arrive_timeline), giữ tới khi hạ Mộc Hươu.
+@export var boss_appear_music: AudioStream = preload("res://assets/audio/final boss/background_boss_appear.mp3")
+@export_range(-40.0, 12.0) var boss_appear_music_db := 0.0
+## Nhạc trận đánh: phát đoạn mở đầu 1 lần rồi tự chuyển sang đoạn lặp (không hở).
+## Đoạn start phải TẮT loop, đoạn loop phải BẬT loop (Forward) trong tab Import.
+@export var boss_fight_start_music: AudioStream = preload("res://assets/audio/final boss/boss_background_start.wav")
+@export var boss_fight_loop_music: AudioStream = preload("res://assets/audio/final boss/boss_background_loop.wav")
+@export_range(-40.0, 12.0) var boss_fight_music_db := 0.0
+## Thời gian chuyển từ nhạc Mộc Hươu xuất hiện sang nhạc trận đánh.
+@export var boss_fight_music_fade := 0.6
+## GĐ2 bị hạ (bắt đầu cảnh chuyển GĐ3): nhạc trận nhỏ dần rồi tắt hẳn trong bấy nhiêu giây.
+@export var phase3_silence_fade := 2.0
+## Nhạc GĐ3: bật lúc kén vỡ, phát đoạn start 1 lần rồi lặp đoạn loop.
+@export var phase3_start_music: AudioStream = preload("res://assets/audio/final boss/boss_phase3_background_start.mp3")
+@export var phase3_loop_music: AudioStream = preload("res://assets/audio/final boss/boss_phase3_background_loop.mp3")
+@export_range(-40.0, 12.0) var phase3_music_db := 0.0
+@export var phase3_music_fade := 0.3
+## Chờ bấy nhiêu giây sau lúc kén vỡ rồi mới vào nhạc GĐ3.
+@export var phase3_music_delay := 1.0
+
+## Khóa nhạc đè trong AudioManager (xếp chồng: căng thẳng → im lặng → Mộc Hươu xuất hiện).
+const MUSIC_TENSION := &"moc_summit_tension"
+const MUSIC_SILENCE := &"moc_summit_silence"
+const MUSIC_BOSS_APPEAR := &"moc_summit_boss_appear"
+const MUSIC_BOSS_FIGHT := &"moc_summit_boss_fight"
+const MUSIC_P3_SILENCE := &"moc_summit_p3_silence"
+const MUSIC_P3_FIGHT := &"moc_summit_p3_fight"
+## Thứ tự xếp chồng (dưới → trên). Gỡ theo đúng thứ tự này để chỉ chuyển bài 1 lần.
+const MUSIC_KEYS: Array[StringName] = [MUSIC_TENSION, MUSIC_SILENCE, MUSIC_BOSS_APPEAR, MUSIC_BOSS_FIGHT,
+	MUSIC_P3_SILENCE, MUSIC_P3_FIGHT]
+
 var _boss: EnemyCharacter = null
 var _fight_started: bool = false
 var _dimmed_by_us: bool = false
@@ -128,16 +169,27 @@ var _storm: StagStormSky = null
 var _boss_sprite_y := 0.0
 var _in_cutscene := false
 var _letterbox_shown := false
+var _heartbeat: AudioStreamPlayer = null
+var _boss_fight_stream: AudioStream = null
+var _phase3_stream: AudioStream = null
 
 
 func _ready() -> void:
+	add_to_group(&"moc_summit_controller")
 	if trigger_area != null and not trigger_area.body_entered.is_connected(_on_trigger_entered):
 		trigger_area.body_entered.connect(_on_trigger_entered)
 	if not EventBus.entity_died.is_connected(_on_entity_died):
 		EventBus.entity_died.connect(_on_entity_died)
+	if not EventBus.flag_changed.is_connected(_on_tension_flag_changed):
+		EventBus.flag_changed.connect(_on_tension_flag_changed)
+	# Deferred: chạy sau AreaAudio._ready() để đè nhạc khu (load save / hồi sinh khi đã xong nghi lễ).
+	call_deferred("_sync_tension_audio")
 
 
 func _exit_tree() -> void:
+	# AudioManager là autoload: nhạc đè sống qua đổi scene → gỡ hết. Vào lại wood.tscn thì _ready bật lại.
+	# Gỡ khóa dưới trước, khóa trên cùng sau cùng → chỉ chuyển bài 1 lần.
+	_pop_all_music(0.5)
 	if _dimmed_by_us:
 		_dimmed_by_us = false
 		ScreenFX.undim(0.15)
@@ -181,6 +233,8 @@ func _play_first_summon_intro(player: Node3D) -> void:
 	var world := _world()
 	var spawn := _spawn_position()
 	_begin_cutscene(player, true)
+	# Bước qua ranh giới: nhạc căng thẳng nhỏ dần rồi tắt hẳn
+	AudioManager.push_music(MUSIC_SILENCE, null, 0.0, tension_fade_out)
 	var lb := _get_letterbox()
 	lb.show_bars(0.12, 0.5)
 	_letterbox_shown = true
@@ -198,6 +252,7 @@ func _play_first_summon_intro(player: Node3D) -> void:
 	if not _alive():
 		return
 	cam.track(player, shoulder, empty_look, 2.2)
+	_start_heartbeat()
 	if player.has_method("walk_to_point"):
 		await player.walk_to_point(inspect, 0.55, 4.5, 0.4)
 	else:
@@ -217,6 +272,9 @@ func _play_first_summon_intro(player: Node3D) -> void:
 	await _play_dialog(arrive_timeline, player)
 	if not _alive():
 		return
+	# Thực thể vừa nói "...ngay dưới chân ngươi.": tắt tim đập, vào nhạc Mộc Hươu xuất hiện
+	_stop_heartbeat(0.5)
+	_push_boss_appear_music(0.4)
 
 	# ---- 2. Bất ngờ mặt đất rung lên ----
 	_play_cue(quake_cue, player.global_position)
@@ -379,6 +437,7 @@ func _play_short_reengage(player: Node3D) -> void:
 	var world := _world()
 	var spawn := _spawn_position()
 	_begin_cutscene(player, false)
+	_push_boss_appear_music(0.6)
 	_dimmed_by_us = true
 	ScreenFX.dim_world(storm_dim, 0.6)
 	_ensure_storm(0.9, 0.8)
@@ -432,6 +491,10 @@ func _spawn_boss_hidden(spawn_pos: Vector3) -> void:
 	stag.change_direction("down")
 	stag.visible = false
 	_boss = stag
+	if stag.has_signal(&"phase_changed"):
+		stag.phase_changed.connect(_on_boss_phase_changed)
+	if stag.has_signal(&"final_cocoon_burst"):
+		stag.connect(&"final_cocoon_burst", _on_boss_cocoon_burst)
 	var spr := _boss_sprite()
 	if spr != null:
 		_boss_sprite_y = spr.position.y
@@ -511,6 +574,7 @@ func _activate_boss(player: Node3D) -> void:
 					spr.set_instance_shader_parameter(&"dim_exempt", v),
 			reveal_glow, 0.0, 1.5)
 	_boss.visible = true
+	_push_boss_fight_music()
 	_boss.unlock_movement()
 	_boss.set(&"ai_paused", false)
 	if player != null and is_instance_valid(player):
@@ -535,6 +599,7 @@ func _handle_boss_defeated() -> void:
 	_dimmed_by_us = false
 	ScreenFX.undim(1.6)
 	_stop_storm(1.6)
+	_end_summit_audio(2.5)
 	if barrier != null:
 		barrier.unseal(true)
 	EventBus.toast_requested.emit(
@@ -607,6 +672,137 @@ func _stop_storm(time: float) -> void:
 	if _storm != null and is_instance_valid(_storm):
 		_storm.stop(time)
 	_storm = null
+
+
+# ============================== Nhạc & tiếng nền ==============================
+
+func _on_tension_flag_changed(flag: String, _value: Variant) -> void:
+	if flag == ritual_done_flag or flag == defeat_flag:
+		_sync_tension_audio()
+
+
+## Đã xong nghi lễ mà chưa hạ Mộc Hươu (và chưa vào cutscene đỉnh núi): bật nhạc căng thẳng.
+func _sync_tension_audio() -> void:
+	if not is_inside_tree() or _fight_started:
+		return
+	if WorldState.is_set(ritual_done_flag) and not WorldState.is_set(defeat_flag):
+		start_tension_audio(2.0)
+
+
+## Nhạc căng thẳng thay nhạc khu + tắt tiếng chim / côn trùng. Cutscene nghi lễ gọi qua group
+## "moc_summit_controller" ngay lúc kết thúc để chuyển thẳng sang, không quay về nhạc khu.
+func start_tension_audio(fade := 2.0) -> void:
+	if tension_music == null or _fight_started:
+		return
+	AudioManager.push_music(MUSIC_TENSION, tension_music, tension_music_db, fade)
+	_set_ambience_muted(true, fade)
+
+
+func _push_boss_appear_music(fade: float) -> void:
+	if boss_appear_music != null:
+		AudioManager.push_music(MUSIC_BOSS_APPEAR, boss_appear_music, boss_appear_music_db, fade)
+
+
+## Vào trận: đoạn start phát hết thì AudioStreamInteractive tự nhảy sang đoạn loop.
+func _push_boss_fight_music() -> void:
+	var stream := _get_boss_fight_stream()
+	if stream != null:
+		AudioManager.push_music(MUSIC_BOSS_FIGHT, stream, boss_fight_music_db, boss_fight_music_fade)
+
+
+## Giữ lại stream đã ghép để AudioManager nhận ra cùng bài, không phát lại từ đầu.
+func _get_boss_fight_stream() -> AudioStream:
+	if _boss_fight_stream == null:
+		_boss_fight_stream = _make_start_loop_stream(boss_fight_start_music, boss_fight_loop_music)
+	return _boss_fight_stream
+
+
+## GĐ2 bị hạ (phase 1 → 2, cảnh chuyển GĐ3 bắt đầu): nhạc trận nhỏ dần rồi tắt hẳn.
+func _on_boss_phase_changed(new_phase: int) -> void:
+	if new_phase >= 2 and _boss_valid() and not WorldState.is_set(defeat_flag):
+		AudioManager.push_music(MUSIC_P3_SILENCE, null, 0.0, phase3_silence_fade)
+
+
+## Kén vỡ, Mộc Hươu GĐ3 hiện ra: phát nhạc GĐ3 (start 1 lần → loop).
+func _on_boss_cocoon_burst() -> void:
+	if phase3_music_delay > 0.0:
+		await get_tree().create_timer(phase3_music_delay).timeout
+		if not is_inside_tree() or not _boss_valid() or WorldState.is_set(defeat_flag):
+			return
+	if _phase3_stream == null:
+		_phase3_stream = _make_start_loop_stream(phase3_start_music, phase3_loop_music)
+	if _phase3_stream != null:
+		AudioManager.push_music(MUSIC_P3_FIGHT, _phase3_stream, phase3_music_db, phase3_music_fade)
+
+
+## Ghép start → loop thành 1 stream: start phát hết thì AudioStreamInteractive tự nhảy sang loop (không hở).
+## Start phải TẮT loop, loop phải BẬT loop trong tab Import.
+func _make_start_loop_stream(start: AudioStream, loop: AudioStream) -> AudioStream:
+	if start == null:
+		return loop
+	if loop == null:
+		return start
+	var s := AudioStreamInteractive.new()
+	s.clip_count = 2
+	s.set_clip_name(0, &"start")
+	s.set_clip_stream(0, start)
+	s.set_clip_auto_advance(0, AudioStreamInteractive.AUTO_ADVANCE_ENABLED)
+	s.set_clip_auto_advance_next_clip(0, 1)
+	s.set_clip_name(1, &"loop")
+	s.set_clip_stream(1, loop)
+	s.initial_clip = 0
+	return s
+
+
+func _pop_all_music(fade: float) -> void:
+	for key in MUSIC_KEYS:
+		AudioManager.pop_music(key, fade)
+
+
+## Hạ Mộc Hươu: gỡ hết nhạc đè (trả nhạc khu) và bật lại âm môi trường.
+func _end_summit_audio(fade: float) -> void:
+	_stop_heartbeat(0.3)
+	_pop_all_music(fade)
+	_set_ambience_muted(false, fade)
+
+
+## Tắt / bật lại 2 lớp ambience của khu (lấy lại stream & âm lượng từ node AreaAudio của scene).
+func _set_ambience_muted(muted: bool, fade: float) -> void:
+	if muted:
+		AudioManager.set_ambience(null, 0.0, fade, 0)
+		AudioManager.set_ambience(null, 0.0, fade, 1)
+		return
+	for n in _world().get_children():
+		if n is AreaAudio:
+			var aa := n as AreaAudio
+			AudioManager.set_ambience(aa.ambience, aa.ambience_volume_db, fade, 0)
+			AudioManager.set_ambience(aa.ambience_2, aa.ambience_2_volume_db, fade, 1)
+			return
+
+
+## Tiếng tim đập không vị trí (bus SFX), lặp nhờ bật Loop trong tab Import.
+func _start_heartbeat() -> void:
+	if heartbeat_sound == null:
+		return
+	if _heartbeat == null or not is_instance_valid(_heartbeat):
+		_heartbeat = AudioStreamPlayer.new()
+		_heartbeat.name = "Heartbeat"
+		_heartbeat.bus = &"SFX"
+		add_child(_heartbeat)
+	_heartbeat.stream = heartbeat_sound
+	_heartbeat.volume_db = -60.0
+	_heartbeat.play()
+	create_tween().tween_property(_heartbeat, "volume_db", heartbeat_db, heartbeat_fade_in) \
+		.set_trans(Tween.TRANS_SINE)
+
+
+func _stop_heartbeat(fade_out := 0.5) -> void:
+	if _heartbeat == null or not is_instance_valid(_heartbeat) or not _heartbeat.playing:
+		return
+	var hb := _heartbeat
+	var tw := create_tween()
+	tw.tween_property(hb, "volume_db", -60.0, fade_out).set_trans(Tween.TRANS_SINE)
+	tw.tween_callback(hb.stop)
 
 
 # ============================== Tiện ích ==============================

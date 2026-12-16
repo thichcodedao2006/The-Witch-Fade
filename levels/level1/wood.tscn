@@ -258,24 +258,15 @@ shader_parameter/edge_fade = 12.0
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6mqv3"]
 resource_local_to_scene = true
 render_priority = 0
-shader = ExtResource("18_lft7l")
-shader_parameter/leaf_atlas = ExtResource("19_ktwwm")
-shader_parameter/zone_palette = 0
-shader_parameter/leaf_size_scale = 1.0
-shader_parameter/alpha_cutoff = 0.35
-shader_parameter/color_tint_a = Color(1, 1, 1, 1)
-shader_parameter/color_tint_b = Color(0.86, 0.98, 0.76, 1)
-shader_parameter/tint_strength = 0.35
-shader_parameter/brightness_variation = 0.14
-shader_parameter/tumble_speed = 2.2
-shader_parameter/sway_amplitude = 0.28
-shader_parameter/sway_frequency = 1.8
-shader_parameter/flutter_bend = 0.16
-shader_parameter/wind_direction = Vector2(1, 0.35)
-shader_parameter/rim_color = Color(1, 0.95, 0.78, 1)
-shader_parameter/rim_strength = 0.25
-shader_parameter/rim_power = 2.5
-shader_parameter/backlight_transmission = 0.2
+shader = ExtResource("7_swhve")
+shader_parameter/sprite_texture = ExtResource("8_swhve")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
+shader_parameter/dissolve_amount = 0.0
+shader_parameter/dissolve_edge_color = Color(1, 0.74, 0.28, 1)
+shader_parameter/dissolve_edge_width = 0.16
+shader_parameter/depth_bias = 0.0
+shader_parameter/depth_bias_height = 0.0
 
 [sub_resource type="Gradient" id="Gradient_leaf_life"]
 offsets = PackedFloat32Array(0, 0.12, 0.82, 1)
@@ -455,8 +446,7 @@ far = 300.0
 
 [node name="DevSkipToMocCastle" type="Node" parent="." unique_id=1894513901]
 script = ExtResource("115_dev_skip_moc")
-enabled = true
-start_stage = 2
+start_stage = 3
 
 [node name="GameCamera" parent="." unique_id=2093508524 instance=ExtResource("1_disul")]
 
@@ -561,7 +551,7 @@ cell_octant_size = 32
 data = {
 "cells": PackedInt32Array(155, 25, 17, 138, 27, 655377, 128, 28, 655376, 132, 31, 655376, 112, 32, 1048594, 130, 35, 1048593, 85, 51, 17, 82, 60, 18, 160, 63, 17, 92, 64, 16, 177, 82, 1048593, 129, 99, 16, 141, 107, 17, 127, 108, 655378, 65731, 88, 655377, 65689, 100, 655377, 38, 21, 655389, 35, 18, 1441821, 26, 20, 1441819, 19, 22, 655387, 17, 25, 655387, 12, 30, 655387, 8, 34, 1048603, 8, 37, 27, 8, 46, 655387, 11, 45, 1048603, -131054, 52, 655387, -131049, 49, 1441819, -131043, 49, 655387, -131036, 50, 655387, -131036, 51, 655387, -131030, 50, 655389, -131027, 23, 655389, 262163, 48, 655389, 393225, 37, 1048605, 393223, 26, 1048605, 393233, 23, 1048605, 327709, 20, 1048605, 327707, 43, 27, 327715, 47, 655387, 852000, 46, 655384, 851982, 39, 655384, 851981, 33, 1048600, 851978, 30, 1048600, 851978, 25, 1048602, 851982, 22, 1048602, 851989, 18, 26, 851995, 18, 1441818, 852004, 43, 24, -65386, 10, 65565, -130911, 9, 29, -130918, 6, 1441821, -130914, 13, 1048605, -130929, 13, 1048605, 458898, 9, 1048602, 458898, 14, 655386, 458904, 7, 655384, 458907, 7, 655384, 458909, 8, 655384, 458909, 10, 1048602, -327601, 12, 655389, -65474, 10, 1048605, -65458, 5, 1441821, -65453, 11, 1441820, 458818, 7, 1441817, 458815, 9, 1048600, 458822, 5, 1048600, 458828, 3, 24, 458832, 5, 24, 458835, 7, 1048601, 80, 11, 1048603, 66, 14, 1441819, 85, 16, 1441819, 87, 21, 1441817, 58, 17, 1441821, -131026, 39, 29, -131018, 37, 1441821, 63, 34, 1441821, -262079, 29, 655387, -262062, 21, 655387, -262080, 37, 655387, 458795, 41, 1048602, 458792, 41, 1048602, 327723, 45, 1441818, 327728, 43, 1441818, 458801, 40, 655386, 327733, 38, 655384, 327729, 37, 655384, 327734, 36, 1441817, 327745, 29, 1048601, 131143, 19, 1441817, 262210, 26, 1048601, 196678, 22, 1441818, 458820, 25, 1441809, 327744, 20, 655385, 327737, 21, 655388, 327730, 25, 655388, -65465, 33, 655386, -65467, 34, 1048602, 75, 33, 1048601, 75, 26, 1048601, 80, 25, 1048601, 77, 25, 1048601, 524350, 13, 1048600, 327722, 20, 1048604, 720935, 24, 1441817, 720933, 26, 655385, 524328, 38, 25, 655397, 38, 25, 720938, 28, 1441810, 720938, 27, 1441810, 196683, 17, 655384, 196685, 17, 655384, 65616, 33, 1048592, 65614, 33, 655376, 65615, 33, 655376, 786468, 21, 1441817, -65489, 71, 1441818, 851983, 41, 1441818, 851985, 44, 1441818, 851988, 48, 655386, 851989, 46, 1048602, 851994, 46, 1048602, 851999, 20, 655386, 852003, 20, 26, 852005, 26, 1048601, 852005, 39, 1441817, 45, 76, 1441818)
 }
-metadata/_editor_floor_ = Vector3(0, 0, 0)
+metadata/_editor_floor_ = Vector3(0, 16, 0)
 
 [node name="MapObjects" type="GridMap" parent="GridMap" unique_id=939288836]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -707,6 +697,7 @@ speed_scale = 0.8
 process_material = SubResource("ParticleProcessMaterial_bliyw")
 
 [node name="HUD" parent="." unique_id=238904527 instance=ExtResource("13_f8gpv")]
+no_minimap_scenes = null
 
 [node name="LauDai_02_ThanhLuyTron" parent="." unique_id=255772697 instance=ExtResource("18_fcgcq")]
 transform = Transform3D(-4.371139e-08, 0, -0.8, 0, 1, 0, 1, 0, -3.4969112e-08, 265, 3, 120)
@@ -1252,7 +1243,6 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 277.6958, 1.1, 174.65675)
 state_flag = "moc.bridge.fire_log_cleared"
 
 [node name="OpeningCutscene" parent="." unique_id=1992609552 instance=ExtResource("65_gatjw")]
-enabled = false
 
 [node name="WaterCut" parent="OpeningCutscene" index="4" unique_id=1203457018 node_paths=PackedStringArray("pcam")]
 pcam = NodePath("../../PhantomCamera/WaterCamera")

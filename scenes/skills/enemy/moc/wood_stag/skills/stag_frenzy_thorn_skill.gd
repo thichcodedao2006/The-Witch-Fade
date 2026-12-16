@@ -56,15 +56,15 @@ func _run(_dir: Vector3, _target: Vector3) -> void:
 ## Một rễ gai: giữ khung vết nứt tới khi còn THORN_LEAD giây, rồi chạy sheet; trúng trong root_hit_window.
 ## dmg < 0: dùng power của tres.
 func _thorn(pos: Vector3, tele: float, grp: Dictionary, dmg := -1.0) -> void:
-	var spr := StagFx.spawn(world(), "ART-THORN", _phase(), pos, _px(root_scale), randf() < 0.5)
+	var spr := StagFx.spawn_pooled(world(), "ART-THORN", _phase(), pos, _px(root_scale), randf() < 0.5)
+	var tok := StagFx.token(spr)
 	if spr:
 		spr.frame = 0
 		spr.speed_scale = 0.0
 	if not await _wait_free(maxf(tele - THORN_LEAD, 0.0)):
-		if is_instance_valid(spr):
-			spr.queue_free()
+		StagFx.release(spr, tok)
 		return
-	if is_instance_valid(spr):
+	if StagFx.is_live(spr, tok):
 		spr.speed_scale = 1.0
 	if not await _wait_free(minf(tele, THORN_LEAD)):
 		return

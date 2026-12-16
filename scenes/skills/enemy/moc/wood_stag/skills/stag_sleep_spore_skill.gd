@@ -57,8 +57,8 @@ func _run(_dir: Vector3, _target: Vector3) -> void:
 
 ## Vỏ bào tử nảy mầm (MHV SPORE): phần nứt đất dán phẳng + phần vỏ / lá / phấn đứng billboard.
 func _pod(pos: Vector3, mult: float) -> void:
-	_fx_ground("ART-SPOREG", pos, mult)
-	_fx("ART-SPOREA", pos, mult)
+	_fx_ground_once("ART-SPOREG", pos, mult)
+	_fx_once("ART-SPOREA", pos, mult)
 
 func _in_cone(origin: Vector3, d: Vector3, L: float) -> bool:
 	if not s.has_valid_target():

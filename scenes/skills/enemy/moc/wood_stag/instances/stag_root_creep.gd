@@ -35,11 +35,11 @@ func _run(pos: Vector3) -> void:
 	var px := boss.vfx_pixel_size
 	var world := boss.get_parent()
 	_bolt(world, phase, px, boss.emit_point(&"crown"), pos)
-	StagFx.spawn(world, "ART-THORNLONG", phase, pos, px * main_scale, randf() < 0.5)
+	StagFx.spawn_pooled(world, "ART-THORNLONG", phase, pos, px * main_scale, randf() < 0.5)
 	for i in side_count:
 		var a := randf() * TAU
 		var p := pos + Vector3(cos(a), 0.0, sin(a)) * boss.m(side_dist)
-		var spr := StagFx.spawn(world, "ART-THORNLONG", phase, p, px * side_scale, randf() < 0.5)
+		var spr := StagFx.spawn_pooled(world, "ART-THORNLONG", phase, p, px * side_scale, randf() < 0.5)
 		if spr:
 			spr.frame = int(tele * 30.0)   # bụi nhỏ không có vết nứt báo (artifact: rễ không gây sát thương)
 	await get_tree().create_timer(tele, false).timeout
@@ -83,7 +83,7 @@ func _bolt(world: Node, phase: int, px: float, from: Vector3, to: Vector3) -> vo
 	tw.tween_method(func(u: float) -> void:
 		orb.global_position = from.lerp(end, u) + Vector3.UP * sin(PI * u) * arc_h, 0.0, 1.0, bolt_time)
 	tw.tween_callback(func() -> void:
-		var hit := StagFx.spawn(world, "ART-HIT", phase, end, px * bolt_hit_scale, randf() < 0.5)
+		var hit := StagFx.spawn_pooled(world, "ART-HIT", phase, end, px * bolt_hit_scale, randf() < 0.5)
 		if hit:
 			hit.no_depth_test = true
 			hit.render_priority = 1

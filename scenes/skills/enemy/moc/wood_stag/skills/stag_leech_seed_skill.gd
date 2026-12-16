@@ -40,6 +40,6 @@ func _run(_dir: Vector3, _target: Vector3) -> void:
 			if snare:
 				snare.reparent(t)
 	# Nện đất khi hạt rơi: vòng xung kích + vết nứt dán phẳng trên đất, bụi / mảnh văng billboard.
-	_fx_ground("ART-SLAMG", to)
-	_fx("ART-SLAMA", to)
+	_fx_ground_once("ART-SLAMG", to)
+	_fx_once("ART-SLAMA", to)
 	await _wait(after_wait)

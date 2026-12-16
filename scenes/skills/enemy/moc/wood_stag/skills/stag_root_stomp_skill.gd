@@ -38,10 +38,10 @@ func _run(_dir: Vector3, _target: Vector3) -> void:
 	if not await _wait(tele_time):
 		return
 	# Giậm: nổ trên đất (vòng + vết nứt dán phẳng, cột sáng / bụi billboard) + sóng SLAM.
-	_fx_ground("ART-BURSTG", to, burst_scale)
-	_fx("ART-BURSTA", to, burst_scale)
-	_fx_ground("ART-SLAMG", to, slam_scale)
-	_fx("ART-SLAMA", to, slam_scale)
+	_fx_ground_once("ART-BURSTG", to, burst_scale)
+	_fx_once("ART-BURSTA", to, burst_scale)
+	_fx_ground_once("ART-SLAMG", to, slam_scale)
+	_fx_once("ART-SLAMA", to, slam_scale)
 	_shake(shake_amount)
 	_blast(to, _m(stomp_radius), data.get_power(_level), data.get_knockback(_level))
 	for j in root_count:
@@ -71,7 +71,7 @@ func _bolt(from: Vector3, to: Vector3, dur: float) -> void:
 		if not is_instance_valid(s):
 			orb.queue_free()
 			return
-		var hit := StagFx.spawn(world(), "ART-HIT", phase, end, _px(bolt_hit_scale), randf() < 0.5)
+		var hit := StagFx.spawn_pooled(world(), "ART-HIT", phase, end, _px(bolt_hit_scale), randf() < 0.5)
 		if hit:
 			hit.no_depth_test = true
 			hit.render_priority = 1
@@ -80,7 +80,7 @@ func _bolt(from: Vector3, to: Vector3, dur: float) -> void:
 ## Một rễ gai: sheet ART-THORN bắt đầu bằng root_tele giây vết nứt báo, rồi gai trồi lên.
 ## Chạy độc lập với chiêu (chiêu xong rễ vẫn đâm hết khung trúng).
 func _root(pos: Vector3) -> void:
-	StagFx.spawn(world(), "ART-THORN", _phase(), pos, _px(root_scale), randf() < 0.5)
+	StagFx.spawn_pooled(world(), "ART-THORN", _phase(), pos, _px(root_scale), randf() < 0.5)
 	if not await _wait_free(root_tele):
 		return
 	var left := root_hit_window

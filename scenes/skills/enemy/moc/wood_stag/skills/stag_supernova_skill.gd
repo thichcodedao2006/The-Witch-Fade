@@ -78,12 +78,12 @@ func _boom(center: Vector3, R: float) -> void:
 	_shake(10.0)
 	ScreenFX.flash(0.6, 0.5, Color(0.95, 0.9, 1.0))
 	var ph := _phase()
-	StagFx.spawn_ground(world(), "ART-BURSTG", ph, center, _px(burst_scale))
-	StagFx.spawn(world(), "ART-BURSTA", ph, center, _px(burst_scale))
-	StagFx.spawn_ground(world(), "ART-SLAMG", ph, center, _px(slam_scale))
-	StagFx.spawn(world(), "ART-SLAMA", ph, center, _px(slam_scale))
+	StagFx.spawn_ground_pooled(world(), "ART-BURSTG", ph, center, _px(burst_scale))
+	StagFx.spawn_pooled(world(), "ART-BURSTA", ph, center, _px(burst_scale))
+	StagFx.spawn_ground_pooled(world(), "ART-SLAMG", ph, center, _px(slam_scale))
+	StagFx.spawn_pooled(world(), "ART-SLAMA", ph, center, _px(slam_scale))
 	# NOVA: vòng sóng dán đất (sheet nửa độ phân giải → px × 2), sao đen, nổ năng lượng cao 60·S px.
-	StagFx.spawn_ground(world(), "ART-NOVAG", 2, center, _px(nova_sc * 2.0))
+	StagFx.spawn_ground_pooled(world(), "ART-NOVAG", 2, center, _px(nova_sc * 2.0))
 	var star := StagFx.spawn(world(), "ART-NOVASTAR", 2, center, _px(nova_sc))
 	if star:
 		star.no_depth_test = true

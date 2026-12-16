@@ -95,8 +95,8 @@ func _impact(world: Node, phase: int, px: float, pos: Vector3) -> void:
 	if not is_instance_valid(boss):
 		return
 	ScreenFX.shake(1.5)
-	StagFx.spawn_ground(world, "ART-SLAMG", phase, pos, px * slam_scale)
-	StagFx.spawn(world, "ART-SLAMA", phase, pos, px * slam_scale)
+	StagFx.spawn_ground_pooled(world, "ART-SLAMG", phase, pos, px * slam_scale)
+	StagFx.spawn_pooled(world, "ART-SLAMA", phase, pos, px * slam_scale)
 	if boss.health and boss.health.is_dead:
 		return
 	var b := AreaBlast.new()
