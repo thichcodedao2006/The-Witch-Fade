@@ -5,10 +5,10 @@ extends Node3D
 ## - Trước khi xong nghi lễ MQ-MOC-07 (moc.ritual.done) hoặc sau khi đã thắng (moc.summit.stag_defeated):
 ##   đỉnh núi trống yên bình, Mộc Hươu không xuất hiện, rào rễ cây mở.
 ## - Lần đầu bước lên đỉnh sau MQ-MOC-07 (bật moc.summit.reached + moc.summit.intro_seen) — cutscene:
-##     1. Máy đứng yên phía camera gameplay, xoay theo người chơi bước vào cao nguyên trống → thoại "yên ắng quá".
+##     1. Máy quay qua vai theo chân người chơi bước vào cao nguyên trống → thoại "yên ắng quá".
 ##     2. Bất ngờ mặt đất rung lên, nứt toác, bụi bốc quanh chân.
-##     3. Người chơi quay lại phía sau, máy xoay theo (vẫn đứng yên): rễ cây (BossArenaBarrier) trồi lên chặn lối xuống.
-##     4. Trời đất tối sầm (StagStormSky + dim), lùi máy ra toàn cảnh, sấm sét giáng quanh đỉnh núi.
+##     3. Camera quay lại phía sau: rễ cây (BossArenaBarrier) trồi lên chặn lối xuống.
+##     4. Trời đất tối sầm (StagStormSky + dim), máy vòng lại ra trước, cẩu lên toàn cảnh, sấm sét giáng quanh đỉnh núi.
 ##     5. Từng mảnh gỗ nhỏ bay tới ghép thành hình Mộc Hươu đang lơ lửng (WoodStagAssemblyFx).
 ##     6. Cận cảnh: hai mắt sáng rực lên.
 ##     7. Vỏ gỗ rung, nứt sáng rồi vỡ tung: rung màn, sóng xung kích, chớp sáng, một cơn gió thổi lá
@@ -22,9 +22,6 @@ extends Node3D
 ##
 ## Mọi góc máy tính tương đối theo BossSpawnPoint / vị trí người chơi nên không cần node camera trong scene;
 ## intro_cam (nếu gán) chỉ dùng làm vị trí góc toàn cảnh lúc trời tối sầm.
-## Người chơi và Mộc Hươu là sprite billboard vẽ cho góc nhìn gameplay (máy ở phía +Z nhìn về -Z): mọi góc máy
-## giữ ở phía đó, đổi khung bằng cách xoay / zoom / lùi tiến máy, KHÔNG vòng máy ra sau lưng hay sang ngang
-## nhân vật (sprite sẽ quay theo máy, giữ nguyên một khung hình → trông như ảnh dán).
 
 @export var wood_stag_scene: PackedScene
 @export var boss_spawn_point: Marker3D
@@ -71,22 +68,21 @@ extends Node3D
 
 @export_group("Máy quay")
 @export_range(5.0, 90.0, 0.5) var cam_fov := 30.0
-## Chỗ máy đứng suốt đoạn bước lên đỉnh → thoại → đất rung → quay lại nhìn rào rễ, tương đối điểm người chơi
-## dừng chân (thế giới: +X phải màn hình, +Z phía camera gameplay). Máy đứng yên ở đây, chỉ xoay / zoom.
-@export var vantage_offset := Vector3(3.0, 4.2, 13.0)
-## Lúc bước vào: máy xoay bám theo điểm cao bấy nhiêu mét trên chân người chơi, nhìn trước theo hướng đi.
-@export var walk_look_height := 1.2
-@export var walk_look_lead := 1.5
-## Thoại "yên ắng quá": nhìn xuống khoảng đất trống trước mặt người chơi bấy nhiêu mét để người chơi nằm
-## nửa trên khung (không bị hộp thoại che), zoom chậm vào arrive_fov trong lúc thoại.
-@export var arrive_look_ahead := 3.0
-@export var arrive_look_height := 0.2
-@export_range(5.0, 90.0, 0.5) var arrive_fov := 27.0
-## Quay lại nhìn rào rễ: điểm nhìn giữa người chơi (0) và rào (1), zoom rộng ra turn_fov để thấy cả hai.
-@export_range(0.0, 1.0, 0.01) var turn_look_blend := 0.5
-@export var turn_look_height := 1.8
-@export_range(5.0, 90.0, 0.5) var turn_fov := 45.0
-@export var turn_pan_time := 0.9
+## Góc qua vai lúc bước vào đỉnh: lùi sau người chơi / cao / lệch ngang (dương = lệch về phía +Z, phía camera gameplay).
+@export var shoulder_back := 7.0
+@export var shoulder_height := 3.3
+@export var shoulder_side := 2.2
+## Góc nghiêng ngang lúc người chơi dừng lại ngó quanh (thoại "yên ắng quá"): đứng lệch sang bên,
+## người chơi ở nửa trên khung để không bị hộp thoại che.
+@export var look_around_side := 7.5
+@export var look_around_back := 2.0
+@export var look_around_height := 2.0
+## Góc ngược (camera quay lại phía sau nhìn rễ cây chặn lối): đứng trước mặt người chơi bấy nhiêu mét.
+@export var reverse_front := 6.5
+@export var reverse_height := 2.4
+@export var reverse_side := 1.8
+## Thời gian cú quay lại phía sau. Ngắn quá (bản đầu 0,6 s) thì hướng nhìn đổi gần 180° quá nhanh, trông giật.
+@export_range(0.3, 3.0, 0.05) var reverse_turn_time := 0.9
 ## Toàn cảnh lúc trời tối (tương đối BossSpawnPoint) — chỉ dùng khi intro_cam trống.
 @export var storm_wide_offset := Vector3(9.0, 5.5, 27.0)
 ## Trung cảnh chính diện lúc các mảnh gỗ ghép hình (bắt đầu → đẩy máy vào), tương đối BossSpawnPoint.
@@ -189,18 +185,19 @@ func _play_first_summon_intro(player: Node3D) -> void:
 	lb.show_bars(0.12, 0.5)
 	_letterbox_shown = true
 
-	# ---- 1. Bước lên đỉnh: máy đứng yên phía camera gameplay, xoay theo người chơi tiến vào cao nguyên trống ----
+	# ---- 1. Bước lên đỉnh: máy qua vai bám theo người chơi tiến vào cao nguyên trống ----
 	var approach := _flat_dir(player.global_position, spawn)
+	var lateral := Vector3.UP.cross(approach)   # với bố cục hiện tại: +Z (phía camera gameplay)
 	var inspect := spawn - approach * inspect_distance
 	inspect.y = player.global_position.y
-	var vantage := inspect + vantage_offset
-	var walk_look := Vector3.UP * walk_look_height + approach * walk_look_lead
+	var shoulder := -approach * shoulder_back + Vector3.UP * shoulder_height + lateral * shoulder_side
+	var empty_look := spawn + Vector3.UP * 0.6
 
 	var cam := CinematicCamera.create(self, cam_fov)
-	await cam.begin(vantage, player.global_position + walk_look, 1.1)
+	await cam.begin(player.global_position + shoulder, empty_look, 1.1)
 	if not _alive():
 		return
-	cam.pan_follow(player, walk_look, 3.0)
+	cam.track(player, shoulder, empty_look, 2.2)
 	if player.has_method("walk_to_point"):
 		await player.walk_to_point(inspect, 0.55, 4.5, 0.4)
 	else:
@@ -208,13 +205,15 @@ func _play_first_summon_intro(player: Node3D) -> void:
 	if not _alive():
 		return
 	_face(player, spawn)
-	# Dừng chân ngó quanh: máy xoay sang khoảng đỉnh núi trống trước mặt, nhìn hơi chúc xuống đất để người
-	# chơi nằm nửa trên khung (hộp thoại ở nửa dưới không che), zoom chậm vào trong lúc thoại
+	# Dừng chân ngó quanh: máy lia ngang ra góc nghiêng — người chơi bên phải khung, khoảng đỉnh núi trống
+	# trước mặt ở giữa/trái; khung nhìn ngang tầm để hộp thoại (nửa dưới màn hình) không che người chơi
 	var p := player.global_position
-	await cam.pan_to(p + approach * arrive_look_ahead + Vector3.UP * arrive_look_height, 1.2)
+	var around_pos := p + lateral * look_around_side - approach * look_around_back + Vector3.UP * look_around_height
+	var around_look := p + approach * 2.0 + Vector3.UP * 0.4
+	await cam.arc_to(p, around_pos, around_look, 1.2)
 	if not _alive():
 		return
-	cam.zoom_to(arrive_fov, 6.0)
+	cam.move_to(around_pos + approach * 1.0, around_look + approach * 0.5, 6.0)
 	await _play_dialog(arrive_timeline, player)
 	if not _alive():
 		return
@@ -228,28 +227,25 @@ func _play_first_summon_intro(player: Node3D) -> void:
 	if not _alive():
 		return
 
-	# ---- 3. Người chơi quay lại phía sau, máy xoay theo (vẫn đứng yên, zoom rộng): rễ cây mọc lên chặn lối ----
+	# ---- 3. Camera quay lại phía sau: rễ cây mọc lên chặn lối ----
 	var gate := barrier.global_position if barrier != null else player.global_position - approach * 12.0
 	_face(player, gate)
-	p = player.global_position
-	var turn_look := p.lerp(gate, turn_look_blend)
-	turn_look.y = p.y + turn_look_height
-	cam.zoom_to(turn_fov, turn_pan_time, Tween.TRANS_SINE, Tween.EASE_IN_OUT)
-	await cam.pan_to(turn_look, turn_pan_time, Tween.TRANS_SINE, Tween.EASE_IN_OUT)
+	var reverse_pos := player.global_position + approach * reverse_front \
+		+ Vector3.UP * reverse_height + lateral * reverse_side
+	await cam.arc_to(player.global_position, reverse_pos, gate + Vector3.UP * 1.6, reverse_turn_time,
+		Tween.TRANS_SINE, Tween.EASE_IN_OUT)
 	if not _alive():
 		return
 	if barrier != null:
 		barrier.seal(true)
 	_play_cue_for(barrier_cue, gate, barrier_sound_time)
-	# trôi nhẹ về phía rào trong lúc rễ trồi lên (người chơi vẫn trong khung)
-	var drift_look := p.lerp(gate, minf(turn_look_blend + 0.08, 1.0))
-	drift_look.y = p.y + turn_look_height + 0.3
-	cam.pan_to(drift_look, 1.3, Tween.TRANS_SINE, Tween.EASE_OUT)
+	cam.move_to(reverse_pos + (gate - reverse_pos).normalized() * 1.4, gate + Vector3.UP * 2.2, 1.3,
+		Tween.TRANS_SINE, Tween.EASE_OUT)
 	await _wait(1.25)
 	if not _alive():
 		return
 
-	# ---- 4. Trời đất tối sầm, đất rung, sấm sét — lùi máy ra toàn cảnh đỉnh núi (vẫn phía camera gameplay) ----
+	# ---- 4. Trời đất tối sầm, đất rung, sấm sét — máy vòng lại ra trước, cẩu lên toàn cảnh đỉnh núi ----
 	_dimmed_by_us = true
 	ScreenFX.dim_world(storm_dim, 1.6)
 	_ensure_storm(1.0, 1.8)
@@ -259,8 +255,7 @@ func _play_first_summon_intro(player: Node3D) -> void:
 	if wide_from_intro_cam and intro_cam != null:
 		wide_pos = intro_cam.global_position
 	var wide_look := (spawn + player.global_position) * 0.5 + Vector3.UP * 3.5
-	cam.zoom_to(cam_fov, 2.6, Tween.TRANS_SINE, Tween.EASE_IN_OUT)
-	cam.move_to(wide_pos, wide_look, 2.6, Tween.TRANS_SINE, Tween.EASE_IN_OUT)
+	cam.arc_to(player.global_position, wide_pos, wide_look, 2.6, Tween.TRANS_SINE, Tween.EASE_IN_OUT)
 	await _wait(0.9)
 	if not _alive():
 		return

@@ -10,8 +10,6 @@ extends Node
 ## Dự án bật physics interpolation nên PhantomCameraHost chép góc máy sang Camera3D ở _physics_process.
 ## Mọi chuyển động máy ở đây (tween, bám theo) vì thế cũng chạy theo nhịp physics: nếu chạy theo khung
 ## hình (idle), host lấy mẫu lệch nhịp → máy giật rõ ở các cú lia nhanh.
-## Nhân vật là sprite billboard vẽ cho góc nhìn gameplay (phía +Z): muốn hình nhân vật tự nhiên thì
-## dùng pan_to / pan_follow (máy đứng yên, chỉ xoay) thay vì đưa máy vòng ra sau lưng nhân vật.
 ##
 ## Dùng:
 ##   var cam := CinematicCamera.create(self, 30.0)
@@ -37,8 +35,6 @@ var _track: Node3D
 var _track_offset := Vector3.ZERO
 var _track_look := Vector3.ZERO
 var _track_smooth := 3.0
-## true: máy đứng yên, chỉ điểm nhìn bám theo _track (pan_follow).
-var _track_pan_only := false
 ## Vừa cắt cảnh: chờ host chép góc máy mới sang Camera3D rồi xóa nội suy (không lướt qua khung trung gian).
 var _snap_pending := false
 
@@ -173,43 +169,12 @@ func zoom_to(new_fov: float, duration: float, trans := Tween.TRANS_SINE, ease :=
 	_fov_tw.tween_method(_set_fov, pcam.fov, new_fov, duration)
 
 
-## Xoay máy tại chỗ (pan / tilt) sang nhìn look: vị trí giữ nguyên, hướng nhìn nội suy theo góc
-## (đều hơn nội suy điểm nhìn khi hai điểm cách máy khác xa nhau).
-func pan_to(look: Vector3, duration: float,
-		trans := Tween.TRANS_SINE, ease := Tween.EASE_IN_OUT) -> void:
-	var pos := _pos
-	var from_dir := _look - pos
-	var to_dir := look - pos
-	if from_dir.length_squared() < 0.0001 or to_dir.length_squared() < 0.0001:
-		await move_to(pos, look, duration, trans, ease)
-		return
-	var from_len := from_dir.length()
-	var to_len := to_dir.length()
-	var a := from_dir / from_len
-	var b := to_dir / to_len
-	await _run(func(t: float) -> void:
-		_apply(pos, pos + a.slerp(b, t) * lerpf(from_len, to_len, t)),
-		duration, trans, ease)
-
-
-## Máy đứng yên, chỉ xoay theo target (điểm nhìn = target + look_offset, có độ trễ mượt).
-## Dừng khi gọi cut / move_to / pan_to / arc_to / orbit / track / stop_tracking. Không chờ.
-func pan_follow(target: Node3D, look_offset := Vector3.ZERO, smooth := 3.0) -> void:
-	if _move_tw and _move_tw.is_valid():
-		_move_tw.kill()
-	_track = target
-	_track_pan_only = true
-	_track_offset = look_offset
-	_track_smooth = maxf(smooth, 0.1)
-
-
 ## Máy bám theo target (camera = target + offset, có độ trễ mượt), điểm nhìn trượt dần về look.
 ## Dừng khi gọi cut / move_to / arc_to / orbit / stop_tracking. Không chờ.
 func track(target: Node3D, offset: Vector3, look: Vector3, smooth := 3.0) -> void:
 	if _move_tw and _move_tw.is_valid():
 		_move_tw.kill()
 	_track = target
-	_track_pan_only = false
 	_track_offset = offset
 	_track_look = look
 	_track_smooth = maxf(smooth, 0.1)
@@ -231,10 +196,7 @@ func _physics_process(delta: float) -> void:
 		_track = null
 		return
 	var k := 1.0 - exp(-_track_smooth * delta)
-	if _track_pan_only:
-		_apply(_pos, _look.lerp(_track.global_position + _track_offset, k))
-	else:
-		_apply(_pos.lerp(_track.global_position + _track_offset, k), _look.lerp(_track_look, k))
+	_apply(_pos.lerp(_track.global_position + _track_offset, k), _look.lerp(_track_look, k))
 
 
 func get_position() -> Vector3:
