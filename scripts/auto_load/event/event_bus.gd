@@ -54,3 +54,11 @@ signal toast_requested(icon: Texture2D, text: String, sub_text: String, kind: St
 # --- Shop ---
 signal shop_opened(shop_data: ShopData, shop_camera: Node3D)
 signal shop_closed(shop_data: ShopData)
+
+# --- Picture puzzle ---
+## Mở panel xem tranh cỡ lớn (chỉ để ngắm). PicturePanelBinder (HUD) nghe.
+signal picture_view_requested(texture: Texture2D)
+## Mở panel ghép tranh trượt trên board của bên gọi. PicturePanelBinder (HUD) nghe.
+signal sliding_puzzle_requested(board: SlidingPuzzleBoard, texture: Texture2D)
+## Panel tranh (xem hoặc ghép) vừa đóng hẳn, điều khiển đã trả lại cho người chơi.
+signal picture_panel_closed

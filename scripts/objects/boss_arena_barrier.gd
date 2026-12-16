@@ -16,6 +16,9 @@ const CLAY_TEX_PATH := "res://assets/meshes/beehive/tex_hive_clay.png"
 @export var barrier_height := 6.5
 @export var barrier_thickness := 1.6
 @export var defeat_flag := "moc.miniboss.defeated"
+## Dùng cho đấu trường ngoài trời (Đỉnh Rừng Mộc Linh): mọi cụm rễ mọc cong từ mặt đất (không cụt đầu lơ lửng),
+## pháp tuyến hướng ra ngoài đón nắng chuẩn và ánh rêu linh lực xanh lục bảo.
+@export var outdoor_forest_style := false
 
 var is_sealed := false
 
@@ -161,6 +164,10 @@ func _build_root_visuals() -> void:
 	if bark_tex == null:
 		bark_tex = load(CLAY_TEX_PATH) as Texture2D
 
+	if outdoor_forest_style:
+		_build_outdoor_forest_roots(bark_tex)
+		return
+
 	var root_mat := _make_root_material(bark_tex, Color(0.48, 0.32, 0.20, 1.0), 0.94)
 	var dark_root_mat := _make_root_material(bark_tex, Color(0.36, 0.23, 0.15, 1.0), 0.96)
 
@@ -197,7 +204,56 @@ func _build_root_visuals() -> void:
 	_add_root_group("EastRoots", east_curves, dark_root_mat, Vector3.ZERO, Vector3(barrier_width * 0.45, -h * 0.35, 0.0))
 
 
-func _add_root_group(group_name: String, curves: Array, mat: Material, open_pos: Vector3, hide_offset: Vector3) -> void:
+func _build_outdoor_forest_roots(bark_tex: Texture2D) -> void:
+	var bark_light := _make_outdoor_bark_material(bark_tex, Color(0.88, 0.76, 0.56, 1.0), Color(0.14, 0.38, 0.20), 0.32)
+	var bark_moss := _make_outdoor_bark_material(bark_tex, Color(0.62, 0.68, 0.44, 1.0), Color(0.18, 0.52, 0.26), 0.42)
+
+	var hw := barrier_width * 0.48
+	var h := barrier_height * 0.88
+
+	# Cụm giữa: các vòm rễ cổ thụ mọc từ nền đá vươn chéo đan vào nhau, ngọn thuôn nhọn tự nhiên
+	var center_curves: Array = [
+		[_sample_curve(Vector3(-hw * 0.42, -0.55, 0.24), Vector3(-hw * 0.08, h * 0.58, -0.26), Vector3(hw * 0.28, h * 0.96, 0.14), 11, 0.22, 1.1), 0.58, 0.09],
+		[_sample_curve(Vector3(hw * 0.40, -0.55, -0.22), Vector3(hw * 0.06, h * 0.62, 0.28), Vector3(-hw * 0.30, h * 0.94, -0.14), 11, 0.22, 2.7), 0.56, 0.09],
+		[_sample_curve(Vector3(-hw * 0.12, -0.55, -0.30), Vector3(hw * 0.14, h * 0.52, 0.22), Vector3(-hw * 0.06, h * 1.04, -0.08), 11, 0.24, 4.3), 0.54, 0.08],
+		[_sample_curve(Vector3(hw * 0.16, -0.55, 0.28), Vector3(-hw * 0.18, h * 0.46, -0.24), Vector3(hw * 0.08, h * 0.98, 0.10), 11, 0.24, 5.9), 0.52, 0.08],
+		[_sample_curve(Vector3(-hw * 0.52, -0.55, -0.18), Vector3(0.0, h * 0.44, 0.26), Vector3(hw * 0.52, -0.55, -0.18), 12, 0.18, 7.1), 0.46, 0.42],
+	]
+	_add_root_group("CenterRoots", center_curves, bark_light, Vector3.ZERO, Vector3(0.0, -h * 1.05, 0.0), true)
+
+	# Cụm cánh trái (từ nền đất bên trái vươn vòm vào giữa, không có đầu cắt lơ lửng)
+	var left_curves: Array = [
+		[_sample_curve(Vector3(-hw * 0.96, -0.55, 0.18), Vector3(-hw * 0.68, h * 0.54, -0.24), Vector3(-hw * 0.32, h * 0.84, 0.16), 10, 0.20, 9.2), 0.52, 0.08],
+		[_sample_curve(Vector3(-hw * 0.78, -0.55, -0.22), Vector3(-hw * 0.48, h * 0.48, 0.26), Vector3(-hw * 0.14, h * 0.78, -0.12), 10, 0.20, 11.4), 0.48, 0.08],
+		[_sample_curve(Vector3(-hw * 1.02, -0.55, -0.10), Vector3(-hw * 0.82, h * 0.36, 0.22), Vector3(-hw * 0.56, h * 0.68, -0.16), 9, 0.18, 13.6), 0.44, 0.07],
+		[_sample_curve(Vector3(-hw * 0.92, -0.55, 0.26), Vector3(-hw * 0.50, h * 0.32, -0.20), Vector3(-hw * 0.08, -0.55, 0.20), 11, 0.16, 15.1), 0.40, 0.36],
+	]
+	_add_root_group("WestRoots", left_curves, bark_moss, Vector3.ZERO, Vector3(0.0, -h * 1.0, 0.0), true)
+
+	# Cụm cánh phải (từ nền đất bên phải vươn vòm đối xứng)
+	var right_curves: Array = [
+		[_sample_curve(Vector3(hw * 0.96, -0.55, -0.18), Vector3(hw * 0.68, h * 0.56, 0.24), Vector3(hw * 0.30, h * 0.86, -0.16), 10, 0.20, 17.3), 0.52, 0.08],
+		[_sample_curve(Vector3(hw * 0.78, -0.55, 0.22), Vector3(hw * 0.48, h * 0.48, -0.26), Vector3(hw * 0.12, h * 0.76, 0.12), 10, 0.20, 19.5), 0.48, 0.08],
+		[_sample_curve(Vector3(hw * 1.02, -0.55, 0.10), Vector3(hw * 0.82, h * 0.38, -0.22), Vector3(hw * 0.54, h * 0.70, 0.16), 9, 0.18, 21.7), 0.44, 0.07],
+		[_sample_curve(Vector3(hw * 0.92, -0.55, -0.26), Vector3(hw * 0.50, h * 0.34, 0.20), Vector3(hw * 0.08, -0.55, -0.20), 11, 0.16, 23.2), 0.40, 0.36],
+	]
+	_add_root_group("EastRoots", right_curves, bark_moss, Vector3.ZERO, Vector3(0.0, -h * 1.0, 0.0), true)
+
+
+func _make_outdoor_bark_material(tex: Texture2D, tint: Color, glow: Color, glow_energy: float) -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_texture = tex
+	mat.albedo_color = tint
+	mat.vertex_color_use_as_albedo = true
+	mat.roughness = 0.88
+	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	mat.emission_enabled = true
+	mat.emission = glow
+	mat.emission_energy_multiplier = glow_energy
+	return mat
+
+
+func _add_root_group(group_name: String, curves: Array, mat: Material, open_pos: Vector3, hide_offset: Vector3, flip_winding: bool = false) -> void:
 	var holder := Node3D.new()
 	holder.name = group_name
 	holder.set_meta(&"open_pos", open_pos)
@@ -209,7 +265,7 @@ func _add_root_group(group_name: String, curves: Array, mat: Material, open_pos:
 		var pts: Array = entry[0]
 		var r0: float = entry[1]
 		var r1: float = entry[2]
-		_emit_root_tube(st, pts, r0, r1)
+		_emit_root_tube(st, pts, r0, r1, flip_winding)
 	st.generate_normals()
 	var mesh := st.commit()
 	mesh.surface_set_material(0, mat)
@@ -250,7 +306,7 @@ func _sample_curve(p0: Vector3, p1: Vector3, p2: Vector3, steps: int, wobble: fl
 
 
 ## Sinh ống rễ sần sùi (cùng kỹ thuật _emit_root_tube trong build_beehive_interior.gd, thêm mấu sần tự nhiên).
-func _emit_root_tube(st: SurfaceTool, pts: Array, r0: float, r1: float) -> void:
+func _emit_root_tube(st: SurfaceTool, pts: Array, r0: float, r1: float, flip_winding: bool = false) -> void:
 	var segs := 8
 	var rings: Array = []
 	var cum_len := 0.0
@@ -300,8 +356,12 @@ func _emit_root_tube(st: SurfaceTool, pts: Array, r0: float, r1: float) -> void:
 			var p10: Vector3 = r_a[sn]
 			var p01: Vector3 = r_b[s]
 			var p11: Vector3 = r_b[sn]
-			_tri(st, p00, p01, p11, Vector2(u0, v_a), Vector2(u0, v_b), Vector2(u1, v_b), col_a, col_b, col_b)
-			_tri(st, p00, p11, p10, Vector2(u0, v_a), Vector2(u1, v_b), Vector2(u1, v_a), col_a, col_b, col_a)
+			if flip_winding:
+				_tri(st, p00, p11, p01, Vector2(u0, v_a), Vector2(u1, v_b), Vector2(u0, v_b), col_a, col_b, col_b)
+				_tri(st, p00, p10, p11, Vector2(u0, v_a), Vector2(u1, v_a), Vector2(u1, v_b), col_a, col_a, col_b)
+			else:
+				_tri(st, p00, p01, p11, Vector2(u0, v_a), Vector2(u0, v_b), Vector2(u1, v_b), col_a, col_b, col_b)
+				_tri(st, p00, p11, p10, Vector2(u0, v_a), Vector2(u1, v_b), Vector2(u1, v_a), col_a, col_b, col_a)
 
 
 func _tri(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3,

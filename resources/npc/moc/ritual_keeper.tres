@@ -1,0 +1,104 @@
+[gd_resource type="Resource" script_class="NPCData" format=3 uid="uid://dflhp60xxuab7"]
+
+[ext_resource type="Script" uid="uid://cxvugdvgnuagx" path="res://scripts/npc/data/npc_data.gd" id="1_npc"]
+[ext_resource type="Script" uid="uid://cjapja56xd75c" path="res://scripts/dialog/data/npc_dialog.gd" id="2_dlg"]
+
+[sub_resource type="Resource" id="Dlg_06c_turnin"]
+script = ExtResource("2_dlg")
+timeline = "ritual_keeper_06c_turnin"
+require_flags = Array[String](["quest.mq_moc_06c.ready"])
+forbid_flags = Array[String](["quest.mq_moc_06c.done"])
+priority = 90
+marker = 2
+quest_id = &"mq_moc_06c"
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Dlg_06a_complete"]
+script = ExtResource("2_dlg")
+timeline = "ritual_keeper_06a_complete"
+require_flags = Array[String](["quest.mq_moc_06a.ready"])
+forbid_flags = Array[String](["quest.mq_moc_06a.done"])
+priority = 80
+marker = 2
+quest_id = &"mq_moc_06a"
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Dlg_06c_start"]
+script = ExtResource("2_dlg")
+timeline = "ritual_keeper_06c_start"
+require_flags = Array[String](["quest.mq_moc_06b.done"])
+forbid_flags = Array[String](["quest.mq_moc_06c.active", "quest.mq_moc_06c.done"])
+priority = 70
+marker = 1
+quest_id = &"mq_moc_06c"
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Dlg_06a_meet"]
+script = ExtResource("2_dlg")
+timeline = "ritual_keeper_06a_meet"
+require_flags = Array[String](["quest.mq_moc_06a.active"])
+forbid_flags = Array[String](["moc.cave.keeper_met", "quest.mq_moc_06a.done"])
+priority = 60
+marker = 2
+quest_id = &"mq_moc_06a"
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Dlg_07_ready"]
+script = ExtResource("2_dlg")
+timeline = "ritual_keeper_07_ready"
+require_flags = Array[String](["quest.mq_moc_07.active"])
+forbid_flags = Array[String](["quest.mq_moc_07.done"])
+priority = 50
+quest_id = &"mq_moc_07"
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Dlg_06c_reminder"]
+script = ExtResource("2_dlg")
+timeline = "ritual_keeper_06c_reminder"
+require_flags = Array[String](["quest.mq_moc_06c.active"])
+forbid_flags = Array[String](["quest.mq_moc_06c.ready", "quest.mq_moc_06c.done"])
+priority = 40
+quest_id = &"mq_moc_06c"
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Dlg_06b_hint"]
+script = ExtResource("2_dlg")
+timeline = "ritual_keeper_06b_hint"
+require_flags = Array[String](["quest.mq_moc_06b.active"])
+forbid_flags = Array[String](["quest.mq_moc_06b.done"])
+priority = 35
+quest_id = &"mq_moc_06b"
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Dlg_06a_reminder"]
+script = ExtResource("2_dlg")
+timeline = "ritual_keeper_06a_reminder"
+require_flags = Array[String](["quest.mq_moc_06a.active", "moc.cave.keeper_met"])
+forbid_flags = Array[String](["quest.mq_moc_06a.ready", "quest.mq_moc_06a.done"])
+priority = 30
+quest_id = &"mq_moc_06a"
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Dlg_post_boss"]
+script = ExtResource("2_dlg")
+timeline = "ritual_keeper_post_boss"
+require_flags = Array[String](["moc.summit.stag_defeated"])
+priority = 25
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[sub_resource type="Resource" id="Dlg_08_waiting"]
+script = ExtResource("2_dlg")
+timeline = "ritual_keeper_08_waiting"
+require_flags = Array[String](["quest.mq_moc_08.active"])
+forbid_flags = Array[String](["moc.summit.stag_defeated"])
+priority = 20
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[resource]
+script = ExtResource("1_npc")
+npc_id = &"ritual_keeper"
+display_name = "Người giữ lễ"
+walk_speed = 2.0
+run_speed = 3.2
+dialogs = Array[ExtResource("2_dlg")]([SubResource("Dlg_06c_turnin"), SubResource("Dlg_06a_complete"), SubResource("Dlg_06c_start"), SubResource("Dlg_06a_meet"), SubResource("Dlg_07_ready"), SubResource("Dlg_06c_reminder"), SubResource("Dlg_06b_hint"), SubResource("Dlg_06a_reminder"), SubResource("Dlg_post_boss"), SubResource("Dlg_08_waiting")])
+metadata/_custom_type_script = "uid://cxvugdvgnuagx"

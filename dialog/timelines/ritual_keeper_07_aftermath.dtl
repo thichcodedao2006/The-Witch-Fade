@@ -1,0 +1,8 @@
+# Người giữ lễ ẩn cư — cutscene MQ-MOC-07, phần 1: mặt đất vừa rung dữ dội rồi im bặt, Mộc Hươu không hiện ra ở Miếu.
+# Hết phần này, camera xoay sang hướng đỉnh núi cao nhất (MocShrineRitualController).
+
+ritual_keeper (surprised): Im... im bặt rồi sao?
+ritual_keeper (disappointed): Lễ vật đủ cả, Nước Thần đã dâng, lời khấn không sai một chữ... vậy mà [b][color=#7A1C3E]Mộc Hươu[/color][/b] vẫn không hiện thân.
+witch: Nghi lễ thất bại rồi ư? Hay ta còn thiếu thứ gì đó?
+ritual_keeper (neutral): Không... không phải thất bại. Mặt đất vừa đáp lời ta, ngươi cũng cảm nhận được mà.
+ritual_keeper (surprised): Khoan đã... luồng linh khí ấy không dừng lại ở miếu thờ. Nó đang trôi đi... về phía Tây!

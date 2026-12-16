@@ -1,0 +1,198 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/moc_shrine.gd" id="1_erv2u"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/moc_shrine/moc_shrine_stone.tres" id="2_7gwpi"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/moc_shrine/moc_shrine_roots.tres" id="3_t31bs"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/moc_shrine/moc_shrine_ritual_props.tres" id="4_4noen"]
+[ext_resource type="Texture2D" path="res://assets/meshes/checkpoint/tex_checkpoint_sparkle.tres" id="5_q1au7"]
+[ext_resource type="Script" path="res://scripts/area/interactable.gd" id="6_66cjh"]
+
+[sub_resource type="Gradient" id="Gradient_dir0n"]
+offsets = PackedFloat32Array(0, 0.2, 0.75, 1)
+colors = PackedColorArray(0.65, 1, 0.78, 0, 0.55, 1, 0.72, 0.95, 0.32, 0.94, 0.56, 0.75, 0.24, 0.82, 0.48, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1kdw7"]
+gradient = SubResource("Gradient_dir0n")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_i7uxd"]
+lifetime_randomness = 0.35
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.8
+emission_ring_radius = 2.65
+emission_ring_inner_radius = 0.7
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 1, 0)
+spread = 28.0
+initial_velocity_min = 0.45
+initial_velocity_max = 1.05
+gravity = Vector3(0, 0.14, 0)
+scale_min = 0.85
+scale_max = 1.6
+color_ramp = SubResource("GradientTexture1D_1kdw7")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_id635"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.72, 1, 0.82, 1)
+albedo_texture = ExtResource("5_q1au7")
+texture_filter = 0
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_ond7a"]
+material = SubResource("StandardMaterial3D_id635")
+size = Vector2(0.26, 0.26)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_271xa"]
+height = 0.26
+radius = 4.45
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_p6fw1"]
+height = 0.24
+radius = 3.4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ii5e8"]
+size = Vector3(2.96, 0.16, 1.95)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a5p5j"]
+size = Vector3(2.42, 1.18, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yojov"]
+size = Vector3(1.32, 4.8, 1.26)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ktygk"]
+size = Vector3(1.32, 4.8, 1.26)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_veh6w"]
+height = 3.1
+radius = 0.58
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_n4uke"]
+height = 2.9
+radius = 0.56
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_2oq3x"]
+height = 2.5
+radius = 0.54
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hirad"]
+height = 2.8
+radius = 0.56
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_xqfov"]
+height = 2.2
+radius = 2.75
+
+[node name="MocShrine" type="Node3D" unique_id=27478132 node_paths=PackedStringArray("ritual_props_mesh", "altar_light", "spirit_particles", "interactable", "altar_center", "keeper_stand_point", "player_stand_point")]
+script = ExtResource("1_erv2u")
+ritual_props_mesh = NodePath("Visuals/RitualProps")
+altar_light = NodePath("Visuals/AltarLight")
+spirit_particles = NodePath("Visuals/SpiritParticles")
+interactable = NodePath("Interactable")
+altar_center = NodePath("AltarCenter")
+keeper_stand_point = NodePath("KeeperStandPoint")
+player_stand_point = NodePath("PlayerStandPoint")
+
+[node name="Visuals" type="Node3D" parent="." unique_id=1520471272]
+
+[node name="StoneStructure" type="MeshInstance3D" parent="Visuals" unique_id=766704582]
+mesh = ExtResource("2_7gwpi")
+
+[node name="AncientRoots" type="MeshInstance3D" parent="Visuals" unique_id=1782961495]
+mesh = ExtResource("3_t31bs")
+
+[node name="RitualProps" type="MeshInstance3D" parent="Visuals" unique_id=1168556750]
+visible = false
+cast_shadow = 0
+mesh = ExtResource("4_4noen")
+
+[node name="AltarLight" type="OmniLight3D" parent="Visuals" unique_id=1965778961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.25)
+visible = false
+light_color = Color(0.34, 0.96, 0.56, 1)
+light_energy = 0.0
+omni_range = 10.5
+omni_attenuation = 1.45
+
+[node name="SpiritParticles" type="GPUParticles3D" parent="Visuals" unique_id=1983540457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.36)
+cast_shadow = 0
+emitting = false
+amount = 28
+lifetime = 2.6
+preprocess = 0.3
+process_material = SubResource("ParticleProcessMaterial_i7uxd")
+draw_pass_1 = SubResource("QuadMesh_ond7a")
+
+[node name="CollisionBody" type="StaticBody3D" parent="." unique_id=1613797459]
+collision_mask = 0
+
+[node name="FloorTier1" type="CollisionShape3D" parent="CollisionBody" unique_id=1061140421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
+shape = SubResource("CylinderShape3D_271xa")
+
+[node name="FloorTier2" type="CollisionShape3D" parent="CollisionBody" unique_id=1982487658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+shape = SubResource("CylinderShape3D_p6fw1")
+
+[node name="FrontStepRamp" type="CollisionShape3D" parent="CollisionBody" unique_id=1083147376]
+transform = Transform3D(1, 0, 0, 0, 0.96814764, -0.25038, 0, 0.25038, 0.96814764, 0, 0.17, 4.18)
+shape = SubResource("BoxShape3D_ii5e8")
+
+[node name="AltarCollider" type="CollisionShape3D" parent="CollisionBody" unique_id=1909862425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.06, -0.36)
+shape = SubResource("BoxShape3D_a5p5j")
+
+[node name="ArchPillarLeft" type="CollisionShape3D" parent="CollisionBody" unique_id=1705422235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.14, 2.6, -3.08)
+shape = SubResource("BoxShape3D_yojov")
+
+[node name="ArchPillarRight" type="CollisionShape3D" parent="CollisionBody" unique_id=1107949006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.14, 2.6, -3.08)
+shape = SubResource("BoxShape3D_ktygk")
+
+[node name="PillarNW" type="CollisionShape3D" parent="CollisionBody" unique_id=2110272750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.62, 1.65, -1.28)
+shape = SubResource("CylinderShape3D_veh6w")
+
+[node name="PillarNE" type="CollisionShape3D" parent="CollisionBody" unique_id=514416092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.62, 1.55, -1.28)
+shape = SubResource("CylinderShape3D_n4uke")
+
+[node name="PillarSW" type="CollisionShape3D" parent="CollisionBody" unique_id=1560109356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.68, 1.35, 1.54)
+shape = SubResource("CylinderShape3D_2oq3x")
+
+[node name="PillarSE" type="CollisionShape3D" parent="CollisionBody" unique_id=2016433279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.68, 1.5, 1.54)
+shape = SubResource("CylinderShape3D_hirad")
+
+[node name="PromptPoint" type="Marker3D" parent="." unique_id=1891223872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.55, -0.36)
+
+[node name="Interactable" type="Area3D" parent="." unique_id=728916362 node_paths=PackedStringArray("prompt_marker")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.36)
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("6_66cjh")
+prompt_text = "Cử hành nghi lễ"
+prompt_marker = NodePath("../PromptPoint")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable" unique_id=1589800381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_xqfov")
+
+[node name="AltarCenter" type="Marker3D" parent="." unique_id=518959458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.58, -0.36)
+
+[node name="KeeperStandPoint" type="Marker3D" parent="." unique_id=2002296665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 0.5, 1.45)
+
+[node name="PlayerStandPoint" type="Marker3D" parent="." unique_id=955561364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.5, 1.85)

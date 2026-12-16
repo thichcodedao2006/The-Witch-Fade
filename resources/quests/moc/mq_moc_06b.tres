@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" uid="uid://bsx6h2wfc6eur" path="res://scripts/quests/data/quest_objective.gd" id="1_obj"]
+[ext_resource type="Script" uid="uid://bjjm27e3cg61e" path="res://scripts/quests/data/flag_objective.gd" id="2_flag"]
+[ext_resource type="Script" uid="uid://boc5lo5v53qj5" path="res://scripts/quests/data/quest_data.gd" id="3_quest"]
+
+[sub_resource type="Resource" id="Obj_open_door"]
+script = ExtResource("2_flag")
+flag = "moc.cave.door_opened"
+description = "Ghép lại bức tranh Mộc Hươu cạnh cánh cửa cổ để mở cửa"
+metadata/_custom_type_script = "uid://bjjm27e3cg61e"
+
+[sub_resource type="Resource" id="Obj_sacred_water"]
+script = ExtResource("2_flag")
+flag = "moc.sacred_water.obtained"
+description = "Bước vào mật thất phía sau cánh cửa và lấy Nước Thần từ Giếng Thiêng"
+metadata/_custom_type_script = "uid://bjjm27e3cg61e"
+
+[resource]
+script = ExtResource("3_quest")
+id = &"mq_moc_06b"
+title = "Mở cánh cửa giếng thiêng"
+summary = "Người giữ lễ đã đồng ý đứng ra chủ trì nghi lễ, nhưng trước hết cần lấy Nước Thần ở giếng cổ sâu trong hang. Hãy xem bức tranh gốc bên trái cánh cửa đá cổ, rồi ghép lại bức tranh bị xáo trộn bên phải để mở cửa và lấy Nước Thần."
+objectives = Array[ExtResource("1_obj")]([SubResource("Obj_open_door"), SubResource("Obj_sacred_water")])
+sequential = true
+require_flags = Array[String](["quest.mq_moc_06a.done"])
+auto_start = true
+auto_complete = true
+reward_gold = 60
+reward_xp = 150
+reward_flags = Array[String](["sacred_water_obtained"])
+metadata/_custom_type_script = "uid://boc5lo5v53qj5"

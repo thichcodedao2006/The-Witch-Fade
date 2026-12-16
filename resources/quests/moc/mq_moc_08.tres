@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" uid="uid://bsx6h2wfc6eur" path="res://scripts/quests/data/quest_objective.gd" id="1_obj"]
+[ext_resource type="Script" uid="uid://bjjm27e3cg61e" path="res://scripts/quests/data/flag_objective.gd" id="2_flag"]
+[ext_resource type="Script" uid="uid://boc5lo5v53qj5" path="res://scripts/quests/data/quest_data.gd" id="3_quest"]
+
+[sub_resource type="Resource" id="Obj_summit"]
+script = ExtResource("2_flag")
+flag = "moc.summit.reached"
+description = "Leo lên đỉnh núi cao nhất ở phía Tây Rừng Mộc Linh"
+metadata/_custom_type_script = "uid://bjjm27e3cg61e"
+
+[sub_resource type="Resource" id="Obj_defeat"]
+script = ExtResource("2_flag")
+flag = "moc.summit.stag_defeated"
+description = "Đối đầu và khuất phục Mộc Hươu trên đỉnh núi"
+metadata/_custom_type_script = "uid://bjjm27e3cg61e"
+
+[resource]
+script = ExtResource("3_quest")
+id = &"mq_moc_08"
+title = "Đối đầu Mộc Hươu"
+summary = "Nghi lễ tại Miếu làm mặt đất rung chuyển nhưng Mộc Hươu không xuất hiện tại đây — luồng linh khí đang cuộn xoáy về đỉnh núi cao nhất phía Tây. Hãy leo lên đỉnh đối đầu Mộc Hươu, rồi quay về Mộc Thành báo cáo với Chủ thành."
+objectives = Array[ExtResource("1_obj")]([SubResource("Obj_summit"), SubResource("Obj_defeat")])
+sequential = true
+require_flags = Array[String](["quest.mq_moc_07.done", "moc.ritual.done"])
+auto_start = true
+auto_complete = false
+reward_gold = 300
+reward_xp = 800
+reward_flags = Array[String](["moc.wood_stag.defeated", "moc_huou_defeated"])
+metadata/_custom_type_script = "uid://boc5lo5v53qj5"
