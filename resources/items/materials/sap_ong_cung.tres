@@ -7,6 +7,6 @@
 script = ExtResource("1_item")
 id = &"sap_ong_cung"
 display_name = "Sáp Ong Cứng"
-description = "Mảng sáp đặc cứng kết lại từ tổ ong rừng. Có thể dùng để gia cố đồ bảo hộ hoặc trao đổi tại Làng Giao Thương."
+description = "Mảng sáp đặc cứng kết lại từ tổ ong rừng. Có thể dùng để gia cố đồ bảo hộ hoặc trao đổi tại Xóm Giao Thương."
 icon = ExtResource("2_icon")
 value = 12

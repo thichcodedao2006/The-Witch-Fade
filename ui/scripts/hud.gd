@@ -71,12 +71,12 @@ func _apply_cutscene_hud_hidden(hidden: bool, instant: bool) -> void:
 	_cutscene_hud_hidden = hidden
 	set_gameplay_hud_hidden(hidden, 0.0 if instant else (0.2 if hidden else 0.28))
 
-## Phần HUD ẩn khi cutscene: chiến đấu / điều khiển.
-## Không có trong danh sách (vẫn hiện): QuestTracker, QuestBanner, AreaBanner, ToastStack.
+## Phần HUD ẩn khi cutscene: mọi thứ trừ dải băng thông báo.
+## Chỉ AreaBanner và QuestBanner còn hiện trong cutscene.
 func _gameplay_hud_parts() -> Array[Control]:
 	var out: Array[Control] = []
 	for c in [player, minimap, skills, consumable_slot, quick_items, book_button, boss, pact_gold,
-			prompt, whisper_box, vignette, world_layer]:
+			prompt, whisper_box, vignette, world_layer, tracker, toasts]:
 		if c != null:
 			out.append(c)
 	return out
@@ -185,8 +185,7 @@ func set_fishing_hud_hidden(hidden: bool, fade_time := 0.25) -> void:
 
 
 func show_area(sub_text: String, area_name: String, hold := -1.0) -> void:
-	area_banner.show_banner(area_name, sub_text, "", hold)
-	minimap.set_area_name(area_name)
+	area_banner.show_banner(area_name, sub_text, "", hold)   # nhãn dưới minimap do DiscoveryZone quyết định
 ## kind: new | update | done | pre
 func show_quest_banner(kind: String, title: String, sub_text := "", hold := -1.0) -> void:
 	quest_banner.show_banner(title, sub_text, kind, hold)

@@ -10,6 +10,8 @@ extends Resource
 ## Lệch cao độ ngẫu nhiên ± (tỉ lệ, 0.05 = ±5%).
 @export_range(0.0, 0.3) var random_pitch := 0.05
 @export_enum("SFX", "Voice", "Music") var bus := "SFX"
+## Bỏ qua đoạn đầu file (giây) — dùng khi file có khoảng lặng / dồn tiếng trước phần chính.
+@export_range(0.0, 5.0, 0.01) var start_time := 0.0
 @export_group("Chống chồng tiếng")
 ## Số bản cùng phát tối đa (quạt 3 lá trúng cùng lúc chỉ kêu ≤ chừng này).
 @export_range(1, 16) var max_instances := 3

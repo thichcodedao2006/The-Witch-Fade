@@ -72,6 +72,7 @@ func _ready() -> void:
 	($Screen/QuitConfirm/Panel/Box/Buttons/No as Button).pressed.connect(_close_confirm)
 	music.bus = "Music"
 	sfx.bus = "SFX"
+	AudioManager.stop_world_audio(0.3)             # còn sót âm môi trường / SFX của map (về từ game) thì tắt
 	AudioManager.play_music(_looped(menu_music))   # vào game thì AreaAudio của map tự chuyển bài
 	_intro()
 

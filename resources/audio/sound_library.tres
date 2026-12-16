@@ -50,9 +50,26 @@
 [ext_resource type="Resource" path="res://resources/audio/cues/boss/stag_assemble_clack.tres" id="c_stag_assemble_clack"]
 [ext_resource type="Resource" path="res://resources/audio/cues/boss/stag_shell_burst.tres" id="c_stag_shell_burst"]
 [ext_resource type="Resource" path="res://resources/audio/cues/boss/wood_stag_roar.tres" id="c_wood_stag_roar"]
+[ext_resource type="Resource" path="res://resources/audio/cues/enemy/queen_bee_screech.tres" id="c_queen_bee_screech"]
+[ext_resource type="Resource" path="res://resources/audio/cues/enemy/queen_energy_bullet.tres" id="c_queen_energy_bullet"]
+[ext_resource type="Resource" path="res://resources/audio/cues/enemy/queen_meteor_whoosh.tres" id="c_queen_meteor_whoosh"]
+[ext_resource type="Resource" path="res://resources/audio/cues/enemy/queen_meteor_hit.tres" id="c_queen_meteor_hit"]
+[ext_resource type="Resource" path="res://resources/audio/cues/enemy/queen_dash_whoosh.tres" id="c_queen_dash_whoosh"]
+[ext_resource type="Resource" path="res://resources/audio/cues/enemy/queen_dash_slam.tres" id="c_queen_dash_slam"]
+[ext_resource type="Resource" path="res://resources/audio/cues/enemy/queen_summon_spell.tres" id="c_queen_summon_spell"]
+[ext_resource type="Resource" path="res://resources/audio/cues/enemy/queen_bee_hive.tres" id="c_queen_bee_hive"]
+[ext_resource type="Resource" path="res://resources/audio/cues/enemy/queen_intro_horror.tres" id="c_queen_intro_horror"]
+[ext_resource type="Resource" path="res://resources/audio/cues/enemy/queen_intro_screech.tres" id="c_queen_intro_screech"]
+[ext_resource type="Resource" path="res://resources/audio/cues/enemy/queen_poison_region.tres" id="c_queen_poison_region"]
+[ext_resource type="Resource" path="res://resources/audio/cues/enemy/queen_shell_crack.tres" id="c_queen_shell_crack"]
+[ext_resource type="Resource" path="res://resources/audio/cues/enemy/queen_shell_break.tres" id="c_queen_shell_break"]
+[ext_resource type="Resource" path="res://resources/audio/cues/enemy/queen_insect_death.tres" id="c_queen_insect_death"]
+[ext_resource type="Resource" path="res://resources/audio/cues/enemy/queen_laser_sword.tres" id="c_queen_laser_sword"]
+[ext_resource type="Resource" path="res://resources/audio/cues/enemy/queen_sword_impact.tres" id="c_queen_sword_impact"]
 [ext_resource type="Resource" path="res://resources/audio/cues/enemy/boar_squeak.tres" id="c_boar_squeak"]
 [ext_resource type="Resource" path="res://resources/audio/cues/enemy/boar_angry.tres" id="c_boar_angry"]
 [ext_resource type="Resource" path="res://resources/audio/cues/player/player_hurt.tres" id="c_player_hurt"]
+[ext_resource type="Resource" path="res://resources/audio/cues/player/player_level_up.tres" id="c_player_level_up"]
 [ext_resource type="Resource" path="res://resources/audio/cues/footsteps/step_cement.tres" id="c_step_cement"]
 [ext_resource type="Resource" path="res://resources/audio/cues/footsteps/step_dirt.tres" id="c_step_dirt"]
 [ext_resource type="Resource" path="res://resources/audio/cues/footsteps/step_dungeon.tres" id="c_step_dungeon"]
@@ -109,6 +126,7 @@ cues = Dictionary[StringName, ExtResource("2_cue")]({
 &"boar_squeak": ExtResource("c_boar_squeak"),
 &"player_dash": ExtResource("c_player_dash"),
 &"player_hurt": ExtResource("c_player_hurt"),
+&"player_level_up": ExtResource("c_player_level_up"),
 &"player_fist_punch": ExtResource("c_player_fist_punch"),
 &"player_heavy_cast": ExtResource("c_player_heavy_cast"),
 &"player_vine_whip": ExtResource("c_player_vine_whip"),
@@ -123,6 +141,22 @@ cues = Dictionary[StringName, ExtResource("2_cue")]({
 &"stag_assemble_clack": ExtResource("c_stag_assemble_clack"),
 &"stag_shell_burst": ExtResource("c_stag_shell_burst"),
 &"wood_stag_roar": ExtResource("c_wood_stag_roar"),
+&"queen_bee_screech": ExtResource("c_queen_bee_screech"),
+&"queen_energy_bullet": ExtResource("c_queen_energy_bullet"),
+&"queen_meteor_whoosh": ExtResource("c_queen_meteor_whoosh"),
+&"queen_meteor_hit": ExtResource("c_queen_meteor_hit"),
+&"queen_dash_whoosh": ExtResource("c_queen_dash_whoosh"),
+&"queen_dash_slam": ExtResource("c_queen_dash_slam"),
+&"queen_summon_spell": ExtResource("c_queen_summon_spell"),
+&"queen_bee_hive": ExtResource("c_queen_bee_hive"),
+&"queen_intro_horror": ExtResource("c_queen_intro_horror"),
+&"queen_intro_screech": ExtResource("c_queen_intro_screech"),
+&"queen_poison_region": ExtResource("c_queen_poison_region"),
+&"queen_shell_crack": ExtResource("c_queen_shell_crack"),
+&"queen_shell_break": ExtResource("c_queen_shell_break"),
+&"queen_insect_death": ExtResource("c_queen_insect_death"),
+&"queen_laser_sword": ExtResource("c_queen_laser_sword"),
+&"queen_sword_impact": ExtResource("c_queen_sword_impact"),
 &"step_cement": ExtResource("c_step_cement"),
 &"step_dirt": ExtResource("c_step_dirt"),
 &"step_dungeon": ExtResource("c_step_dungeon"),

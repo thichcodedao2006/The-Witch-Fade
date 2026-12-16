@@ -327,7 +327,7 @@ offset_bottom = 768.0
 horizontal_scroll_mode = 0
 
 [node name="Trees" type="Control" parent="Right/Scroll" unique_id=967691103]
-custom_minimum_size = Vector2(640, 680)
+custom_minimum_size = Vector2(640, 790)
 layout_mode = 2
 mouse_filter = 2
 
@@ -347,13 +347,13 @@ vertical_alignment = 1
 [node name="Tree_moc" type="Control" parent="Right/Scroll/Trees" unique_id=472073142]
 anchors_preset = 0
 offset_right = 640.0
-offset_bottom = 680.0
+offset_bottom = 790.0
 mouse_filter = 2
 
 [node name="Links" type="Control" parent="Right/Scroll/Trees/Tree_moc" unique_id=1071534200]
 anchors_preset = 0
 offset_right = 640.0
-offset_bottom = 680.0
+offset_bottom = 790.0
 mouse_filter = 2
 script = ExtResource("27_x")
 
@@ -474,25 +474,26 @@ octagon = true
 
 [node name="U4" parent="Right/Scroll/Trees/Tree_moc" unique_id=1343833424 instance=ExtResource("26_x")]
 layout_mode = 0
-offset_left = 56.0
-offset_top = 516.0
-offset_right = 132.0
-offset_bottom = 592.0
+offset_left = 441.0
+offset_top = 648.0
+offset_right = 517.0
+offset_bottom = 724.0
 kind = 4
 skill_id = &"MOC-09"
+requires = Array[StringName]([&"E4"])
 caption = "Rừng Gai"
 
 [node name="Tree_hoa" type="Control" parent="Right/Scroll/Trees" unique_id=589351443]
 visible = false
 anchors_preset = 0
 offset_right = 640.0
-offset_bottom = 680.0
+offset_bottom = 790.0
 mouse_filter = 2
 
 [node name="Links" type="Control" parent="Right/Scroll/Trees/Tree_hoa" unique_id=1458266961]
 anchors_preset = 0
 offset_right = 640.0
-offset_bottom = 680.0
+offset_bottom = 790.0
 mouse_filter = 2
 script = ExtResource("27_x")
 
@@ -613,12 +614,13 @@ octagon = true
 
 [node name="U4" parent="Right/Scroll/Trees/Tree_hoa" unique_id=830593256 instance=ExtResource("26_x")]
 layout_mode = 0
-offset_left = 56.0
-offset_top = 516.0
-offset_right = 132.0
-offset_bottom = 592.0
+offset_left = 441.0
+offset_top = 648.0
+offset_right = 517.0
+offset_bottom = 724.0
 kind = 4
 skill_id = &"HOA-07"
+requires = Array[StringName]([&"E4"])
 caption = "Hỏa Ngục"
 
 [node name="Fade" type="TextureRect" parent="Right" unique_id=1055775594]

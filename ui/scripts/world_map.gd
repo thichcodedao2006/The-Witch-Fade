@@ -48,6 +48,7 @@ func _ready() -> void:
 	visible = false
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_build()
+	DialogManager.dialog_started.connect(func(_t: String) -> void: close())
 
 func _build() -> void:
 	var dim := ColorRect.new()
@@ -126,11 +127,14 @@ func toggle() -> void:
 func open() -> void:
 	if visible or source == null or source.map_texture == null:
 		return
+	if DialogManager.is_running() or CutsceneDirector.is_playing():
+		return
 	if can_open.is_valid() and not can_open.call():
 		return
 	_map.texture = source.map_texture
 	_map.size = source.map_texture.get_size()
-	_title.text = source.get_area_name()
+	var area := source.get_area_name()
+	_title.text = area if area != "" else "Bản đồ"     # ngoài mọi khu vực: tiêu đề chung
 	_rebuild_markers()
 	visible = true
 	if pause_game and GameManager.state == Constants.GameState.PLAYING:
@@ -238,6 +242,8 @@ func _draw_rings() -> void:
 
 func _unhandled_input(e: InputEvent) -> void:
 	if e.is_action_pressed(&"open_map") and not e.is_echo():   # đổi được trong Cài đặt → Điều khiển
+		if not visible and (DialogManager.is_running() or CutsceneDirector.is_playing()):
+			return                     # đang thoại / cutscene: bỏ qua phím M
 		toggle()
 		get_viewport().set_input_as_handled()
 		return

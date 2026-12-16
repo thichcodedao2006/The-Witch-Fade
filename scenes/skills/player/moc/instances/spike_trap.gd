@@ -105,7 +105,7 @@ func _ready() -> void:
 	if d:
 		_statuses = d.apply_control_duration(_statuses, level)
 	setup_hit_area(hit_area, data.get_power(level), _statuses)
-	hit_area.ground_only = true                # quái bay không giẫm gai
+	hit_area.ground_only = true                # gai nhỏ sát đất: quái bay không giẫm (bùng thì trúng, xem burst())
 	fit_hit_area(hit_area)
 	_setup_bed()
 	_setup_bursts()
@@ -207,6 +207,7 @@ func burst() -> void:
 	hit_area.knockback_force = d.get_burst_knockback(level) if d else 9.0
 	hit_area.knockup_force = d.get_burst_knockup(level) if d else 9.0
 	hit_area.knockback_origin = global_position
+	hit_area.ground_only = false               # gai bùng cao + cột gai: trúng cả quái bay
 	var n := hit_area.hit_once()
 	shake_camera(burst_shake_strength, burst_shake_time)
 	if burst_flash > 0.0:

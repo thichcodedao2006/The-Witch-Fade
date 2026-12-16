@@ -28,6 +28,7 @@ func _run(_dir: Vector3, _target: Vector3) -> void:
 
 	_face(_target_pos())
 	_anim("summon")
+	AudioManager.play_follow(&"queen_summon_spell", q)
 	_ground_fx(&"fx_hex_summon", q.global_position, circle_radius, hold_time, 0.4)
 	var foot := _on_ground(q.global_position)
 	var pillar := QueenFx.glow(world(), &"fx_honey_pillar", foot, hold_time, 1.4)
@@ -63,3 +64,4 @@ func _spawn_bee() -> void:
 	var bee := bee_scene.instantiate() as Node3D
 	add_to_world(bee, pos + Vector3.UP * 1.0)
 	q.register_summon(bee)
+	AudioManager.play_at(&"queen_bee_hive", pos + Vector3.UP * 1.0)

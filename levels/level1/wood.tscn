@@ -94,6 +94,7 @@
 [ext_resource type="Script" uid="uid://b67i0pg6h44s0" path="res://scripts/cutscene/steps/elite_retreat_step.gd" id="96_elite_retreat"]
 [ext_resource type="Script" uid="uid://cb7dog5r6xuck" path="res://scripts/cutscene/steps/letterbox_step.gd" id="97_letterbox_step"]
 [ext_resource type="PackedScene" path="res://scripts/area/discovery_zone.tscn" id="100_xfetc"]
+[ext_resource type="Script" uid="uid://dhc4ur8y5fust" path="res://scripts/area/discovery_zone.gd" id="103_p8l3d"]
 [ext_resource type="PackedScene" path="res://scenes/objects/checkpoint/checkpoint_pillar.tscn" id="111_f3nmo"]
 [ext_resource type="PackedScene" path="res://scenes/objects/moc_shrine/moc_shrine.tscn" id="112_moc_shrine"]
 [ext_resource type="PackedScene" path="res://scenes/objects/ritual_cave/ritual_cave_entrance.tscn" id="113_ritual_cave_entrance"]
@@ -180,7 +181,7 @@ near = 0.2
 far = 300.0
 metadata/_custom_type_script = "uid://b8hhnqsugykly"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_pk1sh"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p8l3d"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("7_swhve")
@@ -253,7 +254,7 @@ shader_parameter/wind_direction = Vector2(1, 0.35)
 shader_parameter/box_half_extents = Vector3(80, 40, 80)
 shader_parameter/edge_fade = 12.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_p8l3d"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_twjfx"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -282,7 +283,7 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_leaf_life"]
 gradient = SubResource("Gradient_leaf_life")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_twjfx"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6mqv3"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -300,7 +301,7 @@ scale_max = 1.25
 color_ramp = SubResource("GradientTexture1D_leaf_life")
 anim_offset_max = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_6mqv3"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pxrig"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -322,7 +323,7 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pxrig"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qnw2i"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -340,7 +341,7 @@ scale_max = 1.25
 color_ramp = SubResource("GradientTexture1D_leaf_life")
 anim_offset_max = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_qnw2i"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wch4j"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -362,7 +363,7 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wch4j"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_eypnr"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -408,6 +409,21 @@ far = 300.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ql73s"]
 radius = 19.607296
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_sdhfp"]
+radius = 20.663712
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ycj30"]
+radius = 23.468353
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_rceul"]
+radius = 8.052044
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4jyoo"]
+radius = 17.849426
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2dx06"]
+radius = 48.01374
 
 [sub_resource type="Resource" id="Resource_ritual_cam_tween"]
 script = ExtResource("3_ejn1j")
@@ -498,7 +514,7 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 374.19482, 7.4849005, 35.562656)
 
 [node name="Sprite3D" parent="Player" index="0" unique_id=604982565]
-material_override = SubResource("ShaderMaterial_pk1sh")
+material_override = SubResource("ShaderMaterial_p8l3d")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=542862913 groups=["sun"]]
 transform = Transform3D(0.819, 0.329, -0.469, 0, 0.819, 0.574, 0.573, -0.47, 0.671, 0, 11, 0)
@@ -762,10 +778,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 224.59789, 3.1, 122.3)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 224.4876, 3.1, 118.1)
 
 [node name="CityLord" parent="NPCs" unique_id=149481278 instance=ExtResource("46_city_lord")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 281.5, 3.1, 120)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 276.0877, 3.1, 120)
 
 [node name="CastleServant" parent="NPCs" unique_id=1625730132 instance=ExtResource("47_servant")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 282.5, 3.1, 122.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 278.42932, 3.1, 122.4)
 anim_scared = "cower"
 
 [node name="FemaleNPC" parent="NPCs" unique_id=1912024162 instance=ExtResource("35_is43d")]
@@ -1785,11 +1801,76 @@ script = ExtResource("23_h5udd")
 
 [node name="DiscoveryZone" parent="DiscoveryZone" unique_id=935100907 instance=ExtResource("100_xfetc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 362.11853, 1.143817, 113.13559)
-area_name = "Làng Tân Thủ"
+area_name = "Thôn Khởi Nguyên"
 save_id = "moc_beginner_village"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DiscoveryZone/DiscoveryZone" unique_id=103396941]
 shape = SubResource("SphereShape3D_ql73s")
+
+[node name="DiscoveryZone2" type="Area3D" parent="DiscoveryZone" unique_id=1696653588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185.55334, 3.9342833, 182.32275)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("103_p8l3d")
+area_name = "Xóm Giao Thương"
+save_id = "moc_trade_hamlet"
+metadata/_custom_type_script = "uid://dhc4ur8y5fust"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DiscoveryZone/DiscoveryZone2" unique_id=99221294]
+shape = SubResource("SphereShape3D_sdhfp")
+
+[node name="DiscoveryZone3" type="Area3D" parent="DiscoveryZone" unique_id=96467674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 259.46863, 4.8790283, 120.34467)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("103_p8l3d")
+area_name = "Mộc Thành"
+save_id = "moc_city"
+metadata/_custom_type_script = "uid://dhc4ur8y5fust"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DiscoveryZone/DiscoveryZone3" unique_id=1846927655]
+shape = SubResource("SphereShape3D_ycj30")
+
+[node name="DiscoveryZone4" type="Area3D" parent="DiscoveryZone" unique_id=1120335434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105.92161, 8.2491455, 185.96678)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("103_p8l3d")
+area_name = "Hang Mật U Linh"
+save_id = "moc_honey_cave"
+metadata/_custom_type_script = "uid://dhc4ur8y5fust"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DiscoveryZone/DiscoveryZone4" unique_id=865647955]
+shape = SubResource("SphereShape3D_rceul")
+
+[node name="DiscoveryZone5" type="Area3D" parent="DiscoveryZone" unique_id=1510090328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 342.592, 4.428879, 203.66281)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("103_p8l3d")
+area_name = "Hồ Bến Nam"
+save_id = "moc_south_lake"
+metadata/_custom_type_script = "uid://dhc4ur8y5fust"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DiscoveryZone/DiscoveryZone5" unique_id=393653119]
+shape = SubResource("SphereShape3D_4jyoo")
+
+[node name="DiscoveryZone6" type="Area3D" parent="DiscoveryZone" unique_id=1208286864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 195.45728, 6.976486, 34.526928)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("103_p8l3d")
+area_name = "Rừng Mộc Linh"
+save_id = "moc_spirit_forest"
+metadata/_custom_type_script = "uid://dhc4ur8y5fust"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DiscoveryZone/DiscoveryZone6" unique_id=989182926]
+shape = SubResource("SphereShape3D_2dx06")
 
 [node name="AreaAudio" type="Node" parent="." unique_id=415199123]
 script = ExtResource("aa_script")

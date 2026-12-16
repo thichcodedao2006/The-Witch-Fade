@@ -39,12 +39,14 @@ func _run(_dir: Vector3, _target: Vector3) -> void:
 		if not await _wait(w):
 			return
 		var speed := dash_speed * (final_speed_mult if last else 1.0)
+		AudioManager.play_follow(&"queen_dash_whoosh", q)
 		if not await _dash(dir, length, speed, power * (final_power_mult if last else 1.0), 3 if last else 2, _wake):
 			return
 
 	var center := _on_ground(q.global_position)
 	_vfx_once(&"burst", q.global_position + Vector3.UP * 1.2, burst_frames, 1.2)
 	_strong_fx(center, impact_radius, &"red", Color(1.0, 0.35, 0.16))
+	AudioManager.play_at(&"queen_dash_slam", center)
 	_blast(center, impact_radius, power, data.get_knockback(_level))
 	_juice(3)
 

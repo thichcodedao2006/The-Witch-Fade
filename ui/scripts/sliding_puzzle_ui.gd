@@ -17,6 +17,12 @@ signal close_requested
 @export var solve_flash_time: float = 0.8
 @export var solve_flash_color := Color(1.55, 1.6, 1.5, 1.0)
 
+@export_group("Nút Hoàn thành (test)")
+## Hiện nút "Hoàn thành" dưới bàn ghép để giải ngay.
+@export var show_complete_button: bool = true
+## Chỉ hiện khi chạy bản debug (từ editor). Bản export cho người chơi sẽ không có nút.
+@export var complete_button_debug_only: bool = true
+
 @onready var board_root: Control = $Frame/Board
 @onready var close_btn: Button = $CloseBtn
 
@@ -27,6 +33,7 @@ var _locked := false
 var _slide_tween: Tween
 var _fade_tween: Tween
 var _solve_tween: Tween
+var _complete_btn: Button
 
 const DIR_ACTIONS: Array = [
 	[&"left", Vector2i.LEFT], [&"ui_left", Vector2i.LEFT],
@@ -40,6 +47,7 @@ func _ready() -> void:
 	add_to_group(&"esc_menu_blocker")    # đang ghép tranh thì Esc không bật menu Cài đặt
 	visible = false
 	close_btn.pressed.connect(_request_close)
+	_setup_complete_button()
 	for child in board_root.get_children():
 		var t := child as TextureRect
 		if t != null:
@@ -54,6 +62,8 @@ func open_panel(board: SlidingPuzzleBoard, texture: Texture2D) -> void:
 	_bind_board(board)
 	_apply_texture(texture)
 	_locked = board.is_solved()
+	if _complete_btn:
+		_complete_btn.visible = not _locked
 	board_root.modulate = Color.WHITE
 	var n := _board.grid_size
 	# Dùng kích thước tối thiểu (cố định trong scene): lúc panel còn ẩn, container chưa chắc đã xếp lại size.
@@ -180,6 +190,30 @@ func _on_tile_gui_input(e: InputEvent, id: int) -> void:
 	if mb and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
 		accept_event()
 		_try_move_cell(_board.cells.find(id))
+
+
+func _setup_complete_button() -> void:
+	if not show_complete_button:
+		return
+	if complete_button_debug_only and not OS.is_debug_build():
+		return
+	_complete_btn = Button.new()
+	_complete_btn.name = "CompleteBtn"
+	_complete_btn.text = "Hoàn thành"
+	_complete_btn.focus_mode = Control.FOCUS_NONE     # không bị phím interact/Enter bấm nhầm
+	_complete_btn.custom_minimum_size = Vector2(220, 52)
+	add_child(_complete_btn)                           # thêm sau Frame → nằm trên cùng, bấm được
+	# Neo giữa cạnh dưới màn hình, cách mép 24px (khung tranh kết thúc ở ~957px với màn 1080p)
+	_complete_btn.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 24)
+	_complete_btn.pressed.connect(_on_complete_pressed)
+
+
+func _on_complete_pressed() -> void:
+	if _locked or _board == null:
+		return
+	_complete_btn.visible = false
+	_snap_tiles()
+	_board.force_solve()    # → _on_board_changed (trượt mảnh) + _on_board_solved (sáng, tự đóng) → cửa mở
 
 
 func _request_close() -> void:

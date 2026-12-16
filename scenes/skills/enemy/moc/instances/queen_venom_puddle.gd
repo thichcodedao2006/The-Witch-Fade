@@ -22,8 +22,13 @@ extends SkillEntity
 @export var end_fade := 0.4
 ## Tốc độ phát anim_start (vũng mật loang nhanh 0,18 s).
 @export var start_speed_scale := 1.0
+## Tiếng âm ỉ của vùng độc (SoundLibrary id): lặp suốt lúc vũng còn trên đất, nhỏ dần khi tan.
+## Để trống = im (vd. vũng mật của Thiên thạch).
+@export var loop_sound: StringName = &"queen_poison_region"
 ## Đánh dấu đã được QueenFx.use_pool_sprite căn trục & tỉ lệ sẵn (không bị _ready ghi đè).
 var custom_sprite_layout := false
+var _loop_sfx: AudioStreamPlayer3D
+var _loop_sfx_t := 0
 
 @export_group("Node trong scene")
 @export var hit_area: HitArea3D
@@ -48,6 +53,7 @@ func _ready() -> void:
 			sprite.scale = Vector3(ratio, 1.0, 2.0 * ratio)
 
 	_spawn_splash()
+	_start_loop_sound()
 	if sprite.sprite_frames and sprite.sprite_frames.has_animation(anim_start):
 		sprite.play(anim_start, start_speed_scale)
 
@@ -79,6 +85,7 @@ func _ready() -> void:
 		elapsed += get_physics_process_delta_time()
 
 	hit_area.set_deferred("monitoring", false)
+	_stop_loop_sound(0.6)
 	if sprite.sprite_frames and sprite.sprite_frames.has_animation(anim_end):
 		sprite.play(anim_end)
 		await sprite.animation_finished
@@ -87,6 +94,36 @@ func _ready() -> void:
 		tw.tween_property(sprite, "modulate:a", 0.0, end_fade)
 		await tw.finished
 	queue_free()
+
+func _exit_tree() -> void:
+	_stop_loop_sound(0.15)
+
+func _start_loop_sound() -> void:
+	if loop_sound == &"":
+		return
+	_loop_sfx = AudioManager.play_at(loop_sound, global_position)
+	if _loop_sfx == null:
+		return
+	_loop_sfx_t = int(_loop_sfx.get_meta(&"t", 0))
+	# Vũng sống lâu hơn file: bật lặp trên bản sao stream (không đổi file gốc).
+	var s := _loop_sfx.stream
+	if s is AudioStreamMP3 and not (s as AudioStreamMP3).loop:
+		var dup := s.duplicate() as AudioStreamMP3
+		dup.loop = true
+		var pos := _loop_sfx.get_playback_position()
+		_loop_sfx.stream = dup
+		_loop_sfx.play(pos)
+
+func _stop_loop_sound(fade: float) -> void:
+	var p := _loop_sfx
+	_loop_sfx = null
+	# Player trong pool có thể đã được tái dùng cho tiếng khác → chỉ tắt khi vẫn là tiếng của vũng này.
+	if p == null or not is_instance_valid(p) or not p.playing or int(p.get_meta(&"t", 0)) != _loop_sfx_t:
+		return
+	var tw := p.create_tween()
+	tw.tween_property(p, "volume_db", -60.0, maxf(fade, 0.05))
+	tw.tween_callback(p.stop)
+	p.set_meta(&"fade", tw)          # AudioManager tái dùng player thì tự hủy tween này
 
 func _spawn_splash() -> void:
 	if vfx_frames == null:

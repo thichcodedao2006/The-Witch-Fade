@@ -128,10 +128,26 @@ func _drop(center: Vector3, radius: float, warn: float, power: float, tier: int)
 		orb.shadow.scale *= radius / meteor_radius
 	orb.landed.connect(func(_p: Vector3) -> void: _impact(center, radius, power, tier))
 	orb.launch(from, center)
+	_play_whoosh(center, warn)
+
+## Tiếng vút của thiên thạch: đoạn to nhất của file (~1,6 s) rơi đúng lúc chạm đất.
+## Phát tại điểm rơi (không bám quả) để tiếng không bị cắt khi quả biến mất lúc chạm.
+const WHOOSH_PEAK := 1.6
+
+func _play_whoosh(center: Vector3, warn: float) -> void:
+	var p := AudioManager.play_at(&"queen_meteor_whoosh", center + Vector3.UP * 2.0)
+	if p:
+		var offset := maxf(0.0, WHOOSH_PEAK - warn)
+		if offset > 0.0:
+			p.seek(offset)
 
 func _impact(center: Vector3, radius: float, power: float, tier: int) -> void:
 	if not _ok():
 		return
+	var hit_sfx := AudioManager.play_at(&"queen_meteor_hit", center)
+	if hit_sfx and tier >= 3:
+		hit_sfx.volume_db += 4.0          # Thiên thạch hoàng gia: to và trầm hơn
+		hit_sfx.pitch_scale *= 0.85
 	if tier < 3:
 		_blast(center, radius, power, data.get_knockback(_level), [], &"orange")
 		_ground_fx(&"fx_crater", center, radius * 0.6, 1.6, 0.6)
@@ -213,6 +229,7 @@ func _spawn_honey_pool(pos: Vector3) -> void:
 	var radius := data.get_area_size(_level).x
 	spawn_entity(puddle_scene, pos, _level, Vector3.FORWARD, func(e: SkillEntity) -> void:
 		e.set(&"puddle_duration", puddle_duration - 1.0)
+		e.set(&"loop_sound", &"")
 		e.set(&"end_fade", 1.0)
 		if puddle_status:
 			e.set(&"poison_status", puddle_status)
