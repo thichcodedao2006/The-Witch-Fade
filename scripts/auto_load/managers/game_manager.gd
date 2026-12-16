@@ -57,6 +57,7 @@ func return_to_main_menu() -> void:
 		return
 	_is_changing = true
 	set_state(Constants.GameState.LOADING)       # bỏ pause để tween fade chạy
+	AudioManager.stop_world_audio(FADE_TIME)     # nhạc / âm môi trường / SFX của map tắt dần cùng màn đen
 	await fade_to(1.0, FADE_TIME, Color.BLACK)
 	if Dialogic.current_timeline != null:
 		Dialogic.end_timeline()
@@ -758,6 +759,8 @@ func set_fade_alpha(alpha: float) -> void:
 	
 # ---------- Debug ----------
 func _unhandled_key_input(e: InputEvent) -> void:
+	if not OS.is_debug_build():                 # bản phát hành: tắt phím gian lận F1–F9
+		return
 	if not (e is InputEventKey and e.pressed):
 		return
 	match (e as InputEventKey).keycode:

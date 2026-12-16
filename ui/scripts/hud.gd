@@ -185,8 +185,7 @@ func set_fishing_hud_hidden(hidden: bool, fade_time := 0.25) -> void:
 
 
 func show_area(sub_text: String, area_name: String, hold := -1.0) -> void:
-	area_banner.show_banner(area_name, sub_text, "", hold)
-	minimap.set_area_name(area_name)
+	area_banner.show_banner(area_name, sub_text, "", hold)   # nhãn dưới minimap do DiscoveryZone quyết định
 ## kind: new | update | done | pre
 func show_quest_banner(kind: String, title: String, sub_text := "", hold := -1.0) -> void:
 	quest_banner.show_banner(title, sub_text, kind, hold)

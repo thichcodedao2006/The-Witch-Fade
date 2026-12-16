@@ -161,6 +161,7 @@ func _move_spot(target: Variant) -> void:
 func _show_text(step: TutorialStep) -> void:
 	_portrait.texture = step.portrait if step.portrait else sequence.portrait
 	_name.text = sequence.speaker_name
+	_name.visible = sequence.speaker_name.strip_edges() != ""
 	if _type_tween and _type_tween.is_valid():
 		_type_tween.kill()
 	_typing = true

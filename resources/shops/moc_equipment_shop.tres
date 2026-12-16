@@ -54,5 +54,5 @@ item = ExtResource("11_day_chuyen_tinh_moc")
 [resource]
 script = ExtResource("1_shop")
 shop_id = &"moc_equipment_shop"
-shop_name = "Tiệm Trang Bị Làng Giao Thương"
+shop_name = "Tiệm Trang Bị Xóm Giao Thương"
 entries = Array[ExtResource("2_entry")]([SubResource("Entry_1"), SubResource("Entry_2"), SubResource("Entry_3"), SubResource("Entry_4"), SubResource("Entry_5"), SubResource("Entry_6"), SubResource("Entry_7"), SubResource("Entry_8"), SubResource("Entry_9")])

@@ -6,12 +6,15 @@ extends Node
 ##  - Nút mở được khi: các nút cha đã học + số điểm đã đầu tư vào hệ ≥ required_points.
 ##  - UNLOCK → SkillInventory.add_skill · UPGRADE → SkillInventory.upgrade (Lv2)
 ##  - POWER → +8% sát thương hệ (StatsComponent, modifier PERCENT_ADD) · lưu trong WorldState.
-##  - ULT không mua bằng điểm (nhận từ rương Tối thượng), chỉ kéo vào ô 4.
+##  - ULT: chỉ kéo vào ô 4. Tạm thời (ult_from_points) mua bằng 1 điểm sau nút cha (Sức mạnh III);
+##    tắt ult_from_points khi có rương Tối thượng.
 ##  - Hệ Mộc, Hỏa mở sẵn; hệ khác mở khi WorldState có cờ "skilltree.element.<hệ>.available".
 
 @export var screen: TWFSkillTree
 @export var power_per_node := 0.08
 @export var starting_elements: PackedStringArray = ["moc", "hoa"]
+## Tạm thời: ô Tối thượng mở bằng điểm (chưa có rương Tối thượng). Tắt → chỉ nhận từ rương.
+@export var ult_from_points := true
 
 const ELEM_ENUM := {"kim": Constants.Element.KIM, "moc": Constants.Element.MOC, "thuy": Constants.Element.THUY,
 	"hoa": Constants.Element.HOA, "tho": Constants.Element.THO}
@@ -77,7 +80,9 @@ func _owned(n: TWFSkillNode) -> bool:
 	return false
 
 func _purchasable(n: TWFSkillNode, nodes: Dictionary) -> bool:
-	if n.kind == TWFSkillNode.Kind.ROOT or n.kind == TWFSkillNode.Kind.ULT:
+	if n.kind == TWFSkillNode.Kind.ROOT:
+		return false
+	if n.kind == TWFSkillNode.Kind.ULT and not ult_from_points:
 		return false
 	if n.kind != TWFSkillNode.Kind.POWER and not SkillDB.has_skill(n.skill_id):
 		return false
@@ -141,7 +146,7 @@ func _on_unlock(n: TWFSkillNode) -> void:
 		n.reject()
 		return
 	match n.kind:
-		TWFSkillNode.Kind.UNLOCK: _skills.add_skill(n.skill_id, &"skill_tree")
+		TWFSkillNode.Kind.UNLOCK, TWFSkillNode.Kind.ULT: _skills.add_skill(n.skill_id, &"skill_tree")
 		TWFSkillNode.Kind.UPGRADE: _skills.upgrade(n.skill_id)
 		TWFSkillNode.Kind.POWER: WorldState.set_flag("skilltree." + String(n.node_id()), true)
 	var el := _elem_of(n)
@@ -236,7 +241,7 @@ func _node_info(n: TWFSkillNode) -> Dictionary:
 			"rows": [], "desc": "", "footer": ""}
 	var lv := _skills.get_level(n.skill_id) if _skills else 0
 	var show_lv := 2 if n.kind == TWFSkillNode.Kind.UPGRADE else maxi(lv, d.min_level)
-	if n.kind == TWFSkillNode.Kind.ULT and not owned:
+	if n.kind == TWFSkillNode.Kind.ULT and not owned and not ult_from_points:
 		status = "Nhận từ rương Tối thượng"
 	var is_root := n.kind == TWFSkillNode.Kind.ROOT
 	if is_root and owned:
