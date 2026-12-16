@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bsahavixbygeh"
+path="res://.godot/imported/leaf whoosh.mp3-cd01d3dee705bfdff26201095efe6575.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/final boss/Cutscene/leaf whoosh.mp3"
+dest_files=["res://.godot/imported/leaf whoosh.mp3-cd01d3dee705bfdff26201095efe6575.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

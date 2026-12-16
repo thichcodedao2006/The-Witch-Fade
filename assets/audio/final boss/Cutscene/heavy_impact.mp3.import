@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://rh8fh2otmpre"
+path="res://.godot/imported/heavy_impact.mp3-78dd1e453522a8dcddbcf4ee593dc293.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/final boss/Cutscene/heavy_impact.mp3"
+dest_files=["res://.godot/imported/heavy_impact.mp3-78dd1e453522a8dcddbcf4ee593dc293.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -41,6 +41,15 @@
 [ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_03_shrink.tres" id="c_hoa_03_shrink"]
 [ext_resource type="Resource" path="res://resources/audio/cues/player/player_land.tres" id="c_player_land"]
 [ext_resource type="Resource" path="res://resources/audio/cues/enemy/queen_bee_roar.tres" id="c_queen_bee_roar"]
+[ext_resource type="Resource" path="res://resources/audio/cues/cutscene/cs_leaf_swirl.tres" id="c_cs_leaf_swirl"]
+[ext_resource type="Resource" path="res://resources/audio/cues/cutscene/cs_leaf_gust.tres" id="c_cs_leaf_gust"]
+[ext_resource type="Resource" path="res://resources/audio/cues/cutscene/cs_ground_tearing.tres" id="c_cs_ground_tearing"]
+[ext_resource type="Resource" path="res://resources/audio/cues/cutscene/thunder_close.tres" id="c_thunder_close"]
+[ext_resource type="Resource" path="res://resources/audio/cues/cutscene/thunder_far.tres" id="c_thunder_far"]
+[ext_resource type="Resource" path="res://resources/audio/cues/boss/stag_heavy_impact.tres" id="c_stag_heavy_impact"]
+[ext_resource type="Resource" path="res://resources/audio/cues/boss/stag_assemble_clack.tres" id="c_stag_assemble_clack"]
+[ext_resource type="Resource" path="res://resources/audio/cues/boss/stag_shell_burst.tres" id="c_stag_shell_burst"]
+[ext_resource type="Resource" path="res://resources/audio/cues/boss/wood_stag_roar.tres" id="c_wood_stag_roar"]
 [ext_resource type="Resource" path="res://resources/audio/cues/enemy/queen_bee_screech.tres" id="c_queen_bee_screech"]
 [ext_resource type="Resource" path="res://resources/audio/cues/enemy/queen_energy_bullet.tres" id="c_queen_energy_bullet"]
 [ext_resource type="Resource" path="res://resources/audio/cues/enemy/queen_meteor_whoosh.tres" id="c_queen_meteor_whoosh"]
@@ -123,6 +132,15 @@ cues = Dictionary[StringName, ExtResource("2_cue")]({
 &"player_vine_whip": ExtResource("c_player_vine_whip"),
 &"player_land": ExtResource("c_player_land"),
 &"queen_bee_roar": ExtResource("c_queen_bee_roar"),
+&"cs_leaf_swirl": ExtResource("c_cs_leaf_swirl"),
+&"cs_leaf_gust": ExtResource("c_cs_leaf_gust"),
+&"cs_ground_tearing": ExtResource("c_cs_ground_tearing"),
+&"thunder_close": ExtResource("c_thunder_close"),
+&"thunder_far": ExtResource("c_thunder_far"),
+&"stag_heavy_impact": ExtResource("c_stag_heavy_impact"),
+&"stag_assemble_clack": ExtResource("c_stag_assemble_clack"),
+&"stag_shell_burst": ExtResource("c_stag_shell_burst"),
+&"wood_stag_roar": ExtResource("c_wood_stag_roar"),
 &"queen_bee_screech": ExtResource("c_queen_bee_screech"),
 &"queen_energy_bullet": ExtResource("c_queen_energy_bullet"),
 &"queen_meteor_whoosh": ExtResource("c_queen_meteor_whoosh"),

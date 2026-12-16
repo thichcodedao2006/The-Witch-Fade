@@ -67,14 +67,26 @@ extends Node3D
 @export var summit_cam_height := 4.2
 @export var summit_cam_side := 0.0
 ## Vách đá phía Tây Miếu che đỉnh núi ở tầm mắt → cẩu máy lên cao vượt vách (lùi / cao so với hai người)
-## để đỉnh núi hiện ra phía xa, rồi zoom tele.
+## để đỉnh núi hiện ra phía xa, rồi zoom tele. Mặt đỉnh núi cao hơn Miếu ~13 m: máy phải lên cao hơn mặt
+## đỉnh thì mới thấy được cao nguyên nơi lốc lá xoáy & sét giáng (11 m: tia nhìn bị mép cao nguyên chặn).
 @export var summit_crane_back := 3.0
-@export var summit_crane_height := 11.0
+@export var summit_crane_height := 24.0
+## Điểm nhìn khi cẩu máy: cao hơn mặt đỉnh núi bấy nhiêu mét (thấp = thấy rõ mặt đất dưới chân lốc lá).
+@export var summit_look_height := 5.0
 @export var summit_fov := 16.0
 
 @export_group("Âm thanh (id SoundCue, để trống = im)")
-@export var quake_cue: StringName = &""
-@export var thunder_cue: StringName = &""
+## Đất rung dữ dội lúc cao trào (tắt phụt khi im bặt).
+@export var quake_cue: StringName = &"cs_ground_tearing"
+## Lốc lá xoáy quanh Miếu lúc cao trào (tắt phụt khi im bặt).
+@export var swirl_cue: StringName = &"cs_leaf_swirl"
+## Sấm trên đỉnh núi, nghe từ Miếu cách ~100 m.
+@export var thunder_cue: StringName = &"thunder_far"
+## Nhạc nền suốt cutscene nghi lễ (đè lên nhạc khu, trả lại khi xong). Để trống = giữ nhạc khu.
+@export var ritual_music: AudioStream = preload("res://assets/audio/final boss/Cutscene/ritual_background.mp3")
+@export_range(-40.0, 12.0) var ritual_music_db := 0.0
+
+const RITUAL_MUSIC_KEY := &"moc_ritual"
 
 var _running_ritual: bool = false
 var _keeper_home: Vector3 = Vector3.ZERO
@@ -195,6 +207,8 @@ func _run_ritual_cutscene(player_node: Node3D) -> void:
 
 	var lb := _get_letterbox()
 	lb.show_bars(0.12, 0.6)
+	if ritual_music != null:
+		AudioManager.push_music(RITUAL_MUSIC_KEY, ritual_music, ritual_music_db, 1.5)
 
 	var altar := _altar_position()
 	var world := get_tree().current_scene
@@ -243,6 +257,7 @@ func _run_ritual_cutscene(player_node: Node3D) -> void:
 	ScreenFX.rumble(3.5, 1.2)
 	ScreenFX.shake(6.0)
 	_play_cue(quake_cue, altar)
+	_play_cue(swirl_cue, altar)
 	var swirl := StagFx.spawn(world, "ART-PETALSTORM", 0, altar, CinematicFx.STAG_PX * 1.4, false, 3.3)
 	_track_omen(swirl)
 	CinematicFx.light_pulse(world, altar + Vector3.UP * 2.0, Color(0.55, 1.0, 0.74), 4.5, 18.0, 2.6, 0.6)
@@ -261,6 +276,8 @@ func _run_ritual_cutscene(player_node: Node3D) -> void:
 		return
 
 	# ---- 4. Im bặt: cắt sang góc rộng tĩnh, trời sáng lại, một nhịp lặng ----
+	AudioManager.stop_sound(quake_cue, 0.12)
+	AudioManager.stop_sound(swirl_cue, 0.12)
 	if shrine != null:
 		shrine.stop_ritual(true, false)
 	cam.cut(altar + cam_silence, altar + Vector3(-0.5, 1.0, 0.0), cam_fov)
@@ -295,7 +312,7 @@ func _run_ritual_cutscene(player_node: Node3D) -> void:
 	var summit_cam_pos := mid - to_summit * summit_cam_back + side * summit_cam_side + Vector3.UP * summit_cam_height
 	var behind_look := mid + to_summit * 6.0 + Vector3.UP * 2.2   # hai người ở 1/3 dưới khung, vách đá phía trước
 	var crane_pos := mid - to_summit * summit_crane_back + Vector3.UP * summit_crane_height
-	var summit_look := summit + Vector3.UP * 9.0
+	var summit_look := summit + Vector3.UP * summit_look_height
 	if keeper_npc != null:
 		keeper_npc.face_direction(summit - keeper_npc.global_position, true)
 	if player is BaseCharacter:
@@ -316,11 +333,14 @@ func _run_ritual_cutscene(player_node: Node3D) -> void:
 	await _wait(0.5)
 	if not _alive():
 		return
-	CinematicFx.lightning(world, summit + Vector3(2.5, 0.0, -1.5), null, 2.2, 0.7, Color(0.9, 1.0, 0.92), thunder_cue)
+	# Sét giáng thật xuống mặt đất đỉnh núi (on_top = false: đồi / cây phía trước che được như vật thật)
+	CinematicFx.lightning(world, summit + Vector3(2.5, 0.0, -1.5), null, 2.2, 0.7, Color(0.9, 1.0, 0.92), thunder_cue,
+		false)
 	await _wait(1.1)
 	if not _alive():
 		return
-	CinematicFx.lightning(world, summit + Vector3(-3.0, 0.0, 2.0), null, 2.6, 0.85, Color(0.9, 1.0, 0.92), thunder_cue)
+	CinematicFx.lightning(world, summit + Vector3(-3.0, 0.0, 2.0), null, 2.6, 0.85, Color(0.9, 1.0, 0.92), thunder_cue,
+		false)
 	await _wait(0.6)
 	if not _alive():
 		return
@@ -357,6 +377,7 @@ func _run_ritual_cutscene(player_node: Node3D) -> void:
 
 	# Trả camera, HUD, điều khiển & hoàn thành MQ-MOC-07 (tự mở MQ-MOC-08)
 	lb.hide_bars(0.6)
+	AudioManager.pop_music(RITUAL_MUSIC_KEY, 2.0)
 	await cam.end()
 	CutsceneDirector.show_hud(self)
 	if not CutsceneDirector.is_hud_hidden():
@@ -393,10 +414,11 @@ func _move_actors_to_stand_points(player: Node3D) -> void:
 
 
 ## Lốc linh khí + đèn xanh lục bảo trên đỉnh núi (thấy được từ Miếu cách ~100 m).
+## Lốc đứng thật trên mặt đất đỉnh núi (có depth test): góc máy sau lưng bị vách đá che là đúng,
+## cẩu máy vượt vách mới thấy lốc xoáy trên cao nguyên.
 func _spawn_summit_omen(world: Node, summit: Vector3) -> void:
 	var vortex := StagFx.spawn(world, "ART-PETALSTORM", 0, summit, summit_vortex_pixel_size)
 	if vortex:
-		vortex.no_depth_test = true
 		vortex.modulate = Color(1.0, 1.0, 1.0, 0.0)
 		vortex.create_tween().tween_property(vortex, "modulate:a", 1.0, 1.2)
 		_track_omen(vortex)
@@ -431,6 +453,8 @@ func _fade_omen(time: float) -> void:
 
 func _exit_tree() -> void:
 	_fade_omen(0.01)
+	if _running_ritual:
+		AudioManager.pop_music(RITUAL_MUSIC_KEY, 0.5)   # nạp lại scene giữa cutscene: trả nhạc khu
 
 
 ## Chạy một timeline và chờ đúng timeline đó kết thúc; DialogManager mở lại điều khiển khi hết thoại
