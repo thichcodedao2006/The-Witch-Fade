@@ -122,8 +122,4 @@ func _on_slot_hover(s: TWFLoadoutSlot, on: bool) -> void:
 		return
 	tooltip.show_info(skill_info_provider.call(s.skill_id), _local(s) + Vector2(-40, -580))
 
-func _unhandled_input(e: InputEvent) -> void:
-	if not is_visible_in_tree(): return
-	if e.is_action_pressed("ui_cancel"):
-		closed.emit()
-		get_viewport().set_input_as_handled()
+## Esc không đóng sổ nữa (Esc dành cho Cài đặt). Đóng / mở sổ bằng phím open_book (mặc định Tab) ở TWFWitchBook.

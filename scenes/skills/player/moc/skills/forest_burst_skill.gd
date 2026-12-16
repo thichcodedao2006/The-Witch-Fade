@@ -43,6 +43,18 @@ enum AnimMode { NONE, RITUAL, CHARGE, EXHAUSTED }
 ## stag 256×224, gốc (128, 220) → dịch hình lên 108 px.
 @export var stag_offset := Vector2(0, 108)
 
+@export_group("Tên chiêu")
+## Hiện tên chiêu (UltTitle, kiểu Mộc: dải giữa phía trên) từ lúc vào nghi thức tới lúc rừng bùng.
+@export var show_title := true
+## Trống: lấy display_name của SkillData.
+@export var title_text := ""
+## Dòng chữ nhỏ phía trên tên chiêu (trống = không hiện).
+@export var title_subtitle := ""
+## Cỡ chữ (Viêm đế 160).
+@export var title_size := 96
+## Chữ còn ở lại thêm bao lâu (giây) sau khi rừng bùng.
+@export var title_linger := 0.8
+
 @export_group("Cảm giác")
 @export var hands_down_shake := 0.12
 @export var exhausted_height := 1.7
@@ -58,6 +70,7 @@ var _feet := Vector3.ZERO
 var _field: ForestField
 var _stag: AnimatedSprite3D
 var _exhaust_fx: AnimatedSprite3D
+var _title: UltTitle
 
 var _anim_mode := AnimMode.NONE
 var _once_until := 0.0
@@ -113,6 +126,11 @@ func _ritual(d: ForestBurstSkillData) -> void:
 	_zoom(d.zoom_ritual, 0.35)
 	_anim_mode = AnimMode.RITUAL
 	_play_once(ritual_start_anim)               # quỳ, áp hai tay → ritual lặp
+	if show_title:
+		var style := UltTitle.MOC_STYLE.duplicate()
+		style.merge({title_size = title_size}, true)
+		var name_text := title_text if title_text != "" else data.display_name
+		_title = UltTitle.spawn(self, name_text, title_subtitle, 999.0, false, style)   # rút ở _burst / _abort
 
 	var t := 0.0
 	if not await _wait(d.stag_in_at - t):
@@ -125,6 +143,7 @@ func _ritual(d: ForestBurstSkillData) -> void:
 	_field = spawn_entity(field_scene, caster.global_position + _feet, _level, caster.forward()) as ForestField
 	if _field:
 		_field.begin()
+	AudioManager.play_at(&"MOC-09_tier", caster.global_position)     # tầng 1: hai tay chạm đất
 	_shake(hands_down_shake, 0.25)
 	if not await _wait(d.stag_out_at - t):
 		return
@@ -162,6 +181,7 @@ func _gather(d: ForestBurstSkillData) -> void:
 			_charge = c
 			if _field:
 				_field.set_charge(c)
+			AudioManager.play_at(&"MOC-09_tier", caster.global_position)     # lên tầng 2 / 3
 			_shake(ForestBurstSkillData.pick3(d.hold_shake, c) * 3.0, 0.25)
 		shake_left -= dt
 		if shake_left <= 0.0:
@@ -209,6 +229,8 @@ func _burst(d: ForestBurstSkillData) -> void:
 	if _field:
 		_field.burst(c)
 		_field.faded.connect(_zoom.bind(1.0, 0.8))
+	AudioManager.play_at(&"MOC-09_burst", caster.global_position)        # rừng bùng lên
+	_dismiss_title(title_linger)
 	ScreenFX.flash(ForestBurstSkillData.pick3(d.burst_flash, c))
 	_shake(ForestBurstSkillData.pick3(d.burst_shake, c), 0.5)
 	ScreenFX.hitstop(ForestBurstSkillData.pick3(d.hitstop, c))
@@ -377,6 +399,7 @@ func _abort() -> void:
 	_stop_anims()
 	_end_stag()
 	_hide_exhausted()
+	_dismiss_title(0.0)
 	if is_instance_valid(_field) and (_phase == Phase.RITUAL or _phase == Phase.CHARGE):
 		_field.abort()                           # chưa bùng: rễ chìm, vết nứt tắt
 		_zoom(1.0, 0.4)
@@ -385,6 +408,17 @@ func _abort() -> void:
 
 func _exit_tree() -> void:
 	_abort()
+
+## Rút tên chiêu sau delay giây (thời gian thật, không bị hitstop kéo dài).
+func _dismiss_title(delay: float) -> void:
+	var t := _title
+	_title = null
+	if not is_instance_valid(t):
+		return
+	if delay > 0.0:
+		await t.get_tree().create_timer(delay, true, false, true).timeout
+	if is_instance_valid(t):
+		t.dismiss()
 
 func _set_invulnerable(on: bool) -> void:
 	var p := caster as PlayerCharacter

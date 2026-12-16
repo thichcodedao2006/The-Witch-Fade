@@ -31,8 +31,8 @@ const TAB_STYLES := {
 	set(v):
 		show_ribbon = v
 		if is_node_ready(): $Ribbon.visible = v
-## Gợi ý chân trang, mỗi dòng "Phím|Việc làm", vd "Esc|Đóng". Tối đa 6.
-@export var hints: PackedStringArray = ["Esc|Đóng", "Q / E|Lật trang"]:
+## Gợi ý chân trang, mỗi dòng "Phím|Việc làm", vd "Tab|Đóng". Tối đa 6.
+@export var hints: PackedStringArray = ["Tab|Đóng", "Q / E|Lật trang"]:
 	set(v):
 		hints = v
 		if is_node_ready(): _refresh_hints()

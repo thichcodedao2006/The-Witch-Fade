@@ -6,7 +6,9 @@ extends CutsceneStep
 ##   OPEN  – lật bìa mở sách (trang đầu đặt trước bằng StorySpreadStep với turn = false).
 ##   CLOSE – gập sách lại.
 ##   HIDE  – tắt dần nhạc, mờ sân khấu rồi xoá.
-enum Mode { SHOW, OPEN, CLOSE, HIDE }
+##   SKIP_MUTE – dùng trong skip_step_names của Cutscene: tắt tiếng + ẩn sách ngay (không xoá).
+##               Đặt ở cuối cảnh; chạy bình thường thì sách đã bị HIDE xoá nên bước này không làm gì.
+enum Mode { SHOW, OPEN, CLOSE, HIDE, SKIP_MUTE }
 
 const BOOK_SCENE := "res://scenes/cutscenes/storybook/story_book.tscn"
 
@@ -33,6 +35,9 @@ func run() -> void:
 		Mode.HIDE:
 			if StoryBook.active:
 				await _call(func(): await StoryBook.active.hide_and_free(duration))
+		Mode.SKIP_MUTE:
+			if StoryBook.active:
+				StoryBook.active.mute_and_hide()
 
 func _call(f: Callable) -> void:
 	if StoryBook.active == null:

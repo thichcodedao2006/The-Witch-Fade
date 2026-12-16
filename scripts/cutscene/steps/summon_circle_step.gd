@@ -13,9 +13,13 @@ const FEET_RATIO := 136.0 / 160.0
 @export var color := Color(0.62, 0.42, 1.0)
 @export var duration := 0.8
 @export var wait := true
+## Âm thanh phát lúc vòng mở / đóng (tuỳ chọn), qua bus "SFX".
+@export var sound: AudioStream
+@export_range(-40, 12) var sound_volume_db := 0.0
 
 func run() -> void:
 	var key := META_PREFIX + circle_id
+	_play_sound()
 	if mode == Mode.OPEN:
 		var p := get_tree().get_first_node_in_group(Constants.Groups.PLAYER) as Node3D
 		if p == null:
@@ -56,3 +60,15 @@ func _visual_feet(p: Node3D) -> Vector3:
 	if absf(fwd.y) < 0.01:
 		return p.global_position
 	return feet + fwd * ((p.global_position.y - feet.y) / fwd.y)
+
+## Phát một lần rồi tự xoá. Gắn vào current_scene để tiếng không bị cắt khi vòng bị gỡ.
+func _play_sound() -> void:
+	if sound == null:
+		return
+	var a := AudioStreamPlayer.new()
+	a.stream = sound
+	a.volume_db = sound_volume_db
+	a.bus = &"SFX" if AudioServer.get_bus_index(&"SFX") >= 0 else &"Master"
+	get_tree().current_scene.add_child(a)
+	a.finished.connect(a.queue_free)
+	a.play()

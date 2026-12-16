@@ -14,9 +14,10 @@
 [ext_resource type="Script" path="res://scripts/cutscene/steps/storybook/story_text_step.gd" id="12_r"]
 [ext_resource type="AudioStream" path="res://assets/cutscenes/storybook/04_AmThanh/SFX_C5_ken_hieu.ogg" id="13_r"]
 [ext_resource type="Script" path="res://scripts/cutscene/steps/storybook/story_art_step.gd" id="14_r"]
-[ext_resource type="AudioStream" path="res://assets/cutscenes/storybook/04_AmThanh/SFX_C5_dam_dong_vo_oa.ogg" id="15_r"]
+[ext_resource type="AudioStream" uid="uid://c1pfks3ebxlju" path="res://assets/audio/cutscene/community_cheer.mp3" id="15_r"]
 [ext_resource type="PackedScene" path="res://scenes/cutscenes/storybook/arts/art_palace.tscn" id="16_r"]
 [ext_resource type="AudioStream" path="res://assets/cutscenes/storybook/04_AmThanh/SFX_C5_ket_cung_dien.ogg" id="17_r"]
+[ext_resource type="AudioStream" uid="uid://du1i32m4feum6" path="res://assets/audio/cutscene/dramatic_sound.mp3" id="18_r"]
 
 [node name="StorybookCanh5" type="Node"]
 script = ExtResource("1_r")
@@ -163,6 +164,18 @@ script = ExtResource("10_r")
 target = 2
 duration = 1.8
 
+[node name="DuckMusic" type="Node" parent="."]
+script = ExtResource("5_r")
+kind = 5
+volume_db = -26.0
+fade = 2.0
+
+[node name="DuckAmbience" type="Node" parent="."]
+script = ExtResource("5_r")
+kind = 6
+volume_db = -25.0
+fade = 2.0
+
 [node name="Text5" type="Node" parent="."]
 script = ExtResource("12_r")
 text = "Về sau, chàng kể lại: “Với cả vương quốc, ta đã chết vào ngày hôm đó.”"
@@ -186,6 +199,11 @@ delay = 0.5
 [node name="Wait4" type="Node" parent="."]
 script = ExtResource("11_r")
 duration = 1.6
+
+[node name="SfxDramatic" type="Node" parent="."]
+script = ExtResource("5_r")
+stream = ExtResource("18_r")
+delay = 0.6
 
 [node name="Focus10" type="Node" parent="."]
 script = ExtResource("10_r")

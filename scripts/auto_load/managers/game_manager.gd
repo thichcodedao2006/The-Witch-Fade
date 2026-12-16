@@ -84,6 +84,7 @@ func is_changing_area() -> bool:
 ##   - skip_fade_out (bool): bỏ qua fade đen nếu cutscene trước đó đã tự fade đen xong.
 ##   - fade_out_time / fade_in_time (float): thời lượng fade.
 ##   - arrival_walk_speed (float), arrival_walk_duration (float): bước tiếp mượt khi fade sáng.
+##   - loading_screen (bool): hiện màn hình loading có thanh tiến độ trong lúc nạp (vd. Chơi tiếp từ menu).
 func change_area(area_path: String, spawn_id: String = "Default", options: Dictionary = {}) -> void:
 	if _is_changing or area_path.is_empty():
 		return
@@ -116,13 +117,18 @@ func change_area(area_path: String, spawn_id: String = "Default", options: Dicti
 		await fade_to(1.0, fade_out_time)
 	else:
 		_set_fade_alpha(1.0)
+	var loading: LoadingScreen = null
+	if options.get("loading_screen", false):
+		loading = LoadingScreen.new()
+		add_child(loading)
+		loading.set_status("Đang nạp bản đồ…")
 
 	if _world != null:
 		if _current_area:
 			_current_area.queue_free()
 			await _current_area.tree_exited
 
-		var packed := await _wait_threaded_scene(area_path)
+		var packed := await _wait_scene_with_loading(area_path, loading)
 		if packed == null:
 			push_error("GameManager.change_area: lỗi load nền '%s', load lại kiểu thường" % area_path)
 			packed = load(area_path)
@@ -144,17 +150,24 @@ func change_area(area_path: String, spawn_id: String = "Default", options: Dicti
 
 		await get_tree().physics_frame
 		await get_tree().physics_frame
+		if loading:
+			loading.set_status("Đang chuẩn bị hình ảnh và hiệu ứng…")
+			loading.follow_prewarm(0.78, 1.0)
 		await ShaderPrewarm.warm_area(_current_area as Node3D, _player.global_position if _player else Vector3.ZERO)
+		if loading:
+			await loading.finish()
 		await _finish_arrival(
 			_current_area, _player, spawn_marker, fade_in_time,
 			arrival_walk_speed, arrival_walk_duration, arrival_camera_name, arrival_camera_hold
 		)
 	else:
-		var packed := await _wait_threaded_scene(area_path)
+		var packed := await _wait_scene_with_loading(area_path, loading)
 		var err: Error = get_tree().change_scene_to_packed(packed) if packed \
 			else get_tree().change_scene_to_file(area_path)
 		if err != OK:
 			push_error("GameManager.change_area: lỗi đổi scene '%s' (%d)" % [area_path, err])
+			if loading:
+				loading.queue_free()
 			await fade_to(0.0, fade_in_time)
 			set_fade_color(Color.BLACK)
 			set_state(Constants.GameState.PLAYING)
@@ -200,7 +213,12 @@ func change_area(area_path: String, spawn_id: String = "Default", options: Dicti
 		_snap_camera_to_player(_current_area, _player)
 
 		if _player != null:
+			if loading:
+				loading.set_status("Đang chuẩn bị hình ảnh và hiệu ứng…")
+				loading.follow_prewarm(0.78, 1.0)
 			await ShaderPrewarm.warm_area(_current_area as Node3D, _player.global_position)
+		if loading:
+			await loading.finish()                   # đầy thanh rồi mờ đi, bên dưới vẫn là màn đen
 
 		await _finish_arrival(
 			_current_area, _player, spawn_marker, fade_in_time,
@@ -234,14 +252,27 @@ func start_game(area_path: String) -> void:
 	set_state(Constants.GameState.LOADING)
 	set_fade_color(Color.BLACK)
 	_set_fade_alpha(1.0)
+	# Màn hình loading (layer 110, trên màn đen) cho người chơi thấy đang nạp tới đâu.
+	var loading := LoadingScreen.new()
+	add_child(loading)
+	loading.set_status("Đang nạp bản đồ…")
 	preload_area(area_path)
 
+	var prog := []
+	while ResourceLoader.load_threaded_get_status(area_path, prog) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		if not prog.is_empty():
+			loading.set_progress(0.7 * float(prog[0]))
+		await get_tree().process_frame
 	var packed := await _wait_threaded_scene(area_path)
 	print("[start_game] nạp nền xong: %d ms" % (Time.get_ticks_msec() - t0))
+	loading.set_progress(0.7)
+	loading.set_status("Đang dựng khu vực…")
+	await get_tree().process_frame               # cho chữ mới kịp hiện trước khi đổi scene (khung này hơi khựng)
 	var err: Error = get_tree().change_scene_to_packed(packed) if packed \
 		else get_tree().change_scene_to_file(area_path)
 	if err != OK:
 		push_error("GameManager.start_game: lỗi đổi scene '%s' (%d)" % [area_path, err])
+		loading.queue_free()
 		set_state(Constants.GameState.PLAYING)
 		_is_changing = false
 		await fade_to(0.0, 0.3)
@@ -263,15 +294,19 @@ func start_game(area_path: String) -> void:
 		_record_arrival(_player.global_position)
 		_snap_camera_to_player(_current_area, _player)
 
+	loading.set_progress(0.78)
 	await get_tree().physics_frame
 	await get_tree().process_frame
 	if _player != null:
+		loading.set_status("Đang chuẩn bị hình ảnh và hiệu ứng…")
+		loading.follow_prewarm(0.78, 1.0)
 		await ShaderPrewarm.warm_area(_current_area as Node3D, _player.global_position)
 		print("[start_game] làm nóng shader xong: %d ms" % (Time.get_ticks_msec() - t0))
 		if is_instance_valid(_player) and _player.has_method("set_controls_enabled"):
 			_player.set_controls_enabled(true)   # bật TRƯỚC khi cutscene chạy để cutscene khóa lại được
 		CutsceneDirector.unprotect_player(self)
 
+	await loading.finish()                       # đầy thanh rồi mờ đi, bên dưới vẫn là màn đen
 	set_state(Constants.GameState.PLAYING)
 	_is_changing = false
 	# Cutscene mở đầu đang chờ _is_changing = false rồi mới chiếu, nó tự fade bằng bước FadeIn.
@@ -279,6 +314,21 @@ func start_game(area_path: String) -> void:
 	await get_tree().process_frame
 	if not CutsceneDirector.is_playing():
 		await fade_to(0.0, 0.6)
+
+## Như _wait_threaded_scene nhưng cập nhật màn hình loading (0..70% = nạp nền), rồi báo sang bước dựng khu.
+func _wait_scene_with_loading(path: String, loading: LoadingScreen) -> PackedScene:
+	if loading:
+		var prog := []
+		while ResourceLoader.load_threaded_get_status(path, prog) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			if not prog.is_empty():
+				loading.set_progress(0.7 * float(prog[0]))
+			await get_tree().process_frame
+	var packed := await _wait_threaded_scene(path)
+	if loading:
+		loading.set_progress(0.75)
+		loading.set_status("Đang dựng khu vực…")
+		await get_tree().process_frame           # cho chữ mới kịp hiện trước khi đổi scene
+	return packed
 
 ## Chờ load_threaded_request() xong mà không chặn khung hình. Lỗi thì trả null.
 func _wait_threaded_scene(path: String) -> PackedScene:

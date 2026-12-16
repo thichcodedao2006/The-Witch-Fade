@@ -18,16 +18,32 @@
 [ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_03_fire_spin.tres" id="c_hoa_03_fire_spin"]
 [ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_07_charge.tres" id="c_hoa_07_charge"]
 [ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_07_explode.tres" id="c_hoa_07_explode"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_02_crack.tres" id="c_hoa_02_crack"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_02_explode.tres" id="c_hoa_02_explode"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_hellfire_explode.tres" id="c_hoa_hellfire_explode"]
 [ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_09_fire_fist.tres" id="c_hoa_09_fire_fist"]
 [ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_00_leaf_cast.tres" id="c_moc_00_leaf_cast"]
 [ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_00_whirl.tres" id="c_moc_00_whirl"]
 [ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_01_vine_whip.tres" id="c_moc_01_vine_whip"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_02_root_bind.tres" id="c_moc_02_root_bind"]
 [ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_04_spike_trap.tres" id="c_moc_04_spike_trap"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_04_stab.tres" id="c_moc_04_stab"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_04_burst.tres" id="c_moc_04_burst"]
+[ext_resource type="Resource" path="res://resources/audio/cues/player/player_vine_whip.tres" id="c_player_vine_whip"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_01_hit.tres" id="c_moc_01_hit"]
 [ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_07_spore_sleep.tres" id="c_moc_07_spore_sleep"]
 [ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_09_jungle.tres" id="c_moc_09_jungle"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/moc_09_tier.tres" id="c_moc_09_tier"]
 [ext_resource type="Resource" path="res://resources/audio/cues/player/player_dash.tres" id="c_player_dash"]
+[ext_resource type="Resource" path="res://resources/audio/cues/player/player_basic_cast.tres" id="c_player_basic_cast"]
+[ext_resource type="Resource" path="res://resources/audio/cues/player/player_heavy_cast.tres" id="c_player_heavy_cast"]
+[ext_resource type="Resource" path="res://resources/audio/cues/player/player_fist_punch.tres" id="c_player_fist_punch"]
+[ext_resource type="Resource" path="res://resources/audio/cues/skills/hoa_03_shrink.tres" id="c_hoa_03_shrink"]
 [ext_resource type="Resource" path="res://resources/audio/cues/player/player_land.tres" id="c_player_land"]
 [ext_resource type="Resource" path="res://resources/audio/cues/enemy/queen_bee_roar.tres" id="c_queen_bee_roar"]
+[ext_resource type="Resource" path="res://resources/audio/cues/enemy/boar_squeak.tres" id="c_boar_squeak"]
+[ext_resource type="Resource" path="res://resources/audio/cues/enemy/boar_angry.tres" id="c_boar_angry"]
+[ext_resource type="Resource" path="res://resources/audio/cues/player/player_hurt.tres" id="c_player_hurt"]
 [ext_resource type="Resource" path="res://resources/audio/cues/footsteps/step_cement.tres" id="c_step_cement"]
 [ext_resource type="Resource" path="res://resources/audio/cues/footsteps/step_dirt.tres" id="c_step_dirt"]
 [ext_resource type="Resource" path="res://resources/audio/cues/footsteps/step_dungeon.tres" id="c_step_dungeon"]
@@ -53,13 +69,22 @@ script = ExtResource("1_lib")
 cues = Dictionary[StringName, ExtResource("2_cue")]({
 &"HOA-01": ExtResource("c_hoa_01_flamethrower"),
 &"HOA-03": ExtResource("c_hoa_03_fire_spin"),
+&"HOA-03_shrink": ExtResource("c_hoa_03_shrink"),
 &"HOA-07": ExtResource("c_hoa_07_charge"),
+&"HOA-02_crack": ExtResource("c_hoa_02_crack"),
+&"HOA-02_explode": ExtResource("c_hoa_02_explode"),
 &"HOA-07_explode": ExtResource("c_hoa_07_explode"),
+&"hellfire_explode": ExtResource("c_hoa_hellfire_explode"),
 &"HOA-09": ExtResource("c_hoa_09_fire_fist"),
 &"MOC-01": ExtResource("c_moc_01_vine_whip"),
+&"MOC-01_hit": ExtResource("c_moc_01_hit"),
+&"MOC-02": ExtResource("c_moc_02_root_bind"),
 &"MOC-04": ExtResource("c_moc_04_spike_trap"),
+&"MOC-04_stab": ExtResource("c_moc_04_stab"),
+&"MOC-04_burst": ExtResource("c_moc_04_burst"),
 &"MOC-07": ExtResource("c_moc_07_spore_sleep"),
-&"MOC-09": ExtResource("c_moc_09_jungle"),
+&"MOC-09_burst": ExtResource("c_moc_09_jungle"),
+&"MOC-09_tier": ExtResource("c_moc_09_tier"),
 &"dialog_voice_entity": ExtResource("c_dialog_voice_entity"),
 &"dialog_voice_main": ExtResource("c_dialog_voice_main"),
 &"dialog_voice_man": ExtResource("c_dialog_voice_man"),
@@ -70,7 +95,14 @@ cues = Dictionary[StringName, ExtResource("2_cue")]({
 &"hoa_basic_explode": ExtResource("c_hoa_00_explode"),
 &"moc_basic": ExtResource("c_moc_00_leaf_cast"),
 &"moc_basic_whirl": ExtResource("c_moc_00_whirl"),
+&"player_basic_cast": ExtResource("c_player_basic_cast"),
+&"boar_angry": ExtResource("c_boar_angry"),
+&"boar_squeak": ExtResource("c_boar_squeak"),
 &"player_dash": ExtResource("c_player_dash"),
+&"player_hurt": ExtResource("c_player_hurt"),
+&"player_fist_punch": ExtResource("c_player_fist_punch"),
+&"player_heavy_cast": ExtResource("c_player_heavy_cast"),
+&"player_vine_whip": ExtResource("c_player_vine_whip"),
 &"player_land": ExtResource("c_player_land"),
 &"queen_bee_roar": ExtResource("c_queen_bee_roar"),
 &"step_cement": ExtResource("c_step_cement"),

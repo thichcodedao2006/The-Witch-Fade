@@ -42,6 +42,8 @@ const FOCUS_POINT := {Focus.COVER: Vector2(0, 0), Focus.SPREAD: Vector2(0, 0), F
 @onready var quill: AudioStreamPlayer = $Quill
 
 var is_open := false
+## Đã bị bỏ qua (cutscene skip): ẩn hẳn, mọi tiếng phát sau đó đều câm. Bước đang chạy dở vẫn chạy nốt an toàn.
+var muted := false
 var _pages := {Side.LEFT: null, Side.RIGHT: null}
 var _focus_tween: Tween
 const CAM_ARC := 0.05        ## độ lùi máy giữa đường khi lia xa
@@ -313,7 +315,7 @@ func play_sfx(stream: AudioStream, volume_db := 0.0) -> AudioStreamPlayer:
 		return null
 	var p := AudioStreamPlayer.new()
 	p.stream = stream
-	p.volume_db = volume_db
+	p.volume_db = -80.0 if muted else volume_db
 	p.bus = &"SFX" if AudioServer.get_bus_index(&"SFX") >= 0 else &"Master"
 	add_child(p)
 	p.play()
@@ -325,6 +327,8 @@ func play_loop(player: AudioStreamPlayer, stream: AudioStream, volume_db := 0.0,
 		stream.loop = true
 	player.stream = stream
 	player.volume_db = -40.0
+	if muted:
+		return
 	player.play()
 	create_tween().tween_property(player, "volume_db", volume_db, fade)
 
@@ -338,7 +342,7 @@ func stop_loop(player: AudioStreamPlayer, fade := 1.5) -> void:
 func set_quill(on: bool) -> void:
 	if quill.stream == null:
 		return
-	if on and not quill.playing:
+	if on and not quill.playing and not muted:
 		if quill.stream is AudioStreamOggVorbis:
 			quill.stream.loop = true
 		quill.play()
@@ -353,3 +357,13 @@ func hide_and_free(duration := 1.0) -> void:
 	tw.tween_property(screen, "modulate:a", 0.0, duration)
 	await tw.finished
 	queue_free()
+
+## Bỏ qua cutscene: tắt mọi tiếng của sách và ẩn sân khấu ngay, KHÔNG xoá node
+## (bước đang chạy dở vẫn còn giữ tham chiếu tới sách, xoá đi sẽ báo lỗi "previously freed").
+## Sách bị gỡ cùng scene khi đổi cảnh.
+func mute_and_hide() -> void:
+	muted = true
+	visible = false
+	for c in get_children():
+		if c is AudioStreamPlayer:
+			(c as AudioStreamPlayer).stop()

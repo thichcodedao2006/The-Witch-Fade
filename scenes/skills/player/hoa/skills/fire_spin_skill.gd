@@ -20,6 +20,7 @@ func _execute(level: int, dir: Vector3, target: Vector3) -> void:
 func on_recast_pressed() -> bool:
 	if is_instance_valid(_spin) and not _spin.is_ending():
 		_play_recast_anim(_spin.global_position)
+		AudioManager.play_at(&"HOA-03_shrink", _spin.global_position)   # siết lốc lửa lại
 		_spin.collapse(true)
 		return true
 	return false

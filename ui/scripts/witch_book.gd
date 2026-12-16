@@ -77,6 +77,7 @@ func _ready() -> void:
 	_setup_flip_rig()
 	_setup_transition_rig()
 	get_viewport().size_changed.connect(_fit_flip_layer)
+	EventBus.game_state_changed.connect(_on_game_state_changed)
 
 func set_dock_control(ctrl: Control) -> void:
 	_dock_control = ctrl
@@ -292,6 +293,7 @@ func open(page_name: String) -> void:
 	if not visible and pause_game:
 		GameManager.set_state(Constants.GameState.MENU)
 	visible = true
+	_sync_close_hints()
 	if was_open and current != "" and current != page_name:
 		_request_flip(page_name, 0)
 		opened.emit(page_name)
@@ -299,6 +301,24 @@ func open(page_name: String) -> void:
 		_cancel_flip()
 		_play_open_sequence(page_name)
 		opened.emit(page_name)
+
+## Lưới an toàn: sổ đang mở mà có chỗ khác set PLAYING (bỏ pause) thì dừng thế giới lại.
+func _on_game_state_changed(_old: Constants.GameState, new_state: Constants.GameState) -> void:
+	if pause_game and visible and not _closing and new_state == Constants.GameState.PLAYING:
+		GameManager.set_state.call_deferred(Constants.GameState.MENU)
+
+## Dòng hướng dẫn chân trang: "<phím mở sổ>|Đóng" theo phím đang gán (mặc định Tab).
+func _sync_close_hints() -> void:
+	var key := TWFSkillSlot.key_label(&"open_book")
+	if key == "":
+		key = "Tab"
+	for p in pages.values():
+		for f in (p as Node).find_children("*", "TWFBookFrame", true, false):
+			var frame := f as TWFBookFrame
+			var h := frame.hints.duplicate()
+			if h.size() > 0 and h[0].ends_with("|Đóng"):
+				h[0] = "%s|Đóng" % key
+				frame.hints = h
 
 func close() -> void:
 	if not visible or _closing:
@@ -700,11 +720,15 @@ func _hide_page_tooltip(page: Control) -> void:
 	if tt:
 		tt.visible = false
 
-func _unhandled_input(e: InputEvent) -> void:
-	if visible and e.is_action_pressed("ui_cancel"):
+## Đóng sổ bằng phím open_book bắt ở _input: khi sổ mở, Tab (ui_focus_next) bị nút đang focus
+## nuốt trước _unhandled_input nên không đóng được.
+func _input(e: InputEvent) -> void:
+	if visible and not e.is_echo() and e.is_action_pressed(&"open_book"):
 		close()
 		get_viewport().set_input_as_handled()
-		return
+
+func _unhandled_input(e: InputEvent) -> void:
+	# Esc không đóng sổ (Esc dành cho Cài đặt): Tab (open_book) vừa mở vừa đóng.
 	if e.is_echo():
 		return
 	# Phím mở Sổ là action (mặc định Tab, đổi được trong Cài đặt → Điều khiển). Luôn mở trang Túi đồ.

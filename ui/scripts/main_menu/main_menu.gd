@@ -39,6 +39,8 @@ var _busy := false
 var btn_continue: Button
 var _btn_tweens: Dictionary = {}
 var _t := 0.0
+## true khi code tự chuyển focus (intro, đóng Cài đặt / hộp Thoát): không kêu tiếng hover.
+var _quiet_focus := false
 
 func _ready() -> void:
 	TWFUI.fit_control(screen, TWFUI.screen_size(self))
@@ -70,7 +72,7 @@ func _ready() -> void:
 	($Screen/QuitConfirm/Panel/Box/Buttons/No as Button).pressed.connect(_close_confirm)
 	music.bus = "Music"
 	sfx.bus = "SFX"
-	AudioManager.play_music(menu_music)       # vào game thì AreaAudio của map tự chuyển bài
+	AudioManager.play_music(_looped(menu_music))   # vào game thì AreaAudio của map tự chuyển bài
 	_intro()
 
 func _process(dt: float) -> void:
@@ -97,7 +99,7 @@ func _intro() -> void:
 	tw.tween_property(fade, "modulate:a", 0.0, 1.2)
 	tw.parallel().tween_property(menu, "modulate:a", 1.0, 1.0).set_delay(0.5)
 	tw.parallel().tween_property(menu, "position:x", menu.position.x + 40.0, 1.0).set_delay(0.5)
-	tw.tween_callback(func(): fade.visible = false; (btn_continue if btn_continue and not btn_continue.disabled else btn_start).grab_focus())
+	tw.tween_callback(func(): fade.visible = false; _focus_quiet(btn_continue if btn_continue and not btn_continue.disabled else btn_start))
 
 # ---------------------------------------------------------------- nút
 func _on_btn_focus(btn: Button, on: bool, immediate := false) -> void:
@@ -113,7 +115,7 @@ func _on_btn_focus(btn: Button, on: bool, immediate := false) -> void:
 		label.position.x = 72.0 if on else 56.0
 		label.add_theme_color_override("font_color", col)
 		return
-	if on and not _busy:
+	if on and not _busy and not _quiet_focus:
 		_play(hover_sound)
 	var tw := create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tw.tween_property(glow, "modulate:a", 1.0 if on else 0.0, 0.18)
@@ -200,7 +202,7 @@ func _on_settings() -> void:
 	settings.open()
 
 func _on_settings_closed() -> void:
-	btn_settings.grab_focus()
+	_focus_quiet(btn_settings)
 
 func _on_quit() -> void:
 	if _busy: return
@@ -213,7 +215,7 @@ func _on_quit() -> void:
 func _close_confirm() -> void:
 	_click()
 	confirm.visible = false
-	btn_quit.grab_focus()
+	_focus_quiet(btn_quit)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed("ui_cancel") or _busy or settings.visible:
@@ -231,3 +233,22 @@ func _play(s: AudioStream) -> void:
 	if s == null: return
 	sfx.stream = s
 	sfx.play()
+
+## Chuyển focus bằng code mà không kêu hover (để tiếng click vừa phát không bị cắt).
+func _focus_quiet(btn: Control) -> void:
+	_quiet_focus = true
+	btn.grab_focus()
+	_quiet_focus = false
+
+## Nhạc menu phải lặp. File .import đang để loop=false nên bật loop trên bản sao (không sửa file gốc).
+func _looped(s: AudioStream) -> AudioStream:
+	if s == null:
+		return null
+	var dup := s.duplicate() as AudioStream
+	if dup is AudioStreamMP3:
+		(dup as AudioStreamMP3).loop = true
+	elif dup is AudioStreamOggVorbis:
+		(dup as AudioStreamOggVorbis).loop = true
+	elif dup is AudioStreamWAV:
+		(dup as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD
+	return dup if dup else s

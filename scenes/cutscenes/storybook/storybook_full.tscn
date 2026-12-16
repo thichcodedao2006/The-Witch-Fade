@@ -45,14 +45,17 @@
 [ext_resource type="PackedScene" path="res://scenes/cutscenes/storybook/arts/art_square.tscn" id="43_r"]
 [ext_resource type="AudioStream" path="res://assets/cutscenes/storybook/04_AmThanh/SFX_C5_dam_dong_xi_xao.ogg" id="44_r"]
 [ext_resource type="AudioStream" path="res://assets/cutscenes/storybook/04_AmThanh/SFX_C5_ken_hieu.ogg" id="45_r"]
-[ext_resource type="AudioStream" path="res://assets/cutscenes/storybook/04_AmThanh/SFX_C5_dam_dong_vo_oa.ogg" id="46_r"]
+[ext_resource type="AudioStream" uid="uid://c1pfks3ebxlju" path="res://assets/audio/cutscene/community_cheer.mp3" id="46_r"]
 [ext_resource type="PackedScene" path="res://scenes/cutscenes/storybook/arts/art_palace.tscn" id="47_r"]
 [ext_resource type="AudioStream" path="res://assets/cutscenes/storybook/04_AmThanh/SFX_C5_ket_cung_dien.ogg" id="48_r"]
+[ext_resource type="AudioStream" uid="uid://du1i32m4feum6" path="res://assets/audio/cutscene/dramatic_sound.mp3" id="49_r"]
 
 [node name="StorybookFull" type="Node"]
 script = ExtResource("1_r")
 play_on_ready = true
 save_id = "storybook_full"
+skippable = true
+skip_step_names = PackedStringArray("SkipMute")
 
 [node name="Black" type="Node" parent="."]
 script = ExtResource("2_r")
@@ -814,6 +817,18 @@ script = ExtResource("13_r")
 target = 2
 duration = 1.8
 
+[node name="DuckMusic" type="Node" parent="."]
+script = ExtResource("5_r")
+kind = 5
+volume_db = -26.0
+fade = 2.0
+
+[node name="DuckAmbience" type="Node" parent="."]
+script = ExtResource("5_r")
+kind = 6
+volume_db = -25.0
+fade = 2.0
+
 [node name="Text29" type="Node" parent="."]
 script = ExtResource("14_r")
 text = "Về sau, chàng kể lại: “Với cả vương quốc, ta đã chết vào ngày hôm đó.”"
@@ -837,6 +852,11 @@ delay = 0.5
 [node name="Wait17" type="Node" parent="."]
 script = ExtResource("9_r")
 duration = 1.6
+
+[node name="SfxDramatic" type="Node" parent="."]
+script = ExtResource("5_r")
+stream = ExtResource("49_r")
+delay = 0.6
 
 [node name="Focus49" type="Node" parent="."]
 script = ExtResource("13_r")
@@ -871,3 +891,7 @@ duration = 1.5
 [node name="FadeBack" type="Node" parent="."]
 script = ExtResource("2_r")
 duration = 0.8
+
+[node name="SkipMute" type="Node" parent="."]
+script = ExtResource("3_r")
+mode = 4

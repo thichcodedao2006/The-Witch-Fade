@@ -106,6 +106,7 @@ func _ready() -> void:
 	_build_spikes()
 
 	# 1. Trồi
+	AudioManager.play_at(&"MOC-04_burst", global_position)     # gai rễ đâm lên (dùng chung tiếng bùng gai)
 	bed.play(anim_bed)
 	for s in _spikes:
 		_rise_spike(s)

@@ -71,6 +71,8 @@ var _released := false
 func _ready() -> void:
 	if is_main and lock_caster:
 		caster.lock_movement(3.0)             # giới hạn an toàn; mở khóa lúc thả hoặc _exit_tree()
+	if is_main:
+		AudioManager.play_at(&"player_vine_whip", caster.global_position)   # tiếng nhân vật tung roi
 
 	var size := area_size()
 	_length = size.x
@@ -174,6 +176,7 @@ func _hit_new_targets() -> void:
 		if not _area.hit(a):
 			continue
 		hit_any = true
+		AudioManager.play_at(&"MOC-01_hit", a.global_position)   # roi quất trúng quái
 		var target := a.owner as Node3D
 		if target and not _targets.has(target):
 			_targets.append(target)
