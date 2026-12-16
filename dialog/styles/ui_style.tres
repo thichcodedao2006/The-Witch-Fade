@@ -33,7 +33,7 @@ overrides = {
 "box_modulate_custom_color": "Color(1, 1, 1, 1)",
 "box_modulate_global_color": "false",
 "box_panel": "\"res://dialog/styles/dialog_panel_v1.tres\"",
-"box_size": "Vector2(448, 84)",
+"box_size": "Vector2(448, 75)",
 "custom_bold_font": "\"res://ui/theme/font_body_fira_700.tres\"",
 "custom_bold_italic_font": "\"res://ui/theme/font_body_fira_italic_700.tres\"",
 "custom_italic_font": "\"res://ui/theme/font_body_fira_italic_500.tres\"",

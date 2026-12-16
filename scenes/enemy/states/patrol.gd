@@ -32,6 +32,8 @@ func _update(delta: float) -> void:
 	var arrived := move_to_point(_point)
 	var blocked := _time > BLOCK_GRACE and e.is_path_blocked()
 	if arrived or blocked or _time > MAX_LEG_TIME:
+		if blocked and not arrived and e.has_method(&"on_path_blocked"):
+			e.on_path_blocked()           # LandEnemy: nhớ hướng bị chặn → chặng sau quay đầu
 		_finish_leg(e)
 
 ## Điểm đến của chặng này.

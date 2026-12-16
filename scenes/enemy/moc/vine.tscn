@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://d36vt1p0tdpbg" path="res://scenes/enemy/enemy_base.tscn" id="1_base"]
+[ext_resource type="Shader" uid="uid://d3jxdmqjmfl5q" path="res://assets/shaders/enemy/hit_flash.gdshader" id="2_shader"]
+[ext_resource type="Texture2D" uid="uid://cxgl1pkrbexx3" path="res://assets/monsters/moc/vine/spritesheets/vine_spritesheet.png" id="3_sheet"]
+[ext_resource type="AnimationLibrary" uid="uid://ccfig50jppjgg" path="res://assets/monsters/moc/vine/animations/vine_animations.tres" id="4_anims"]
+[ext_resource type="Script" path="res://scenes/enemy/moc/vine.gd" id="5_script"]
+[ext_resource type="Resource" path="res://resources/enemy/moc/vine.tres" id="6_data"]
+[ext_resource type="SpriteFrames" path="res://assets/monsters/moc/vine/vfx/VINE-02/VINE-02_frames.tres" id="7_tele"]
+[ext_resource type="Script" path="res://scenes/enemy/states/vine_hidden.gd" id="8_hidden"]
+[ext_resource type="Script" path="res://scenes/enemy/states/vine_retract.gd" id="9_retract"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vine"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_shader")
+shader_parameter/sprite_texture = ExtResource("3_sheet")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
+shader_parameter/dissolve_amount = 0.0
+shader_parameter/dissolve_edge_color = Color(1, 0.74, 0.28, 1)
+shader_parameter/dissolve_edge_width = 0.16
+shader_parameter/depth_bias = 0.0
+shader_parameter/depth_bias_height = 0.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.35
+height = 1.2
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_detect"]
+radius = 5.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hurt"]
+radius = 0.6
+height = 1.8
+
+[node name="Vine" unique_id=614724691 instance=ExtResource("1_base")]
+script = ExtResource("5_script")
+telegraph_frames = ExtResource("7_tele")
+data = ExtResource("6_data")
+anim_idle = "idle"
+anim_run = "idle"
+anim_chase = "idle"
+anim_chase_still = "idle"
+anim_attack = "whip"
+anim_hurt = "hurt"
+anim_die = "death"
+use_8_directions = true
+death_blink = true
+
+[node name="Sprite3D" parent="." index="0" unique_id=144102049]
+material_override = SubResource("ShaderMaterial_vine")
+offset = Vector2(0, 56)
+pixel_size = 0.03125
+texture = ExtResource("3_sheet")
+hframes = 8
+vframes = 56
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=1326072137]
+libraries/ = ExtResource("4_anims")
+
+[node name="CollisionShape3D" parent="." index="2" unique_id=341062815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="CollisionShape3D" parent="Direction/DetectPlayerArea3D" parent_id_path=PackedInt32Array(791235397) index="0" unique_id=1809624183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("SphereShape3D_detect")
+
+[node name="CollisionShape3D" parent="Direction/HurtArea3D" parent_id_path=PackedInt32Array(687628246) index="0" unique_id=1376170875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_hurt")
+
+[node name="Idle" parent="States" index="0" unique_id=1717340585]
+script = ExtResource("8_hidden")
+
+[node name="ReturnHome" parent="States" index="5" unique_id=1067581395]
+script = ExtResource("9_retract")
+
+[node name="HeadPoint" parent="." index="10" unique_id=1151875831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+
+[node name="CenterPoint" parent="." index="11" unique_id=1096127826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)

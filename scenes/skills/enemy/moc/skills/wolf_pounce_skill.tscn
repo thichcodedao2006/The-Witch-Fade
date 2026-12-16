@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/skills/enemy/moc/skills/wolf_pounce_skill.gd" id="1_skill"]
+[ext_resource type="PackedScene" uid="uid://cedkarbo7h0iw" path="res://scenes/skills/enemy/moc/instances/melee_hit.tscn" id="2_hit"]
+[ext_resource type="SpriteFrames" path="res://assets/monsters/moc/wolf/vfx/WOLF-04/WOLF-04_frames.tres" id="3_vfx"]
+
+[node name="WolfPounceSkill" type="Node3D"]
+script = ExtResource("1_skill")
+hit_scene = ExtResource("2_hit")
+reach = 1.1
+hit_height = 0.85
+vfx_frames = ExtResource("3_vfx")
+vfx_anim = &"claw"
+claw_scale = 1.25
