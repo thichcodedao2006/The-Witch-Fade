@@ -10,15 +10,18 @@ const STAG_PX := 0.03125
 
 ## Một tia sét giáng xuống ground_pos: tia ART-BOLT3 + vết cháy dán đất + chớp màn hình + nhịp sáng + chớp mây.
 ## scale > 1 cho tia sét khổng lồ nhìn từ xa (vd. đỉnh núi nhìn từ Miếu).
+## on_top = true: tia vẽ đè lên mọi thứ (không bị che). false: tia là vật thể thật trong cảnh, đồi / cây
+## đứng trước thì che mất — dùng khi tia giáng xuống chỗ ở xa mà camera nhìn thấy mặt đất ở đó.
 static func lightning(world: Node, ground_pos: Vector3, storm: StagStormSky = null,
-		scale := 1.0, strength := 1.0, tint := Color(0.86, 0.9, 1.0), sound_cue := &"") -> void:
+		scale := 1.0, strength := 1.0, tint := Color(0.86, 0.9, 1.0), sound_cue := &"", on_top := true) -> void:
 	if world == null:
 		return
 	var px := STAG_PX * scale
 	var bolt := StagFx.spawn(world, "ART-BOLT3", 2, ground_pos, px, randf() < 0.5)
 	if bolt:
-		bolt.no_depth_test = true
-		bolt.render_priority = 2
+		if on_top:
+			bolt.no_depth_test = true
+			bolt.render_priority = 2
 		bolt.modulate = tint
 	var scorch := StagFx.spawn_ground(world, "ART-BOLTG3", 2, ground_pos, px)
 	if scorch:

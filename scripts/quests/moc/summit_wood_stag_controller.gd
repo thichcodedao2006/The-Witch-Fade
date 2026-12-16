@@ -101,13 +101,23 @@ extends Node3D
 @export var two_shot_offset := Vector3(0.0, 8.5, 26.0)
 
 @export_group("Âm thanh")
-## Id cue trong SoundLibrary; để trống = im lặng (chưa có tiếng sấm / động đất / vỡ gỗ riêng).
-@export var quake_cue: StringName = &""
-@export var thunder_cue: StringName = &""
-@export var assemble_cue: StringName = &"moc_basic_whirl"
-@export var burst_cue: StringName = &""
-@export var land_cue: StringName = &""
-@export var roar_cue: StringName = &""
+## Id cue trong SoundLibrary; để trống = im lặng.
+## Mặt đất bất ngờ rung lên.
+@export var quake_cue: StringName = &"stag_heavy_impact"
+## Rễ cây trồi lên chặn lối (đè thêm lên tiếng MOC-04 của BossArenaBarrier), tắt dần sau barrier_sound_time giây.
+@export var barrier_cue: StringName = &"cs_ground_tearing"
+@export var barrier_sound_time := 1.4
+@export var thunder_cue: StringName = &"thunder_close"
+## Lốc lá quanh các mảnh gỗ đang ghép (tắt khi vỏ gỗ vỡ tung).
+@export var assemble_cue: StringName = &"cs_leaf_swirl"
+## Mảnh gỗ khớp vào thân (kêu cùng nhịp rung, mỗi 16 mảnh).
+@export var piece_cue: StringName = &"stag_assemble_clack"
+@export var burst_cue: StringName = &"stag_shell_burst"
+## Cơn gió thổi lá vụt qua ống kính lúc vỏ gỗ vỡ (không vị trí, nghe như sát camera).
+@export var gust_cue: StringName = &"cs_leaf_gust"
+@export var land_cue: StringName = &"stag_heavy_impact"
+## Tiếng gầm (file dài): nhỏ dần rồi tắt ngay trước thoại cuối.
+@export var roar_cue: StringName = &"wood_stag_roar"
 
 var _boss: EnemyCharacter = null
 var _fight_started: bool = false
@@ -226,6 +236,7 @@ func _play_first_summon_intro(player: Node3D) -> void:
 		return
 	if barrier != null:
 		barrier.seal(true)
+	_play_cue_for(barrier_cue, gate, barrier_sound_time)
 	cam.move_to(reverse_pos + (gate - reverse_pos).normalized() * 1.4, gate + Vector3.UP * 2.2, 1.3,
 		Tween.TRANS_SINE, Tween.EASE_OUT)
 	await _wait(1.25)
@@ -266,6 +277,7 @@ func _play_first_summon_intro(player: Node3D) -> void:
 	fx.piece_locked.connect(func(locked: int, _total: int) -> void:
 		if locked % 16 == 0:
 			ScreenFX.shake(1.6)
+			_play_cue(piece_cue, spawn)
 	)
 	var core_guess := spawn + Vector3.UP * (float_height + 2.2)   # khung dưới chừa khoảng trống dưới móng: thấy rõ đang lơ lửng
 	cam.cut(spawn + form_cam_offset, core_guess, cam_fov)
@@ -333,6 +345,7 @@ func _play_first_summon_intro(player: Node3D) -> void:
 		return
 
 	# ---- Thoại cuối: hai nhân vật đối mặt ----
+	AudioManager.stop_sound(roar_cue, 1.2)
 	_face(player, spawn)
 	var mid := (player.global_position + spawn) * 0.5
 	cam.zoom_to(cam_fov, 1.3)
@@ -369,6 +382,7 @@ func _play_short_reengage(player: Node3D) -> void:
 	ScreenFX.shake(7.5)
 	if barrier != null:
 		barrier.seal(true)
+		_play_cue_for(barrier_cue, barrier.global_position, barrier_sound_time)
 	_face(player, spawn)
 
 	_spawn_boss_hidden(spawn)
@@ -548,7 +562,10 @@ func _burst(fx: WoodStagAssemblyFx, world: Node, spawn: Vector3, core: Vector3, 
 	ScreenFX.rumble(6.0 * strength, 0.8)
 	if _storm != null and is_instance_valid(_storm):
 		_storm.flash(1.0, 0.5)
+	AudioManager.stop_sound(assemble_cue, 0.4)
 	_play_cue(burst_cue, core)
+	if gust_cue != &"":
+		AudioManager.play_ui(gust_cue)
 	CinematicFx.ground_ring(world, "ART-BURSTG", 0, spawn, 2.4 * strength, Color(0.78, 1.0, 0.82))
 	CinematicFx.ground_ring(world, "ART-NOVAG", 2, spawn, 1.8 * strength, Color(0.55, 1.0, 0.7, 0.85))
 	var air := StagFx.spawn(world, "ART-BURSTA", 0, core, CinematicFx.STAG_PX * 2.0 * strength)
@@ -668,6 +685,14 @@ func _ring_point(center: Vector3, radius: float, angle: float) -> Vector3:
 func _play_cue(cue: StringName, pos: Vector3) -> void:
 	if cue != &"":
 		AudioManager.play_at(cue, pos)
+
+
+## Phát cue (file dài) rồi nhỏ dần và tắt sau hold giây.
+func _play_cue_for(cue: StringName, pos: Vector3, hold: float, fade := 0.8) -> void:
+	if cue == &"":
+		return
+	AudioManager.play_at(cue, pos)
+	get_tree().create_timer(hold).timeout.connect(func() -> void: AudioManager.stop_sound(cue, fade))
 
 
 func _wait(seconds: float) -> void:
