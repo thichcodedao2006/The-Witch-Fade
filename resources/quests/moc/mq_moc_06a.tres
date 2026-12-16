@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" uid="uid://bsx6h2wfc6eur" path="res://scripts/quests/data/quest_objective.gd" id="1_obj"]
+[ext_resource type="Script" uid="uid://bjjm27e3cg61e" path="res://scripts/quests/data/flag_objective.gd" id="2_flag"]
+[ext_resource type="Script" uid="uid://boc5lo5v53qj5" path="res://scripts/quests/data/quest_data.gd" id="3_quest"]
+
+[sub_resource type="Resource" id="Obj_find_keeper"]
+script = ExtResource("2_flag")
+flag = "moc.cave.keeper_met"
+description = "Tìm hang động bên khe suối dưới chân thác trong Rừng Mộc Linh và gặp Người giữ lễ"
+metadata/_custom_type_script = "uid://bjjm27e3cg61e"
+
+[sub_resource type="Resource" id="Obj_boar_trial"]
+script = ExtResource("2_flag")
+flag = "moc.cave.boars_killed"
+required_count = 5
+description = "Đánh đuổi đàn Lợn rừng hóa dữ quanh khe suối (chứng minh năng lực)"
+metadata/_custom_type_script = "uid://bjjm27e3cg61e"
+
+[resource]
+script = ExtResource("3_quest")
+id = &"mq_moc_06a"
+title = "Tìm người giữ lễ ẩn cư"
+summary = "Chủ thành tiết lộ người từng trông coi nghi lễ thờ phụng Mộc Hươu đang ẩn cư trong một hang động phía sau khe suối dưới chân thác. Hãy tìm gặp ông, chứng minh năng lực trước đàn Lợn rừng hóa dữ quanh khe suối rồi quay lại hang thuyết phục ông chủ trì nghi lễ."
+objectives = Array[ExtResource("1_obj")]([SubResource("Obj_find_keeper"), SubResource("Obj_boar_trial")])
+sequential = true
+require_flags = Array[String](["quest.mq_moc_06.done", "moc.forest2.unlocked"])
+auto_start = true
+auto_complete = false
+reward_gold = 120
+reward_xp = 300
+reward_flags = Array[String](["moc.ritual_keeper.recruited", "ritual_keeper_recruited"])
+metadata/_custom_type_script = "uid://boc5lo5v53qj5"

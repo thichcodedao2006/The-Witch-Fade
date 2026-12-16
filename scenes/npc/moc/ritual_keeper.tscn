@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://b3r8bwpvfeod3" path="res://scenes/npc/npc_base.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://5ovg3aj7e1ly" path="res://scripts/npc/land/land_npc.gd" id="2_land"]
+[ext_resource type="Resource" path="res://resources/npc/moc/ritual_keeper.tres" id="3_data"]
+[ext_resource type="AnimationLibrary" path="res://assets/characters/npc_v1/NPC05_nghi_le/animations/nghi_le_animations.tres" id="4_anims"]
+[ext_resource type="Texture2D" path="res://assets/characters/npc_v1/NPC05_nghi_le/spritesheets/nghi_le_spritesheet.png" id="5_tex"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.34
+height = 1.75
+
+[node name="RitualKeeper" node_paths=PackedStringArray("interactable") instance=ExtResource("1_base")]
+script = ExtResource("2_land")
+avoid_obstacles = true
+probe_length = 1.2
+probe_height = 0.6
+probe_angles = PackedFloat32Array(30, 60, 90, 120)
+probe_mask = 1
+check_ledge = false
+detour_hold = 0.4
+data = ExtResource("3_data")
+anim_idle = "idle"
+anim_walk = "walk"
+anim_run = "walk"
+anim_scared = "cower"
+interactable = NodePath("Direction/Interactable")
+direction = "down_right"
+use_8_directions = true
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="CollisionShape3D" parent="Direction/Interactable" parent_id_path=PackedInt32Array(827355837) index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+
+[node name="AnimationPlayer" parent="." index="3"]
+libraries/ = ExtResource("4_anims")
+
+[node name="Sprite3D" parent="." index="4"]
+offset = Vector2(0, 56)
+pixel_size = 0.0234375
+texture = ExtResource("5_tex")
+hframes = 16
+vframes = 39
+frame = 0
+
+[node name="PromptPoint" parent="." index="5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)

@@ -22,6 +22,8 @@ signal harvested(bush: HerbBush)
 @export var drop_arc_height: float = 1.05
 ## Tên material phần hoa cần ẩn sau khi thu hoạch (khớp bề mặt "Flowers" của Bush_Common_Flowers.gltf).
 @export var flower_material_name: String = "Flowers"
+## Bật cho các cụm thu hoạch đơn lẻ (Nấm Sương, Dây Leo, Lông Rừng) để ẩn hẳn mô hình khi thu hoạch xong.
+@export var hide_visual_on_harvest: bool = false
 
 @export_group("Node trong scene")
 @export var bush_visual: Node3D
@@ -138,6 +140,9 @@ func _set_harvested_state(instant: bool) -> void:
 
 
 func _hide_flowers() -> void:
+	if hide_visual_on_harvest and bush_visual != null:
+		bush_visual.visible = false
+		return
 	for entry in _flower_meshes:
 		var mi: MeshInstance3D = entry["mesh"]
 		var surf: int = entry["surface"]

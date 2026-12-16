@@ -29,6 +29,9 @@
 [ext_resource type="Resource" uid="uid://4fk4p2sqwaw7" path="res://resources/tutorials/tutorial_book_inventory.tres" id="tut_inv"]
 [ext_resource type="Resource" uid="uid://bohfrb0mua461" path="res://resources/tutorials/tutorial_book_journal.tres" id="tut_journal"]
 [ext_resource type="Resource" uid="uid://b3v26piflnj86" path="res://resources/tutorials/tutorial_book_skills.tres" id="tut_skills"]
+[ext_resource type="PackedScene" path="res://ui/scenes/hud/picture_viewer.tscn" id="24_picture_viewer"]
+[ext_resource type="PackedScene" path="res://ui/scenes/hud/sliding_puzzle.tscn" id="25_sliding_puzzle"]
+[ext_resource type="Script" path="res://ui/scripts/picture_panel_binder.gd" id="26_picture_binder"]
 
 [node name="HUD" type="CanvasLayer" unique_id=2012168031]
 script = ExtResource("1_x")
@@ -324,6 +327,12 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("20_worldmap")
 
+[node name="PictureViewer" parent="Root" instance=ExtResource("24_picture_viewer")]
+layout_mode = 1
+
+[node name="SlidingPuzzle" parent="Root" instance=ExtResource("25_sliding_puzzle")]
+layout_mode = 1
+
 [node name="WitchBook" parent="." unique_id=59070066 instance=ExtResource("14_x")]
 
 [node name="HUDBinder" type="Node" parent="." unique_id=1804237236]
@@ -332,6 +341,12 @@ script = ExtResource("15_x")
 [node name="ShopBinder" type="Node" parent="." unique_id=1590396172 node_paths=PackedStringArray("shop_ui", "hud")]
 script = ExtResource("22_shop_binder")
 shop_ui = NodePath("../Root/ShopUI")
+hud = NodePath("..")
+
+[node name="PicturePanelBinder" type="Node" parent="." node_paths=PackedStringArray("viewer_ui", "puzzle_ui", "hud")]
+script = ExtResource("26_picture_binder")
+viewer_ui = NodePath("../Root/PictureViewer")
+puzzle_ui = NodePath("../Root/SlidingPuzzle")
 hud = NodePath("..")
 
 [node name="BookTutorials" type="Node" parent="." unique_id=279358952]

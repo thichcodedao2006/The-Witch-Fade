@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" uid="uid://bsx6h2wfc6eur" path="res://scripts/quests/data/quest_objective.gd" id="1_obj"]
+[ext_resource type="Script" uid="uid://der8775eisejp" path="res://scripts/quests/data/collect_objective.gd" id="2_collect"]
+[ext_resource type="Script" uid="uid://boc5lo5v53qj5" path="res://scripts/quests/data/quest_data.gd" id="3_quest"]
+
+[sub_resource type="Resource" id="Obj_fruit"]
+script = ExtResource("2_collect")
+item_id = &"qua_moc_chin"
+required_count = 3
+consume_on_turn_in = true
+description = "Thu thập 3 Quả Mộc Chín quanh đồng cỏ hồ suối thiêng"
+metadata/_custom_type_script = "uid://der8775eisejp"
+
+[sub_resource type="Resource" id="Obj_mushroom"]
+script = ExtResource("2_collect")
+item_id = &"nam_suong"
+required_count = 2
+consume_on_turn_in = true
+description = "Thu thập 2 Nấm Sương quanh đồng cỏ hồ suối thiêng"
+metadata/_custom_type_script = "uid://der8775eisejp"
+
+[sub_resource type="Resource" id="Obj_vine"]
+script = ExtResource("2_collect")
+item_id = &"soi_day_leo"
+required_count = 3
+consume_on_turn_in = true
+description = "Thu thập 3 Sợi Dây Leo quấn quanh thân cây Rừng Mộc Linh"
+metadata/_custom_type_script = "uid://der8775eisejp"
+
+[sub_resource type="Resource" id="Obj_feather"]
+script = ExtResource("2_collect")
+item_id = &"chum_long_rung"
+required_count = 2
+consume_on_turn_in = true
+description = "Thu thập 2 Chùm Lông Rừng quanh đồng cỏ hồ suối thiêng"
+metadata/_custom_type_script = "uid://der8775eisejp"
+
+[resource]
+script = ExtResource("3_quest")
+id = &"mq_moc_06c"
+title = "Chuẩn bị lễ vật và lễ phục"
+summary = "Người giữ lễ đã lên Miếu thờ trên cụm núi giữa trước để chuẩn bị tế đàn. Trên đường băng qua đồng cỏ quanh hồ suối thiêng tiến lên núi, hãy gom đủ 3 Quả Mộc Chín, 2 Nấm Sương, 3 Sợi Dây Leo và 2 Chùm Lông Rừng rồi giao cho ông tại Miếu."
+objectives = Array[ExtResource("1_obj")]([SubResource("Obj_fruit"), SubResource("Obj_mushroom"), SubResource("Obj_vine"), SubResource("Obj_feather")])
+sequential = false
+require_flags = Array[String](["quest.mq_moc_06b.done"])
+auto_start = false
+auto_complete = false
+reward_gold = 100
+reward_xp = 250
+reward_flags = Array[String](["moc.ritual.prep_ready", "ritual_preparation_ready", "moc.shrine.offerings_placed"])
+metadata/_custom_type_script = "uid://boc5lo5v53qj5"

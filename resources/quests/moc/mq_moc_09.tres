@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" uid="uid://bsx6h2wfc6eur" path="res://scripts/quests/data/quest_objective.gd" id="1_obj"]
+[ext_resource type="Script" uid="uid://bjjm27e3cg61e" path="res://scripts/quests/data/flag_objective.gd" id="2_flag"]
+[ext_resource type="Script" uid="uid://boc5lo5v53qj5" path="res://scripts/quests/data/quest_data.gd" id="3_quest"]
+
+[sub_resource type="Resource" id="Obj_key"]
+script = ExtResource("2_flag")
+flag = "moc.lord.key_received"
+description = "Nhận Mảnh chìa khóa Mộc từ Chủ thành Mộc Thành"
+metadata/_custom_type_script = "uid://bjjm27e3cg61e"
+
+[resource]
+script = ExtResource("3_quest")
+id = &"mq_moc_09"
+title = "Nhận Mảnh chìa khóa Mộc"
+summary = "Mộc Hươu đã lắng dịu và tan trở lại vào rừng sâu. Chủ thành Mộc Thành đã giữ lời hứa trao Mảnh chìa khóa Mộc để mở đường tới vùng đất nguyên tố kế tiếp."
+objectives = Array[ExtResource("1_obj")]([SubResource("Obj_key")])
+sequential = true
+require_flags = Array[String](["quest.mq_moc_08.done"])
+auto_start = false
+auto_complete = false
+reward_gold = 0
+reward_xp = 200
+reward_items = Dictionary[StringName, int]({
+&"manh_chia_khoa_moc": 1
+})
+reward_flags = Array[String](["moc.key_fragment.obtained", "moc_key_fragment_obtained"])
+metadata/_custom_type_script = "uid://boc5lo5v53qj5"

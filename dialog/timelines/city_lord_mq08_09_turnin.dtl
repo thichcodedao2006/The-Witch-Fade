@@ -1,0 +1,14 @@
+# Chủ thành Mộc Thành — trả MQ-MOC-08 & nhận/trả MQ-MOC-09 trong cùng một cuộc thoại (nhận Mảnh chìa khóa Mộc).
+
+witch: Thưa Chủ thành, tôi đã cùng Người giữ lễ cử hành nghi lễ cổ và đối đầu với [b][color=#7A1C3E]Mộc Hươu[/color][/b] trên đỉnh núi cao nhất.
+city_lord (surprised): Ngươi đã thực sự đối mặt với linh thú bảo hộ... và trở về bình an sao? Kết quả thế nào rồi?
+witch: [b][color=#7A1C3E]Mộc Hươu[/color][/b] đã bình tĩnh lại và tan trở về rừng sâu. Nó sẽ không còn điên cuồng tấn công người dân nữa.
+city_lord (happy): Không thể tin được... Bao nhiêu năm qua chẳng ai dám đặt chân lên đỉnh núi đó. Nhờ ngươi, người dân [b][color=#1B5E3A]Mộc Thành[/color][/b] cuối cùng cũng có thể thở phào nhẹ nhõm.
+[signal arg="quest:complete:mq_moc_08"]
+[signal arg="quest:start:mq_moc_09"]
+city_lord (neutral): Đã hứa thì phải giữ lời. Đây là [b][color=#1B5E3A]Mảnh chìa khóa Mộc[/color][/b] mà tổ tiên thành này gìn giữ qua bao đời — nay ta trao lại cho ngươi.
+[signal arg="flag:moc.lord.key_received"]
+[signal arg="quest:complete:mq_moc_09"]
+city_lord (sad): Nhưng hãy nhớ lời ta đã dặn... Khuất phục Mộc Hươu chỉ giúp xoa dịu cơn thịnh nộ trước mắt. Thứ thực sự gây ra cuộc khủng hoảng này — lệnh khai thác và tham vọng của [b][color=#7A1C3E]Chúa Đế Ilvaran[/color][/b] — vẫn còn tồn tại ngoài kia.
+witch: Tôi sẽ không quên điều đó. Cảm ơn ngài, Chủ thành.
+city_lord: Chúc ngươi thượng lộ bình an trên hành trình tới vùng đất nguyên tố kế tiếp.
