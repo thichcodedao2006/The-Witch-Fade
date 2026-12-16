@@ -18,6 +18,12 @@ var _dash_strike := false
 
 # ---------- Player đọc ----------
 
+## Tiếng nhân vật ra đòn đánh thường (chung mọi hệ), chỉ phát ở các nhịp đầu của combo.
+const CAST_SOUND := &"player_basic_cast"
+const CAST_SOUND_STEPS := 3
+## Tiếng ra đòn nặng (nhịp 4 trở đi), phát đúng lúc đạn được tạo ra.
+const HEAVY_SOUND := &"player_heavy_cast"
+
 func roots_caster() -> bool:
 	if _dash_strike or _current == null:
 		return false
@@ -66,6 +72,8 @@ func _execute(level: int, dir: Vector3, target: Vector3) -> void:
 	_last_cast_time = now
 	_current = d.steps[_step]
 	combo_step_changed.emit(_step + 1, d.steps.size())
+	if _step < CAST_SOUND_STEPS:
+		AudioManager.play_at(CAST_SOUND, caster.global_position)   # tiếng nhân vật ra đòn (nhịp 1-3)
 
 	if _current.windup > 0.0:
 		_fire_after_windup(d, _current, level, dir)
@@ -90,6 +98,8 @@ func _fire(d: EmberSkillData, step: EmberComboStep, level: int, dir: Vector3) ->
 		push_warning("%s: thiếu scene đạn" % skill_id)
 		return
 	var origin := get_cast_origin(dir)
+	if d.steps.find(step) >= CAST_SOUND_STEPS:
+		AudioManager.play_at(HEAVY_SOUND, origin)
 	# Tiếng phát lúc đạn bay ra (không dùng cue "HOA-00" tự kêu lúc bấm vì đòn 4 có gồng)
 	var snd := AudioManager.play_at(&"hoa_basic", origin)
 	if snd:

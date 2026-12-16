@@ -66,8 +66,14 @@ func _ready() -> void:
 
 	await get_tree().process_frame            # chờ Player, HUD @onready và các component _ready xong
 	if hud.book:
+		# Chỉ mở sổ khi đang chơi bình thường: mở lúc chuyển map / cutscene / hội thoại thì
+		# các bước đó kết thúc sẽ set PLAYING → bỏ pause trong khi sổ vẫn mở.
 		hud.book.can_open = func() -> bool:
-			return not (hud.shop_binder and hud.shop_binder.is_shop_open()) and not _picture_panel_open()
+			return GameManager.state == Constants.GameState.PLAYING \
+				and not GameManager.is_changing_area() \
+				and not CutsceneDirector.is_playing() \
+				and not DialogManager.is_running() \
+				and not (hud.shop_binder and hud.shop_binder.is_shop_open())
 		if hud.book_button:
 			hud.book.set_dock_control(hud.book_button)
 			hud.book_button.pressed.connect(func(): hud.book.toggle("Túi đồ"))

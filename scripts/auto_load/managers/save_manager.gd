@@ -49,6 +49,7 @@ func load_game(slot: int = 0) -> bool:
 	var area: String = t.area if String(t.area) != "" else String(data.get("area", ""))
 	var options: Dictionary = t.options
 	options["fresh_player"] = true       # không mang đồ / máu của Player đang đứng sang
+	options["loading_screen"] = true     # màn hình loading có thanh tiến độ trong lúc nạp map
 	await GameManager.change_area(area, t.spawn, options)
 
 	var nodes: Dictionary = data.get("nodes", {})

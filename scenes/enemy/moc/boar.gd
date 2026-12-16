@@ -19,22 +19,30 @@ extends LandEnemy
 ## Đang giận mà đứng yên thì cứ chừng này giây phì khói một lần. 0 = chỉ phì lúc vừa nổi giận.
 @export var snort_interval := 2.5
 
+@export_group("Âm thanh")
+## Lúc bình thường (chưa giận) thỉnh thoảng kêu ụt ịt: ngẫu nhiên trong khoảng này (giây). 0 = tắt.
+@export var squeak_interval_min := 4.0
+@export var squeak_interval_max := 9.0
+
 @onready var charge_hit_area: HitArea3D = get_node_or_null("Direction/ChargeHitArea3D") as HitArea3D
 
 var _calm_idle := ""
 var _calm_chase_still := ""
 var _angry := false
 var _snort_left := 0.0
+var _squeak_left := 0.0
 ## Vận tốc ngang khi đang lao (BoarChargeSkill đặt). Ghi đè mọi lệnh dừng của state.
 var _charge_velocity := Vector2.ZERO
 
 func _ready() -> void:
 	_calm_idle = anim_idle
 	_calm_chase_still = anim_chase_still
+	_squeak_left = randf_range(0.5, squeak_interval_max)   # đàn heo không kêu cùng lúc
 	super._ready()
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
+	_update_squeak(delta)
 	if not _angry or snort_interval <= 0.0 or is_charging():
 		return
 	_snort_left -= delta
@@ -84,9 +92,21 @@ func _snort() -> void:
 	var pos := head.global_position if head else global_position + Vector3.UP
 	Vfx.spawn_once(get_parent(), snort_frames, snort_anim, pos + forward() * 0.4, vfx_pixel_size)
 
+## Kêu ụt ịt lúc bình thường (pig_squeak). Giận / chết thì thôi.
+func _update_squeak(delta: float) -> void:
+	if _angry or squeak_interval_max <= 0.0 or (health and health.is_dead):
+		return
+	_squeak_left -= delta
+	if _squeak_left > 0.0:
+		return
+	_squeak_left = randf_range(squeak_interval_min, squeak_interval_max)
+	AudioManager.play_at(&"boar_squeak", global_position)
+
 # =================== Lao húc (BoarChargeSkill gọi) ===================
 
 func begin_charge(vel: Vector3) -> void:
+	if _charge_velocity == Vector2.ZERO:
+		AudioManager.play_at(&"boar_angry", global_position)   # tiếng rống khi lao đi
 	_charge_velocity = Vector2(vel.x, vel.z)
 	face_direction(vel)
 

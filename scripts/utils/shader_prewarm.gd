@@ -18,6 +18,8 @@ const EXTRA_SCENES: PackedStringArray = [
 ]
 
 static var _vfx_warmed := false
+## Tiến độ của lần warm_area đang chạy (0..1), cho màn hình loading đọc.
+static var progress := 0.0
 ## Số mẫu vẽ mỗi đợt khi làm nóng. Shader chưa có cache thì mỗi mẫu mới tốn thời gian biên dịch;
 ## dồn hết vào 1 khung có thể làm khung đó kéo dài vài giây (Windows báo "Not Responding").
 ## Chia đợt để mỗi khung chỉ biên dịch ít shader, cửa sổ vẫn phản hồi.
@@ -25,7 +27,9 @@ const BATCH_SIZE := 16
 
 ## Quét 6 hướng quanh `origin` bằng camera tạm. Lần gọi đầu tiên trong phiên chơi còn vẽ thêm VFX.
 static func warm_area(area: Node3D, origin: Vector3) -> void:
+	progress = 0.0
 	if area == null or not area.is_inside_tree():
+		progress = 1.0
 		return
 	var vp := area.get_viewport()
 	var old_cam: Camera3D = vp.get_camera_3d()
@@ -75,6 +79,7 @@ static func warm_area(area: Node3D, origin: Vector3) -> void:
 			if is_instance_valid(n):
 				(n as Node3D).visible = false
 		i += BATCH_SIZE
+		progress = 0.85 * minf(1.0, float(i) / samples.size())
 	for n in samples:
 		if is_instance_valid(n):
 			(n as Node3D).visible = true
@@ -91,8 +96,10 @@ static func warm_area(area: Node3D, origin: Vector3) -> void:
 		if not is_instance_valid(area) or not is_instance_valid(cam):
 			_cleanup(cam, holders, old_cam)
 			return
+		progress = minf(1.0, progress + 0.15 / dirs.size())
 
 	_cleanup(cam, holders, old_cam)
+	progress = 1.0
 
 ## Dọn camera tạm + các node mẫu, trả lại camera cũ. An toàn khi một phần đã bị free.
 ## Tham số không khai kiểu: camera có thể đã bị free, gán vào tham số có kiểu sẽ báo lỗi.

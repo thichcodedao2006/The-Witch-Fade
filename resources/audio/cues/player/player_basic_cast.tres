@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3 uid="uid://drfv6vux37b68"]
+
+[ext_resource type="Script" uid="uid://db4u6jdu8mgbc" path="res://scripts/audio/sound_cue.gd" id="1_cue"]
+[ext_resource type="AudioStream" uid="uid://7pksdj8ua6w4" path="res://assets/audio/character/normal_attack_man_sound.mp3" id="2_snd"]
+
+[resource]
+script = ExtResource("1_cue")
+streams = Array[AudioStream]([ExtResource("2_snd")])
+volume_db = -4.0
+random_pitch = 0.06
+max_instances = 1
+min_interval = 0.08
+steal_oldest = true
+metadata/_custom_type_script = "uid://db4u6jdu8mgbc"

@@ -9,6 +9,7 @@ var _elapsed := 0.0
 func _enter() -> void:
 	_elapsed = 0.0
 	obj.change_animation(Constants.Anim.HURT)
+	AudioManager.play_at(&"player_hurt", obj.global_position)   # tiếng bị đánh
 	if obj.skill_caster:
 		obj.skill_caster.cancel_aim()
 

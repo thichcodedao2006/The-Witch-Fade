@@ -70,10 +70,17 @@ const CHARGE_SRC := &"hoa09:charge"
 ## Dừng hình và rung khi trúng nhân thêm tối đa (1 + giá trị) lần khi tụ đầy.
 @export var charge_hitstop_bonus := 0.8
 @export var charge_shake_bonus := 1.5
+## Tiếng nạp lực, phát lặp suốt lúc giữ phím (tự bật loop trên bản sao), cao dần theo mức tụ.
+@export var charge_sound: AudioStream
+@export_range(-40, 12) var charge_sound_db := -4.0
+## Cao độ lúc mới nạp → lúc tụ đầy.
+@export var charge_pitch_from := 1.0
+@export var charge_pitch_to := 1.2
 
 var _charge_bar: ChargeArc
 ## true khi đang chạy charge_start_anim, chờ chuyển sang charge_anim.
 var _charge_in_start := false
+var _charge_snd: AudioStreamPlayer3D
 
 func get_cooldown_delay() -> float:
 	var d := data as FireFistSkillData
@@ -87,6 +94,7 @@ func _execute(level: int, dir: Vector3, _target: Vector3) -> void:
 	dir.y = 0.0
 	dir = dir.normalized() if dir.length_squared() > 0.0001 else caster.forward()
 	var k := d.get_charge_ratio(charge_time)
+	AudioManager.play_at(&"player_fist_punch", caster.global_position)   # tiếng người chơi tung đấm
 	var r := _radius(d, level, k)
 	var max_fly := maxf(d.get_reach(level) / maxf(fly_speed, 0.1), min_fly_time)
 	caster.lock_movement(d.windup + max_fly + 0.1)
@@ -225,6 +233,7 @@ func charge_begin() -> void:
 	_charge_bar = ChargeArc.new()
 	add_child(_charge_bar)
 	_charge_bar.setup(caster, charge_bar_height)
+	_start_charge_sound()
 
 func charge_update(held: float) -> void:
 	var d := data as FireFistSkillData
@@ -236,6 +245,8 @@ func charge_update(held: float) -> void:
 			caster.play_overlay_animation(String(charge_anim), 3600.0)   # lặp tới khi charge_end gỡ
 	if is_instance_valid(_charge_bar):
 		_charge_bar.set_ratio(d.get_charge_ratio(held))
+	if is_instance_valid(_charge_snd):
+		_charge_snd.pitch_scale = lerpf(charge_pitch_from, charge_pitch_to, d.get_charge_ratio(held))
 
 ## Tụ đầy, thanh nảy thêm charge_full_hold giây rồi tự đấm (charge_auto_release trong FireFistSkillData).
 func should_auto_release(held: float) -> bool:
@@ -251,6 +262,44 @@ func charge_end(_casted: bool) -> void:
 	if is_instance_valid(_charge_bar):
 		_charge_bar.queue_free()
 	_charge_bar = null
+	_stop_charge_sound()
+
+## Tiếng nạp: player 3D gắn vào người chơi (đi theo), bus SFX, lặp tới khi charge_end.
+func _start_charge_sound() -> void:
+	_stop_charge_sound()
+	if charge_sound == null or not is_instance_valid(caster):
+		return
+	var s := charge_sound.duplicate() as AudioStream
+	if s is AudioStreamMP3:
+		(s as AudioStreamMP3).loop = true
+	elif s is AudioStreamOggVorbis:
+		(s as AudioStreamOggVorbis).loop = true
+	elif s is AudioStreamWAV:
+		(s as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD
+	var p := AudioStreamPlayer3D.new()
+	p.stream = s
+	p.bus = &"SFX"
+	p.volume_db = charge_sound_db
+	p.pitch_scale = charge_pitch_from
+	p.unit_size = 12.0                       # gần bằng cue 3D của AudioManager (6 × 2)
+	p.max_distance = 60.0
+	p.attenuation_filter_db = -6.0
+	p.panning_strength = 0.5
+	caster.add_child(p)
+	p.position = Vector3.UP * 1.0
+	p.play()
+	_charge_snd = p
+
+## Tắt nhanh (nhỏ dần 0.08 s) để không bị "tách" tiếng rồi xoá.
+func _stop_charge_sound() -> void:
+	if not is_instance_valid(_charge_snd):
+		_charge_snd = null
+		return
+	var p := _charge_snd
+	_charge_snd = null
+	var tw := p.create_tween()
+	tw.tween_property(p, "volume_db", -60.0, 0.08)
+	tw.tween_callback(p.queue_free)
 
 # ---------- Tìm mục tiêu ----------
 

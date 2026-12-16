@@ -177,6 +177,7 @@ func _move(motion: Vector3) -> bool:
 func _explode(d: FlameChargeSkillData, level: int, center: Vector3, dir: Vector3) -> void:
 	var radius := d.get_blast_radius(level)
 	_blast_vfx(center, radius, dir)
+	AudioManager.play_at(&"HOA-02_explode", center)      # húc vai trúng → nổ lửa
 	var hit_center := center + Vector3.UP * hit_height
 	var blast := AreaBlast.new()
 	blast.source = caster
@@ -216,6 +217,7 @@ func _enemy_ahead(d: FlameChargeSkillData, level: int, dir: Vector3) -> bool:
 
 ## Điểm xuất phát: vết nứt lớn nằm phẳng + cú đạp bung lửa về phía sau + rung màn hình.
 func _kick_off(pos: Vector3, dir: Vector3) -> void:
+	AudioManager.play_at(&"HOA-02_crack", pos)          # dậm vỡ đất
 	if frames:
 		var crack := ANIM_CRACK if frames.has_animation(ANIM_CRACK) else ANIM_CRACK_OLD
 		if frames.has_animation(crack):

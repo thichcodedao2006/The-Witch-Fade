@@ -161,6 +161,7 @@ func contains(point: Vector3) -> bool:
 func _stab() -> void:
 	var d := data as TrapSkillData
 	_next_stab = _clock + (d.rearm_time if d else 1.0)
+	AudioManager.play_at(&"MOC-04_stab", global_position)      # gai đâm khi có địch giẫm
 	for s in _spikes:
 		_play_spike(s, &"pop_" if s.pop else &"stab_", randf() * stab_jitter)
 	_pulse_bed()
@@ -190,6 +191,7 @@ func burst() -> void:
 		return
 	_phase = Phase.ENDING
 	var d := data as SpikeTrapSkillData
+	AudioManager.play_at(&"MOC-04_burst", global_position)     # nhấn lại: bùng gai
 	for s in _spikes:
 		_play_spike(s, &"burst_", randf() * stab_jitter * 1.5)
 	if column and column.sprite_frames and column.sprite_frames.has_animation(anim_column):

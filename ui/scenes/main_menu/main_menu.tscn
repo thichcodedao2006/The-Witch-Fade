@@ -23,6 +23,9 @@
 [ext_resource type="FontVariation" path="res://ui/theme/font_body_fira_600.tres" id="21_m"]
 [ext_resource type="PackedScene" path="res://ui/scenes/settings/settings_page.tscn" id="22_m"]
 [ext_resource type="Texture2D" uid="uid://c26l45lqxs41v" path="res://assets/ui/Man_05_MenuChinh/03_Nut/MM_Title_Logo.png" id="23_logo"]
+[ext_resource type="AudioStream" uid="uid://clfgk8426x2nk" path="res://assets/audio/ui/main_menu_background_sound.mp3" id="24_music"]
+[ext_resource type="AudioStream" uid="uid://b463gx8nvvjcx" path="res://assets/audio/ui/hover_button.mp3" id="25_hover"]
+[ext_resource type="AudioStream" uid="uid://dxq4dduuy0f0n" path="res://assets/audio/ui/click.mp3" id="26_click"]
 
 [sub_resource type="ShaderMaterial" id="WindBack"]
 shader = ExtResource("5_m")
@@ -94,6 +97,9 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_m")
 script = ExtResource("1_m")
+menu_music = ExtResource("24_music")
+hover_sound = ExtResource("25_hover")
+click_sound = ExtResource("26_click")
 
 [node name="Screen" type="Control" parent="." unique_id=757162568]
 texture_filter = 2

@@ -25,6 +25,12 @@ var _current: LeafComboStep          # nhịp vừa bấm, Player / SkillCaster 
 
 # ---------- Player / SkillCaster đọc ----------
 
+## Tiếng nhân vật ra đòn đánh thường (chung mọi hệ), chỉ phát ở các nhịp đầu của combo.
+const CAST_SOUND := &"player_basic_cast"
+const CAST_SOUND_STEPS := 3
+## Tiếng ra đòn nặng (nhịp 4 trở đi), phát đúng lúc đạn được tạo ra.
+const HEAVY_SOUND := &"player_heavy_cast"
+
 func roots_caster() -> bool:
 	return _current != null and _current.roots_caster
 
@@ -59,6 +65,8 @@ func _execute(level: int, dir: Vector3, target: Vector3) -> void:
 	_last_cast_time = now
 	_current = d.steps[_step]
 	combo_step_changed.emit(_step + 1, d.steps.size())
+	if _step < CAST_SOUND_STEPS:
+		AudioManager.play_at(CAST_SOUND, caster.global_position)   # tiếng nhân vật ra đòn (nhịp 1-3)
 
 	if _current.fire_delay > 0.0:
 		_fire_later(d, _current, level, dir)
@@ -86,6 +94,8 @@ func _fire(d: LeafSkillData, step: LeafComboStep, level: int, dir: Vector3) -> v
 		flat = Vector3.MODEL_FRONT
 	var origin := get_cast_origin(flat)
 	spawn_effect(fire_effect, origin)
+	if d.steps.find(step) >= CAST_SOUND_STEPS:
+		AudioManager.play_at(HEAVY_SOUND, origin)
 	# Tiếng theo nhịp (không dùng cue "MOC-00" tự kêu lúc cast vì nhịp 4 khác tiếng và bắn trễ)
 	AudioManager.play_at(&"moc_basic_whirl" if step.kind == LeafComboStep.Kind.WHIRL else &"moc_basic", origin)
 	match step.kind:

@@ -1,17 +1,18 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://d3t1udsaxhm43"]
 
 [ext_resource type="PackedScene" uid="uid://d36vt1p0tdpbg" path="res://scenes/enemy/enemy_base.tscn" id="1_5l25k"]
 [ext_resource type="Shader" uid="uid://d3jxdmqjmfl5q" path="res://assets/shaders/enemy/hit_flash.gdshader" id="2_r177c"]
-[ext_resource type="Texture2D" uid="uid://3afy1nn4ip2p" path="res://assets/monsters/moc/wolf/spritesheets/wolf_corrupted_spritesheet.png" id="3_o3g2g"]
-[ext_resource type="AnimationLibrary" uid="uid://dscmliv2vmwae" path="res://assets/monsters/moc/wolf/animations/wolf_corrupted_animations.tres" id="5_cmrwj"]
-[ext_resource type="Script" path="res://scenes/enemy/moc/wolf.gd" id="6_script"]
-[ext_resource type="Resource" path="res://resources/enemy/moc/wolf_alpha.tres" id="7_data"]
+[ext_resource type="PackedScene" uid="uid://rrwhc688mwj4" path="res://scenes/effects/dust_puff.tscn" id="3_qr4bv"]
+[ext_resource type="Texture2D" uid="uid://bsjpc6mjfnoeq" path="res://assets/monsters/moc/alpha_wolf/spritesheet/wolf_corrupted.png" id="6_gs6t1"]
+[ext_resource type="Script" uid="uid://cc6hjd6hyl6vr" path="res://scenes/enemy/moc/wolf.gd" id="6_script"]
+[ext_resource type="AnimationLibrary" uid="uid://kwfxgiier2ac" path="res://assets/monsters/moc/alpha_wolf/animations/alpha_wolf_animations.tres" id="7_1oeki"]
+[ext_resource type="Resource" uid="uid://cobvyr3kqkw5y" path="res://resources/enemy/moc/wolf_alpha.tres" id="7_data"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_p8uag"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n5isx"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_r177c")
-shader_parameter/sprite_texture = ExtResource("3_o3g2g")
+shader_parameter/sprite_texture = ExtResource("6_gs6t1")
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_amount = 0.0
 shader_parameter/dissolve_amount = 0.0
@@ -32,27 +33,40 @@ height = 1.6396484
 
 [node name="WolfAlpha" unique_id=614724691 instance=ExtResource("1_5l25k")]
 script = ExtResource("6_script")
+flank_radius = 2.8
+flank_engage = 1.0
+flank_min_distance = 3.2
+is_leader = true
+leader_keep_distance = 6.5
+leader_engage_range = 2.6
+leader_pack_radius = 25.0
+dust_scene = ExtResource("3_qr4bv")
+dust_interval = 0.16
+dust_size = 1.3
+dust_min_speed = 4.0
+ledge_guard = true
+ledge_probe_ahead = 1.0
+ledge_max_drop = 1.0
+separation_radius = 1.8
+separation_speed = 1.6
 data = ExtResource("7_data")
 anim_run = "walk"
-anim_chase = "run"
 anim_attack = "bite"
 anim_die = "death"
-use_8_directions = true
 death_blink = true
-is_leader = true
-dust_size = 1.3
+use_8_directions = true
 
 [node name="Sprite3D" parent="." index="0" unique_id=144102049]
-material_override = SubResource("ShaderMaterial_p8uag")
-offset = Vector2(0, 65)
+material_override = SubResource("ShaderMaterial_n5isx")
+offset = Vector2(0, 56)
 pixel_size = 0.036
-texture = ExtResource("3_o3g2g")
+texture = ExtResource("6_gs6t1")
 hframes = 8
 vframes = 60
-frame = 192
+frame = 129
 
 [node name="AnimationPlayer" parent="." index="1" unique_id=1326072137]
-libraries/ = ExtResource("5_cmrwj")
+libraries/ = ExtResource("7_1oeki")
 
 [node name="CollisionShape3D" parent="." index="2" unique_id=341062815]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.769825, -0.067197025)
@@ -63,7 +77,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.45)
 target_position = Vector3(0, 0, 0.8)
 
 [node name="DownRayCast3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590) index="1" unique_id=659594651]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 1.0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 1)
 target_position = Vector3(0, -1.2, 0)
 
 [node name="CollisionShape3D" parent="Direction/DetectPlayerArea3D" parent_id_path=PackedInt32Array(791235397) index="0" unique_id=1809624183]

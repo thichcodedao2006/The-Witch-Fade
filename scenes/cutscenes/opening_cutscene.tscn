@@ -12,6 +12,8 @@
 [ext_resource type="Script" uid="uid://d0mc5236kxff" path="res://scripts/cutscene/steps/player_anim_step.gd" id="10_panim"]
 [ext_resource type="Script" uid="uid://btodji0dpnxod" path="res://scripts/cutscene/steps/camera_focus_step.gd" id="11_camfocus"]
 [ext_resource type="Script" uid="uid://bmaeuxng42gic" path="res://scripts/cutscene/steps/camera_sweep_step.gd" id="12_sweep"]
+[ext_resource type="AudioStream" uid="uid://2jrn4pgaqxiv" path="res://assets/audio/effects/portal_open.mp3" id="13_popen"]
+[ext_resource type="AudioStream" uid="uid://cdba23ve4sxgt" path="res://assets/audio/effects/portal_close.mp3" id="14_pclose"]
 
 [node name="OpeningCutscene" type="Node3D" unique_id=1992609552]
 script = ExtResource("1_2t88g")
@@ -58,6 +60,7 @@ script = ExtResource("12_sweep")
 [node name="CircleOpen" type="Node3D" parent="." unique_id=1203457005]
 script = ExtResource("9_circle")
 duration = 1.0
+sound = ExtResource("13_popen")
 
 [node name="EntityAppear" type="Node3D" parent="." unique_id=1203457007]
 script = ExtResource("6_actfx")
@@ -90,6 +93,7 @@ allow_skip = true
 script = ExtResource("9_circle")
 mode = 1
 wait = false
+sound = ExtResource("14_pclose")
 
 [node name="Beat" type="Node3D" parent="." unique_id=1203457016]
 script = ExtResource("3_0js67")

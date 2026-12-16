@@ -7,5 +7,6 @@
 script = ExtResource("1_cue")
 streams = Array[AudioStream]([ExtResource("2_snd")])
 volume_db = -8.0
-max_instances = 1
+max_instances = 3
+steal_oldest = true
 metadata/_custom_type_script = "uid://db4u6jdu8mgbc"

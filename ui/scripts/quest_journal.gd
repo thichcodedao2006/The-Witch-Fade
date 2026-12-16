@@ -158,8 +158,4 @@ func _set_tracked(on: bool) -> void:
 func _update_track_text() -> void:
 	btn_track.text = "Bỏ theo dõi" if btn_track.button_pressed else "Theo dõi"
 
-func _unhandled_input(e: InputEvent) -> void:
-	if Engine.is_editor_hint() or not is_visible_in_tree(): return
-	if e.is_action_pressed("ui_cancel"):
-		closed.emit()
-		get_viewport().set_input_as_handled()
+## Esc không đóng sổ nữa (Esc dành cho Cài đặt). Đóng / mở sổ bằng phím open_book (mặc định Tab) ở TWFWitchBook.

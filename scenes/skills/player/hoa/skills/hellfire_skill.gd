@@ -66,6 +66,18 @@ enum AnimMode { NONE, RITUAL, HOLD, EXHAUSTED }
 @export var light_energy := 3.0
 @export var light_flare := 7.0
 
+@export_group("Tên chiêu")
+## Hiện tên chiêu (UltTitle) ở góc màn hình suốt lúc tích cầu lửa.
+@export var show_title := true
+## false = góc trái dưới, true = góc phải dưới.
+@export var title_right_side := false
+## Trống: lấy display_name của SkillData.
+@export var title_text := ""
+## Dòng chữ nhỏ phía trên tên chiêu (trống = không hiện).
+@export var title_subtitle := ""
+## Chữ còn ở lại thêm bao lâu (giây) sau khi nghi thức xong.
+@export var title_linger := 0.9
+
 @export_group("Cảm giác đòn")
 @export var flash_strength := 0.9
 @export var hitstop_time := 0.2
@@ -84,6 +96,7 @@ var _aura: AnimatedSprite3D
 var _indicator: SkillAimIndicator
 var _broken := false
 var _recast := false            # nhấn lại phím chiêu khi đang cầm cầu = ném
+var _title: UltTitle
 var _feet := Vector3.ZERO       # từ gốc player tới chỗ chân hiện trên màn hình (trên mặt đất)
 
 # Anim nhân vật: một anim chạy một lần (_once_until), sau đó anim lặp theo _anim_mode.
@@ -129,6 +142,9 @@ func _ritual(d: HellfireSkillData) -> void:
 	_zoom(d.zoom_factor, 0.35)
 	_anim_mode = AnimMode.RITUAL
 	_play_once(ritual_start_anim)                # vào thế tấn → ritual lặp
+	if show_title:
+		var name_text := title_text if title_text != "" else data.display_name
+		_title = UltTitle.spawn(self, name_text, title_subtitle, d.ritual_time() + title_linger, title_right_side)
 
 	_circle = _spawn_circle()
 	if show_aura:
@@ -288,7 +304,7 @@ func _explode(d: HellfireSkillData, center: Vector3, broken: bool) -> void:
 	if is_instance_valid(_orb):
 		_orb.queue_free()
 	_spawn_impact(center, r, broken)
-	AudioManager.play_at(&"HOA-07_explode", center)
+	AudioManager.play_at(&"hellfire_explode", center)
 	ScreenFX.flash(break_flash if broken else flash_strength)
 	get_tree().call_group(Constants.Groups.CAMERA_RIG, &"shake",
 		break_shake if broken else shake_strength, shake_duration)
@@ -654,6 +670,8 @@ func _abort() -> void:
 	for n in [_orb, _aura, _circle]:
 		if is_instance_valid(n):
 			n.queue_free()
+	if is_instance_valid(_title):
+		_title.dismiss()
 	_phase = Phase.IDLE
 
 func _set_invulnerable(on: bool) -> void:
