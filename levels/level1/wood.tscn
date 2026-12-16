@@ -455,7 +455,7 @@ far = 300.0
 [node name="DevSkipToMocCastle" type="Node" parent="." unique_id=1894513901]
 script = ExtResource("115_dev_skip_moc")
 enabled = true
-start_stage = 3
+start_stage = 2
 
 [node name="GameCamera" parent="." unique_id=2093508524 instance=ExtResource("1_disul")]
 
