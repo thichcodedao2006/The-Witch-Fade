@@ -34,16 +34,42 @@ func _enter() -> void:
 	EventBus.entity_died.emit(e, null)
 	
 
-	# Giữ frame chết, chìm xuống đất, rồi trả về pool (quái không thuộc pool vẫn queue_free)
 	var tween := e.create_tween()
 	e.death_tween = tween
-	tween.tween_interval(hold_time)
-	if e.sprite:
-		tween.tween_property(e.sprite, "position:y", e.sprite.position.y - sink_depth, sink_time) \
-			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	if e.death_blink and e.sprite:
+		# Chạy hết anim chết, giữ khung cuối, nhấp nháy nhanh dần rồi biến mất
+		tween.tween_interval(_die_anim_length(e) + hold_time)
+		var t := 0.0
+		var step := 0.11
+		while t < e.death_blink_time:
+			tween.tween_callback(func() -> void:
+				if is_instance_valid(e) and e.sprite:
+					e.sprite.visible = not e.sprite.visible)
+			tween.tween_interval(step)
+			t += step
+			step = maxf(step * 0.85, 0.04)
+		tween.tween_callback(func() -> void:
+			if is_instance_valid(e) and e.sprite:
+				e.sprite.visible = false)
+	else:
+		# Giữ frame chết, chìm xuống đất
+		tween.tween_interval(hold_time)
+		if e.sprite:
+			tween.tween_property(e.sprite, "position:y", e.sprite.position.y - sink_depth, sink_time) \
+				.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	# Xong thì trả về pool (quái không thuộc pool vẫn queue_free)
 	tween.tween_callback(func() -> void:
 		if is_instance_valid(e) and e.health and e.health.is_dead:
 			PoolManager.release(e))
+
+## Độ dài anim chết theo hướng hiện tại (giây). Không có anim: 0.
+func _die_anim_length(e: EnemyCharacter) -> float:
+	if e.anim_player == null:
+		return 0.0
+	var n := e.resolve_animation(e.anim_die)
+	if n == "" or not e.anim_player.has_animation(n):
+		return 0.0
+	return e.anim_player.get_animation(n).length / maxf(e.anim_player.speed_scale, 0.01)
 
 func take_hit(_result: DamageResult) -> void:
 	pass                                                   # đã chết thì bỏ qua mọi đòn

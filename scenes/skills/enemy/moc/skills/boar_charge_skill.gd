@@ -19,6 +19,31 @@ extends SkillInstance
 @export var ground_lift := 0.05
 ## Vệt bụi mờ dần chừng này giây sau khi lao xong rồi mới xóa.
 @export var fade_time := 0.3
+## Vệt trail phẳng trên đất khi lao (kiểu cũ). Tắt: chỉ dùng bụi bốc lên.
+@export var show_trail := false
+
+@export_group("Trúng đòn")
+## Dừng hình (giây thật) khi húc trúng. 0 = tắt.
+@export var hit_stop := 0.09
+## Rung màn hình khi húc trúng (thang ScreenFX.shake: 3 nhẹ · 6 vừa · 11 mạnh).
+@export var hit_shake := 6.0
+## Hiệu ứng va chạm đặt giữa mõm lợn và tâm người trúng, cách mõm tối đa chừng này mét.
+@export var impact_max_from_snout := 0.6
+## Độ cao điểm va chạm so với chân lợn (mét).
+@export var impact_height := 0.9
+@export var impact_scale := 1.4
+
+@export_group("Bụi bốc lên")
+## Hạt bụi (GPUParticles3D one-shot, như bụi bước chân). Trống = không có bụi.
+@export var dust_scene: PackedScene = preload("res://scenes/effects/dust_puff.tscn")
+## Lúc lấy đà: cứ chừng này giây cào đất tung một đám bụi sau chân.
+@export var windup_dust_interval := 0.12
+@export var windup_dust_size := 1.5
+## Lúc bật đi: một đám bụi lớn ở chỗ xuất phát.
+@export var launch_dust_size := 2.6
+## Lúc đang lao: cứ chừng này giây một đám bụi nhỏ sau chân. 0 = tắt.
+@export var run_dust_interval := 0.09
+@export var run_dust_size := 1.1
 
 func _execute(level: int, dir: Vector3, _target: Vector3) -> void:
 	var boar := caster as Boar
@@ -35,7 +60,7 @@ func _execute(level: int, dir: Vector3, _target: Vector3) -> void:
 	boar.replay_animation()
 	var dust := _ground_sprite(&"paw_dust", boar.global_position + flat * 0.6)
 	_flip_to(dust, flat)
-	var ok := await _wait(boar, windup)
+	var ok := await _wait_dust(boar, windup, flat)
 	_fade_out(dust)
 	if not ok:
 		return
@@ -47,18 +72,25 @@ func _execute(level: int, dir: Vector3, _target: Vector3) -> void:
 	boar.begin_charge(flat * speed)
 	boar.play_anim("charge")
 	var start := boar.global_position
-	var trail := _sprite(&"trail", start, false)
-	if trail:
-		trail.sorting_offset = -0.5          # nằm dưới thân lợn
+	_dust(start - flat * 0.4, launch_dust_size, 1.0)
+	var trail: AnimatedSprite3D = null
+	if show_trail:
+		trail = _sprite(&"trail", start, false)
+		if trail:
+			trail.sorting_offset = -0.5      # nằm dưới thân lợn
 	var travelled := 0.0
 	var prev := boar.global_position
+	var run_dust_left := run_dust_interval
 	while travelled < max_distance:
 		_stretch_trail(trail, start, boar.global_position, flat)
-		if area and area.hit_once() > 0:
-			var hit := _ground_sprite(&"impact", boar.global_position + flat * 1.2)
-			_flip_to(hit, flat)
-			if hit:
-				hit.animation_finished.connect(hit.queue_free)
+		if run_dust_interval > 0.0:
+			run_dust_left -= get_physics_process_delta_time()
+			if run_dust_left <= 0.0:
+				run_dust_left = run_dust_interval
+				_dust(boar.global_position - flat * 0.8, run_dust_size, 0.6)
+		var hit_pos := _hit_now(area)
+		if hit_pos != Vector3.INF:
+			_impact(boar, hit_pos, flat)
 			break
 		if boar.is_path_blocked() and travelled > 0.2:
 			break
@@ -81,6 +113,67 @@ func _wait(boar: Boar, seconds: float) -> bool:
 			return false
 		t += get_physics_process_delta_time()
 	return true
+
+## Gây đòn lên mọi vùng nhận đòn đang chạm. Trả về vị trí vùng trúng đầu tiên, INF nếu không trúng.
+func _hit_now(area: HitArea3D) -> Vector3:
+	if area == null:
+		return Vector3.INF
+	var pos := Vector3.INF
+	for a in area.get_overlapping_areas():
+		var target_pos := (a as Node3D).global_position
+		if area.hit(a) and pos == Vector3.INF:
+			pos = target_pos
+	return pos
+
+## Húc trúng: hiệu ứng va chạm ngay trước mõm (phía người trúng), vẽ đè lên mọi thứ, dừng hình + rung.
+func _impact(boar: Boar, target_pos: Vector3, flat: Vector3) -> void:
+	var snout := boar.global_position + flat * 1.1
+	var to := target_pos - snout
+	to.y = 0.0
+	var p := snout + to.limit_length(impact_max_from_snout)
+	p.y = boar.global_position.y + impact_height
+	var hit := _sprite(&"impact", p, true)
+	if hit:
+		_flip_to(hit, flat)
+		hit.scale = Vector3.ONE * impact_scale
+		Vfx.draw_on_top(hit)
+		hit.animation_finished.connect(hit.queue_free)
+	_dust(snout, launch_dust_size * 0.8, 1.0)
+	if hit_shake > 0.0:
+		ScreenFX.shake(hit_shake)
+	if hit_stop > 0.0:
+		ScreenFX.hitstop(hit_stop)
+
+## Như _wait nhưng trong lúc chờ lợn cào đất: tung bụi sau chân theo nhịp windup_dust_interval.
+func _wait_dust(boar: Boar, seconds: float, flat: Vector3) -> bool:
+	var t := 0.0
+	var next := 0.0
+	var side := boar.global_basis.x if flat == Vector3.ZERO else Vector3.UP.cross(flat).normalized()
+	while t < seconds:
+		if t >= next and windup_dust_interval > 0.0:
+			next += windup_dust_interval
+			# Bụi tung ra phía sau chân, lệch trái / phải ngẫu nhiên, càng gần lúc lao càng to
+			var k := t / maxf(seconds, 0.01)
+			var pos := boar.global_position - flat * randf_range(0.5, 0.9) + side * randf_range(-0.5, 0.5)
+			_dust(pos, windup_dust_size * lerpf(0.8, 1.2, k), lerpf(0.5, 1.0, k))
+		if not await _step(boar):
+			return false
+		t += get_physics_process_delta_time()
+	return true
+
+## Một đám bụi bốc lên (lấy từ PoolManager, tự trả khi xong).
+func _dust(pos: Vector3, size: float, amount := 1.0) -> void:
+	if dust_scene == null:
+		return
+	var puff := PoolManager.acquire(dust_scene, get_tree().current_scene, pos + Vector3.UP * ground_lift) as GPUParticles3D
+	if puff == null:
+		return
+	puff.scale = Vector3.ONE * size
+	puff.speed_scale = 1.0
+	puff.amount_ratio = clampf(amount, 0.05, 1.0)
+	puff.one_shot = true
+	PoolManager.release_on(puff, &"finished")
+	puff.restart()
 
 ## Chờ 1 frame vật lý. false: đòn bị cắt (khựng, choáng, chết) → đã dừng lao.
 func _step(boar: Boar) -> bool:

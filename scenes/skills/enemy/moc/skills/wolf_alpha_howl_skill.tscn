@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/skills/enemy/moc/skills/wolf_howl_skill.gd" id="1_skill"]
+[ext_resource type="SpriteFrames" path="res://assets/monsters/moc/wolf/vfx/WOLF-03/WOLF-03_frames.tres" id="2_vfx"]
+
+[node name="AlphaWolfHowlSkill" type="Node"]
+script = ExtResource("1_skill")
+alert_radius = 22.0
+rally_speed_mult = 1.3
+rally_time = 5.0
+rally_reset_pounce = true
+vfx_tint = Color(0.82, 0.6, 1, 1)
+vfx_frames = ExtResource("2_vfx")
+vfx_anim = &"howl"

@@ -50,6 +50,12 @@ signal alerted(new_target: Node3D)
 ## Lúc cutscene giữ thế giới: vẫn chạy animation đứng yên (Ong vỗ cánh), AI thì dừng.
 @export var animate_when_held := true
 
+@export_group("Khi chết")
+## true: chạy hết anim chết, giữ khung cuối, nhấp nháy rồi biến mất (không chìm xuống đất).
+@export var death_blink := false
+## Thời gian nhấp nháy (giây), nháy nhanh dần.
+@export var death_blink_time := 0.9
+
 @onready var skill_caster: SkillCaster = get_node_or_null("SkillCaster")
 @onready var hit_flash: HitFlash = get_node_or_null("HitFlash")
 
@@ -58,6 +64,8 @@ var home_position: Vector3
 var is_hostile := true
 var phase := 0
 var patrol_index := 0
+## Đi tuần vừa bị chặn (LandEnemy): Idle kế tiếp chỉ đứng chờ ngắn rồi quay đầu đi tiếp.
+var quick_turn := false
 
 var detect_player_area: Area3D
 var hurt_area: HurtArea3D
@@ -516,6 +524,7 @@ func reset_for_spawn() -> void:
 		health.reset()
 	if sprite:
 		sprite.position = _spawn_sprite_pos
+		sprite.visible = true            # kiểu chết nhấp nháy có thể đã ẩn sprite
 	if hit_flash:
 		hit_flash.reset()
 	if hurt_area:
