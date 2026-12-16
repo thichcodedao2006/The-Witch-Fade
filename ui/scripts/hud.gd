@@ -48,6 +48,9 @@ var _hud_fade_tween: Tween
 var _saved_hud_alphas: Dictionary = {}
 var _cutscene_hud_hidden := false
 var _cutscene_hud_tween: Tween
+## Có Cutscene (node) đang chiếu — kể cả cảnh hides_hud = false (vẫn giữ HUD gameplay).
+var _cutscene_running := false
+var _quest_panel_tween: Tween
 var _map_enabled := true
 
 
@@ -58,11 +61,16 @@ func _ready() -> void:
 		if fit_viewport:
 			get_viewport().size_changed.connect(_fit)
 		CutsceneDirector.hud_hidden_changed.connect(_on_cutscene_hud_hidden_changed)
+		EventBus.cutscene_started.connect(func(_c: Node) -> void: _set_cutscene_running(true))
+		EventBus.cutscene_ended.connect(func(_c: Node) -> void: _set_cutscene_running(false))
 		if world_map:
 			world_map.source = minimap
 		set_map_enabled(map_enabled)
+		_cutscene_running = CutsceneDirector.is_playing()
 		if CutsceneDirector.is_hud_hidden():
 			_apply_cutscene_hud_hidden(true, true)
+		elif _cutscene_running:
+			_update_quest_panel(true)
 
 ## Bật / tắt hệ thống bản đồ (minimap + bản đồ lớn M). Dùng để tắt trong dungeon và hang động.
 func set_map_enabled(enabled: bool) -> void:
@@ -85,13 +93,47 @@ func _apply_cutscene_hud_hidden(hidden: bool, instant: bool) -> void:
 		return
 	_cutscene_hud_hidden = hidden
 	set_gameplay_hud_hidden(hidden, 0.0 if instant else (0.2 if hidden else 0.28))
+	_update_quest_panel(instant)
 
-## Phần HUD ẩn khi cutscene: mọi thứ trừ dải băng thông báo.
-## Chỉ AreaBanner và QuestBanner còn hiện trong cutscene.
+
+func _set_cutscene_running(running: bool) -> void:
+	if _cutscene_running == running:
+		return
+	_cutscene_running = running
+	_update_quest_panel(false)
+
+
+## Bảng nhiệm vụ (QuestTracker) và ToastStack ẩn suốt mọi cutscene: cảnh ẩn HUD qua
+## CutsceneDirector.hide_hud() (cutscene viết bằng code, chuyển cảnh…) và mọi Cutscene đang chiếu,
+## kể cả cảnh hides_hud = false — chỉ còn AreaBanner và QuestBanner hiện trong cutscene.
+## Tách khỏi set_gameplay_hud_hidden() để cửa hàng / panel ghép tranh vẫn giữ bảng nhiệm vụ & toast.
+func _update_quest_panel(instant: bool) -> void:
+	var parts: Array[Control] = []
+	for c in [tracker, toasts]:
+		if c != null:
+			parts.append(c)
+	if parts.is_empty():
+		return
+	if _quest_panel_tween and _quest_panel_tween.is_valid():
+		_quest_panel_tween.kill()
+	_quest_panel_tween = null
+	var hidden := _cutscene_hud_hidden or _cutscene_running
+	if instant:
+		for c in parts:
+			c.modulate.a = 0.0 if hidden else _gameplay_alpha(c, false)
+		return
+	_quest_panel_tween = create_tween().set_parallel(true)
+	for c in parts:
+		var target_a := 0.0 if hidden else _gameplay_alpha(c, false)
+		_quest_panel_tween.tween_property(c, "modulate:a", target_a, 0.2 if hidden else 0.28)
+
+## Phần HUD ẩn khi gọi set_gameplay_hud_hidden(): chiến đấu / điều khiển.
+## Không có trong danh sách: QuestTracker & ToastStack (ẩn riêng theo cutscene, xem _update_quest_panel),
+## AreaBanner & QuestBanner (vẫn hiện trong cutscene).
 func _gameplay_hud_parts() -> Array[Control]:
 	var out: Array[Control] = []
 	for c in [player, minimap, skills, consumable_slot, quick_items, book_button, boss, pact_gold,
-			prompt, whisper_box, vignette, world_layer, tracker, toasts]:
+			prompt, whisper_box, vignette, world_layer]:
 		if c != null:
 			out.append(c)
 	return out
@@ -106,8 +148,8 @@ func _gameplay_alpha(c: Control, hidden: bool) -> float:
 		return 0.0
 	return 1.0
 
-## Mờ dần / hiện lại phần HUD gameplay (máu, minimap, ô skill…); phần nhiệm vụ vẫn hiện.
-## duration <= 0: đổi ngay.
+## Mờ dần / hiện lại phần HUD gameplay (máu, minimap, ô skill…). Bảng nhiệm vụ không thuộc phần này:
+## nó tự ẩn theo cutscene (_update_quest_panel). duration <= 0: đổi ngay.
 func set_gameplay_hud_hidden(hidden: bool, duration := 0.2) -> void:
 	if _cutscene_hud_tween and _cutscene_hud_tween.is_valid():
 		_cutscene_hud_tween.kill()

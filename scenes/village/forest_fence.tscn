@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://l2x6lrckloyx"]
+
+[ext_resource type="PackedScene" uid="uid://dw83o4a2hu0ff" path="res://scenes/village/wooden_fence.tscn" id="1_33rn7"]
+
+[node name="ForestFence" type="Node3D" unique_id=850771161]
+
+[node name="WoodenFence" parent="." unique_id=840033825 instance=ExtResource("1_33rn7")]
+transform = Transform3D(5, 0, 0, 0, 4, 0, 0, 0, 3, 0, 0, 0)
+
+[node name="WoodenFence2" parent="." unique_id=1634503383 instance=ExtResource("1_33rn7")]
+transform = Transform3D(5, 0, 0, 0, 4, 0, 0, 0, 3, 10.322543, 0, 0)
+
+[node name="WoodenFence3" parent="." unique_id=1334587333 instance=ExtResource("1_33rn7")]
+transform = Transform3D(4.7065716, 0, -1.0125945, 0, 4, 0, 1.6876574, 0, 2.8239427, 20.31091, 0, 1.8359375)
+
+[node name="WoodenFence4" parent="." unique_id=1415155295 instance=ExtResource("1_33rn7")]
+transform = Transform3D(4.5333686, 0, 1.2654984, 0, 4, 0, -2.1091642, 0, 2.720021, 29.97591, 0, 1.6481018)
+
+[node name="WoodenFence5" parent="." unique_id=329066385 instance=ExtResource("1_33rn7")]
+transform = Transform3D(4.5333686, 0, 1.2654984, 0, 4, 0, -2.1091642, 0, 2.720021, 39.462, -2, -2.83)
+
+[node name="WoodenFence6" parent="." unique_id=1299468848 instance=ExtResource("1_33rn7")]
+transform = Transform3D(4.8962708, 0, 0.60790837, 0, 3.9999998, 0, -1.013181, 0, 2.9377623, 49.319, -2, -6.221)
+
+[node name="WoodenFence7" parent="." unique_id=533185219 instance=ExtResource("1_33rn7")]
+transform = Transform3D(4.999528, 0, 0.04121995, 0, 3.9999998, 0, -0.06870031, 0, 2.9997165, 59.731, -2, -7.231)
+
+[node name="WoodenFence8" parent="." unique_id=1177483071 instance=ExtResource("1_33rn7")]
+transform = Transform3D(4.2846746, 0, -1.5462742, 0, 4, 0, 2.5771227, 0, 2.5708044, 77.5408, -2, -1.8703585)
+
+[node name="WoodenFence9" parent="." unique_id=341264329 instance=ExtResource("1_33rn7")]
+transform = Transform3D(4.219016, 0, -1.609958, 0, 4, 0, 2.6832623, 0, 2.5314097, 86.67472, -2, 3.768939)
+
+[node name="WoodenFence10" parent="." unique_id=2067832587 instance=ExtResource("1_33rn7")]
+transform = Transform3D(4.219016, 0, -1.609958, 0, 4, 0, 2.6832623, 0, 2.5314097, 95.53447, -2, 9.457629)
+
+[node name="WoodenFence11" parent="." unique_id=1470092871 instance=ExtResource("1_33rn7")]
+transform = Transform3D(4.219016, 0, -1.609958, 0, 4, 0, 2.6832623, 0, 2.5314097, 104.292625, -2, 15.058903)
+
+[node name="WoodenFence12" parent="." unique_id=1809651115 instance=ExtResource("1_33rn7")]
+transform = Transform3D(4.4733977, 0, -1.3401248, 0, 4, 0, 2.2335403, 0, 2.684039, 113.14501, -2, 20.235065)
