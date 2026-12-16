@@ -1,6 +1,6 @@
-[gd_resource type="ArrayMesh" format=4]
+[gd_resource type="ArrayMesh" format=4 uid="uid://croasrit7n1gb"]
 
-[ext_resource type="Shader" path="res://assets/shaders/world/cave_glow_vine.gdshader" id="1_6grha"]
+[ext_resource type="Shader" uid="uid://duww4fep18fif" path="res://assets/shaders/world/cave_glow_vine.gdshader" id="1_6grha"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tcr0q"]
 resource_name = "RitualCave_GlowFlora"

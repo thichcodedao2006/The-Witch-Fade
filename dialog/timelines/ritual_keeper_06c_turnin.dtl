@@ -1,6 +1,6 @@
 # Người giữ lễ ẩn cư — tại Miếu thờ giao đủ nguyên liệu MQ-MOC-06C (tự mở MQ-MOC-07).
 
 witch: Tôi đã gom đủ cả 4 loại nguyên liệu rồi đây: Quả Mộc Chín, Nấm Sương, Sợi Dây Leo và Chùm Lông Rừng.
-ritual_keeper (happy): Đủ cả, lại còn tươi mới vẹn nguyên linh khí nữa! Để lão bày biện mâm lễ vật và khoác lên bộ lễ phục cổ này...
+ritual_keeper (happy): Đủ cả, lại còn tươi mới vẹn nguyên linh khí nữa! Để ta bày biện mâm lễ vật và khoác lên bộ lễ phục cổ này...
 [signal arg="quest:complete:mq_moc_06c"]
 ritual_keeper (neutral): Xong rồi! Tế đàn đã sẵn sàng đón nghi thức cổ. Ngươi hãy bước tới [b][color=#1B5E3A]Đài tế đàn[/color][/b] đặt [b][color=#1B5E3A]Nước Thần[/color][/b] lên đó để chúng ta bắt đầu triệu hiện [b][color=#7A1C3E]Mộc Hươu[/color][/b]!

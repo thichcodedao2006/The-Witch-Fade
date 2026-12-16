@@ -72,6 +72,7 @@ directories/dch_directory={
 directories/dtl_directory={
 "beehive_confirm_ointment": "res://dialog/timelines/beehive_confirm_ointment.dtl",
 "beehive_locked_repel": "res://dialog/timelines/beehive_locked_repel.dtl",
+"boss_owl_retreat": "res://dialog/timelines/boss_owl_retreat.dtl",
 "caravan_help": "res://dialog/timelines/caravan_help.dtl",
 "carpenter_sq05_before": "res://dialog/timelines/carpenter_sq05_before.dtl",
 "carpenter_sq05_done": "res://dialog/timelines/carpenter_sq05_done.dtl",

@@ -1,7 +1,8 @@
 class_name HudVisibilityStep
 extends CutsceneStep
 
-## Ẩn / hiện phần HUD gameplay (máu, minimap, ô skill…). Chỉ banner khu vực / nhiệm vụ còn hiện.
+## Ẩn / hiện phần HUD gameplay (máu, minimap, ô skill…). Chỉ banner khu vực / nhiệm vụ còn hiện;
+## bảng nhiệm vụ và toast do TWFHud tự ẩn suốt cutscene, bước này không bật lại được.
 @export var hud_visible := false
 ## 0 = đổi ngay.
 @export var duration := 0.4

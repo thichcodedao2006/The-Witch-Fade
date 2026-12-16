@@ -21,7 +21,7 @@ witch: Tôi cần [b][color=#1B5E3A]Mảnh chìa khóa Mộc[/color][/b]. Nếu 
 city_lord: Được. Nếu ngươi có thể khiến [b][color=#7A1C3E]Mộc Hươu[/color][/b] không còn là mối đe dọa đối với người dân, ta sẽ trao [b][color=#1B5E3A]Mảnh chìa khóa Mộc[/color][/b] cho ngươi. Nhưng hãy nhớ, đừng nghĩ rằng đánh bại nó là có thể giải quyết tất cả. Thứ thực sự gây ra cuộc khủng hoảng này vẫn còn tồn tại.
 witch: Làm sao để tìm thấy [b][color=#7A1C3E]Mộc Hươu[/color][/b] giữa khu rừng rộng lớn đó?
 city_lord (neutral): Ngươi không thể tự ý săn đuổi linh thú — chỉ có nghi lễ cổ xưa mới triệu hiện được nó. Trước khi lệnh cấm thờ phụng ban xuống, có một [b][color=#1B5E3A]Người giữ lễ[/color][/b] từng trông coi điện thờ của Mộc Hươu.
-city_lord (sad): Để tránh sự truy bắt của Tòa Dị Giáo, ông ta đã ẩn mình sâu trong [b][color=#1B5E3A]Rừng Mộc Linh[/color][/b]. Ta chỉ nghe phong thanh rằng ông ta trú trong một hang đá ở [b][color=#1B5E3A]nơi dòng suối đổ xuống từ vách đá[/color][/b] — ngay góc Đông Bắc khu rừng.
+city_lord (sad): Để tránh sự truy bắt của Tòa Dị Giáo, bà ấy đã ẩn mình sâu trong [b][color=#1B5E3A]Rừng Mộc Linh[/color][/b]. Ta chỉ nghe phong thanh rằng bà ấy trú trong một hang đá ở [b][color=#1B5E3A]nơi dòng suối đổ xuống từ vách đá[/color][/b] — ngay góc Đông Bắc khu rừng.
 witch: Tôi hiểu rồi. Tôi sẽ vào Rừng Mộc Linh tìm Người giữ lễ trước.
 city_lord: Vậy ta cho phép ngươi tiến vào [b][color=#1B5E3A]Rừng Mộc Linh[/color][/b]. Mong rằng ngươi có thể làm được điều mà ta và những người khác không thể.
 [signal arg="quest:objective:mq_moc_06:4"]

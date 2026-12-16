@@ -7,8 +7,8 @@ extends Node3D
 ## - Lần đầu bước lên đỉnh sau MQ-MOC-07 (bật moc.summit.reached + moc.summit.intro_seen) — cutscene:
 ##     1. Máy quay qua vai theo chân người chơi bước vào cao nguyên trống → thoại "yên ắng quá".
 ##     2. Bất ngờ mặt đất rung lên, nứt toác, bụi bốc quanh chân.
-##     3. Camera quay ngoắt lại phía sau: rễ cây (BossArenaBarrier) trồi lên chặn lối xuống.
-##     4. Trời đất tối sầm (StagStormSky + dim), cẩu máy lên toàn cảnh, sấm sét giáng quanh đỉnh núi.
+##     3. Camera quay lại phía sau: rễ cây (BossArenaBarrier) trồi lên chặn lối xuống.
+##     4. Trời đất tối sầm (StagStormSky + dim), máy vòng lại ra trước, cẩu lên toàn cảnh, sấm sét giáng quanh đỉnh núi.
 ##     5. Từng mảnh gỗ nhỏ bay tới ghép thành hình Mộc Hươu đang lơ lửng (WoodStagAssemblyFx).
 ##     6. Cận cảnh: hai mắt sáng rực lên.
 ##     7. Vỏ gỗ rung, nứt sáng rồi vỡ tung: rung màn, sóng xung kích, chớp sáng, một cơn gió thổi lá
@@ -81,6 +81,8 @@ extends Node3D
 @export var reverse_front := 6.5
 @export var reverse_height := 2.4
 @export var reverse_side := 1.8
+## Thời gian cú quay lại phía sau. Ngắn quá (bản đầu 0,6 s) thì hướng nhìn đổi gần 180° quá nhanh, trông giật.
+@export_range(0.3, 3.0, 0.05) var reverse_turn_time := 0.9
 ## Toàn cảnh lúc trời tối (tương đối BossSpawnPoint) — chỉ dùng khi intro_cam trống.
 @export var storm_wide_offset := Vector3(9.0, 5.5, 27.0)
 ## Trung cảnh chính diện lúc các mảnh gỗ ghép hình (bắt đầu → đẩy máy vào), tương đối BossSpawnPoint.
@@ -283,13 +285,13 @@ func _play_first_summon_intro(player: Node3D) -> void:
 	if not _alive():
 		return
 
-	# ---- 3. Camera quay ngoắt lại phía sau: rễ cây mọc lên chặn lối ----
+	# ---- 3. Camera quay lại phía sau: rễ cây mọc lên chặn lối ----
 	var gate := barrier.global_position if barrier != null else player.global_position - approach * 12.0
 	_face(player, gate)
 	var reverse_pos := player.global_position + approach * reverse_front \
 		+ Vector3.UP * reverse_height + lateral * reverse_side
-	await cam.arc_to(player.global_position, reverse_pos, gate + Vector3.UP * 1.6, 0.6,
-		Tween.TRANS_CUBIC, Tween.EASE_IN_OUT)
+	await cam.arc_to(player.global_position, reverse_pos, gate + Vector3.UP * 1.6, reverse_turn_time,
+		Tween.TRANS_SINE, Tween.EASE_IN_OUT)
 	if not _alive():
 		return
 	if barrier != null:
@@ -301,7 +303,7 @@ func _play_first_summon_intro(player: Node3D) -> void:
 	if not _alive():
 		return
 
-	# ---- 4. Trời đất tối sầm, đất rung, sấm sét — cẩu máy lên toàn cảnh đỉnh núi ----
+	# ---- 4. Trời đất tối sầm, đất rung, sấm sét — máy vòng lại ra trước, cẩu lên toàn cảnh đỉnh núi ----
 	_dimmed_by_us = true
 	ScreenFX.dim_world(storm_dim, 1.6)
 	_ensure_storm(1.0, 1.8)
@@ -405,6 +407,8 @@ func _play_first_summon_intro(player: Node3D) -> void:
 	# ---- Thoại cuối: hai nhân vật đối mặt ----
 	AudioManager.stop_sound(roar_cue, 1.2)
 	_face(player, spawn)
+	if _boss_valid():
+		_face(_boss, player.global_position)       # hết gầm: quay sang đối mặt người chơi, không nhìn chằm vào máy
 	var mid := (player.global_position + spawn) * 0.5
 	cam.zoom_to(cam_fov, 1.3)
 	await cam.move_to(mid + two_shot_offset, mid + Vector3.UP * 2.6, 1.3)
