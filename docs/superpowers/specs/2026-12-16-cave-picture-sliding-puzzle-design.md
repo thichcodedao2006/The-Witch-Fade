@@ -83,7 +83,7 @@ Khối đá bia (nằm trong mesh props) và `ReliefSteleCollider` **giữ lại
 - `grid_size` mặc định là 3. `cells: Array[int]`, trong đó `cells[i]` là id mảnh ở ô `i` và −1 là ô trống. Lúc đã giải, ô `i` chứa mảnh `i`, riêng ô cuối (dưới phải) là ô trống.
 - API: `can_move(cell)`, `move(cell) -> bool` (chỉ trượt được mảnh nằm sát cạnh ô trống), `move_toward_empty(dir: Vector2i) -> bool`, `is_solved()`, `apply_moves(seq)`.
 - Signal `changed`, `solved`.
-- **Thứ tự xáo cố định** sinh bằng cách áp một chuỗi bước trượt cố định lên trạng thái đã giải, nên chắc chắn giải được. Chuỗi khoảng 24 bước, không bước nào đi ngược bước ngay trước nó, và kết quả không được là trạng thái đã giải. Chuỗi lưu dạng `const` trong controller.
+- **Thứ tự xáo cố định** sinh bằng cách áp một chuỗi bước trượt cố định lên trạng thái đã giải, nên chắc chắn giải được. Chuỗi 8 bước, không bước nào đi ngược bước ngay trước nó, và kết quả không được là trạng thái đã giải. Để người chơi mở cửa nhanh, hàng trên cùng của tranh giữ nguyên làm mốc, chỉ 5 mảnh ở hai hàng dưới bị xáo, và lời giải ngắn nhất là 8 bước (test giữ trong khoảng 6–8). Chuỗi lưu dạng `const` trong controller.
 
 ### 5.4 Panel ghép tranh: `ui/scenes/hud/sliding_puzzle.tscn` + `ui/scripts/sliding_puzzle_ui.gd`
 
@@ -223,5 +223,5 @@ Không còn dùng sau thay đổi này:
 
 - Kích thước và màu chính xác của panel (theo theme UI sẵn có trong `ui/theme`), font của nút ✕.
 - Màu và cường độ đèn khung tranh, độ sáng mặt tranh trên vách để không bị cháy dưới `PuzzleHallLight`.
-- Chuỗi 24 bước xáo cụ thể.
+- Chuỗi 8 bước xáo cụ thể.
 - Tên các file và node phụ không nêu ở trên.

@@ -107,7 +107,7 @@ func _leave_cast_state() -> void:
 	fsm.change_state(next)
 
 func can_use_skills() -> bool:
-	return super.can_use_skills() and not _is_dashing() and not is_skill_blocked()
+	return super.can_use_skills() and controls_enabled and not DialogManager.is_running() and not _is_dashing() and not is_skill_blocked()
 
 ## Chặn dùng skill và đòn nền. seconds < 0: chặn tới khi gọi unblock_skills(source).
 func block_skills(source: StringName, seconds := -1.0) -> void:

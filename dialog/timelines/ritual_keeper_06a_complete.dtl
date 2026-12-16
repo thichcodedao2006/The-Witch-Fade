@@ -1,9 +1,9 @@
 # Người giữ lễ ẩn cư — báo cáo đánh bại 5 Lợn rừng (hoàn thành MQ-MOC-06A → tự mở MQ-MOC-06B).
 
-witch: Tôi đã đánh đuổi hết đàn Lợn rừng hóa dữ ngoài khe suối rồi. Bây giờ ông tin tôi chưa?
-ritual_keeper (happy): Khá lắm! Không chỉ mạnh mẽ mà còn giữ được bình tĩnh trước dã thú bị ô nhiễm. Lão nhìn nhầm ngươi rồi... Được, lão đồng ý đứng ra tổ chức lại nghi lễ triệu hiện [b][color=#7A1C3E]Mộc Hươu[/color][/b]!
+witch: Tôi đã đánh đuổi hết đàn Lợn rừng hóa dữ ngoài khe suối rồi. Bây giờ bà tin tôi chưa?
+ritual_keeper (happy): Khá lắm! Không chỉ mạnh mẽ mà còn giữ được bình tĩnh trước dã thú bị ô nhiễm. Ta nhìn nhầm ngươi rồi... Được, ta đồng ý đứng ra tổ chức lại nghi lễ triệu hiện [b][color=#7A1C3E]Mộc Hươu[/color][/b]!
 ritual_keeper (neutral): Nhưng để cử hành nghi thức cổ, nguyên liệu quan trọng nhất không thể thiếu chính là [b][color=#1B5E3A]Nước Thần[/color][/b].
 witch: Nước Thần ở đâu vậy?
 ritual_keeper: Ngay phía sâu bên trong hang động này có một [b][color=#1B5E3A]cánh cửa đá cổ[/color][/b] đã bị phong ấn từ lâu. Phía sau cánh cửa đó là [b][color=#1B5E3A]Giếng Thiêng[/color][/b] chứa Nước Thần.
-ritual_keeper (neutral): Muốn mở cửa, ngươi phải ghép lại [b][color=#1B5E3A]bức tranh Mộc Hươu[/color][/b] trên vách cạnh cửa. Bức tranh gốc treo bên trái, hãy nhìn kỹ rồi xếp lại các mảnh ở bức bên phải. Hãy vào trong mở cửa trước đi, cửa vừa thông lão sẽ vào theo ngay!
+ritual_keeper (neutral): Muốn mở cửa, ngươi phải ghép lại [b][color=#1B5E3A]bức tranh Mộc Hươu[/color][/b] trên vách cạnh cửa. Bức tranh gốc treo bên trái, hãy nhìn kỹ rồi xếp lại các mảnh ở bức bên phải. Hãy vào trong mở cửa trước đi, cửa vừa thông ta sẽ vào theo ngay!
 [signal arg="quest:complete:mq_moc_06a"]

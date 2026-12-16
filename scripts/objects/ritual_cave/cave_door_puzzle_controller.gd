@@ -10,12 +10,11 @@ extends Node3D
 
 signal door_opened
 
-## Chuỗi xáo cố định áp lên tranh đã ghép (luôn giải được). Kết quả [1,0,2, 6,7,4, 3,5,_]: lời giải ngắn nhất 20 bước.
+## Chuỗi xáo cố định áp lên tranh đã ghép (luôn giải được). Kết quả [0,1,2, 7,6,4, 3,5,_]:
+## hàng trên giữ nguyên làm mốc, 5 mảnh hai hàng dưới bị xáo, lời giải ngắn nhất 8 bước.
 const SCRAMBLE: Array[Vector2i] = [
-	Vector2i.DOWN, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.RIGHT, Vector2i.UP, Vector2i.UP,
-	Vector2i.LEFT, Vector2i.LEFT, Vector2i.DOWN, Vector2i.DOWN, Vector2i.RIGHT, Vector2i.UP,
-	Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT, Vector2i.LEFT, Vector2i.UP, Vector2i.UP,
-	Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT, Vector2i.UP, Vector2i.LEFT,
+	Vector2i.DOWN, Vector2i.RIGHT, Vector2i.UP, Vector2i.RIGHT,
+	Vector2i.DOWN, Vector2i.LEFT, Vector2i.UP, Vector2i.LEFT,
 ]
 
 @export var door_opened_flag: String = "moc.cave.door_opened"

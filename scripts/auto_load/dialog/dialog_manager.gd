@@ -36,7 +36,7 @@ const VOICE_CUE_BY_CHARACTER := {
 	"gate_guard_old": &"dialog_voice_man",
 	"gate_guard_young": &"dialog_voice_man",
 	"merchant": &"dialog_voice_man",
-	"ritual_keeper": &"dialog_voice_man",
+	"ritual_keeper": &"dialog_voice_woman",
 	"trade_chief": &"dialog_voice_man",
 	"trade_sidekick_01": &"dialog_voice_man",
 	"trade_sidekick_02": &"dialog_voice_man",
@@ -100,6 +100,7 @@ func _on_timeline_ended() -> void:
 	current = ""
 	var pending_shop := _pending_shop_component
 	_pending_shop_component = null
+	_block_player_skills_briefly(0.2)
 	_set_player_controls(true)
 	_set_world_held(false)
 	dialog_ended.emit(finished)
@@ -205,6 +206,12 @@ func _set_player_controls(on: bool) -> void:
 	var player := get_tree().get_first_node_in_group(Constants.Groups.PLAYER)
 	if player and player.has_method("set_controls_enabled"):
 		player.set_controls_enabled(on)
+
+## Chặn cast chiêu ngắn sau khi đóng thoại để cú click chuột/bấm phím tắt hộp thoại không vô tình tung chiêu.
+func _block_player_skills_briefly(seconds: float) -> void:
+	var player := get_tree().get_first_node_in_group(Constants.Groups.PLAYER)
+	if player and player.has_method("block_skills"):
+		player.block_skills(&"dialog_end", seconds)
 
 
 ## Kích hoạt Thuốc Mỡ Sáp Thảo Dược (-20% sát thương Ong Chúa suốt trận Boss).

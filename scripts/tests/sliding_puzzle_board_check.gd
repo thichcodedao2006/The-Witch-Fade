@@ -3,6 +3,10 @@
 extends SceneTree
 
 const CONTROLLER_PATH := "res://scripts/objects/ritual_cave/cave_door_puzzle_controller.gd"
+## Độ khó câu đố cửa hang: lời giải ngắn nhất của SCRAMBLE phải nằm trong khoảng này.
+const MIN_SOLVE_MOVES := 6
+const MAX_SOLVE_MOVES := 8
+const ALL_DIRS: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 
 var _solved_count := 0
 var _failures: Array[String] = []
@@ -22,6 +26,7 @@ func _run() -> void:
 	_check_only_neighbours_of_empty_move()
 	_check_move_toward_empty_direction()
 	_check_scramble_is_valid()
+	_check_scramble_is_easy()
 	_check_reverse_scramble_solves_once()
 	_check_reset_solved()
 	if _failures.is_empty():
@@ -68,7 +73,7 @@ func _check_move_toward_empty_direction() -> void:
 
 func _check_scramble_is_valid() -> void:
 	var seq: Array[Vector2i] = _scramble
-	_expect(seq.size() == 24, "SCRAMBLE phải 24 bước, đang %d" % seq.size())
+	_expect(seq.size() >= MIN_SOLVE_MOVES, "SCRAMBLE quá ngắn: %d bước" % seq.size())
 	for i in range(1, seq.size()):
 		_expect(seq[i] != -seq[i - 1], "SCRAMBLE bước %d đi ngược bước trước" % i)
 	var b := SlidingPuzzleBoard.new()
@@ -78,6 +83,35 @@ func _check_scramble_is_valid() -> void:
 	_expect(not b.is_solved(), "SCRAMBLE không được ra trạng thái đã giải")
 	_expect(_solved_count == 0, "apply_directions không được phát solved")
 	_expect(b.cells.count(-1) == 1, "luôn đúng 1 ô trống")
+
+
+func _check_scramble_is_easy() -> void:
+	var b := SlidingPuzzleBoard.new()
+	b.apply_directions(_scramble)
+	_expect(b.cells.slice(0, 3) == [0, 1, 2], "hàng trên cùng phải giữ nguyên làm mốc: %s" % [b.cells])
+	var moves := _shortest_solution(b.cells, MAX_SOLVE_MOVES)
+	_expect(moves >= MIN_SOLVE_MOVES, "lời giải ngắn nhất phải %d..%d bước, đang %s" % [
+		MIN_SOLVE_MOVES, MAX_SOLVE_MOVES, "> %d" % MAX_SOLVE_MOVES if moves < 0 else str(moves)])
+
+
+## BFS từ trạng thái start; trả số bước ít nhất để giải, hoặc -1 nếu cần nhiều hơn limit bước.
+func _shortest_solution(start: Array[int], limit: int) -> int:
+	var probe := SlidingPuzzleBoard.new()
+	var frontier: Array = [start.duplicate()]
+	var seen := {str(start): true}
+	for depth in limit + 1:
+		var next: Array = []
+		for cells: Array[int] in frontier:
+			probe.cells.assign(cells)
+			if probe.is_solved():
+				return depth
+			for d in ALL_DIRS:
+				probe.cells.assign(cells)
+				if probe.move_toward_empty(d) and not seen.has(str(probe.cells)):
+					seen[str(probe.cells)] = true
+					next.append(probe.cells.duplicate())
+		frontier = next
+	return -1
 
 
 func _check_reverse_scramble_solves_once() -> void:

@@ -7,6 +7,10 @@ extends Node
 ## end() trả camera về người chơi rồi tự hủy.
 ## Rung màn hình của ScreenFX vẫn cộng đè lên camera như bình thường.
 ##
+## Dự án bật physics interpolation nên PhantomCameraHost chép góc máy sang Camera3D ở _physics_process.
+## Mọi chuyển động máy ở đây (tween, bám theo) vì thế cũng chạy theo nhịp physics: nếu chạy theo khung
+## hình (idle), host lấy mẫu lệch nhịp → máy giật rõ ở các cú lia nhanh.
+##
 ## Dùng:
 ##   var cam := CinematicCamera.create(self, 30.0)
 ##   await cam.begin(pos, look, 0.9)
@@ -14,6 +18,9 @@ extends Node
 ##   await cam.end()
 
 signal shot_finished
+
+## process_physics_priority của PhantomCameraHost trong game_camera.tscn.
+const HOST_PHYSICS_PRIORITY := 300
 
 ## FOV mặc định của góc máy (camera gameplay dùng 25°).
 @export_range(5.0, 90.0, 0.5) var fov := 30.0
@@ -28,10 +35,13 @@ var _track: Node3D
 var _track_offset := Vector3.ZERO
 var _track_look := Vector3.ZERO
 var _track_smooth := 3.0
+## Vừa cắt cảnh: chờ host chép góc máy mới sang Camera3D rồi xóa nội suy (không lướt qua khung trung gian).
+var _snap_pending := false
 
 
-## Ẩn / hiện HUD gameplay (máu, ô skill…) của TWFHud trong scene hiện tại; bảng nhiệm vụ vẫn giữ.
-## CutsceneDirector.hide_hud() chỉ đếm người yêu cầu, phần ẩn thật do TWFHud làm.
+## Ẩn / hiện HUD gameplay (máu, ô skill…) của TWFHud trong scene hiện tại.
+## CutsceneDirector.hide_hud() chỉ đếm người yêu cầu, phần ẩn thật do TWFHud làm (bảng nhiệm vụ TWFHud
+## tự ẩn theo CutsceneDirector.hide_hud(), không qua hàm này).
 static func set_gameplay_hud_hidden(from: Node, hidden: bool, duration := 0.4) -> void:
 	var scene := from.get_tree().current_scene if from != null and from.is_inside_tree() else null
 	if scene == null:
@@ -52,6 +62,9 @@ static func create(owner_node: Node, fov_deg := 30.0) -> CinematicCamera:
 
 
 func _ready() -> void:
+	# Sau PhantomCameraHost (process_physics_priority = 300): lúc xóa nội suy sau cú cắt, host đã chép
+	# góc máy mới trong cùng nhịp physics.
+	process_physics_priority = HOST_PHYSICS_PRIORITY + 10
 	pcam = PhantomCamera3D.new()
 	pcam.name = "CinematicPCam"
 	pcam.top_level = true
@@ -103,6 +116,7 @@ func cut(pos: Vector3, look: Vector3, new_fov := -1.0) -> void:
 	_apply(pos, look)
 	if new_fov > 0.0:
 		_set_fov(new_fov)
+	_snap_pending = true
 
 
 ## Dolly / crane thẳng: nội suy riêng vị trí và điểm nhìn (không xoay giật như nội suy basis).
@@ -151,7 +165,7 @@ func zoom_to(new_fov: float, duration: float, trans := Tween.TRANS_SINE, ease :=
 	if duration <= 0.0:
 		_set_fov(new_fov)
 		return
-	_fov_tw = create_tween().set_trans(trans).set_ease(ease)
+	_fov_tw = _physics_tween().set_trans(trans).set_ease(ease)
 	_fov_tw.tween_method(_set_fov, pcam.fov, new_fov, duration)
 
 
@@ -170,7 +184,12 @@ func stop_tracking() -> void:
 	_track = null
 
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	if _snap_pending:
+		_snap_pending = false
+		var cam := get_viewport().get_camera_3d()
+		if cam != null:
+			cam.reset_physics_interpolation()
 	if _track == null:
 		return
 	if not is_instance_valid(_track) or not _track.is_inside_tree():
@@ -195,10 +214,15 @@ func _run(step: Callable, duration: float, trans: Tween.TransitionType, ease: Tw
 	if duration <= 0.0:
 		step.call(1.0)
 		return
-	_move_tw = create_tween().set_trans(trans).set_ease(ease)
+	_move_tw = _physics_tween().set_trans(trans).set_ease(ease)
 	_move_tw.tween_method(step, 0.0, 1.0, duration)
 	await _move_tw.finished
 	shot_finished.emit()
+
+
+## Tween chạy theo nhịp physics, cùng nhịp với PhantomCameraHost (xem ghi chú đầu file).
+func _physics_tween() -> Tween:
+	return create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 
 
 func _apply(pos: Vector3, look: Vector3) -> void:

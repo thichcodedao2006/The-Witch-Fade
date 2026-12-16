@@ -3,5 +3,5 @@
 ritual_keeper (neutral): Đi đi! Leo lên [b][color=#7A1C3E]đỉnh núi cao nhất phía Tây[/color][/b] — Mộc Hươu sẽ không đợi lâu đâu.
 [signal arg="npc_anim:point:0.85"]
 ritual_keeper (sad): Nhưng hãy nhớ... đã rất lâu rồi nó không còn tin con người. Thứ đang chờ ngươi trên đó có thể không còn là vị thần hiền hòa năm xưa.
-ritual_keeper (neutral): Lão sẽ ở lại trông coi miếu thờ và giữ sáng [b][color=#1B5E3A]trụ linh thạch[/color][/b]. Nếu ngươi gục ngã, hãy quay về đây hồi sức.
+ritual_keeper (neutral): Ta sẽ ở lại trông coi miếu thờ và giữ sáng [b][color=#1B5E3A]trụ linh thạch[/color][/b]. Nếu ngươi gục ngã, hãy quay về đây hồi sức.
 witch: Được. Tôi sẽ lên đỉnh núi ngay!
