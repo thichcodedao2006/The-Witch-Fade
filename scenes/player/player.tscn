@@ -102,7 +102,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7667905, 1.2873037)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1908119, 2.331224, 0.44447076)
 
 [node name="FlameCastPoint" type="Marker3D" parent="Direction" unique_id=470932355]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9421861, 1.3918933)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1.02)
 
 [node name="FistCastPoint" type="Marker3D" parent="Direction" unique_id=1594711441]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 1.9)
