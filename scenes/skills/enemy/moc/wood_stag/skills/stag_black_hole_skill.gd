@@ -120,6 +120,7 @@ func _hole(pos: Vector3) -> void:
 	if is_instance_valid(spr):
 		spr.queue_free()
 	# Nổ: groundBurst + SLAM (boom STAG-03) và nổ năng lượng BURST.
+	AudioManager.play_at(&"stag_black_hole_impact", pos)
 	ScreenFX.shake(6.0)
 	StagFx.spawn_ground_pooled(world(), "ART-BURSTG", phase, _ground(pos), _px(burst_scale))
 	StagFx.spawn_pooled(world(), "ART-BURSTA", phase, pos, _px(burst_scale))

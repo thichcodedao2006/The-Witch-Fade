@@ -28,6 +28,7 @@ func _run(_dir: Vector3, _target: Vector3) -> void:
 	_shake(1.0)
 	if not await _wait(flight_time):
 		return
+	AudioManager.play_at(&"stag_land_seed", to)
 	var statuses: Array[StatusData] = []
 	if leech_status:
 		statuses.append(leech_status)

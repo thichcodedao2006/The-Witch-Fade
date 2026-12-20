@@ -32,8 +32,10 @@ func _run(_dir: Vector3, _target: Vector3) -> void:
 	var slash := _fx(slash_code, front + Vector3.UP * slash_height, slash_scale, _is_left(d))
 	if slash:
 		slash.no_depth_test = true   # artifact vẽ vệt quét ở lớp trước, không bị thân boss che
+	AudioManager.play_at(&"stag_hit_impact_close", front)
 	if _blast(front, _m(slash_radius), data.get_power(_level), data.get_knockback(_level)) > 0:
 		_shake(4.0)
+	AudioManager.play_at(&"stag_leaf_whoosh", _crown_pos())
 	for i in leaf_count:
 		var a := (i - (leaf_count - 1) * 0.5) * leaf_spread
 		_shoot("LEAF", &"crown", _rot(d, a), leaf_speed, leaf_speed * leaf_life, leaf_power, leaf_scale)

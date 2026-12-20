@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dre5ew1lj2c0a"
+path="res://.godot/imported/seed_explode.mp3-7c87af5838f4dc477a87e454a0e7e742.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/final boss/seed_explode.mp3"
+dest_files=["res://.godot/imported/seed_explode.mp3-7c87af5838f4dc477a87e454a0e7e742.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

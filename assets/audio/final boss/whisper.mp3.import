@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d1r0b6c1pu271"
+path="res://.godot/imported/whisper.mp3-7de75e041fa815640547e9e2a7ed3edf.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/final boss/whisper.mp3"
+dest_files=["res://.godot/imported/whisper.mp3-7de75e041fa815640547e9e2a7ed3edf.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

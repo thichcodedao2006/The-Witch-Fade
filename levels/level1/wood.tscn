@@ -110,6 +110,7 @@
 [ext_resource type="Script" uid="uid://cmxogup0hvuxn" path="res://scripts/quests/moc/summit_wood_stag_controller.gd" id="124_summit_boss_ctrl"]
 [ext_resource type="PackedScene" uid="uid://dp56068xonjj3" path="res://scenes/enemy/moc/wood_stag/wood_stag.tscn" id="125_wood_stag"]
 [ext_resource type="Script" uid="uid://d2l5dvv2c3x0c" path="res://scripts/objects/boss_arena_barrier.gd" id="126_boss_barrier"]
+[ext_resource type="PackedScene" uid="uid://rrwhc688mwj4" path="res://scenes/effects/dust_puff.tscn" id="134_7ftej"]
 [ext_resource type="AudioStream" uid="uid://cyy4a8q2cjgex" path="res://assets/audio/Peaceful Forest.wav" id="aa_music"]
 [ext_resource type="Script" uid="uid://bf08sbquwmpeq" path="res://scripts/audio/area_audio.gd" id="aa_script"]
 [ext_resource type="AudioStream" uid="uid://2v2yet0uwt2v" path="res://assets/audio/mixkit-forest-birds-ambience-1210.wav" id="amb_birds"]
@@ -120,7 +121,13 @@
 [ext_resource type="PackedScene" uid="uid://d02ck1fhhioe7" path="res://scenes/enemy/moc/boar.tscn" id="boar_scene"]
 [ext_resource type="Script" uid="uid://cjhtswoirq1y1" path="res://scenes/effects/cloud_shadow_overlay.gd" id="cloud_shadow_overlay_script"]
 [ext_resource type="Shader" uid="uid://bocttgdbtfvv0" path="res://assets/shaders/cloud_shadow_overlay.gdshader" id="cloud_shadow_overlay_shader"]
+[ext_resource type="PackedScene" path="res://scenes/enemy/moc/vine.tscn" id="en_vine"]
+[ext_resource type="PackedScene" uid="uid://d2f4167bvr4in" path="res://scenes/enemy/moc/wolf.tscn" id="en_wolf"]
+[ext_resource type="PackedScene" uid="uid://d3t1udsaxhm43" path="res://scenes/enemy/moc/wolf_alpha.tscn" id="en_wolf_alpha"]
 [ext_resource type="MeshLibrary" uid="uid://bq00wumq6dk4w" path="res://assets/meshes/foliage_library.meshlib" id="foliage_lib"]
+[ext_resource type="Resource" uid="uid://q5urw0sgir5c" path="res://resources/npc/moc/black_knight.tres" id="kn_black_data"]
+[ext_resource type="Script" uid="uid://c13lk67iljuvp" path="res://scripts/cutscene/steps/knight_open_gate_step.gd" id="kn_open_step"]
+[ext_resource type="Resource" uid="uid://buqtk4b35d206" path="res://resources/npc/moc/white_knight.tres" id="kn_white_data"]
 [ext_resource type="MeshLibrary" uid="uid://cuk1y2d5i3wa4" path="res://assets/meshes/object_library.meshlib" id="object_lib"]
 [ext_resource type="PackedScene" uid="uid://bdxjduova28d8" path="res://scenes/player/player.tscn" id="player"]
 [ext_resource type="PackedScene" uid="uid://bp16ordsno5cg" path="res://scenes/objects/sea_water.tscn" id="sea_water"]
@@ -182,7 +189,7 @@ near = 0.2
 far = 300.0
 metadata/_custom_type_script = "uid://b8hhnqsugykly"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_twjfx"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7ftej"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("7_swhve")
@@ -255,7 +262,7 @@ shader_parameter/wind_direction = Vector2(1, 0.35)
 shader_parameter/box_half_extents = Vector3(80, 40, 80)
 shader_parameter/edge_fade = 12.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_6mqv3"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gbf65"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("7_swhve")
@@ -275,7 +282,7 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_leaf_life"]
 gradient = SubResource("Gradient_leaf_life")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pxrig"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_emcnb"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -293,7 +300,7 @@ scale_max = 1.25
 color_ramp = SubResource("GradientTexture1D_leaf_life")
 anim_offset_max = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_qnw2i"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t1630"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -315,7 +322,7 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wch4j"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dbg67"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -333,7 +340,7 @@ scale_max = 1.25
 color_ramp = SubResource("GradientTexture1D_leaf_life")
 anim_offset_max = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_eypnr"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3sybu"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -355,7 +362,7 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bliyw"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_eiq86"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -446,7 +453,8 @@ far = 300.0
 
 [node name="DevSkipToMocCastle" type="Node" parent="." unique_id=1894513901]
 script = ExtResource("115_dev_skip_moc")
-start_stage = 3
+enabled = true
+start_stage = 4
 
 [node name="GameCamera" parent="." unique_id=2093508524 instance=ExtResource("1_disul")]
 
@@ -505,7 +513,7 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 374.19482, 7.4849005, 35.562656)
 
 [node name="Sprite3D" parent="Player" index="0" unique_id=604982565]
-material_override = SubResource("ShaderMaterial_twjfx")
+material_override = SubResource("ShaderMaterial_7ftej")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=542862913 groups=["sun"]]
 transform = Transform3D(0.819, 0.329, -0.469, 0, 0.819, 0.574, 0.573, -0.47, 0.671, 0, 11, 0)
@@ -549,16 +557,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 mesh_library = ExtResource("object_lib")
 cell_octant_size = 32
 data = {
-"cells": PackedInt32Array(155, 25, 17, 138, 27, 655377, 128, 28, 655376, 132, 31, 655376, 112, 32, 1048594, 130, 35, 1048593, 85, 51, 17, 82, 60, 18, 160, 63, 17, 92, 64, 16, 177, 82, 1048593, 129, 99, 16, 141, 107, 17, 127, 108, 655378, 65731, 88, 655377, 65689, 100, 655377, 38, 21, 655389, 35, 18, 1441821, 26, 20, 1441819, 19, 22, 655387, 17, 25, 655387, 12, 30, 655387, 8, 34, 1048603, 8, 37, 27, 8, 46, 655387, 11, 45, 1048603, -131054, 52, 655387, -131049, 49, 1441819, -131043, 49, 655387, -131036, 50, 655387, -131036, 51, 655387, -131030, 50, 655389, -131027, 23, 655389, 262163, 48, 655389, 393225, 37, 1048605, 393223, 26, 1048605, 393233, 23, 1048605, 327709, 20, 1048605, 327707, 43, 27, 327715, 47, 655387, 852000, 46, 655384, 851982, 39, 655384, 851981, 33, 1048600, 851978, 30, 1048600, 851978, 25, 1048602, 851982, 22, 1048602, 851989, 18, 26, 851995, 18, 1441818, 852004, 43, 24, -65386, 10, 65565, -130911, 9, 29, -130918, 6, 1441821, -130914, 13, 1048605, -130929, 13, 1048605, 458898, 9, 1048602, 458898, 14, 655386, 458904, 7, 655384, 458907, 7, 655384, 458909, 8, 655384, 458909, 10, 1048602, -327601, 12, 655389, -65474, 10, 1048605, -65458, 5, 1441821, -65453, 11, 1441820, 458818, 7, 1441817, 458815, 9, 1048600, 458822, 5, 1048600, 458828, 3, 24, 458832, 5, 24, 458835, 7, 1048601, 80, 11, 1048603, 66, 14, 1441819, 85, 16, 1441819, 87, 21, 1441817, 58, 17, 1441821, -131026, 39, 29, -131018, 37, 1441821, 63, 34, 1441821, -262079, 29, 655387, -262062, 21, 655387, -262080, 37, 655387, 458795, 41, 1048602, 458792, 41, 1048602, 327723, 45, 1441818, 327728, 43, 1441818, 458801, 40, 655386, 327733, 38, 655384, 327729, 37, 655384, 327734, 36, 1441817, 327745, 29, 1048601, 131143, 19, 1441817, 262210, 26, 1048601, 196678, 22, 1441818, 458820, 25, 1441809, 327744, 20, 655385, 327737, 21, 655388, 327730, 25, 655388, -65465, 33, 655386, -65467, 34, 1048602, 75, 33, 1048601, 75, 26, 1048601, 80, 25, 1048601, 77, 25, 1048601, 524350, 13, 1048600, 327722, 20, 1048604, 720935, 24, 1441817, 720933, 26, 655385, 524328, 38, 25, 655397, 38, 25, 720938, 28, 1441810, 720938, 27, 1441810, 196683, 17, 655384, 196685, 17, 655384, 65616, 33, 1048592, 65614, 33, 655376, 65615, 33, 655376, 786468, 21, 1441817, -65489, 71, 1441818, 851983, 41, 1441818, 851985, 44, 1441818, 851988, 48, 655386, 851989, 46, 1048602, 851994, 46, 1048602, 851999, 20, 655386, 852003, 20, 26, 852005, 26, 1048601, 852005, 39, 1441817, 45, 76, 1441818)
+"cells": PackedInt32Array(155, 25, 17, 138, 27, 655377, 128, 28, 655376, 132, 31, 655376, 112, 32, 1048594, 130, 35, 1048593, 85, 51, 17, 82, 60, 18, 160, 63, 17, 92, 64, 16, 177, 82, 1048593, 129, 99, 16, 141, 107, 17, 127, 108, 655378, 65731, 88, 655377, 65689, 100, 655377, 38, 21, 655389, 35, 18, 1441821, 26, 20, 1441819, 19, 22, 655387, 17, 25, 655387, 12, 30, 655387, 8, 34, 1048603, 8, 37, 27, 8, 46, 655387, 11, 45, 1048603, -131054, 52, 655387, -131049, 49, 1441819, -131043, 49, 655387, -131036, 50, 655387, -131036, 51, 655387, -131030, 50, 655389, -131027, 23, 655389, 262163, 48, 655389, 393225, 37, 1048605, 393223, 26, 1048605, 393233, 23, 1048605, 327709, 20, 1048605, 327707, 43, 27, 327715, 47, 655387, 852000, 46, 655384, 851982, 39, 655384, 851981, 33, 1048600, 851978, 30, 1048600, 851978, 25, 1048602, 851982, 22, 1048602, 851989, 18, 26, 851995, 18, 1441818, 852004, 43, 24, -65386, 10, 65565, -130911, 9, 29, -130918, 6, 1441821, -130914, 13, 1048605, -130929, 13, 1048605, 458898, 9, 1048602, 458898, 14, 655386, 458904, 7, 655384, 458907, 7, 655384, 458909, 8, 655384, 458909, 10, 1048602, -327601, 12, 655389, -65474, 10, 1048605, -65458, 5, 1441821, -65453, 11, 1441820, 458818, 7, 1441817, 458815, 9, 1048600, 458822, 5, 1048600, 458828, 3, 24, 458832, 5, 24, 458835, 7, 1048601, 80, 11, 1048603, 66, 14, 1441819, 85, 16, 1441819, 87, 21, 1441817, 58, 17, 1441821, -131026, 39, 29, -131018, 37, 1441821, 63, 34, 1441821, -262079, 29, 655387, -262062, 21, 655387, -262080, 37, 655387, 458795, 41, 1048602, 458792, 41, 1048602, 327723, 45, 1441818, 327728, 43, 1441818, 458801, 40, 655386, 327733, 38, 655384, 327729, 37, 655384, 327734, 36, 1441817, 327745, 29, 1048601, 131143, 19, 1441817, 262210, 26, 1048601, 196678, 22, 1441818, 458820, 25, 1441809, 327744, 20, 655385, 327737, 21, 655388, 327730, 25, 655388, -65465, 33, 655386, -65467, 34, 1048602, 75, 33, 1048601, 75, 26, 1048601, 80, 25, 1048601, 77, 25, 1048601, 524350, 13, 1048600, 327722, 20, 1048604, 720935, 24, 1441817, 720933, 26, 655385, 524328, 38, 25, 655397, 38, 25, 720938, 28, 1441810, 720938, 27, 1441810, 196683, 17, 655384, 196685, 17, 655384, 65616, 33, 1048592, 65614, 33, 655376, 65615, 33, 655376, 786468, 21, 1441817, -65489, 71, 1441818, 851983, 41, 1441818, 851985, 44, 1441818, 851988, 48, 655386, 851989, 46, 1048602, 851994, 46, 1048602, 851999, 20, 655386, 852003, 20, 26, 852005, 26, 1048601, 852005, 39, 1441817, 45, 76, 1441818, 120, 39, 1048587, 122, 38, 1048590, 125, 39, 1048588)
 }
-metadata/_editor_floor_ = Vector3(0, 16, 0)
+metadata/_editor_floor_ = Vector3(0, 0, 0)
 
 [node name="MapObjects" type="GridMap" parent="GridMap" unique_id=939288836]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh_library = ExtResource("7_2a27j")
 cell_center_y = false
 data = {
-"cells": PackedInt32Array(167, 23, 655378, 170, 29, 14, 167, 32, 16, 172, 34, 21, 163, 36, 1441819, 127, 37, 1048601, 174, 37, 655379, 170, 38, 27, 165, 40, 655373, 173, 42, 20, 106, 43, 655382, 168, 45, 23, 164, 47, 1441805, 167, 50, 21, 81, 52, 655381, 87, 53, 1048601, 162, 53, 21, 78, 55, 1048601, 160, 58, 1441815, 95, 59, 26, 18, 61, 1048580, 21, 62, 1048580, 31, 62, 1441795, 83, 62, 22, 25, 63, 2, 28, 63, 655362, 161, 63, 1048592, 31, 65, 655362, 79, 67, 655386, 162, 68, 13, 180, 76, 655387, 186, 77, 1048598, 152, 79, 21, 181, 80, 1441806, 148, 81, 655386, 187, 82, 23, 183, 84, 1441816, 157, 86, 1048597, 178, 86, 24, 149, 87, 655385, 153, 87, 655384, 188, 88, 655376, 113, 96, 1441816, 126, 97, 1048592, 115, 100, 13, 129, 102, 1048598, 120, 104, 26, 140, 104, 655376, 133, 105, 23, 147, 105, 1441819, 111, 106, 16, 143, 106, 1441813, 115, 108, 1441805, 119, 108, 13, 125, 108, 1441808, 129, 109, 1048592, 138, 109, 1441813, 145, 109, 1048597, 133, 111, 655380, 141, 111, 19, 65711, 12, 655367, 65711, 16, 9, 65712, 19, 1048583, 65709, 22, 8, 65713, 24, 1048597, 65710, 26, 1048589, 65712, 29, 1441817, 65716, 29, 1048592, 65713, 34, 655379, 65717, 36, 22, 65694, 42, 1048602, 65694, 48, 1441816, 65731, 85, 1048592, 65735, 86, 26, 65719, 88, 1048595, 65729, 88, 19, 65696, 89, 1441819, 65700, 90, 1441814, 65733, 92, 1441813, 65718, 93, 655379, 65690, 94, 1441814, 65697, 94, 25, 65730, 96, 1048595, 65720, 99, 1048592, 65645, 102, 1048600, 65692, 102, 1441817, 65717, 107, 1441805, 65688, 108, 21, 65707, 108, 21, 65700, 109, 655381, 65713, 109, 23, 65696, 111, 23, 65703, 111, 27, 131251, 12, 1048585, 131254, 14, 655360, 131252, 16, 1441810, 131254, 22, 655380, 131257, 28, 1048601, 131260, 32, 26, 131260, 37, 1048599, 131273, 76, 1048592, 131272, 80, 1441811, 196794, 14, 1441814, 196796, 17, 655378, 196800, 18, 655373, 196800, 22, 655382, 196796, 24, 1048602, 196804, 24, 1048597, 196798, 28, 1441813, 196804, 28, 21, 196800, 34, 14, 196804, 34, 25, 196803, 38, 655379, 196808, 39, 1048599, 196803, 42, 1441816, 196806, 45, 1048593, 196809, 47, 655379, 196807, 51, 22, 196809, 58, 19, 196810, 62, 1048599, 196810, 66, 655382, 65669, 57, 1441821, 65567, 50, 2, 524310, 49, 2, 393246, 48, 2, 458764, 45, 2, 262165, 52, 1, 589839, 46, 1, 589851, 48, 1, 327841, 11, 1048576, 65684, 15, 1048577, 65680, 15, 1048577, 145, 19, 1048577, 150, 3, 1048577, 721046, 8, 1048599, 721043, 11, 1048599, 721052, 9, 1048599, 721052, 7, 1048599, 721049, 6, 1048599, 589976, 6, 1048576, 458900, 12, 1048576, 65606, 39, 655361, 65613, 36, 655361, 65620, 30, 655364, 262213, 26, 655365, 327748, 31, 655361, 589893, 8, 655360, 589903, 12, 655360, 589882, 27, 655360, 720939, 38, 655362, 720942, 39, 655362, 720942, 26, 655362, 720939, 27, 655362, 65570, 69, 655360, 180, 43, 655397, 193, 52, 1048613, 192, 46, 1048614, 188, 43, 39, 195, 61, 1441829, 166, 66, 1048613, 168, 51, 1048612, 181, 56, 1048607, 186, 50, 1048608, 186, 57, 1048608, 180, 54, 1048593, 167, 59, 1048606, 185, 68, 655390, 191, 68, 37, 79, 99, 1048606, 79, 84, 1048613, 86, 76, 36, 92, 104, 655396, 99, 77, 36, 101, 102, 1048612, 102, 102, 1441818, 85, 103, 39, 91, 75, 17, 77, 89, 17, 79, 80, 22, 80, 101, 22, 74, 106, 13, 79, 106, 13, 98, 69, 13, 75, 76, 13, 65607, 75, 16, 65624, 60, 1048589, 122, 30, 655362, 134, 29, 655362, 128, 21, 655362, 92, 28, 655362, 116, 28, 655362, 65630, 12, 655362, 65645, 10, 655362, 65673, 8, 655362, 65656, 7, 655362, 65629, 7, 655362, 94, 82, 52, 85, 80, 51, 90, 82, 50, 88, 78, 48, 97, 79, 48, 101, 79, 1441836, 89, 82, 1441836, 83, 87, 1048625, 90, 98, 655414, 83, 97, 655415, 184, 46, 55, 186, 44, 44, 171, 45, 44, 178, 45, 45, 191, 54, 48, 193, 48, 46, 192, 48, 655404, 169, 54, 655404, 169, 56, 1048625, 262191, 89, 196621, 196665, 90, 655383, 196664, 93, 655383, 196663, 96, 655383, 196653, 82, 655383, 196662, 85, 655382, 196684, 87, 655383, 131135, 101, 1441816, 131129, 98, 1441816, 131131, 90, 1441816, 131128, 84, 1048600, 131134, 97, 1048600, 131131, 80, 1048600, 131135, 88, 1048600, 131138, 87, 1048600, 131136, 98, 1048590, 65603, 97, 1048590, 65605, 101, 1048590, 65610, 92, 1048590, 65600, 78, 1048590, 65606, 99, 1048598, 65607, 95, 1048598, 65603, 83, 1048598, 196655, 95, 24, 196652, 85, 24, -65488, 92, 20, -65488, 93, 20, 196652, 80, 21, 196652, 78, 21, 196658, 96, 21, 196661, 98, 21, 131131, 99, 24, -327633, 89, 29, 98, 98, 655413, 131258, 103, 25, 131261, 103, 23, 65601, 58, 1441805, 65589, 64, 1441805, 86, 41, 1441794, 106, 36, 1441794, 94, 40, 1441794, 58, 51, 1441794, 66, 51, 1441794, 48, 59, 1441794, 65608, 44, 655362, 1048590, 28, 1441795, 1048597, 41, 1441795)
+"cells": PackedInt32Array(167, 23, 655378, 170, 29, 14, 167, 32, 16, 172, 34, 21, 163, 36, 1441819, 127, 37, 1048601, 174, 37, 655379, 170, 38, 27, 165, 40, 655373, 173, 42, 20, 106, 43, 655382, 168, 45, 23, 164, 47, 1441805, 167, 50, 21, 81, 52, 655381, 87, 53, 1048601, 162, 53, 21, 78, 55, 1048601, 160, 58, 1441815, 95, 59, 26, 18, 61, 1048580, 21, 62, 1048580, 83, 62, 22, 25, 63, 2, 28, 63, 655362, 161, 63, 1048592, 31, 65, 655362, 79, 67, 655386, 162, 68, 13, 180, 76, 655387, 186, 77, 1048598, 152, 79, 21, 181, 80, 1441806, 148, 81, 655386, 187, 82, 23, 183, 84, 1441816, 157, 86, 1048597, 178, 86, 24, 149, 87, 655385, 153, 87, 655384, 188, 88, 655376, 113, 96, 1441816, 126, 97, 1048592, 115, 100, 13, 129, 102, 1048598, 120, 104, 26, 140, 104, 655376, 133, 105, 23, 147, 105, 1441819, 111, 106, 16, 143, 106, 1441813, 115, 108, 1441805, 119, 108, 13, 125, 108, 1441808, 129, 109, 1048592, 138, 109, 1441813, 145, 109, 1048597, 133, 111, 655380, 141, 111, 19, 65711, 12, 655367, 65711, 16, 9, 65712, 19, 1048583, 65709, 22, 8, 65713, 24, 1048597, 65710, 26, 1048589, 65712, 29, 1441817, 65716, 29, 1048592, 65713, 34, 655379, 65717, 36, 22, 65694, 42, 1048602, 65694, 48, 1441816, 65731, 85, 1048592, 65735, 86, 26, 65719, 88, 1048595, 65729, 88, 19, 65696, 89, 1441819, 65700, 90, 1441814, 65733, 92, 1441813, 65718, 93, 655379, 65690, 94, 1441814, 65697, 94, 25, 65730, 96, 1048595, 65720, 99, 1048592, 65645, 102, 1048600, 65692, 102, 1441817, 65717, 107, 1441805, 65688, 108, 21, 65707, 108, 21, 65700, 109, 655381, 65713, 109, 23, 65696, 111, 23, 65703, 111, 27, 131251, 12, 1048585, 131254, 14, 655360, 131252, 16, 1441810, 131254, 22, 655380, 131257, 28, 1048601, 131260, 32, 26, 131260, 37, 1048599, 131273, 76, 1048592, 131272, 80, 1441811, 196794, 14, 1441814, 196796, 17, 655378, 196800, 18, 655373, 196800, 22, 655382, 196796, 24, 1048602, 196804, 24, 1048597, 196798, 28, 1441813, 196804, 28, 21, 196800, 34, 14, 196804, 34, 25, 196803, 38, 655379, 196808, 39, 1048599, 196803, 42, 1441816, 196806, 45, 1048593, 196809, 47, 655379, 196807, 51, 22, 196809, 58, 19, 196810, 62, 1048599, 196810, 66, 655382, 65669, 57, 1441821, 65567, 50, 2, 524310, 49, 2, 393246, 48, 2, 458764, 45, 2, 262165, 52, 1, 589839, 46, 1, 589851, 48, 1, 327841, 11, 1048576, 65684, 15, 1048577, 65680, 15, 1048577, 145, 19, 1048577, 150, 3, 1048577, 721046, 8, 1048599, 721043, 11, 1048599, 721052, 9, 1048599, 721052, 7, 1048599, 721049, 6, 1048599, 589976, 6, 1048576, 458900, 12, 1048576, 65606, 39, 655361, 65613, 36, 655361, 262213, 26, 655365, 327748, 31, 655361, 589893, 8, 655360, 589903, 12, 655360, 589882, 27, 655360, 720939, 38, 655362, 720942, 39, 655362, 720942, 26, 655362, 720939, 27, 655362, 180, 43, 655397, 193, 52, 1048613, 192, 46, 1048614, 188, 43, 39, 195, 61, 1441829, 166, 66, 1048613, 168, 51, 1048612, 181, 56, 1048607, 186, 50, 1048608, 186, 57, 1048608, 180, 54, 1048593, 167, 59, 1048606, 185, 68, 655390, 191, 68, 37, 79, 99, 1048606, 79, 84, 1048613, 86, 76, 36, 92, 104, 655396, 99, 77, 36, 101, 102, 1048612, 102, 102, 1441818, 85, 103, 39, 91, 75, 17, 77, 89, 17, 79, 80, 22, 80, 101, 22, 74, 106, 13, 79, 106, 13, 98, 69, 13, 75, 76, 13, 65607, 75, 16, 65624, 60, 1048589, 122, 30, 655362, 134, 29, 655362, 128, 21, 655362, 92, 28, 655362, 116, 28, 655362, 65630, 12, 655362, 65645, 10, 655362, 65673, 8, 655362, 65656, 7, 655362, 65629, 7, 655362, 94, 82, 52, 85, 80, 51, 90, 82, 50, 88, 78, 48, 97, 79, 48, 101, 79, 1441836, 89, 82, 1441836, 83, 87, 1048625, 90, 98, 655414, 83, 97, 655415, 184, 46, 55, 186, 44, 44, 171, 45, 44, 178, 45, 45, 191, 54, 48, 193, 48, 46, 192, 48, 655404, 169, 54, 655404, 169, 56, 1048625, 262191, 89, 196621, 196665, 90, 655383, 196664, 93, 655383, 196663, 96, 655383, 196653, 82, 655383, 196662, 85, 655382, 196684, 87, 655383, 131135, 101, 1441816, 131129, 98, 1441816, 131131, 90, 1441816, 131128, 84, 1048600, 131134, 97, 1048600, 131131, 80, 1048600, 131135, 88, 1048600, 131138, 87, 1048600, 131136, 98, 1048590, 65603, 97, 1048590, 65605, 101, 1048590, 65610, 92, 1048590, 65600, 78, 1048590, 65606, 99, 1048598, 65607, 95, 1048598, 65603, 83, 1048598, 196655, 95, 24, 196652, 85, 24, -65488, 92, 20, -65488, 93, 20, 196652, 80, 21, 196652, 78, 21, 196658, 96, 21, 196661, 98, 21, 131131, 99, 24, -327633, 89, 29, 98, 98, 655413, 131258, 103, 25, 131261, 103, 23, 65601, 58, 1441805, 65589, 64, 1441805, 106, 36, 1441794, 94, 40, 1441794, 66, 51, 1441794, 1048590, 28, 1441795, 37, 68, 0, 40, 70, 15, 34, 66, 1, 48, 66, 1, 54, 61, 12, 57, 61, 12, 44, 68, 3, 65587, 65, 14, 58, 59, 2, 64, 55, 3, 61, 57, 3, 65594, 44, 1441821, 70, 50, 1441795, 73, 47, 1441795, 83, 45, 1048578, 88, 45, 1048578, 86, 45, 655360, 100, 46, 655375, 103, 46, 15, 106, 45, 1048591, 1048591, 35, 1048576, 1048595, 21, 1048576)
 }
 metadata/_editor_floor_ = Vector3(0, 16, 0)
 
@@ -679,25 +687,25 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 346, 3, 197)
 
 [node name="FallingLeaves" parent="Leaves" unique_id=224373069 instance=ExtResource("17_84jg4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 240.13065, 14.790894, 48.789673)
-material_override = SubResource("ShaderMaterial_6mqv3")
+material_override = SubResource("ShaderMaterial_gbf65")
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_pxrig")
+process_material = SubResource("ParticleProcessMaterial_emcnb")
 
 [node name="FallingLeaves3" parent="Leaves" unique_id=1538924119 instance=ExtResource("17_84jg4")]
 transform = Transform3D(4.5, 0, 0, 0, 1.5, 0, 0, 0, 3, 96.16794, 33.184937, 52.37142)
-material_override = SubResource("ShaderMaterial_qnw2i")
+material_override = SubResource("ShaderMaterial_t1630")
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_wch4j")
+process_material = SubResource("ParticleProcessMaterial_dbg67")
 
 [node name="FallingLeaves2" parent="Leaves" unique_id=311733118 instance=ExtResource("17_84jg4")]
 transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 353.9499, 14.791, 98.17208)
-material_override = SubResource("ShaderMaterial_eypnr")
+material_override = SubResource("ShaderMaterial_3sybu")
 lifetime = 20.0
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_bliyw")
+process_material = SubResource("ParticleProcessMaterial_eiq86")
 
 [node name="HUD" parent="." unique_id=238904527 instance=ExtResource("13_f8gpv")]
-no_minimap_scenes = null
+no_minimap_scenes = PackedStringArray("res://levels/level1/beehive_interior.tscn", "res://levels/level1/ritual_keeper_cave.tscn")
 
 [node name="LauDai_02_ThanhLuyTron" parent="." unique_id=255772697 instance=ExtResource("18_fcgcq")]
 transform = Transform3D(-4.371139e-08, 0, -0.8, 0, 1, 0, 1, 0, -3.4969112e-08, 265, 3, 120)
@@ -769,8 +777,18 @@ anim_scared = "cower"
 [node name="GateGuardOld" parent="NPCs" unique_id=1168950271 instance=ExtResource("44_guard_old")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 224.59789, 3.1, 122.3)
 
+[node name="BlackKnight" parent="NPCs" unique_id=1085108422 node_paths=PackedStringArray("patrol_points") instance=ExtResource("44_guard_old")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 154.76407, 1.3970423, 102.121254)
+data = ExtResource("kn_black_data")
+patrol_points = [NodePath("../../ForestGateKnights/BlackPatrolA"), NodePath("../../ForestGateKnights/BlackPatrolB")]
+
 [node name="GateGuardYoung" parent="NPCs" unique_id=1819051670 instance=ExtResource("45_guard_young")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 224.4876, 3.1, 118.1)
+
+[node name="WhiteKnight" parent="NPCs" unique_id=982488328 node_paths=PackedStringArray("patrol_points") instance=ExtResource("45_guard_young")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 166.06325, 1.0777936, 99.28404)
+data = ExtResource("kn_white_data")
+patrol_points = [NodePath("../../ForestGateKnights/WhitePatrolA"), NodePath("../../ForestGateKnights/WhitePatrolB")]
 
 [node name="CityLord" parent="NPCs" unique_id=149481278 instance=ExtResource("46_city_lord")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 276.0877, 3.1, 120)
@@ -1243,6 +1261,7 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 277.6958, 1.1, 174.65675)
 state_flag = "moc.bridge.fire_log_cleared"
 
 [node name="OpeningCutscene" parent="." unique_id=1992609552 instance=ExtResource("65_gatjw")]
+enabled = false
 
 [node name="WaterCut" parent="OpeningCutscene" index="4" unique_id=1203457018 node_paths=PackedStringArray("pcam")]
 pcam = NodePath("../../PhantomCamera/WaterCamera")
@@ -2331,6 +2350,167 @@ squeak_interval_max = 9.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, -2.2)
 squeak_interval_min = 4.0
 squeak_interval_max = 9.0
+
+[node name="ForestGateKnights" type="Node3D" parent="." unique_id=730118401]
+
+[node name="GateFrontPoint" type="Marker3D" parent="ForestGateKnights" unique_id=730118402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158.45, 1.2, 96.73)
+
+[node name="BlackPatrolA" type="Marker3D" parent="ForestGateKnights" unique_id=730118403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 155.18, 1.3, 98.16)
+
+[node name="BlackPatrolB" type="Marker3D" parent="ForestGateKnights" unique_id=730118404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 154.76, 1.4, 102.12)
+
+[node name="WhitePatrolA" type="Marker3D" parent="ForestGateKnights" unique_id=730118405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 162.02, 1.2, 96.66)
+
+[node name="WhitePatrolB" type="Marker3D" parent="ForestGateKnights" unique_id=730118406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 166.06, 1.1, 99.28)
+
+[node name="OpenGateCutScene" type="Node3D" parent="ForestGateKnights" unique_id=730118407]
+script = ExtResource("22_disul")
+trigger_flag = "moc.forest_gate.opening"
+save_id = "moc_forest_gate_open"
+
+[node name="WaitDialog" type="Node3D" parent="ForestGateKnights/OpenGateCutScene" unique_id=730118408]
+script = ExtResource("41_fv1l6")
+
+[node name="KnightOpenGate" type="Node3D" parent="ForestGateKnights/OpenGateCutScene" unique_id=730118409 node_paths=PackedStringArray("knights", "gate_point", "gate")]
+script = ExtResource("kn_open_step")
+knights = [NodePath("../../../NPCs/BlackKnight"), NodePath("../../../NPCs/WhiteKnight")]
+gate_point = NodePath("../../GateFrontPoint")
+gate = NodePath("../../../ForestFence/FenceGate")
+
+[node name="WolfGroup" type="Node3D" parent="." unique_id=1790049246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.46214, 1.748352, 120.55109)
+script = ExtResource("20_3ewpd")
+
+[node name="WolfAlpha" parent="WolfGroup" unique_id=629228382 instance=ExtResource("en_wolf_alpha")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -2.5)
+
+[node name="Wolf1" parent="WolfGroup" unique_id=1883596444 instance=ExtResource("en_wolf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 1)
+
+[node name="Wolf2" parent="WolfGroup" unique_id=1025803154 instance=ExtResource("en_wolf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 1)
+
+[node name="Wolf3" parent="WolfGroup" unique_id=449349522 instance=ExtResource("en_wolf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 2.5)
+
+[node name="WolfGroup2" type="Node3D" parent="." unique_id=1384688350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 147.65863, 11.566965, 52.050446)
+script = ExtResource("20_3ewpd")
+
+[node name="WolfAlpha" parent="WolfGroup2" unique_id=1110278192 instance=ExtResource("en_wolf_alpha")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -2)
+
+[node name="Wolf1" parent="WolfGroup2" unique_id=560181263 instance=ExtResource("en_wolf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.5, 1)
+
+[node name="WolfGroup3" type="Node3D" parent="." unique_id=1213237543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 229.26944, 2.165303, 48.39773)
+script = ExtResource("20_3ewpd")
+
+[node name="WolfAlpha" parent="WolfGroup3" unique_id=1038887652 instance=ExtResource("en_wolf_alpha")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -2.5)
+
+[node name="Wolf1" parent="WolfGroup3" unique_id=1512413855 instance=ExtResource("en_wolf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 1)
+
+[node name="Wolf2" parent="WolfGroup3" unique_id=948256445 instance=ExtResource("en_wolf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 1)
+
+[node name="Wolf3" parent="WolfGroup3" unique_id=1598689162 instance=ExtResource("en_wolf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 2.5)
+
+[node name="VineGroup" type="Node3D" parent="." unique_id=305214057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 189.64244, 2.9206762, 60.571945)
+script = ExtResource("20_3ewpd")
+
+[node name="Vine1" parent="VineGroup" unique_id=1668695277 instance=ExtResource("en_vine")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.783218, -1.1671972, 12.929855)
+anim_hidden = "hidden"
+anim_emerge = "emerge"
+anim_retract = "retract"
+telegraph_anim = &"telegraph"
+telegraph_time = 0.9
+emerge_delay = 0.4
+vfx_pixel_size = 0.03125
+retract_delay = 2.0
+hurt_flash_time = 0.25
+dust_scene = ExtResource("134_7ftej")
+dust_size = 0.9
+
+[node name="Vine2" parent="VineGroup" unique_id=931014098 instance=ExtResource("en_vine")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.3347, -1.3857808, -0.96339035)
+anim_hidden = "hidden"
+anim_emerge = "emerge"
+anim_retract = "retract"
+telegraph_anim = &"telegraph"
+telegraph_time = 0.9
+emerge_delay = 0.4
+vfx_pixel_size = 0.03125
+retract_delay = 2.0
+hurt_flash_time = 0.25
+dust_scene = ExtResource("134_7ftej")
+dust_size = 0.9
+
+[node name="Vine3" parent="VineGroup" unique_id=204899740 instance=ExtResource("en_vine")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.79866, 0.38836098, 9.402153)
+anim_hidden = "hidden"
+anim_emerge = "emerge"
+anim_retract = "retract"
+telegraph_anim = &"telegraph"
+telegraph_time = 0.9
+emerge_delay = 0.4
+vfx_pixel_size = 0.03125
+retract_delay = 2.0
+hurt_flash_time = 0.25
+dust_scene = ExtResource("134_7ftej")
+dust_size = 0.9
+
+[node name="Vine4" parent="VineGroup" unique_id=1714347455 instance=ExtResource("en_vine")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.747894, -1.3522906, -19.779522)
+anim_hidden = "hidden"
+anim_emerge = "emerge"
+anim_retract = "retract"
+telegraph_anim = &"telegraph"
+telegraph_time = 0.9
+emerge_delay = 0.4
+vfx_pixel_size = 0.03125
+retract_delay = 2.0
+hurt_flash_time = 0.25
+dust_scene = ExtResource("134_7ftej")
+dust_size = 0.9
+
+[node name="Vine5" parent="VineGroup" unique_id=1417890160 instance=ExtResource("en_vine")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.72693, -1.4028554, 39.870964)
+anim_hidden = "hidden"
+anim_emerge = "emerge"
+anim_retract = "retract"
+telegraph_anim = &"telegraph"
+telegraph_time = 0.9
+emerge_delay = 0.4
+vfx_pixel_size = 0.03125
+retract_delay = 2.0
+hurt_flash_time = 0.25
+dust_scene = ExtResource("134_7ftej")
+dust_size = 0.9
+
+[node name="Vine6" parent="VineGroup" unique_id=882199667 instance=ExtResource("en_vine")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.212189, 8.5556345, -7.2832108)
+anim_hidden = "hidden"
+anim_emerge = "emerge"
+anim_retract = "retract"
+telegraph_anim = &"telegraph"
+telegraph_time = 0.9
+emerge_delay = 0.4
+vfx_pixel_size = 0.03125
+retract_delay = 2.0
+hurt_flash_time = 0.25
+dust_scene = ExtResource("134_7ftej")
+dust_size = 0.9
 
 [editable path="GameCamera"]
 [editable path="Player"]

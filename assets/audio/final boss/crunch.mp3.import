@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://m5x65fo70jsk"
+path="res://.godot/imported/crunch.mp3-470f833151330a69705bcc7c4d2ebc3a.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/final boss/crunch.mp3"
+dest_files=["res://.godot/imported/crunch.mp3-470f833151330a69705bcc7c4d2ebc3a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

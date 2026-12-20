@@ -59,6 +59,9 @@ var _cutscene_hud_tween: Tween
 var _cutscene_running := false
 var _quest_panel_tween: Tween
 var _map_enabled := true
+## Người chơi tự ẩn HUD bằng phím toggle_hud (mặc định H). Chỉ ẩn khung Root;
+## Sổ phù thủy, Cài đặt vẫn mở được; bảng cửa hàng / bản đồ / câu cá / tranh mở ra thì HUD tự hiện lại.
+var _user_hud_hidden := false
 
 
 func _ready() -> void:
@@ -78,6 +81,34 @@ func _ready() -> void:
 			_apply_cutscene_hud_hidden(true, true)
 		elif _cutscene_running:
 			_update_quest_panel(true)
+		for panel in [shop_ui, world_map, fishing_ui, fish_discovery,
+				get_node_or_null("Root/PictureViewer"), get_node_or_null("Root/SlidingPuzzle")]:
+			if panel:
+				(panel as CanvasItem).visibility_changed.connect(_on_hud_panel_visibility_changed.bind(panel))
+
+
+# ---------------------------------------------------------------- Ẩn HUD (phím H)
+func _unhandled_input(event: InputEvent) -> void:
+	if Engine.is_editor_hint():
+		return
+	if InputMap.has_action(&"toggle_hud") and event.is_action_pressed(&"toggle_hud", false):
+		set_user_hud_hidden(not _user_hud_hidden)
+		get_viewport().set_input_as_handled()
+
+## Ẩn / hiện toàn bộ HUD trên màn hình (chụp ảnh, quay phim...).
+func set_user_hud_hidden(hidden: bool) -> void:
+	_user_hud_hidden = hidden
+	var root := get_node_or_null("Root") as CanvasItem
+	if root:
+		root.visible = not hidden
+
+func is_user_hud_hidden() -> bool:
+	return _user_hud_hidden
+
+## Bảng cần thao tác (cửa hàng, bản đồ, câu cá…) mở ra lúc HUD đang ẩn → hiện HUD lại, kẻo bảng vô hình.
+func _on_hud_panel_visibility_changed(panel: CanvasItem) -> void:
+	if _user_hud_hidden and panel.visible:
+		set_user_hud_hidden(false)
 
 ## Bật / tắt hệ thống bản đồ (minimap + bản đồ lớn M). Dùng để tắt trong dungeon và hang động.
 func set_map_enabled(enabled: bool) -> void:
