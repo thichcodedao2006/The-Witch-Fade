@@ -1,5 +1,6 @@
 extends CanvasLayer
-## Overlay đo hiệu năng. Bật bằng F9. Dùng để so bản PC và bản web.
+## Overlay đo hiệu năng. Bật / tắt bằng F9. Dùng để so bản PC và bản web. GameManager gắn sẵn.
+## "VRAM tex" của Godot cao hơn VRAM thật khoảng 4/3 lần (đối chiếu với nvidia-smi).
 
 var _label: Label
 
@@ -10,7 +11,7 @@ func _ready() -> void:
 	_label.add_theme_color_override("font_outline_color", Color.BLACK)
 	_label.add_theme_constant_override("outline_size", 4)
 	add_child(_label)
-	visible = OS.has_feature("web") or OS.is_debug_build()
+	visible = false
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.keycode == KEY_F9:
