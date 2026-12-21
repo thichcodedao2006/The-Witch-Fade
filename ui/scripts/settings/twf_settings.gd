@@ -202,10 +202,11 @@ static func _apply_particles(p: Node) -> void:
 	p.set("amount_ratio", float(p.get_meta(&"twf_base_ratio")) * clampf(float(get_value("video", "particles")), 0.0, 1.0))
 
 # ---------------------------------------------------------------- Điều khiển
-## Action mở Sổ / Bản đồ: thêm lúc chạy (không sửa project.godot) để đổi phím được.
+## Action mở Sổ / Bản đồ / ẩn HUD: thêm lúc chạy (không sửa project.godot) để đổi phím được.
 const EXTRA_ACTIONS := {
 	&"open_book": KEY_TAB,
 	&"open_map": KEY_M,
+	&"toggle_hud": KEY_H,
 }
 
 static func add_keybind_listener(cb: Callable) -> void:

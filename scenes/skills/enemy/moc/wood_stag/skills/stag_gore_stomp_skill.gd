@@ -33,6 +33,7 @@ func _run(_dir: Vector3, _target: Vector3) -> void:
 	var slash := _fx("ART-SLASH", front, horn_slash_scale, _is_left(d))
 	if slash:
 		slash.no_depth_test = true
+	AudioManager.play_at(&"stag_hit_impact_close", front)
 	if _blast(front, _m(horn_radius), horn_power, horn_knockback) > 0:
 		_shake(4.0)
 	if not await _wait(horn_recover):

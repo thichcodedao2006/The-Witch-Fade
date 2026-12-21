@@ -45,6 +45,8 @@ func _mine(pos: Vector3, land_in: float) -> void:
 	if not is_instance_valid(s):
 		return
 	var phase := _phase()
+	AudioManager.play_at(&"stag_land_seed", pos)
+	AudioManager.play_at(&"stag_small_tree_grow", pos)
 	# Chờ nổ như mine() của artifact: mầm nhú (hạt + thân + lá) và vòng viền nhấp nháy, đĩa mờ lớn dần.
 	StagFx.spawn(world(), "ART-SPROUT", phase, pos, _px(), fuse_time)
 	var mk := StagMarker.new()
@@ -53,6 +55,7 @@ func _mine(pos: Vector3, land_in: float) -> void:
 	await get_tree().create_timer(fuse_time, false).timeout
 	if not is_instance_valid(s) or (s.health and s.health.is_dead):
 		return
+	AudioManager.play_at(&"stag_bubble_explode", pos)
 	StagFx.spawn_pooled(world(), "ART-HIT", phase, pos, _px())
 	StagFx.spawn_pooled(world(), "ART-SPOREPOP", phase, pos, _px())   # vỏ bào tử bung (sporePod từ 1,25 s)
 	# Nổ trên đất (groundBurst của artifact): vòng + vết nứt dán phẳng, cột sáng / bụi / mảnh billboard.

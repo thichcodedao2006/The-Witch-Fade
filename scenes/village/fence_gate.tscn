@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/fence_gate.gd" id="1_gate"]
+[ext_resource type="Script" uid="uid://xs2yagvwkapl" path="res://scripts/area/interactable.gd" id="2_inter"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_inter"]
+size = Vector3(9, 3, 5)
+
+[node name="FenceGate" type="Node3D" node_paths=PackedStringArray("interactable")]
+script = ExtResource("1_gate")
+interactable = NodePath("Interactable")
+gate_width = 8.5
+
+[node name="PromptPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 0)
+
+[node name="Interactable" type="Area3D" parent="." node_paths=PackedStringArray("prompt_marker")]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("2_inter")
+prompt_text = "Mở cổng"
+prompt_marker = NodePath("../PromptPoint")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_inter")

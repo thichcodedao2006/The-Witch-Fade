@@ -1,5 +1,10 @@
 shader_type sky;
 
+// Trời tối dần + ám màu theo giai đoạn boss (ScreenFX.set_phase_darkness).
+// Đăng ký trong Project Settings → Shader Globals: sky_dim (float, 0), sky_tint (color, trắng).
+global uniform float sky_dim;
+global uniform vec4 sky_tint;
+
 group_uniforms SkyColors;
 uniform vec3 sky_top_color : source_color = vec3(0.28, 0.46, 0.76);
 uniform vec3 sky_horizon_color : source_color = vec3(0.96, 0.68, 0.48);
@@ -118,5 +123,8 @@ void sky() {
 		}
 	}
 
+	// Ám màu rồi tối đi (giữ lại chút sáng để vẫn thấy mây / chân trời).
+	col = mix(col, col * sky_tint.rgb, clamp(sky_dim * 1.5, 0.0, 1.0));
+	col *= 1.0 - sky_dim * 0.8;
 	COLOR = col;
 }

@@ -1,0 +1,6 @@
+# Hắc Kị Sĩ — người chơi đã được Chủ thành cho phép vào rừng. Bạch Kị Sĩ đi mở cổng.
+
+black_knight: Hửm... [b][color=#7A1C3E]Chủ thành[/color][/b] đã báo trước cho bọn ta về ngươi.
+black_knight: Lệnh đã ban thì ta không cản. Bạch Kị Sĩ, mở cổng!
+[signal arg="unflag:moc.forest_gate.opening"]
+[signal arg="flag:moc.forest_gate.opening"]

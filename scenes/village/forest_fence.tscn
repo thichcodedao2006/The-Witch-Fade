@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://l2x6lrckloyx"]
 
 [ext_resource type="PackedScene" uid="uid://dw83o4a2hu0ff" path="res://scenes/village/wooden_fence.tscn" id="1_33rn7"]
+[ext_resource type="PackedScene" path="res://scenes/village/fence_gate.tscn" id="2_gate"]
 
 [node name="ForestFence" type="Node3D" unique_id=850771161]
 
@@ -39,3 +40,8 @@ transform = Transform3D(4.219016, 0, -1.609958, 0, 4, 0, 2.6832623, 0, 2.5314097
 
 [node name="WoodenFence12" parent="." unique_id=1809651115 instance=ExtResource("1_33rn7")]
 transform = Transform3D(4.4733977, 0, -1.3401248, 0, 4, 0, 2.2335403, 0, 2.684039, 113.14501, -2, 20.235065)
+
+[node name="FenceGate" parent="." unique_id=1234234647 instance=ExtResource("2_gate")]
+transform = Transform3D(0.947671, 0, -0.319247, 0, 1, 0, 0.319247, 0, 0.947671, 69.0048, -2, -5.916)
+save_flag = "moc.forest_fence.gate_open"
+player_can_toggle = false

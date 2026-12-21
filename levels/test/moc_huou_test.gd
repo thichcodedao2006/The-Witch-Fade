@@ -13,6 +13,8 @@ func _ready() -> void:
 	_update_help()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not OS.is_debug_build():                 # bản phát hành: tắt phím debug
+		return
 	if not (event is InputEventKey) or not event.pressed or event.echo:
 		return
 	var k := (event as InputEventKey).keycode

@@ -17,6 +17,8 @@ func _ready() -> void:
 			+ "chạy xa > 8 m khoảng 2 s (thu về ẩn lại), đánh lúc nó đang ẩn (trồi lên ngay)"
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not OS.is_debug_build():                 # bản phát hành: tắt phím debug
+		return
 	if not (event is InputEventKey) or not event.pressed or event.echo:
 		return
 	match (event as InputEventKey).keycode:

@@ -41,6 +41,7 @@ AudioManager="*res://scripts/auto_load/managers/audio_manager.gd"
 [dialogic]
 
 directories/dch_directory={
+"black_knight": "res://dialog/characters/black_knight.dch",
 "carpenter": "res://dialog/characters/carpenter.dch",
 "castle_servant": "res://dialog/characters/castle_servant.dch",
 "city_lord": "res://dialog/characters/city_lord.dch",
@@ -67,11 +68,15 @@ directories/dch_directory={
 "villager_hang_rau": "res://dialog/characters/villager_hang_rau.dch",
 "villager_tho_ren": "res://dialog/characters/villager_tho_ren.dch",
 "villager_tieu_phu": "res://dialog/characters/villager_tieu_phu.dch",
+"white_knight": "res://dialog/characters/white_knight.dch",
 "witch": "res://dialog/characters/witch.dch"
 }
 directories/dtl_directory={
 "beehive_confirm_ointment": "res://dialog/timelines/beehive_confirm_ointment.dtl",
 "beehive_locked_repel": "res://dialog/timelines/beehive_locked_repel.dtl",
+"black_knight_blocked": "res://dialog/timelines/black_knight_blocked.dtl",
+"black_knight_open_gate": "res://dialog/timelines/black_knight_open_gate.dtl",
+"black_knight_opened_idle": "res://dialog/timelines/black_knight_opened_idle.dtl",
 "boss_owl_retreat": "res://dialog/timelines/boss_owl_retreat.dtl",
 "caravan_help": "res://dialog/timelines/caravan_help.dtl",
 "carpenter_sq05_before": "res://dialog/timelines/carpenter_sq05_before.dtl",
@@ -164,6 +169,8 @@ directories/dtl_directory={
 "servant_idle": "res://dialog/timelines/servant_idle.dtl",
 "summit_08_arrive": "res://dialog/timelines/summit_08_arrive.dtl",
 "summit_08_awaken": "res://dialog/timelines/summit_08_awaken.dtl",
+"summit_08_victory": "res://dialog/timelines/summit_08_victory.dtl",
+"summit_08_what": "res://dialog/timelines/summit_08_what.dtl",
 "trade_chief_idle": "res://dialog/timelines/trade_chief_idle.dtl",
 "trade_chief_moc02_offer": "res://dialog/timelines/trade_chief_moc02_offer.dtl",
 "trade_chief_moc02_progress": "res://dialog/timelines/trade_chief_moc02_progress.dtl",
@@ -183,6 +190,9 @@ directories/dtl_directory={
 "villager_hang_rau_after": "res://dialog/timelines/villager_hang_rau_after.dtl",
 "villager_tho_ren_after": "res://dialog/timelines/villager_tho_ren_after.dtl",
 "villager_tieu_phu_after": "res://dialog/timelines/villager_tieu_phu_after.dtl",
+"white_knight_blocked": "res://dialog/timelines/white_knight_blocked.dtl",
+"white_knight_open_gate": "res://dialog/timelines/white_knight_open_gate.dtl",
+"white_knight_opened_idle": "res://dialog/timelines/white_knight_opened_idle.dtl",
 "woodcutter_t2_done": "res://dialog/timelines/woodcutter_t2_done.dtl",
 "woodcutter_t2_rescued": "res://dialog/timelines/woodcutter_t2_rescued.dtl",
 "woodcutter_t2_scared": "res://dialog/timelines/woodcutter_t2_scared.dtl"
@@ -370,4 +380,12 @@ fade_zone_2={
 fade_zone_3={
 "type": "vec4",
 "value": Vector4(0, 0, 0, 0)
+}
+sky_dim={
+"type": "float",
+"value": 0.0
+}
+sky_tint={
+"type": "color",
+"value": Color(1, 1, 1, 1)
 }

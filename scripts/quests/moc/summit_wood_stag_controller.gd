@@ -69,6 +69,9 @@ extends Node3D
 
 @export_group("Máy quay")
 @export_range(5.0, 90.0, 0.5) var cam_fov := 30.0
+## Tầm nhìn xa của máy quay cutscene (m). Nhỏ lại để cảnh quay ngang về cổng rễ không vẽ cả khu rừng
+## dưới chân núi (CinematicCamera mặc định 400 m). Thấy rừng xa bị cắt cụt thì tăng lên 140–160.
+@export var cinematic_far := 110.0
 ## Góc qua vai lúc bước vào đỉnh: lùi sau người chơi / cao / lệch ngang (dương = lệch về phía +Z, phía camera gameplay).
 @export var shoulder_back := 7.0
 @export var shoulder_height := 3.3
@@ -239,6 +242,9 @@ func _on_trigger_entered(body: Node3D) -> void:
 func _play_first_summon_intro(player: Node3D) -> void:
 	var world := _world()
 	var spawn := _spawn_position()
+	# Nạp nền VFX GĐ1 + GĐ2 trong lúc chiếu cutscene → chiêu đầu tiên trong trận không khựng.
+	StagFx.preload_phase(0)
+	StagFx.preload_phase(1)
 	_begin_cutscene(player, true)
 	# Bước qua ranh giới: nhạc căng thẳng nhỏ dần rồi tắt hẳn
 	AudioManager.push_music(MUSIC_SILENCE, null, 0.0, tension_fade_out)
@@ -254,7 +260,7 @@ func _play_first_summon_intro(player: Node3D) -> void:
 	var shoulder := -approach * shoulder_back + Vector3.UP * shoulder_height + lateral * shoulder_side
 	var empty_look := spawn + Vector3.UP * 0.6
 
-	var cam := CinematicCamera.create(self, cam_fov)
+	var cam := CinematicCamera.create(self, cam_fov, cinematic_far)
 	await cam.begin(player.global_position + shoulder, empty_look, 1.1)
 	if not _alive():
 		return
@@ -443,6 +449,8 @@ func _play_short_reengage(player: Node3D) -> void:
 	# Giữ camera gameplay, không thoại: rào khóa, trời tối, mảnh gỗ ghép nhanh rồi vỡ (~4 s).
 	var world := _world()
 	var spawn := _spawn_position()
+	StagFx.preload_phase(0)
+	StagFx.preload_phase(1)
 	_begin_cutscene(player, false)
 	_push_boss_appear_music(0.6)
 	_dimmed_by_us = true
@@ -522,7 +530,10 @@ func _spawn_boss_hidden(spawn_pos: Vector3) -> void:
 	_boss = stag
 	if stag.has_signal(&"phase_changed"):
 		stag.phase_changed.connect(_on_boss_phase_changed)
-	if stag.has_signal(&"final_cocoon_burst"):
+	# Nhạc GĐ3 vào sau khi cảnh chuyển GĐ3 xong hẳn (giữ góc máy + aura), không phải ngay lúc kén vỡ.
+	if stag.has_signal(&"final_phase3_ready"):
+		stag.connect(&"final_phase3_ready", _on_boss_cocoon_burst)
+	elif stag.has_signal(&"final_cocoon_burst"):
 		stag.connect(&"final_cocoon_burst", _on_boss_cocoon_burst)
 	var spr := _boss_sprite()
 	if spr != null:
@@ -730,9 +741,21 @@ func start_tension_audio(fade := 2.0) -> void:
 	_set_ambience_muted(true, fade)
 
 
+## Nhạc Mộc Hươu xuất hiện chỉ phát 1 lần (không lặp), dù file import đang bật loop.
+var _boss_appear_once: AudioStream = null
+
 func _push_boss_appear_music(fade: float) -> void:
-	if boss_appear_music != null:
-		AudioManager.push_music(MUSIC_BOSS_APPEAR, boss_appear_music, boss_appear_music_db, fade)
+	if boss_appear_music == null:
+		return
+	if _boss_appear_once == null:
+		_boss_appear_once = boss_appear_music.duplicate()
+		if _boss_appear_once is AudioStreamMP3:
+			(_boss_appear_once as AudioStreamMP3).loop = false
+		elif _boss_appear_once is AudioStreamOggVorbis:
+			(_boss_appear_once as AudioStreamOggVorbis).loop = false
+		elif _boss_appear_once is AudioStreamWAV:
+			(_boss_appear_once as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_DISABLED
+	AudioManager.push_music(MUSIC_BOSS_APPEAR, _boss_appear_once, boss_appear_music_db, fade)
 
 
 ## Vào trận: đoạn start phát hết thì AudioStreamInteractive tự nhảy sang đoạn loop.
@@ -751,11 +774,13 @@ func _get_boss_fight_stream() -> AudioStream:
 
 ## GĐ2 bị hạ (phase 1 → 2, cảnh chuyển GĐ3 bắt đầu): nhạc trận nhỏ dần rồi tắt hẳn.
 func _on_boss_phase_changed(new_phase: int) -> void:
+	# Vừa sang GĐ mới → nạp nền VFX của GĐ kế tiếp (GĐ hiện tại đã nạp từ trước).
+	StagFx.preload_phase(new_phase + 1)
 	if new_phase >= 2 and _boss_valid() and not WorldState.is_set(defeat_flag):
 		AudioManager.push_music(MUSIC_P3_SILENCE, null, 0.0, phase3_silence_fade)
 
 
-## Kén vỡ, Mộc Hươu GĐ3 hiện ra: phát nhạc GĐ3 (start 1 lần → loop).
+## Cảnh chuyển GĐ3 xong (kén vỡ + giữ góc máy, aura đã nhỏ lại): phát nhạc GĐ3 (start 1 lần → loop).
 func _on_boss_cocoon_burst() -> void:
 	if phase3_music_delay > 0.0:
 		await get_tree().create_timer(phase3_music_delay).timeout

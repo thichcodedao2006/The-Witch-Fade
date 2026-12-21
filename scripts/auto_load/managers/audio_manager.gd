@@ -53,6 +53,9 @@ var _ambience: Array[AudioStreamPlayer] = []
 var _ambience_stream: Array[AudioStream] = []
 var _duck_fx: AudioEffectAmplify
 var _duck_tween: Tween
+## Hạ nhạc tạm theo cảnh (fade_music), tách riêng với hạ nhạc lúc pause / hội thoại.
+var _scene_fade_fx: AudioEffectAmplify
+var _scene_fade_tween: Tween
 
 var _pool_2d: Array[AudioStreamPlayer] = []
 var _pool_3d: Array[AudioStreamPlayer3D] = []
@@ -406,6 +409,19 @@ func _setup_duck() -> void:
 		return
 	_duck_fx = AudioEffectAmplify.new()
 	AudioServer.add_bus_effect(idx, _duck_fx, 0)
+	_scene_fade_fx = AudioEffectAmplify.new()
+	AudioServer.add_bus_effect(idx, _scene_fade_fx, 1)
+
+## Hạ nhạc nền tạm thời mà không đổi / phát lại bài (vd. cảnh boss chuyển giai đoạn).
+## db: mức hạ (-80 = gần như im), 0 = trả lại như cũ. Không ảnh hưởng hạ nhạc lúc pause / hội thoại.
+func fade_music(db: float, time := 1.0) -> void:
+	if _scene_fade_fx == null:
+		return
+	if _scene_fade_tween and _scene_fade_tween.is_valid():
+		_scene_fade_tween.kill()
+	_scene_fade_tween = create_tween()
+	_scene_fade_tween.tween_method(func(v: float): _scene_fade_fx.volume_db = v,
+			_scene_fade_fx.volume_db, clampf(db, -80.0, 0.0), maxf(time, 0.01))
 
 func _duck(db: float) -> void:
 	if _duck_fx == null:

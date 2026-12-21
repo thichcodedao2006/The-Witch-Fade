@@ -844,4 +844,28 @@ func _unhandled_key_input(e: InputEvent) -> void:
 		KEY_F3: WorldState.set_flag("moc.gate.cleared", true)        # giả lập dọn sạch nhóm
 		KEY_F4: QuestManager.set_objective_flag(&"mq_moc_01", 1)     # giả lập nói chuyện xong
 		KEY_F5: SaveManager.save_game()                               # lưu nhanh
+		KEY_F6: _debug_finish_quest(&"mq_moc_06")                     # xong MQ-MOC-06: Chủ thành cho vào rừng
 		KEY_F9: SaveManager.load_game()                               # tải lại save
+
+
+## Debug: hoàn thành ngay một quest (tự nhận nếu chưa nhận, đánh dấu mọi mục tiêu rồi trả).
+## Riêng MQ-MOC-06 bật thêm các cờ cốt truyện giống MocCastleQuickStart (đã vào thành, mở Rừng Mộc Linh).
+func _debug_finish_quest(id: StringName) -> void:
+	var quest := QuestDB.get_quest(id)
+	if quest == null:
+		push_warning("Debug: không có quest %s" % id)
+		return
+	if not QuestManager.is_done(id):
+		if not QuestManager.is_active(id):
+			QuestManager.start(id)
+		for i in quest.objectives.size():
+			QuestManager.set_objective_flag(id, i, true)
+		if not QuestManager.complete(id):
+			# Không trả được theo đường thường (chưa đủ điều kiện nhận...) → đặt cờ trực tiếp
+			WorldState.set_flag("quest.%s.active" % id, false)
+			WorldState.set_flag("quest.%s.done" % id, true)
+	if id == &"mq_moc_06":
+		WorldState.set_flag("moc.castle.entered", true)
+		WorldState.set_flag("moc.lord.servant_left", true)
+		WorldState.set_flag("moc.forest2.unlocked", true)
+	print("[Debug] Đã hoàn thành quest %s" % id)

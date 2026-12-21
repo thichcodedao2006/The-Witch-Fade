@@ -107,7 +107,13 @@
 [ext_resource type="PackedScene" uid="uid://d02ck1fhhioe7" path="res://scenes/enemy/moc/boar.tscn" id="boar_scene"]
 [ext_resource type="Script" uid="uid://cjhtswoirq1y1" path="res://scenes/effects/cloud_shadow_overlay.gd" id="cloud_shadow_overlay_script"]
 [ext_resource type="Shader" uid="uid://bocttgdbtfvv0" path="res://assets/shaders/cloud_shadow_overlay.gdshader" id="cloud_shadow_overlay_shader"]
+[ext_resource type="PackedScene" path="res://scenes/enemy/moc/vine.tscn" id="en_vine"]
+[ext_resource type="PackedScene" uid="uid://d2f4167bvr4in" path="res://scenes/enemy/moc/wolf.tscn" id="en_wolf"]
+[ext_resource type="PackedScene" uid="uid://d3t1udsaxhm43" path="res://scenes/enemy/moc/wolf_alpha.tscn" id="en_wolf_alpha"]
 [ext_resource type="MeshLibrary" uid="uid://bq00wumq6dk4w" path="res://assets/meshes/foliage_library.meshlib" id="foliage_lib"]
+[ext_resource type="Resource" uid="uid://q5urw0sgir5c" path="res://resources/npc/moc/black_knight.tres" id="kn_black_data"]
+[ext_resource type="Script" uid="uid://c13lk67iljuvp" path="res://scripts/cutscene/steps/knight_open_gate_step.gd" id="kn_open_step"]
+[ext_resource type="Resource" uid="uid://buqtk4b35d206" path="res://resources/npc/moc/white_knight.tres" id="kn_white_data"]
 [ext_resource type="MeshLibrary" uid="uid://cuk1y2d5i3wa4" path="res://assets/meshes/object_library.meshlib" id="object_lib"]
 [ext_resource type="PackedScene" uid="uid://bdxjduova28d8" path="res://scenes/player/player.tscn" id="player"]
 [ext_resource type="PackedScene" uid="uid://bp16ordsno5cg" path="res://scenes/objects/sea_water.tscn" id="sea_water"]
@@ -172,7 +178,7 @@ near = 0.2
 far = 300.0
 metadata/_custom_type_script = "uid://b8hhnqsugykly"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_twjfx"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7ftej"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("palette_shader")
@@ -276,7 +282,7 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bliyw"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_eiq86"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -387,7 +393,8 @@ size = Vector3(118.7, 46, 1)
 
 [node name="DevSkipToMocCastle" type="Node" parent="." unique_id=1894513901]
 script = ExtResource("115_dev_skip_moc")
-start_stage = 3
+enabled = true
+start_stage = 4
 
 [node name="GameCamera" parent="." unique_id=2093508524 instance=ExtResource("1_disul")]
 
@@ -446,7 +453,7 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 374.19482, 7.4849005, 35.562656)
 
 [node name="Sprite3D" parent="Player" index="0" unique_id=604982565]
-material_override = SubResource("ShaderMaterial_twjfx")
+material_override = SubResource("ShaderMaterial_7ftej")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=542862913 groups=["sun"]]
 transform = Transform3D(0.819, 0.329, -0.469, 0, 0.819, 0.574, 0.573, -0.47, 0.671, 0, 11, 0)
@@ -492,7 +499,7 @@ cell_octant_size = 32
 data = {
 "cells": PackedInt32Array(155, 25, 17, 138, 27, 655377, 128, 28, 655376, 132, 31, 655376, 112, 32, 1048594, 130, 35, 1048593, 85, 51, 17, 82, 60, 18, 160, 63, 17, 92, 64, 16, 177, 82, 1048593, 129, 99, 16, 141, 107, 17, 127, 108, 655378, 65731, 88, 655377, 65689, 100, 655377, -65386, 10, 65565, -130911, 9, 29, -130918, 6, 1441821, -130914, 13, 1048605, -130929, 13, 1048605, 458898, 9, 1048602, 458898, 14, 655386, 458904, 7, 655384, 458907, 7, 655384, 458909, 8, 655384, 458909, 10, 1048602, -262080, 37, 655387, -65465, 33, 655386, -65467, 34, 1048602, 75, 33, 1048601, 65616, 33, 1048592, 65614, 33, 655376, 65615, 33, 655376, -65489, 71, 1441818, 45, 76, 1441818)
 }
-metadata/_editor_floor_ = Vector3(0, 16, 0)
+metadata/_editor_floor_ = Vector3(0, 0, 0)
 
 [node name="MapObjects" type="GridMap" parent="GridMap" unique_id=939288836]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -599,13 +606,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 346, 3, 197)
 
 [node name="FallingLeaves2" parent="Leaves" unique_id=311733118 instance=ExtResource("17_84jg4")]
 transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 353.9499, 14.791, 98.17208)
-material_override = SubResource("ShaderMaterial_eypnr")
+material_override = SubResource("ShaderMaterial_3sybu")
 lifetime = 20.0
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_bliyw")
+process_material = SubResource("ParticleProcessMaterial_eiq86")
 
 [node name="HUD" parent="." unique_id=238904527 instance=ExtResource("13_f8gpv")]
-no_minimap_scenes = null
+no_minimap_scenes = PackedStringArray("res://levels/level1/beehive_interior.tscn", "res://levels/level1/ritual_keeper_cave.tscn")
 
 [node name="LauDai_02_ThanhLuyTron" parent="." unique_id=255772697 instance=ExtResource("18_fcgcq")]
 transform = Transform3D(-4.371139e-08, 0, -0.8, 0, 1, 0, 1, 0, -3.4969112e-08, 265, 3, 120)
@@ -677,8 +684,18 @@ anim_scared = "cower"
 [node name="GateGuardOld" parent="NPCs" unique_id=1168950271 instance=ExtResource("44_guard_old")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 224.59789, 3.1, 122.3)
 
+[node name="BlackKnight" parent="NPCs" unique_id=1085108422 node_paths=PackedStringArray("patrol_points") instance=ExtResource("44_guard_old")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 154.76407, 1.3970423, 102.121254)
+data = ExtResource("kn_black_data")
+patrol_points = [NodePath("../../ForestGateKnights/BlackPatrolA"), NodePath("../../ForestGateKnights/BlackPatrolB")]
+
 [node name="GateGuardYoung" parent="NPCs" unique_id=1819051670 instance=ExtResource("45_guard_young")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 224.4876, 3.1, 118.1)
+
+[node name="WhiteKnight" parent="NPCs" unique_id=982488328 node_paths=PackedStringArray("patrol_points") instance=ExtResource("45_guard_young")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 166.06325, 1.0777936, 99.28404)
+data = ExtResource("kn_white_data")
+patrol_points = [NodePath("../../ForestGateKnights/WhitePatrolA"), NodePath("../../ForestGateKnights/WhitePatrolB")]
 
 [node name="CityLord" parent="NPCs" unique_id=149481278 instance=ExtResource("46_city_lord")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 276.0877, 3.1, 120)
@@ -1151,6 +1168,7 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 277.6958, 1.1, 174.65675)
 state_flag = "moc.bridge.fire_log_cleared"
 
 [node name="OpeningCutscene" parent="." unique_id=1992609552 instance=ExtResource("65_gatjw")]
+enabled = false
 
 [node name="WaterCut" parent="OpeningCutscene" index="4" unique_id=1203457018 node_paths=PackedStringArray("pcam")]
 pcam = NodePath("../../PhantomCamera/WaterCamera")

@@ -33,6 +33,7 @@ func _run(_dir: Vector3, _target: Vector3) -> void:
 	if storm:
 		storm.no_depth_test = true   # lốc bao quanh thân, không bị thân che
 		_spawned.append(storm)
+	_sfx_follow(&"stag_wind_blowing", true, storm_life, 0.25)
 	if not await _wait(release_time):
 		return
 	var d := _dir_to(_target_pos())
