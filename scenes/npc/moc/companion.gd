@@ -36,6 +36,10 @@ var _boss_fx_tween: Tween
 var _sprite_base_scale := Vector3.ONE
 var _sprite_base_recorded := false
 
+## Luôn bám theo người chơi nên không bao giờ ngủ.
+func can_sleep() -> bool:
+	return false
+
 func _ready() -> void:
 	super._ready()
 	add_to_group(&"companion")
