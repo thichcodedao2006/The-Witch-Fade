@@ -6,48 +6,29 @@ extends RefCounted
 ## đang đánh thì lấy giai đoạn gần nhất. Mọi SpriteFrames có animation "play" (WALL thêm rise/hold/retract).
 ## offset của sprite đưa điểm neo của hiệu ứng về gốc node (vfx_mh.json).
 
-const DIR := "res://assets/monsters/moc/wood_stag/vfx_mh/"
-
-static var _meta: Dictionary = {}
-static var _frames: Dictionary = {}
-
-static func _load_meta() -> void:
-	if not _meta.is_empty():
-		return
-	var f := FileAccess.open(DIR + "vfx_mh.json", FileAccess.READ)
-	if f == null:
-		push_warning("StagFx: thiếu %svfx_mh.json" % DIR)
-		return
-	var d: Variant = JSON.parse_string(f.get_as_text())
-	if d is Dictionary:
-		_meta = d
+## Ảnh và thông số nằm ở StagFxCache (thả bớt theo giai đoạn).
 
 ## phase: 0 = GĐ1, 1 = GĐ2, 2 = GĐ3.
 static func code(base: String, phase: int) -> String:
-	_load_meta()
+	var all := StagFxCache.all_meta()
 	var want := "%s_p%d" % [base, phase + 1]
-	if _meta.has(want):
+	if all.has(want):
 		return want
-	if _meta.has(base):
+	if all.has(base):
 		return base
 	for d in [1, 2]:
 		for p in [phase + 1 - d, phase + 1 + d]:
 			var c := "%s_p%d" % [base, p]
-			if _meta.has(c):
+			if all.has(c):
 				return c
 	push_warning("StagFx: không có VFX MH-%s" % base)
 	return ""
 
 static func meta(c: String) -> Dictionary:
-	_load_meta()
-	return _meta.get(c, {})
+	return StagFxCache.all_meta().get(c, {})
 
 static func frames(c: String) -> SpriteFrames:
-	if c == "":
-		return null
-	if not _frames.has(c):
-		_frames[c] = load(DIR + "MH-%s_frames.tres" % c)
-	return _frames[c]
+	return StagFxCache.frames(c)
 
 static func offset(c: String) -> Vector2:
 	var o: Array = meta(c).get("offset", [0, 0])
@@ -156,6 +137,7 @@ static func release(s, tok: int) -> void:
 		s.animation_finished.disconnect(end)
 	s.remove_meta(META_END)
 	(s as AnimatedSprite3D).stop()
+	(s as AnimatedSprite3D).sprite_frames = null     # nằm chờ trong kho thì không giữ ảnh VFX trong VRAM
 	PoolManager.release(s)
 
 static func _acquire_pooled(parent: Node, base: String, phase: int, pos: Vector3, px: float,

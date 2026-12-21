@@ -21,12 +21,13 @@ signal piece_locked(locked: int, total: int)
 signal assembled
 signal burst_finished
 
-const DEFAULT_TEXTURE_PATH := "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase1_idle.png"
+## Một khung màu thật, cắt từ khung đầu của idle GĐ1: hiệu ứng đọc điểm ảnh trực tiếp nên không dùng được sheet 8-bit.
+const DEFAULT_TEXTURE_PATH := "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_assembly_frame.png"
 
 @export_group("Ảnh nguồn")
-## Sheet chứa khung dùng để ghép hình (mặc định: idle GĐ1, hàng "down" = nhìn thẳng camera).
+## Ảnh chứa khung dùng để ghép hình (mặc định: khung đầu của idle GĐ1, nhìn thẳng camera).
 @export var source_texture: Texture2D
-## Vùng khung trong sheet (px).
+## Vùng khung trong ảnh (px).
 @export var frame_rect := Rect2i(0, 0, 384, 384)
 ## Điểm chân trong khung (px) — trùng pivot của sprite (wood_stag_v2_phase1.json: pivot 192, 354).
 @export var feet_px := Vector2(192.0, 354.0)

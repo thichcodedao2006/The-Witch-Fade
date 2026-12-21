@@ -2,12 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://d36vt1p0tdpbg" path="res://scenes/enemy/enemy_base.tscn" id="1_base"]
 [ext_resource type="Script" uid="uid://ddto6lq8vy003" path="res://scenes/enemy/moc/wood_stag/wood_stag.gd" id="2_script"]
-[ext_resource type="Shader" uid="uid://d3jxdmqjmfl5q" path="res://assets/shaders/enemy/hit_flash.gdshader" id="3_flash"]
+[ext_resource type="Shader" path="res://assets/shaders/enemy/hit_flash_palette.gdshader" id="3_flash"]
 [ext_resource type="Resource" uid="uid://d1141yxl7ontw" path="res://resources/enemy/moc/wood_stag.tres" id="4_data"]
-[ext_resource type="Texture2D" uid="uid://dtogjvli67728" path="res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase1_antler_swipe.png" id="5_hpglx"]
-[ext_resource type="AnimationLibrary" uid="uid://bk3bupsnu6tnv" path="res://assets/monsters/moc/wood_stag/animations/wood_stag_v2_phase1_animations.tres" id="6_l1"]
-[ext_resource type="AnimationLibrary" uid="uid://d38yyqmdav23b" path="res://assets/monsters/moc/wood_stag/animations/wood_stag_v2_phase2_animations.tres" id="7_l2"]
-[ext_resource type="AnimationLibrary" uid="uid://bahi2usvvm0y0" path="res://assets/monsters/moc/wood_stag/animations/wood_stag_v2_phase3_animations.tres" id="8_l3"]
+[ext_resource type="Texture2D" path="res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase1_antler_swipe.png" id="5_hpglx"]
+[ext_resource type="Texture2D" path="res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_palette.png" id="5_palette"]
+[ext_resource type="AnimationLibrary" path="res://assets/monsters/moc/wood_stag/animations/wood_stag_v3_phase1_animations.tres" id="6_l1"]
+[ext_resource type="AnimationLibrary" path="res://assets/monsters/moc/wood_stag/animations/wood_stag_v3_phase2_animations.tres" id="7_l2"]
+[ext_resource type="AnimationLibrary" path="res://assets/monsters/moc/wood_stag/animations/wood_stag_v3_phase3_animations.tres" id="8_l3"]
 [ext_resource type="Script" uid="uid://gwnhwv5u2f2j" path="res://scenes/enemy/states/wood_stag_attack.gd" id="9_atk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hpglx"]
@@ -15,6 +16,8 @@ resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("3_flash")
 shader_parameter/sprite_texture = ExtResource("5_hpglx")
+shader_parameter/palette = ExtResource("5_palette")
+shader_parameter/palette_row = 0
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_amount = 0.0
 shader_parameter/dissolve_amount = 0.0
@@ -78,7 +81,7 @@ use_8_directions = true
 [node name="Sprite3D" parent="." index="0" unique_id=144102049]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13664186, 0)
 material_override = SubResource("ShaderMaterial_hpglx")
-offset = Vector2(0, 180)
+offset = Vector2(0, 132)
 pixel_size = 0.03125
 texture = ExtResource("5_hpglx")
 hframes = 7
