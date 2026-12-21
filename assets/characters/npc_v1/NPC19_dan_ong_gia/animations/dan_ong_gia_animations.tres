@@ -1,6 +1,6 @@
 [gd_resource type="AnimationLibrary" format=3 uid="uid://doxuvhyjr0xa1"]
 
-[ext_resource type="Texture2D" uid="uid://s0yk217rrjbl" path="res://assets/characters/npc_v1/NPC19_dan_ong_gia/spritesheets/dan_ong_gia_spritesheet.png" id="1_sheet"]
+[ext_resource type="Texture2D" uid="uid://p5wktl648pv2" path="res://assets/characters/npc_v1/NPC19_dan_ong_gia/spritesheets_idx/dan_ong_gia_spritesheet.png" id="1_sheet"]
 
 [sub_resource type="Animation" id="Animation_cower_down"]
 resource_name = "cower_down"

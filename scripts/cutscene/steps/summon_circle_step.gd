@@ -4,8 +4,9 @@ extends CutsceneStep
 ## Mở / đóng vòng triệu hồi dưới chân Player. OPEN và CLOSE dùng chung circle_id.
 enum Mode { OPEN, CLOSE }
 const META_PREFIX := "_summon_circle_"
-## Chân nằm ở y = 136 trong ô 160 (mọi sheet new_witch).
-const FEET_RATIO := 136.0 / 160.0
+## Chân nằm dưới tâm ô 56 px (mọi sheet new_witch: y = 136 trong ô gốc 160). Tính từ tâm vì sheet 8-bit đã cắt
+## viền quanh tâm ô, chiều cao ảnh không còn là 160.
+const FEET_BELOW_CENTER := 56.0
 
 @export var mode := Mode.OPEN
 @export var circle_id := "opening"
@@ -48,11 +49,10 @@ func run() -> void:
 func _visual_feet(p: Node3D) -> Vector3:
 	var spr := p.get_node_or_null("Sprite3D") as Sprite3D
 	var cam := get_viewport().get_camera_3d()
-	if spr == null or cam == null or spr.texture == null:
+	if spr == null or cam == null:
 		return p.global_position
-	var cell_h := float(spr.texture.get_height()) / spr.vframes
 	# Chân so với tâm sprite (Sprite3D centered), đơn vị pixel, trục y hướng lên.
-	var feet_px := cell_h * 0.5 - cell_h * FEET_RATIO + spr.offset.y
+	var feet_px := spr.offset.y - FEET_BELOW_CENTER
 	var up := cam.global_basis.y.normalized()        # billboard: sprite luôn quay theo camera
 	var feet := spr.global_position + up * feet_px * spr.pixel_size * spr.global_basis.y.length()
 	# Đi dọc tia nhìn của camera tới mặt phẳng ngang qua chân Player.

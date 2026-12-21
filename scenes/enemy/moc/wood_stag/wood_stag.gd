@@ -2,8 +2,9 @@ class_name WoodStag
 extends LandEnemy
 
 ## Boss cuối map Mộc: Mộc Hươu (bộ chiêu sáng tạo hệ Mộc, artifact "Mộc Hươu – Bộ chiêu hệ Mộc").
-## - Thân: 3 AnimationLibrary phase1/2/3 (wood_stag_v2_phase*_animations.tres), mỗi animation một PNG
-##   nên hit_flash.gdshader được đồng bộ sprite_texture mỗi lần đổi texture.
+## - Thân: 3 AnimationLibrary phase1/2/3 (wood_stag_v3_phase*_animations.tres), mỗi animation một sheet 8-bit
+##   dùng bảng màu (tools/sprite_palette), nên hit_flash_palette.gdshader được đồng bộ sprite_texture và
+##   palette_row mỗi lần đổi texture. Vị trí chân do track Sprite3D:offset trong animation lo.
 ## - Chọn đòn như AI của artifact: hết khoảng nghỉ giữa 2 chiêu đặc biệt thì bốc ngẫu nhiên 1 chiêu đặc
 ##   biệt đã hồi; không thì dùng đòn thường theo tầm (gần → xa). Không có đòn nào: Chase đi tới.
 ## - Điểm phát VFX (miệng, đỉnh đầu giữa hai gạc) đọc theo đúng frame đang hiện (wood_stag_v2_points.json).
@@ -11,8 +12,6 @@ extends LandEnemy
 ##   artifact "Mộc Hươu hắc hóa · chuyển GĐ2". Sprite thân đổi theo visual_phase() (chậm hơn phase thật tới lúc vỡ vỏ).
 
 const POINTS_PATH := "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_points.json"
-## Khung gốc (px) và chân chạm đất theo giai đoạn: GĐ1, GĐ2 384×384 chân y 354; GĐ3 448×448 chân y 418.
-const FEET_OFFSET := [Vector2(0, 162), Vector2(0, 162), Vector2(0, 194)]
 
 @export_group("Giai đoạn (Phase)")
 @export var phase_libraries: Array[StringName] = [&"phase1", &"phase2", &"phase3"]
@@ -238,7 +237,6 @@ var _shift_min_health := 0.0
 var _shift_sfx: Array[Node] = []
 var _shift_crunching := false
 var _special_ready_at := 0.0
-var _last_texture: Texture2D = null
 ## Chiêu lao / nhảy dời boss: đi theo vận tốc ngang này tới khi clear_forced_move().
 var _forced_move := false
 var _forced_vel := Vector2.ZERO
@@ -273,7 +271,9 @@ func _ready() -> void:
 	phase_changed.connect(_on_phase_changed)
 	_visual_phase = phase
 	_load_points()
-	_apply_phase_sprite()
+	if sprite:
+		sprite.texture_changed.connect(_sync_hit_flash_texture)
+		_sync_hit_flash_texture()
 
 func _exit_tree() -> void:
 	cancel_active_skill()
@@ -282,6 +282,7 @@ func _exit_tree() -> void:
 		_sky_phase = 0
 		ScreenFX.clear_phase_darkness(0.0)
 	_end_boss_fight()
+	StagFxCache.release_phases(-1)
 
 ## Người chơi trúng đòn trực tiếp của boss: phát ART-HIT tại chỗ người chơi, luôn vẽ đè lên trên.
 func _on_damage_dealt(target: Node, result: DamageResult) -> void:
@@ -301,7 +302,6 @@ func _on_damage_dealt(target: Node, result: DamageResult) -> void:
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
-	_sync_hit_flash_texture()
 	_update_creep(delta)
 	_update_core(delta)
 	_update_grunt(delta)
@@ -382,18 +382,18 @@ func resolve_animation(base: String, dir: String = direction) -> String:
 func _phase_library() -> StringName:
 	return phase_libraries[clampi(visual_phase(), 0, phase_libraries.size() - 1)]
 
-func _apply_phase_sprite() -> void:
-	if sprite:
-		sprite.offset = FEET_OFFSET[clampi(visual_phase(), 0, 2)]
-
-## Mỗi animation dùng một PNG riêng → shader chớp trắng phải đọc đúng texture đang hiện.
+## Mỗi animation dùng một sheet riêng → shader phải đọc đúng sheet đang hiện, với đúng hàng bảng màu của nó.
+## Hàng lấy theo tên sheet chứ không theo visual_phase(): lúc vừa đổi giai đoạn, sheet cũ còn hiện thêm một nhịp.
 func _sync_hit_flash_texture() -> void:
-	if sprite == null or sprite.texture == _last_texture:
-		return
-	_last_texture = sprite.texture
 	var mat := sprite.material_override as ShaderMaterial
-	if mat and sprite.texture:
-		mat.set_shader_parameter("sprite_texture", sprite.texture)
+	if mat == null or sprite.texture == null:
+		return
+	mat.set_shader_parameter("sprite_texture", sprite.texture)
+	mat.set_shader_parameter("palette_row", palette_row_of(sprite.texture.resource_path))
+
+## "…/wood_stag_v3_phase2_idle.png" → 1.
+static func palette_row_of(path: String) -> int:
+	return clampi(int(path.get_slice("_phase", 1).left(1)) - 1, 0, 2)
 
 # =================== Điểm phát VFX ===================
 
@@ -675,8 +675,7 @@ func _on_phase_changed(_new_phase: int) -> void:
 
 func _set_visual_phase(p: int) -> void:
 	_visual_phase = p
-	_apply_phase_sprite()
-	_last_texture = null
+	StagFxCache.release_phases(p)             # VFX giai đoạn khác không dùng tới nữa
 	_update_phase3_env()
 	if not (health and health.is_dead):
 		_apply_phase_sky(visual_phase())

@@ -77,7 +77,7 @@ func _steer(leaves: Array[StagProjectile], gens: Array[int]) -> void:
 				continue
 			var to: Vector3 = home - p.global_position
 			to.y = 0.0
-			var dist := to.length()
+			var dist: float = to.length()
 			if dist > 0.001:
 				p._velocity += to / dist * _m(return_accel) * dt
 			p._velocity *= pow(return_damp, dt * 60.0)

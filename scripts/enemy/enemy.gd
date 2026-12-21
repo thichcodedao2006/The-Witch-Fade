@@ -86,6 +86,7 @@ func _ready() -> void:
 	_spawn_sprite_pos = sprite.position if sprite else Vector3.ZERO
 	_spawn_gravity = gravity_enabled
 	add_to_group(Constants.Groups.ENEMY)
+	add_to_group(DistanceSleep.GROUP)
 	home_position = global_position
 	_init_detect_player_area()
 	_init_hurt_area()
@@ -396,13 +397,12 @@ func set_held(on: bool) -> void:
 	_held = on
 	if on:
 		velocity = Vector3.ZERO
-		process_mode = Node.PROCESS_MODE_DISABLED
+		_refresh_process_mode()
 		if animate_when_held:
 			_hold_animation(true)
 	else:
 		_hold_animation(false)
-		if _freeze_until <= Time.get_ticks_msec() / 1000.0:
-			process_mode = Node.PROCESS_MODE_INHERIT
+		_refresh_process_mode()
 
 ## Cho AnimationPlayer chạy riêng trong lúc quái bị tắt xử lý.
 func _hold_animation(on: bool) -> void:
@@ -478,13 +478,25 @@ func freeze(seconds: float) -> void:
 	_freeze_until = maxf(_freeze_until, now + seconds)
 	if not first:
 		return
-	process_mode = Node.PROCESS_MODE_DISABLED
-	while Time.get_ticks_msec() / 1000.0 < _freeze_until:
+	_refresh_process_mode()
+	while is_frozen():
 		await get_tree().create_timer(0.05, true, false, true).timeout
 		if not is_instance_valid(self):
 			return
-	if not _held:                                # cutscene đang giữ thì để set_held(false) nhả
-		process_mode = Node.PROCESS_MODE_INHERIT
+	_refresh_process_mode()                      # vẫn bị cutscene giữ hoặc đang ngủ thì chưa chạy lại
+
+func is_frozen() -> bool:
+	return Time.get_ticks_msec() / 1000.0 < _freeze_until
+
+func _refresh_process_mode() -> void:
+	process_mode = Node.PROCESS_MODE_DISABLED if _held or _asleep or is_frozen() else Node.PROCESS_MODE_INHERIT
+
+## Đang đánh / đuổi người chơi, đang chết, đang bị giữ hay đóng băng thì không ngủ. Boss và tinh anh không bao giờ
+## ngủ. Đàn đang quấy dân làng (EnemyGroup.harass) thì ngủ được: dân hết bị đuổi sẽ về nhà, lại gần thì đuổi tiếp.
+func can_sleep() -> bool:
+	if _held or _launching or is_frozen() or is_targeting_player() or (health and health.is_dead):
+		return false
+	return data == null or not (data.is_boss or data.is_miniboss)
 
 # =================== Sinh lại (Pool / EnemyGroup) ===================
 
@@ -512,6 +524,7 @@ func reset_for_spawn() -> void:
 	_leash_bonus = 0.0
 	_launching = false
 	_freeze_until = 0.0
+	_asleep = false                      # lấy từ kho ra: có thể đã ngủ lúc về kho
 	gravity_enabled = _spawn_gravity
 	unlock_movement()
 	clear_overlay_animation()
@@ -538,5 +551,5 @@ func reset_for_spawn() -> void:
 	var world_held := CutsceneDirector.is_world_held()
 	if _held != world_held:
 		set_held(world_held)
-	elif not _held:
-		process_mode = Node.PROCESS_MODE_INHERIT
+	else:
+		_refresh_process_mode()

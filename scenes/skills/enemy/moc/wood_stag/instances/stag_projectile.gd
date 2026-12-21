@@ -49,6 +49,7 @@ func _on_pool_release() -> void:
 		remove_meta(&"_hold_prev_mode")
 	if sprite:
 		sprite.stop()
+		sprite.sprite_frames = null   # nằm chờ trong kho thì không giữ ảnh VFX trong VRAM (setup_visual gán lại)
 
 func _on_reach_max_distance() -> void:
 	despawn()

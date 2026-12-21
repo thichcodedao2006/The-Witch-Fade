@@ -1,0 +1,4 @@
+{
+  "_palette": { "path": "res://assets/characters/npc_v1/NPC13_dan_nam_tre/spritesheets_idx/palette.png", "colors": [40] },
+  "dan_nam_tre_spritesheet.png": { "src": "res://assets/characters/npc_v1/NPC13_dan_nam_tre/spritesheets/dan_nam_tre_spritesheet.png", "row": 0, "src_cell": [160, 160], "cell": [160, 160], "origin": [0, 0], "offset_delta": [0, 0] }
+}

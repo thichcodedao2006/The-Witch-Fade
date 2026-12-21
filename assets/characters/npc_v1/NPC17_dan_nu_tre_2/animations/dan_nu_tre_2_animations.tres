@@ -1,6 +1,6 @@
 [gd_resource type="AnimationLibrary" format=3 uid="uid://cp8ff7kvwr1l"]
 
-[ext_resource type="Texture2D" uid="uid://dmna618ffprbk" path="res://assets/characters/npc_v1/NPC17_dan_nu_tre_2/spritesheets/dan_nu_tre_2_spritesheet.png" id="1_sheet"]
+[ext_resource type="Texture2D" uid="uid://bohfhjlvlo2s8" path="res://assets/characters/npc_v1/NPC17_dan_nu_tre_2/spritesheets_idx/dan_nu_tre_2_spritesheet.png" id="1_sheet"]
 
 [sub_resource type="Animation" id="Animation_carry_bucket_down"]
 resource_name = "carry_bucket_down"

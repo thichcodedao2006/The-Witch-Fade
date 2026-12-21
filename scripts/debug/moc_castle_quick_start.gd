@@ -189,6 +189,15 @@ func _apply_post_ready() -> void:
 		QuestManager.set_objective_flag(&"mq_moc_06", 0, true)
 		QuestManager.set_objective_flag(&"mq_moc_06", 1, true)
 
+	print("[DevSkipToMocCastle] Đã bỏ qua MQ-MOC-01..05 → Mốc: %s | Quest: %s" % [
+		StartStage.keys()[start_stage],
+		String(target_quest),
+	])
+
+	if teleport_player and start_stage >= StartStage.FOREST2_UNLOCKED_06A:
+		await _enter_forest()
+		return
+
 	# Dịch chuyển Player + snap Camera & Companion tới vị trí mốc test
 	if teleport_player and player != null:
 		await get_tree().physics_frame
@@ -204,10 +213,20 @@ func _apply_post_ready() -> void:
 			if is_inside_tree() and is_instance_valid(player):
 				_teleport_and_snap(scene_root, player, target_pos)
 
-	print("[DevSkipToMocCastle] Đã bỏ qua MQ-MOC-01..05 → Mốc: %s | Quest: %s" % [
-		StartStage.keys()[start_stage],
-		String(target_quest),
-	])
+
+## Các mốc từ 06A trở đi nằm ở Rừng Mộc Linh, scene riêng: đổi khu (mang theo đồ test) rồi đứng vào đúng chỗ.
+func _enter_forest() -> void:
+	# Vào qua New Game thì GameManager còn đang nạp map chính, gọi change_area lúc này sẽ bị bỏ qua.
+	await get_tree().process_frame
+	while GameManager.is_changing_area():
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+	if start_stage >= StartStage.SHRINE_RITUAL_07:
+		GameManager.set_checkpoint("moc_shrine", Vector3(139.2, 19.0, 30.2))
+		WorldState.set_flag(GameManager.F_CP_AREA, MocLinhRegion.SCENE)
+	# Không await: node này bị giải phóng cùng map chính giữa lúc đổi khu.
+	GameManager.change_area(MocLinhRegion.SCENE, "Default", { "position": _get_stage_spawn_pos() })
 
 
 func _teleport_and_snap(scene_root: Node, player: Node3D, pos: Vector3) -> void:
@@ -217,8 +236,6 @@ func _teleport_and_snap(scene_root: Node, player: Node3D, pos: Vector3) -> void:
 	if "_last_safe_pos" in player:
 		player.set(&"_last_safe_pos", pos)
 	GameManager._record_arrival(pos)
-	if start_stage >= StartStage.SHRINE_RITUAL_07:
-		GameManager.set_checkpoint("moc_shrine", Vector3(139.2, 19.0, 30.2))
 	GameManager._ensure_companion(scene_root)
 	GameManager._snap_companion_to_player(scene_root, player)
 	GameManager._snap_camera_to_player(scene_root, player)

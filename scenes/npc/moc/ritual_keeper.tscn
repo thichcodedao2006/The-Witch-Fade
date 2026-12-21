@@ -4,7 +4,16 @@
 [ext_resource type="Script" uid="uid://5ovg3aj7e1ly" path="res://scripts/npc/land/land_npc.gd" id="2_land"]
 [ext_resource type="Resource" path="res://resources/npc/moc/ritual_keeper.tres" id="3_data"]
 [ext_resource type="AnimationLibrary" path="res://assets/characters/npc_v1/NPC05_nghi_le/animations/nghi_le_animations.tres" id="4_anims"]
-[ext_resource type="Texture2D" path="res://assets/characters/npc_v1/NPC05_nghi_le/spritesheets/nghi_le_spritesheet.png" id="5_tex"]
+[ext_resource type="Texture2D" uid="uid://8b370545wdh5" path="res://assets/characters/npc_v1/NPC05_nghi_le/spritesheets_idx/nghi_le_spritesheet.png" id="5_tex"]
+[ext_resource type="Shader" uid="uid://w225cn5t2t5h" path="res://assets/shaders/npc/sprite_palette_lit.gdshader" id="palette_shader"]
+[ext_resource type="Texture2D" uid="uid://dgr6yar8lnqt3" path="res://assets/characters/npc_v1/NPC05_nghi_le/spritesheets_idx/palette.png" id="palette"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_palette"]
+render_priority = 0
+shader = ExtResource("palette_shader")
+shader_parameter/sprite_texture = ExtResource("5_tex")
+shader_parameter/palette = ExtResource("palette")
+shader_parameter/palette_row = 0
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.34
@@ -39,6 +48,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 libraries/ = ExtResource("4_anims")
 
 [node name="Sprite3D" parent="." index="4"]
+material_override = SubResource("ShaderMaterial_palette")
 offset = Vector2(0, 56)
 pixel_size = 0.0234375
 texture = ExtResource("5_tex")

@@ -12,4 +12,9 @@ AI/
 
 # File tạm khi Claude làm việc (bản dựng level, gói nén) – không commit
 /Claude outputs/_tmp/
-Claude\ outputs/
+
+# Thư mục làm việc tạm (đo Chrome, ảnh chụp, sổ ghi) – không commit
+.superpowers/
+
+# Cache Python – không commit
+__pycache__/

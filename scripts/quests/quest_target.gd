@@ -19,6 +19,9 @@ const MARKER_KIND := "quest"
 ## Chỉ số mục tiêu trong QuestData.objectives.
 ## -1 = hiện suốt lúc quest đang làm, tắt khi đã đủ mục tiêu (chờ trả).
 @export var objective_index := -1
+## Chỉ hiện khi đã đủ mục tiêu và đang chờ trả nhiệm vụ (bỏ qua objective_index). Dùng ở cổng sang khu có NPC nhận trả:
+## NPC ở scene khác nên QuestIndicator của NPC không chỉ đường được.
+@export var show_on_turn_in := false
 ## Chỉ hiện khi đủ các cờ này.
 @export var require_flags: Array[String] = []
 ## Ẩn khi BẤT KỲ cờ nào bật (vd. pickup_flag của bụi thảo dược, state_flag của thân cây đã phá).
@@ -37,6 +40,8 @@ func get_minimap_marker() -> Dictionary:
 		if WorldState.is_set(f):
 			return {}
 	var quest := QuestDB.get_quest(quest_id)
+	if show_on_turn_in:
+		return marker_at(global_position) if QuestManager.is_ready(quest_id) else {}
 	if objective_index < 0:
 		if QuestManager.get_current_index(quest) == -1:
 			return {}

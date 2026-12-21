@@ -1,0 +1,4 @@
+{
+  "_palette": { "path": "res://assets/characters/npc/NPC08_phu_thuong_2/spritesheets_idx/palette.png", "colors": [76] },
+  "phu_thuong_2_spritesheet.png": { "src": "res://assets/characters/npc/NPC08_phu_thuong_2/spritesheets/phu_thuong_2_spritesheet.png", "row": 0, "src_cell": [128, 128], "cell": [54, 98], "origin": [37, 15], "offset_delta": [0, 0] }
+}

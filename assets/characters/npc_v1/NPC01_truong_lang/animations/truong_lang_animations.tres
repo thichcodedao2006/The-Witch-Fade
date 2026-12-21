@@ -1,6 +1,6 @@
 [gd_resource type="AnimationLibrary" format=3 uid="uid://c1jb8fmqy4b3"]
 
-[ext_resource type="Texture2D" uid="uid://cv5hkpfa53mv7" path="res://assets/characters/npc_v1/NPC01_truong_lang/spritesheets/truong_lang_spritesheet.png" id="1_sheet"]
+[ext_resource type="Texture2D" uid="uid://b03kgk5p4rqk4" path="res://assets/characters/npc_v1/NPC01_truong_lang/spritesheets_idx/truong_lang_spritesheet.png" id="1_sheet"]
 
 [sub_resource type="Animation" id="Animation_count_coins_down"]
 resource_name = "count_coins_down"

@@ -26,7 +26,9 @@ static var progress := 0.0
 const BATCH_SIZE := 16
 
 ## Quét 6 hướng quanh `origin` bằng camera tạm. Lần gọi đầu tiên trong phiên chơi còn vẽ thêm VFX.
-static func warm_area(area: Node3D, origin: Vector3) -> void:
+## `budget_ms` > 0: quá thời gian thì thôi không vẽ thêm đợt nào. Phần VFX chưa kịp vẽ để lần vào khu sau làm tiếp.
+static func warm_area(area: Node3D, origin: Vector3, budget_ms: int = 0) -> void:
+	var deadline := Time.get_ticks_msec() + budget_ms if budget_ms > 0 else 0
 	progress = 0.0
 	if area == null or not area.is_inside_tree():
 		progress = 1.0
@@ -47,8 +49,8 @@ static func warm_area(area: Node3D, origin: Vector3) -> void:
 	cam.global_position = origin + Vector3.UP * 1.5
 
 	var holders: Array = [_spawn_area_samples(area)]
-	if not _vfx_warmed:
-		_vfx_warmed = true
+	var with_vfx := not _vfx_warmed
+	if with_vfx:
 		holders.append_array(_spawn_warm_scenes(area))
 
 	cam.make_current()
@@ -64,7 +66,7 @@ static func warm_area(area: Node3D, origin: Vector3) -> void:
 				(c as Node3D).visible = false
 				samples.append(c)
 	var i := 0
-	while i < samples.size():
+	while i < samples.size() and not _out_of_time(deadline):
 		var batch := samples.slice(i, i + BATCH_SIZE)
 		for n in batch:
 			if is_instance_valid(n):
@@ -80,12 +82,16 @@ static func warm_area(area: Node3D, origin: Vector3) -> void:
 				(n as Node3D).visible = false
 		i += BATCH_SIZE
 		progress = 0.85 * minf(1.0, float(i) / samples.size())
+	if with_vfx and i >= samples.size():
+		_vfx_warmed = true
 	for n in samples:
 		if is_instance_valid(n):
 			(n as Node3D).visible = true
 	# 2) Quét 6 hướng như cũ (shader đã có sẵn nên nhanh): bắt nốt vật thể thật của khu, môi trường.
 	var dirs := [Vector3.FORWARD, Vector3.BACK, Vector3.LEFT, Vector3.RIGHT, Vector3.DOWN, Vector3.UP]
 	for d: Vector3 in dirs:
+		if _out_of_time(deadline):
+			break
 		var up := Vector3.FORWARD if absf(d.y) > 0.9 else Vector3.UP
 		cam.look_at(cam.global_position + d, up)
 		for h in holders:
@@ -100,6 +106,9 @@ static func warm_area(area: Node3D, origin: Vector3) -> void:
 
 	_cleanup(cam, holders, old_cam)
 	progress = 1.0
+
+static func _out_of_time(deadline: int) -> bool:
+	return deadline > 0 and Time.get_ticks_msec() >= deadline
 
 ## Dọn camera tạm + các node mẫu, trả lại camera cũ. An toàn khi một phần đã bị free.
 ## Tham số không khai kiểu: camera có thể đã bị free, gán vào tham số có kiểu sẽ báo lỗi.

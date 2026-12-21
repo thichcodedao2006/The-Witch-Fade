@@ -57,6 +57,7 @@ func _ready() -> void:
 		queue_free()
 		return
 	home_position = global_position
+	add_to_group(DistanceSleep.GROUP)
 	if threat_area:
 		threat_area.body_entered.connect(_on_threat_entered)
 		threat_area.body_exited.connect(_on_threat_exited)
@@ -152,6 +153,16 @@ func is_following() -> bool:
 
 func is_scared() -> bool:
 	return scared_until_flag != "" and not WorldState.is_set(scared_until_flag)
+
+# =================== Ngủ khi ở xa ===================
+
+## Chỉ ngủ khi đang đứng chờ hoặc đi dạo. Đang đi theo, nói chuyện, sợ, chạy trốn, về nhà hay rời đi mà dừng
+## giữa chừng thì nhiệm vụ kẹt. fsm = null: một bước cutscene đang tự điều khiển NPC.
+func can_sleep() -> bool:
+	if fsm == null or is_following() or is_scared() or has_threat() or talk_partner != null:
+		return false
+	# Trạng thái HẸN chứ không phải đang chạy: FSM của NPC ngủ không chạy nên leave(), end_talk()… chỉ mới hẹn.
+	return fsm.get_pending_state() in [fsm.states.get("idle"), fsm.states.get("wander")]
 
 # =================== Quái ===================
 

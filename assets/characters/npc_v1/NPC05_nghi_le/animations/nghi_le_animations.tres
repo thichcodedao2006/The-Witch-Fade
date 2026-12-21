@@ -1,6 +1,6 @@
 [gd_resource type="AnimationLibrary" format=3 uid="uid://dx5d4td78h8hi"]
 
-[ext_resource type="Texture2D" uid="uid://cntji3k3rjm31" path="res://assets/characters/npc_v1/NPC05_nghi_le/spritesheets/nghi_le_spritesheet.png" id="1_sheet"]
+[ext_resource type="Texture2D" uid="uid://8b370545wdh5" path="res://assets/characters/npc_v1/NPC05_nghi_le/spritesheets_idx/nghi_le_spritesheet.png" id="1_sheet"]
 
 [sub_resource type="Animation" id="Animation_cower_down"]
 resource_name = "cower_down"

@@ -3,7 +3,16 @@
 [ext_resource type="PackedScene" uid="uid://b3r8bwpvfeod3" path="res://scenes/npc/npc_base.tscn" id="1_n4fgk"]
 [ext_resource type="Resource" uid="uid://dyr3bscfsot8h" path="res://resources/npc/moc/trade_sidekick_02.tres" id="2_sir0p"]
 [ext_resource type="AnimationLibrary" uid="uid://btnvwx5j1jmcn" path="res://assets/characters/npc_v1/NPC08_phu_thuong_2/animations/phu_thuong_2_animations.tres" id="3_lsush"]
-[ext_resource type="Texture2D" uid="uid://yqwt8r73frre" path="res://assets/characters/npc_v1/NPC08_phu_thuong_2/spritesheets/phu_thuong_2_spritesheet.png" id="4_sir0p"]
+[ext_resource type="Texture2D" uid="uid://woa3nm07nt7o" path="res://assets/characters/npc_v1/NPC08_phu_thuong_2/spritesheets_idx/phu_thuong_2_spritesheet.png" id="4_sir0p"]
+[ext_resource type="Shader" uid="uid://w225cn5t2t5h" path="res://assets/shaders/npc/sprite_palette_lit.gdshader" id="palette_shader"]
+[ext_resource type="Texture2D" uid="uid://dsvwc5hvqyxcc" path="res://assets/characters/npc_v1/NPC08_phu_thuong_2/spritesheets_idx/palette.png" id="palette"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_palette"]
+render_priority = 0
+shader = ExtResource("palette_shader")
+shader_parameter/sprite_texture = ExtResource("4_sir0p")
+shader_parameter/palette = ExtResource("palette")
+shader_parameter/palette_row = 0
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ajgxn"]
 height = 2.0722656
@@ -22,6 +31,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36934757, 0)
 libraries/ = ExtResource("3_lsush")
 
 [node name="Sprite3D" parent="." index="4" unique_id=680664117]
+material_override = SubResource("ShaderMaterial_palette")
 texture = ExtResource("4_sir0p")
 hframes = 16
 vframes = 35
