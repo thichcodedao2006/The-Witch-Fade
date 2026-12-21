@@ -697,7 +697,7 @@ speed_scale = 0.8
 process_material = SubResource("ParticleProcessMaterial_bliyw")
 
 [node name="HUD" parent="." unique_id=238904527 instance=ExtResource("13_f8gpv")]
-no_minimap_scenes = null
+no_minimap_scenes = PackedStringArray("res://levels/level1/beehive_interior.tscn", "res://levels/level1/ritual_keeper_cave.tscn")
 
 [node name="LauDai_02_ThanhLuyTron" parent="." unique_id=255772697 instance=ExtResource("18_fcgcq")]
 transform = Transform3D(-4.371139e-08, 0, -0.8, 0, 1, 0, 1, 0, -3.4969112e-08, 265, 3, 120)

@@ -34,7 +34,7 @@
   },
   "walk": {
    "frames": 8,
-   "fps": 10,
+   "fps": 8,
    "loop": true,
    "size": 160,
    "impact_frame": -1,
@@ -53,13 +53,13 @@
    ]
   },
   "sprint": {
-   "frames": 8,
-   "fps": 14,
+   "frames": 6,
+   "fps": 12,
    "loop": true,
    "size": 160,
    "impact_frame": -1,
    "file": "new_witch_sprint.png",
-   "hframes": 8,
+   "hframes": 6,
    "vframes": 8,
    "rows": [
     "down",
@@ -374,7 +374,7 @@
   },
   "channel_start": {
    "frames": 4,
-   "fps": 14,
+   "fps": 12,
    "loop": false,
    "size": 160,
    "impact_frame": -1,
@@ -394,7 +394,7 @@
   },
   "channel_loop": {
    "frames": 6,
-   "fps": 14,
+   "fps": 10,
    "loop": true,
    "size": 160,
    "impact_frame": -1,
@@ -613,13 +613,13 @@
    ]
   },
   "channel_walk": {
-   "frames": 12,
-   "fps": 14,
+   "frames": 8,
+   "fps": 8,
    "loop": true,
    "size": 160,
    "impact_frame": -1,
    "file": "new_witch_channel_walk.png",
-   "hframes": 12,
+   "hframes": 8,
    "vframes": 8,
    "rows": [
     "down",

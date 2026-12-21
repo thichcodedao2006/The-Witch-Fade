@@ -74,7 +74,7 @@ func _steer(leaves: Array[StagProjectile], gens: Array[int]) -> void:
 			alive = true
 			if t <= return_delay:
 				continue
-			var to := home - p.global_position
+			var to : Vector3 = home - p.global_position
 			to.y = 0.0
 			var dist := to.length()
 			if dist > 0.001:
