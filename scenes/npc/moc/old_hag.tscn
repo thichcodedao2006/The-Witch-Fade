@@ -2,7 +2,16 @@
 
 [ext_resource type="PackedScene" uid="uid://b3r8bwpvfeod3" path="res://scenes/npc/npc_base.tscn" id="1_1sy6a"]
 [ext_resource type="AnimationLibrary" uid="uid://bdq162va2xf1g" path="res://assets/characters/npc_v1/NPC22_dan_ba_gia/animations/dan_ba_gia_animations.tres" id="2_4l0xb"]
-[ext_resource type="Texture2D" uid="uid://bkgfknmmx6fad" path="res://assets/characters/npc_v1/NPC22_dan_ba_gia/spritesheets/dan_ba_gia_spritesheet.png" id="3_fck1a"]
+[ext_resource type="Texture2D" uid="uid://bjv3uac06jita" path="res://assets/characters/npc_v1/NPC22_dan_ba_gia/spritesheets_idx/dan_ba_gia_spritesheet.png" id="3_fck1a"]
+[ext_resource type="Shader" uid="uid://w225cn5t2t5h" path="res://assets/shaders/npc/sprite_palette_lit.gdshader" id="palette_shader"]
+[ext_resource type="Texture2D" uid="uid://b2x3oktc17rtd" path="res://assets/characters/npc_v1/NPC22_dan_ba_gia/spritesheets_idx/palette.png" id="palette"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_palette"]
+render_priority = 0
+shader = ExtResource("palette_shader")
+shader_parameter/sprite_texture = ExtResource("3_fck1a")
+shader_parameter/palette = ExtResource("palette")
+shader_parameter/palette_row = 0
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ywud4"]
 height = 1.7392578
@@ -21,6 +30,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2787192, 0)
 libraries/ = ExtResource("2_4l0xb")
 
 [node name="Sprite3D" parent="." index="4" unique_id=680664117]
+material_override = SubResource("ShaderMaterial_palette")
 offset = Vector2(0, 56)
 texture = ExtResource("3_fck1a")
 hframes = 16

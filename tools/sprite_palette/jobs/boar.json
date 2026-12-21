@@ -1,0 +1,14 @@
+{
+ "palette": "res://assets/monsters/moc/boar/spritesheets_idx/palette.png",
+ "rows": 1,
+ "layout": "res://assets/monsters/moc/boar/spritesheets_idx/layout.json",
+ "sheets": [
+  {
+   "src": "res://assets/monsters/moc/boar/spritesheets/boar_spritesheet.png",
+   "dst": "res://assets/monsters/moc/boar/spritesheets_idx/boar_spritesheet.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  }
+ ]
+}

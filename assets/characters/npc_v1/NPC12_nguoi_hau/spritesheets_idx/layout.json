@@ -1,0 +1,4 @@
+{
+  "_palette": { "path": "res://assets/characters/npc_v1/NPC12_nguoi_hau/spritesheets_idx/palette.png", "colors": [48] },
+  "nguoi_hau_spritesheet.png": { "src": "res://assets/characters/npc_v1/NPC12_nguoi_hau/spritesheets/nguoi_hau_spritesheet.png", "row": 0, "src_cell": [160, 160], "cell": [84, 154], "origin": [38, 3], "offset_delta": [0, 0] }
+}

@@ -1,6 +1,6 @@
 [gd_resource type="AnimationLibrary" format=3 uid="uid://d1m0m6yhtmeya"]
 
-[ext_resource type="Texture2D" uid="uid://b78p3ts3te4h2" path="res://assets/characters/npc_v1/NPC02_chu_thanh/spritesheets/chu_thanh_spritesheet.png" id="1_sheet"]
+[ext_resource type="Texture2D" uid="uid://bnh330iki343w" path="res://assets/characters/npc_v1/NPC02_chu_thanh/spritesheets_idx/chu_thanh_spritesheet.png" id="1_sheet"]
 
 [sub_resource type="Animation" id="Animation_brood_down"]
 resource_name = "brood_down"

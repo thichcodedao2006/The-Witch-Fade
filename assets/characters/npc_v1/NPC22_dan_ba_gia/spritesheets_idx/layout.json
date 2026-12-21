@@ -1,0 +1,4 @@
+{
+  "_palette": { "path": "res://assets/characters/npc_v1/NPC22_dan_ba_gia/spritesheets_idx/palette.png", "colors": [49] },
+  "dan_ba_gia_spritesheet.png": { "src": "res://assets/characters/npc_v1/NPC22_dan_ba_gia/spritesheets/dan_ba_gia_spritesheet.png", "row": 0, "src_cell": [160, 160], "cell": [84, 144], "origin": [38, 8], "offset_delta": [0, 0] }
+}

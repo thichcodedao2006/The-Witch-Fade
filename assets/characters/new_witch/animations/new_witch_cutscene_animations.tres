@@ -1,8 +1,8 @@
 [gd_resource type="AnimationLibrary" format=3 uid="uid://q26h4rpbw5c0"]
 
-[ext_resource type="Texture2D" uid="uid://cpe5otl2cblb" path="res://assets/characters/new_witch/spritesheets/new_witch_collapse.png" id="1_collapse"]
-[ext_resource type="Texture2D" uid="uid://cbiv43o5w4eq8" path="res://assets/characters/new_witch/spritesheets/new_witch_kneel_pant.png" id="2_kneel_pant"]
-[ext_resource type="Texture2D" uid="uid://b4h2cxfjjjchr" path="res://assets/characters/new_witch/spritesheets/new_witch_kneel_rise.png" id="3_kneel_rise"]
+[ext_resource type="Texture2D" uid="uid://1hxl7dklbeeu" path="res://assets/characters/new_witch/spritesheets_idx/new_witch_collapse.png" id="1_collapse"]
+[ext_resource type="Texture2D" uid="uid://d1mc1y34uapow" path="res://assets/characters/new_witch/spritesheets_idx/new_witch_kneel_pant.png" id="2_kneel_pant"]
+[ext_resource type="Texture2D" uid="uid://bocfrnwfp287c" path="res://assets/characters/new_witch/spritesheets_idx/new_witch_kneel_rise.png" id="3_kneel_rise"]
 
 [sub_resource type="Animation" id="Animation_collapse_down"]
 resource_name = "collapse_down"

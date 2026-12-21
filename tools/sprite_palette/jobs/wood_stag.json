@@ -1,0 +1,37 @@
+{
+  "palette": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_palette.png",
+  "rows": 3,
+  "layout": "res://assets/monsters/moc/wood_stag/spritesheets_v3/layout.json",
+  "sheets": [
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase1_idle.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase1_idle.png", "cell": 384, "row": 0, "crop": "box" },
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase1_walk.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase1_walk.png", "cell": 384, "row": 0, "crop": "box" },
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase1_hurt.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase1_hurt.png", "cell": 384, "row": 0, "crop": "box" },
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase1_antler_swipe.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase1_antler_swipe.png", "cell": 384, "row": 0, "crop": "box" },
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase1_throw.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase1_throw.png", "cell": 384, "row": 0, "crop": "box" },
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase1_shockwave.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase1_shockwave.png", "cell": 384, "row": 0, "crop": "box" },
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase1_beam.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase1_beam.png", "cell": 384, "row": 0, "crop": "box" },
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase1_enrage.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase1_enrage.png", "cell": 384, "row": 0, "crop": "box" },
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase2_idle.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase2_idle.png", "cell": 384, "row": 1, "crop": "box" },
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase2_walk.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase2_walk.png", "cell": 384, "row": 1, "crop": "box" },
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase2_hurt.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase2_hurt.png", "cell": 384, "row": 1, "crop": "box" },
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase2_antler_swipe.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase2_antler_swipe.png", "cell": 384, "row": 1, "crop": "box" },
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase2_throw.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase2_throw.png", "cell": 384, "row": 1, "crop": "box" },
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase2_shockwave.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase2_shockwave.png", "cell": 384, "row": 1, "crop": "box" },
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase2_beam.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase2_beam.png", "cell": 384, "row": 1, "crop": "box" },
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase2_root_summon.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase2_root_summon.png", "cell": 384, "row": 1, "crop": "box" },
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase2_enrage.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase2_enrage.png", "cell": 384, "row": 1, "crop": "box" },
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase3_idle.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase3_idle.png", "cell": 448, "row": 2, "crop": "box" },
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase3_walk.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase3_walk.png", "cell": 448, "row": 2, "crop": "box" },
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase3_hurt.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase3_hurt.png", "cell": 448, "row": 2, "crop": "box" },
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase3_antler_swipe.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase3_antler_swipe.png", "cell": 448, "row": 2, "crop": "box" },
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase3_shockwave.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase3_shockwave.png", "cell": 448, "row": 2, "crop": "box" },
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase3_beam.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase3_beam.png", "cell": 448, "row": 2, "crop": "box" },
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase3_root_summon.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase3_root_summon.png", "cell": 448, "row": 2, "crop": "box" },
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase3_enrage.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase3_enrage.png", "cell": 448, "row": 2, "crop": "box" },
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase3_leap.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase3_leap.png", "cell": 448, "row": 2, "crop": "box" },
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase3_death.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase3_death.png", "cell": 448, "row": 2, "crop": "box" }
+  ],
+  "cuts": [
+    { "src": "res://assets/monsters/moc/wood_stag/spritesheets_v2/wood_stag_v2_phase1_idle.png", "dst": "res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_assembly_frame.png", "rect": [0, 0, 384, 384] }
+  ]
+}

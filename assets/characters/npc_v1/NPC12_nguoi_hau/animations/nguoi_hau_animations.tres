@@ -1,6 +1,6 @@
 [gd_resource type="AnimationLibrary" format=3 uid="uid://d0a6qbajkinrh"]
 
-[ext_resource type="Texture2D" uid="uid://8r15k3elcdmx" path="res://assets/characters/npc_v1/NPC12_nguoi_hau/spritesheets/nguoi_hau_spritesheet.png" id="1_sheet"]
+[ext_resource type="Texture2D" uid="uid://ddcsyh442y1ka" path="res://assets/characters/npc_v1/NPC12_nguoi_hau/spritesheets_idx/nguoi_hau_spritesheet.png" id="1_sheet"]
 
 [sub_resource type="Animation" id="Animation_bow_down"]
 resource_name = "bow_down"

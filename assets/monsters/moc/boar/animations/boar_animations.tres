@@ -1,6 +1,6 @@
 [gd_resource type="AnimationLibrary" format=3 uid="uid://dyn56x2xarcdv"]
 
-[ext_resource type="Texture2D" uid="uid://brv50r3tfo1fu" path="res://assets/monsters/moc/boar/spritesheets/boar_spritesheet.png" id="1_sheet"]
+[ext_resource type="Texture2D" uid="uid://fbgaxhuxhth6" path="res://assets/monsters/moc/boar/spritesheets_idx/boar_spritesheet.png" id="1_sheet"]
 
 [sub_resource type="Animation" id="Animation_charge_down"]
 resource_name = "charge_down"
