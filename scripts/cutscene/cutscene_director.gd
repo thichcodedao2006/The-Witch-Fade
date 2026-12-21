@@ -9,6 +9,8 @@ const CUTSCENE_PRIORITY := 100
 signal world_hold_changed(held: bool)
 signal player_protection_changed(on: bool)
 signal hud_hidden_changed(hidden: bool)
+## Một cutscene vừa chiếm camera (true) hoặc đã trả xong về camera chơi (false).
+signal camera_focus_changed(on: bool)
 
 var current: Cutscene = null
 var _queue: Array[Cutscene] = []
@@ -70,6 +72,7 @@ func _restore_camera() -> void:
 	if _focused_pcam:
 		_focused_pcam.priority = 0        # cảnh quên lia về: trả ngay, host tự tween về người chơi
 		_focused_pcam = null
+		camera_focus_changed.emit(false)
 
 func _set_controls(on: bool) -> void:
 	var player := get_tree().get_first_node_in_group(Constants.Groups.PLAYER)
@@ -85,6 +88,7 @@ func focus_camera(pcam: PhantomCamera3D) -> void:
 		_focused_pcam.priority = 0
 	_focused_pcam = pcam
 	pcam.priority = CUTSCENE_PRIORITY
+	camera_focus_changed.emit(true)
 	await _wait_tween(pcam)
 
 ## Trả về camera gameplay và chờ lia xong (thời gian = tween_resource của camera nhận lại).
@@ -97,6 +101,8 @@ func release_camera() -> void:
 	var host := _host()
 	if host:
 		await _wait_tween(host.get_active_pcam() as PhantomCamera3D)
+	if _focused_pcam == null:                    # trong lúc lia về chưa có cảnh khác chiếm lại
+		camera_focus_changed.emit(false)
 
 func _wait_tween(pcam: PhantomCamera3D) -> void:
 	if pcam == null:
