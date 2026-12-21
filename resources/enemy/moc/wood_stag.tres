@@ -250,12 +250,12 @@ min_phase = 2
 
 [sub_resource type="Resource" id="Resource_ur0kb"]
 script = ExtResource("8_0d1dp")
-below_health_ratio = 0.66
+below_health_ratio = 0.7
 metadata/_custom_type_script = "uid://chvgrbydp4o5k"
 
 [sub_resource type="Resource" id="Resource_a6e8p"]
 script = ExtResource("8_0d1dp")
-below_health_ratio = 0.33
+below_health_ratio = 0.4
 metadata/_custom_type_script = "uid://chvgrbydp4o5k"
 
 [resource]
@@ -263,7 +263,7 @@ script = ExtResource("3_data")
 id = &"wood_stag"
 display_name = "Mộc Hươu"
 element = 2
-max_health = 6000.0
+max_health = 10000.0
 defense = 10.0
 move_speed = 3.1
 lose_range = 60.0

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://crgjtevnmi2af"
+path="res://.godot/imported/drum_kick.mp3-d651db0d18d8c43aa2c65ecaa4db5e0d.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/final boss/drum_kick.mp3"
+dest_files=["res://.godot/imported/drum_kick.mp3-d651db0d18d8c43aa2c65ecaa4db5e0d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

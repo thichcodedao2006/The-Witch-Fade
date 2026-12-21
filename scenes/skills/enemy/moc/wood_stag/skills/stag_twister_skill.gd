@@ -51,6 +51,7 @@ func _tornado(pos: Vector3) -> void:
 	spr.global_position = pos + lift
 	spr.modulate.a = 0.0
 	spr.play(&"play")
+	_sfx_follow_node(&"stag_wind_hurricane", spr, true, life, fade_out)   # tiếng lốc bám theo từng cơn
 	var t := 0.0
 	var tk := 0.0
 	while t < life:

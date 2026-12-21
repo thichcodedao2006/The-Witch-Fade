@@ -13,6 +13,8 @@ func _ready() -> void:
 	visible = OS.has_feature("web") or OS.is_debug_build()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not OS.is_debug_build():                 # bản phát hành: tắt phím debug
+		return
 	if event is InputEventKey and event.pressed and event.keycode == KEY_F9:
 		visible = not visible
 

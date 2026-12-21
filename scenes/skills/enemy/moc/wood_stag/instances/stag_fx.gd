@@ -10,6 +10,8 @@ const DIR := "res://assets/monsters/moc/wood_stag/vfx_mh/"
 
 static var _meta: Dictionary = {}
 static var _frames: Dictionary = {}
+## Mã VFX đang nạp nền (mã → đường dẫn), xem preload_phase().
+static var _pending: Dictionary = {}
 
 static func _load_meta() -> void:
 	if not _meta.is_empty():
@@ -46,8 +48,34 @@ static func frames(c: String) -> SpriteFrames:
 	if c == "":
 		return null
 	if not _frames.has(c):
-		_frames[c] = load(DIR + "MH-%s_frames.tres" % c)
+		if _pending.has(c):
+			# Đã nạp nền xong thì lấy ngay; chưa xong thì chỉ chờ phần còn lại.
+			_frames[c] = ResourceLoader.load_threaded_get(_pending[c])
+			_pending.erase(c)
+		else:
+			_frames[c] = load(DIR + "MH-%s_frames.tres" % c)
 	return _frames[c]
+
+## Nạp nền (thread) SpriteFrames của 1 giai đoạn (0 = GĐ1 … 2 = GĐ3) cùng các mã không có hậu tố _pN.
+## Atlas VFX rất lớn (tới ~3000×4700, Lossless) → load() đồng bộ lúc chiêu dùng lần đầu làm khựng khung hình.
+## Không nạp cả 3 GĐ một lúc: atlas không nén chiếm nhiều VRAM.
+static func preload_phase(phase: int) -> void:
+	if phase < 0 or phase > 2:
+		return
+	_load_meta()
+	var suffix := "_p%d" % (phase + 1)
+	for key in _meta.keys():
+		var c := String(key)
+		var phased := c.length() > 3 and c.substr(c.length() - 3, 2) == "_p" and c.right(1).is_valid_int()
+		if phased and not c.ends_with(suffix):
+			continue
+		if _frames.has(c) or _pending.has(c):
+			continue
+		var path := DIR + "MH-%s_frames.tres" % c
+		if not ResourceLoader.exists(path):
+			continue
+		if ResourceLoader.load_threaded_request(path) == OK:
+			_pending[c] = path
 
 static func offset(c: String) -> Vector2:
 	var o: Array = meta(c).get("offset", [0, 0])

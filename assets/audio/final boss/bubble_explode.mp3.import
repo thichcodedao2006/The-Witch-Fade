@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d1dbl75uiu4s6"
+path="res://.godot/imported/bubble_explode.mp3-c8356c84f306da899728c29c6f4c3772.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/final boss/bubble_explode.mp3"
+dest_files=["res://.godot/imported/bubble_explode.mp3-c8356c84f306da899728c29c6f4c3772.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

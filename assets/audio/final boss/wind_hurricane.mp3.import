@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c1gs35xsrvucy"
+path="res://.godot/imported/wind_hurricane.mp3-9c09e9d99a2e3a28d251be21c2211cca.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/final boss/wind_hurricane.mp3"
+dest_files=["res://.godot/imported/wind_hurricane.mp3-9c09e9d99a2e3a28d251be21c2211cca.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

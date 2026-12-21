@@ -26,6 +26,8 @@ const HOST_PHYSICS_PRIORITY := 300
 @export_range(5.0, 90.0, 0.5) var fov := 30.0
 
 var pcam: PhantomCamera3D
+## Tầm nhìn xa của góc máy (m), đặt qua create().
+var far_dist := 400.0
 var _pos := Vector3.ZERO
 var _look := Vector3.FORWARD
 var _move_tw: Tween
@@ -53,10 +55,12 @@ static func set_gameplay_hud_hidden(from: Node, hidden: bool, duration := 0.4) -
 
 
 ## Tạo góc máy gắn vào owner_node (bị hủy cùng owner_node nếu cảnh bị ngắt giữa chừng).
-static func create(owner_node: Node, fov_deg := 30.0) -> CinematicCamera:
+## far_m: tầm nhìn xa (m). Góc quay ngang ở chỗ cao (đỉnh núi) với far lớn sẽ vẽ gần hết map → tụt FPS.
+static func create(owner_node: Node, fov_deg := 30.0, far_m := 400.0) -> CinematicCamera:
 	var c := CinematicCamera.new()
 	c.name = "CinematicCamera"
 	c.fov = fov_deg
+	c.far_dist = far_m
 	owner_node.add_child(c)
 	return c
 
@@ -71,7 +75,7 @@ func _ready() -> void:
 	var cam_res := Camera3DResource.new()
 	cam_res.fov = fov
 	cam_res.near = 0.3
-	cam_res.far = 400.0
+	cam_res.far = far_dist
 	pcam.camera_3d_resource = cam_res
 	var tw_res := PhantomCameraTween.new()
 	tw_res.duration = 0.9

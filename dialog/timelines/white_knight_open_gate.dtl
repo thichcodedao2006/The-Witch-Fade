@@ -1,0 +1,6 @@
+# Bạch Kị Sĩ — người chơi đã được Chủ thành cho phép vào rừng. Hắc Kị Sĩ đi mở cổng.
+
+white_knight (happy): À, ngài là người được [b][color=#7A1C3E]Chủ thành[/color][/b] cho phép vào [b][color=#1B5E3A]Rừng Mộc Linh[/color][/b].
+white_knight: Hắc Kị Sĩ, mở cổng cho ngài ấy!
+[signal arg="unflag:moc.forest_gate.opening"]
+[signal arg="flag:moc.forest_gate.opening"]

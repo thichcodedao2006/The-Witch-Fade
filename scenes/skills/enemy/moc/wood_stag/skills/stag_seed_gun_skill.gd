@@ -36,6 +36,7 @@ func _run(_dir: Vector3, _target: Vector3) -> void:
 	var none: Array[StatusData] = []
 	while left > 0.0:
 		var want := _dir_to(_target_pos())
+		AudioManager.play_at(&"stag_bullet", _mouth_pos())   # 1 tiếng mỗi loạt (2 nòng vẫn 1 tiếng)
 		for i in guns.size():
 			var turn := clampf(guns[i].signed_angle_to(want, Vector3.UP), -turn_step, turn_step)
 			guns[i] = _rot(guns[i], turn)

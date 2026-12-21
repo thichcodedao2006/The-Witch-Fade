@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://2ts6mb843buq"
+path="res://.godot/imported/background_transform.mp3-617ae8a530ec3c39ad8d6b6b42ccf4bc.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/final boss/background_transform.mp3"
+dest_files=["res://.godot/imported/background_transform.mp3-617ae8a530ec3c39ad8d6b6b42ccf4bc.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
