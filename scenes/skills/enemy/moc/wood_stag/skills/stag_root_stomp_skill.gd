@@ -43,6 +43,7 @@ func _run(_dir: Vector3, _target: Vector3) -> void:
 	_fx_ground_once("ART-SLAMG", to, slam_scale)
 	_fx_once("ART-SLAMA", to, slam_scale)
 	_shake(shake_amount)
+	AudioManager.play_at(&"stag_hit_impact_close", to)
 	_blast(to, _m(stomp_radius), data.get_power(_level), data.get_knockback(_level))
 	for j in root_count:
 		var a := TAU * j / root_count + root_angle

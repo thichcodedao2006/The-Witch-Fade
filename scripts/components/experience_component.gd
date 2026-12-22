@@ -22,6 +22,9 @@ const F_POINTS := "player.skill_points"
 @export var base_xp := 100.0
 @export var growth := 1.5
 @export var skill_points_per_level := 1
+## Nhân XP khi hạ quái (XP thưởng quest / vật phá được giữ nguyên).
+## Mở ulti cần cấp 10 (~11.100 XP); cả map Mộc gốc chỉ cho ~1.030 XP từ quái → ×10 để sớm thử được ulti.
+@export var enemy_xp_multiplier := 10.0
 
 func _ready() -> void:
 	EventBus.xp_granted.connect(_on_xp_granted)
@@ -78,7 +81,9 @@ func spend_skill_points(amount: int = 1) -> bool:
 
 # =================== Nội bộ ===================
 
-func _on_xp_granted(amount: int, _source: Object) -> void:
+func _on_xp_granted(amount: int, source: Object) -> void:
+	if source is EnemyCharacter:
+		amount = roundi(amount * enemy_xp_multiplier)
 	add_xp(amount)
 
 func _emit_all() -> void:

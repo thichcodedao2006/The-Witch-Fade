@@ -394,7 +394,8 @@ func set_held(on: bool) -> void:
 func _ensure_cinematic_active() -> void:
 	if _held:
 		super.set_held(false)
-	process_mode = Node.PROCESS_MODE_INHERIT
+	_freeze_until = 0.0
+	_refresh_process_mode()
 	if anim_player:
 		anim_player.process_mode = Node.PROCESS_MODE_PAUSABLE
 

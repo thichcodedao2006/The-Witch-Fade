@@ -1,0 +1,4 @@
+{
+  "_palette": { "path": "res://assets/monsters/moc/boar/spritesheets_idx/palette.png", "colors": [68] },
+  "boar_spritesheet.png": { "src": "res://assets/monsters/moc/boar/spritesheets/boar_spritesheet.png", "row": 0, "src_cell": [160, 160], "cell": [132, 160], "origin": [14, 0], "offset_delta": [0, 0] }
+}

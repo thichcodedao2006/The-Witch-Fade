@@ -32,6 +32,7 @@ func _run(_dir: Vector3, _target: Vector3) -> void:
 	var charge := _fx("CHARGE", head, charge_scale, false, charge_dur, true)
 	if charge:
 		charge.no_depth_test = true
+	var charge_sfx := _sfx_follow(&"stag_energy_charge")
 	var t := 0.0
 	while t < charge_dur:
 		if t < charge_dur * aim_ratio:
@@ -51,6 +52,9 @@ func _run(_dir: Vector3, _target: Vector3) -> void:
 		tele.queue_free()
 
 	_anim("beam")
+	_sfx_stop(charge_sfx, 0.1)
+	AudioManager.play_follow(&"stag_beam_start", s)
+	var loop_sfx := _sfx_follow(&"stag_beam_loop", true)
 	_shake(4.0)
 	var beam := StagBeam.beam(world(), _phase(), s.vfx_pixel_size)
 	_spawned.append(beam)
@@ -69,6 +73,7 @@ func _run(_dir: Vector3, _target: Vector3) -> void:
 		t += get_physics_process_delta_time()
 	if is_instance_valid(beam):
 		beam.queue_free()
+	_sfx_stop(loop_sfx, 0.25)
 	await _wait(after_wait)
 
 ## Đỉnh đầu (giữa hai gạc) ở tư thế giữ của anim "beam", theo hướng quay mặt về d.

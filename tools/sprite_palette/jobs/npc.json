@@ -1,0 +1,254 @@
+[
+ {
+  "palette": "res://assets/characters/npc/NPC08_phu_thuong_2/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/characters/npc/NPC08_phu_thuong_2/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/characters/npc/NPC08_phu_thuong_2/spritesheets/phu_thuong_2_spritesheet.png",
+    "dst": "res://assets/characters/npc/NPC08_phu_thuong_2/spritesheets_idx/phu_thuong_2_spritesheet.png",
+    "cell": 128,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
+  "palette": "res://assets/characters/npc_v1/NPC01_truong_lang/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/characters/npc_v1/NPC01_truong_lang/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/characters/npc_v1/NPC01_truong_lang/spritesheets/truong_lang_spritesheet.png",
+    "dst": "res://assets/characters/npc_v1/NPC01_truong_lang/spritesheets_idx/truong_lang_spritesheet.png",
+    "cell": 160,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
+  "palette": "res://assets/characters/npc_v1/NPC02_chu_thanh/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/characters/npc_v1/NPC02_chu_thanh/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/characters/npc_v1/NPC02_chu_thanh/spritesheets/chu_thanh_spritesheet.png",
+    "dst": "res://assets/characters/npc_v1/NPC02_chu_thanh/spritesheets_idx/chu_thanh_spritesheet.png",
+    "cell": 160,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
+  "palette": "res://assets/characters/npc_v1/NPC03_linh_canh_gia/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/characters/npc_v1/NPC03_linh_canh_gia/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/characters/npc_v1/NPC03_linh_canh_gia/spritesheets/linh_canh_gia_spritesheet.png",
+    "dst": "res://assets/characters/npc_v1/NPC03_linh_canh_gia/spritesheets_idx/linh_canh_gia_spritesheet.png",
+    "cell": 160,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
+  "palette": "res://assets/characters/npc_v1/NPC04_linh_canh_tre/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/characters/npc_v1/NPC04_linh_canh_tre/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/characters/npc_v1/NPC04_linh_canh_tre/spritesheets/linh_canh_tre_spritesheet.png",
+    "dst": "res://assets/characters/npc_v1/NPC04_linh_canh_tre/spritesheets_idx/linh_canh_tre_spritesheet.png",
+    "cell": 160,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
+  "palette": "res://assets/characters/npc_v1/NPC05_nghi_le/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/characters/npc_v1/NPC05_nghi_le/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/characters/npc_v1/NPC05_nghi_le/spritesheets/nghi_le_spritesheet.png",
+    "dst": "res://assets/characters/npc_v1/NPC05_nghi_le/spritesheets_idx/nghi_le_spritesheet.png",
+    "cell": 160,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
+  "palette": "res://assets/characters/npc_v1/NPC06_chu_thuong/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/characters/npc_v1/NPC06_chu_thuong/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/characters/npc_v1/NPC06_chu_thuong/spritesheets/chu_thuong_spritesheet.png",
+    "dst": "res://assets/characters/npc_v1/NPC06_chu_thuong/spritesheets_idx/chu_thuong_spritesheet.png",
+    "cell": 160,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
+  "palette": "res://assets/characters/npc_v1/NPC07_phu_thuong_1/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/characters/npc_v1/NPC07_phu_thuong_1/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/characters/npc_v1/NPC07_phu_thuong_1/spritesheets/phu_thuong_1_spritesheet.png",
+    "dst": "res://assets/characters/npc_v1/NPC07_phu_thuong_1/spritesheets_idx/phu_thuong_1_spritesheet.png",
+    "cell": 160,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
+  "palette": "res://assets/characters/npc_v1/NPC08_phu_thuong_2/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/characters/npc_v1/NPC08_phu_thuong_2/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/characters/npc_v1/NPC08_phu_thuong_2/spritesheets/phu_thuong_2_spritesheet.png",
+    "dst": "res://assets/characters/npc_v1/NPC08_phu_thuong_2/spritesheets_idx/phu_thuong_2_spritesheet.png",
+    "cell": 160,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
+  "palette": "res://assets/characters/npc_v1/NPC09_tho_thu_cong/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/characters/npc_v1/NPC09_tho_thu_cong/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/characters/npc_v1/NPC09_tho_thu_cong/spritesheets/tho_thu_cong_spritesheet.png",
+    "dst": "res://assets/characters/npc_v1/NPC09_tho_thu_cong/spritesheets_idx/tho_thu_cong_spritesheet.png",
+    "cell": 160,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
+  "palette": "res://assets/characters/npc_v1/NPC10_tho_moc/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/characters/npc_v1/NPC10_tho_moc/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/characters/npc_v1/NPC10_tho_moc/spritesheets/tho_moc_spritesheet.png",
+    "dst": "res://assets/characters/npc_v1/NPC10_tho_moc/spritesheets_idx/tho_moc_spritesheet.png",
+    "cell": 160,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
+  "palette": "res://assets/characters/npc_v1/NPC12_nguoi_hau/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/characters/npc_v1/NPC12_nguoi_hau/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/characters/npc_v1/NPC12_nguoi_hau/spritesheets/nguoi_hau_spritesheet.png",
+    "dst": "res://assets/characters/npc_v1/NPC12_nguoi_hau/spritesheets_idx/nguoi_hau_spritesheet.png",
+    "cell": 160,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
+  "palette": "res://assets/characters/npc_v1/NPC13_dan_nam_tre/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/characters/npc_v1/NPC13_dan_nam_tre/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/characters/npc_v1/NPC13_dan_nam_tre/spritesheets/dan_nam_tre_spritesheet.png",
+    "dst": "res://assets/characters/npc_v1/NPC13_dan_nam_tre/spritesheets_idx/dan_nam_tre_spritesheet.png",
+    "cell": 160,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
+  "palette": "res://assets/characters/npc_v1/NPC14_dan_nam_tre_2/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/characters/npc_v1/NPC14_dan_nam_tre_2/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/characters/npc_v1/NPC14_dan_nam_tre_2/spritesheets/dan_nam_tre_2_spritesheet.png",
+    "dst": "res://assets/characters/npc_v1/NPC14_dan_nam_tre_2/spritesheets_idx/dan_nam_tre_2_spritesheet.png",
+    "cell": 160,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
+  "palette": "res://assets/characters/npc_v1/NPC16_dan_nu_tre/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/characters/npc_v1/NPC16_dan_nu_tre/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/characters/npc_v1/NPC16_dan_nu_tre/spritesheets/dan_nu_tre_spritesheet.png",
+    "dst": "res://assets/characters/npc_v1/NPC16_dan_nu_tre/spritesheets_idx/dan_nu_tre_spritesheet.png",
+    "cell": 160,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
+  "palette": "res://assets/characters/npc_v1/NPC17_dan_nu_tre_2/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/characters/npc_v1/NPC17_dan_nu_tre_2/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/characters/npc_v1/NPC17_dan_nu_tre_2/spritesheets/dan_nu_tre_2_spritesheet.png",
+    "dst": "res://assets/characters/npc_v1/NPC17_dan_nu_tre_2/spritesheets_idx/dan_nu_tre_2_spritesheet.png",
+    "cell": 160,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
+  "palette": "res://assets/characters/npc_v1/NPC19_dan_ong_gia/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/characters/npc_v1/NPC19_dan_ong_gia/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/characters/npc_v1/NPC19_dan_ong_gia/spritesheets/dan_ong_gia_spritesheet.png",
+    "dst": "res://assets/characters/npc_v1/NPC19_dan_ong_gia/spritesheets_idx/dan_ong_gia_spritesheet.png",
+    "cell": 160,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
+  "palette": "res://assets/characters/npc_v1/NPC22_dan_ba_gia/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/characters/npc_v1/NPC22_dan_ba_gia/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/characters/npc_v1/NPC22_dan_ba_gia/spritesheets/dan_ba_gia_spritesheet.png",
+    "dst": "res://assets/characters/npc_v1/NPC22_dan_ba_gia/spritesheets_idx/dan_ba_gia_spritesheet.png",
+    "cell": 160,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ }
+]

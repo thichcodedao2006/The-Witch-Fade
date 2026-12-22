@@ -33,6 +33,7 @@ func _run(_dir: Vector3, _target: Vector3) -> void:
 	if storm:
 		storm.no_depth_test = true   # lốc bao quanh thân, không bị thân che
 		_spawned.append(storm)
+	_sfx_follow(&"stag_wind_blowing", true, storm_life, 0.25)
 	if not await _wait(release_time):
 		return
 	var d := _dir_to(_target_pos())
@@ -74,9 +75,9 @@ func _steer(leaves: Array[StagProjectile], gens: Array[int]) -> void:
 			alive = true
 			if t <= return_delay:
 				continue
-			var to : Vector3 = home - p.global_position
+			var to: Vector3 = home - p.global_position
 			to.y = 0.0
-			var dist := to.length()
+			var dist: float = to.length()
 			if dist > 0.001:
 				p._velocity += to / dist * _m(return_accel) * dt
 			p._velocity *= pow(return_damp, dt * 60.0)

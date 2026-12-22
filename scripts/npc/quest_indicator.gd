@@ -48,6 +48,8 @@ var _halo: Sprite3D
 const _HALO_TEX_SIZE := 128
 
 func _ready() -> void:
+	# NPC ở xa ngủ (DistanceSleep) thì dấu nhiệm vụ trên minimap vẫn phải cập nhật.
+	process_mode = Node.PROCESS_MODE_PAUSABLE
 	_npc = get_parent() as NPCCharacter
 	_base_y = position.y
 	if follow_prompt_point and _npc:

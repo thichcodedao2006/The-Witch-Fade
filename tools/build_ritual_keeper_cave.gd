@@ -16,7 +16,7 @@ const MESH_DIR := "res://assets/meshes/ritual_cave"
 const ENTRANCE_DIR := "res://scenes/objects/ritual_cave"
 const CAVE_SCENE_PATH := "res://levels/level1/ritual_keeper_cave.tscn"
 const ENTRANCE_SCENE_PATH := "res://scenes/objects/ritual_cave/ritual_cave_entrance.tscn"
-const WOOD_SCENE_PATH := "res://levels/level1/wood.tscn"
+const OUTSIDE_SCENE_PATH := "res://levels/level1/moc_linh_forest.tscn"
 
 const TEX_PLASTER_ALBEDO := "res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_Plaster_BaseColor.png"
 const TEX_PLASTER_NORMAL := "res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_Plaster_Normal.png"
@@ -1400,7 +1400,7 @@ static func _assemble_cave_scene(
 	exit_zone.collision_mask = 2
 	exit_zone.monitorable = false
 	exit_zone.set_script(load(TRANSITION_SCRIPT))
-	exit_zone.set(&"target_scene_path", WOOD_SCENE_PATH)
+	exit_zone.set(&"target_scene_path", OUTSIDE_SCENE_PATH)
 	exit_zone.set(&"target_spawn_id", "FromRitualCave")
 	exit_zone.set(&"play_transition_cutscene", true)
 	exit_zone.set(&"fade_color", Color.BLACK)

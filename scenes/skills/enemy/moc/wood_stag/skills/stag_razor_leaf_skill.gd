@@ -22,9 +22,11 @@ func _run(_dir: Vector3, _target: Vector3) -> void:
 	var storm := _fx(storm_code, s.global_position, storm_scale, false, storm_life, true)
 	if storm:
 		storm.no_depth_test = true   # artifact vẽ lốc ở lớp trước: bao quanh thân, không bị thân che
+	_sfx_follow(&"stag_wind_blowing", true, storm_life, 0.2)
 	if not await _wait(release_time):
 		return
 	var d := _dir_to(_target_pos())
+	AudioManager.play_at(&"stag_leaf_whoosh", _crown_pos())
 	for i in leaf_count:
 		var a := (i - (leaf_count - 1) * 0.5) * leaf_spread
 		_shoot("LEAF", &"crown", _rot(d, a), leaf_speed, leaf_speed * leaf_life,

@@ -34,6 +34,7 @@ func _run(_dir: Vector3, _target: Vector3) -> void:
 		storm.play(&"play")
 		_spawned.append(storm)
 		StagFx.fade_out(storm, storm_life, 0.3)
+	_sfx_follow(&"stag_wind_blowing", true, storm_life, 0.3)
 	var none: Array[StatusData] = []
 	var left := fire_time
 	var k := 0

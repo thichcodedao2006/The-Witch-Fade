@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://w84cc6o70ogy"
+path="res://.godot/imported/taiko_drum_2.mp3-84270bd6df4315492d8a37c309899241.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/final boss/taiko_drum_2.mp3"
+dest_files=["res://.godot/imported/taiko_drum_2.mp3-84270bd6df4315492d8a37c309899241.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

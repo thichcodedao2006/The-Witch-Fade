@@ -3,6 +3,8 @@ extends Node3D
 @onready var player: Node3D = $Player
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not OS.is_debug_build():                 # bản phát hành: tắt phím debug
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
 			KEY_F1: _hit_all(32.0, Constants.Element.HOA, "Tàn Lửa")

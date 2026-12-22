@@ -1,0 +1,4 @@
+{
+  "_palette": { "path": "res://assets/characters/npc_v1/NPC19_dan_ong_gia/spritesheets_idx/palette.png", "colors": [47] },
+  "dan_ong_gia_spritesheet.png": { "src": "res://assets/characters/npc_v1/NPC19_dan_ong_gia/spritesheets/dan_ong_gia_spritesheet.png", "row": 0, "src_cell": [160, 160], "cell": [160, 160], "origin": [0, 0], "offset_delta": [0, 0] }
+}

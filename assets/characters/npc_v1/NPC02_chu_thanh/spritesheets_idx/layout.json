@@ -1,0 +1,4 @@
+{
+  "_palette": { "path": "res://assets/characters/npc_v1/NPC02_chu_thanh/spritesheets_idx/palette.png", "colors": [47] },
+  "chu_thanh_spritesheet.png": { "src": "res://assets/characters/npc_v1/NPC02_chu_thanh/spritesheets/chu_thanh_spritesheet.png", "row": 0, "src_cell": [160, 160], "cell": [82, 152], "origin": [39, 4], "offset_delta": [0, 0] }
+}

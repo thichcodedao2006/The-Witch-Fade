@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bb2mwwb6qfje1"
+path="res://.godot/imported/laser_beam_loop.mp3-d4ee3491052d4db65abd751d527e8d51.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/final boss/laser_beam_loop.mp3"
+dest_files=["res://.godot/imported/laser_beam_loop.mp3-d4ee3491052d4db65abd751d527e8d51.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

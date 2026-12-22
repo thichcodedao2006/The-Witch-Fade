@@ -1,6 +1,6 @@
 [gd_resource type="AnimationLibrary" format=3 uid="uid://dv4kx55e6shwh"]
 
-[ext_resource type="Texture2D" uid="uid://i82joiyd8fmr" path="res://assets/characters/npc_v1/NPC13_dan_nam_tre/spritesheets/dan_nam_tre_spritesheet.png" id="1_sheet"]
+[ext_resource type="Texture2D" uid="uid://n7c6b75bdhrn" path="res://assets/characters/npc_v1/NPC13_dan_nam_tre/spritesheets_idx/dan_nam_tre_spritesheet.png" id="1_sheet"]
 
 [sub_resource type="Animation" id="Animation_carry_box_down"]
 resource_name = "carry_box_down"

@@ -23,7 +23,8 @@ extends Node3D
 ## Mọi góc máy tính tương đối theo BossSpawnPoint / vị trí người chơi nên không cần node camera trong scene;
 ## intro_cam (nếu gán) chỉ dùng làm vị trí góc toàn cảnh lúc trời tối sầm.
 
-@export var wood_stag_scene: PackedScene
+## Đường dẫn chứ không phải PackedScene: gán PackedScene thì boss (hơn 170 MB ảnh) bị nạp cùng map dù chưa gặp.
+@export_file("*.tscn") var wood_stag_scene_path := "res://scenes/enemy/moc/wood_stag/wood_stag.tscn"
 @export var boss_spawn_point: Marker3D
 @export var trigger_area: Area3D
 @export var barrier: BossArenaBarrier
@@ -68,6 +69,9 @@ extends Node3D
 
 @export_group("Máy quay")
 @export_range(5.0, 90.0, 0.5) var cam_fov := 30.0
+## Tầm nhìn xa của máy quay cutscene (m). Nhỏ lại để cảnh quay ngang về cổng rễ không vẽ cả khu rừng
+## dưới chân núi (CinematicCamera mặc định 400 m). Thấy rừng xa bị cắt cụt thì tăng lên 140–160.
+@export var cinematic_far := 110.0
 ## Góc qua vai lúc bước vào đỉnh: lùi sau người chơi / cao / lệch ngang (dương = lệch về phía +Z, phía camera gameplay).
 @export var shoulder_back := 7.0
 @export var shoulder_height := 3.3
@@ -163,6 +167,7 @@ const MUSIC_KEYS: Array[StringName] = [MUSIC_TENSION, MUSIC_SILENCE, MUSIC_BOSS_
 	MUSIC_P3_SILENCE, MUSIC_P3_FIGHT]
 
 var _boss: EnemyCharacter = null
+var _boss_scene: PackedScene = null
 var _fight_started: bool = false
 var _dimmed_by_us: bool = false
 var _storm: StagStormSky = null
@@ -182,6 +187,8 @@ func _ready() -> void:
 		EventBus.entity_died.connect(_on_entity_died)
 	if not EventBus.flag_changed.is_connected(_on_tension_flag_changed):
 		EventBus.flag_changed.connect(_on_tension_flag_changed)
+	if _boss_is_next():
+		ensure_boss_loaded()
 	# Deferred: chạy sau AreaAudio._ready() để đè nhạc khu (load save / hồi sinh khi đã xong nghi lễ).
 	call_deferred("_sync_tension_audio")
 
@@ -190,6 +197,9 @@ func _exit_tree() -> void:
 	# AudioManager là autoload: nhạc đè sống qua đổi scene → gỡ hết. Vào lại wood.tscn thì _ready bật lại.
 	# Gỡ khóa dưới trước, khóa trên cùng sau cùng → chỉ chuyển bài 1 lần.
 	_pop_all_music(0.5)
+	# Đã nạp sẵn mà chưa dùng: nhận về rồi bỏ, nếu không ResourceLoader giữ boss trong bộ nhớ mãi.
+	if _boss_scene == null and ResourceLoader.load_threaded_get_status(wood_stag_scene_path) == ResourceLoader.THREAD_LOAD_LOADED:
+		ResourceLoader.load_threaded_get(wood_stag_scene_path)
 	if _dimmed_by_us:
 		_dimmed_by_us = false
 		ScreenFX.undim(0.15)
@@ -212,8 +222,8 @@ func _on_trigger_entered(body: Node3D) -> void:
 		return
 	if defeat_flag != "" and WorldState.is_set(defeat_flag):
 		return
-	if wood_stag_scene == null:
-		push_warning("SummitWoodStagController: chưa gán wood_stag_scene")
+	if not ResourceLoader.exists(wood_stag_scene_path):
+		push_warning("SummitWoodStagController: không có scene boss '%s'" % wood_stag_scene_path)
 		return
 
 	_fight_started = true
@@ -232,6 +242,9 @@ func _on_trigger_entered(body: Node3D) -> void:
 func _play_first_summon_intro(player: Node3D) -> void:
 	var world := _world()
 	var spawn := _spawn_position()
+	# Nạp nền VFX GĐ1 + GĐ2 trong lúc chiếu cutscene → chiêu đầu tiên trong trận không khựng.
+	StagFx.preload_phase(0)
+	StagFx.preload_phase(1)
 	_begin_cutscene(player, true)
 	# Bước qua ranh giới: nhạc căng thẳng nhỏ dần rồi tắt hẳn
 	AudioManager.push_music(MUSIC_SILENCE, null, 0.0, tension_fade_out)
@@ -247,7 +260,7 @@ func _play_first_summon_intro(player: Node3D) -> void:
 	var shoulder := -approach * shoulder_back + Vector3.UP * shoulder_height + lateral * shoulder_side
 	var empty_look := spawn + Vector3.UP * 0.6
 
-	var cam := CinematicCamera.create(self, cam_fov)
+	var cam := CinematicCamera.create(self, cam_fov, cinematic_far)
 	await cam.begin(player.global_position + shoulder, empty_look, 1.1)
 	if not _alive():
 		return
@@ -436,6 +449,8 @@ func _play_short_reengage(player: Node3D) -> void:
 	# Giữ camera gameplay, không thoại: rào khóa, trời tối, mảnh gỗ ghép nhanh rồi vỡ (~4 s).
 	var world := _world()
 	var spawn := _spawn_position()
+	StagFx.preload_phase(0)
+	StagFx.preload_phase(1)
 	_begin_cutscene(player, false)
 	_push_boss_appear_music(0.6)
 	_dimmed_by_us = true
@@ -478,9 +493,31 @@ func _play_short_reengage(player: Node3D) -> void:
 
 # ============================== Mộc Hươu ==============================
 
+## Nghi lễ đã xong và boss chưa bị hạ: người chơi sắp lên đỉnh núi.
+func _boss_is_next() -> bool:
+	return (ritual_done_flag == "" or WorldState.is_set(ritual_done_flag)) \
+		and not (defeat_flag != "" and WorldState.is_set(defeat_flag))
+
+
+## Nạp scene boss một lần và giữ lại tới khi hạ boss. Trên PC chỉ bắt đầu nạp ở luồng nền, gọi với
+## wait = true (ngay trước khi sinh boss) thì chờ nạp xong. Trên web nạp luôn ở luồng chính (xem AreaLoader).
+func ensure_boss_loaded(wait := false) -> void:
+	if _boss_scene != null:
+		return
+	var status := ResourceLoader.load_threaded_get_status(wood_stag_scene_path)
+	if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS or status == ResourceLoader.THREAD_LOAD_LOADED:
+		if wait:
+			_boss_scene = ResourceLoader.load_threaded_get(wood_stag_scene_path) as PackedScene
+	elif wait or OS.has_feature("web"):
+		_boss_scene = load(wood_stag_scene_path) as PackedScene
+	else:
+		ResourceLoader.load_threaded_request(wood_stag_scene_path)
+
+
 ## Sinh Mộc Hươu ẩn (chưa hiện), đứng yên quay mặt xuống, chờ các mảnh gỗ ghép xong.
 func _spawn_boss_hidden(spawn_pos: Vector3) -> void:
-	var stag := wood_stag_scene.instantiate() as EnemyCharacter
+	ensure_boss_loaded(true)
+	var stag := _boss_scene.instantiate() as EnemyCharacter if _boss_scene else null
 	if stag == null:
 		return
 	add_child(stag)
@@ -493,7 +530,10 @@ func _spawn_boss_hidden(spawn_pos: Vector3) -> void:
 	_boss = stag
 	if stag.has_signal(&"phase_changed"):
 		stag.phase_changed.connect(_on_boss_phase_changed)
-	if stag.has_signal(&"final_cocoon_burst"):
+	# Nhạc GĐ3 vào sau khi cảnh chuyển GĐ3 xong hẳn (giữ góc máy + aura), không phải ngay lúc kén vỡ.
+	if stag.has_signal(&"final_phase3_ready"):
+		stag.connect(&"final_phase3_ready", _on_boss_cocoon_burst)
+	elif stag.has_signal(&"final_cocoon_burst"):
 		stag.connect(&"final_cocoon_burst", _on_boss_cocoon_burst)
 	var spr := _boss_sprite()
 	if spr != null:
@@ -589,6 +629,7 @@ func _on_entity_died(entity: Node, _killer: Node) -> void:
 
 func _handle_boss_defeated() -> void:
 	WorldState.set_flag(defeat_flag, true)
+	_boss_scene = null
 	ScreenFX.flash(0.75, 0.70, Color(0.64, 1.0, 0.82))
 	ScreenFX.shake(7.5)
 
@@ -679,6 +720,8 @@ func _stop_storm(time: float) -> void:
 func _on_tension_flag_changed(flag: String, _value: Variant) -> void:
 	if flag == ritual_done_flag or flag == defeat_flag:
 		_sync_tension_audio()
+		if _boss_is_next():
+			ensure_boss_loaded()
 
 
 ## Đã xong nghi lễ mà chưa hạ Mộc Hươu (và chưa vào cutscene đỉnh núi): bật nhạc căng thẳng.
@@ -698,9 +741,21 @@ func start_tension_audio(fade := 2.0) -> void:
 	_set_ambience_muted(true, fade)
 
 
+## Nhạc Mộc Hươu xuất hiện chỉ phát 1 lần (không lặp), dù file import đang bật loop.
+var _boss_appear_once: AudioStream = null
+
 func _push_boss_appear_music(fade: float) -> void:
-	if boss_appear_music != null:
-		AudioManager.push_music(MUSIC_BOSS_APPEAR, boss_appear_music, boss_appear_music_db, fade)
+	if boss_appear_music == null:
+		return
+	if _boss_appear_once == null:
+		_boss_appear_once = boss_appear_music.duplicate()
+		if _boss_appear_once is AudioStreamMP3:
+			(_boss_appear_once as AudioStreamMP3).loop = false
+		elif _boss_appear_once is AudioStreamOggVorbis:
+			(_boss_appear_once as AudioStreamOggVorbis).loop = false
+		elif _boss_appear_once is AudioStreamWAV:
+			(_boss_appear_once as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_DISABLED
+	AudioManager.push_music(MUSIC_BOSS_APPEAR, _boss_appear_once, boss_appear_music_db, fade)
 
 
 ## Vào trận: đoạn start phát hết thì AudioStreamInteractive tự nhảy sang đoạn loop.
@@ -719,11 +774,13 @@ func _get_boss_fight_stream() -> AudioStream:
 
 ## GĐ2 bị hạ (phase 1 → 2, cảnh chuyển GĐ3 bắt đầu): nhạc trận nhỏ dần rồi tắt hẳn.
 func _on_boss_phase_changed(new_phase: int) -> void:
+	# Vừa sang GĐ mới → nạp nền VFX của GĐ kế tiếp (GĐ hiện tại đã nạp từ trước).
+	StagFx.preload_phase(new_phase + 1)
 	if new_phase >= 2 and _boss_valid() and not WorldState.is_set(defeat_flag):
 		AudioManager.push_music(MUSIC_P3_SILENCE, null, 0.0, phase3_silence_fade)
 
 
-## Kén vỡ, Mộc Hươu GĐ3 hiện ra: phát nhạc GĐ3 (start 1 lần → loop).
+## Cảnh chuyển GĐ3 xong (kén vỡ + giữ góc máy, aura đã nhỏ lại): phát nhạc GĐ3 (start 1 lần → loop).
 func _on_boss_cocoon_burst() -> void:
 	if phase3_music_delay > 0.0:
 		await get_tree().create_timer(phase3_music_delay).timeout

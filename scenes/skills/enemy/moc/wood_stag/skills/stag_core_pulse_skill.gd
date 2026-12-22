@@ -42,6 +42,7 @@ func _ring_wave(speed: float) -> void:
 	var center := _ground(s.global_position)
 	var phase := _phase()
 	StagWaveRing.spawn(world(), center, phase, speed, ring_max_r, _m(1.0))
+	AudioManager.play_at(&"stag_energy_release", center)
 	var r := 0.0
 	while r <= ring_max_r:
 		await get_tree().physics_frame

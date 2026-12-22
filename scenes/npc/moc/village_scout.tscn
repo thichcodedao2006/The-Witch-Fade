@@ -4,7 +4,16 @@
 [ext_resource type="Script" uid="uid://5ovg3aj7e1ly" path="res://scripts/npc/land/land_npc.gd" id="2_land"]
 [ext_resource type="Resource" uid="uid://c25trca1h0f0d" path="res://resources/npc/moc/village_scout.tres" id="3_data"]
 [ext_resource type="AnimationLibrary" uid="uid://u47lfftsc5r0" path="res://assets/characters/npc_v1/NPC14_dan_nam_tre_2/animations/dan_nam_tre_2_animations.tres" id="4_l6kfr"]
-[ext_resource type="Texture2D" uid="uid://bsft7io05duea" path="res://assets/characters/npc_v1/NPC14_dan_nam_tre_2/spritesheets/dan_nam_tre_2_spritesheet.png" id="5_5ik41"]
+[ext_resource type="Texture2D" uid="uid://dooxjp608d2dj" path="res://assets/characters/npc_v1/NPC14_dan_nam_tre_2/spritesheets_idx/dan_nam_tre_2_spritesheet.png" id="5_5ik41"]
+[ext_resource type="Shader" uid="uid://w225cn5t2t5h" path="res://assets/shaders/npc/sprite_palette_lit.gdshader" id="palette_shader"]
+[ext_resource type="Texture2D" uid="uid://mn4gy62a6mbp" path="res://assets/characters/npc_v1/NPC14_dan_nam_tre_2/spritesheets_idx/palette.png" id="palette"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_palette"]
+render_priority = 0
+shader = ExtResource("palette_shader")
+shader_parameter/sprite_texture = ExtResource("5_5ik41")
+shader_parameter/palette = ExtResource("palette")
+shader_parameter/palette_row = 0
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.34
@@ -34,6 +43,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34973454, 0)
 libraries/ = ExtResource("4_l6kfr")
 
 [node name="Sprite3D" parent="." index="4" unique_id=680664117]
+material_override = SubResource("ShaderMaterial_palette")
 offset = Vector2(0, 56)
 texture = ExtResource("5_5ik41")
 hframes = 16

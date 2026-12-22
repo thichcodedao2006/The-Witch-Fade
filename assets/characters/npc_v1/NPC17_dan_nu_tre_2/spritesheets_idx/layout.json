@@ -1,0 +1,4 @@
+{
+  "_palette": { "path": "res://assets/characters/npc_v1/NPC17_dan_nu_tre_2/spritesheets_idx/palette.png", "colors": [50] },
+  "dan_nu_tre_2_spritesheet.png": { "src": "res://assets/characters/npc_v1/NPC17_dan_nu_tre_2/spritesheets/dan_nu_tre_2_spritesheet.png", "row": 0, "src_cell": [160, 160], "cell": [84, 148], "origin": [38, 6], "offset_delta": [0, 0] }
+}

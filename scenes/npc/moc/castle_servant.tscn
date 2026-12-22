@@ -3,7 +3,16 @@
 [ext_resource type="PackedScene" uid="uid://b3r8bwpvfeod3" path="res://scenes/npc/npc_base.tscn" id="1_base"]
 [ext_resource type="Resource" uid="uid://cwpu88bfy16si" path="res://resources/npc/moc/castle_servant.tres" id="2_data"]
 [ext_resource type="AnimationLibrary" uid="uid://d0a6qbajkinrh" path="res://assets/characters/npc_v1/NPC12_nguoi_hau/animations/nguoi_hau_animations.tres" id="3_brjo1"]
-[ext_resource type="Texture2D" uid="uid://8r15k3elcdmx" path="res://assets/characters/npc_v1/NPC12_nguoi_hau/spritesheets/nguoi_hau_spritesheet.png" id="4_wukrr"]
+[ext_resource type="Texture2D" uid="uid://ddcsyh442y1ka" path="res://assets/characters/npc_v1/NPC12_nguoi_hau/spritesheets_idx/nguoi_hau_spritesheet.png" id="4_wukrr"]
+[ext_resource type="Shader" uid="uid://w225cn5t2t5h" path="res://assets/shaders/npc/sprite_palette_lit.gdshader" id="palette_shader"]
+[ext_resource type="Texture2D" uid="uid://hwwjeqhti14e" path="res://assets/characters/npc_v1/NPC12_nguoi_hau/spritesheets_idx/palette.png" id="palette"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_palette"]
+render_priority = 0
+shader = ExtResource("palette_shader")
+shader_parameter/sprite_texture = ExtResource("4_wukrr")
+shader_parameter/palette = ExtResource("palette")
+shader_parameter/palette_row = 0
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.32
@@ -26,6 +35,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25454414, 0)
 libraries/ = ExtResource("3_brjo1")
 
 [node name="Sprite3D" parent="." index="4" unique_id=680664117]
+material_override = SubResource("ShaderMaterial_palette")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 offset = Vector2(0, 56)
 texture = ExtResource("4_wukrr")

@@ -37,12 +37,18 @@ func _run(_dir: Vector3, _target: Vector3) -> void:
 		charge.no_depth_test = true
 		charge.scale = Vector3.ONE * (charge_from / charge_to)
 		charge.create_tween().tween_property(charge, "scale", Vector3.ONE, tele_time)
-	_pod(origin + d * _m(2.2), pod_scale)
-	_pod(origin + d * _m(3.8), pod_scale * 0.8)
+	var pods: Array[Vector3] = [origin + d * _m(2.2), origin + d * _m(3.8)]
+	_pod(pods[0], pod_scale)
+	_pod(pods[1], pod_scale * 0.8)
+	AudioManager.play_at(&"stag_seed_grow_2", pods[0])
+	AudioManager.play_at(&"stag_seed_grow_2", pods[1])
 	if not await _wait(tele_time):
 		return
 	_anim("beam")
 	_shake(2.0)
+	# 2 vỏ bào tử nổ ra cùng lúc phun bào tử.
+	AudioManager.play_at(&"stag_seed_explode", pods[0])
+	AudioManager.play_at(&"stag_seed_explode", pods[1])
 	var haze := StagMarker.new()
 	world().add_child(haze)
 	haze.cone_outline(_ground(origin), d, L, half_angle, HEX, spray_life, 0.35, 0.0, 0.0)

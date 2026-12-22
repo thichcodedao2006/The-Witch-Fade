@@ -1,6 +1,6 @@
 [gd_resource type="AnimationLibrary" format=3 uid="uid://eacax1oo0tlk"]
 
-[ext_resource type="Texture2D" uid="uid://tmfhpdvyfnfs" path="res://assets/characters/npc_v1/NPC03_linh_canh_gia/spritesheets/linh_canh_gia_spritesheet.png" id="1_sheet"]
+[ext_resource type="Texture2D" uid="uid://bbldaup8ab04y" path="res://assets/characters/npc_v1/NPC03_linh_canh_gia/spritesheets_idx/linh_canh_gia_spritesheet.png" id="1_sheet"]
 
 [sub_resource type="Animation" id="Animation_alert_down"]
 resource_name = "alert_down"

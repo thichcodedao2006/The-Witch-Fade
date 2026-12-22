@@ -23,6 +23,12 @@ var _level := 1
 var _running := false
 var _cancelled := false
 var _spawned: Array[Node] = []
+## Âm thanh bám boss của chiêu: _sfx tắt khi chiêu kết thúc / bị hủy; _sfx_timed tự tắt theo life,
+## chỉ bị cắt sớm khi chiêu bị hủy.
+var _sfx: Array[AudioStreamPlayer3D] = []
+var _sfx_timed: Array[AudioStreamPlayer3D] = []
+## Bản sao stream đã bật loop (dùng chung, tránh duplicate mỗi lần phát).
+static var _loop_streams: Dictionary = {}
 
 func is_running() -> bool:
 	return _running
@@ -270,13 +276,105 @@ func _lob(to: Vector3, t: float, mult := 1.0) -> ThrowArc:
 		body.pixel_size = _px(mult)
 		body.play(&"play")
 	var from := _crown_pos()
+	AudioManager.play_at(&"stag_throw_seed", from)
 	add_to_world(arc, from)
 	arc.launch(from, _ground(to))
 	if body:
 		StagSeedTrail.follow(world(), body, _phase(), s.vfx_pixel_size)   # vệt bay như MHV.trail
 	return arc
 
+# =================== Âm thanh ===================
+
+## Phát cue id (SoundLibrary) bám theo boss. loop: lặp tới khi _sfx_stop / chiêu kết thúc.
+## life > 0: tự nhỏ dần rồi tắt sau life giây (vd. bằng thời gian sống của lốc lá).
+func _sfx_follow(id: StringName, loop := false, life := -1.0, fade := 0.3) -> AudioStreamPlayer3D:
+	if not is_instance_valid(s):
+		return null
+	var p := AudioManager.play_at(id, s.global_position)
+	if p == null:
+		return null
+	p.set_meta(&"follow", s)
+	if loop:
+		var st := _looping(p.stream)
+		if st != p.stream:
+			var pos := p.get_playback_position()
+			p.stream = st
+			p.play(pos)
+	p.set_meta(&"stag_t", p.get_meta(&"t", 0))
+	if life > 0.0:
+		_fade_stop(p, fade, maxf(life - fade, 0.0))
+		_sfx_timed.append(p)
+	else:
+		_sfx.append(p)
+	return p
+
+## Như _sfx_follow nhưng bám một node khác (lốc, khối bay…), không gắn với chiêu: node bị xóa thì tiếng tắt.
+## life > 0: tự nhỏ dần trong fade giây cuối.
+func _sfx_follow_node(id: StringName, node: Node3D, loop := false, life := -1.0, fade := 0.3) -> AudioStreamPlayer3D:
+	if node == null or not is_instance_valid(node):
+		return null
+	var p := AudioManager.play_at(id, node.global_position)
+	if p == null:
+		return null
+	p.set_meta(&"follow", node)
+	if loop:
+		var st := _looping(p.stream)
+		if st != p.stream:
+			var pos := p.get_playback_position()
+			p.stream = st
+			p.play(pos)
+	p.set_meta(&"stag_t", p.get_meta(&"t", 0))
+	if life > 0.0:
+		_fade_stop(p, fade, maxf(life - fade, 0.0))
+	return p
+
+## Tắt nhỏ dần một tiếng do _sfx_follow phát.
+func _sfx_stop(p: AudioStreamPlayer3D, fade := 0.2) -> void:
+	_sfx.erase(p)
+	_sfx_timed.erase(p)
+	_fade_stop(p, fade)
+
+## Nhỏ dần rồi dừng (sau delay giây). Player đã bị AudioManager tái dùng cho tiếng khác thì bỏ qua.
+static func _fade_stop(p: AudioStreamPlayer3D, fade: float, delay := 0.0) -> void:
+	if p == null or not is_instance_valid(p) or not p.playing:
+		return
+	if int(p.get_meta(&"t", 0)) != int(p.get_meta(&"stag_t", -1)):
+		return
+	var old: Variant = p.get_meta(&"fade", null)
+	if old is Tween and (old as Tween).is_valid():
+		(old as Tween).kill()
+	var tw := p.create_tween()
+	if delay > 0.0:
+		tw.tween_interval(delay)
+	tw.tween_property(p, "volume_db", -80.0, maxf(fade, 0.01))
+	tw.tween_callback(p.stop)
+	p.set_meta(&"fade", tw)      # AudioManager tái dùng player thì tự hủy tween này
+
+static func _looping(st: AudioStream) -> AudioStream:
+	if st == null:
+		return st
+	if _loop_streams.has(st):
+		return _loop_streams[st]
+	var dup := st.duplicate()
+	if dup is AudioStreamMP3:
+		(dup as AudioStreamMP3).loop = true
+	elif dup is AudioStreamOggVorbis:
+		(dup as AudioStreamOggVorbis).loop = true
+	elif dup is AudioStreamWAV:
+		(dup as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD
+	else:
+		return st
+	_loop_streams[st] = dup
+	return dup
+
 func _cleanup() -> void:
+	for p in _sfx:
+		_fade_stop(p, 0.2)
+	_sfx.clear()
+	if _cancelled:
+		for p in _sfx_timed:
+			_fade_stop(p, 0.2)
+	_sfx_timed.clear()
 	for n in _spawned:
 		if is_instance_valid(n) and not n.is_queued_for_deletion():
 			# Vạch báo / VFX tự hủy theo thời gian; chỉ dọn ngay khi chiêu bị hủy.

@@ -42,3 +42,17 @@ SFX:
 + NPC nam: man_voice_dialog
 + NPC nữ: woman_voice_dialog
 + Thực thể (???): entity_voice_dialog
+
+
+- Skill boss Mộc Hươu:
+	+ deer_grunt: kêu random sau 1 khoảng thời gian
+	+ enery_charge: play khi hươu đang tích năng lượng cho các đòn bắn tia
+	+ heavy_beam_start: play 1 lần khi tia được bắn ra
+	+ whoose_leaf: play đối với các đạn lá ở giai đoạn 1 boss Mộc Hươu
+	+ beam_loop: play liên tục khi cột năng lượng của chiêu bắn tia còn
+	+ wind_blowing: xuất hiện khi có các hiệu ứng lốc xoáy bao quanh hươu.
+	+ throw_seed: dành cho các chiêu ném hạt của mộc hươu
+	+ land_seed: khi hạt mộc hươu ném ra chạm xuống đất
+	+ small_tree_grow: hạt mọc ra thành cây
+	+ bubble_explode: khi cây nổ ra thì phát tiếng này
+	+ hit_impact_close: xài cho đòn đánh thường gần của mộc hươu

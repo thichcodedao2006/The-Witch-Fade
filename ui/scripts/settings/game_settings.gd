@@ -21,6 +21,7 @@ const BIND_GROUPS := [
 		[&"item_1", "Ô dùng nhanh 1"], [&"item_2", "Ô dùng nhanh 2"]]],
 	["Tương tác", [[&"interact", "Tương tác"]]],
 	["Mở sổ & bản đồ", [[&"open_book", "Sổ phù thủy"], [&"open_map", "Bản đồ"]]],
+	["Giao diện", [[&"toggle_hud", "Ẩn / hiện HUD"]]],
 ]
 
 @export var music_sample: AudioStream

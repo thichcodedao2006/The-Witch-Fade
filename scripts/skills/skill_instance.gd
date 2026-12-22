@@ -17,6 +17,8 @@ extends Node
 @export var follow_sprite_feet := true
 ## Hàng pixel của bàn chân trong ô sprite người dùng (ô 160, chân ở hàng 136).
 @export var sprite_feet_row := 136.0
+## Cạnh ô của sheet gốc mà sprite_feet_row tính theo. Không đọc từ ảnh được: sheet 8-bit đã cắt viền quanh tâm ô.
+const SPRITE_CELL := 160.0
 
 var data: SkillData
 var caster: BaseCharacter
@@ -150,10 +152,7 @@ func _visual_feet_offset() -> Vector3:
 	var cam := get_viewport().get_camera_3d()
 	if spr == null or cam == null:
 		return Vector3.ZERO
-	var cell_h := 160.0
-	if spr.texture:
-		cell_h = spr.texture.get_height() / float(maxi(spr.vframes, 1))
-	var below_px := sprite_feet_row - cell_h * 0.5 - spr.offset.y
+	var below_px := sprite_feet_row - SPRITE_CELL * 0.5 - spr.offset.y
 	var cb := cam.global_transform.basis
 	var feet := spr.global_position - cb.y.normalized() * below_px * spr.pixel_size
 	var view := -cb.z.normalized()

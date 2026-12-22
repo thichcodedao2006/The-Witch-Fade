@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3]
+
+[ext_resource type="Script" uid="uid://db4u6jdu8mgbc" path="res://scripts/audio/sound_cue.gd" id="1_cue"]
+[ext_resource type="AudioStream" uid="uid://bb2mwwb6qfje1" path="res://assets/audio/final boss/laser_beam_loop.mp3" id="2_snd"]
+
+[resource]
+script = ExtResource("1_cue")
+streams = Array[AudioStream]([ExtResource("2_snd")])
+volume_db = -2.0
+random_pitch = 0.0
+max_instances = 1
+min_interval = 0.1
+steal_oldest = true
+max_distance = 60.0
+unit_size = 12.0
+metadata/_custom_type_script = "uid://db4u6jdu8mgbc"

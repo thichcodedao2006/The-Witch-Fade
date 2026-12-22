@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bcud1ji6joi3x"
+path="res://.godot/imported/land_seed.mp3-b83bbf1f7dbe4f1fa7150b49a9cefc09.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/final boss/land_seed.mp3"
+dest_files=["res://.godot/imported/land_seed.mp3-b83bbf1f7dbe4f1fa7150b49a9cefc09.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

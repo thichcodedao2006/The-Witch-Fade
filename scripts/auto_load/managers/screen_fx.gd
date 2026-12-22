@@ -10,6 +10,18 @@ const SUN_GROUP := &"sun"
 var _light_energy: Dictionary = {}     # đèn -> cường độ gốc
 var _ambient := -1.0
 var _dim := 0.0     
+## Mức tối nền giữ lâu (vd. trời tối dần theo giai đoạn boss): undim() trả về mức này thay vì sáng hẳn.
+var _base_dim := 0.0
+## Mức tối do dim_world() yêu cầu (ulti, cutscene); thế giới tối theo max(_req_dim, _base_dim).
+var _req_dim := 0.0
+var _ambient_env: Environment
+## Bầu trời: stylized_sky.gdshader đọc global sky_dim / sky_tint; sky khác (ProceduralSkyMaterial…)
+## thì giảm Environment.background_energy_multiplier.
+var _sky_dim := 0.0
+var _sky_tint := Color.WHITE
+var _sky_tween: Tween
+var _bg_energy := -1.0
+var _bg_env: Environment
 var _freeze_until := 0.0
 var _freezing := false  
 var _flash_rect: ColorRect
@@ -32,7 +44,11 @@ var _cam_delta := Transform3D.IDENTITY
 
 func _ready() -> void:
 	process_priority = 1000             # chạy sau camera rig / PhantomCameraHost (300)
+	_ensure_global(&"sky_dim", RenderingServer.GLOBAL_VAR_TYPE_FLOAT, 0.0)
+	_ensure_global(&"sky_tint", RenderingServer.GLOBAL_VAR_TYPE_COLOR, Color.WHITE)
 	_set_dim(0.0)
+	_set_sky_dim(0.0)
+	_set_sky_tint(Color.WHITE)
 	_make_flash_layer()
 
 ## Rung 1 phát (artifact shake(a)): 3 nhẹ · 6 vừa · 11 mạnh · 16 cực đại. Cộng dồn, tắt dần 1,25/s.
@@ -108,34 +124,65 @@ func hitstop(seconds: float) -> void:
 	Engine.time_scale = 1.0
 	_freezing = false
 
-## Làm tối thế giới tới amount (0 → 1) trong fade giây thật.
+## Làm tối thế giới tới amount (0 → 1) trong fade giây thật (không sáng hơn mức tối nền).
 func dim_world(amount: float, fade := 0.2) -> void:
+	_req_dim = amount
+	await _tween_dim(maxf(amount, _base_dim), fade)
+
+## Trả thế giới về độ sáng bình thường (hoặc về mức tối nền nếu đang có, xem set_phase_darkness).
+func undim(fade := 0.2) -> void:
+	_req_dim = 0.0
+	await _tween_dim(_base_dim, fade)
+	if _req_dim <= 0.0 and _base_dim <= 0.0:
+		_light_energy.clear()
+		_ambient = -1.0
+
+## Mức tối nền giữ lâu (vd. trời tối dần theo giai đoạn boss): thế giới (mặt trời, ánh sáng môi trường,
+## sprite) tối world_amount, bầu trời tối sky_amount và ám màu tint. Các dim_world / undim ngắn của
+## chiêu, cutscene vẫn chạy chồng lên và trả về mức này. Gọi clear_phase_darkness() để sáng lại.
+func set_phase_darkness(world_amount: float, sky_amount: float, tint := Color.WHITE, fade := 2.0) -> void:
+	_base_dim = clampf(world_amount, 0.0, 1.0)
+	_tween_dim(maxf(_req_dim, _base_dim), fade)
+	_tween_sky(clampf(sky_amount, 0.0, 1.0), tint, fade)
+
+func clear_phase_darkness(fade := 2.0) -> void:
+	set_phase_darkness(0.0, 0.0, Color.WHITE, fade)
+
+func _tween_dim(target: float, fade: float) -> void:
+	fade = maxf(fade, 0.001)
 	var tw := create_tween().set_ignore_time_scale(true).set_parallel(true)
-	tw.tween_method(_set_dim, _get_dim(), amount, fade)
+	tw.tween_method(_set_dim, _get_dim(), target, fade)
 	for light in get_tree().get_nodes_in_group(SUN_GROUP):
 		if not _light_energy.has(light):
 			_light_energy[light] = light.light_energy
-		tw.tween_property(light, "light_energy", _light_energy[light] * (1.0 - amount), fade)
-	var env := _environment()
-	if env:
-		if _ambient < 0.0:
-			_ambient = env.ambient_light_energy
-		tw.tween_property(env, "ambient_light_energy", _ambient * (1.0 - amount), fade)
-	await tw.finished
-
-## Trả thế giới về độ sáng bình thường.
-func undim(fade := 0.2) -> void:
-	var tw := create_tween().set_ignore_time_scale(true).set_parallel(true)
-	tw.tween_method(_set_dim, _get_dim(), 0.0, fade)
 	for light in _light_energy:
 		if is_instance_valid(light):
-			tw.tween_property(light, "light_energy", _light_energy[light], fade)
+			tw.tween_property(light, "light_energy", _light_energy[light] * (1.0 - target), fade)
 	var env := _environment()
-	if env and _ambient >= 0.0:
-		tw.tween_property(env, "ambient_light_energy", _ambient, fade)
+	if env:
+		if _ambient < 0.0 or _ambient_env != env:
+			_ambient = env.ambient_light_energy
+			_ambient_env = env
+		tw.tween_property(env, "ambient_light_energy", _ambient * (1.0 - target), fade)
 	await tw.finished
-	_light_energy.clear()
-	_ambient = -1.0
+
+func _tween_sky(amount: float, tint: Color, fade: float) -> void:
+	fade = maxf(fade, 0.001)
+	if _sky_tween and _sky_tween.is_valid():
+		_sky_tween.kill()
+	_sky_tween = create_tween().set_ignore_time_scale(true).set_parallel(true)
+	_sky_tween.tween_method(_set_sky_dim, _sky_dim, amount, fade)
+	_sky_tween.tween_method(_set_sky_tint, _sky_tint, tint, fade)
+	var env := _environment()
+	if env == null:
+		return
+	var shader_sky := env.sky != null and env.sky.sky_material is ShaderMaterial
+	if shader_sky:
+		return
+	if _bg_energy < 0.0 or _bg_env != env:
+		_bg_energy = env.background_energy_multiplier
+		_bg_env = env
+	_sky_tween.tween_property(env, "background_energy_multiplier", _bg_energy * (1.0 - amount * 0.8), fade)
 
 ## Chớp sáng toàn màn hình (vụ nổ lớn): hiện ngay ở độ đậm strength rồi mờ dần trong fade giây thật.
 func flash(strength := 0.9, fade := 0.35, color := Color(1.0, 0.97, 0.88)) -> void:
@@ -168,6 +215,19 @@ func _set_dim(v: float) -> void:
 
 func _get_dim() -> float:
 	return _dim
+
+func _set_sky_dim(v: float) -> void:
+	_sky_dim = v
+	RenderingServer.global_shader_parameter_set(&"sky_dim", v)
+
+func _set_sky_tint(c: Color) -> void:
+	_sky_tint = c
+	RenderingServer.global_shader_parameter_set(&"sky_tint", c)
+
+## Shader global chưa khai báo trong Project Settings thì tạo lúc chạy (tránh lỗi khi set).
+func _ensure_global(param: StringName, type: RenderingServer.GlobalShaderParameterType, value: Variant) -> void:
+	if not RenderingServer.global_shader_parameter_get_list().has(param):
+		RenderingServer.global_shader_parameter_add(param, type, value)
 
 func _environment() -> Environment:
 	var world := get_viewport().find_world_3d()

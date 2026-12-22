@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://scyxyriso54i"
+path="res://.godot/imported/hit_impact_close.mp3-cbe628e998997b8cfbb2e821c4e77674.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/final boss/hit_impact_close.mp3"
+dest_files=["res://.godot/imported/hit_impact_close.mp3-cbe628e998997b8cfbb2e821c4e77674.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

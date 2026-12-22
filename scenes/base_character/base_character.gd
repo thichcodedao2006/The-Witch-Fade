@@ -80,6 +80,8 @@ var _missing_warned: Dictionary = {}
 var _force_replay := false
 var _overlay_anim := ""
 var _overlay_until := 0.0
+## Đang ngủ vì ở xa người chơi (DistanceSleep).
+var _asleep := false
 
 func _ready() -> void:
 	_next_direction = direction
@@ -353,6 +355,25 @@ func get_move_speed() -> float:
 
 func _on_changed_direction() -> void:
 	pass
+
+# =================== Ngủ khi ở xa người chơi (DistanceSleep) ===================
+
+## Lúc này có được phép ngủ không. Lớp con trả false khi đang làm việc không được dừng giữa chừng.
+func can_sleep() -> bool:
+	return true
+
+func is_asleep() -> bool:
+	return _asleep
+
+func set_asleep(on: bool) -> void:
+	if on == _asleep:
+		return
+	_asleep = on
+	_refresh_process_mode()
+
+## Nơi DUY NHẤT đặt process_mode của nhân vật: gộp mọi lý do tắt xử lý, để hết lý do này không phá lý do kia.
+func _refresh_process_mode() -> void:
+	process_mode = Node.PROCESS_MODE_DISABLED if _asleep else Node.PROCESS_MODE_INHERIT
 	
 ## Lớp con ghi đè để xử lý khi chết.
 func _on_died() -> void:

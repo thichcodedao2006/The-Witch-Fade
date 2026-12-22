@@ -1,0 +1,399 @@
+{
+ "palette": "res://assets/characters/new_witch/spritesheets_idx/palette.png",
+ "rows": 1,
+ "layout": "res://assets/characters/new_witch/spritesheets_idx/layout.json",
+ "sheets": [
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_cast_ground.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_cast_ground.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_cast_target.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_cast_target.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_channel_loop.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_channel_loop.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_channel_start.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_channel_start.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_channel_walk.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_channel_walk.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_charge.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_charge.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_collapse.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_collapse.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_counter_burst.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_counter_burst.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_counter_stance.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_counter_stance.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_dash_roll.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_dash_roll.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_death.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_death.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_exhausted.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_exhausted.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_fall.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_fall.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_fire_atk1.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_fire_atk1.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_fire_atk2.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_fire_atk2.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_fire_atk3.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_fire_atk3.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_fire_atk4_heavy.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_fire_atk4_heavy.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_fire_dash_strike.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_fire_dash_strike.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_hurt.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_hurt.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_idle.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_idle.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_kneel_pant.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_kneel_pant.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_kneel_rise.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_kneel_rise.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_land.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_land.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_leaf_atk1.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_leaf_atk1.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_leaf_atk2.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_leaf_atk2.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_leaf_atk3_fan.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_leaf_atk3_fan.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_leaf_atk4_heavy.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_leaf_atk4_heavy.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_punch.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_punch.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_punch_charge.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_punch_charge.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_punch_charge_start.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_punch_charge_start.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_root_kneel.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_root_kneel.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_seed_flick.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_seed_flick.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_shoulder_bash.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_shoulder_bash.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_spin_close.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_spin_close.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_spore_pray_end.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_spore_pray_end.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_spore_pray_loop.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_spore_pray_loop.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_spore_pray_start.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_spore_pray_start.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_sprint.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_sprint.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_ult_hoa_charge.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_ult_hoa_charge.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_ult_hoa_hold.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_ult_hoa_hold.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_ult_hoa_hold_walk.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_ult_hoa_hold_walk.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_ult_hoa_raise.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_ult_hoa_raise.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_ult_hoa_release.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_ult_hoa_release.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_ult_hoa_ritual.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_ult_hoa_ritual.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_ult_hoa_ritual_start.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_ult_hoa_ritual_start.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_ult_hoa_throw.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_ult_hoa_throw.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_ult_moc_burst.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_ult_moc_burst.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_ult_moc_charge.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_ult_moc_charge.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_ult_moc_exhausted.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_ult_moc_exhausted.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_ult_moc_gather.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_ult_moc_gather.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_ult_moc_release.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_ult_moc_release.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_ult_moc_rise.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_ult_moc_rise.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_ult_moc_ritual.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_ult_moc_ritual.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_ult_moc_ritual_start.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_ult_moc_ritual_start.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_walk.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_walk.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_whip.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_whip.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  }
+ ]
+}

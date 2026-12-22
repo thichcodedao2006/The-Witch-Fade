@@ -1,0 +1,4 @@
+{
+  "_palette": { "path": "res://assets/characters/npc_v1/NPC10_tho_moc/spritesheets_idx/palette.png", "colors": [57] },
+  "tho_moc_spritesheet.png": { "src": "res://assets/characters/npc_v1/NPC10_tho_moc/spritesheets/tho_moc_spritesheet.png", "row": 0, "src_cell": [160, 160], "cell": [112, 152], "origin": [24, 4], "offset_delta": [0, 0] }
+}
