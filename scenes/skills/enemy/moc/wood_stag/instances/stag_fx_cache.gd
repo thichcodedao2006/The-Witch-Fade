@@ -8,6 +8,8 @@ const DIR := "res://assets/monsters/moc/wood_stag/vfx_mh/"
 
 static var _meta: Dictionary = {}
 static var _frames: Dictionary = {}
+## Mã đang nạp nền (mã → đường dẫn), xem preload_phase().
+static var _pending: Dictionary = {}
 
 
 static func all_meta() -> Dictionary:
@@ -26,8 +28,25 @@ static func frames(code: String) -> SpriteFrames:
 	if code == "":
 		return null
 	if not _frames.has(code):
-		_frames[code] = load(DIR + "MH-%s_frames.tres" % code)
+		# Nạp nền xong thì lấy ngay; chưa xong thì chỉ chờ phần còn lại.
+		_frames[code] = _take_pending(code) if _pending.has(code) else load(_path(code))
 	return _frames[code]
+
+
+## Nạp nền (thread) VFX của một giai đoạn (0..2) và các mã dùng chung. Atlas rất lớn (tới ~3000×4700) nên
+## load() đồng bộ lúc chiêu dùng lần đầu làm khựng khung hình. Bản web không có thread và ít bộ nhớ: bỏ qua.
+static func preload_phase(phase: int) -> void:
+	if phase < 0 or phase > 2 or OS.has_feature("web"):
+		return
+	for code: String in all_meta():
+		if _phase_of(code) in [phase, -1] and not _frames.has(code) and not _pending.has(code):
+			var path := _path(code)
+			if ResourceLoader.exists(path) and ResourceLoader.load_threaded_request(path) == OK:
+				_pending[code] = path
+
+
+static func pending_codes() -> PackedStringArray:
+	return PackedStringArray(_pending.keys())
 
 
 ## Mã VFX vẽ riêng cho một giai đoạn (0..2), vd. "SLASH-B_p2".
@@ -49,6 +68,22 @@ static func release_phases(keep_phase: int) -> void:
 	for code: String in _frames.keys():
 		if keep_phase < 0 or not _phase_of(code) in [keep_phase, -1]:
 			_frames.erase(code)
+	# Phần nạp nền của giai đoạn sau thì giữ: nó được yêu cầu trước khi giai đoạn đó bắt đầu.
+	for code: String in _pending.keys():
+		var p := _phase_of(code)
+		if keep_phase < 0 or (p >= 0 and p < keep_phase):
+			_take_pending(code)
+
+
+static func _path(code: String) -> String:
+	return DIR + "MH-%s_frames.tres" % code
+
+
+## Phải gọi load_threaded_get thì engine mới buông tài nguyên đã nạp nền.
+static func _take_pending(code: String) -> SpriteFrames:
+	var fr := ResourceLoader.load_threaded_get(_pending[code]) as SpriteFrames
+	_pending.erase(code)
+	return fr
 
 
 static func _phase_of(code: String) -> int:
