@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" uid="uid://brcgw4f7uyqiu" path="res://assets/meshes/fallen_tree/fallen_tree_stump.tres" id="1_stump"]
+[ext_resource type="ArrayMesh" uid="uid://rykilyatj2wa" path="res://assets/meshes/fallen_tree/fallen_tree_stump_wood.tres" id="2_stump_wood"]
+[ext_resource type="ArrayMesh" uid="uid://7831g64hg215" path="res://assets/meshes/fallen_tree/fallen_tree_stump_soil.tres" id="3_soil"]
+[ext_resource type="ArrayMesh" uid="uid://c7oqsvwndj85k" path="res://assets/meshes/fallen_tree/fallen_tree_trunk.tres" id="4_trunk"]
+[ext_resource type="ArrayMesh" uid="uid://leoe5d1p0uwy" path="res://assets/meshes/fallen_tree/fallen_tree_trunk_wood.tres" id="5_trunk_wood"]
+[ext_resource type="PackedScene" path="res://assets/nature_pack/Rock_Medium_1.gltf" id="6_rock"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dark"]
+shading_mode = 0
+albedo_color = Color(0.05, 0.035, 0.03, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hollow"]
+material = SubResource("StandardMaterial3D_dark")
+size = Vector3(4.4, 1.5, 0.4)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_stump"]
+height = 2.4
+radius = 1.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_trunk"]
+size = Vector3(8, 2.6, 2.8)
+
+[node name="BoarDen" type="Node3D"]
+
+[node name="Stump" type="Node3D" parent="."]
+transform = Transform3D(1.35, 0, 0, 0, 1.35, 0, 0, 0, 1.35, -0.6, 0, 0)
+
+[node name="Bark" type="MeshInstance3D" parent="Stump"]
+mesh = ExtResource("1_stump")
+
+[node name="Heartwood" type="MeshInstance3D" parent="Stump"]
+mesh = ExtResource("2_stump_wood")
+
+[node name="Soil" type="MeshInstance3D" parent="Stump"]
+mesh = ExtResource("3_soil")
+
+[node name="Trunk" type="Node3D" parent="."]
+transform = Transform3D(1.35, 0, 0, 0, 1.35, 0, 0, 0, 1.35, -0.6, 0.95, 0)
+
+[node name="Bark" type="MeshInstance3D" parent="Trunk"]
+mesh = ExtResource("4_trunk")
+
+[node name="Heartwood" type="MeshInstance3D" parent="Trunk"]
+mesh = ExtResource("5_trunk_wood")
+
+[node name="Hollow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.7, -0.1)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_hollow")
+
+[node name="RockRight" parent="." instance=ExtResource("6_rock")]
+transform = Transform3D(0.85, 0, 0, 0, 0.8, 0, 0, 0, 0.85, 3.6, 0, 0.1)
+
+[node name="RockLeft" parent="." instance=ExtResource("6_rock")]
+transform = Transform3D(-0.6, 0, 0, 0, 0.55, 0, 0, 0, -0.6, -1.7, 0, 0.9)
+
+[node name="RockBack" parent="." instance=ExtResource("6_rock")]
+transform = Transform3D(1.5, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0.9, 0, -1.7)
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="StumpShape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 1.2, 0)
+shape = SubResource("CylinderShape3D_stump")
+
+[node name="TrunkShape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 1.3, -0.5)
+shape = SubResource("BoxShape3D_trunk")
