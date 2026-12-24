@@ -201,6 +201,8 @@ func _sync_modifiers(s: ActiveStatus) -> void:
 			value = 1.0 - (1.0 - value) * 0.5 if m.op == Constants.ModifierOp.MULTIPLY else value * 0.5
 		_stats.add_modifier(m.stat, m.op, value, _mod_source(s.data.id, i), -1.0, m.stack_group)
 
+const ENTANGLE_TAGS: Array[StringName] = [&"entangle"]
+
 ## Một nhịp DoT: trừ máu trực tiếp (không nhân hệ, không thủ), hiện số, hồi máu cho nguồn.
 func _tick(s: ActiveStatus) -> void:
 	if _health == null or _health.is_dead:
@@ -208,7 +210,8 @@ func _tick(s: ActiveStatus) -> void:
 	var packet := DamagePacket.new()
 	packet.source = s.source if is_instance_valid(s.source) else null
 	packet.skill_id = s.data.id
-	packet.power = s.data.damage_per_second * s.data.tick_interval * s.stacks
+	var dot_mult := 1.15 if (s.data.tags.has(&"burn") and has_any_tag(ENTANGLE_TAGS)) else 1.0
+	packet.power = s.data.damage_per_second * s.data.tick_interval * s.stacks * dot_mult
 	packet.element = s.data.element
 	packet.can_trigger_reaction = false
 	packet.apply_element_relation = false

@@ -8,8 +8,11 @@ extends NPCState
 func _enter() -> void:
 	npc().play(npc().anim_walk)
 
-func _update(_delta: float) -> void:
+func _update(delta: float) -> void:
 	var c := obj as Companion
+	if c.has_maneuver():
+		c.update_maneuver(delta)
+		return
 	if not c.is_following():
 		change_state(fsm.states.idle)
 		return

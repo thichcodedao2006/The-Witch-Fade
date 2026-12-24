@@ -109,12 +109,6 @@ allow_skip = true
 script = ExtResource("10_panim")
 anim = "idle"
 
-[node name="DialogScout" type="Node3D" parent="." unique_id=1203457021]
-script = ExtResource("4_0js67")
-timeline = "opening_scout"
-auto_advance = true
-allow_skip = true
-
 [node name="BarsOut" type="Node3D" parent="." unique_id=1203457012]
 script = ExtResource("8_lbox")
 bars_in = false

@@ -10,20 +10,19 @@ region = Rect2(0, 215.67285, 146.89139, 152.62363)
 
 [resource]
 script = ExtResource("1_4xw68")
-delay = Array[float]([0.6, 0.6])
-control_duration = Array[float]([4.0, 5.0])
+delay = Array[float]([0.54, 0.54])
+control_duration = Array[float]([2.5, 3.0])
 id = &"MOC-02"
 display_name = "Rễ trói"
 element = 2
-description = "Khụy gối đập tay xuống đất: sau 0,6 s rễ gai mọc kín vùng tại điểm nhắm, gây sát thương và Trói mọi kẻ địch trong vùng. Rễ đứng 4 giây, quái bên ngoài không đi xuyên qua được. Lv2: vùng 2,5 m, rễ đứng 5 giây."
+description = "Vỗ hai tay vào nhau, vừa đi vừa dùng được: rễ nhọn đâm lên kín vùng 3 m tại điểm nhắm, mọi kẻ địch trong vùng nhận sát thương và bị giữ chân, Choáng 2,5 giây (boss 1 giây). Kẻ địch bị rễ quấn cháy đau hơn 15%. Lv2: choáng 3 giây, hồi chiêu nhanh hơn."
 icon = SubResource("AtlasTexture_r5tia")
 power = Array[float]([20.0, 20.0])
 mana_cost = Array[float]([20.0, 20.0])
 cooldown = Array[float]([10.0, 9.0])
 area_shape = 1
-area_size = Array[Vector2]([Vector2(2, 0), Vector2(2.5, 0)])
+area_size = Array[Vector2]([Vector2(3, 0), Vector2(3, 0)])
 target_range = 8.0
-cast_lock = 0.8
-cast_anim = &"root_kneel"
+cast_anim = &"root_clap"
 scene = ExtResource("1_yvxbt")
 metadata/_custom_type_script = "uid://vpdaq2ifsgfh"

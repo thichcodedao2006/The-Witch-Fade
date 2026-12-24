@@ -2,17 +2,24 @@
 class_name ReactionResolver
 extends RefCounted
 
+## Thứ tự trong mảng = thứ tự ưu tiên (mỗi đòn chỉ kích một phản ứng).
 const REACTIONS := [
 	preload("res://resources/combat/reaction/fire_burn.tres"),
+	preload("res://resources/combat/reaction/toxic_gas.tres"),
+	preload("res://resources/combat/reaction/entangle_burn.tres"),
 ]
 
 ## Kiểm tra hiệu ứng ĐANG CÓ trên mục tiêu, nếu đủ điều kiện thì kích phản ứng.
-## Mỗi đòn chỉ kích tối đa một phản ứng.
+## Mỗi đòn chỉ kích tối đa một phản ứng. Tác dụng cụ thể nằm ở ReactionData.execute() (lớp con ghi đè).
 static func try_trigger(packet: DamagePacket, hurt: HurtArea3D, status: StatusComponent) -> void:
-	if status == null or packet.is_reaction or not packet.can_trigger_reaction:
+	if status == null or packet.is_reaction:
 		return
 	for r: ReactionData in REACTIONS:
 		if not r.enabled or packet.element != r.trigger_element:
+			continue
+		if not packet.can_trigger_reaction and not r.allow_basic_trigger:
+			continue
+		if r.required_apply_status_tag != &"" and not _packet_applies_tag(packet, r.required_apply_status_tag):
 			continue
 		if not status.has_any_tag(r.primer_tags):
 			continue
@@ -20,19 +27,15 @@ static func try_trigger(packet: DamagePacket, hurt: HurtArea3D, status: StatusCo
 			continue
 
 		var stacks := status.get_stacks_with_tag(r.bonus_stack_tag) if r.bonus_stack_tag != &"" else 0
-		var rp := DamagePacket.new()
-		rp.source = packet.source
-		rp.skill_id = r.id
-		rp.power = r.base_power + r.bonus_power_per_stack * stacks
-		rp.element = r.trigger_element
-		rp.is_reaction = true
-		rp.can_trigger_reaction = false
-		rp.apply_element_relation = false      # không nhân hệ số khắc: đây là sát thương "lên hiệu ứng"
-		rp.hit_position = packet.hit_position
-
 		if r.consume_primer:
 			status.remove_with_tags(r.primer_tags)
 		status.start_reaction_cooldown(r.id, r.cooldown_per_target)
 		EventBus.reaction_triggered.emit(hurt.owner, r.id, packet.hit_position)
-		hurt.receive_hit(rp)
+		r.execute(packet, hurt, status, stacks)
 		return
+
+static func _packet_applies_tag(packet: DamagePacket, tag: StringName) -> bool:
+	for s: StatusData in packet.apply_statuses:
+		if s != null and tag in s.tags:
+			return true
+	return false

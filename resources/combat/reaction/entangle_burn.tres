@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ReactionData" format=3]
+
+[ext_resource type="Script" uid="uid://bo1p8tmmcm0tt" path="res://resources/combat/reaction_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"entangle_burn"
+display_name = "Bùng Cháy"
+primer_tags = Array[StringName]([&"entangle"])
+trigger_element = 4
+consume_primer = false
+base_power = 0.0
+allow_basic_trigger = true
+required_apply_status_tag = &"burn"

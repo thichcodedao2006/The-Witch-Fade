@@ -12,15 +12,16 @@ extends TrapSkill
 ## - Bùng gai: nhấn lại lúc đang hồi chiêu mà còn bãi → mọi bãi bùng (dừng hình, đâm mạnh, hất văng)
 ##   rồi biến mất.
 ## - Vững: người chơi đứng trong một bãi đã mọc → giảm sát thương nhận (steady_reduction),
-##   tụ lực tối thượng không bị ngắt (PlayerCharacter.is_steady()), vòng sáng dưới chân.
+##   trúng đòn không khựng, không bị đẩy (PlayerCharacter.is_steady()), vòng lá đứng yên dưới chân.
+## - Hồi máu: cũng khi đứng trong bãi, mỗi heal_interval giây hồi heal_ratio máu tối đa.
+##   Tính một lần cho người chơi theo bãi cấp cao nhất đang đứng, nên nhiều bãi không cộng dồn.
 ## Số liệu trong SpikeTrapSkillData (resources/skills/moc/spike_trap_skill.tres).
 
 const STEADY_SRC := &"moc04:steady"
 
 @export_group("Vững")
-## SpriteFrames chứa vòng Vững (MOC-04_ground_frames.tres, anim "steady").
-@export var steady_frames: SpriteFrames
-@export var steady_anim: StringName = &"steady"
+## Vòng lá dưới chân (MOC-04_steady.png).
+@export var steady_texture: Texture2D
 ## Ảnh vòng 64 px, bán kính vẽ 22 px: 0.034 → vòng rộng khoảng 0,75 m.
 @export var steady_pixel_size := 0.034
 @export var steady_height := 0.03
@@ -34,7 +35,8 @@ var _window_until := 0.0             # giây thật
 var _aiming := false                 # đang giữ nhắm (đồng hồ combo dừng)
 var _paused_left := 0.0
 var _steady_level := 0               # 0 = không Vững; > 0 = cấp của bãi đang đứng
-var _ring: AnimatedSprite3D
+var _heal_left := 0.0                # giây tới lần hồi máu kế tiếp
+var _ring: Sprite3D
 var _ring_tween: Tween
 var _was_cooling := false            # hồi chiêu frame trước (để bắt lúc hồi chiêu vừa xong)
 
@@ -99,7 +101,7 @@ func _end_chain() -> void:
 
 # =================== Vững ===================
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not is_instance_valid(caster):
 		return
 	if _chain_active:
@@ -115,16 +117,30 @@ func _physics_process(_delta: float) -> void:
 	_was_cooling = cooling
 	var lv := 0
 	for t in _live_traps():
-		if t.is_grown() and t.contains(caster.global_position):
+		var inside := t.is_grown() and t.contains(caster.global_position)
+		t.set_occupied(inside)
+		if inside:
 			lv = maxi(lv, t.level)
 	_set_steady(lv)
+	_heal(delta)
 	if _ring and _ring.visible:
 		var feet := caster.global_position + _visual_feet_offset()
 		_ring.global_position = feet + Vector3.UP * steady_height
 
+func _heal(delta: float) -> void:
+	var d := data as SpikeTrapSkillData
+	if _steady_level <= 0 or d == null or caster.health == null:
+		return
+	_heal_left -= delta
+	if _heal_left <= 0.0:
+		_heal_left += d.heal_interval
+		caster.health.heal(caster.health.max_health * d.get_heal_ratio(_steady_level) * d.heal_interval)
+
 func _set_steady(lv: int) -> void:
 	if lv == _steady_level:
 		return
+	if _steady_level == 0:                   # vừa bước vào: nhịp đầu tới sau heal_interval
+		_heal_left = (data as SpikeTrapSkillData).heal_interval if data is SpikeTrapSkillData else 1.0
 	_steady_level = lv
 	var player := caster as PlayerCharacter
 	if caster.stats:
@@ -140,11 +156,11 @@ func _set_steady(lv: int) -> void:
 	_show_ring(lv > 0)
 
 func _show_ring(on: bool) -> void:
-	if steady_frames == null:
+	if steady_texture == null:
 		return
 	if _ring == null:
-		_ring = AnimatedSprite3D.new()
-		_ring.sprite_frames = steady_frames
+		_ring = Sprite3D.new()
+		_ring.texture = steady_texture
 		_ring.pixel_size = steady_pixel_size
 		_ring.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 		_ring.billboard = BaseMaterial3D.BILLBOARD_DISABLED
@@ -158,7 +174,6 @@ func _show_ring(on: bool) -> void:
 	_ring_tween = create_tween()
 	if on:
 		_ring.visible = true
-		_ring.play(steady_anim)
 		_ring.global_position = caster.global_position + _visual_feet_offset() + Vector3.UP * steady_height
 		_ring_tween.tween_property(_ring, "modulate:a", 1.0, steady_fade)
 	else:

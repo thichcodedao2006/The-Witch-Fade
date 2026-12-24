@@ -24,6 +24,8 @@ extends Area3D
 @export var timeline := ""
 ## Đợi bao lâu mới mở thoại (để con quái cuối chơi xong animation chết).
 @export var dialog_delay := 0.0
+## Câu ngắn cú nói bằng bong bóng, mỗi phần tử một bong bóng.
+@export var owl_lines: Array[String] = []
 
 ## Cờ riêng của RIÊNG vùng này, khác với "flag" ở trên vì cờ kia dùng chung.
 var _zone_flag := ""
@@ -64,7 +66,7 @@ func _already_done() -> bool:
 	return once and WorldState.is_set(_zone_flag)
 
 func _try_fire() -> void:
-	if _fired or (flag == "" and timeline == "") or not _requirements_met():
+	if _fired or (flag == "" and timeline == "" and owl_lines.is_empty()) or not _requirements_met():
 		return
 	if _already_done():
 		queue_free()
@@ -77,6 +79,8 @@ func _try_fire() -> void:
 		if not played:
 			queue_free()
 			return
+	for line in owl_lines:
+		EventBus.owl_hint_requested.emit(line)
 	if once:
 		WorldState.set_flag(_zone_flag, true)
 	if flag != "":

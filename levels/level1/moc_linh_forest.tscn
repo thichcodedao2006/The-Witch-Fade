@@ -911,7 +911,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158.1, 1, 91)
 [node name="WalkTarget" type="Marker3D" parent="SpawnPoints/Default"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 0, -1)
 
-[node name="ForestBoundary" type="StaticBody3D" parent="."]
+[node name="ForestBoundary" type="StaticBody3D" parent="." groups=["no_grapple"]]
 collision_mask = 0
 
 [node name="Wall1" type="CollisionShape3D" parent="ForestBoundary"]

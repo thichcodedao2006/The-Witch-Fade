@@ -1,0 +1,42 @@
+{
+ "palette": "res://assets/vfx/moc/MOC-09/spritesheets_idx/palette.png",
+ "rows": 1,
+ "layout": "res://assets/vfx/moc/MOC-09/spritesheets_idx/layout.json",
+ "sheets": [
+  {
+   "src": "res://assets/vfx/moc/MOC-09/spritesheets/MOC-09_big.png",
+   "dst": "res://assets/vfx/moc/MOC-09/spritesheets_idx/MOC-09_big.png",
+   "cell": 228,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/vfx/moc/MOC-09/spritesheets/MOC-09_mid.png",
+   "dst": "res://assets/vfx/moc/MOC-09/spritesheets_idx/MOC-09_mid.png",
+   "cell": 140,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/vfx/moc/MOC-09/spritesheets/MOC-09_small.png",
+   "dst": "res://assets/vfx/moc/MOC-09/spritesheets_idx/MOC-09_small.png",
+   "cell": 50,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/vfx/moc/MOC-09/spritesheets/MOC-09_canopy.png",
+   "dst": "res://assets/vfx/moc/MOC-09/spritesheets_idx/MOC-09_canopy.png",
+   "cell": 144,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/vfx/moc/MOC-09/spritesheets/MOC-09_lawn.png",
+   "dst": "res://assets/vfx/moc/MOC-09/spritesheets_idx/MOC-09_lawn.png",
+   "cell": 544,
+   "row": 0,
+   "crop": "symmetric"
+  }
+ ]
+}

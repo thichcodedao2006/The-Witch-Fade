@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ToxicGasReactionData" format=3]
+
+[ext_resource type="Script" path="res://resources/combat/toxic_gas_reaction_data.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://dpbtgr446cfx3" path="res://resources/combat/status/poison_moc.tres" id="2_poison"]
+[ext_resource type="Texture2D" uid="uid://ct6odl0l2f35f" path="res://assets/monsters/moc/queen_bee/vfx/v23/p_smoke_puff.png" id="3_puff"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"toxic_gas"
+display_name = "Khí độc"
+primer_tags = Array[StringName]([&"poison"])
+consume_primer = false
+base_power = 0.0
+poison_status = ExtResource("2_poison")
+puff_texture = ExtResource("3_puff")
+puff_region = Rect2(0, 0, 16, 16)
