@@ -50,7 +50,7 @@ func _gates_to(nodes: Dictionary, scene: String) -> Array:
 func _run() -> void:
 	var main := _nodes(MAIN)
 	var forest := _nodes(MocLinhRegion.SCENE)
-	for pair: Array in [["map chính", main, MocLinhRegion.SCENE, forest], ["rừng", forest, MAIN, main]]:
+	for pair: Array in [["map chính", main, MocLinhRegion.SCENE, forest, 13], ["rừng", forest, MAIN, main, 10]]:
 		var here: Dictionary = pair[1]
 		var there: Dictionary = pair[3]
 		var gates := _gates_to(here, pair[2])
@@ -66,7 +66,9 @@ func _run() -> void:
 				var d := (_origin(here[n]) - gate).abs()
 				_check(d.x > 4.5 + 2.0 or d.z > 1.0 + 2.0, "%s: %s không nằm sát cổng" % [pair[0], n])
 		var walls := here.keys().filter(func(n: String) -> bool: return n.begins_with("ForestBoundary/"))
-		_check(walls.size() >= 13, "%s có đủ tường ranh giới (%d đoạn)" % [pair[0], walls.size()])
+		_check(walls.size() >= int(pair[4]), "%s có đủ tường ranh giới (%d đoạn)" % [pair[0], walls.size()])
+		_check(there.has(spawn + "/WalkTarget/Step2"), "%s: đường đi xuyên dải cây ở phía kia có nhiều chặng (luôn đi hết)" % pair[0])
+	_check(_prop(forest.get("WoodGate/Transition", ""), "enter_flag") == "moc.forest_fence.gate_open", "quay về thì cổng rào mở, không kẹt sau rào")
 	_check(forest.has("SpawnPoints/Default"), "rừng có điểm xuất hiện mặc định")
 	# Cờ lưu của vật nhặt / vùng khám phá tính từ đường dẫn node: đổi tên node gốc là save cũ mất dấu.
 	var root_name := RegEx.create_from_string('(?m)^\\[node name="([^"]+)" type="Node3D"(?![^\\n]*parent=)')

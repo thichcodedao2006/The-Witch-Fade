@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://dw83o4a2hu0ff" path="res://scenes/village/wooden_fence.tscn" id="1_fence"]
+[ext_resource type="PackedScene" path="res://scenes/village/fence_gate.tscn" id="2_gate"]
+
+[node name="ForestFence" type="Node3D"]
+
+[node name="WoodenFence" parent="." instance=ExtResource("1_fence")]
+transform = Transform3D(5, 0, 0, 0, 4, 0, 0, 0, 3, -61.010, 0, 0)
+
+[node name="WoodenFence2" parent="." instance=ExtResource("1_fence")]
+transform = Transform3D(5, 0, 0, 0, 4, 0, 0, 0, 3, -50.690, 0, 0)
+
+[node name="WoodenFence3" parent="." instance=ExtResource("1_fence")]
+transform = Transform3D(5, 0, 0, 0, 4, 0, 0, 0, 3, -40.370, 0, 0)
+
+[node name="WoodenFence4" parent="." instance=ExtResource("1_fence")]
+transform = Transform3D(5, 0, 0, 0, 4, 0, 0, 0, 3, -30.050, 0, 0)
+
+[node name="WoodenFence5" parent="." instance=ExtResource("1_fence")]
+transform = Transform3D(5, 0, 0, 0, 4, 0, 0, 0, 3, -19.730, 0, 0)
+
+[node name="WoodenFence6" parent="." instance=ExtResource("1_fence")]
+transform = Transform3D(5, 0, 0, 0, 4, 0, 0, 0, 3, -9.410, 0, 0)
+
+[node name="WoodenFence7" parent="." instance=ExtResource("1_fence")]
+transform = Transform3D(5, 0, 0, 0, 4, 0, 0, 0, 3, 9.410, 0, 0)
+
+[node name="WoodenFence8" parent="." instance=ExtResource("1_fence")]
+transform = Transform3D(5, 0, 0, 0, 4, 0, 0, 0, 3, 19.730, 0, 0)
+
+[node name="WoodenFence9" parent="." instance=ExtResource("1_fence")]
+transform = Transform3D(5, 0, 0, 0, 4, 0, 0, 0, 3, 30.050, 0, 0)
+
+[node name="WoodenFence10" parent="." instance=ExtResource("1_fence")]
+transform = Transform3D(5, 0, 0, 0, 4, 0, 0, 0, 3, 40.370, 0, 0)
+
+[node name="WoodenFence11" parent="." instance=ExtResource("1_fence")]
+transform = Transform3D(5, 0, 0, 0, 4, 0, 0, 0, 3, 50.690, 0, 0)
+
+[node name="WoodenFence12" parent="." instance=ExtResource("1_fence")]
+transform = Transform3D(5, 0, 0, 0, 4, 0, 0, 0, 3, 61.010, 0, 0)
+
+[node name="WoodenFence13" parent="." instance=ExtResource("1_fence")]
+transform = Transform3D(5, 0, 0, 0, 4, 0, 0, 0, 3, 71.330, 0, 0)
+
+[node name="WoodenFence14" parent="." instance=ExtResource("1_fence")]
+transform = Transform3D(5, 0, 0, 0, 4, 0, 0, 0, 3, 81.650, 0, 0)
+
+[node name="WoodenFence15" parent="." instance=ExtResource("1_fence")]
+transform = Transform3D(5, 0, 0, 0, 4, 0, 0, 0, 3, 91.970, 0, 0)
+
+[node name="WoodenFence16" parent="." instance=ExtResource("1_fence")]
+transform = Transform3D(5, 0, 0, 0, 4, 0, 0, 0, 3, 102.290, 0, 0)
+
+[node name="WoodenFence17" parent="." instance=ExtResource("1_fence")]
+transform = Transform3D(5, 0, 0, 0, 4, 0, 0, 0, 3, 112.610, 0, 0)
+
+[node name="FenceGate" parent="." instance=ExtResource("2_gate")]
+save_flag = "moc.forest_fence.gate_open"
+player_can_toggle = false

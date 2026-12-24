@@ -35,5 +35,26 @@ func _run() -> void:
 	StagFxCache.release_phases(-1)
 	_check(StagFxCache.cached_codes().is_empty() and not ResourceLoader.has_cached(_path(first[1])), "bỏ hết")
 	_check(StagFxCache.frames(first[0]) != null, "bỏ rồi vẫn nạp lại được")
+	StagFxCache.release_phases(-1)
+	_check_preload(first)
 	print("RESULT fails=", _fails)
 	quit(1 if _fails > 0 else 0)
+
+
+## Nạp nền trước giai đoạn: chiêu lấy đúng ảnh, đổi giai đoạn không làm mất phần đang nạp cho giai đoạn sau.
+func _check_preload(first: Array[String]) -> void:
+	StagFxCache.preload_phase(-1)
+	StagFxCache.preload_phase(3)
+	_check(StagFxCache.pending_codes().is_empty(), "giai đoạn không có thật thì bỏ qua")
+	StagFxCache.preload_phase(1)
+	var pending := StagFxCache.pending_codes()
+	_check(pending.has(first[1]) and pending.has("SLEEP") and not pending.has(first[0]) and not pending.has(first[2]),
+		"nạp nền GĐ2 và mã dùng chung (%d mã)" % pending.size())
+	StagFxCache.release_phases(0)
+	_check(StagFxCache.pending_codes().has(first[1]), "đang ở GĐ1: vẫn giữ phần nạp nền của GĐ2")
+	_check(StagFxCache.frames(first[1]) != null and not StagFxCache.pending_codes().has(first[1]), "lấy được ảnh nạp nền")
+	StagFxCache.release_phases(2)
+	_check(not StagFxCache.pending_codes().has(StagFxCache.codes_for_phase(1)[1]), "sang GĐ3: bỏ phần nạp nền của GĐ2")
+	StagFxCache.release_phases(-1)
+	_check(StagFxCache.pending_codes().is_empty() and StagFxCache.cached_codes().is_empty()
+		and not ResourceLoader.has_cached(_path(first[1])), "rời map giữa lúc nạp nền: bỏ hết")
