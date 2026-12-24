@@ -1,14 +1,14 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cyg7fkj2lfv4o"]
 
 [ext_resource type="PackedScene" uid="uid://b3r8bwpvfeod3" path="res://scenes/npc/npc_base.tscn" id="1_base"]
 [ext_resource type="Script" uid="uid://5ovg3aj7e1ly" path="res://scripts/npc/land/land_npc.gd" id="2_land"]
-[ext_resource type="AnimationLibrary" path="res://assets/characters/npc/NPC08_phu_thuong_2/animations/phu_thuong_2_animations.tres" id="3_anim"]
-[ext_resource type="Resource" path="res://resources/npc/moc/equipment_shopkeeper.tres" id="4_data"]
-[ext_resource type="Texture2D" uid="uid://bb0sj6wwjo0jc" path="res://assets/characters/npc/NPC08_phu_thuong_2/spritesheets_idx/phu_thuong_2_spritesheet.png" id="5_tex"]
-[ext_resource type="Script" path="res://scripts/shop/shop_component.gd" id="6_shop"]
-[ext_resource type="Resource" path="res://resources/shops/moc_equipment_shop.tres" id="7_shop_data"]
+[ext_resource type="AnimationLibrary" uid="uid://btnvwx5j1jmcn" path="res://assets/characters/npc_v1/NPC08_phu_thuong_2/animations/phu_thuong_2_animations.tres" id="3_anim"]
+[ext_resource type="Resource" uid="uid://ceyuxs882k8m8" path="res://resources/npc/moc/equipment_shopkeeper.tres" id="4_data"]
+[ext_resource type="Texture2D" uid="uid://woa3nm07nt7o" path="res://assets/characters/npc_v1/NPC08_phu_thuong_2/spritesheets_idx/phu_thuong_2_spritesheet.png" id="5_tex"]
+[ext_resource type="Script" uid="uid://5px2b1mdnyh7" path="res://scripts/shop/shop_component.gd" id="6_shop"]
+[ext_resource type="Resource" uid="uid://cle2w33n1jfsp" path="res://resources/shops/moc_equipment_shop.tres" id="7_shop_data"]
 [ext_resource type="Shader" uid="uid://w225cn5t2t5h" path="res://assets/shaders/npc/sprite_palette_lit.gdshader" id="palette_shader"]
-[ext_resource type="Texture2D" uid="uid://ccpd1r3g8jb5i" path="res://assets/characters/npc/NPC08_phu_thuong_2/spritesheets_idx/palette.png" id="palette"]
+[ext_resource type="Texture2D" uid="uid://dsvwc5hvqyxcc" path="res://assets/characters/npc_v1/NPC08_phu_thuong_2/spritesheets_idx/palette.png" id="palette"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_palette"]
 render_priority = 0
@@ -24,7 +24,7 @@ height = 1.75
 [sub_resource type="BoxShape3D" id="BoxShape3D_inter"]
 size = Vector3(2.2, 1.5, 2.2)
 
-[node name="EquipmentShopkeeper" node_paths=PackedStringArray("interactable") instance=ExtResource("1_base")]
+[node name="EquipmentShopkeeper" unique_id=1448391581 node_paths=PackedStringArray("interactable") instance=ExtResource("1_base")]
 script = ExtResource("2_land")
 avoid_obstacles = true
 probe_length = 1.2
@@ -37,30 +37,30 @@ data = ExtResource("4_data")
 interactable = NodePath("Direction/Interactable")
 use_8_directions = true
 
-[node name="CollisionShape3D" parent="." index="0"]
+[node name="CollisionShape3D" parent="." index="0" unique_id=692653151]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
 shape = SubResource("CapsuleShape3D_body")
 
-[node name="Interactable" parent="Direction" index="0"]
+[node name="Interactable" parent="Direction" parent_id_path=PackedInt32Array(1502360629) index="0" unique_id=827355837]
 prompt_text = "Mua trang bị"
 
-[node name="CollisionShape3D" parent="Direction/Interactable" parent_id_path=PackedInt32Array(827355837) index="0"]
+[node name="CollisionShape3D" parent="Direction/Interactable" index="0" unique_id=559674431]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0.35)
 shape = SubResource("BoxShape3D_inter")
 
-[node name="AnimationPlayer" parent="." index="3"]
+[node name="AnimationPlayer" parent="." index="3" unique_id=1921030827]
 libraries/ = ExtResource("3_anim")
 
-[node name="Sprite3D" parent="." index="4"]
+[node name="Sprite3D" parent="." index="4" unique_id=680664117]
 material_override = SubResource("ShaderMaterial_palette")
 texture = ExtResource("5_tex")
-hframes = 8
-vframes = 88
+hframes = 16
+vframes = 35
 frame = 0
 
-[node name="PromptPoint" parent="." index="5"]
+[node name="PromptPoint" parent="." index="5" unique_id=1157142945]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.98, 0)
 
-[node name="ShopComponent" type="Node" parent="."]
+[node name="ShopComponent" type="Node" parent="." index="8" unique_id=1049697581]
 script = ExtResource("6_shop")
 shop_data = ExtResource("7_shop_data")

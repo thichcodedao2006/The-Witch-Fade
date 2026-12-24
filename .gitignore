@@ -18,3 +18,7 @@ AI/
 
 # Cache Python – không commit
 __pycache__/
+
+# Ghi chú PR và kế hoạch/thiết kế superpowers (local, không commit)
+/docs/pr/
+/docs/superpowers/

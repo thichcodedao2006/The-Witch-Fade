@@ -16,6 +16,10 @@ const ICONS := {
 static var _x_icon: Texture2D
 ## Chấm tròn dấu nhiệm vụ (loại "quest") — vẽ bằng code, tô đỏ qua modulate, vòng sóng tỏa ra quanh chấm.
 static var _dot_icon: Texture2D
+## Túi tiền của cửa hàng (loại "shop"), thu nhỏ từ ảnh gốc 64 px cho cân với các dấu khác.
+const SHOP_ICON := preload("res://assets/ui/Man_01_HUD/02_Minimap/MM_Icon_Shop.png")
+const SHOP_ICON_SIZE := 34
+static var _shop_icon: Texture2D
 
 ## Icon theo loại dấu. "target" = dấu X, "quest" = chấm tròn có quầng, đều vẽ bằng code.
 static func get_icon(kind: String) -> Texture2D:
@@ -27,6 +31,12 @@ static func get_icon(kind: String) -> Texture2D:
 		if _x_icon == null:
 			_x_icon = _make_x_icon()
 		return _x_icon
+	if kind == "shop":
+		if _shop_icon == null:
+			var img := SHOP_ICON.get_image()
+			img.resize(SHOP_ICON_SIZE, SHOP_ICON_SIZE, Image.INTERPOLATE_LANCZOS)
+			_shop_icon = ImageTexture.create_from_image(img)
+		return _shop_icon
 	return ICONS.get(kind)
 
 ## Cỡ X ~16 px (vừa chấm tròn / hình thoi), nét ~4 px + viền tối 1,5 px theo kiểu các icon vẽ sẵn.
@@ -219,7 +229,7 @@ func set_player_heading(forward_xz: Vector2) -> void:
 	# xoay mượt thay vì giật 45° mỗi lần đổi hướng (hàm này được gọi mỗi frame)
 	_player_icon.rotation = lerp_angle(_player_icon.rotation, target, 0.3)
 
-## id: khoá tuỳ ý; kind: quest (chấm đỏ nhiệm vụ) | objective | quest_npc | checkpoint | enemy | new_quest | goal | target
+## id: khoá tuỳ ý; kind: quest (chấm đỏ nhiệm vụ) | objective | quest_npc | checkpoint | enemy | new_quest | goal | target | shop
 ## pinned: ra ngoài vòng thì dính ở mép (chỉ hướng cần đi).
 func set_marker(id: String, kind: String, world_xz: Vector2, pinned := false, tint := Color.WHITE) -> void:
 	var tex := get_icon(kind)

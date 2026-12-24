@@ -197,7 +197,7 @@ func _on_book_open_denied() -> void:
 			and not DialogManager.is_running():
 		hud.whisper("Không thể mở Sổ Phù Thủy khi đang giao chiến với Boss!", 2.2)
 
-## Vẽ dấu nhiệm vụ (QuestIndicator trên NPC, QuestTarget trong level) lên minimap.
+## Vẽ dấu nhiệm vụ (QuestIndicator trên NPC, QuestTarget trong level) và dấu cửa hàng (ShopMapMarker) lên minimap.
 func _sync_quest_markers() -> void:
 	var seen := {}
 	for n in get_tree().get_nodes_in_group(Constants.Groups.QUEST_TARGET):
@@ -207,7 +207,7 @@ func _sync_quest_markers() -> void:
 		if m.is_empty():
 			continue
 		var id := "quest_%d" % n.get_instance_id()
-		hud.minimap.set_marker(id, m["kind"], m["pos"], true, m.get("color", Color.WHITE))
+		hud.minimap.set_marker(id, m["kind"], m["pos"], m.get("pinned", true), m.get("color", Color.WHITE))
 		seen[id] = true
 	for id in _quest_marker_ids.keys():
 		if not seen.has(id):

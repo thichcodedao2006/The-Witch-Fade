@@ -441,7 +441,7 @@ func _finish_arrival(
 	if walk_target != null and player != null and is_instance_valid(player) and player.has_method("walk_to_point"):
 		# Vừa fade sáng màn hình vừa cho nhân vật bước tiếp vài bước khỏi miệng hang
 		_start_fade_tween(0.0, fade_in_time)
-		await player.walk_to_point(walk_target.global_position, walk_speed_scale, walk_duration)
+		await WalkPath.walk(player, walk_target, walk_speed_scale, walk_duration)
 		if _fade_rect.modulate.a > 0.01:
 			await fade_to(0.0, 0.15)
 	else:

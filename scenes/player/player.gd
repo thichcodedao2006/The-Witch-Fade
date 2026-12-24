@@ -290,7 +290,8 @@ func walk_to_point(
 	target_world_pos: Vector3,
 	speed_scale: float = 0.68,
 	max_duration: float = 1.4,
-	stop_dist: float = 0.35
+	stop_dist: float = 0.35,
+	stop_at_end: bool = true
 ) -> void:
 	_scripted_move_speed_scale = clampf(speed_scale, 0.15, 1.5)
 	var elapsed: float = 0.0
@@ -308,7 +309,7 @@ func walk_to_point(
 		if not is_instance_valid(self) or not is_inside_tree():
 			return
 		elapsed += get_physics_process_delta_time()
-	if is_instance_valid(self):
+	if stop_at_end and is_instance_valid(self):
 		clear_scripted_move()
 		
 ## Quay mặt theo input, có xử lý thả phím chéo.

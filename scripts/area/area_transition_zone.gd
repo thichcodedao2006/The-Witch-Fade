@@ -31,11 +31,12 @@ signal transition_requested(target_scene_path: String, target_spawn_id: String, 
 @export var camera_end_point: Node3D
 @export_range(0.2, 4.0, 0.05) var camera_dolly_duration: float = 1.05
 ## Điểm đích nhân vật tự bước tới (vd. sâu vào miệng hang tối) trong lúc fade.
+## Đường cong: thêm Marker3D làm con của điểm này, mỗi con là một chặng tiếp theo (xem WalkPath).
 @export var walk_target: Node3D
 ## Tỉ lệ tốc độ đi bộ trong cutscene (0.68 = đi chậm tự nhiên).
 @export_range(0.2, 1.5, 0.05) var walk_speed_scale: float = 0.68
 ## Thời gian tối đa cho bước đi tự động trước khi cắt cảnh (giây).
-@export_range(0.2, 4.0, 0.05) var walk_duration: float = 1.2
+@export_range(0.2, 10.0, 0.05) var walk_duration: float = 1.2
 ## Độ trễ trước khi bắt đầu fade (giây) để thấy rõ nhân vật bước vào vòm hang & camera tiến theo sau lưng.
 @export_range(0.0, 3.0, 0.05) var fade_delay: float = 0.42
 ## Màu phủ màn hình khi chuyển cảnh (đen mặc định, trắng cho lối vào hang ong).
@@ -44,6 +45,8 @@ signal transition_requested(target_scene_path: String, target_spawn_id: String, 
 @export_range(0.1, 2.0, 0.05) var fade_out_time: float = 0.55
 ## Thời gian fade hiện cảnh ở scene đích (giây).
 @export_range(0.1, 2.0, 0.05) var fade_in_time: float = 0.55
+## Thời gian tối đa nhân vật tự bước tiếp ở scene đích, tới WalkTarget của điểm xuất hiện (giây).
+@export_range(0.2, 10.0, 0.05) var arrival_walk_duration: float = 1.25
 ## Tên PhantomCamera3D đón nhân vật bước ra ở scene đích (vd. "ExitArrivalCam").
 @export var arrival_camera_name: String = ""
 @export_range(0.0, 2.0, 0.05) var arrival_camera_hold: float = 0.15
@@ -199,7 +202,7 @@ func _run_transition_cutscene(body: Node3D) -> void:
 			)
 
 	if player != null and walk_target != null:
-		_drive_player_walk(player, walk_target.global_position)
+		WalkPath.walk(player, walk_target, walk_speed_scale, walk_duration, 0.25)
 
 	if fade_delay > 0.0:
 		await get_tree().create_timer(fade_delay).timeout
@@ -226,11 +229,9 @@ func _run_transition_cutscene(body: Node3D) -> void:
 		"fade_color": fade_color,
 		"fade_in_time": fade_in_time,
 		"arrival_walk_speed": walk_speed_scale,
+		"arrival_walk_duration": arrival_walk_duration,
 		"arrival_camera": arrival_camera_name,
 		"arrival_camera_hold": arrival_camera_hold,
 		"hide_hud": true,
 	})
 
-
-func _drive_player_walk(player: PlayerCharacter, target_pos: Vector3) -> void:
-	await player.walk_to_point(target_pos, walk_speed_scale, walk_duration, 0.25)

@@ -9,6 +9,8 @@ const SCENE := "res://levels/level1/moc_linh_forest.tscn"
 const MAIN_SCENE := "res://levels/level1/wood.tscn"
 
 ## Đa giác (x, z) theo mét. Đoạn giữa chạy dọc hàng rào ForestFence.
+## Đây là ranh giới lúc tách map, dùng để đổi save cũ: KHÔNG sửa theo đất mới. Rừng nay kéo dài hơn về phía nam,
+## mép đi lại hiện tại nằm ở FOREST_WALLS trong tools/wood_map/extend_moc_linh_south.py.
 const POLYGON: PackedVector2Array = [
 	Vector2(-20, -20), Vector2(298, -20), Vector2(298, 84), Vector2(222, 84), Vector2(214.4, 94.3),
 	Vector2(162.5, 94), Vector2(153.7, 96), Vector2(145, 101.3), Vector2(137.1, 108.5), Vector2(131.5, 117),
