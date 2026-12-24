@@ -112,15 +112,16 @@
 [ext_resource type="Resource" uid="uid://q5urw0sgir5c" path="res://resources/npc/moc/black_knight.tres" id="kn_black_data"]
 [ext_resource type="Script" uid="uid://c13lk67iljuvp" path="res://scripts/cutscene/steps/knight_open_gate_step.gd" id="kn_open_step"]
 [ext_resource type="Resource" uid="uid://buqtk4b35d206" path="res://resources/npc/moc/white_knight.tres" id="kn_white_data"]
+[ext_resource type="Script" uid="uid://cjhc6v3eeqw77" path="res://scripts/area/area_transition_zone.gd" id="moc_linh_gate_script"]
 [ext_resource type="MeshLibrary" uid="uid://cuk1y2d5i3wa4" path="res://assets/meshes/object_library.meshlib" id="object_lib"]
+[ext_resource type="Texture2D" uid="uid://bbr0jsaydto0k" path="res://assets/characters/new_witch/spritesheets_idx/palette.png" id="palette"]
+[ext_resource type="Shader" uid="uid://g3vqdkv15ugw" path="res://assets/shaders/enemy/hit_flash_palette.gdshader" id="palette_shader"]
 [ext_resource type="PackedScene" uid="uid://bdxjduova28d8" path="res://scenes/player/player.tscn" id="player"]
 [ext_resource type="PackedScene" uid="uid://bp16ordsno5cg" path="res://scenes/objects/sea_water.tscn" id="sea_water"]
+[ext_resource type="Script" uid="uid://dcginnwj4p8kq" path="res://scripts/tutorial/bee_combat_tutorial.gd" id="tut_bee_combat"]
 [ext_resource type="Resource" uid="uid://dgoxi15v1h8am" path="res://resources/tutorials/tutorial_hud_intro.tres" id="tut_hud_intro"]
 [ext_resource type="Script" uid="uid://bhdysa5idmsy7" path="res://scripts/tutorial/tutorial_trigger.gd" id="tut_trigger"]
 [ext_resource type="MeshLibrary" uid="uid://7k15rlvgmuvx" path="res://assets/meshes/village_floor_library.meshlib" id="village_lib"]
-[ext_resource type="Shader" uid="uid://g3vqdkv15ugw" path="res://assets/shaders/enemy/hit_flash_palette.gdshader" id="palette_shader"]
-[ext_resource type="Texture2D" uid="uid://bbr0jsaydto0k" path="res://assets/characters/new_witch/spritesheets_idx/palette.png" id="palette"]
-[ext_resource type="Script" uid="uid://cjhc6v3eeqw77" path="res://scripts/area/area_transition_zone.gd" id="moc_linh_gate_script"]
 [ext_resource type="Script" path="res://scripts/ambient/mist_bank.gd" id="mist_bank_script"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ql73s"]
@@ -177,7 +178,7 @@ near = 0.2
 far = 300.0
 metadata/_custom_type_script = "uid://b8hhnqsugykly"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_7ftej"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_30nl6"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("palette_shader")
@@ -252,14 +253,7 @@ shader_parameter/wind_direction = Vector2(1, 0.35)
 shader_parameter/box_half_extents = Vector3(80, 40, 80)
 shader_parameter/edge_fade = 12.0
 
-[sub_resource type="Gradient" id="Gradient_leaf_life"]
-offsets = PackedFloat32Array(0, 0.12, 0.82, 1)
-colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_leaf_life"]
-gradient = SubResource("Gradient_leaf_life")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_eypnr"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g8agy"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -281,7 +275,14 @@ shader_parameter/rim_strength = 0.25
 shader_parameter/rim_power = 2.5
 shader_parameter/backlight_transmission = 0.2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_eiq86"]
+[sub_resource type="Gradient" id="Gradient_leaf_life"]
+offsets = PackedFloat32Array(0, 0.12, 0.82, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_leaf_life"]
+gradient = SubResource("Gradient_leaf_life")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wgfdw"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -303,7 +304,7 @@ anim_offset_max = 1.0
 size = Vector3(100, 20, 1)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_oeq8l"]
-radius = 25.841808
+radius = 19.180906
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_v0s4m"]
 radius = 13.020208
@@ -399,7 +400,6 @@ size = Vector3(118.7, 46, 1)
 
 [node name="DevSkipToMocCastle" type="Node" parent="." unique_id=1894513901]
 script = ExtResource("115_dev_skip_moc")
-enabled = true
 start_stage = 4
 
 [node name="GameCamera" parent="." unique_id=2093508524 instance=ExtResource("1_disul")]
@@ -439,7 +439,7 @@ camera_3d_resource = SubResource("Resource_v0s4m")
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="WaterCamera" type="Node3D" parent="PhantomCamera" unique_id=91671595]
-transform = Transform3D(0.2588191, -0.6830127, 0.6830127, 0, 0.7071068, 0.7071068, -0.96592593, -0.18301274, 0.18301274, 491.6875, 9.119532, 67.837616)
+transform = Transform3D(0.7071068, -0.1470158, 0.6916548, 0, 0.9781476, 0.2079117, -0.7071068, -0.1470158, 0.6916548, 470, 10, 150)
 script = ExtResource("2_4hgso")
 tween_resource = SubResource("Resource_4utn3")
 camera_3d_resource = SubResource("Resource_0hgts")
@@ -459,7 +459,7 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 374.19482, 7.4849005, 35.562656)
 
 [node name="Sprite3D" parent="Player" index="0" unique_id=604982565]
-material_override = SubResource("ShaderMaterial_7ftej")
+material_override = SubResource("ShaderMaterial_30nl6")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=542862913 groups=["sun"]]
 transform = Transform3D(0.819, 0.329, -0.469, 0, 0.819, 0.574, 0.573, -0.47, 0.671, 0, 11, 0)
@@ -516,16 +516,16 @@ cell_octant_size = 32
 data = {
 "cells": PackedInt32Array(-130918, 6, 1441821, 458904, 7, 655384, 458907, 7, 655384, 458909, 8, 655384, 458898, 9, 1048602, -130911, 9, 29, -65386, 10, 65565, 458909, 10, 1048602, -130929, 13, 1048605, -130914, 13, 1048605, 458898, 14, 655386, 155, 25, 17, 138, 27, 655377, 128, 28, 655376, 132, 31, 655376, 112, 32, 1048594, -65465, 33, 655386, 75, 33, 1048601, 65614, 33, 655376, 65615, 33, 655376, 65616, 33, 1048592, -65467, 34, 1048602, 130, 35, 1048593, -262080, 37, 655387, 85, 51, 17, 82, 60, 18, 160, 63, 17, 92, 64, 16, -65489, 71, 1441818, 45, 76, 1441818, 177, 82, 1048593, 65731, 88, 655377, 129, 99, 16, 65689, 100, 655377, 141, 107, 17, 127, 108, 655378)
 }
-metadata/_editor_floor_ = Vector3(0, 0, 0)
+metadata/_editor_floor_ = Vector3(0, 3, 0)
 
 [node name="MapObjects" type="GridMap" parent="GridMap" unique_id=939288836]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh_library = ExtResource("7_2a27j")
 cell_center_y = false
 data = {
-"cells": PackedInt32Array(150, 3, 1048577, 589976, 6, 1048576, 721049, 6, 1048599, 721052, 7, 1048599, 65673, 8, 655362, 721046, 8, 1048599, 721052, 9, 1048599, 721043, 11, 1048599, 327841, 11, 1048576, 458900, 12, 1048576, 65711, 12, 655367, 131251, 12, 1048585, 131254, 14, 655360, 196794, 14, 1441814, 65680, 15, 1048577, 65684, 15, 1048577, 65711, 16, 9, 131252, 16, 1441810, 196796, 17, 655378, 196800, 18, 655373, 145, 19, 1048577, 65712, 19, 1048583, 65709, 22, 8, 131254, 22, 655380, 196800, 22, 655382, 167, 23, 655378, 65713, 24, 1048597, 196796, 24, 1048602, 196804, 24, 1048597, 65710, 26, 1048589, 116, 28, 655362, 131257, 28, 1048601, 196798, 28, 1441813, 196804, 28, 21, 134, 29, 655362, 170, 29, 14, 65712, 29, 1441817, 65716, 29, 1048592, 122, 30, 655362, 167, 32, 16, 131260, 32, 26, 172, 34, 21, 65713, 34, 655379, 196800, 34, 14, 196804, 34, 25, 65613, 36, 655361, 106, 36, 1441794, 163, 36, 1441819, 65717, 36, 22, 127, 37, 1048601, 174, 37, 655379, 131260, 37, 1048599, 106, 38, 1048583, 170, 38, 27, 196803, 38, 655379, 65606, 39, 655361, 196808, 39, 1048599, 94, 40, 1441794, 165, 40, 655373, 86, 41, 1441794, 88, 41, 8, 90, 41, 10, 96, 41, 1048581, 99, 41, 9, 101, 41, 655363, 103, 41, 655369, 105, 41, 5, 65610, 42, 1441799, 65612, 42, 655367, 83, 42, 1441799, 92, 42, 5, 94, 42, 7, 65694, 42, 1048602, 173, 42, 20, 196803, 42, 1441816, 85, 43, 655369, 87, 43, 8, 96, 43, 1048581, 98, 43, 1441802, 103, 43, 7, 106, 43, 655382, 180, 43, 655397, 188, 43, 39, 65608, 44, 655362, 65612, 44, 1441801, 89, 44, 10, 94, 44, 1048577, 101, 44, 1441799, 186, 44, 44, 65605, 45, 1048581, 65610, 45, 8, 83, 45, 5, 86, 45, 655367, 91, 45, 1048584, 96, 45, 3, 98, 45, 5, 103, 45, 1441801, 105, 45, 5, 168, 45, 23, 171, 45, 44, 178, 45, 45, 196806, 45, 1048593, 184, 46, 55, 192, 46, 1048614, 67, 47, 1048579, 69, 47, 1441803, 71, 47, 655369, 73, 47, 1441799, 164, 47, 1441805, 196809, 47, 655379, 65694, 48, 1441816, 192, 48, 655404, 193, 48, 46, 64, 49, 9, 66, 49, 1441801, 70, 49, 1441801, 68, 50, 1048585, 167, 50, 21, 186, 50, 1048608, 58, 51, 1441794, 64, 51, 5, 66, 51, 1441794, 168, 51, 1048612, 196807, 51, 22, 81, 52, 655381, 193, 52, 1048613, 62, 53, 1048581, 87, 53, 1048601, 162, 53, 21, 65, 54, 8, 169, 54, 655404, 180, 54, 1048593, 191, 54, 48, 60, 55, 10, 78, 55, 1048601, 62, 56, 1441798, 64, 56, 1048587, 169, 56, 1048625, 181, 56, 1048607, 57, 57, 9, 60, 57, 1441797, 65669, 57, 1441821, 186, 57, 1048608, 55, 58, 655367, 65601, 58, 1441805, 160, 58, 1441815, 196809, 58, 19, 48, 59, 1441794, 65598, 59, 655364, 95, 59, 26, 167, 59, 1048606, 51, 60, 1048579, 54, 60, 9, 57, 60, 6, 65624, 60, 1048589, 49, 61, 1048584, 65597, 61, 655371, 195, 61, 1441829, 65587, 62, 3, 83, 62, 22, 196810, 62, 1048599, 49, 63, 655365, 161, 63, 1048592, 65589, 64, 1441805, 65587, 65, 7, 166, 66, 1048613, 196810, 66, 655382, 79, 67, 655386, 162, 68, 13, 185, 68, 655390, 191, 68, 37, 65570, 69, 655360, 98, 69, 13, 65607, 75, 16, 91, 75, 17, 75, 76, 13, 86, 76, 36, 180, 76, 655387, 131273, 76, 1048592, 99, 77, 36, 186, 77, 1048598, 196652, 78, 21, 65600, 78, 1048590, 88, 78, 48, 97, 79, 48, 101, 79, 1441836, 152, 79, 21, 196652, 80, 21, 131131, 80, 1048600, 79, 80, 22, 85, 80, 51, 181, 80, 1441806, 131272, 80, 1441811, 148, 81, 655386, 196653, 82, 655383, 89, 82, 1441836, 90, 82, 50, 94, 82, 53, 187, 82, 23, 65603, 83, 1048598, 131128, 84, 1048600, 79, 84, 1048613, 183, 84, 1441816, 196652, 85, 24, 196662, 85, 655382, 65731, 85, 1048592, 157, 86, 1048597, 178, 86, 24, 65735, 86, 26, 131138, 87, 1048600, 196684, 87, 655383, 83, 87, 1048625, 149, 87, 655385, 153, 87, 655384, 131135, 88, 1048600, 65719, 88, 1048595, 188, 88, 655376, 65729, 88, 19, -327633, 89, 29, 262191, 89, 196621, 77, 89, 17, 65696, 89, 1441819, 196665, 90, 655383, 131131, 90, 1441816, 65700, 90, 1441814, -65488, 92, 20, 65610, 92, 1048590, 65733, 92, 1441813, -65488, 93, 20, 196664, 93, 655383, 65718, 93, 655379, 65690, 94, 1441814, 65697, 94, 25, 196655, 95, 24, 65607, 95, 1048598, 196658, 96, 21, 196663, 96, 655383, 113, 96, 1441816, 65730, 96, 1048595, 131134, 97, 1048600, 65603, 97, 1048590, 83, 97, 655415, 126, 97, 1048592, 98, 98, 52, 196661, 98, 21, 131129, 98, 1441816, 131136, 98, 1048590, 90, 98, 655414, 131131, 99, 24, 65606, 99, 1048598, 79, 99, 1048606, 65720, 99, 1048592, 115, 100, 13, 131135, 101, 1441816, 65605, 101, 1048590, 80, 101, 22, 101, 102, 1048612, 102, 102, 1441818, 65645, 102, 1048600, 129, 102, 1048598, 65692, 102, 1441817, 85, 103, 39, 131258, 103, 25, 131261, 103, 23, 92, 104, 655396, 120, 104, 26, 140, 104, 655376, 133, 105, 23, 147, 105, 1441819, 74, 106, 13, 79, 106, 13, 111, 106, 16, 143, 106, 1441813, 65717, 107, 1441805, 115, 108, 1441805, 119, 108, 13, 125, 108, 1441808, 65688, 108, 21, 65707, 108, 21, 129, 109, 1048592, 138, 109, 1441813, 145, 109, 1048597, 65700, 109, 655381, 65713, 109, 23, 133, 111, 655380, 141, 111, 19, 65696, 111, 23, 65703, 111, 27)
+"cells": PackedInt32Array(150, 3, 1048577, 589976, 6, 1048576, 721049, 6, 1048599, 721052, 7, 1048599, 65673, 8, 655362, 721046, 8, 1048599, 721052, 9, 1048599, 721043, 11, 1048599, 327841, 11, 1048576, 458900, 12, 1048576, 65711, 12, 655367, 131251, 12, 1048585, 131254, 14, 655360, 196794, 14, 1441814, 65680, 15, 1048577, 65684, 15, 1048577, 65711, 16, 9, 131252, 16, 1441810, 196800, 18, 655373, 145, 19, 1048577, 65712, 19, 1048583, 65709, 22, 8, 131254, 22, 655380, 196800, 22, 655382, 167, 23, 655378, 65713, 24, 1048597, 196796, 24, 1048602, 196804, 24, 1048597, 65710, 26, 1048589, 116, 28, 655362, 131257, 28, 1048601, 196798, 28, 1441813, 196804, 28, 21, 134, 29, 655362, 170, 29, 14, 65712, 29, 1441817, 65716, 29, 1048592, 122, 30, 655362, 167, 32, 16, 131260, 32, 26, 172, 34, 21, 65713, 34, 655379, 196804, 34, 25, 65613, 36, 655361, 106, 36, 1441794, 163, 36, 1441819, 65717, 36, 22, 127, 37, 1048601, 174, 37, 655379, 131260, 37, 1048599, 106, 38, 1048583, 170, 38, 27, 196803, 38, 655379, 65606, 39, 655361, 196808, 39, 1048599, 94, 40, 1441794, 165, 40, 655373, 86, 41, 1441794, 88, 41, 8, 90, 41, 10, 96, 41, 1048581, 99, 41, 9, 101, 41, 655363, 103, 41, 655369, 105, 41, 5, 65610, 42, 1441799, 65612, 42, 655367, 83, 42, 1441799, 92, 42, 5, 94, 42, 7, 65694, 42, 1048602, 173, 42, 20, 196803, 42, 1441816, 85, 43, 655369, 87, 43, 8, 96, 43, 1048581, 98, 43, 1441802, 103, 43, 7, 106, 43, 655382, 180, 43, 655397, 188, 43, 39, 65608, 44, 655362, 65612, 44, 1441801, 89, 44, 10, 94, 44, 1048577, 101, 44, 1441799, 186, 44, 44, 65605, 45, 1048581, 65610, 45, 8, 83, 45, 5, 86, 45, 655367, 91, 45, 1048584, 96, 45, 3, 98, 45, 5, 103, 45, 1441801, 105, 45, 5, 168, 45, 23, 171, 45, 44, 178, 45, 45, 196806, 45, 1048593, 184, 46, 55, 192, 46, 1048614, 67, 47, 1048579, 69, 47, 1441803, 71, 47, 655369, 73, 47, 1441799, 164, 47, 1441805, 196809, 47, 655379, 65694, 48, 1441816, 192, 48, 655404, 193, 48, 46, 64, 49, 9, 66, 49, 1441801, 70, 49, 1441801, 68, 50, 1048585, 167, 50, 21, 186, 50, 1048608, 58, 51, 1441794, 64, 51, 5, 66, 51, 1441794, 168, 51, 1048612, 196807, 51, 22, 81, 52, 655381, 193, 52, 1048613, 62, 53, 1048581, 87, 53, 1048601, 162, 53, 21, 65, 54, 8, 169, 54, 655404, 180, 54, 1048593, 191, 54, 48, 60, 55, 10, 78, 55, 1048601, 62, 56, 1441798, 64, 56, 1048587, 169, 56, 1048625, 181, 56, 1048607, 57, 57, 9, 60, 57, 1441797, 65669, 57, 1441821, 186, 57, 1048608, 55, 58, 655367, 65601, 58, 1441805, 160, 58, 1441815, 196809, 58, 19, 48, 59, 1441794, 65598, 59, 655364, 95, 59, 26, 167, 59, 1048606, 51, 60, 1048579, 54, 60, 9, 57, 60, 6, 65624, 60, 1048589, 49, 61, 1048584, 65597, 61, 655371, 195, 61, 1441829, 65587, 62, 3, 83, 62, 22, 196810, 62, 1048599, 49, 63, 655365, 161, 63, 1048592, 65589, 64, 1441805, 65587, 65, 7, 166, 66, 1048613, 196810, 66, 655382, 79, 67, 655386, 162, 68, 13, 185, 68, 655390, 191, 68, 37, 65570, 69, 655360, 98, 69, 13, 65607, 75, 16, 91, 75, 17, 75, 76, 13, 86, 76, 36, 180, 76, 655387, 131273, 76, 1048592, 99, 77, 36, 186, 77, 1048598, 196652, 78, 21, 65600, 78, 1048590, 88, 78, 48, 97, 79, 48, 101, 79, 1441836, 152, 79, 21, 196652, 80, 21, 131131, 80, 1048600, 79, 80, 22, 85, 80, 51, 181, 80, 1441806, 131272, 80, 1441811, 148, 81, 655386, 196653, 82, 655383, 89, 82, 1441836, 90, 82, 50, 94, 82, 53, 187, 82, 23, 65603, 83, 1048598, 131128, 84, 1048600, 79, 84, 1048613, 183, 84, 1441816, 196652, 85, 24, 196662, 85, 655382, 65731, 85, 1048592, 157, 86, 1048597, 178, 86, 24, 65735, 86, 26, 131138, 87, 1048600, 196684, 87, 655383, 83, 87, 1048625, 149, 87, 655385, 153, 87, 655384, 131135, 88, 1048600, 65719, 88, 1048595, 188, 88, 655376, 65729, 88, 19, -327633, 89, 29, 262191, 89, 196621, 77, 89, 17, 65696, 89, 1441819, 196665, 90, 655383, 131131, 90, 1441816, 65700, 90, 1441814, -65488, 92, 20, 65610, 92, 1048590, 65733, 92, 1441813, -65488, 93, 20, 196664, 93, 655383, 65718, 93, 655379, 65690, 94, 1441814, 65697, 94, 25, 196655, 95, 24, 65607, 95, 1048598, 196658, 96, 21, 196663, 96, 655383, 113, 96, 1441816, 65730, 96, 1048595, 131134, 97, 1048600, 65603, 97, 1048590, 83, 97, 655415, 126, 97, 1048592, 98, 98, 52, 196661, 98, 21, 131129, 98, 1441816, 131136, 98, 1048590, 90, 98, 655414, 131131, 99, 24, 65606, 99, 1048598, 79, 99, 1048606, 65720, 99, 1048592, 115, 100, 13, 131135, 101, 1441816, 65605, 101, 1048590, 80, 101, 22, 101, 102, 1048612, 102, 102, 1441818, 65645, 102, 1048600, 129, 102, 1048598, 65692, 102, 1441817, 85, 103, 39, 131258, 103, 25, 131261, 103, 23, 92, 104, 655396, 120, 104, 26, 140, 104, 655376, 133, 105, 23, 147, 105, 1441819, 74, 106, 13, 79, 106, 13, 111, 106, 16, 143, 106, 1441813, 65717, 107, 1441805, 115, 108, 1441805, 119, 108, 13, 125, 108, 1441808, 65688, 108, 21, 65707, 108, 21, 129, 109, 1048592, 138, 109, 1441813, 145, 109, 1048597, 65700, 109, 655381, 65713, 109, 23, 133, 111, 655380, 141, 111, 19, 65696, 111, 23, 65703, 111, 27)
 }
-metadata/_editor_floor_ = Vector3(0, 16, 0)
+metadata/_editor_floor_ = Vector3(0, 3, 0)
 
 [node name="village_ground" type="GridMap" parent="GridMap" unique_id=1201949355]
 mesh_library = ExtResource("village_lib")
@@ -623,10 +623,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 346, 3, 197)
 
 [node name="FallingLeaves2" parent="Leaves" unique_id=311733118 instance=ExtResource("17_84jg4")]
 transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 353.9499, 14.791, 98.17208)
-material_override = SubResource("ShaderMaterial_eypnr")
+material_override = SubResource("ShaderMaterial_g8agy")
 lifetime = 20.0
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_eiq86")
+process_material = SubResource("ParticleProcessMaterial_wgfdw")
 
 [node name="HUD" parent="." unique_id=238904527 instance=ExtResource("13_f8gpv")]
 no_minimap_scenes = PackedStringArray("res://levels/level1/beehive_interior.tscn", "res://levels/level1/ritual_keeper_cave.tscn")
@@ -670,9 +670,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.46112, 4.014426, 9.446735)
 
 [node name="Bee5" parent="JungleBee" unique_id=614724691 instance=ExtResource("21_f566a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 93.94577, 5.6299124, 6.834488)
-
-[node name="Bee6" parent="JungleBee" unique_id=297737096 instance=ExtResource("21_f566a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 109.82379, 7.800193, 4.4366074)
 
 [node name="NPCs" type="Node3D" parent="." unique_id=1763810701]
 
@@ -1185,7 +1182,6 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 277.6958, 1.1, 174.65675)
 state_flag = "moc.bridge.fire_log_cleared"
 
 [node name="OpeningCutscene" parent="." unique_id=1992609552 instance=ExtResource("65_gatjw")]
-enabled = false
 
 [node name="WaterCut" parent="OpeningCutscene" index="4" unique_id=1203457018 node_paths=PackedStringArray("pcam")]
 pcam = NodePath("../../PhantomCamera/WaterCamera")
@@ -1200,10 +1196,18 @@ wait = false
 script = ExtResource("77_wpanw")
 pcam = NodePath("../../PhantomCamera/WaterCamera")
 to_point = NodePath("../../PhantomCamera/WaterCameraEnd")
-duration = 3.5
+duration = 3.0
 transition = 1
 ease_type = 2
 wait = true
+to_player_camera = true
+player_pcam_path = NodePath("GameCamera/PlayerPCamera")
+match_fov = true
+rise_curve = 1.5
+turn_curve = 1.2
+
+[node name="Sweep" parent="OpeningCutscene" index="9" unique_id=1203457020]
+duration = 0.3
 
 [node name="MQ_MOC_02" type="Node3D" parent="." unique_id=1861382418]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 193.04529, 0, 175.6701)
@@ -1783,6 +1787,10 @@ sequence = ExtResource("tut_hud_intro")
 require_flags = Array[String](["story.entity_joined"])
 delay = 2.2
 
+[node name="TutorialBeeCombat" type="Node" parent="." unique_id=473389497]
+script = ExtResource("tut_bee_combat")
+bee_scene = ExtResource("21_f566a")
+
 [node name="AmbientSounds" type="Node3D" parent="." unique_id=262123657]
 
 [node name="Frogs_Waterfall" type="AudioStreamPlayer3D" parent="AmbientSounds" unique_id=1961132956]
@@ -1905,6 +1913,133 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, -2.2)
 squeak_interval_min = 4.0
 squeak_interval_max = 9.0
 
+[node name="MocLinhGate" type="Node3D" parent="." unique_id=1035635413]
+
+[node name="Transition" type="Area3D" parent="MocLinhGate" unique_id=648490480 node_paths=PackedStringArray("walk_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158.1, 2, 94)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("moc_linh_gate_script")
+target_scene_path = "res://levels/level1/moc_linh_forest.tscn"
+target_spawn_id = "FromWood"
+play_transition_cutscene = true
+walk_target = NodePath("WalkTarget")
+walk_duration = 5.0
+fade_delay = 1.5
+fade_color = Color(0.8, 0.85, 0.83, 1)
+fade_out_time = 0.9
+fade_in_time = 1.2
+arrival_walk_duration = 5.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MocLinhGate/Transition" unique_id=1003849959]
+shape = SubResource("BoxShape3D_moc_linh_gate")
+
+[node name="WalkTarget" type="Marker3D" parent="MocLinhGate/Transition"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, -1, -4.4)
+
+[node name="Step2" type="Marker3D" parent="MocLinhGate/Transition/WalkTarget"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -4.6)
+
+[node name="Target_mq_moc_06a" type="Marker3D" parent="MocLinhGate" unique_id=52013627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158.1, 2, 94)
+script = ExtResource("92_quest_target")
+quest_id = &"mq_moc_06a"
+
+[node name="Target_mq_moc_06b" type="Marker3D" parent="MocLinhGate" unique_id=302474113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158.1, 2, 94)
+script = ExtResource("92_quest_target")
+quest_id = &"mq_moc_06b"
+
+[node name="Target_mq_moc_06c" type="Marker3D" parent="MocLinhGate" unique_id=27482644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158.1, 2, 94)
+script = ExtResource("92_quest_target")
+quest_id = &"mq_moc_06c"
+
+[node name="Target_mq_moc_07" type="Marker3D" parent="MocLinhGate" unique_id=893676619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158.1, 2, 94)
+script = ExtResource("92_quest_target")
+quest_id = &"mq_moc_07"
+
+[node name="Target_mq_moc_08" type="Marker3D" parent="MocLinhGate" unique_id=1318979134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158.1, 2, 94)
+script = ExtResource("92_quest_target")
+quest_id = &"mq_moc_08"
+
+[node name="SpawnPoints" type="Node3D" parent="." unique_id=287558488]
+
+[node name="FromMocLinhForest" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160, 3, 85.5)
+
+[node name="WalkTarget" type="Marker3D" parent="SpawnPoints/FromMocLinhForest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 5.5)
+
+[node name="Step2" type="Marker3D" parent="SpawnPoints/FromMocLinhForest/WalkTarget"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0, 8.5)
+
+[node name="ForestBoundary" type="StaticBody3D" parent="." unique_id=1462166968 groups=["no_grapple"]]
+collision_mask = 0
+
+[node name="Wall1" type="CollisionShape3D" parent="ForestBoundary" unique_id=1904210615]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 298, 15, 32)
+shape = SubResource("BoxShape3D_boundary_1")
+
+[node name="Wall2" type="CollisionShape3D" parent="ForestBoundary" unique_id=1391567614]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 260, 15, 84)
+shape = SubResource("BoxShape3D_boundary_2")
+
+[node name="Wall3" type="CollisionShape3D" parent="ForestBoundary" unique_id=1886584499]
+transform = Transform3D(-0.593732, 0, -0.804663, 0, 1, 0, 0.804663, 0, -0.593732, 218.2, 15, 89.15)
+shape = SubResource("BoxShape3D_boundary_3")
+
+[node name="Wall4" type="CollisionShape3D" parent="ForestBoundary" unique_id=1962908710]
+transform = Transform3D(-0.999983, 0, 0.00578, 0, 1, 0, -0.00578, 0, -0.999983, 188.45, 15, 94.15)
+shape = SubResource("BoxShape3D_boundary_4")
+
+[node name="Wall5" type="CollisionShape3D" parent="ForestBoundary"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 162.5, 15, 88.5)
+shape = SubResource("BoxShape3D_boundary_5")
+
+[node name="Wall6" type="CollisionShape3D" parent="ForestBoundary"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 158.1, 15, 83)
+shape = SubResource("BoxShape3D_boundary_6")
+
+[node name="Wall7" type="CollisionShape3D" parent="ForestBoundary"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 153.7, 15, 89.5)
+shape = SubResource("BoxShape3D_boundary_7")
+
+[node name="Wall8" type="CollisionShape3D" parent="ForestBoundary" unique_id=426040247]
+transform = Transform3D(-0.854009, 0, -0.520258, 0, 1, 0, 0.520258, 0, -0.854009, 149.35, 15, 98.65)
+shape = SubResource("BoxShape3D_boundary_8")
+
+[node name="Wall9" type="CollisionShape3D" parent="ForestBoundary" unique_id=195042380]
+transform = Transform3D(-0.739093, 0, -0.673604, 0, 1, 0, 0.673604, 0, -0.739093, 141.05, 15, 104.9)
+shape = SubResource("BoxShape3D_boundary_9")
+
+[node name="Wall10" type="CollisionShape3D" parent="ForestBoundary" unique_id=1254156305]
+transform = Transform3D(-0.550158, 0, -0.835061, 0, 1, 0, 0.835061, 0, -0.550158, 134.3, 15, 112.75)
+shape = SubResource("BoxShape3D_boundary_10")
+
+[node name="Wall11" type="CollisionShape3D" parent="ForestBoundary" unique_id=127174528]
+transform = Transform3D(-0.5547, 0, -0.83205, 0, 1, 0, 0.83205, 0, -0.5547, 128.6, 15, 121.35)
+shape = SubResource("BoxShape3D_boundary_11")
+
+[node name="Wall12" type="CollisionShape3D" parent="ForestBoundary" unique_id=90688432]
+transform = Transform3D(-0.982662, 0, -0.185408, 0, 1, 0, 0.185408, 0, -0.982662, 120.4, 15, 126.7)
+shape = SubResource("BoxShape3D_boundary_12")
+
+[node name="Wall13" type="CollisionShape3D" parent="ForestBoundary" unique_id=328565553]
+transform = Transform3D(-0.858362, 0, -0.513044, 0, 1, 0, 0.513044, 0, -0.858362, 106.4, 15, 132.9)
+shape = SubResource("BoxShape3D_boundary_13")
+
+[node name="Wall14" type="CollisionShape3D" parent="ForestBoundary" unique_id=1856788258]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 97.7, 15, 144.05)
+shape = SubResource("BoxShape3D_boundary_14")
+
+[node name="Wall15" type="CollisionShape3D" parent="ForestBoundary" unique_id=108809201]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 38.85, 15, 150)
+shape = SubResource("BoxShape3D_boundary_15")
+
 [node name="ForestGateKnights" type="Node3D" parent="." unique_id=730118401]
 
 [node name="GateFrontPoint" type="Marker3D" parent="ForestGateKnights" unique_id=730118402]
@@ -1935,133 +2070,6 @@ script = ExtResource("kn_open_step")
 knights = [NodePath("../../../NPCs/BlackKnight"), NodePath("../../../NPCs/WhiteKnight")]
 gate_point = NodePath("../../GateFrontPoint")
 gate = NodePath("../../../ForestFence/FenceGate")
-
-[node name="MocLinhGate" type="Node3D" parent="."]
-
-[node name="Transition" type="Area3D" parent="MocLinhGate" node_paths=PackedStringArray("walk_target")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158.1, 2, 94)
-collision_layer = 0
-collision_mask = 2
-monitorable = false
-script = ExtResource("moc_linh_gate_script")
-target_scene_path = "res://levels/level1/moc_linh_forest.tscn"
-target_spawn_id = "FromWood"
-play_transition_cutscene = true
-walk_target = NodePath("WalkTarget")
-walk_duration = 5.0
-fade_delay = 1.5
-fade_color = Color(0.8, 0.85, 0.83, 1)
-fade_out_time = 0.9
-fade_in_time = 1.2
-arrival_walk_duration = 5.0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MocLinhGate/Transition"]
-shape = SubResource("BoxShape3D_moc_linh_gate")
-
-[node name="WalkTarget" type="Marker3D" parent="MocLinhGate/Transition"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, -1, -4.4)
-
-[node name="Step2" type="Marker3D" parent="MocLinhGate/Transition/WalkTarget"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -4.6)
-
-[node name="Target_mq_moc_06a" type="Marker3D" parent="MocLinhGate"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158.1, 2, 94)
-script = ExtResource("92_quest_target")
-quest_id = &"mq_moc_06a"
-
-[node name="Target_mq_moc_06b" type="Marker3D" parent="MocLinhGate"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158.1, 2, 94)
-script = ExtResource("92_quest_target")
-quest_id = &"mq_moc_06b"
-
-[node name="Target_mq_moc_06c" type="Marker3D" parent="MocLinhGate"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158.1, 2, 94)
-script = ExtResource("92_quest_target")
-quest_id = &"mq_moc_06c"
-
-[node name="Target_mq_moc_07" type="Marker3D" parent="MocLinhGate"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158.1, 2, 94)
-script = ExtResource("92_quest_target")
-quest_id = &"mq_moc_07"
-
-[node name="Target_mq_moc_08" type="Marker3D" parent="MocLinhGate"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158.1, 2, 94)
-script = ExtResource("92_quest_target")
-quest_id = &"mq_moc_08"
-
-[node name="SpawnPoints" type="Node3D" parent="."]
-
-[node name="FromMocLinhForest" type="Marker3D" parent="SpawnPoints"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160, 3, 85.5)
-
-[node name="WalkTarget" type="Marker3D" parent="SpawnPoints/FromMocLinhForest"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 5.5)
-
-[node name="Step2" type="Marker3D" parent="SpawnPoints/FromMocLinhForest/WalkTarget"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0, 8.5)
-
-[node name="ForestBoundary" type="StaticBody3D" parent="."]
-collision_mask = 0
-
-[node name="Wall1" type="CollisionShape3D" parent="ForestBoundary"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 298, 15, 32)
-shape = SubResource("BoxShape3D_boundary_1")
-
-[node name="Wall2" type="CollisionShape3D" parent="ForestBoundary"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 260, 15, 84)
-shape = SubResource("BoxShape3D_boundary_2")
-
-[node name="Wall3" type="CollisionShape3D" parent="ForestBoundary"]
-transform = Transform3D(-0.593732, 0, -0.804663, 0, 1, 0, 0.804663, 0, -0.593732, 218.2, 15, 89.15)
-shape = SubResource("BoxShape3D_boundary_3")
-
-[node name="Wall4" type="CollisionShape3D" parent="ForestBoundary"]
-transform = Transform3D(-0.999983, 0, 0.00578, 0, 1, 0, -0.00578, 0, -0.999983, 188.45, 15, 94.15)
-shape = SubResource("BoxShape3D_boundary_4")
-
-[node name="Wall5" type="CollisionShape3D" parent="ForestBoundary"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 162.5, 15, 88.5)
-shape = SubResource("BoxShape3D_boundary_5")
-
-[node name="Wall6" type="CollisionShape3D" parent="ForestBoundary"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 158.1, 15, 83)
-shape = SubResource("BoxShape3D_boundary_6")
-
-[node name="Wall7" type="CollisionShape3D" parent="ForestBoundary"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 153.7, 15, 89.5)
-shape = SubResource("BoxShape3D_boundary_7")
-
-[node name="Wall8" type="CollisionShape3D" parent="ForestBoundary"]
-transform = Transform3D(-0.854009, 0, -0.520258, 0, 1, 0, 0.520258, 0, -0.854009, 149.35, 15, 98.65)
-shape = SubResource("BoxShape3D_boundary_8")
-
-[node name="Wall9" type="CollisionShape3D" parent="ForestBoundary"]
-transform = Transform3D(-0.739093, 0, -0.673604, 0, 1, 0, 0.673604, 0, -0.739093, 141.05, 15, 104.9)
-shape = SubResource("BoxShape3D_boundary_9")
-
-[node name="Wall10" type="CollisionShape3D" parent="ForestBoundary"]
-transform = Transform3D(-0.550158, 0, -0.835061, 0, 1, 0, 0.835061, 0, -0.550158, 134.3, 15, 112.75)
-shape = SubResource("BoxShape3D_boundary_10")
-
-[node name="Wall11" type="CollisionShape3D" parent="ForestBoundary"]
-transform = Transform3D(-0.5547, 0, -0.83205, 0, 1, 0, 0.83205, 0, -0.5547, 128.6, 15, 121.35)
-shape = SubResource("BoxShape3D_boundary_11")
-
-[node name="Wall12" type="CollisionShape3D" parent="ForestBoundary"]
-transform = Transform3D(-0.982662, 0, -0.185408, 0, 1, 0, 0.185408, 0, -0.982662, 120.4, 15, 126.7)
-shape = SubResource("BoxShape3D_boundary_12")
-
-[node name="Wall13" type="CollisionShape3D" parent="ForestBoundary"]
-transform = Transform3D(-0.858362, 0, -0.513044, 0, 1, 0, 0.513044, 0, -0.858362, 106.4, 15, 132.9)
-shape = SubResource("BoxShape3D_boundary_13")
-
-[node name="Wall14" type="CollisionShape3D" parent="ForestBoundary"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 97.7, 15, 144.05)
-shape = SubResource("BoxShape3D_boundary_14")
-
-[node name="Wall15" type="CollisionShape3D" parent="ForestBoundary"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 38.85, 15, 150)
-shape = SubResource("BoxShape3D_boundary_15")
 
 [editable path="GameCamera"]
 [editable path="Player"]

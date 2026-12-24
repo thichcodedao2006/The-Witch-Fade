@@ -130,6 +130,34 @@
    "crop": "symmetric"
   },
   {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_grapple_fly.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_grapple_fly.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_grapple_kick.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_grapple_kick.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_grapple_launch.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_grapple_launch.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_grapple_throw.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_grapple_throw.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
    "src": "res://assets/characters/new_witch/spritesheets/new_witch_hurt.png",
    "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_hurt.png",
    "cell": 160,
@@ -209,6 +237,20 @@
   {
    "src": "res://assets/characters/new_witch/spritesheets/new_witch_punch_charge_start.png",
    "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_punch_charge_start.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_root_clap.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_root_clap.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_root_clap_walk.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_root_clap_walk.png",
    "cell": 160,
    "row": 0,
    "crop": "symmetric"

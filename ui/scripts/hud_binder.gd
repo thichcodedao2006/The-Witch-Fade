@@ -11,10 +11,14 @@ extends Node
 @export var reaction_texts: Dictionary[StringName, String] = {
 	&"burst": "BÙNG NỔ!",
 	&"fire_burn": "BÙNG CHÁY!",
+	&"entangle_burn": "BÙNG CHÁY!",
+	&"toxic_gas": "KHÍ ĐỘC!",
 }
 @export var reaction_colors: Dictionary[StringName, Color] = {
 	&"burst": Color("#FF6A2B"),
 	&"fire_burn": Color("#FFB347"),
+	&"entangle_burn": Color("#FFB347"),
+	&"toxic_gas": Color("#8BE36B"),
 }
 ## Độ cao chữ so với chân mục tiêu (m). Cao hơn số sát thương (1 m) để không đè nhau.
 @export var reaction_height := 2.0
@@ -60,6 +64,9 @@ func _ready() -> void:
 	EventBus.boss_fight_started.connect(_on_boss_fight_started)
 	EventBus.boss_fight_ended.connect(_on_boss_fight_ended)
 	EventBus.toast_requested.connect(_on_toast_requested)
+	EventBus.owl_hint_requested.connect(_on_owl_hint_requested)
+	EventBus.owl_prompt_shown.connect(_on_owl_prompt_shown)
+	EventBus.owl_prompt_hidden.connect(_on_owl_prompt_hidden)
 	EventBus.fishing_state_changed.connect(_on_fishing_state_changed)
 	EventBus.flag_changed.connect(_on_flag_changed)
 	EventBus.area_change_finished.connect(_refresh_consumable_slot.unbind(1))
@@ -73,6 +80,8 @@ func _ready() -> void:
 	EventBus.area_change_started.connect(_on_area_change_started.unbind(1))
 
 	await get_tree().process_frame            # chờ Player, HUD @onready và các component _ready xong
+	if hud.owl_bubble:
+		hud.owl_bubble.can_show = _can_use_items
 	if hud.book:
 		# Chỉ mở sổ khi đang chơi bình thường: mở lúc chuyển map / cutscene / hội thoại thì
 		# các bước đó kết thúc sẽ set PLAYING → bỏ pause trong khi sổ vẫn mở.
@@ -352,6 +361,8 @@ func _on_boss_fight_started(boss: Node) -> void:
 		return
 	_unbind_boss()
 	_boss = e
+	if hud.owl_bubble:
+		hud.owl_bubble.clear()
 	if hud.book and hud.book.is_open():
 		hud.book.close()
 	if hud.world_map and hud.world_map.visible:
@@ -396,6 +407,21 @@ func _unbind_boss() -> void:
 
 func _on_toast_requested(icon: Texture2D, text: String, sub_text: String, kind: String) -> void:
 	hud.toast(icon, text, sub_text, kind)
+
+
+func _on_owl_hint_requested(text: String) -> void:
+	if hud.owl_bubble and _boss == null:
+		hud.owl_bubble.say(text)
+
+
+func _on_owl_prompt_shown(text: String) -> void:
+	if hud.owl_bubble and _boss == null:
+		hud.owl_bubble.show_prompt(text)
+
+
+func _on_owl_prompt_hidden() -> void:
+	if hud.owl_bubble:
+		hud.owl_bubble.hide_prompt()
 
 
 func _on_fishing_state_changed(state: StringName, payload: Dictionary) -> void:

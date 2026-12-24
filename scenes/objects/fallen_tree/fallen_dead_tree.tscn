@@ -175,7 +175,7 @@ draw_pass_1 = SubResource("QuadMesh_1ccnt")
 
 [node name="OwlHintZone" parent="." unique_id=1471139820 instance=ExtResource("10_hint")]
 save_id = "moc.fire_log_hint"
-timeline = "owl_fire_log_hint"
+owl_lines = Array[String](["Củi khô chặn đường rồi, dùng phép Hỏa đốt nó đi!"])
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="OwlHintZone" unique_id=1928467301]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.5, 0)

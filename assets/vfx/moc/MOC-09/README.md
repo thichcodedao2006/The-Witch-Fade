@@ -2,6 +2,24 @@
 
 Preview đã duyệt: https://claude.ai/artifact/JwtpmETR8RqhCRPKxJ7HBa
 
+## Bản 24/12/2026 (đang dùng)
+
+Preview đã duyệt: https://claude.ai/artifact/BQTY8H8QquTjt7PJ6GRxYQ
+
+`forest_field.tscn` chỉ dùng sheet bảng màu trong `spritesheets_idx/` (nguồn: `spritesheets/`, job: `tools/sprite_palette/jobs/moc09.json`), pixel_size 0.0234375:
+
+| Sheet | Lưới | Nội dung |
+|---|---|---|
+| `MOC-09_big.png` | 6×4 | thân gai lớn: 5 kiểu trơ, 5 kiểu có lá, 2 kiểu xiên quái (mỗi kiểu 2 ô: ngả phải, ngả trái) |
+| `MOC-09_mid.png` | 6×2 | thân vừa: 3 trơ, 3 có lá |
+| `MOC-09_small.png` | 9×4 | gai thấp, gai nhỏ phía trước, 8 bụi cỏ |
+| `MOC-09_canopy.png` | 9×6 | tán cây, mỗi hàng 9 nấc: nở, xanh, vàng, nâu, rụng |
+| `MOC-09_lawn.png` | 1×1 | thảm cỏ và khe nứt trên mặt đất |
+
+Tâm ô so với gốc gai ghi ở các hằng `OFF_*`, `TIP`, `BRANCH` trong `forest_field.gd`: vẽ lại sheet thì phải sửa theo.
+`MOC-09_fx_*` vẫn dùng (linh thú, bụi, lá, choáng, trúng đòn). `MOC-09_ground_*` không còn chỗ nào dùng; `MOC-09_forest_sheet.png` chỉ còn icon của `jungle_skill.tres` dùng.
+Phần dưới mô tả bản 06/12.
+
 Bộ cũ (`MOC-09_sheet.png`, `MOC-09_frames.tres`, `MOC-09_particles.png`, `particle_*.png`) vẫn giữ nguyên cho `jungle_skill` cũ; có thể xoá khi skill mới chạy.
 
 ## File

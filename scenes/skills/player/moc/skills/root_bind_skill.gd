@@ -2,28 +2,64 @@
 class_name RootBindSkill
 extends AreaSkill
 
-## MOC-02 Rễ Trói. Người chơi khụy gối (anim root_kneel, 13 khung · 16 fps), tay phải đập đất ở khung 4
-## → vòng xanh nở dưới chân (cast_ring_scene). Điềm báo (telegraph_scene) hiện ngay tại điểm nhắm,
-## hết delay của AreaSkillData thì vùng rễ (zone_scenes) mọc lên.
+## MOC-02 Rễ Trói. Người chơi dang hai tay rồi vỗ vào nhau, vừa đi vừa dùng được (như lúc siết Lốc Lửa).
+## Vùng rễ (zone_scenes: root_rise.tscn) sinh ngay lúc bấm và tự chạy theo nhịp vỗ tay.
 
-## Vòng xanh dưới chân người chơi lúc tay chạm đất (tùy chọn).
-@export var cast_ring_scene: PackedScene
-## Lúc tay chạm đất: khung 4 của root_kneel ở 16 fps = 0,25 s.
-@export var cast_ring_delay := 0.25
-## Nâng vòng khỏi mặt đất một chút để không chìm vào sàn.
-@export var cast_ring_height := 0.03
-# Chỗ đặt vòng theo chân sprite: follow_sprite_feet / sprite_feet_row nằm ở SkillInstance.
+## Bàn tay trong ô sprite 160 × 160 ở khung chạm nhau (khung 3) của root_clap / root_clap_walk.
+const CLAP_HAND := {
+	"down": Vector2(81, 96), "down_right": Vector2(100, 91), "right": Vector2(106, 80),
+	"up_right": Vector2(97, 70), "up": Vector2(79, 66), "up_left": Vector2(60, 72),
+	"left": Vector2(54, 82), "down_left": Vector2(63, 93),
+}
+
+## Animation khi đang đi. Đứng yên thì dùng cast_anim của SkillData.
+@export var walk_anim: StringName = &"root_clap_walk"
+## Nhanh hơn mức này (m/s) thì tính là đang đi.
+@export var walk_speed_min := 0.5
+## Hai tay chạm nhau: khung 3 của root_clap ở 16 fps.
+@export var clap_time := 0.1875
+## Lá bung ra ở chỗ hai tay chạm nhau.
+@export var clap_effect: PackedScene
+@export var clap_effect_scale := 0.75
+
+
+func roots_caster() -> bool:
+	return false
+
+
+func get_cast_anim() -> StringName:
+	if is_instance_valid(caster) and Vector2(caster.velocity.x, caster.velocity.z).length() > walk_speed_min:
+		return walk_anim
+	return super.get_cast_anim()
+
 
 func _execute(level: int, dir: Vector3, target: Vector3) -> void:
-	_spawn_cast_ring()
-	super._execute(level, dir, target)
+	var feet := _visual_feet_offset()
+	spawn_entity(SkillData.pick(zone_scenes, level), target, level, dir, func(e: SkillEntity) -> void:
+		var zone := e as RootRise
+		zone.clap_time = clap_time
+		zone.feet_offset = feet)
+	_spawn_clap()
 
-func _spawn_cast_ring() -> void:
-	if cast_ring_scene == null:
+
+func _spawn_clap() -> void:
+	if clap_effect == null:
 		return
-	await get_tree().create_timer(cast_ring_delay, false).timeout
+	await get_tree().create_timer(clap_time, false).timeout
 	if not is_inside_tree() or not is_instance_valid(caster):
 		return
-	var feet := caster.global_position + _visual_feet_offset()
-	feet = Ground.snap(caster, feet, Ground.WORLD_MASK, 0.5, 3.0)
-	spawn_effect(cast_ring_scene, feet + Vector3.UP * cast_ring_height)
+	var fx := spawn_effect(clap_effect, _hand_point())
+	fx.scale = Vector3.ONE * clap_effect_scale
+
+
+## Đổi pixel bàn tay trong ô sprite thành điểm trong thế giới (sprite luôn quay về camera).
+func _hand_point() -> Vector3:
+	var spr := caster.sprite
+	var cam := get_viewport().get_camera_3d()
+	if spr == null or cam == null:
+		return caster.global_position + Vector3.UP
+	var px: Vector2 = CLAP_HAND.get(caster.direction, CLAP_HAND["down"])
+	var half := SPRITE_CELL * 0.5
+	var cb := cam.global_basis.orthonormalized()
+	return spr.global_position + cb.x * (px.x - half + spr.offset.x) * spr.pixel_size \
+		+ cb.y * (half - px.y + spr.offset.y) * spr.pixel_size

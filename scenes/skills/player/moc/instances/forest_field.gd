@@ -2,354 +2,412 @@
 class_name ForestField
 extends SkillEntity
 
-## Vùng rừng MOC-09 quanh chân người chơi. ForestBurstSkill sinh ra lúc hai tay áp đất (nghi thức).
-##  1. begin():   vết nứt lan từ chân ra (decal crack_grow, chọn khung theo tầm nứt), rễ quắn trồi
-##                lên dọc các khe chính khi vết nứt lan tới.
-##  2. set_charge(): mỗi mức gồng: vết nứt lan tới bán kính mới, vòng rễ cũ chìm, vòng mới mọc.
-##  3. burst():   nền rừng mở, sóng bùng, rừng nhiều lớp trồi từ tâm ra (chừa vòng trống quanh chân
-##                và một lối nhìn hẹp phía camera), gai bật khắp vùng. Quái trong vùng: sát thương +
-##                Choáng + Độc; quái thường văng ra ngoài mép (không có chỗ đứng → Dead); boss /
-##                mini-boss chỉ choáng. Tường cây chặn quái cả hai phía và đạn của quái.
-##                Cây đứng trước người chơi mà che người chơi thì mờ đi.
-##  4. fade():    sau zone_time: cây héo, nền rừng tan, tự xóa sau fade_time.
-## Số liệu: ForestBurstSkillData. Hình: MOC-09_forest / fx / ground_frames.tres (xem README MOC-09).
+## Vùng rừng gai MOC-09 quanh chân người chơi. ForestBurstSkill sinh ra lúc hai tay áp đất (nghi thức).
+##  1. begin():      thảm cỏ và khe nứt lan từ chân ra, gai và bụi cỏ nhú lên khi tầm lan chạm tới.
+##  2. set_charge(): mỗi mức gồng: lan tới bán kính mới, vành thân gai cũ rút xuống, vành mới mọc.
+##  3. burst():      mọi gai đâm hết cỡ (vọt quá đà rồi giật về). Quái trong vùng: sát thương + Choáng +
+##                   Quấn quanh + Độc. Quái thường bị gai xiên, nhấc khỏi mặt đất và giữ tại chỗ; quái ở
+##                   khoảng trước mặt người chơi (phía camera) vẫn trúng và bị giữ, nhưng không vẽ gai xiên
+##                   để nhìn gọn. Boss / mini-boss chỉ choáng. Vành gai chặn quái và đạn của quái.
+##  4. Sau tree_delay một số thân lớn hóa cây, xòe tán. Thân / tán che người chơi hay quái thì vẽ thưa đi.
+##  5. Cuối zone_time: lá vàng rồi nâu, rụng; hết giờ thì tất cả rút xuống đất, tự xóa.
+## Phía trước người chơi chỉ có gai nhỏ, thấp hơn chân nên không che.
+##
+## Hình: assets/vfx/moc/MOC-09/spritesheets_idx (sheet bảng màu). Mấy trăm gai và cỏ gom vào 4 MultiMesh
+## (4 lần vẽ), chuyển động nằm trong shader; script chỉ ghi mốc thời gian.
+## Số liệu: ForestBurstSkillData.
 
 signal faded
 
-@export var forest_frames: SpriteFrames
+enum Layer { BIG, MID, SMALL, CANOPY }
+
 @export var fx_frames: SpriteFrames
-@export var ground_frames: SpriteFrames
+@export var pixel_size := 0.0234375
 
-@export_group("Kích thước ảnh")
-@export var billboard_pixel_size := 0.025
-## Decal vẽ cho bán kính ground_drawn_radius ở pixel_size này.
-@export var ground_pixel_size := 0.03125
-@export var ground_drawn_radius := 5.0
+@export_group("Vật liệu (bảng màu)")
+## Theo thứ tự Layer: thân lớn, thân vừa, gai nhỏ + cỏ, tán cây.
+@export var layer_materials: Array[ShaderMaterial] = []
+@export var ground_material: ShaderMaterial
 @export var ground_height := 0.03
+## Đất văng lúc gai đâm lên.
+@export var clod_texture: Texture2D
 
-@export_group("Vết nứt, rễ quắn")
-## Điểm dọc các khe nứt chính, cách nhau ~1 m, cho bán kính ground_drawn_radius (m, x / z).
-@export var crack_points := PackedVector2Array()
-## Tốc độ vết nứt lan (m/s).
-@export var crack_speed := 7.0
-## Rễ ở gần chân hơn chừng này thì không mọc.
-@export var crack_vine_min := 1.0
-## Khoảng cách rễ trên vòng giới hạn (m).
-@export var rim_vine_spacing := 1.15
+@export_group("Mọc")
+## Tầm lan (m) trong lúc nghi thức, trước khi gồng.
+@export var ritual_reach := 2.4
+## Tốc độ lan (m/s).
+@export var spread_speed := 5.0
+## Không có gai trong khoảng này quanh chân người chơi (m).
+@export var clear_radius := 1.1
+## Số gai thấp / gai nhỏ phía trước / bụi cỏ mỗi m².
+@export var low_density := 2.5
+@export var front_density := 3.3
+@export var grass_density := 3.2
+## Khoảng cách thân trên vành ngoài / vành trong / gai nhỏ ở mép phía trước (m).
+@export var outer_spacing := 0.54
+@export var inner_spacing := 0.44
+@export var front_rim_spacing := 0.27
 
-@export_group("Rừng")
-@export var outer_spacing := 1.5
-@export var edge_spacing := 0.8
-@export var inner_ring_spacing := 0.95
-## Cây / m² lấp bên trong.
-@export var inner_density := 0.5
-## Vòng trống quanh chân người chơi (m).
-@export var clear_radius := 1.6
-## Nửa bề rộng lối nhìn phía camera (m).
-@export var gap_half := 0.9
-## Cây mọc từ tâm ra mép trong chừng này giây.
-@export var grow_time := 0.28
-## Số cụm gai bật khắp vùng cho mỗi mét bán kính.
-@export var thorns_per_meter := 4.0
-@export var front_alpha := 0.4
+@export_group("Xiên quái")
+## Quái thường bị nhấc lên chừng này mét (hất vọt thêm lift_toss rồi rơi lại).
+@export var lift_height := 0.72
+@export var lift_toss := 0.55
 
-@export_group("Tường cây")
+@export_group("Hóa cây, héo")
+@export var tree_delay := 0.9
+## Bắt đầu héo trước khi rừng tan chừng này giây.
+@export var wither_time := 1.3
+@export var sink_time := 0.75
+
+@export_group("Tường gai")
 ## Quái bị giữ cách tường chừng này (m) ở phía nó đang đứng.
 @export var wall_pad := 0.45
 ## Đạn của quái đi vào dải [r − 0,7, r + 0,4] thì bị chặn.
 @export var wall_height := 5.0
-@export var fade_time := 1.2
 
-const BIG := [&"oak", &"oak2"]
-const SMALL := [&"oak_young", &"oak_young2"]
-const LOW := [&"bramble", &"bramble2"]
-const VINES := [&"vine_a", &"vine_b", &"vine_c"]
-## offset (px) cho gốc sprite trùng node (ô / gốc trong MOC-09_vfx.json).
-const OFFSET := {
-	&"oak": Vector2(0, 100), &"oak2": Vector2(0, 104), &"oak_young": Vector2(0, 78),
-	&"oak_young2": Vector2(0, 78), &"bramble": Vector2(0, 28), &"bramble2": Vector2(0, 28),
-	&"vine_a": Vector2(0, 34), &"vine_b": Vector2(0, 34), &"vine_c": Vector2(0, 34),
-	&"thorn_hit": Vector2(0, 37), &"dust": Vector2(0, 10), &"poof": Vector2(0, 16), &"hit": Vector2.ZERO,
-}
-## Cỡ hiển thị gần đúng (m: rộng, cao) để biết cây có che người chơi không.
-const SIZE := {
-	&"oak": Vector2(5.8, 5.2), &"oak2": Vector2(5.4, 5.4), &"oak_young": Vector2(4.2, 4.0),
-	&"oak_young2": Vector2(4.2, 3.8),
-}
+const NEVER := 10000.0
+const CAPACITY: Array[int] = [420, 420, 1100, 48]
+## Nửa cạnh ô gốc (trước khi cắt viền) của từng sheet, xem spritesheets_idx/layout.json.
+const HALF_CELL: Array[float] = [114.0, 70.0, 25.0, 72.0]
+## Tâm ô so với gốc gai (pixel, y hướng lên). Thứ tự ô: kiểu × 2 + (0 ngả phải, 1 ngả trái).
+## BIG: 5 kiểu trơ, 5 kiểu có lá, 2 kiểu xiên. MID: 3 trơ, 3 có lá.
+## SMALL: 3 gai thấp, 3 có lá, 4 gai nhỏ, 4 có lá, rồi 8 bụi cỏ.
+const OFF_BIG: Array[Vector2] = [
+	Vector2(37, 62), Vector2(-36, 62), Vector2(21.5, 62), Vector2(-22.5, 62), Vector2(2, 105), Vector2(-2, 105),
+	Vector2(26.5, 46), Vector2(-28.5, 45), Vector2(46, 40), Vector2(-45, 40), Vector2(39, 64), Vector2(-37, 70),
+	Vector2(25.5, 66), Vector2(-22.5, 63), Vector2(2, 109), Vector2(-2, 107), Vector2(29.5, 53), Vector2(-28.5, 48),
+	Vector2(50, 41), Vector2(-45, 46), Vector2(25.5, 46), Vector2(-23.5, 46), Vector2(31, 20), Vector2(-29, 20)]
+const OFF_MID: Array[Vector2] = [
+	Vector2(26.5, 13), Vector2(-25.5, 12), Vector2(15.5, 13), Vector2(-14.5, 13), Vector2(6, 55), Vector2(-5, 55),
+	Vector2(28.5, 15), Vector2(-27.5, 22), Vector2(17.5, 18), Vector2(-18.5, 17), Vector2(9, 59), Vector2(-8, 65)]
+const OFF_SMALL: Array[Vector2] = [
+	Vector2(8, 5), Vector2(-8, 5), Vector2(8, 4), Vector2(-3, 4), Vector2(6, 17), Vector2(-6, 19),
+	Vector2(11, 9), Vector2(-8, 13), Vector2(8, 12), Vector2(-5, 12), Vector2(9, 21), Vector2(-6, 21),
+	Vector2(5, -5), Vector2(-3, -5), Vector2(1, -6), Vector2(0, -6), Vector2(1, 6), Vector2(1, 3), Vector2(2.5, -12), Vector2(-1.5, -12),
+	Vector2(8, 4), Vector2(-5, 3), Vector2(5, 0), Vector2(-3, 1), Vector2(1, 9), Vector2(-1, 9), Vector2(7.5, -3), Vector2(-6.5, -3),
+	Vector2(0, -12), Vector2(0, -10), Vector2(0, -11), Vector2(0, -13), Vector2(1, -13), Vector2(1, -14), Vector2(-1, -14), Vector2(1, -14)]
+const OFFSETS := [OFF_BIG, OFF_MID, OFF_SMALL]
+## Chỗ đặt tán chính (gần ngọn) và tán phụ (giữa thân) của 5 kiểu thân lớn × 2 chiều, pixel so với gốc.
+const TIP: Array[Vector2] = [
+	Vector2(85.5, 148.2), Vector2(-85.5, 148.2), Vector2(63.2, 143.6), Vector2(-63.2, 143.6), Vector2(12.3, 182.2),
+	Vector2(-12.3, 182.2), Vector2(67.6, 129.3), Vector2(-67.6, 129.3), Vector2(99.5, 130.9), Vector2(-99.5, 130.9)]
+const BRANCH: Array[Vector2] = [
+	Vector2(57.3, 108.1), Vector2(-57.3, 108.1), Vector2(51.4, 100.1), Vector2(-51.4, 100.1), Vector2(15.1, 129.8),
+	Vector2(-15.1, 129.8), Vector2(56.4, 88.8), Vector2(-56.4, 88.8), Vector2(67.3, 96.7), Vector2(-67.3, 96.7)]
+const PIERCE := 20                           # ô đầu tiên của gai xiên trong sheet BIG
+const TINY := 12
+const GRASS := 28
+const CANOPY_STAGES := 9
+## Phần chiều cao nhú lên lúc gồng: thân lớn, thân vừa, gai thấp, gai nhỏ và cỏ.
+const SPROUT_BIG := 0.36
+const SPROUT_MID := 0.55
+const SPROUT_LOW := 0.8
 
 var _d: ForestBurstSkillData
-var _max_r := 5.0
 var _r := 3.0
 var _reach := 0.0
-var _target_reach := 3.0
-var _crack: AnimatedSprite3D
-var _zone: AnimatedSprite3D
-var _vines: Array[Dictionary] = []          # {s, kind, tag}
-var _trees: Array[Dictionary] = []          # {s, kind, tall}
+var _target_reach := 0.0
+var _now := 0.0
+var _impact := NEVER
 var _burst := false
 var _fading := false
-var _sides: Dictionary = {}                 # instance_id quái → true: ở trong vùng
+var _shed := false
+var _next_fade_check := 0.0
+var _side := Vector3.RIGHT                    # phải màn hình, trên mặt đất
+var _toward := Vector3.BACK                   # về phía camera, trên mặt đất
+var _meshes: Array[MultiMesh] = []
+var _mats: Array[ShaderMaterial] = []
+var _ground_mat: ShaderMaterial
+var _items: Array[Dictionary] = []            # mỗi gai / cỏ / tán: {layer, i, p, e, ek, top, seen, …}
+var _pending: Array[Dictionary] = []          # chưa nhú, xếp theo khoảng cách
+var _rim: Array[Dictionary] = []              # vành gai của mức gồng hiện tại
+var _tall: Array[Dictionary] = []             # thân lớn và tán: xét che khuất
+var _held: Array[Dictionary] = []             # quái đang bị giữ: {e, base, lift, gravity}
+var _sides: Dictionary = {}                   # instance_id quái → true: ở trong vùng
+var _heights: Dictionary = {}                 # ô 0,8 m → cao độ đất (null: vực / vách)
 
 func _ready() -> void:
 	_d = data as ForestBurstSkillData
-	_max_r = _d.get_max_radius(level) if _d else 5.0
-	_target_reach = _d.get_radius(level, 1) if _d else 3.0
+	var cam := get_viewport().get_camera_3d()
+	if cam:
+		var t := cam.global_basis.z
+		t.y = 0.0
+		if t.length() > 0.01:
+			_toward = t.normalized()
+	_side = Vector3.UP.cross(_toward).normalized()
+	_build_layers()
+	if _d == null:                             # ShaderPrewarm dựng mẫu lúc màn hình tải
+		_show_for_prewarm()
 
 # =================== API cho ForestBurstSkill ===================
 
-## Hai tay áp đất: bắt đầu nứt.
+## Hai tay áp đất: cỏ, khe nứt và gai bắt đầu lan ra.
 func begin() -> void:
-	if ground_frames == null:
+	if _d == null:
 		return
-	_crack = Vfx.make_sprite(ground_frames, &"crack_grow", _ground_px(_max_r), Vector2.ZERO, false)
-	_crack.axis = Vector3.AXIS_Y
-	_crack.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
-	_crack.render_priority = 1
-	add_child(_crack)
-	_crack.position = Vector3.UP * (ground_height + 0.01)
-	_crack.stop()
-	_crack.frame = 0
+	_target_reach = ritual_reach
+	_scatter(_d.get_max_radius(level))
 
-## Lên mức gồng: vết nứt lan tới bán kính mới, vòng rễ cũ chìm, vòng mới mọc.
+## Lên mức gồng: lan tới bán kính mới, vành cũ rút, vành mới mọc.
 func set_charge(charge: int) -> void:
 	if _burst or _d == null:
 		return
 	_r = _d.get_radius(level, charge)
 	_target_reach = _r
-	_wither_vines(&"rim")
-	var n := maxi(8, roundi(TAU * _r / rim_vine_spacing))
-	for i in n:
-		var a := float(i) / n * TAU + randf() * 0.1
-		_add_vine(Vector3(cos(a) * _r, 0.0, sin(a) * _r), &"rim", randf() * 0.15)
+	for it in _rim:
+		_pending.erase(it)
+		it.top = 0.0
+		it.e = -maxf(_now, 0.001) if it.e < NEVER else NEVER       # e < 0: rút xuống từ mốc −e
+		_write(it)
+	_rim.clear()
+	_plant_rim()
+	_set_ground(&"rim_on", 1.0)
 
-## Rừng bùng ở mức gồng charge. Trả về số quái trúng đòn.
+## Gai đâm lên ở mức gồng charge. Trả về số quái trúng đòn.
 func burst(charge: int) -> int:
 	if _burst or _d == null:
 		return 0
 	_burst = true
 	_r = _d.get_radius(level, charge)
-	_close_cracks()
-	_wither_vines(&"rim")
-	for v in _vines:
-		var vs := _sprite(v)
-		if vs and Vector2(vs.position.x, vs.position.z).length() < clear_radius:
-			_wither_one(v)
-	_spawn_zone()
-	_spawn_wave()
-	_plant_forest()
-	_spawn_thorns()
-	var hits := _strike(charge)
-	get_tree().create_timer(_d.get_zone_time(level), false).timeout.connect(fade)
-	return hits
+	_impact = _now
+	_reach = _r
+	_sprout()
+	for it in _pending:                          # ngoài bán kính của mức này: không mọc
+		it.top = 0.0
+		_write(it)
+	_pending.clear()
+	_set_all(&"impact", _impact)
+	_set_all(&"wilt_at", _impact + maxf(_d.get_zone_time(level) - wither_time, tree_delay))
+	_set_ground(&"radius", _r)
+	var targets := _strike(charge)
+	_clear_in_front_of(targets)
+	_grow_trees(targets)
+	_throw_dirt()
+	return targets.size()
 
-## Người chơi chết / skill bị hủy trước khi bùng: rễ chìm, vết nứt tắt, xóa.
+## Người chơi chết / skill bị hủy trước khi bùng: gai rút xuống, xóa.
 func abort() -> void:
 	_burst = true
-	_close_cracks()
 	fade()
 
 func fade() -> void:
 	if _fading:
 		return
 	_fading = true
-	if _zone:
-		_zone.play(&"zone_fade")
-	for t in _trees:
-		get_tree().create_timer(randf() * 0.35, false).timeout.connect(_wither_tree.bind(t))
-	for v in _vines:
-		_wither_one(v)
-	await wait(fade_time)
+	_set_all(&"end_at", _now)
+	_release_all()
+	await wait(sink_time)
 	faded.emit()
 	queue_free()
 
 func get_radius() -> float:
 	return _r
 
+func _exit_tree() -> void:
+	_release_all()
+
 # =================== Mỗi frame ===================
 
-func _physics_process(delta: float) -> void:
+func _process(delta: float) -> void:
+	_now += delta
+	_set_all(&"now", _now)
 	if not _burst:
-		_grow_cracks(delta)
+		_reach = minf(_target_reach, _reach + spread_speed * delta)
+		_sprout()
+	_set_ground(&"reach", _reach)
+	if _impact >= NEVER or _fading:
 		return
-	if _fading:
+	if _now >= _next_fade_check:
+		_next_fade_check = _now + 0.1
+		_thin_covering()
+	var age := _now - _impact
+	if not _shed and age >= _d.get_zone_time(level) - wither_time:
+		_shed = true
+		_shed_leaves()
+	if age >= _d.get_zone_time(level):
+		fade()
+
+func _physics_process(_delta: float) -> void:
+	if _impact >= NEVER or _fading:
 		return
+	_hold_enemies()
 	_hold_wall()
 	_block_projectiles()
-	_fade_front_trees()
 
-func _grow_cracks(delta: float) -> void:
-	if _crack == null:
-		return
-	var before := _reach
-	_reach = minf(_target_reach, _reach + crack_speed * delta)
-	var full := _max_r * 1.05                   # decal phóng theo _max_r: khe dài nhất ≈ 1,05 × bán kính
-	_crack.frame = clampi(roundi(_reach / full * 12.0) - 1, 0, 11)
-	_crack.modulate.a = 0.85 + 0.15 * sin(Time.get_ticks_msec() * 0.014)
-	# rễ quắn dọc khe nứt
-	var k := _max_r / ground_drawn_radius
-	for p in crack_points:
-		var pos := Vector3(p.x * k, 0.0, p.y * k)
-		var d := Vector2(pos.x, pos.z).length()
-		if d > before and d <= _reach and d >= crack_vine_min:
-			_add_vine(pos, &"crack", 0.0)
+# =================== Dựng lớp vẽ ===================
 
-func _close_cracks() -> void:
-	if _crack == null:
-		return
-	var c := _crack
-	_crack = null
-	var tw := c.create_tween()
-	tw.tween_property(c, "modulate:a", 0.0, 0.35)
-	tw.tween_callback(c.queue_free)
+func _build_layers() -> void:
+	for l in layer_materials.size():
+		var mat := layer_materials[l].duplicate() as ShaderMaterial
+		mat.set_shader_parameter(&"px_size", pixel_size)
+		mat.set_shader_parameter(&"half_cell", HALF_CELL[l])
+		mat.set_shader_parameter(&"tree_delay", tree_delay)
+		_mats.append(mat)
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_colors = true
+		mm.use_custom_data = true
+		mm.mesh = QuadMesh.new()
+		mm.instance_count = CAPACITY[l]
+		mm.visible_instance_count = 0
+		_meshes.append(mm)
+		var node := MultiMeshInstance3D.new()
+		node.multimesh = mm
+		node.material_override = mat
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		node.custom_aabb = AABB(Vector3(-11, -4, -11), Vector3(22, 14, 22))     # shader dời đỉnh khỏi quad gốc
+		add_child(node)
+	if ground_material:
+		_ground_mat = ground_material.duplicate() as ShaderMaterial
+		_ground_mat.set_shader_parameter(&"px_size", pixel_size)
+		var plane := PlaneMesh.new()
+		plane.size = Vector2.ONE * 16.0
+		var g := MeshInstance3D.new()
+		g.mesh = plane
+		g.material_override = _ground_mat
+		g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(g)
+		g.basis = Basis(_side, Vector3.UP, _toward)
+		g.position = Vector3.UP * ground_height
+	_set_all(&"impact", NEVER)
+	_set_all(&"wilt_at", NEVER)
+	_set_all(&"end_at", NEVER)
 
-# =================== Rễ quắn ===================
+func _set_all(param: StringName, value: float) -> void:
+	for m in _mats:
+		m.set_shader_parameter(param, value)
+	_set_ground(param, value)
 
-func _add_vine(local_pos: Vector3, tag: StringName, delay: float) -> void:
-	if forest_frames == null:
-		return
-	var pos: Variant = _ground_at(local_pos)
-	if pos == null:
-		return
-	var kind: StringName = VINES[randi() % VINES.size()]
-	var sc := 0.8 + randf() * 0.4
-	var s := Vfx.make_sprite(forest_frames, StringName(String(kind) + "_grow"), billboard_pixel_size * sc, OFFSET[kind])
-	s.flip_h = randf() < 0.5
-	s.visible = false
-	add_child(s)
-	s.global_position = pos
-	var v := {s = s, kind = kind, tag = tag, dead = false}
-	s.animation_finished.connect(_on_vine_done.bind(v))
-	_vines.append(v)
-	_start_sprite(s, StringName(String(kind) + "_grow"), delay)
+func _set_ground(param: StringName, value: float) -> void:
+	if _ground_mat:
+		_ground_mat.set_shader_parameter(param, value)
 
-func _on_vine_done(v: Dictionary) -> void:
-	var s := _sprite(v)
-	if s == null:
-		return
-	if String(s.animation).ends_with("_grow"):
-		s.play(StringName(String(v.kind) + "_idle"))
-	elif String(s.animation).ends_with("_wither"):
-		_vines.erase(v)
-		s.queue_free()
+## Thêm một hình vào lớp. x: phải màn hình, z: về phía camera (m, so với tâm). null: chỗ đó không có đất.
+func _add(layer: Layer, cell: int, x: float, z: float, sprout: float, off: Vector2, delay := 0.0) -> Dictionary:
+	var mm := _meshes[layer]
+	var i := mm.visible_instance_count
+	if i >= mm.instance_count:
+		return {}
+	var p := _side * x + _toward * z
+	var y: Variant = _height_at(p)
+	if y == null:
+		return {}
+	p.y = y
+	mm.visible_instance_count = i + 1
+	mm.set_instance_transform(i, Transform3D(Basis.IDENTITY, p))
+	mm.set_instance_custom_data(i, Color(cell, off.x, off.y, delay))
+	var it := {layer = layer, i = i, cell = cell, p = p, x = x, z = z, d = Vector2(x, z).length(),
+		e = NEVER, ek = sprout, top = 1.0, seen = 1.0}
+	_items.append(it)
+	_write(it)
+	return it
 
-func _wither_one(v: Dictionary) -> void:
-	if v.dead:
-		return
-	v.dead = true
-	var s := _sprite(v)
-	if s == null:
-		return
-	if not s.visible:
-		s.queue_free()
-		return
-	s.play(StringName(String(v.kind) + "_wither"))
+func _add_thorn(layer: Layer, cell: int, x: float, z: float, sprout: float) -> Dictionary:
+	var off: Vector2 = OFFSETS[layer][cell]
+	var it := _add(layer, cell, x, z, sprout, off, Vector2(x, z).length() / 5.0 * 0.12)
+	if not it.is_empty():
+		_pending.append(it)
+	return it
 
-func _wither_vines(tag: StringName) -> void:
-	for v in _vines:
-		if v.tag == tag:
-			_wither_one(v)
+func _write(it: Dictionary) -> void:
+	_meshes[it.layer].set_instance_color(it.i, Color(it.e, it.ek, it.top, it.seen))
 
-# =================== Rừng ===================
+## Cho nhú những gai tầm lan vừa chạm tới.
+func _sprout() -> void:
+	var n := 0
+	for it in _pending:
+		if it.d > _reach:
+			break
+		it.e = _now + randf() * 0.08
+		_write(it)
+		n += 1
+	if n > 0:
+		_pending = _pending.slice(n)
 
-func _plant_forest() -> void:
-	_ring(_r + 0.5, outer_spacing, 0.3, BIG, 1.0)        # đại thụ lớp ngoài
-	_ring(_r - 0.1, edge_spacing, 0.15, BIG + SMALL, 0.95)  # lớp mép: đại thụ xen cây non
-	_ring(_r - 0.9, inner_ring_spacing, 0.3, SMALL, 0.9)
-	var inner_r := _r - 1.3
-	if inner_r > clear_radius:
-		var n := roundi(PI * (inner_r * inner_r - clear_radius * clear_radius) * inner_density)
-		for i in n:
-			var a := randf() * TAU
-			var rr := sqrt(clear_radius * clear_radius + randf() * (inner_r * inner_r - clear_radius * clear_radius))
-			_plant(Vector3(cos(a) * rr, 0.0, sin(a) * rr), SMALL, 0.75)
+func _sort_pending() -> void:
+	_pending.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.d < b.d)
 
-func _ring(rr: float, spacing: float, jitter: float, kinds: Array, sc: float) -> void:
-	var n := maxi(6, roundi(TAU * rr / spacing))
+# =================== Bố cục ===================
+
+## Khoảng trước mặt người chơi (phía camera): chỉ mọc gai nhỏ.
+static func is_front(x: float, z: float, margin := 0.0) -> bool:
+	return z > -0.35 and absf(x) < 1.5 + margin + z * 0.75
+
+static func _pick(kinds: int, leafy_chance: float, side: int) -> int:
+	return (randi() % kinds + (kinds if randf() < leafy_chance else 0)) * 2 + side
+
+## Gai thấp, gai nhỏ và cỏ rải khắp vùng tới bán kính lớn nhất; nhú dần theo tầm lan.
+func _scatter(max_r: float) -> void:
+	for i in roundi(PI * max_r * max_r * low_density):
+		var p := _random_point(max_r - 0.3)
+		if p.length() < clear_radius or is_front(p.x, p.y, 0.2):
+			continue
+		if randf() > 0.7 and p.y < -1.1:
+			_add_thorn(Layer.MID, _pick(3, 0.42, i % 2), p.x, p.y, SPROUT_MID)
+		else:
+			_add_thorn(Layer.SMALL, _pick(3, 0.3, i % 2), p.x, p.y, SPROUT_LOW)
+	for i in roundi(PI * max_r * max_r * front_density):
+		var p := _random_point(max_r - 0.1)
+		# chừa chỗ nhân vật quỳ; gai nhỏ mọc đủ xa để ngọn thấp hơn chân
+		if not is_front(p.x, p.y, 0.2) or absf(p.x) < 0.75 and p.y < 1.3:
+			continue
+		if p.y > 2.4 and randf() > 0.6:
+			_add_thorn(Layer.SMALL, _pick(3, 0.3, i % 2), p.x, p.y, SPROUT_LOW)
+		else:
+			_add_thorn(Layer.SMALL, TINY + _pick(4, 0.22, i % 2), p.x, p.y, 1.0)
+	for i in roundi(PI * max_r * max_r * grass_density):
+		var p := _random_point(max_r)
+		if absf(p.x) < 0.45 and p.y > 0.0 and p.y < 0.65:
+			continue
+		_add_thorn(Layer.SMALL, GRASS + i % 8, p.x, p.y, 1.0)
+	_sort_pending()
+
+## Vành thân lớn ngả ngược chiều nhau (bắt chéo), vành trong thân vừa, mép phía trước gai nhỏ.
+func _plant_rim() -> void:
+	var n := roundi(TAU * _r / outer_spacing)
 	for i in n:
-		var a := float(i) / n * TAU + (randf() - 0.5) * jitter
-		var q := rr + (randf() - 0.5) * 0.3
-		_plant(Vector3(cos(a) * q, 0.0, sin(a) * q), kinds, sc)
-
-## Trong lối nhìn phía camera chỉ mọc bụi gai thấp / rễ.
-func _plant(local_pos: Vector3, kinds: Array, sc: float) -> void:
-	if forest_frames == null:
-		return
-	var pos: Variant = _ground_at(local_pos)
-	if pos == null:
-		return
-	var toward := _toward_camera()
-	var along := local_pos.dot(toward)
-	var side := Vector3.UP.cross(toward).normalized()
-	var lat := absf(local_pos.dot(side))
-	var lane := along > 0.0 and lat < gap_half + (0.25 if along > _r - 1.2 else 0.0)
-	var kind: StringName
-	if lane:
-		if randf() > 0.85:
-			_add_vine(local_pos, &"forest", _grow_delay(local_pos))
-			return
-		kind = LOW[randi() % LOW.size()]
-	else:
-		kind = kinds[randi() % kinds.size()]
-	var scale_k := sc * (0.9 + randf() * 0.2)
-	var s := Vfx.make_sprite(forest_frames, StringName(String(kind) + "_rise"), billboard_pixel_size * scale_k, OFFSET[kind])
-	s.flip_h = randf() < 0.5
-	s.visible = false
-	add_child(s)
-	s.global_position = pos
-	var t := {s = s, kind = kind, tall = SIZE.has(kind), sc = scale_k, dead = false}
-	s.animation_finished.connect(_on_tree_done.bind(t))
-	_trees.append(t)
-	_start_sprite(s, StringName(String(kind) + "_rise"), _grow_delay(local_pos))
-
-func _grow_delay(local_pos: Vector3) -> float:
-	return 0.03 + Vector2(local_pos.x, local_pos.z).length() / maxf(_r, 0.1) * grow_time + randf() * 0.06
-
-func _on_tree_done(t: Dictionary) -> void:
-	var s := _sprite(t)
-	if s == null:
-		return
-	if String(s.animation).ends_with("_rise"):
-		s.play(StringName(String(t.kind) + "_idle"))
-		s.frame = randi() % 4
-	elif String(s.animation).ends_with("_wither"):
-		s.visible = false
-
-func _wither_tree(t: Dictionary) -> void:
-	var s := _sprite(t)
-	if t.dead or s == null:
-		return
-	t.dead = true
-	if s.visible:
-		s.modulate.a = 1.0
-		s.play(StringName(String(t.kind) + "_wither"))
-
-## Cây cao đứng giữa người chơi và camera mà che người chơi thì mờ đi.
-func _fade_front_trees() -> void:
-	if not is_instance_valid(caster):
-		return
-	var toward := _toward_camera()
-	var side := Vector3.UP.cross(toward).normalized()
-	var p := caster.global_position
-	for t in _trees:
-		if not t.tall or t.dead:
+		var a := float(i) / n * TAU + (randf() - 0.5) * 0.1
+		var p: Vector2 = Vector2.from_angle(a) * (_r + [0.3, -0.2, 0.05][i % 3] + (randf() - 0.5) * 0.2)
+		if is_front(p.x, p.y, 0.4):
 			continue
-		var s := _sprite(t)
-		if s == null or not s.visible:
+		if p.y > 0.5:
+			_add_rim(Layer.MID, _pick(3, 0.42, i % 2), p, SPROUT_MID)
+		else:
+			_add_rim(Layer.BIG, _pick(5, 0.5, i % 2), p, SPROUT_BIG)
+	n = roundi(TAU * (_r - 0.6) / inner_spacing)
+	for i in n:
+		var a := (i + 0.5) / n * TAU + (randf() - 0.5) * 0.2
+		var p := Vector2.from_angle(a) * (_r - 0.7 + (randf() - 0.5) * 0.5)
+		if is_front(p.x, p.y, 0.4):
 			continue
-		var d := s.global_position - p
-		d.y = 0.0
-		var along := d.dot(toward)
-		var size: Vector2 = SIZE[t.kind] * float(t.sc)
-		# camera nghiêng 45°: tán cao h che được tới khoảng h phía sau gốc cây
-		var hide := along > 0.0 and along < size.y and absf(d.dot(side)) < size.x * 0.5 + 0.4
-		var a := front_alpha if hide else 1.0
-		if not is_equal_approx(s.modulate.a, a):
-			s.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED if hide else SpriteBase3D.ALPHA_CUT_DISCARD
-			s.modulate.a = a
+		if p.y > 0.2:
+			_add_rim(Layer.SMALL, _pick(3, 0.3, (i + 1) % 2), p, SPROUT_LOW)
+		else:
+			_add_rim(Layer.MID, _pick(3, 0.42, (i + 1) % 2), p, SPROUT_MID)
+	n = roundi(TAU * _r / front_rim_spacing)
+	for i in n:
+		var p := Vector2.from_angle(float(i) / n * TAU) * _r
+		if not is_front(p.x, p.y, 0.4):
+			continue
+		if p.y > 2.0 and i % 3 != 0:
+			_add_rim(Layer.SMALL, _pick(3, 0.3, i % 2), p, SPROUT_LOW)
+		else:
+			_add_rim(Layer.SMALL, TINY + _pick(4, 0.22, i % 2), p, 1.0)
+	_sort_pending()
 
-# =================== Đòn, văng ===================
+func _add_rim(layer: Layer, cell: int, p: Vector2, sprout: float) -> void:
+	var it := _add_thorn(layer, cell, p.x, p.y, sprout)
+	if it.is_empty():
+		return
+	it.d = minf(it.d, _r)                       # thân nhô ra ngoài mép vẫn nhú khi tầm lan tới mép
+	_rim.append(it)
 
-func _strike(charge: int) -> int:
+func _random_point(r: float) -> Vector2:
+	return Vector2.from_angle(randf() * TAU) * sqrt(randf()) * r
+
+# =================== Đòn, xiên ===================
+
+func _strike(charge: int) -> Array[HurtArea3D]:
 	var b := AreaBlast.new()
 	b.source = caster
 	b.skill_id = data.id
@@ -366,73 +424,156 @@ func _strike(charge: int) -> int:
 	for hurt in targets:
 		if not is_instance_valid(hurt):
 			continue
+		_spawn_once(&"hit", hurt.global_position, Vector2.ZERO)
 		var enemy := hurt.owner as EnemyCharacter
-		var feet := hurt.global_position
-		if enemy:
-			feet = enemy.global_position
-		_spawn_once(&"thorn_hit", Vector3(feet.x, global_position.y, feet.z), 1.0)
-		_spawn_once(&"hit", hurt.global_position, 1.0)
-		if enemy == null or (enemy.health and enemy.health.is_dead):
+		if enemy == null:
 			continue
+		var at := _local(enemy.global_position)
 		var st := enemy.status
-		if st and (st.is_boss or st.is_miniboss):
-			_sides[enemy.get_instance_id()] = true   # boss không văng: ở lại trong vùng
+		var boss := st != null and (st.is_boss or st.is_miniboss)
+		var front := is_front(at.x, at.y)
+		if not front and not boss:
+			_pierce(at)
+		if boss or st == null or (enemy.health and enemy.health.is_dead) or not st.is_stunned():
+			continue                                # boss chỉ choáng; kháng choáng thì không bị giữ
+		_held.append({e = enemy, base = enemy.global_position, gravity = enemy.gravity_enabled,
+			lift = 0.0 if front or enemy.is_flying() else 1.0})
+		enemy.gravity_enabled = false
+	return targets
+
+## Ba thân gai đâm chéo qua một con quái.
+func _pierce(at: Vector2) -> void:
+	var k := (randi() % 2) * 2
+	for a: Array in [[Layer.BIG, PIERCE + k, -0.95, 0.06], [Layer.BIG, PIERCE + 2 - k + 1, 0.9, -0.06],
+			[Layer.MID, _pick(3, 0.0, 1), -0.2, -0.1]]:
+		var off: Vector2 = OFFSETS[a[0]][a[1]]
+		_add(a[0], a[1], at.x + a[2], at.y + a[3], 0.0, off, 0.03)
+
+func _hold_enemies() -> void:
+	var t := _now - _impact
+	var up := 1.0 - pow(1.0 - clampf(t / 0.14, 0.0, 1.0), 2.0)
+	var v := clampf(t / 0.42, 0.0, 1.0)
+	var h := lift_height * up + lift_toss * sin(v * PI) * (1.0 - v * 0.4)
+	for i in range(_held.size() - 1, -1, -1):
+		var q := _held[i]
+		var e: Variant = q.e
+		if not is_instance_valid(e) or (e.health and e.health.is_dead) or not e.is_inside_tree() \
+				or not e.status or not e.status.is_stunned():
+			_release(q)
+			_held.remove_at(i)
 			continue
-		_launch(enemy)
-	return targets.size()
+		e.velocity = Vector3.ZERO
+		e.global_position = q.base + Vector3.UP * h * q.lift
 
-func _launch(enemy: EnemyCharacter) -> void:
-	var dir := enemy.global_position - global_position
-	dir.y = 0.0
-	if dir.length() < 0.05:
-		dir = Vector3(randf() - 0.5, 0.0, randf() - 0.5)
-	dir = dir.normalized()
-	var dist := _r + randf_range(_d.launch_margin.x, _d.launch_margin.y)
-	var dest := global_position + dir * dist
-	var flying := enemy.is_flying()
-	var land: Variant = _landing(dest, enemy, flying)
-	var to: Vector3 = land if land != null else dest
-	if flying:
-		to.y = enemy.global_position.y
-	_sides[enemy.get_instance_id()] = false
-	await enemy.launch_to(to, _d.launch_time, _d.launch_height)
-	if not is_instance_valid(enemy) or (enemy.health and enemy.health.is_dead):
+func _release(q: Dictionary) -> void:
+	var e: Variant = q.e
+	if not is_instance_valid(e) or (e.health and e.health.is_dead):
+		return                                       # state Dead tự tắt trọng lực
+	e.gravity_enabled = q.gravity
+
+func _release_all() -> void:
+	for q in _held:
+		_release(q)
+	_held.clear()
+
+## Gai đứng ngay trước quái (phía camera) chỉ đâm nửa chừng để thấy quái bị xiên.
+func _clear_in_front_of(targets: Array[HurtArea3D]) -> void:
+	for hurt in targets:
+		if not is_instance_valid(hurt) or not (hurt.owner is Node3D):
+			continue
+		var c := _local((hurt.owner as Node3D).global_position)
+		for it in _items:
+			if it.layer > Layer.MID or it.ek <= 0.0 or it.top <= 0.0:
+				continue
+			if absf(it.x - c.x) < 0.95 and it.z > c.y - 0.2 and it.z < c.y + 2.4:
+				it.top = 0.45
+				_write(it)
+
+# =================== Hóa cây ===================
+
+## Chọn thân lớn trên vành (không liền nhau, tán không đè lên quái) để xòe tán.
+func _grow_trees(targets: Array[HurtArea3D]) -> void:
+	_tall.clear()
+	var last := -2
+	var k := 0
+	for it in _rim:
+		if it.layer != Layer.BIG:
+			continue
+		k += 1
+		_tall.append(it)
+		it.tip = TIP[it.cell % 10] * pixel_size
+		if it.top < 1.0 or k - last <= 1:
+			continue
+		var clear := true
+		for hurt in targets:
+			if is_instance_valid(hurt) and hurt.owner is Node3D \
+					and _covers(it, (hurt.owner as Node3D).global_position + Vector3.UP * 1.5, 1.6):
+				clear = false
+				break
+		if not clear:
+			continue
+		last = k
+		var c: int = it.cell % 10
+		var kind := randi() % 3 * CANOPY_STAGES * 2
+		var g := randf() * 0.3
+		var br: Vector2 = BRANCH[c] + Vector2(-17.0 if BRANCH[c].x > 0.0 else 17.0, 6.0)
+		_add_canopy(it, kind + CANOPY_STAGES, br, g)
+		_add_canopy(it, kind, TIP[c], g)
+
+func _add_canopy(trunk: Dictionary, cell: int, at_px: Vector2, delay: float) -> void:
+	# nhích về phía camera để tán vẽ trước thân
+	var it := _add(Layer.CANOPY, cell, trunk.x, trunk.z + 0.02, 0.0, at_px, delay)
+	if it.is_empty():
 		return
-	if land == null:
-		_spawn_once(&"poof", enemy.global_position, 1.0)
-		enemy.kill(caster)                       # không có chỗ đứng: vào state Dead
-	else:
-		_spawn_once(&"dust", enemy.global_position, 1.0)
+	it.tip = at_px * pixel_size
+	_tall.append(it)
 
-## Điểm rơi hợp lệ, hoặc null nếu không có chỗ đứng (vực, trong vách, đỉnh vách cao).
-func _landing(dest: Vector3, enemy: Node3D, flying: bool) -> Variant:
-	var base_y := enemy.global_position.y
-	var hit: Variant = Ground.ray(self, Vector3(dest.x, base_y + 2.5, dest.z), Vector3(dest.x, base_y - 8.0, dest.z))
-	if hit == null and not flying:
-		return null
-	var p: Vector3 = hit if hit != null else dest
-	if not flying and p.y > base_y + _d.max_step_up:
-		return null
-	var shape := SphereShape3D.new()
-	shape.radius = 0.35
-	var q := PhysicsShapeQueryParameters3D.new()
-	q.shape = shape
-	q.transform = Transform3D(Basis.IDENTITY, p + Vector3.UP * 0.7)
-	q.collision_mask = Ground.WORLD_MASK
-	q.collide_with_bodies = true
-	q.collide_with_areas = false
-	if not get_world_3d().direct_space_state.intersect_shape(q, 1).is_empty():
-		return null
-	return p
+## Thân / tán đứng trước người chơi hay quái mà che mất thì vẽ thưa (xen kẽ điểm ảnh).
+func _thin_covering() -> void:
+	var seen_through: Array[Vector3] = []
+	if is_instance_valid(caster):
+		seen_through.append(caster.global_position + Vector3.UP)
+	var mobs: Array[Vector3] = []
+	for n in get_tree().get_nodes_in_group(Constants.Groups.ENEMY):
+		var e := n as EnemyCharacter
+		if e and not (e.health and e.health.is_dead) and e.global_position.distance_to(global_position) < _r + 5.0:
+			mobs.append(e.global_position + Vector3.UP)
+	for it in _tall:
+		var hide := false
+		for p in seen_through:
+			hide = hide or _covers(it, p, 0.7)
+		if it.layer == Layer.CANOPY and not hide:
+			for p in mobs:
+				if _covers(it, p, 0.5):
+					hide = true
+					break
+		var a := 0.0 if hide else 1.0
+		if it.seen != a:
+			it.seen = a
+			_write(it)
 
-# =================== Tường cây ===================
+## Trên màn hình, hình của it có che điểm p (đứng sau nó) không. pad: bề rộng thêm (m).
+func _covers(it: Dictionary, p: Vector3, pad: float) -> bool:
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		return false
+	var v: Vector3 = p - (global_position + it.p)
+	if v.dot(_toward) > 0.0:
+		return false                                 # p ở phía trước
+	var s := Vector2(v.dot(cam.global_basis.x), v.dot(cam.global_basis.y))
+	var tip: Vector2 = it.tip
+	if it.layer == Layer.CANOPY:
+		return s.distance_to(tip) < 1.2 + pad
+	return s.distance_to(Geometry2D.get_closest_point_to_segment(s, Vector2.ZERO, tip)) < pad
+
+# =================== Tường gai ===================
 
 ## Quái ngoài không vào được, quái trong (boss) không ra được. Quái mới tới xét lần đầu thấy.
 func _hold_wall() -> void:
 	var c := global_position
 	for n in get_tree().get_nodes_in_group(Constants.Groups.ENEMY):
 		var e := n as EnemyCharacter
-		if e == null or (e.health and e.health.is_dead) or e.is_launching():
+		if e == null or (e.health and e.health.is_dead) or _is_held(e):
 			continue
 		var d := Vector2(e.global_position.x - c.x, e.global_position.z - c.z)
 		var dist := d.length()
@@ -454,6 +595,12 @@ func _hold_wall() -> void:
 				e.velocity.x = v.x
 				e.velocity.z = v.y
 
+func _is_held(e: EnemyCharacter) -> bool:
+	for q in _held:
+		if is_same(q.e, e):
+			return true
+	return false
+
 func _block_projectiles() -> void:
 	for n in get_tree().get_nodes_in_group(Projectile3D.GROUP):
 		var p := n as Projectile3D
@@ -466,84 +613,78 @@ func _block_projectiles() -> void:
 		var dist := Vector2(p.global_position.x - global_position.x, p.global_position.z - global_position.z).length()
 		if h < -0.5 or h > wall_height or dist < _r - 0.7 or dist > _r + 0.4:
 			continue
-		_spawn_once(&"hit", p.global_position, 0.6)
+		_spawn_once(&"hit", p.global_position, Vector2.ZERO, 0.6)
 		p.block()
 
 # =================== Hình phụ ===================
 
-func _spawn_zone() -> void:
-	if ground_frames == null:
-		return
-	_zone = Vfx.make_sprite(ground_frames, &"zone_open", _ground_px(_r), Vector2.ZERO, false)
-	_zone.axis = Vector3.AXIS_Y
-	add_child(_zone)
-	_zone.position = Vector3.UP * ground_height
-	_zone.animation_finished.connect(func() -> void:
-		if is_instance_valid(_zone) and _zone.animation == &"zone_open" and not _fading:
-			_zone.play(&"zone"))
-	_zone.play(&"zone_open")
-
-func _spawn_wave() -> void:
-	if ground_frames == null:
-		return
-	var s := Vfx.spawn_once(self, ground_frames, &"burst_wave", global_position + Vector3.UP * (ground_height + 0.02),
-		_ground_px(_r), Vector2.ZERO, false)
-	s.axis = Vector3.AXIS_Y
-
-func _spawn_thorns() -> void:
-	var n := roundi(_r * thorns_per_meter)
-	for i in n:
-		var a := randf() * TAU
-		var rr := 1.0 + randf() * maxf(_r - 1.2, 0.1)
-		var local := Vector3(cos(a) * rr, 0.0, sin(a) * rr)
-		var pos: Variant = _ground_at(local)
-		if pos == null:
+## Đất văng ở gốc các thân lớn, bụi quanh mép.
+func _throw_dirt() -> void:
+	var i := 0
+	for it in _rim:
+		if it.layer != Layer.BIG:
 			continue
-		var delay := rr / _r * 0.2
-		get_tree().create_timer(delay, false).timeout.connect(_spawn_once.bind(&"thorn_hit", pos, 1.0))
+		i += 1
+		var pos: Vector3 = global_position + it.p
+		if i % 4 == 0 and clod_texture:
+			Vfx.burst(self, clod_texture, pos + Vector3.UP * 0.1, 7, 6.5, 0.6, 0.2, -14.0)
+		elif i % 4 == 2:
+			_spawn_once(&"dust", pos + _toward * 0.1, Vector2(0, 10), 1.4)
 
-func _spawn_once(anim: StringName, pos: Vector3, sc: float) -> void:
-	var frames := forest_frames if forest_frames and forest_frames.has_animation(anim) else fx_frames
-	if frames == null or not frames.has_animation(anim) or not is_inside_tree():
+## Lá rụng từ các tán lúc héo.
+func _shed_leaves() -> void:
+	var cam := get_viewport().get_camera_3d()
+	if cam == null or fx_frames == null or not fx_frames.has_animation(&"leaf"):
+		return
+	for it in _tall:
+		if it.layer != Layer.CANOPY or it.seen < 1.0:
+			continue
+		for i in 3:
+			var tip: Vector2 = it.tip + Vector2(randf_range(-0.9, 0.9), randf_range(-0.4, 0.3))
+			var from: Vector3 = global_position + it.p + cam.global_basis.x * tip.x + cam.global_basis.y * tip.y
+			var s := Vfx.make_sprite(fx_frames, &"leaf", pixel_size)
+			s.modulate = Color(0.95, 0.72, 0.42)      # lá xanh nhuộm sang màu khô
+			s.visible = false
+			add_child(s)
+			s.global_position = from
+			s.play(&"leaf")
+			var tw := s.create_tween()
+			tw.tween_interval(0.15 + i * 0.25 + randf() * 0.2)
+			tw.tween_callback(s.show)
+			tw.tween_property(s, ^"global_position",
+				from + _side * randf_range(-0.5, 0.5) + Vector3.DOWN * randf_range(1.6, 2.4), 0.9) \
+				.set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_SINE)
+			tw.tween_callback(s.queue_free)
+
+func _spawn_once(anim: StringName, pos: Vector3, off: Vector2, sc := 1.0) -> void:
+	if fx_frames == null or not fx_frames.has_animation(anim) or not is_inside_tree():
 		return
 	var parent: Node = get_parent() if get_parent() else self
-	Vfx.spawn_once(parent, frames, anim, pos, billboard_pixel_size * sc, OFFSET.get(anim, Vector2.ZERO))
+	Vfx.spawn_once(parent, fx_frames, anim, pos, 0.025 * sc, off)
 
-func _start_sprite(s: AnimatedSprite3D, anim: StringName, delay: float) -> void:
-	if delay <= 0.0:
-		s.visible = true
-		s.play(anim)
-		return
-	get_tree().create_timer(delay, false).timeout.connect(func() -> void:
-		if is_instance_valid(s) and not _fading:
-			s.visible = true
-			s.play(anim))
+## Không có dữ liệu skill: chỉ hiện một vài gai, tán và mảng cỏ để shader được dịch sẵn.
+func _show_for_prewarm() -> void:
+	_set_all(&"impact", 0.0)
+	_set_all(&"now", tree_delay + 1.0)
+	_set_ground(&"reach", 3.0)
+	for l in mini(_meshes.size(), 4):
+		_meshes[l].set_instance_transform(0, Transform3D.IDENTITY)
+		_meshes[l].set_instance_custom_data(0, Color(0, 0, 0, 0))
+		_meshes[l].set_instance_color(0, Color(0, 1, 1, 1))
+		_meshes[l].visible_instance_count = 1
 
 # =================== Tiện ích ===================
 
-## Sprite của một cây / rễ trong danh sách, hoặc null nếu đã bị xóa (rễ héo xong tự xóa).
-func _sprite(e: Dictionary) -> AnimatedSprite3D:
-	if not is_instance_valid(e.s):
-		return null
-	return e.s as AnimatedSprite3D
+## Vị trí thế giới → (phải màn hình, về phía camera) so với tâm vùng.
+func _local(p: Vector3) -> Vector2:
+	var v := p - global_position
+	return Vector2(v.dot(_side), v.dot(_toward))
 
-## Điểm mặt đất dưới vị trí (toạ độ so với tâm vùng), hoặc null (vực, đỉnh vách cao hơn chân).
-func _ground_at(local_pos: Vector3) -> Variant:
-	var p := global_position + local_pos
-	var hit: Variant = Ground.ray(self, p + Vector3.UP * 2.5, p + Vector3.DOWN * 6.0)
-	if hit == null:
-		return null
-	var h: Vector3 = hit
-	if h.y > global_position.y + 0.8:
-		return null
-	return h
-
-func _ground_px(r: float) -> float:
-	return ground_pixel_size * r / ground_drawn_radius
-
-## Hướng ngang từ cảnh về phía camera.
-func _toward_camera() -> Vector3:
-	var cam := get_viewport().get_camera_3d()
-	var t := cam.global_basis.z if cam else Vector3.BACK
-	t.y = 0.0
-	return t.normalized() if t.length() > 0.01 else Vector3.BACK
+## Cao độ đất (so với tâm) dưới điểm p, dò một tia cho mỗi ô 0,8 m. null: vực, đỉnh vách cao hơn chân.
+func _height_at(p: Vector3) -> Variant:
+	var key := Vector2i(roundi(p.x / 0.8), roundi(p.z / 0.8))
+	if not _heights.has(key):
+		var c := global_position + Vector3(key.x * 0.8, 0.0, key.y * 0.8)
+		var hit: Variant = Ground.ray(self, c + Vector3.UP * 2.5, c + Vector3.DOWN * 6.0)
+		_heights[key] = null if hit == null or hit.y > global_position.y + 0.8 else hit.y - global_position.y
+	return _heights[key]

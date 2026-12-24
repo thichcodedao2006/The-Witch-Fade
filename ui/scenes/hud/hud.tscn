@@ -32,6 +32,8 @@
 [ext_resource type="Resource" uid="uid://4fk4p2sqwaw7" path="res://resources/tutorials/tutorial_book_inventory.tres" id="tut_inv"]
 [ext_resource type="Resource" uid="uid://bohfrb0mua461" path="res://resources/tutorials/tutorial_book_journal.tres" id="tut_journal"]
 [ext_resource type="Resource" uid="uid://b3v26piflnj86" path="res://resources/tutorials/tutorial_book_skills.tres" id="tut_skills"]
+[ext_resource type="Script" path="res://ui/scripts/element_wheel.gd" id="element_wheel"]
+[ext_resource type="Script" uid="uid://dt0nelncj5wi4" path="res://ui/scripts/owl_bubble.gd" id="owl_bubble"]
 
 [node name="HUD" type="CanvasLayer" unique_id=2012168031]
 script = ExtResource("1_x")
@@ -66,6 +68,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="OwlBubble" type="Control" parent="Root/WorldLayer"]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("owl_bubble")
 
 [node name="QuestTracker" parent="Root" unique_id=335612420 instance=ExtResource("4_x")]
 layout_mode = 1
@@ -331,6 +339,17 @@ layout_mode = 1
 
 [node name="SlidingPuzzle" parent="Root" unique_id=785508657 instance=ExtResource("25_sliding_puzzle")]
 layout_mode = 1
+
+[node name="ElementWheel" type="Control" parent="Root" node_paths=PackedStringArray("skill_bar")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("element_wheel")
+skill_bar = NodePath("../SkillBar")
 
 [node name="WitchBook" parent="." unique_id=59070066 instance=ExtResource("14_x")]
 

@@ -1,0 +1,8 @@
+{
+  "_palette": { "path": "res://assets/vfx/moc/MOC-09/spritesheets_idx/palette.png", "colors": [41] },
+  "MOC-09_big.png": { "src": "res://assets/vfx/moc/MOC-09/spritesheets/MOC-09_big.png", "row": 0, "src_cell": [228, 228], "cell": [166, 228], "origin": [31, 0], "offset_delta": [0, 0] },
+  "MOC-09_mid.png": { "src": "res://assets/vfx/moc/MOC-09/spritesheets/MOC-09_mid.png", "row": 0, "src_cell": [140, 140], "cell": [102, 140], "origin": [19, 0], "offset_delta": [0, 0] },
+  "MOC-09_small.png": { "src": "res://assets/vfx/moc/MOC-09/spritesheets/MOC-09_small.png", "row": 0, "src_cell": [50, 50], "cell": [50, 50], "origin": [0, 0], "offset_delta": [0, 0] },
+  "MOC-09_canopy.png": { "src": "res://assets/vfx/moc/MOC-09/spritesheets/MOC-09_canopy.png", "row": 0, "src_cell": [144, 144], "cell": [142, 110], "origin": [1, 17], "offset_delta": [0, 0] },
+  "MOC-09_lawn.png": { "src": "res://assets/vfx/moc/MOC-09/spritesheets/MOC-09_lawn.png", "row": 0, "src_cell": [544, 544], "cell": [538, 536], "origin": [3, 4], "offset_delta": [0, 0] }
+}

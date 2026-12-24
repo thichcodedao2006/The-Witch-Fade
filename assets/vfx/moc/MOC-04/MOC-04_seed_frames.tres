@@ -1,0 +1,72 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://btuwh0c0o85wk"]
+
+[ext_resource type="Texture2D" uid="uid://16w7fcumsntn" path="res://assets/vfx/moc/MOC-04/MOC-04_seed_sheet.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="At_f0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="At_f1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="At_f2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="At_f3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="At_i0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="At_i1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="At_i2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="At_i3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(240, 0, 48, 48)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At_f0")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_f1")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_f2")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_f3")
+}],
+"loop": 1,
+"name": &"seed_fly",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At_i0")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_i1")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_i2")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_i3")
+}],
+"loop": 0,
+"name": &"seed_impact",
+"speed": 14.0
+}]

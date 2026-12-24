@@ -2,328 +2,285 @@
 class_name RootRise
 extends SkillEntity
 
-## MOC-02 Rễ Trói: vùng rễ gai mọc KÍN tại điểm nhắm (AreaSkill sinh sau delay).
-##   1. rise: gai trồi lan từ tâm ra mép (rise_spread giây). Mọi quái đất đang chạm vùng
-##            nhận đòn + Trói (bind_status) suốt thời gian rễ tồn tại.
-##   2. sau wall_delay: cả vùng thành khối cản đặc (wall, lớp Constants.Layers.SKILL_WALL).
-##            Quái đang chồng lên khối lúc bật được miễn va chạm riêng (không bị đẩy văng).
-##            Quái đất bên ngoài không đi vào được; người chơi và quái bay không va lớp này.
-##   3. wither: gỡ Trói, tắt khối cản, gai héo lan từ mép vào tâm, nền rễ mờ, tự xóa.
-## Bán kính = area_size.x; thời gian tồn tại = control_duration của AreaSkillData (4 / 5 s).
-## Boss / mini-boss (StatusComponent.is_boss, tức EnemyData.is_boss) theo 3 cờ trong nhóm "Boss".
+## MOC-02 Rễ Trói, sinh tại điểm nhắm ngay lúc bấm:
+##   1. Vòng tròn hiện quanh vùng, một đường xanh chạy hết vòng trong đúng delay của AreaSkillData.
+##   2. Đường xanh chạy hết vòng: rễ nhọn đâm lên KÍN cả vùng, chống chéo lên nhau, lan từ tâm ra mép.
+##      Mọi quái đang chạm vùng đúng lúc đó nhận đòn + Choáng, không chốt mục tiêu từ trước.
+##      Mỗi con trúng đòn có thêm vài rễ dài đâm chéo qua người (pierce).
+##   3. Rễ đứng yên hết control_duration rồi rút xuống đất từ mép vào tâm.
+## Rễ chỉ gây đòn một lần lúc trồi; quái đi vào sau đó không bị gì và không bị chặn đường.
+## Thời gian choáng = control_duration theo cấp; boss nhân boss_duration_mult của snare_status.
 
 @export_group("Trạng thái")
-## Trói rễ (blocks_movement, boss_rule NORMAL). duration bị ghi đè bằng thời gian tồn tại của rễ.
-@export var bind_status: StatusData
+## Khóa đi và đánh, mang tag root (Bùng nổ +10%) và entangle (Cháy đau hơn 15%).
+@export var snare_status: StatusData
+@export var hit_height := 1.8
 
-@export_group("Boss / mini-boss")
-## Boss nhận sát thương khi rễ trồi.
-@export var boss_takes_damage := true
-## Boss bị Trói như quái thường.
-@export var boss_bound := false
-## Khối cản chặn boss. false: boss đi xuyên rễ.
-@export var boss_blocked := true
-
-@export_group("Gai")
+@export_group("Rễ")
 @export var spike_frames: SpriteFrames
-## Hậu tố kiểu gai trong spike_frames (rise_a, hold_a, wither_a…).
-@export var spike_variants: Array[StringName] = [&"a", &"b", &"c"]
-@export var spike_pixel_size := 0.03125
-## Toạ độ y (pixel) của gốc gai trong ô sheet.
-@export var spike_base_px := 54.0
-## Khoảng cách giữa hai gai liền nhau quanh mép (mét).
-@export var edge_spacing := 0.78
-## Số gai bên trong trên mỗi m² (preview: 3,6).
-@export var inner_density := 3.6
-## Khoảng cách tối thiểu giữa hai gai bên trong (mét).
-@export var inner_min_gap := 0.48
-## Gai bên trong rải tới tỉ lệ này của bán kính.
+## Hậu tố kiểu rễ trong spike_frames (rise_a, hold_a, wither_a…). Mọi kiểu vẽ ngả sang phải.
+@export var long_variants: Array[StringName] = [&"a", &"b", &"c", &"f"]
+@export var mid_variants: Array[StringName] = [&"d", &"b", &"c"]
+@export var small_variants: Array[StringName] = [&"e"]
+## Vật liệu có dịch độ sâu như sprite quái, để rễ phía trước che được chân quái.
+@export var spike_material: Material
+@export var spike_pixel_size := 0.03
+## Toạ độ y (pixel) của gốc rễ trong ô sheet.
+@export var spike_base_px := 86.0
+## Khoảng cách giữa hai rễ dài liền nhau quanh mép (mét).
+@export var edge_spacing := 1.25
+@export var edge_scale := Vector2(0.75, 1.2)
+## Số rễ bên trong trên mỗi m². Tăng thì dày hơn nhưng che quái nhiều hơn.
+@export var inner_density := 0.95
+@export var inner_min_gap := 0.75
 @export_range(0.1, 1.0) var inner_extent := 0.86
-## Tỉ lệ cỡ gai bên trong (ngẫu nhiên trong khoảng x..y).
-@export var inner_scale := Vector2(0.62, 1.0)
-## Thời gian lan từ tâm ra mép khi trồi (và từ mép vào tâm khi héo).
-@export var rise_spread := 0.12
+@export var inner_scale := Vector2(0.6, 1.0)
+## Tỉ lệ rễ nhỏ / rễ dài ở bên trong; còn lại là rễ vừa.
+@export_range(0.0, 1.0) var small_ratio := 0.5
+@export_range(0.0, 1.0) var long_ratio := 0.2
+## Thời gian lan từ tâm ra mép khi trồi, và từ mép vào tâm khi rút.
+@export var rise_spread := 0.1
 
-@export_group("Nền rễ")
-## Bán kính (mét) mà ảnh bed được vẽ cho: 64 px ở pixel_size 0.03125 = 2 m.
-@export var bed_design_radius := 2.0
-@export var bed_pixel_size := 0.03125
-@export var bed_height := 0.02
-
-@export_group("Khối cản")
-@export var wall_height := 2.0
-## Bật khối cản sau khi rễ trồi bao lâu (giây).
-@export var wall_delay := 0.1
-## Lớp thân quái để tìm quái đang chồng lên khối cản (mặc định lớp 4 "enemy" = 8).
-@export_flags_3d_physics var body_mask := 8
-
-@export_group("Tên animation")
-@export var anim_rise_prefix := "rise_"
-@export var anim_hold_prefix := "hold_"
-@export var anim_wither_prefix := "wither_"
-@export var anim_bed: StringName = &"bed"
-@export var anim_bed_fade: StringName = &"bed_fade"
+@export_group("Rễ đâm xuyên quái trúng đòn")
+@export var pierce_variants: Array[StringName] = [&"b", &"a", &"b"]
+## Gốc rễ cách chân quái (mét). x: sang hai bên, y: về phía trước / sau.
+@export var pierce_offset := Vector2(0.75, 0.3)
+@export var pierce_scale := Vector2(0.85, 1.05)
 
 @export_group("Cảm giác trúng đòn")
 @export var hitstop_time := 0.08
-@export var shake_strength := 0.08
-@export var shake_time := 0.12
+@export var shake_strength := 0.14
+@export var shake_time := 0.16
 
 @export_group("Node trong scene")
 @export var hit_area: HitArea3D
-@export var bed: AnimatedSprite3D
-@export var wall: StaticBody3D
-@export var wall_shape: CollisionShape3D
-@export var spikes_root: Node3D
-## Hạt đất / vụn gỗ bắn lên khi rễ trồi. Vùng phát tự khớp bán kính.
-@export var bursts: Array[GPUParticles3D] = []
+## Đất bắn lên lúc rễ trồi. Vùng phát tự khớp bán kính.
+@export var burst: GPUParticles3D
 
-var _radius := 2.0
-var _lifetime := 4.0
-var _bind: StatusData
-var _spikes: Array[Dictionary] = []          # {sprite, variant, delay}
-var _bound: Array[StatusComponent] = []
-var _excepted: Array[PhysicsBody3D] = []
-var _wall_on := false
-var _released := false
-var _scan_left := 0.0
+## RootBindSkill gán trước khi thêm vào thế giới.
+var clap_time := 0.1875                        # từ lúc bấm tới lúc hai tay chạm nhau
+var feet_offset := Vector3.ZERO                # chân sprite so với gốc người chơi
+
+var _status: StatusData
+var _radius := 3.5
+var _spikes: Array[Dictionary] = []            # {sprite, variant, delay}
+var _soil: RootGroundMark
+var _withering := false
+
 
 func _ready() -> void:
 	var d := data as AreaSkillData
 	_radius = maxf(area_size().x, 0.5)
-	var cd: float = d.get_control_duration(level) if d else 0.0
-	_lifetime = cd if cd > 0.0 else 4.0
-	if bind_status:
-		_bind = bind_status.duplicate()
-		_bind.duration = _lifetime + 0.5      # giới hạn an toàn; code tự gỡ lúc rễ héo
-
+	var delay := maxf(d.get_delay(level) if d else 0.0, 0.0)
+	var hold: float = d.get_control_duration(level) if d else 0.0
+	if snare_status:
+		_status = snare_status.duplicate()
+		if hold > 0.0:
+			_status.duration = hold
+		hold = _status.duration
 	setup_hit_area(hit_area, data.get_power(level))
-	hit_area.ground_only = false               # rễ trồi cao: quái bay thấp cũng bị đâm / trói
-	fit_hit_area(hit_area)
-	_setup_wall()
-	_setup_bed()
-	_setup_bursts()
+	hit_area.ground_only = false                 # rễ trồi cao: quái bay thấp cũng dính
+	_setup_burst()
 	_build_spikes()
+	_pulse_at_clap()
 
-	# 1. Trồi
-	AudioManager.play_at(&"MOC-04_burst", global_position)     # gai rễ đâm lên (dùng chung tiếng bùng gai)
-	bed.play(anim_bed)
-	for s in _spikes:
-		_rise_spike(s)
-	for p in bursts:
-		p.restart()
-	await wait_physics()                       # chờ vùng va chạm cập nhật chồng lấn
+	var ring := _add_mark(global_position)
+	ring.add_disc(_radius, 0.1, 1.0)
+	ring.add_ring(_radius)
+	ring.commit()
+	ring.ahead = 0.45
+	ring.grow = 0.0
+	ring.create_tween().tween_property(ring, ^"grow", 1.0, maxf(delay, 0.01))
+
+	await wait(delay)
 	if not still_valid():
 		return
-	_strike()
+	ring.fade_out(0.25)
+	_erupt()
 
-	# 2. Khối cản
-	await wait(wall_delay)
-	if not still_valid():
+	await wait(hold)
+	if not is_inside_tree():
 		return
-	_enable_wall()
-
-	# 3. Đứng
-	await wait(_lifetime - wall_delay)
-	if not still_valid():
-		return
-
-	# 4. Héo
-	_release()
-	var wither_len := 0.0
-	for s in _spikes:
-		_wither_spike(s)
-		wither_len = maxf(wither_len, SkillEntity.anim_length(s.sprite, StringName(anim_wither_prefix + s.variant)))
-	if bed.sprite_frames and bed.sprite_frames.has_animation(anim_bed_fade):
-		bed.play(anim_bed_fade)
-	await wait(rise_spread + maxf(wither_len, SkillEntity.anim_length(bed, anim_bed_fade)) + 0.05)
+	await wait(_wither())
 	queue_free()
 
-func _exit_tree() -> void:
-	_release()                                 # bị gỡ giữa chừng: không để quái kẹt Trói / miễn va chạm
+# =================== Rễ trồi ===================
 
-func _physics_process(delta: float) -> void:
-	if not _wall_on or boss_blocked:
-		return
-	# Boss đi xuyên rễ: cứ 0,15 s tìm boss lại gần để miễn va chạm
-	_scan_left -= delta
-	if _scan_left > 0.0:
-		return
-	_scan_left = 0.15
-	for b in _bodies_in(_radius + 1.5):
-		if _is_boss(b):
-			_except(b)
+func _erupt() -> void:
+	AudioManager.play_at(&"MOC-04_burst", global_position)   # dùng chung tiếng bùng gai
+	var soil := _add_mark(global_position)
+	soil.add_disc(_radius, 0.4)
+	soil.commit()
+	soil.create_tween().tween_property(soil, ^"fade", 1.0, 0.15).from(0.0)
+	_soil = soil
+	if burst:
+		burst.restart()
+	for s in _spikes:
+		_rise_spike(s)
 
-# =================== Đòn + Trói ===================
-
-func _strike() -> void:
-	var hit_any := false
-	for a in hit_area.get_overlapping_areas():
-		if not hit_area.can_reach(a):
-			continue                           # chính mình, quái bay
+	var struck: Array[Node] = []                 # quái có nhiều vùng nhận đòn: chỉ ăn đòn một lần
+	for a in _hurt_areas():
 		var target := a.owner as Node3D
-		if target == null or target == caster:
+		if target == null or struck.has(target) or not hit_area.hit(a):
 			continue
-		var boss := _is_boss(target)
-		if (not boss or boss_takes_damage) and hit_area.hit(a):
-			hit_any = true
-		if _bind and (not boss or boss_bound):
-			var st := target.get(&"status") as StatusComponent
-			if st and not _bound.has(st):
-				st.apply(_bind, caster)
-				_bound.append(st)
-	if hit_any:
+		struck.append(target)
+		_stun(target)
+		_pierce(target)
+	if not struck.is_empty():
 		shake_camera(shake_strength, shake_time)
 		if hitstop_time > 0.0:
 			ScreenFX.hitstop(hitstop_time)
 
-func _is_boss(node: Node) -> bool:
-	var st := node.get(&"status") as StatusComponent
-	return st != null and st.is_boss
 
-# =================== Khối cản ===================
-
-func _setup_wall() -> void:
-	if wall == null or wall_shape == null:
+func _stun(target: Node3D) -> void:
+	var st := target.get(&"status") as StatusComponent
+	var hp := target.get(&"health") as HealthComponent
+	if _status == null or st == null or (hp and hp.is_dead) or st.resists(_status.id):
 		return
-	wall.collision_layer = 0
-	wall.collision_mask = 0
-	wall.set_collision_layer_value(Constants.Layers.SKILL_WALL, true)
+	st.apply(_status, caster)
+
+
+## Vùng nhận đòn đang chạm khối trụ của vùng rễ, tính ngay lúc gọi.
+func _hurt_areas() -> Array[Area3D]:
 	var cyl := CylinderShape3D.new()
 	cyl.radius = _radius
-	cyl.height = wall_height
-	wall_shape.shape = cyl
-	wall_shape.position = Vector3(0.0, wall_height * 0.5, 0.0)
-	wall_shape.disabled = true
-
-func _enable_wall() -> void:
-	if wall == null or wall_shape == null:
-		return
-	# Ai đang chồng lên khối lúc bật (đã bị Trói, boss không bị Trói…): miễn va chạm, không bị đẩy văng
-	for b in _bodies_in(_radius + 0.05):
-		_except(b)
-	wall_shape.set_deferred(&"disabled", false)
-	_wall_on = true
-
-func _except(body: PhysicsBody3D) -> void:
-	if body == null or _excepted.has(body):
-		return
-	body.add_collision_exception_with(wall)
-	_excepted.append(body)
-
-## Thân quái (body_mask) chạm khối trụ bán kính radius quanh tâm vùng.
-func _bodies_in(radius: float) -> Array[PhysicsBody3D]:
-	var out: Array[PhysicsBody3D] = []
-	var cyl := CylinderShape3D.new()
-	cyl.radius = radius
-	cyl.height = wall_height
+	cyl.height = hit_height
 	var q := PhysicsShapeQueryParameters3D.new()
 	q.shape = cyl
-	q.transform = Transform3D(Basis(), global_position + Vector3.UP * wall_height * 0.5)
-	q.collision_mask = body_mask
-	q.collide_with_areas = false
-	q.collide_with_bodies = true
+	q.transform = Transform3D(Basis(), global_position + Vector3.UP * hit_height * 0.5)
+	q.collision_mask = caster.target_hurt_mask
+	q.collide_with_areas = true
+	q.collide_with_bodies = false
+	var out: Array[Area3D] = []
 	for h in get_world_3d().direct_space_state.intersect_shape(q, 64):
-		var b := h.collider as PhysicsBody3D
-		if b and b != caster and b != wall and not out.has(b):
-			out.append(b)
+		var a := h.collider as Area3D
+		if a and a.owner != caster and not out.has(a):
+			out.append(a)
 	return out
-
-func _release() -> void:
-	if _released:
-		return
-	_released = true
-	_wall_on = false
-	for st in _bound:
-		if is_instance_valid(st) and _bind:
-			st.remove(_bind.id)
-	_bound.clear()
-	if wall_shape:
-		wall_shape.set_deferred(&"disabled", true)
-	for b in _excepted:
-		if is_instance_valid(b) and is_instance_valid(wall):
-			b.remove_collision_exception_with(wall)
-	_excepted.clear()
 
 # =================== Hình ảnh ===================
 
-func _setup_bed() -> void:
-	lay_flat(bed, bed_height)
-	bed.pixel_size = bed_pixel_size * _radius / bed_design_radius
+## Vòng xanh nở nhanh dưới chân người chơi lúc hai tay chạm nhau.
+func _pulse_at_clap() -> void:
+	await wait(clap_time)
+	if not still_valid():
+		return
+	var m := _add_mark(Ground.snap(caster, caster.global_position + feet_offset, Ground.WORLD_MASK, 0.6, 3.0))
+	m.add_ring(1.7, 48, 0.09)
+	m.commit()
+	m.scale = Vector3(0.2, 1.0, 0.2)
+	m.create_tween().tween_property(m, ^"scale", Vector3.ONE, 0.3)
+	m.fade_out(0.3)
 
-func _setup_bursts() -> void:
-	for p in bursts:
-		if p.process_material is ParticleProcessMaterial:
-			var m := p.process_material.duplicate() as ParticleProcessMaterial
-			m.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
-			m.emission_box_extents = Vector3(_radius * 0.85, 0.05, _radius * 0.85)
-			p.process_material = m
+
+func _add_mark(pos: Vector3) -> RootGroundMark:
+	var m := RootGroundMark.new()
+	add_child(m)
+	m.global_position = pos
+	return m
+
+
+func _setup_burst() -> void:
+	if burst == null or not burst.process_material is ParticleProcessMaterial:
+		return
+	var m := burst.process_material.duplicate() as ParticleProcessMaterial
+	m.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	m.emission_box_extents = Vector3(_radius * 0.7, 0.05, _radius * 0.7)
+	burst.process_material = m
+
 
 func _build_spikes() -> void:
-	if spike_frames == null or spikes_root == null or spike_variants.is_empty():
+	if spike_frames == null:
 		return
-	# Quanh mép: cách đều
+	# Quanh mép: rễ dài ngả vào trong, thỉnh thoảng ngả ngược lại để bắt chéo nhau
 	var n_edge := maxi(6, roundi(TAU * _radius / edge_spacing))
 	for i in n_edge:
-		var a := TAU * i / n_edge
-		_add_spike(Vector3(cos(a), 0.0, sin(a)) * _radius, 1.0, i)
-	# Bên trong: rải ngẫu nhiên, giữ khoảng cách tối thiểu (mật độ không đổi theo cấp)
+		var at := Vector2.from_angle(TAU * (i + randf_range(-0.2, 0.2)) / n_edge) * _radius * randf_range(0.88, 0.98)
+		var inward := at.x > 0.0
+		_add_spike(at, long_variants, edge_scale, inward if randf() < 0.75 else not inward)
+	# Bên trong: rải ngẫu nhiên, giữ khoảng cách tối thiểu, to dài bé lẫn lộn
 	var inner_r := _radius * inner_extent
 	var want := roundi(PI * inner_r * inner_r * inner_density)
 	var pts: Array[Vector2] = []
 	var tries := 0
-	while pts.size() < want and tries < want * 60:
+	while pts.size() < want and tries < want * 40:
 		tries += 1
 		var p := Vector2.from_angle(randf() * TAU) * sqrt(randf()) * inner_r
-		var ok := true
-		for q in pts:
-			if q.distance_to(p) < inner_min_gap:
-				ok = false
-				break
-		if ok:
+		if pts.all(func(o: Vector2) -> bool: return o.distance_to(p) >= inner_min_gap):
 			pts.append(p)
-	for k in pts.size():
-		_add_spike(Vector3(pts[k].x, 0.0, pts[k].y), randf_range(inner_scale.x, inner_scale.y), n_edge + k)
+	for p in pts:
+		var k := randf()
+		var pool := small_variants if k < small_ratio else (long_variants if k > 1.0 - long_ratio else mid_variants)
+		_add_spike(p, pool, inner_scale, randf() < 0.5)
 
-func _add_spike(pos: Vector3, sc: float, idx: int) -> void:
-	var v: StringName = spike_variants[randi() % spike_variants.size()]
-	var rise := StringName(anim_rise_prefix + v)
+
+## Rễ dài đâm chéo qua người quái: hai cái phía trước bắt chéo nhau, một cái phía sau.
+func _pierce(target: Node3D) -> void:
+	var at := Vector2(target.global_position.x - global_position.x, target.global_position.z - global_position.z)
+	for i in pierce_variants.size():
+		var side := -1.0 if i % 2 == 0 else 1.0
+		var front := 1.0 if i < 2 else -1.0      # +Z: phía camera
+		var d := _add_spike(at + Vector2(side * pierce_offset.x, front * pierce_offset.y),
+			[pierce_variants[i]], pierce_scale, side > 0.0)
+		if not d.is_empty():
+			d.delay = 0.0
+			_rise_spike(d)
+
+
+## at: vị trí so với tâm vùng (x, z). lean_left: ngả sang trái màn hình.
+func _add_spike(at: Vector2, pool: Array[StringName], size: Vector2, lean_left: bool) -> Dictionary:
+	if spike_frames == null or pool.is_empty():
+		return {}
+	var v: StringName = pool[randi() % pool.size()]
+	var rise := StringName("rise_" + v)
 	if not spike_frames.has_animation(rise):
-		return
-	var cell_h := spike_frames.get_frame_texture(rise, 0).get_size().y
+		return {}
 	var s := AnimatedSprite3D.new()
 	s.sprite_frames = spike_frames
-	s.pixel_size = spike_pixel_size * sc
+	s.animation = rise
+	s.pixel_size = spike_pixel_size * randf_range(size.x, size.y)
 	s.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	s.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 	s.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	s.centered = true
-	s.offset = Vector2(0.0, spike_base_px - cell_h * 0.5)   # gốc gai trùng gốc node
-	s.flip_h = idx % 2 == 1
-	s.position = pos
+	s.offset = Vector2(0.0, spike_base_px - spike_frames.get_frame_texture(rise, 0).get_size().y * 0.5)
+	s.flip_h = lean_left
+	s.material_override = spike_material
 	s.visible = false
-	spikes_root.add_child(s)
-	var dn := Vector2(pos.x, pos.z).length() / _radius
-	_spikes.append({sprite = s, variant = v, delay = rise_spread * clampf(dn, 0.0, 1.0)})
+	add_child(s)
+	s.global_position = Ground.snap(self, global_position + Vector3(at.x, 0.0, at.y), Ground.WORLD_MASK, 0.6, 1.5)
+	var d := {sprite = s, variant = v, delay = rise_spread * minf(at.length() / _radius, 1.0)}
+	_spikes.append(d)
+	return d
 
-func _rise_spike(s: Dictionary) -> void:
-	await wait(s.delay)
-	var sp: AnimatedSprite3D = s.sprite
-	if not is_instance_valid(sp) or _released:
-		return
-	sp.visible = true
-	sp.play(StringName(anim_rise_prefix + s.variant))
-	await sp.animation_finished
-	if not is_instance_valid(sp) or _released:
-		return
-	var hold := StringName(anim_hold_prefix + s.variant)
-	sp.play(hold)
-	sp.frame = randi() % maxi(1, sp.sprite_frames.get_frame_count(hold))   # lệch nhịp cho đỡ đều
 
-func _wither_spike(s: Dictionary) -> void:
-	await wait(rise_spread - s.delay)          # mép héo trước, tâm héo sau
-	var sp: AnimatedSprite3D = s.sprite
-	if not is_instance_valid(sp):
+func _rise_spike(d: Dictionary) -> void:
+	await wait(d.delay)
+	var s: AnimatedSprite3D = d.sprite
+	if not is_instance_valid(s) or _withering:
 		return
-	sp.visible = true
-	sp.play(StringName(anim_wither_prefix + s.variant))
+	s.visible = true
+	s.play(StringName("rise_" + d.variant))
+	await s.animation_finished
+	if is_instance_valid(s) and not _withering:
+		s.play(StringName("hold_" + d.variant))  # một khung: rễ đứng yên
+
+
+## Trả về số giây tới khi héo xong.
+func _wither() -> float:
+	_withering = true
+	var length := 0.1
+	for d in _spikes:
+		length = maxf(length, SkillEntity.anim_length(d.sprite, StringName("wither_" + d.variant)))
+		_wither_spike(d)
+	if _soil:
+		_soil.create_tween().tween_property(_soil, ^"fade", 0.0, rise_spread + length)
+	return rise_spread + length + 0.05
+
+
+func _wither_spike(d: Dictionary) -> void:
+	await wait(rise_spread - d.delay)            # mép héo trước, tâm héo sau
+	var s: AnimatedSprite3D = d.sprite
+	if not is_instance_valid(s):
+		return
+	s.visible = true
+	s.play(StringName("wither_" + d.variant))
+	s.animation_finished.connect(s.hide)

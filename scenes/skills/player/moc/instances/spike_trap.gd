@@ -3,49 +3,59 @@ class_name SpikeTrap
 extends SkillEntity
 
 ## MOC-04 Bãi Gai: một trường gai tại chỗ hạt cắm đất.
-##   1. Mọc: hạt cắm đất (impact), nền bãi nở (sprout → bed), gai nhỏ nhú lan từ tâm ra mép.
-##      Gai nhỏ rải đều theo lưới lục giác (spike_spacing, tới idle_extent × R); gai phụ nằm giữa
-##      các ô (tới pop_extent × R) chỉ hiện khi đâm. Cả bãi luôn có gai nên chỗ nào cũng đâm được.
-##   2. Đâm: có quái dưới đất trong vùng → mọi gai trồi cao + gai phụ mọc, gây đòn (power,
-##      knockback, knockup của SkillData: hất tung nhẹ, đẩy lùi) + Chậm (+ Gai ở Lv2).
-##      Nghỉ rearm_time rồi còn quái thì đâm tiếp.
+##   1. Mọc: hạt cắm đất (impact), nền đất nở, gai nhú lan từ tâm ra mép, mầm non mọc quanh mép.
+##      Gai rải dày theo lưới so le (spike_spacing, row_spacing), lúc nghỉ chỉ nhú ngọn sát đất.
+##      Hào quang xanh và hạt, lá non bay lên báo bãi hồi máu; sáng hơn khi người chơi đứng trong.
+##   2. Đâm: có quái dưới đất trong vùng → mọi gai trồi cao, gây đòn (power, knockback, knockup của
+##      SkillData: hất tung nhẹ, đẩy lùi) + Chậm + Gai. Nghỉ rearm_time rồi còn quái thì đâm tiếp.
 ##   3a. Hết lifetime hoặc vượt số bãi tối đa: expire() → gai héo, nền mờ, tự xóa.
-##   3b. burst() (nhấn lại lúc hồi chiêu): gai bùng cao nhất + cột gai giữa bãi, dừng hình,
-##       đòn mạnh (burst_power) hất văng xa (burst_knockback / burst_knockup), rồi bãi biến mất.
-## Bán kính = area_size.x (1,5 / 1,75 m).
+##   3b. burst() (nhấn lại lúc hồi chiêu): gai bùng cao nhất, dừng hình, đòn mạnh (burst_power)
+##       hất văng xa (burst_knockback / burst_knockup), rồi bãi biến mất.
+## Gai sát người chơi luôn thấp hơn (caster_clear_*) để không che nhân vật.
+## Bán kính = area_size.x (1,5 / 1,75 m). Hồi máu và Vững do SpikeTrapSkill xử lý.
 
 @export_group("Trạng thái")
 @export var slow_status: StatusData
-## Lv2: mỗi lần đâm / bùng cắm thêm Gai.
+## Mỗi lần đâm / bùng cắm thêm Gai, số tầng theo SpikeTrapSkillData.thorn_stacks.
 @export var thorn_status: StatusData
-@export var thorn_stacks_lv2 := 2
 
 @export_group("Gai")
-## MOC-04_thorn_frames.tres
+## MOC-04_spikes_frames.tres (sheet bảng màu, phải đi kèm spike_material).
 @export var spike_frames: SpriteFrames
+## Vật liệu tra bảng màu (hit_flash_palette), có dịch độ sâu như sprite quái.
+@export var spike_material: Material
 @export var spike_variants: Array[StringName] = [&"a", &"b", &"c"]
-@export var spike_pixel_size := 0.025
-## Hàng pixel của gốc gai trong ô 36×72.
-@export var spike_base_px := 68.0
-## Khoảng cách lưới gai (mét). Không đổi theo cấp: bãi to hơn thì nhiều gai hơn.
-@export var spike_spacing := 0.55
-## Gai nhỏ rải tới tỉ lệ này của bán kính.
-@export_range(0.1, 1.0) var idle_extent := 0.88
-## Gai phụ (chỉ hiện khi đâm) rải tới tỉ lệ này của bán kính.
-@export_range(0.1, 1.0) var pop_extent := 0.8
-@export_range(0.0, 1.0) var pop_chance := 0.75
+## Bụi gai to: một bụi giữa bãi, thỉnh thoảng thêm vài bụi (big_chance).
+@export var big_variant: StringName = &"d"
+@export_range(0.0, 1.0) var big_chance := 0.15
+@export var sprout_variants: Array[StringName] = [&"sprout_a", &"sprout_b"]
+## Số mầm non quanh mép (bán kính 1,5 m).
+@export var sprout_count := 11
+@export var spike_pixel_size := 0.0234375
+## Gốc gai nằm dưới TÂM ô bao nhiêu pixel. Tính từ tâm vì sheet bảng màu đã cắt viền.
+@export var spike_base_below_center := 38.0
+## Khoảng cách lưới gai: trong một hàng và giữa hai hàng (mét). Bãi to hơn thì nhiều gai hơn.
+@export var spike_spacing := 0.46
+@export var row_spacing := 0.4
+## Gai rải tới tỉ lệ này của bán kính.
+@export_range(0.1, 1.0) var spike_extent := 0.9
 ## Độ lệch ngẫu nhiên khỏi lưới (mét).
-@export var spike_jitter := 0.11
+@export var spike_jitter := 0.07
 ## Thời gian lan từ tâm ra mép khi gai mọc.
 @export var grow_spread := 0.25
 ## Gai trồi không cùng lúc tuyệt đối: lệch tối đa (giây).
 @export var stab_jitter := 0.04
+## Gai cách người chơi dưới chừng này (mét) thì không trồi khi đâm / chỉ trồi nửa chừng khi bùng.
+@export var caster_clear_stab := 0.42
+@export var caster_clear_burst := 0.62
 
 @export_group("Nền bãi")
-## Ảnh bed vẽ cho bán kính 1,5 m ở pixel_size 0.03125 (48 px).
-@export var bed_design_radius := 1.5
-@export var bed_pixel_size := 0.03125
+## Bán kính (pixel) của mảng đất trong ảnh nền.
+@export var bed_radius_px := 64.0
 @export var bed_height := 0.02
+@export var bed_grow_time := 0.35
+## Từ lúc hạt cắm đất tới lúc bãi đâm được, hồi máu được.
+@export var arm_time := 0.5
 
 @export_group("Đâm (thường)")
 ## Chờ từ lúc gai bắt đầu trồi tới lúc gây đòn (gai chạm đỉnh).
@@ -59,25 +69,17 @@ extends SkillEntity
 @export var burst_hitstop := 0.13
 @export var burst_shake_strength := 0.22
 @export var burst_shake_time := 0.28
-## Chớp sáng màn hình khi bùng (0 = tắt).
-@export var burst_flash := 0.25
-@export var burst_flash_color := Color(0.82, 1.0, 0.6)
 
 @export_group("Tên animation")
-@export var anim_sprout: StringName = &"sprout"
-@export var anim_bed: StringName = &"bed"
-@export var anim_bed_pulse: StringName = &"bed_pulse"
-@export var anim_bed_fade: StringName = &"bed_fade"
-@export var anim_burst_ground: StringName = &"burst_ground"
-@export var anim_column: StringName = &"burst"
 @export var anim_impact: StringName = &"seed_impact"
 
 @export_group("Node trong scene")
 @export var hit_area: HitArea3D
-@export var bed: AnimatedSprite3D
+@export var bed: Sprite3D
 @export var spikes_root: Node3D
-## Cột gai lớn giữa bãi khi bùng (billboard, ẩn sẵn).
-@export var column: AnimatedSprite3D
+@export var aura: HealAura
+## Hạt xanh và lá non bay lên. amount đặt cho bán kính 1,5 m.
+@export var motes: GPUParticles3D
 ## Hạt cắm đất (billboard, chạy một lần lúc bãi sinh ra). Tùy chọn.
 @export var impact: AnimatedSprite3D
 ## Hạt bắn lên mỗi lần đâm / bùng. Vùng phát tự khớp bán kính.
@@ -88,19 +90,22 @@ enum Phase { GROWING, ARMED, ENDING }
 var _phase := Phase.GROWING
 var _radius := 1.5
 var _statuses: Array[StatusData] = []
-var _spikes: Array[Dictionary] = []          # {sprite, variant, pop, delay}
+var _spikes: Array[Dictionary] = []          # {sprite, variant, sprout, delay}
 var _next_stab := 0.0                        # mốc _clock được đâm tiếp
 var _clock := 0.0
 
 func _ready() -> void:
-	var d := data as TrapSkillData
+	if data == null:                           # ShaderPrewarm dựng bãi trống lúc màn hình tải
+		_show_for_prewarm()
+		return
+	var d := data as SpikeTrapSkillData
 	_radius = maxf(area_size().x, 0.5)
 
-	# Hiệu ứng mỗi lần đâm / bùng: Chậm, Lv2 thêm Gai
+	# Hiệu ứng mỗi lần đâm / bùng: Chậm + Gai
 	if slow_status:
 		_statuses.append(slow_status)
-	if level >= 2 and thorn_status:
-		for i in thorn_stacks_lv2:
+	if thorn_status and d:
+		for i in d.get_thorn_stacks(level):
 			_statuses.append(thorn_status)
 	if d:
 		_statuses = d.apply_control_duration(_statuses, level)
@@ -109,9 +114,9 @@ func _ready() -> void:
 	fit_hit_area(hit_area)
 	_setup_bed()
 	_setup_bursts()
+	_setup_motes()
 	_build_spikes()
-	if column:
-		column.visible = false
+	_build_sprouts()
 	if impact and impact.sprite_frames and impact.sprite_frames.has_animation(anim_impact):
 		impact.visible = true
 		impact.play(anim_impact)
@@ -121,16 +126,26 @@ func _ready() -> void:
 	get_tree().create_timer(lifetime, false).timeout.connect(expire)
 
 	# 1. Mọc
-	bed.play(anim_sprout)
 	for s in _spikes:
-		if not s.pop:
-			_grow_spike(s)
-	await bed.animation_finished
+		_grow_spike(s)
+	if aura:
+		aura.build(_radius)
+		aura.show_aura(arm_time)
+	await wait(arm_time)
 	if _phase != Phase.GROWING or not still_valid():
 		return
-	bed.play(anim_bed)
 	_phase = Phase.ARMED
 	_next_stab = 0.0
+
+## Không có dữ liệu skill: chỉ bật hình (hào quang, hạt, bụi) để shader được dịch sẵn, không gây đòn.
+func _show_for_prewarm() -> void:
+	hit_area.monitoring = false
+	if aura:
+		aura.build(_radius)
+		aura.show_aura(0.0)
+	if motes:
+		motes.emitting = true
+	_restart_bursts()
 
 func _physics_process(delta: float) -> void:
 	_clock += delta
@@ -156,6 +171,11 @@ func contains(point: Vector3) -> bool:
 	var dv := point - global_position
 	return absf(dv.y) < 1.2 and Vector2(dv.x, dv.z).length() <= _radius
 
+## Người chơi đang đứng trong bãi: hào quang sáng hơn.
+func set_occupied(on: bool) -> void:
+	if aura:
+		aura.set_occupied(on)
+
 # =================== Đâm ===================
 
 func _stab() -> void:
@@ -163,8 +183,8 @@ func _stab() -> void:
 	_next_stab = _clock + (d.rearm_time if d else 1.0)
 	AudioManager.play_at(&"MOC-04_stab", global_position)      # gai đâm khi có địch giẫm
 	for s in _spikes:
-		_play_spike(s, &"pop_" if s.pop else &"stab_", randf() * stab_jitter)
-	_pulse_bed()
+		if not s.sprout and not _near_caster(s, caster_clear_stab):
+			_play_spike(s, &"stab_", randf() * stab_jitter)
 	_restart_bursts()
 	await wait(stab_hit_delay)
 	if _phase != Phase.ARMED or not still_valid():
@@ -176,14 +196,6 @@ func _stab() -> void:
 	if hit_area.hit_once() > 0:
 		shake_camera(stab_shake_strength, stab_shake_time)
 
-func _pulse_bed() -> void:
-	if not bed.sprite_frames.has_animation(anim_bed_pulse):
-		return
-	bed.play(anim_bed_pulse)
-	await bed.animation_finished
-	if _phase == Phase.ARMED and is_instance_valid(bed) and bed.animation == anim_bed_pulse:
-		bed.play(anim_bed)
-
 # =================== Bùng ===================
 
 func burst() -> void:
@@ -193,13 +205,12 @@ func burst() -> void:
 	var d := data as SpikeTrapSkillData
 	AudioManager.play_at(&"MOC-04_burst", global_position)     # nhấn lại: bùng gai
 	for s in _spikes:
-		_play_spike(s, &"burst_", randf() * stab_jitter * 1.5)
-	if column and column.sprite_frames and column.sprite_frames.has_animation(anim_column):
-		column.visible = true
-		column.play(anim_column)
-	if bed.sprite_frames.has_animation(anim_burst_ground):
-		bed.play(anim_burst_ground)
+		if s.sprout:
+			_play_spike(s, &"wither_", 0.4)
+		else:
+			_play_spike(s, &"low_" if _near_caster(s, caster_clear_burst) else &"burst_", randf() * stab_jitter * 1.5)
 	_restart_bursts()
+	_fade_ground(0.55)
 	await wait(burst_hit_delay)
 	if not still_valid():
 		return
@@ -207,11 +218,9 @@ func burst() -> void:
 	hit_area.knockback_force = d.get_burst_knockback(level) if d else 9.0
 	hit_area.knockup_force = d.get_burst_knockup(level) if d else 9.0
 	hit_area.knockback_origin = global_position
-	hit_area.ground_only = false               # gai bùng cao + cột gai: trúng cả quái bay
+	hit_area.ground_only = false               # gai bùng cao: trúng cả quái bay
 	var n := hit_area.hit_once()
 	shake_camera(burst_shake_strength, burst_shake_time)
-	if burst_flash > 0.0:
-		ScreenFX.flash(burst_flash, 0.25, burst_flash_color)
 	if n > 0 and burst_hitstop > 0.0:
 		ScreenFX.hitstop(burst_hitstop)
 	await wait(_longest(&"burst_") - burst_hit_delay + 0.05)
@@ -226,13 +235,9 @@ func expire() -> void:
 	_phase = Phase.ENDING
 	hit_area.set_deferred(&"monitoring", false)
 	for s in _spikes:
-		if s.pop:
-			(s.sprite as AnimatedSprite3D).visible = false
-		else:
-			_play_spike(s, &"wither_", (s.delay as float) * 0.5)
-	if bed.sprite_frames.has_animation(anim_bed_fade):
-		bed.play(anim_bed_fade)
-	await wait(maxf(_longest(&"wither_") + grow_spread * 0.5, SkillEntity.anim_length(bed, anim_bed_fade)) + 0.05)
+		_play_spike(s, &"wither_", minf(s.delay, grow_spread) * 0.5)
+	_fade_ground(0.1)
+	await wait(_longest(&"wither_") + grow_spread * 0.5 + 0.05)
 	queue_free()
 
 # =================== Gai ===================
@@ -240,46 +245,51 @@ func expire() -> void:
 func _build_spikes() -> void:
 	if spike_frames == null or spikes_root == null or spike_variants.is_empty():
 		return
-	var row_h := spike_spacing * 0.866
-	var n := ceili(_radius / spike_spacing) + 1
-	var idx := 0
+	var n := ceili(_radius / minf(spike_spacing, row_spacing)) + 1
 	for j in range(-n, n + 1):
 		for i in range(-n, n + 1):
-			var bx := (i + (j & 1) * 0.5) * spike_spacing
-			var bz := j * row_h
-			var p := Vector2(bx, bz) + _jitter(spike_jitter)
-			if p.length() <= _radius * idle_extent:
-				_add_spike(p, false, idx)
-				idx += 1
-			var q := Vector2(bx + spike_spacing * 0.5, bz + row_h * 0.5) + _jitter(spike_jitter * 0.7)
-			if q.length() <= _radius * pop_extent and randf() < pop_chance:
-				_add_spike(q, true, idx)
-				idx += 1
+			var center := i == 0 and j == 0
+			var p := Vector2((i + (j & 1) * 0.5) * spike_spacing, j * row_spacing)
+			if not center:
+				p += Vector2(randf_range(-spike_jitter, spike_jitter), randf_range(-spike_jitter, spike_jitter))
+			if p.length() > _radius * spike_extent:
+				continue
+			var big := center or (p.length() < _radius * 0.63 and randf() < big_chance)
+			_add_spike(p, big_variant if big else spike_variants[randi() % spike_variants.size()], false,
+				grow_spread * p.length() / _radius)
 
-func _jitter(r: float) -> Vector2:
-	return Vector2(randf_range(-r, r), randf_range(-r, r))
-
-func _add_spike(p: Vector2, pop: bool, idx: int) -> void:
-	var v: StringName = spike_variants[randi() % spike_variants.size()]
-	var probe := StringName("idle_" + v)
-	if not spike_frames.has_animation(probe):
+## Mầm non hai lá quanh mép, mọc lác đác sau gai.
+func _build_sprouts() -> void:
+	if spike_frames == null or spikes_root == null or sprout_variants.is_empty():
 		return
-	var cell_h := spike_frames.get_frame_texture(probe, 0).get_size().y
+	var n := roundi(sprout_count * _radius / 1.5)
+	for i in n:
+		var p := Vector2.from_angle(TAU * i / n + randf() * 0.35) * (_radius + randf_range(0.1, 0.26))
+		_add_spike(p, sprout_variants[i % sprout_variants.size()], true, randf_range(0.3, 1.1))
+
+func _add_spike(p: Vector2, v: StringName, sprout: bool, delay: float) -> void:
+	if not spike_frames.has_animation(StringName("idle_" + v)):
+		return
 	var s := AnimatedSprite3D.new()
 	s.sprite_frames = spike_frames
+	s.animation = StringName("idle_" + v)
 	s.pixel_size = spike_pixel_size
 	s.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	s.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 	s.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	s.shaded = false
-	s.centered = true
-	s.offset = Vector2(0.0, spike_base_px - cell_h * 0.5)   # gốc gai trùng gốc node
-	s.flip_h = idx % 2 == 1
+	s.material_override = spike_material
+	s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	s.offset = Vector2(0.0, spike_base_below_center)        # gốc gai trùng gốc node
+	s.flip_h = randf() < 0.5
 	s.position = Vector3(p.x, 0.0, p.y)
 	s.visible = false
 	spikes_root.add_child(s)
-	var dn := clampf(p.length() / _radius, 0.0, 1.0)
-	_spikes.append({sprite = s, variant = v, pop = pop, delay = grow_spread * dn})
+	_spikes.append({sprite = s, variant = v, sprout = sprout, delay = delay})
+
+func _near_caster(s: Dictionary, dist: float) -> bool:
+	if not is_instance_valid(caster):
+		return false
+	var dv: Vector3 = (s.sprite as Node3D).global_position - caster.global_position
+	return Vector2(dv.x, dv.z).length() < dist
 
 func _grow_spike(s: Dictionary) -> void:
 	await wait(s.delay)
@@ -291,7 +301,7 @@ func _grow_spike(s: Dictionary) -> void:
 	await sp.animation_finished
 	_to_idle(s)
 
-## Chạy anim prefix + kiểu gai sau delay. Gai thường: stab xong về idle; gai phụ: pop xong ẩn.
+## Chạy anim prefix + kiểu gai sau delay. Đâm xong về idle; bùng / héo xong thì ẩn.
 func _play_spike(s: Dictionary, prefix: StringName, delay: float) -> void:
 	if delay > 0.0:
 		await wait(delay)
@@ -308,33 +318,47 @@ func _play_spike(s: Dictionary, prefix: StringName, delay: float) -> void:
 		return                                 # đã bị anim khác (bùng / héo) chen ngang
 	if prefix == &"stab_" and _phase == Phase.ARMED:
 		_to_idle(s)
-	elif prefix == &"pop_" or prefix == &"burst_" or prefix == &"wither_":
+	elif prefix != &"stab_":
 		sp.visible = false
 
 func _to_idle(s: Dictionary) -> void:
 	var sp: AnimatedSprite3D = s.sprite
-	if not is_instance_valid(sp) or _phase == Phase.ENDING:
-		return
-	var idle := StringName("idle_" + s.variant)
-	sp.play(idle)
-	sp.frame = randi() % maxi(1, sp.sprite_frames.get_frame_count(idle))   # lệch nhịp cho đỡ đều
+	if is_instance_valid(sp) and _phase != Phase.ENDING:
+		sp.play(StringName("idle_" + s.variant))          # một khung, đứng yên
 
 ## Anim dài nhất trong các kiểu gai với tiền tố cho trước (giây).
 func _longest(prefix: StringName) -> float:
 	var t := 0.0
-	if spike_frames:
-		for v in spike_variants:
-			var anim := StringName(prefix + v)
-			if spike_frames.has_animation(anim):
-				var c := spike_frames.get_frame_count(anim)
-				t = maxf(t, c / maxf(spike_frames.get_animation_speed(anim), 1.0))
+	for s in _spikes:
+		t = maxf(t, SkillEntity.anim_length(s.sprite, StringName(prefix + s.variant)))
 	return t + stab_jitter * 1.5
 
 # =================== Nền + hạt ===================
 
 func _setup_bed() -> void:
 	lay_flat(bed, bed_height)
-	bed.pixel_size = bed_pixel_size * _radius / bed_design_radius
+	bed.pixel_size = _radius / bed_radius_px
+	bed.create_tween().tween_property(bed, ^"scale", Vector3.ONE, bed_grow_time) \
+		.from(Vector3(0.15, 1.0, 0.15)).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+
+func _setup_motes() -> void:
+	if motes == null:
+		return
+	var m := motes.process_material.duplicate() as ParticleProcessMaterial
+	m.emission_ring_radius = _radius
+	motes.process_material = m
+	motes.material_override = motes.material_override.duplicate()     # mờ dần riêng từng bãi
+	motes.amount = roundi(motes.amount * pow(_radius / 1.5, 2.0))
+	motes.emitting = true
+
+## Bãi kết thúc: hào quang, hạt tắt ngay; nền đất mờ dần sau delay giây.
+func _fade_ground(delay: float) -> void:
+	if aura:
+		aura.hide_aura()
+	if motes:
+		motes.emitting = false
+		motes.create_tween().tween_property(motes.material_override, ^"albedo_color:a", 0.0, 0.4)
+	bed.create_tween().tween_property(bed, ^"modulate:a", 0.0, 0.3).set_delay(delay)
 
 func _setup_bursts() -> void:
 	for p in bursts:
