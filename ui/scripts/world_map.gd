@@ -35,6 +35,8 @@ var _markers_root: Control
 ## Lớp vẽ vòng sóng quanh dấu nhiệm vụ (dưới icon).
 var _rings: Control
 var _has_rings := false
+## Dòng chú thích dấu cửa hàng, chỉ hiện khi bản đồ có cửa hàng.
+var _shop_legend: Control
 var _player_icon: TextureRect
 var _title: Label
 var _fit := 1.0
@@ -162,7 +164,9 @@ func _rebuild_markers() -> void:
 	for c in _markers_root.get_children():
 		c.queue_free()
 	_has_rings = false
+	var has_shop := false
 	for d in source.get_markers():
+		has_shop = has_shop or d["texture"] == TWFMinimap.get_icon(ShopMapMarker.MARKER_KIND)
 		var m := TextureRect.new()
 		m.texture = d["texture"]
 		m.modulate = d["color"]
@@ -173,6 +177,8 @@ func _rebuild_markers() -> void:
 		m.set_meta("ring", d.get("ring", false))
 		_has_rings = _has_rings or d.get("ring", false)
 		_markers_root.add_child(m)
+	if _shop_legend:                            # null khi tắt show_legend
+		_shop_legend.visible = has_shop
 	for d in source.get_place_labels():
 		var l := Label.new()
 		l.text = d["text"]
@@ -291,6 +297,8 @@ func _build_legend() -> void:
 
 	rows.add_child(_legend_row([_legend_icon(TWFMinimap.get_icon(QuestTarget.MARKER_KIND), legend_quest_color)],
 		"Mục tiêu nhiệm vụ đang theo dõi"))
+	_shop_legend = _legend_row([_legend_icon(TWFMinimap.get_icon(ShopMapMarker.MARKER_KIND), Color.WHITE)], "Tiệm trang bị")
+	rows.add_child(_shop_legend)
 
 func _legend_row(icons: Array, text: String) -> HBoxContainer:
 	var row := HBoxContainer.new()
