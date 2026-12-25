@@ -75,7 +75,7 @@
 [ext_resource type="PackedScene" uid="uid://hysyd4lfau6s" path="res://scenes/npc/moc/village_scout.tscn" id="83_village_scout"]
 [ext_resource type="PackedScene" uid="uid://ca3534vabqnl8" path="res://scenes/npc/moc/carpenter.tscn" id="84_carpenter"]
 [ext_resource type="PackedScene" uid="uid://dr507oi47govi" path="res://scenes/objects/interactables/herb_bush.tscn" id="85_herb_pickup"]
-[ext_resource type="PackedScene" path="res://scenes/npc/moc/equipment_shopkeeper.tscn" id="86_equip_shopkeeper"]
+[ext_resource type="PackedScene" uid="uid://cyg7fkj2lfv4o" path="res://scenes/npc/moc/equipment_shopkeeper.tscn" id="86_equip_shopkeeper"]
 [ext_resource type="PackedScene" uid="uid://n71nwti1cbyj" path="res://scenes/npc/moc/merchant.tscn" id="86_merchant"]
 [ext_resource type="PackedScene" uid="uid://cgevamefi18qj" path="res://scenes/objects/interactables/disturbed_hive_khu1.tscn" id="87_disturbed_hive"]
 [ext_resource type="PackedScene" uid="uid://1slqg3o423pa" path="res://scenes/objects/village_fountain/village_fountain.tscn" id="88_4utn3"]
@@ -105,13 +105,29 @@
 [ext_resource type="Script" uid="uid://cfiyd34rfkexl" path="res://scripts/audio/ambient_emitter.gd" id="amb_emitter"]
 [ext_resource type="AudioStream" uid="uid://dt4rnvsy5ukh1" path="res://assets/audio/freesound_community-frogs-and-birds-chirping-in-the-background-26050.mp3" id="amb_frogs"]
 [ext_resource type="AudioStream" uid="uid://dvd08midseufh" path="res://assets/audio/freesound_community-farmers-market-18075.mp3" id="amb_market"]
+[ext_resource type="PackedScene" path="res://scenes/objects/dens/boar_burrow.tscn" id="boar_burrow"]
 [ext_resource type="PackedScene" uid="uid://d02ck1fhhioe7" path="res://scenes/enemy/moc/boar.tscn" id="boar_scene"]
 [ext_resource type="Script" uid="uid://cjhtswoirq1y1" path="res://scenes/effects/cloud_shadow_overlay.gd" id="cloud_shadow_overlay_script"]
 [ext_resource type="Shader" uid="uid://bocttgdbtfvv0" path="res://assets/shaders/cloud_shadow_overlay.gdshader" id="cloud_shadow_overlay_shader"]
+[ext_resource type="Resource" path="res://resources/npc/moc/villagers/gt_ban_ca.tres" id="data_gt_ban_ca"]
+[ext_resource type="Resource" path="res://resources/npc/moc/villagers/gt_ban_trai_cay.tres" id="data_gt_ban_trai_cay"]
+[ext_resource type="Resource" uid="uid://yxsp6uf6dbb7" path="res://resources/npc/moc/villagers/gt_chu_thuong.tres" id="data_gt_chu_thuong"]
+[ext_resource type="Resource" path="res://resources/npc/moc/villagers/gt_di_cho.tres" id="data_gt_di_cho"]
+[ext_resource type="Resource" path="res://resources/npc/moc/villagers/gt_ong_lao.tres" id="data_gt_ong_lao"]
+[ext_resource type="Resource" path="res://resources/npc/moc/villagers/gt_phu_thuong_1.tres" id="data_gt_phu_thuong_1"]
+[ext_resource type="Resource" path="res://resources/npc/moc/villagers/gt_phu_thuong_2.tres" id="data_gt_phu_thuong_2"]
+[ext_resource type="Resource" path="res://resources/npc/moc/villagers/gt_tap_hoa.tres" id="data_gt_tap_hoa"]
+[ext_resource type="Resource" path="res://resources/npc/moc/villagers/gt_xach_nuoc.tres" id="data_gt_xach_nuoc"]
 [ext_resource type="MeshLibrary" uid="uid://bq00wumq6dk4w" path="res://assets/meshes/foliage_library.meshlib" id="foliage_lib"]
+[ext_resource type="PackedScene" path="res://scenes/objects/forest_camp/campfire.tscn" id="forest_camp_campfire"]
+[ext_resource type="PackedScene" path="res://scenes/objects/forest_camp/command_tent.tscn" id="forest_camp_command_tent"]
+[ext_resource type="PackedScene" path="res://scenes/objects/forest_camp/patrol_tent.tscn" id="forest_camp_patrol_tent"]
+[ext_resource type="PackedScene" path="res://scenes/objects/forest_camp/supply_shelter.tscn" id="forest_camp_supply_shelter"]
+[ext_resource type="PackedScene" path="res://scenes/objects/forest_camp/watchtower.tscn" id="forest_camp_watchtower"]
 [ext_resource type="Resource" uid="uid://q5urw0sgir5c" path="res://resources/npc/moc/black_knight.tres" id="kn_black_data"]
 [ext_resource type="Script" uid="uid://c13lk67iljuvp" path="res://scripts/cutscene/steps/knight_open_gate_step.gd" id="kn_open_step"]
 [ext_resource type="Resource" uid="uid://buqtk4b35d206" path="res://resources/npc/moc/white_knight.tres" id="kn_white_data"]
+[ext_resource type="Script" uid="uid://5oso80r3pxwu" path="res://scripts/ambient/mist_bank.gd" id="mist_bank_script"]
 [ext_resource type="Script" uid="uid://cjhc6v3eeqw77" path="res://scripts/area/area_transition_zone.gd" id="moc_linh_gate_script"]
 [ext_resource type="MeshLibrary" uid="uid://cuk1y2d5i3wa4" path="res://assets/meshes/object_library.meshlib" id="object_lib"]
 [ext_resource type="Texture2D" uid="uid://bbr0jsaydto0k" path="res://assets/characters/new_witch/spritesheets_idx/palette.png" id="palette"]
@@ -121,8 +137,20 @@
 [ext_resource type="Script" uid="uid://dcginnwj4p8kq" path="res://scripts/tutorial/bee_combat_tutorial.gd" id="tut_bee_combat"]
 [ext_resource type="Resource" uid="uid://dgoxi15v1h8am" path="res://resources/tutorials/tutorial_hud_intro.tres" id="tut_hud_intro"]
 [ext_resource type="Script" uid="uid://bhdysa5idmsy7" path="res://scripts/tutorial/tutorial_trigger.gd" id="tut_trigger"]
+[ext_resource type="Script" uid="uid://bhtdxh5nx5pkq" path="res://scripts/cutscene/steps/villagers_welcome_step.gd" id="villagers_welcome_step"]
 [ext_resource type="MeshLibrary" uid="uid://7k15rlvgmuvx" path="res://assets/meshes/village_floor_library.meshlib" id="village_lib"]
-[ext_resource type="Script" path="res://scripts/ambient/mist_bank.gd" id="mist_bank_script"]
+[ext_resource type="PackedScene" path="res://scenes/village/village_bench.tscn" id="vl_bench"]
+[ext_resource type="Script" uid="uid://dwk8d7vqlykms" path="res://scripts/npc/routine/steps/chat_step.gd" id="vl_chat"]
+[ext_resource type="Script" uid="uid://5ovg3aj7e1ly" path="res://scripts/npc/land/land_npc.gd" id="vl_land_npc"]
+[ext_resource type="Script" uid="uid://b4fpd2m6hgrqn" path="res://scripts/npc/routine/steps/rest_step.gd" id="vl_rest"]
+[ext_resource type="Script" uid="uid://bmqw60px6v0pl" path="res://scripts/npc/routine/npc_routine.gd" id="vl_routine"]
+[ext_resource type="Script" uid="uid://bnifmypqo662f" path="res://scripts/npc/routine/routine_spot.gd" id="vl_spot"]
+[ext_resource type="Script" uid="uid://bswpbi684oyqv" path="res://scripts/npc/routine/steps/routine_step.gd" id="vl_step"]
+[ext_resource type="ArrayMesh" uid="uid://brcgw4f7uyqiu" path="res://assets/meshes/fallen_tree/fallen_tree_stump.tres" id="vl_stump"]
+[ext_resource type="ArrayMesh" uid="uid://rykilyatj2wa" path="res://assets/meshes/fallen_tree/fallen_tree_stump_wood.tres" id="vl_stump_wood"]
+[ext_resource type="PackedScene" path="res://scenes/npc/moc/villager_trader_1.tscn" id="vl_trader_1"]
+[ext_resource type="PackedScene" path="res://scenes/npc/moc/villager_trader_2.tscn" id="vl_trader_2"]
+[ext_resource type="Script" uid="uid://bswd3jdyblmyj" path="res://scripts/npc/routine/steps/trip_step.gd" id="vl_trip"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ql73s"]
 shader = ExtResource("2_8cxpy")
@@ -178,7 +206,7 @@ near = 0.2
 far = 300.0
 metadata/_custom_type_script = "uid://b8hhnqsugykly"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_30nl6"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2gott"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("palette_shader")
@@ -253,7 +281,14 @@ shader_parameter/wind_direction = Vector2(1, 0.35)
 shader_parameter/box_half_extents = Vector3(80, 40, 80)
 shader_parameter/edge_fade = 12.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_g8agy"]
+[sub_resource type="Curve3D" id="Curve3D_mist_wall"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 88, 1, 134, 0, 0, 0, 0, 0, 0, 110, 1, 118.5, 0, 0, 0, 0, 0, 0, 122, 1, 114.5, 0, 0, 0, 0, 0, 0, 130, 1, 101, 0, 0, 0, 0, 0, 0, 142, 1, 91.5, 0, 0, 0, 0, 0, 0, 152, 1, 86.8, 0, 0, 0, 0, 0, 0, 166, 1, 85.2, 0, 0, 0, 0, 0, 0, 190, 1, 85.2, 0, 0, 0, 0, 0, 0, 228, 1, 85.2),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 9
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qu00s"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("18_lft7l")
@@ -282,7 +317,7 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_leaf_life"]
 gradient = SubResource("Gradient_leaf_life")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wgfdw"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_opo0f"]
 resource_local_to_scene = true
 lifetime_randomness = 0.25
 emission_shape = 3
@@ -343,13 +378,6 @@ radius = 17.849426
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_moc_linh_gate"]
 size = Vector3(9, 4, 2)
-
-[sub_resource type="Curve3D" id="Curve3D_mist_wall"]
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 88, 1, 134, 0, 0, 0, 0, 0, 0, 110, 1, 118.5, 0, 0, 0, 0, 0, 0, 122, 1, 114.5, 0, 0, 0, 0, 0, 0, 130, 1, 101, 0, 0, 0, 0, 0, 0, 142, 1, 91.5, 0, 0, 0, 0, 0, 0, 152, 1, 86.8, 0, 0, 0, 0, 0, 0, 166, 1, 85.2, 0, 0, 0, 0, 0, 0, 190, 1, 85.2, 0, 0, 0, 0, 0, 0, 228, 1, 85.2),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0)
-}
-point_count = 9
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_boundary_1"]
 size = Vector3(105, 46, 1)
@@ -459,7 +487,7 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 374.19482, 7.4849005, 35.562656)
 
 [node name="Sprite3D" parent="Player" index="0" unique_id=604982565]
-material_override = SubResource("ShaderMaterial_30nl6")
+material_override = SubResource("ShaderMaterial_2gott")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=542862913 groups=["sun"]]
 transform = Transform3D(0.819, 0.329, -0.469, 0, 0.819, 0.574, 0.573, -0.47, 0.671, 0, 11, 0)
@@ -496,9 +524,9 @@ transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 345.488, 8, 203.81401)
 [node name="ForestFence" parent="." unique_id=850771161 instance=ExtResource("22_p8l3d")]
 transform = Transform3D(0.8573057, 0, 0.51480764, 0, 1, 0, -0.51480764, 0, 0.8573057, 101.94862, 3, 135.56375)
 
-[node name="ForestMist" type="Node3D" parent="."]
+[node name="ForestMist" type="Node3D" parent="." unique_id=494919962]
 
-[node name="Wall" type="Path3D" parent="ForestMist"]
+[node name="Wall" type="Path3D" parent="ForestMist" unique_id=1679942572]
 curve = SubResource("Curve3D_mist_wall")
 script = ExtResource("mist_bank_script")
 height = 14.0
@@ -623,10 +651,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 346, 3, 197)
 
 [node name="FallingLeaves2" parent="Leaves" unique_id=311733118 instance=ExtResource("17_84jg4")]
 transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 353.9499, 14.791, 98.17208)
-material_override = SubResource("ShaderMaterial_g8agy")
+material_override = SubResource("ShaderMaterial_qu00s")
 lifetime = 20.0
 speed_scale = 0.8
-process_material = SubResource("ParticleProcessMaterial_wgfdw")
+process_material = SubResource("ParticleProcessMaterial_opo0f")
 
 [node name="HUD" parent="." unique_id=238904527 instance=ExtResource("13_f8gpv")]
 no_minimap_scenes = PackedStringArray("res://levels/level1/beehive_interior.tscn", "res://levels/level1/ritual_keeper_cave.tscn")
@@ -797,15 +825,1519 @@ hide_flags = Array[String](["quest.sq_moc_05.active", "quest.sq_moc_05.done"])
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199.05591, 1.25, 167.75546)
 
 [node name="EquipmentShopkeeper" parent="NPCs" unique_id=818886707 instance=ExtResource("86_equip_shopkeeper")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 189, 1.25, 167.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192.06151, 1.25, 168.26073)
 
-[node name="ShopComponent" parent="NPCs/EquipmentShopkeeper" index="8" node_paths=PackedStringArray("shop_camera")]
+[node name="ShopComponent" parent="NPCs/EquipmentShopkeeper" index="8" unique_id=1049697581 node_paths=PackedStringArray("shop_camera")]
 shop_camera = NodePath("../../../PhantomCamera/EquipmentShopCam")
 
 [node name="OldHag" parent="NPCs" unique_id=246268884 instance=ExtResource("90_old_hag")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 365.38956, 1.3433547, 110.5)
 data = ExtResource("91_old_hag_data")
 scared_until_flag = "moc.village.cleared"
+
+[node name="VillagerTrader1" parent="NPCs" unique_id=1636067524 instance=ExtResource("vl_trader_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 354, 1.34335, 126)
+scared_until_flag = "moc.village.cleared"
+
+[node name="VillagerTrader2" parent="NPCs" unique_id=949220203 instance=ExtResource("vl_trader_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 356, 1.34335, 127)
+scared_until_flag = "moc.village.cleared"
+
+[node name="GT_BanCa" parent="NPCs" unique_id=1952099019 instance=ExtResource("35_is43d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 184.1, 1.25, 196.6)
+data = ExtResource("data_gt_ban_ca")
+
+[node name="GT_BanTraiCay" parent="NPCs" unique_id=992695476 instance=ExtResource("36_qgl7e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 169.7, 1.25, 194.9)
+data = ExtResource("data_gt_ban_trai_cay")
+
+[node name="GT_TapHoa" parent="NPCs" unique_id=382947329 instance=ExtResource("90_old_hag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 169.1, 1.25, 175)
+script = ExtResource("vl_land_npc")
+avoid_obstacles = true
+probe_length = 1.2
+probe_height = 0.6
+probe_angles = [30.0, 60.0, 90.0, 120.0]
+probe_mask = 1
+check_ledge = false
+detour_hold = 0.4
+data = ExtResource("data_gt_tap_hoa")
+use_8_directions = true
+
+[node name="GT_DiCho" parent="NPCs" unique_id=161098808 instance=ExtResource("37_3m0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 187, 1.25, 190)
+data = ExtResource("data_gt_di_cho")
+
+[node name="GT_XachNuoc" parent="NPCs" unique_id=1424107815 instance=ExtResource("36_qgl7e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 178, 1.25, 189)
+data = ExtResource("data_gt_xach_nuoc")
+
+[node name="GT_OngLao" parent="NPCs" unique_id=938085127 instance=ExtResource("81_fisherman")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 195, 1.25, 186)
+data = ExtResource("data_gt_ong_lao")
+
+[node name="GT_ChuThuong" parent="NPCs" unique_id=913788856 instance=ExtResource("32_8cxpy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 197, 1.25, 199.3)
+script = ExtResource("vl_land_npc")
+avoid_obstacles = true
+probe_length = 1.2
+probe_height = 0.6
+probe_angles = [30.0, 60.0, 90.0, 120.0]
+probe_mask = 1
+check_ledge = false
+detour_hold = 0.4
+data = ExtResource("data_gt_chu_thuong")
+spawn_flag = "moc.caravan.left"
+use_8_directions = true
+
+[node name="GT_PhuThuong1" parent="NPCs" unique_id=789317830 node_paths=PackedStringArray("interactable") instance=ExtResource("33_1fwc4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 193.4, 1.25, 196.5)
+script = ExtResource("vl_land_npc")
+avoid_obstacles = true
+probe_length = 1.2
+probe_height = 0.6
+probe_angles = [30.0, 60.0, 90.0, 120.0]
+probe_mask = 1
+check_ledge = false
+detour_hold = 0.4
+data = ExtResource("data_gt_phu_thuong_1")
+spawn_flag = "moc.caravan.left"
+interactable = NodePath("Direction/Interactable")
+use_8_directions = true
+
+[node name="GT_PhuThuong2" parent="NPCs" unique_id=690803523 node_paths=PackedStringArray("interactable") instance=ExtResource("34_03cev")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192.4, 1.25, 198.6)
+script = ExtResource("vl_land_npc")
+avoid_obstacles = true
+probe_length = 1.2
+probe_height = 0.6
+probe_angles = [30.0, 60.0, 90.0, 120.0]
+probe_mask = 1
+check_ledge = false
+detour_hold = 0.4
+data = ExtResource("data_gt_phu_thuong_2")
+spawn_flag = "moc.caravan.left"
+interactable = NodePath("Direction/Interactable")
+use_8_directions = true
+
+[node name="VillageLife" type="Node3D" parent="." unique_id=1392590016]
+
+[node name="Benches" type="Node3D" parent="VillageLife" unique_id=1208697360]
+
+[node name="Bench_ThoRen" parent="VillageLife/Benches" unique_id=692059121 instance=ExtResource("vl_bench")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 347.2, 1, 92.2)
+
+[node name="Bench_NhaLon" parent="VillageLife/Benches" unique_id=166002632 instance=ExtResource("vl_bench")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 361, 1, 94.4)
+
+[node name="Bench_Gieng" parent="VillageLife/Benches" unique_id=771947321 instance=ExtResource("vl_bench")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 366.6, 1, 109.9)
+
+[node name="Bench_Giua" parent="VillageLife/Benches" unique_id=1942878830 instance=ExtResource("vl_bench")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 357.2, 1, 111.2)
+
+[node name="Bench_Dong" parent="VillageLife/Benches" unique_id=1562190362 instance=ExtResource("vl_bench")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 378.2, 1, 98.93231)
+
+[node name="Stump" type="MeshInstance3D" parent="VillageLife" unique_id=1692545167]
+transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, 346, 1, 105.5)
+mesh = ExtResource("vl_stump")
+
+[node name="StumpWood" type="MeshInstance3D" parent="VillageLife" unique_id=1212538666]
+transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, 346, 1, 105.5)
+mesh = ExtResource("vl_stump_wood")
+
+[node name="Spots" type="Node3D" parent="VillageLife" unique_id=464474845]
+
+[node name="Thung_ThoRen" type="Marker3D" parent="VillageLife/Spots" unique_id=108068777]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 343, 1.05, 92.4)
+script = ExtResource("vl_spot")
+
+[node name="QuaySap_Dong" type="Marker3D" parent="VillageLife/Spots" unique_id=1306953840]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 341.3, 1.05, 113.2)
+script = ExtResource("vl_spot")
+
+[node name="GocNhaTay" type="Marker3D" parent="VillageLife/Spots" unique_id=1961400455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 344.6, 1.05, 108)
+script = ExtResource("vl_spot")
+
+[node name="HenGap_1" type="Marker3D" parent="VillageLife/Spots" unique_id=100031541]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 345.6, 1.05, 97.6)
+script = ExtResource("vl_spot")
+
+[node name="HenGap_2" type="Marker3D" parent="VillageLife/Spots" unique_id=540431483]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 346.9, 1.05, 97.6)
+script = ExtResource("vl_spot")
+
+[node name="GocCay" type="Marker3D" parent="VillageLife/Spots" unique_id=277264021]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 347.05, 1.05, 105.5)
+script = ExtResource("vl_spot")
+
+[node name="Thung_NhaTay" type="Marker3D" parent="VillageLife/Spots" unique_id=1967841367]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 341.1, 1.05, 109)
+script = ExtResource("vl_spot")
+
+[node name="Thung_NhaDong" type="Marker3D" parent="VillageLife/Spots" unique_id=595567321]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 385, 1.05, 98.5)
+script = ExtResource("vl_spot")
+
+[node name="SapRau_GiaoHang" type="Marker3D" parent="VillageLife/Spots" unique_id=1649930017]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 371.9, 1.05, 94.3)
+script = ExtResource("vl_spot")
+
+[node name="SapRau_Ban" type="Marker3D" parent="VillageLife/Spots" unique_id=1601264263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 369, 1.05, 95.1)
+script = ExtResource("vl_spot")
+
+[node name="SapRau_Khach" type="Marker3D" parent="VillageLife/Spots" unique_id=756828706]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 369, 1.05, 96.4)
+script = ExtResource("vl_spot")
+
+[node name="SapRau_LayHang" type="Marker3D" parent="VillageLife/Spots" unique_id=752135958]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 373, 1.05, 91.1)
+script = ExtResource("vl_spot")
+
+[node name="Gieng_Dong" type="Marker3D" parent="VillageLife/Spots" unique_id=1180386833]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 364.65, 1.05, 113.2)
+script = ExtResource("vl_spot")
+
+[node name="Gieng_Tay" type="Marker3D" parent="VillageLife/Spots" unique_id=537310915]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 361.4, 1.05, 113.2)
+script = ExtResource("vl_spot")
+
+[node name="NhaDong_DoNuoc" type="Marker3D" parent="VillageLife/Spots" unique_id=1817289277]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 383.9, 1.05, 123)
+script = ExtResource("vl_spot")
+
+[node name="HaiNam_1" type="Marker3D" parent="VillageLife/Spots" unique_id=1471632737]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 381, 1.05, 114.5)
+script = ExtResource("vl_spot")
+
+[node name="HaiNam_2" type="Marker3D" parent="VillageLife/Spots" unique_id=1388081498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 379.6, 1.05, 118)
+script = ExtResource("vl_spot")
+
+[node name="HaiNam_3" type="Marker3D" parent="VillageLife/Spots" unique_id=1279687567]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 376, 1.05, 119.6)
+script = ExtResource("vl_spot")
+
+[node name="TroChuyen_1" type="Marker3D" parent="VillageLife/Spots" unique_id=598697488]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 356, 1.05, 115.6)
+script = ExtResource("vl_spot")
+
+[node name="TroChuyen_2" type="Marker3D" parent="VillageLife/Spots" unique_id=1687844481]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 357.3, 1.05, 115.6)
+script = ExtResource("vl_spot")
+
+[node name="Thung_NhaLon_1" type="Marker3D" parent="VillageLife/Spots" unique_id=329191802]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 356.1, 1.05, 93.3)
+script = ExtResource("vl_spot")
+
+[node name="Thung_NhaLon_2" type="Marker3D" parent="VillageLife/Spots" unique_id=1915063917]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 357.7, 1.05, 93.3)
+script = ExtResource("vl_spot")
+
+[node name="SapGo_Nam" type="Marker3D" parent="VillageLife/Spots" unique_id=329219096]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 370.9, 1.05, 114)
+script = ExtResource("vl_spot")
+
+[node name="SapGo_Bac" type="Marker3D" parent="VillageLife/Spots" unique_id=390356258]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 370.9, 1.05, 100)
+script = ExtResource("vl_spot")
+
+[node name="LaiBuon_TroChuyen_1" type="Marker3D" parent="VillageLife/Spots" unique_id=1072871277]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 352.6, 1.05, 120)
+script = ExtResource("vl_spot")
+
+[node name="LaiBuon_TroChuyen_2" type="Marker3D" parent="VillageLife/Spots" unique_id=1016777540]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 353.9, 1.05, 120)
+script = ExtResource("vl_spot")
+
+[node name="GT_ThuongNhan" type="Marker3D" parent="VillageLife/Spots" unique_id=410323991]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 200.6, 1.05, 168)
+script = ExtResource("vl_spot")
+
+[node name="GT_ThoThuCong" type="Marker3D" parent="VillageLife/Spots" unique_id=554862429]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 181.5, 1.05, 167.6)
+script = ExtResource("vl_spot")
+
+[node name="GT_TroChuyen_1" type="Marker3D" parent="VillageLife/Spots" unique_id=789585022]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 203.4, 1.05, 174)
+script = ExtResource("vl_spot")
+
+[node name="GT_TroChuyen_2" type="Marker3D" parent="VillageLife/Spots" unique_id=1287312300]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 204.7, 1.05, 174)
+script = ExtResource("vl_spot")
+
+[node name="ThoRen" type="Node" parent="VillageLife" unique_id=389322378 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/MaleNPC2")
+active_flags = Array[String](["moc.village.welcome", "quest.mq_moc_01.done"])
+
+[node name="1_LayThung" type="Node" parent="VillageLife/ThoRen" unique_id=1039027607 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Thung_ThoRen")
+act_time_min = 1.0
+act_time_max = 1.6
+
+[node name="2_BungQuaGocNha" type="Node" parent="VillageLife/ThoRen" unique_id=790251932 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/GocNhaTay")
+walk_anim = "carry_box"
+act_time_min = 0.0
+act_time_max = 0.0
+
+[node name="3_GiaoThung" type="Node" parent="VillageLife/ThoRen" unique_id=369691140 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/QuaySap_Dong")
+walk_anim = "carry_box"
+act_time_min = 1.0
+act_time_max = 1.6
+
+[node name="4_VeQuaGocNha" type="Node" parent="VillageLife/ThoRen" unique_id=1515808234 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/GocNhaTay")
+act_time_min = 0.0
+act_time_max = 0.0
+
+[node name="5_TanGau" type="Node" parent="VillageLife/ThoRen" unique_id=379434262 node_paths=PackedStringArray("partner_spot", "spot")]
+script = ExtResource("vl_chat")
+partner_spot = NodePath("../../Spots/HenGap_2")
+spot = NodePath("../../Spots/HenGap_1")
+act_time_min = 8.0
+act_time_max = 14.0
+
+[node name="6_NgoiNghi" type="Node" parent="VillageLife/ThoRen" unique_id=1087567991 node_paths=PackedStringArray("seats")]
+script = ExtResource("vl_rest")
+seats = [NodePath("../../Benches/Bench_ThoRen/SeatLeft"), NodePath("../../Benches/Bench_ThoRen/SeatRight")]
+act_anim = "sit"
+act_time_min = 12.0
+act_time_max = 20.0
+
+[node name="ChanDe" type="Node" parent="VillageLife" unique_id=1441982718 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/MaleNPC4")
+active_flags = Array[String](["moc.village.welcome", "quest.mq_moc_01.done"])
+
+[node name="1_TanGau" type="Node" parent="VillageLife/ChanDe" unique_id=1218630444 node_paths=PackedStringArray("partner_spot", "spot")]
+script = ExtResource("vl_chat")
+partner_spot = NodePath("../../Spots/HenGap_1")
+spot = NodePath("../../Spots/HenGap_2")
+act_time_min = 25.0
+act_time_max = 40.0
+
+[node name="2_NgoiNghi" type="Node" parent="VillageLife/ChanDe" unique_id=1404741119 node_paths=PackedStringArray("seats")]
+script = ExtResource("vl_rest")
+seats = [NodePath("../../Benches/Bench_ThoRen/SeatLeft"), NodePath("../../Benches/Bench_ThoRen/SeatRight")]
+act_anim = "sit"
+act_time_min = 15.0
+act_time_max = 25.0
+
+[node name="TieuPhu" type="Node" parent="VillageLife" unique_id=178509905 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/MaleNPC")
+active_flags = Array[String](["moc.village.welcome", "quest.mq_moc_01.done"])
+
+[node name="1_BoCui" type="Node" parent="VillageLife/TieuPhu" unique_id=390397262 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/GocCay")
+act_anim = "chop_wood"
+act_time_min = 9.0
+act_time_max = 14.0
+
+[node name="2_BungCui" type="Node" parent="VillageLife/TieuPhu" unique_id=780871837 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Thung_NhaTay")
+walk_anim = "carry_box"
+act_time_min = 1.0
+act_time_max = 1.6
+
+[node name="3_BoCuiTiep" type="Node" parent="VillageLife/TieuPhu" unique_id=1960260164 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/GocCay")
+act_anim = "chop_wood"
+act_time_min = 7.0
+act_time_max = 11.0
+
+[node name="4_BungCuiTiep" type="Node" parent="VillageLife/TieuPhu" unique_id=1253382136 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Thung_NhaTay")
+walk_anim = "carry_box"
+act_time_min = 1.0
+act_time_max = 1.6
+
+[node name="5_NgoiNghi" type="Node" parent="VillageLife/TieuPhu" unique_id=195438472 node_paths=PackedStringArray("seats")]
+script = ExtResource("vl_rest")
+seats = [NodePath("../../Benches/Bench_Giua/SeatLeft"), NodePath("../../Benches/Bench_Giua/SeatRight"), NodePath("../../Benches/Bench_ThoRen/SeatLeft"), NodePath("../../Benches/Bench_ThoRen/SeatRight")]
+act_anim = "sit"
+act_time_min = 12.0
+act_time_max = 20.0
+
+[node name="GanhHang" type="Node" parent="VillageLife" unique_id=629719548 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/MaleNPC3")
+active_flags = Array[String](["moc.village.welcome", "quest.mq_moc_01.done"])
+
+[node name="1_LayThung" type="Node" parent="VillageLife/GanhHang" unique_id=448863521 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Thung_NhaDong")
+act_time_min = 1.0
+act_time_max = 1.6
+
+[node name="2_GiaoSapRau" type="Node" parent="VillageLife/GanhHang" unique_id=1551455277 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/SapRau_GiaoHang")
+walk_anim = "carry_box"
+act_time_min = 1.0
+act_time_max = 1.6
+
+[node name="3_LayThungTiep" type="Node" parent="VillageLife/GanhHang" unique_id=1379375495 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Thung_NhaDong")
+act_time_min = 1.0
+act_time_max = 1.6
+
+[node name="4_GiaoSapRauTiep" type="Node" parent="VillageLife/GanhHang" unique_id=789531727 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/SapRau_GiaoHang")
+walk_anim = "carry_box"
+act_time_min = 1.0
+act_time_max = 1.6
+
+[node name="5_NgoiNghi" type="Node" parent="VillageLife/GanhHang" unique_id=923518086 node_paths=PackedStringArray("seats")]
+script = ExtResource("vl_rest")
+seats = [NodePath("../../Benches/Bench_NhaLon/SeatLeft"), NodePath("../../Benches/Bench_NhaLon/SeatRight"), NodePath("../../Benches/Bench_Dong/SeatLeft"), NodePath("../../Benches/Bench_Dong/SeatRight")]
+act_anim = "sit"
+act_time_min = 12.0
+act_time_max = 20.0
+
+[node name="HangRau" type="Node" parent="VillageLife" unique_id=267533626 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/FemaleNPC")
+active_flags = Array[String](["moc.village.welcome", "quest.mq_moc_01.done"])
+
+[node name="1_BanHang" type="Node" parent="VillageLife/HangRau" unique_id=539028089 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/SapRau_Ban")
+act_anim = "sell"
+act_time_min = 30.0
+act_time_max = 45.0
+
+[node name="2_LayThemHang" type="Node" parent="VillageLife/HangRau" unique_id=348690199 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/SapRau_LayHang")
+act_anim = "pick_up"
+act_time_min = 3.0
+act_time_max = 4.0
+
+[node name="DetVai" type="Node" parent="VillageLife" unique_id=1847527627 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/FemaleNPC2")
+active_flags = Array[String](["moc.village.welcome", "quest.mq_moc_01.done"])
+
+[node name="1_NgoiNghi" type="Node" parent="VillageLife/DetVai" unique_id=524943265 node_paths=PackedStringArray("seats")]
+script = ExtResource("vl_rest")
+seats = [NodePath("../../Benches/Bench_NhaLon/SeatLeft"), NodePath("../../Benches/Bench_NhaLon/SeatRight")]
+act_anim = "sit"
+act_time_min = 18.0
+act_time_max = 28.0
+
+[node name="2_MuaRau" type="Node" parent="VillageLife/DetVai" unique_id=294625656 node_paths=PackedStringArray("partner_spot", "spot")]
+script = ExtResource("vl_chat")
+partner_spot = NodePath("../../Spots/SapRau_Ban")
+spot = NodePath("../../Spots/SapRau_Khach")
+act_time_min = 10.0
+act_time_max = 16.0
+
+[node name="GanhNuoc" type="Node" parent="VillageLife" unique_id=1013430980 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/FemaleNPC4")
+active_flags = Array[String](["moc.village.welcome", "quest.mq_moc_01.done"])
+
+[node name="1_MucNuoc" type="Node" parent="VillageLife/GanhNuoc" unique_id=173836453 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Gieng_Dong")
+act_anim = "pick_up"
+act_time_min = 3.0
+act_time_max = 4.0
+
+[node name="2_XachNuocVe" type="Node" parent="VillageLife/GanhNuoc" unique_id=1604720089 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/NhaDong_DoNuoc")
+walk_anim = "carry_bucket"
+act_anim = "pick_up"
+act_time_min = 2.0
+act_time_max = 3.0
+
+[node name="3_MucNuocTiep" type="Node" parent="VillageLife/GanhNuoc" unique_id=1882911671 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Gieng_Tay")
+act_anim = "pick_up"
+act_time_min = 3.0
+act_time_max = 4.0
+
+[node name="4_XachNuocVeTiep" type="Node" parent="VillageLife/GanhNuoc" unique_id=1734859756 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/NhaDong_DoNuoc")
+walk_anim = "carry_bucket"
+act_anim = "pick_up"
+act_time_min = 2.0
+act_time_max = 3.0
+
+[node name="5_NgoiNghi" type="Node" parent="VillageLife/GanhNuoc" unique_id=1859706535 node_paths=PackedStringArray("seats")]
+script = ExtResource("vl_rest")
+seats = [NodePath("../../Benches/Bench_Gieng/SeatRight"), NodePath("../../Benches/Bench_Dong/SeatLeft"), NodePath("../../Benches/Bench_Dong/SeatRight")]
+act_anim = "sit"
+act_time_min = 12.0
+act_time_max = 20.0
+
+[node name="HaiNam" type="Node" parent="VillageLife" unique_id=493398459 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/FemaleNPC3")
+active_flags = Array[String](["moc.village.welcome", "quest.mq_moc_01.done"])
+
+[node name="1_Hai1" type="Node" parent="VillageLife/HaiNam" unique_id=1231718998 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/HaiNam_1")
+act_anim = "pick_up"
+
+[node name="2_Hai2" type="Node" parent="VillageLife/HaiNam" unique_id=1472760623 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/HaiNam_2")
+act_anim = "pick_up"
+
+[node name="3_Hai3" type="Node" parent="VillageLife/HaiNam" unique_id=1538766815 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/HaiNam_3")
+act_anim = "pick_up"
+
+[node name="4_NgoiNghi" type="Node" parent="VillageLife/HaiNam" unique_id=1355436810 node_paths=PackedStringArray("seats")]
+script = ExtResource("vl_rest")
+seats = [NodePath("../../Benches/Bench_Dong/SeatLeft"), NodePath("../../Benches/Bench_Dong/SeatRight")]
+act_anim = "sit"
+act_time_min = 12.0
+act_time_max = 20.0
+
+[node name="TruongPham" type="Node" parent="VillageLife" unique_id=1606028464 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/MaleNPC5")
+active_flags = Array[String](["moc.village.welcome", "quest.mq_moc_01.done"])
+
+[node name="1_NgoiNghi" type="Node" parent="VillageLife/TruongPham" unique_id=810507649 node_paths=PackedStringArray("seats")]
+script = ExtResource("vl_rest")
+seats = [NodePath("../../Benches/Bench_Giua/SeatLeft"), NodePath("../../Benches/Bench_Giua/SeatRight")]
+act_anim = "sit"
+act_time_min = 20.0
+act_time_max = 35.0
+
+[node name="2_TanGau" type="Node" parent="VillageLife/TruongPham" unique_id=1131082565 node_paths=PackedStringArray("partner_spot", "spot")]
+script = ExtResource("vl_chat")
+partner_spot = NodePath("../../Spots/TroChuyen_2")
+spot = NodePath("../../Spots/TroChuyen_1")
+act_time_min = 20.0
+act_time_max = 30.0
+
+[node name="ThuGian" type="Node" parent="VillageLife" unique_id=1309128840 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/MaleNPC6")
+active_flags = Array[String](["moc.village.welcome", "quest.mq_moc_01.done"])
+
+[node name="1_NgoiNghi" type="Node" parent="VillageLife/ThuGian" unique_id=1012645819 node_paths=PackedStringArray("seats")]
+script = ExtResource("vl_rest")
+seats = [NodePath("../../Benches/Bench_Giua/SeatLeft"), NodePath("../../Benches/Bench_Giua/SeatRight")]
+act_anim = "sit"
+act_time_min = 25.0
+act_time_max = 40.0
+
+[node name="2_TanGau" type="Node" parent="VillageLife/ThuGian" unique_id=1456256182 node_paths=PackedStringArray("partner_spot", "spot")]
+script = ExtResource("vl_chat")
+partner_spot = NodePath("../../Spots/TroChuyen_1")
+spot = NodePath("../../Spots/TroChuyen_2")
+act_time_min = 18.0
+act_time_max = 26.0
+
+[node name="TruongLao" type="Node" parent="VillageLife" unique_id=273412912 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/OldHag")
+active_flags = Array[String](["quest.mq_moc_01.done"])
+
+[node name="1_NgoiNghi" type="Node" parent="VillageLife/TruongLao" unique_id=496313854 node_paths=PackedStringArray("seats")]
+script = ExtResource("vl_rest")
+seats = [NodePath("../../Benches/Bench_Gieng/SeatLeft")]
+act_anim = "sit"
+act_time_min = 30.0
+act_time_max = 50.0
+
+[node name="2_CauNguyen" type="Node" parent="VillageLife/TruongLao" unique_id=1614907022 node_paths=PackedStringArray("seats")]
+script = ExtResource("vl_rest")
+seats = [NodePath("../../Benches/Bench_Gieng/SeatLeft")]
+act_anim = "pray"
+act_time_min = 8.0
+act_time_max = 12.0
+
+[node name="DuongSangGiaoThuong" type="Node3D" parent="VillageLife" unique_id=317621495]
+
+[node name="Diem01" type="Marker3D" parent="VillageLife/DuongSangGiaoThuong" unique_id=1521045644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 351.5, 1.05, 108)
+
+[node name="Diem02" type="Marker3D" parent="VillageLife/DuongSangGiaoThuong" unique_id=1503067200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350, 1.05, 132)
+
+[node name="Diem03" type="Marker3D" parent="VillageLife/DuongSangGiaoThuong" unique_id=1638239329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350, 1.05, 147)
+
+[node name="Diem04" type="Marker3D" parent="VillageLife/DuongSangGiaoThuong" unique_id=947276518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 347, 1.05, 163)
+
+[node name="Diem05" type="Marker3D" parent="VillageLife/DuongSangGiaoThuong" unique_id=1066883100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 318, 1.05, 163.3)
+
+[node name="Diem06" type="Marker3D" parent="VillageLife/DuongSangGiaoThuong" unique_id=1207093532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 300, 1.05, 168)
+
+[node name="Diem07" type="Marker3D" parent="VillageLife/DuongSangGiaoThuong" unique_id=1403916565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 287, 1.05, 171.5)
+
+[node name="Diem08" type="Marker3D" parent="VillageLife/DuongSangGiaoThuong" unique_id=932089003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 280, 1.05, 174.6)
+
+[node name="Diem09" type="Marker3D" parent="VillageLife/DuongSangGiaoThuong" unique_id=421106506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 273, 1.05, 174.8)
+
+[node name="Diem10" type="Marker3D" parent="VillageLife/DuongSangGiaoThuong" unique_id=368929063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 257, 1.05, 175)
+
+[node name="Diem11" type="Marker3D" parent="VillageLife/DuongSangGiaoThuong" unique_id=730133362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 1.05, 174.9)
+
+[node name="Diem12" type="Marker3D" parent="VillageLife/DuongSangGiaoThuong" unique_id=1611508941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 236, 1.05, 175.8)
+
+[node name="Diem13" type="Marker3D" parent="VillageLife/DuongSangGiaoThuong" unique_id=1242889108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 228, 1.05, 180)
+
+[node name="Diem14" type="Marker3D" parent="VillageLife/DuongSangGiaoThuong" unique_id=1998679636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 213, 1.05, 181)
+
+[node name="Diem15" type="Marker3D" parent="VillageLife/DuongSangGiaoThuong" unique_id=1944997648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 205.5, 1.05, 178)
+
+[node name="LaiBuon1" type="Node" parent="VillageLife" unique_id=1106787809 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/VillagerTrader1")
+active_flags = Array[String](["quest.mq_moc_01.done"])
+
+[node name="1_TanGau" type="Node" parent="VillageLife/LaiBuon1" unique_id=603996543 node_paths=PackedStringArray("partner_spot", "spot")]
+script = ExtResource("vl_chat")
+partner_spot = NodePath("../../Spots/LaiBuon_TroChuyen_2")
+spot = NodePath("../../Spots/LaiBuon_TroChuyen_1")
+act_time_min = 10.0
+act_time_max = 16.0
+
+[node name="2_LayHang" type="Node" parent="VillageLife/LaiBuon1" unique_id=1052030419 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Thung_NhaLon_1")
+act_anim = "pick_up"
+act_time_min = 2.5
+act_time_max = 3.5
+
+[node name="3_DiGiaoThuong" type="Node" parent="VillageLife/LaiBuon1" unique_id=1327467843 node_paths=PackedStringArray("blockers", "path")]
+script = ExtResource("vl_trip")
+require_flags = Array[String](["moc.village.cleared", "moc.bridge.fire_log_cleared"])
+blockers = [NodePath("../../../FallenTree_BridgeEast"), NodePath("../../../FallenTree_BridgeEast2")]
+path = [NodePath("../../DuongSangGiaoThuong/Diem01"), NodePath("../../DuongSangGiaoThuong/Diem02"), NodePath("../../DuongSangGiaoThuong/Diem03"), NodePath("../../DuongSangGiaoThuong/Diem04"), NodePath("../../DuongSangGiaoThuong/Diem05"), NodePath("../../DuongSangGiaoThuong/Diem06"), NodePath("../../DuongSangGiaoThuong/Diem07"), NodePath("../../DuongSangGiaoThuong/Diem08"), NodePath("../../DuongSangGiaoThuong/Diem09"), NodePath("../../DuongSangGiaoThuong/Diem10"), NodePath("../../DuongSangGiaoThuong/Diem11"), NodePath("../../DuongSangGiaoThuong/Diem12"), NodePath("../../DuongSangGiaoThuong/Diem13"), NodePath("../../DuongSangGiaoThuong/Diem14"), NodePath("../../DuongSangGiaoThuong/Diem15")]
+lane_offset = 0.55
+
+[node name="1_TraoHang" type="Node" parent="VillageLife/LaiBuon1/3_DiGiaoThuong" unique_id=435829039 node_paths=PackedStringArray("partner_spot", "spot")]
+script = ExtResource("vl_chat")
+partner_spot = NodePath("../../../../VillageLife_GiaoThuong/Spots/ThuongNhan_Quay")
+spot = NodePath("../../../Spots/GT_ThuongNhan")
+walk_anim = "carry_box"
+act_time_max = 6.0
+
+[node name="2_MuaBan" type="Node" parent="VillageLife/LaiBuon1/3_DiGiaoThuong" unique_id=385039783 node_paths=PackedStringArray("partner_spot", "spot")]
+script = ExtResource("vl_chat")
+partner_spot = NodePath("../../../../VillageLife_GiaoThuong/Spots/ThuongNhan_Quay")
+spot = NodePath("../../../Spots/GT_ThuongNhan")
+act_time_min = 9.0
+act_time_max = 14.0
+
+[node name="3_NhanHang" type="Node" parent="VillageLife/LaiBuon1/3_DiGiaoThuong" unique_id=744498980 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../../Spots/GT_ThuongNhan")
+act_anim = "pick_up"
+act_time_min = 2.0
+act_time_max = 3.0
+
+[node name="4_HenVeCung" type="Node" parent="VillageLife/LaiBuon1/3_DiGiaoThuong" unique_id=1350045786 node_paths=PackedStringArray("partner_spot", "spot")]
+script = ExtResource("vl_chat")
+partner_spot = NodePath("../../../Spots/GT_TroChuyen_2")
+spot = NodePath("../../../Spots/GT_TroChuyen_1")
+walk_anim = "carry_box"
+act_time_min = 12.0
+act_time_max = 16.0
+
+[node name="4_DoHang" type="Node" parent="VillageLife/LaiBuon1" unique_id=620076916 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/SapGo_Nam")
+walk_anim = "carry_box"
+act_anim = "pick_up"
+act_time_min = 2.5
+act_time_max = 3.5
+
+[node name="5_NgoiNghi" type="Node" parent="VillageLife/LaiBuon1" unique_id=583337851 node_paths=PackedStringArray("seats")]
+script = ExtResource("vl_rest")
+seats = [NodePath("../../Benches/Bench_NhaLon/SeatLeft"), NodePath("../../Benches/Bench_NhaLon/SeatRight"), NodePath("../../Benches/Bench_Giua/SeatLeft"), NodePath("../../Benches/Bench_Giua/SeatRight"), NodePath("../../Benches/Bench_Dong/SeatLeft"), NodePath("../../Benches/Bench_Dong/SeatRight")]
+act_anim = "sit"
+act_time_min = 20.0
+act_time_max = 30.0
+
+[node name="LaiBuon2" type="Node" parent="VillageLife" unique_id=702850717 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/VillagerTrader2")
+active_flags = Array[String](["quest.mq_moc_01.done"])
+
+[node name="1_TanGau" type="Node" parent="VillageLife/LaiBuon2" unique_id=169785833 node_paths=PackedStringArray("partner_spot", "spot")]
+script = ExtResource("vl_chat")
+partner_spot = NodePath("../../Spots/LaiBuon_TroChuyen_1")
+spot = NodePath("../../Spots/LaiBuon_TroChuyen_2")
+act_time_min = 10.0
+act_time_max = 16.0
+
+[node name="2_LayHang" type="Node" parent="VillageLife/LaiBuon2" unique_id=877346814 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Thung_NhaLon_2")
+act_anim = "pick_up"
+act_time_min = 2.5
+act_time_max = 3.5
+
+[node name="3_DiGiaoThuong" type="Node" parent="VillageLife/LaiBuon2" unique_id=1331845685 node_paths=PackedStringArray("blockers", "path")]
+script = ExtResource("vl_trip")
+require_flags = Array[String](["moc.village.cleared", "moc.bridge.fire_log_cleared"])
+blockers = [NodePath("../../../FallenTree_BridgeEast"), NodePath("../../../FallenTree_BridgeEast2")]
+path = [NodePath("../../DuongSangGiaoThuong/Diem01"), NodePath("../../DuongSangGiaoThuong/Diem02"), NodePath("../../DuongSangGiaoThuong/Diem03"), NodePath("../../DuongSangGiaoThuong/Diem04"), NodePath("../../DuongSangGiaoThuong/Diem05"), NodePath("../../DuongSangGiaoThuong/Diem06"), NodePath("../../DuongSangGiaoThuong/Diem07"), NodePath("../../DuongSangGiaoThuong/Diem08"), NodePath("../../DuongSangGiaoThuong/Diem09"), NodePath("../../DuongSangGiaoThuong/Diem10"), NodePath("../../DuongSangGiaoThuong/Diem11"), NodePath("../../DuongSangGiaoThuong/Diem12"), NodePath("../../DuongSangGiaoThuong/Diem13"), NodePath("../../DuongSangGiaoThuong/Diem14"), NodePath("../../DuongSangGiaoThuong/Diem15")]
+lane_offset = -0.55
+
+[node name="1_TraoHang" type="Node" parent="VillageLife/LaiBuon2/3_DiGiaoThuong" unique_id=1362980911 node_paths=PackedStringArray("partner_spot", "spot")]
+script = ExtResource("vl_chat")
+partner_spot = NodePath("../../../../VillageLife_GiaoThuong/Spots/ThoThuCong_Quay")
+spot = NodePath("../../../Spots/GT_ThoThuCong")
+walk_anim = "carry_box"
+act_time_max = 6.0
+
+[node name="2_MuaBan" type="Node" parent="VillageLife/LaiBuon2/3_DiGiaoThuong" unique_id=1642274940 node_paths=PackedStringArray("partner_spot", "spot")]
+script = ExtResource("vl_chat")
+partner_spot = NodePath("../../../../VillageLife_GiaoThuong/Spots/ThoThuCong_Quay")
+spot = NodePath("../../../Spots/GT_ThoThuCong")
+act_time_min = 9.0
+act_time_max = 14.0
+
+[node name="3_NhanHang" type="Node" parent="VillageLife/LaiBuon2/3_DiGiaoThuong" unique_id=566568756 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../../Spots/GT_ThoThuCong")
+act_anim = "pick_up"
+act_time_min = 2.0
+act_time_max = 3.0
+
+[node name="4_HenVeCung" type="Node" parent="VillageLife/LaiBuon2/3_DiGiaoThuong" unique_id=725964283 node_paths=PackedStringArray("partner_spot", "spot")]
+script = ExtResource("vl_chat")
+partner_spot = NodePath("../../../Spots/GT_TroChuyen_1")
+spot = NodePath("../../../Spots/GT_TroChuyen_2")
+walk_anim = "carry_box"
+act_time_min = 12.0
+act_time_max = 16.0
+
+[node name="4_DoHang" type="Node" parent="VillageLife/LaiBuon2" unique_id=1406571101 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/SapGo_Bac")
+walk_anim = "carry_box"
+act_anim = "pick_up"
+act_time_min = 2.5
+act_time_max = 3.5
+
+[node name="5_NgoiNghi" type="Node" parent="VillageLife/LaiBuon2" unique_id=907830201 node_paths=PackedStringArray("seats")]
+script = ExtResource("vl_rest")
+seats = [NodePath("../../Benches/Bench_NhaLon/SeatLeft"), NodePath("../../Benches/Bench_NhaLon/SeatRight"), NodePath("../../Benches/Bench_Giua/SeatLeft"), NodePath("../../Benches/Bench_Giua/SeatRight"), NodePath("../../Benches/Bench_Dong/SeatLeft"), NodePath("../../Benches/Bench_Dong/SeatRight")]
+act_anim = "sit"
+act_time_min = 20.0
+act_time_max = 30.0
+
+[node name="VillageLife_GiaoThuong" type="Node3D" parent="." unique_id=497091625]
+
+[node name="Benches" type="Node3D" parent="VillageLife_GiaoThuong" unique_id=1207121707]
+
+[node name="Bench_Tay" parent="VillageLife_GiaoThuong/Benches" unique_id=1160106688 instance=ExtResource("vl_bench")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 162.8, 1, 180)
+
+[node name="Bench_Nam" parent="VillageLife_GiaoThuong/Benches" unique_id=151411011 instance=ExtResource("vl_bench")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 174.36453, 1, 194.90741)
+
+[node name="Bench_Dong" parent="VillageLife_GiaoThuong/Benches" unique_id=1847350149 instance=ExtResource("vl_bench")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 201.70581, 1, 164.32645)
+
+[node name="Spots" type="Node3D" parent="VillageLife_GiaoThuong" unique_id=1107537441]
+
+[node name="TruongLang" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=437974951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 166.26, 1.05, 183.07)
+script = ExtResource("vl_spot")
+
+[node name="TruongLang_DemTien" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=434643198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 167.6, 1.05, 185.2)
+script = ExtResource("vl_spot")
+
+[node name="ThoMoc_Cua" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=1332208055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 174.6, 1.05, 163.6)
+script = ExtResource("vl_spot")
+
+[node name="ThoMoc_DongBua" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=1738842013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175.6, 1.05, 166.4)
+script = ExtResource("vl_spot")
+
+[node name="ThoMoc_LayThung" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=1542939279]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 177.7, 1.05, 165.9)
+script = ExtResource("vl_spot")
+
+[node name="ThoThuCong_Quay" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=1123125168]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 179.9, 1.05, 167.6)
+script = ExtResource("vl_spot")
+
+[node name="ThoThuCong_NoiSap" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=357483575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 183.9, 1.05, 167.4)
+script = ExtResource("vl_spot")
+
+[node name="DaiPhun_Bac" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=157929671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 182.1, 1.05, 171.9)
+script = ExtResource("vl_spot")
+
+[node name="ThuongNhan_Quay" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=372251355]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 199.06, 1.05, 168)
+script = ExtResource("vl_spot")
+
+[node name="ThuongNhan_LayThung" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=1186159748]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 194.4, 1.05, 161)
+script = ExtResource("vl_spot")
+
+[node name="TrangDinh_Cho" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=405098590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 194.2, 1.05, 167.2)
+script = ExtResource("vl_spot")
+
+[node name="TrangDinh_Cong" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=486200156]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 206.3, 1.05, 184.5)
+script = ExtResource("vl_spot")
+
+[node name="DaiPhun_Dong" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=823475996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 191, 1.05, 177.5)
+script = ExtResource("vl_spot")
+
+[node name="BanCa" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=360296977]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 184.1, 1.05, 196.6)
+script = ExtResource("vl_spot")
+
+[node name="BanCa_Khach" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=468166758]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 185.5, 1.05, 196.6)
+script = ExtResource("vl_spot")
+
+[node name="BanTraiCay" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=1641414082]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 169.7, 1.05, 194.9)
+script = ExtResource("vl_spot")
+
+[node name="BanTraiCay_Khach" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=610513474]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 171.1, 1.05, 194.9)
+script = ExtResource("vl_spot")
+
+[node name="TapHoa" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=1954651092]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 169.1, 1.05, 175)
+script = ExtResource("vl_spot")
+
+[node name="TapHoa_Khach" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=1578650515]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 170.5, 1.05, 175)
+script = ExtResource("vl_spot")
+
+[node name="DaiPhun_Nam" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=1323355639]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 182.1, 1.05, 188.1)
+script = ExtResource("vl_spot")
+
+[node name="Nha_Nam" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=1535282851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185, 1.05, 202.8)
+script = ExtResource("vl_spot")
+
+[node name="Nha_TayNam" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=1451252287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 172, 1.05, 202.8)
+script = ExtResource("vl_spot")
+
+[node name="TamSu_1" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=601882698]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 190.4, 1.05, 190.5)
+script = ExtResource("vl_spot")
+
+[node name="TamSu_2" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=1056852717]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 191.7, 1.05, 190.5)
+script = ExtResource("vl_spot")
+
+[node name="ThuongDoi_Quay" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=231078224]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 197, 1.05, 199.3)
+script = ExtResource("vl_spot")
+
+[node name="ThuongDoi_Khach" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=689008795]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 195.6, 1.05, 199.3)
+script = ExtResource("vl_spot")
+
+[node name="Qua_QuayThuongDoi" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=822539445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192.8, 1.05, 198.8)
+script = ExtResource("vl_spot")
+
+[node name="ThuongDoi_DoHang" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=108684919]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 194, 1.05, 197.4)
+script = ExtResource("vl_spot")
+
+[node name="KhoHang" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=784978615]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 203, 1.05, 161.2)
+script = ExtResource("vl_spot")
+
+[node name="Qua_TayDaiPhun" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=461275627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 172.3, 1.05, 181.5)
+script = ExtResource("vl_spot")
+
+[node name="Qua_TayNam" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=1209694058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 174, 1.05, 187.6)
+script = ExtResource("vl_spot")
+
+[node name="Qua_BangTin" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=822048765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200.8, 1.05, 173)
+script = ExtResource("vl_spot")
+
+[node name="Qua_DongDaiPhun" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=1543306346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 198.5, 1.05, 180.5)
+script = ExtResource("vl_spot")
+
+[node name="Qua_NamDaiPhun" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=863543735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 188, 1.05, 191)
+script = ExtResource("vl_spot")
+
+[node name="TruongLang" type="Node" parent="VillageLife_GiaoThuong" unique_id=1403933876 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/VillageChief")
+
+[node name="1_GhiSo" type="Node" parent="VillageLife_GiaoThuong/TruongLang" unique_id=947241986 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/TruongLang")
+act_anim = "write_ledger"
+act_time_min = 22.0
+act_time_max = 34.0
+
+[node name="2_DemTien" type="Node" parent="VillageLife_GiaoThuong/TruongLang" unique_id=966791590 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/TruongLang_DemTien")
+act_anim = "count_coins"
+act_time_min = 8.0
+act_time_max = 14.0
+
+[node name="3_DungNghe" type="Node" parent="VillageLife_GiaoThuong/TruongLang" unique_id=788959833 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/TruongLang")
+act_anim = "listen"
+act_time_min = 8.0
+act_time_max = 12.0
+
+[node name="4_NgoiNghi" type="Node" parent="VillageLife_GiaoThuong/TruongLang" unique_id=1685373877 node_paths=PackedStringArray("seats")]
+script = ExtResource("vl_rest")
+seats = [NodePath("../../Benches/Bench_Tay/SeatLeft"), NodePath("../../Benches/Bench_Tay/SeatRight")]
+act_anim = "sit"
+act_time_min = 18.0
+act_time_max = 28.0
+
+[node name="ThoMoc" type="Node" parent="VillageLife_GiaoThuong" unique_id=759366278 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/Carpenter")
+
+[node name="1_CuaGo" type="Node" parent="VillageLife_GiaoThuong/ThoMoc" unique_id=1789015241 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/ThoMoc_Cua")
+act_anim = "saw"
+act_time_min = 14.0
+act_time_max = 22.0
+
+[node name="2_LayThung" type="Node" parent="VillageLife_GiaoThuong/ThoMoc" unique_id=460251422 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/ThoMoc_LayThung")
+act_anim = "pick_up"
+act_time_min = 2.0
+act_time_max = 3.0
+
+[node name="3_BeThungVe" type="Node" parent="VillageLife_GiaoThuong/ThoMoc" unique_id=839514053 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/ThoMoc_DongBua")
+walk_anim = "carry_box"
+act_anim = "pick_up"
+act_time_min = 2.0
+act_time_max = 3.0
+
+[node name="4_DongBua" type="Node" parent="VillageLife_GiaoThuong/ThoMoc" unique_id=1391334444 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/ThoMoc_DongBua")
+act_anim = "hammer"
+act_time_min = 14.0
+act_time_max = 22.0
+
+[node name="5_VuonVai" type="Node" parent="VillageLife_GiaoThuong/ThoMoc" unique_id=1302075617 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/ThoMoc_DongBua")
+act_anim = "stretch"
+act_time_min = 2.0
+act_time_max = 3.0
+
+[node name="6_UongNuoc" type="Node" parent="VillageLife_GiaoThuong/ThoMoc" unique_id=1141276425 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/ThoMoc_Cua")
+act_anim = "drink"
+act_time_min = 6.0
+act_time_max = 10.0
+
+[node name="ThoThuCong" type="Node" parent="VillageLife_GiaoThuong" unique_id=675433707 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/Craftsman")
+
+[node name="1_MoiKhach" type="Node" parent="VillageLife_GiaoThuong/ThoThuCong" unique_id=1046289865 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/ThoThuCong_Quay")
+act_anim = "sell"
+act_time_min = 18.0
+act_time_max = 28.0
+
+[node name="2_BuocTuiKhoi" type="Node" parent="VillageLife_GiaoThuong/ThoThuCong" unique_id=269111510 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/ThoThuCong_Quay")
+act_anim = "make_smoke_pouch"
+act_time_min = 16.0
+act_time_max = 24.0
+
+[node name="3_MucNuoc" type="Node" parent="VillageLife_GiaoThuong/ThoThuCong" unique_id=1838414082 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/DaiPhun_Bac")
+act_anim = "pick_up"
+act_time_min = 2.0
+act_time_max = 3.0
+
+[node name="4_XachNuocVe" type="Node" parent="VillageLife_GiaoThuong/ThoThuCong" unique_id=1989690231 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/ThoThuCong_NoiSap")
+walk_anim = "carry_bucket"
+act_anim = "pick_up"
+act_time_min = 2.0
+act_time_max = 3.0
+
+[node name="5_KhuayNoiSap" type="Node" parent="VillageLife_GiaoThuong/ThoThuCong" unique_id=1653846452 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/ThoThuCong_NoiSap")
+act_anim = "stir_wax"
+act_time_min = 16.0
+act_time_max = 24.0
+
+[node name="6_UongNuoc" type="Node" parent="VillageLife_GiaoThuong/ThoThuCong" unique_id=1914393526 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/ThoThuCong_Quay")
+act_anim = "drink"
+act_time_min = 6.0
+act_time_max = 9.0
+
+[node name="ThuongNhan" type="Node" parent="VillageLife_GiaoThuong" unique_id=1126998265 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/Merchant")
+
+[node name="1_TiepKhach" type="Node" parent="VillageLife_GiaoThuong/ThuongNhan" unique_id=651042186 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/ThuongNhan_Quay")
+act_anim = "talk"
+act_time_min = 24.0
+act_time_max = 36.0
+
+[node name="2_LayThung" type="Node" parent="VillageLife_GiaoThuong/ThuongNhan" unique_id=458729071 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/ThuongNhan_LayThung")
+act_anim = "pick_up"
+act_time_min = 2.0
+act_time_max = 3.0
+
+[node name="3_BeThungVe" type="Node" parent="VillageLife_GiaoThuong/ThuongNhan" unique_id=1412695373 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/ThuongNhan_Quay")
+walk_anim = "carry_box"
+act_anim = "pick_up"
+act_time_min = 2.0
+act_time_max = 3.0
+
+[node name="4_TraoHang" type="Node" parent="VillageLife_GiaoThuong/ThuongNhan" unique_id=456646286 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/ThuongNhan_Quay")
+act_anim = "hand_over"
+act_time_max = 6.0
+
+[node name="5_UongNuoc" type="Node" parent="VillageLife_GiaoThuong/ThuongNhan" unique_id=704826969 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/ThuongNhan_Quay")
+act_anim = "drink"
+act_time_min = 6.0
+act_time_max = 10.0
+
+[node name="TrangDinh" type="Node" parent="VillageLife_GiaoThuong" unique_id=1131986701 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/VillageScout")
+
+[node name="1_CanhCho" type="Node" parent="VillageLife_GiaoThuong/TrangDinh" unique_id=696423783 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/TrangDinh_Cho")
+act_anim = "idle"
+act_time_min = 14.0
+act_time_max = 22.0
+
+[node name="2_QuaBangTin" type="Node" parent="VillageLife_GiaoThuong/TrangDinh" unique_id=281325323 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Qua_BangTin")
+act_time_min = 0.0
+act_time_max = 0.0
+
+[node name="3_CanhCong" type="Node" parent="VillageLife_GiaoThuong/TrangDinh" unique_id=1996383875 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/TrangDinh_Cong")
+act_anim = "idle"
+act_time_min = 10.0
+act_time_max = 16.0
+
+[node name="4_VayChao" type="Node" parent="VillageLife_GiaoThuong/TrangDinh" unique_id=317976080 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/TrangDinh_Cong")
+act_anim = "wave"
+act_time_min = 2.5
+act_time_max = 4.0
+
+[node name="5_DaoQuanhDaiPhun" type="Node" parent="VillageLife_GiaoThuong/TrangDinh" unique_id=1661875468 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/DaiPhun_Dong")
+act_anim = "idle"
+act_time_min = 6.0
+act_time_max = 10.0
+
+[node name="6_CuoiNoi" type="Node" parent="VillageLife_GiaoThuong/TrangDinh" unique_id=911552084 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/DaiPhun_Dong")
+act_anim = "laugh"
+act_time_min = 3.0
+act_time_max = 5.0
+
+[node name="7_NgoiNghi" type="Node" parent="VillageLife_GiaoThuong/TrangDinh" unique_id=1875808669 node_paths=PackedStringArray("seats")]
+script = ExtResource("vl_rest")
+seats = [NodePath("../../Benches/Bench_Dong/SeatLeft"), NodePath("../../Benches/Bench_Dong/SeatRight")]
+act_anim = "sit"
+act_time_min = 12.0
+act_time_max = 18.0
+chance = 0.6
+
+[node name="BanCa" type="Node" parent="VillageLife_GiaoThuong" unique_id=1024397243 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/GT_BanCa")
+
+[node name="1_MoiKhach" type="Node" parent="VillageLife_GiaoThuong/BanCa" unique_id=1530043377 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/BanCa")
+act_anim = "sell"
+act_time_min = 26.0
+act_time_max = 40.0
+
+[node name="2_XepCa" type="Node" parent="VillageLife_GiaoThuong/BanCa" unique_id=1101638222 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/BanCa")
+act_anim = "pick_up"
+act_time_min = 3.0
+act_time_max = 4.0
+
+[node name="3_BanTiep" type="Node" parent="VillageLife_GiaoThuong/BanCa" unique_id=1113684946 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/BanCa")
+act_anim = "sell"
+act_time_min = 20.0
+act_time_max = 30.0
+
+[node name="4_NgoiNghi" type="Node" parent="VillageLife_GiaoThuong/BanCa" unique_id=591392957 node_paths=PackedStringArray("seats")]
+script = ExtResource("vl_rest")
+seats = [NodePath("../../Benches/Bench_Nam/SeatLeft"), NodePath("../../Benches/Bench_Nam/SeatRight")]
+act_anim = "sit"
+act_time_min = 18.0
+act_time_max = 28.0
+chance = 0.4
+
+[node name="BanTraiCay" type="Node" parent="VillageLife_GiaoThuong" unique_id=1161921163 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/GT_BanTraiCay")
+
+[node name="1_MoiKhach" type="Node" parent="VillageLife_GiaoThuong/BanTraiCay" unique_id=581188348 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/BanTraiCay")
+act_anim = "sell"
+act_time_min = 26.0
+act_time_max = 40.0
+
+[node name="2_XepTraiCay" type="Node" parent="VillageLife_GiaoThuong/BanTraiCay" unique_id=324668297 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/BanTraiCay")
+act_anim = "pick_up"
+act_time_min = 3.0
+act_time_max = 4.0
+
+[node name="3_CuoiNoi" type="Node" parent="VillageLife_GiaoThuong/BanTraiCay" unique_id=1432726650 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/BanTraiCay")
+act_anim = "laugh"
+act_time_min = 5.0
+act_time_max = 8.0
+
+[node name="4_NgoiNghi" type="Node" parent="VillageLife_GiaoThuong/BanTraiCay" unique_id=1059672476 node_paths=PackedStringArray("seats")]
+script = ExtResource("vl_rest")
+seats = [NodePath("../../Benches/Bench_Nam/SeatLeft"), NodePath("../../Benches/Bench_Nam/SeatRight")]
+act_anim = "sit"
+act_time_min = 18.0
+act_time_max = 28.0
+chance = 0.4
+
+[node name="TapHoa" type="Node" parent="VillageLife_GiaoThuong" unique_id=990958267 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/GT_TapHoa")
+
+[node name="1_MoiKhach" type="Node" parent="VillageLife_GiaoThuong/TapHoa" unique_id=1268171306 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/TapHoa")
+act_anim = "sell"
+act_time_min = 26.0
+act_time_max = 40.0
+
+[node name="2_XepHang" type="Node" parent="VillageLife_GiaoThuong/TapHoa" unique_id=1960880936 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/TapHoa")
+act_anim = "pick_up"
+act_time_min = 3.0
+act_time_max = 4.0
+
+[node name="3_CuoiNoi" type="Node" parent="VillageLife_GiaoThuong/TapHoa" unique_id=1004500807 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/TapHoa")
+act_anim = "laugh"
+act_time_min = 5.0
+act_time_max = 8.0
+
+[node name="4_NgoiNghi" type="Node" parent="VillageLife_GiaoThuong/TapHoa" unique_id=575642738 node_paths=PackedStringArray("seats")]
+script = ExtResource("vl_rest")
+seats = [NodePath("../../Benches/Bench_Tay/SeatLeft"), NodePath("../../Benches/Bench_Tay/SeatRight")]
+act_anim = "sit"
+act_time_min = 18.0
+act_time_max = 28.0
+chance = 0.4
+
+[node name="DiCho" type="Node" parent="VillageLife_GiaoThuong" unique_id=1972253045 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/GT_DiCho")
+
+[node name="1_RaCho" type="Node" parent="VillageLife_GiaoThuong/DiCho" unique_id=632939253 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Qua_NamDaiPhun")
+act_time_min = 0.0
+act_time_max = 0.0
+
+[node name="2_MuaCa" type="Node" parent="VillageLife_GiaoThuong/DiCho" unique_id=883748001 node_paths=PackedStringArray("partner_spot", "spot")]
+script = ExtResource("vl_chat")
+partner_spot = NodePath("../../Spots/BanCa")
+spot = NodePath("../../Spots/BanCa_Khach")
+act_time_min = 7.0
+act_time_max = 11.0
+
+[node name="3_MuaTraiCay" type="Node" parent="VillageLife_GiaoThuong/DiCho" unique_id=1633539354 node_paths=PackedStringArray("partner_spot", "spot")]
+script = ExtResource("vl_chat")
+partner_spot = NodePath("../../Spots/BanTraiCay")
+spot = NodePath("../../Spots/BanTraiCay_Khach")
+act_time_min = 7.0
+act_time_max = 11.0
+
+[node name="4_BeVeNha" type="Node" parent="VillageLife_GiaoThuong/DiCho" unique_id=564302413 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Nha_Nam")
+walk_anim = "carry_box"
+act_anim = "idle"
+act_time_min = 3.0
+act_time_max = 5.0
+
+[node name="5_QuayRa" type="Node" parent="VillageLife_GiaoThuong/DiCho" unique_id=1235458175 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Qua_NamDaiPhun")
+act_time_min = 0.0
+act_time_max = 0.0
+
+[node name="6_TamSu" type="Node" parent="VillageLife_GiaoThuong/DiCho" unique_id=921915190 node_paths=PackedStringArray("partner_spot", "spot")]
+script = ExtResource("vl_chat")
+partner_spot = NodePath("../../Spots/TamSu_2")
+spot = NodePath("../../Spots/TamSu_1")
+act_time_min = 10.0
+act_time_max = 16.0
+
+[node name="7_ToiQuayThuongDoi" type="Node" parent="VillageLife_GiaoThuong/DiCho" unique_id=281149813 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Qua_QuayThuongDoi")
+act_time_min = 0.0
+act_time_max = 0.0
+
+[node name="8_XemHangThuongDoi" type="Node" parent="VillageLife_GiaoThuong/DiCho" unique_id=764795198 node_paths=PackedStringArray("partner_spot", "spot")]
+script = ExtResource("vl_chat")
+partner_spot = NodePath("../../Spots/ThuongDoi_Quay")
+spot = NodePath("../../Spots/ThuongDoi_Khach")
+act_time_min = 7.0
+act_time_max = 11.0
+
+[node name="9_RoiQuayThuongDoi" type="Node" parent="VillageLife_GiaoThuong/DiCho" unique_id=1790436443 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Qua_QuayThuongDoi")
+act_time_min = 0.0
+act_time_max = 0.0
+
+[node name="10_NgoiNghi" type="Node" parent="VillageLife_GiaoThuong/DiCho" unique_id=229821649 node_paths=PackedStringArray("seats")]
+script = ExtResource("vl_rest")
+seats = [NodePath("../../Benches/Bench_Nam/SeatLeft"), NodePath("../../Benches/Bench_Nam/SeatRight"), NodePath("../../Benches/Bench_Dong/SeatLeft"), NodePath("../../Benches/Bench_Dong/SeatRight")]
+act_anim = "sit"
+act_time_min = 18.0
+act_time_max = 28.0
+
+[node name="XachNuoc" type="Node" parent="VillageLife_GiaoThuong" unique_id=1247730582 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/GT_XachNuoc")
+
+[node name="1_MucNuoc" type="Node" parent="VillageLife_GiaoThuong/XachNuoc" unique_id=564219214 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/DaiPhun_Nam")
+act_anim = "pick_up"
+act_time_min = 2.5
+act_time_max = 3.5
+
+[node name="2_XachNuocVe" type="Node" parent="VillageLife_GiaoThuong/XachNuoc" unique_id=317527343 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Nha_TayNam")
+walk_anim = "carry_bucket"
+act_anim = "pick_up"
+act_time_min = 2.0
+act_time_max = 3.0
+
+[node name="3_QuaTayNam" type="Node" parent="VillageLife_GiaoThuong/XachNuoc" unique_id=1009404752 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Qua_TayNam")
+act_time_min = 0.0
+act_time_max = 0.0
+
+[node name="4_QuaTayDaiPhun" type="Node" parent="VillageLife_GiaoThuong/XachNuoc" unique_id=118505611 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Qua_TayDaiPhun")
+act_time_min = 0.0
+act_time_max = 0.0
+
+[node name="5_GheTapHoa" type="Node" parent="VillageLife_GiaoThuong/XachNuoc" unique_id=1697451943 node_paths=PackedStringArray("partner_spot", "spot")]
+script = ExtResource("vl_chat")
+partner_spot = NodePath("../../Spots/TapHoa")
+spot = NodePath("../../Spots/TapHoa_Khach")
+act_time_min = 8.0
+act_time_max = 12.0
+
+[node name="6_VeTayDaiPhun" type="Node" parent="VillageLife_GiaoThuong/XachNuoc" unique_id=150415007 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Qua_TayDaiPhun")
+act_time_min = 0.0
+act_time_max = 0.0
+
+[node name="7_VeTayNam" type="Node" parent="VillageLife_GiaoThuong/XachNuoc" unique_id=1683470915 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Qua_TayNam")
+act_time_min = 0.0
+act_time_max = 0.0
+
+[node name="8_NgoiNghi" type="Node" parent="VillageLife_GiaoThuong/XachNuoc" unique_id=1292035939 node_paths=PackedStringArray("seats")]
+script = ExtResource("vl_rest")
+seats = [NodePath("../../Benches/Bench_Nam/SeatLeft"), NodePath("../../Benches/Bench_Nam/SeatRight")]
+act_anim = "sit"
+act_time_min = 18.0
+act_time_max = 28.0
+
+[node name="OngLao" type="Node" parent="VillageLife_GiaoThuong" unique_id=1021497405 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/GT_OngLao")
+
+[node name="1_NgoiNghi" type="Node" parent="VillageLife_GiaoThuong/OngLao" unique_id=1382032433 node_paths=PackedStringArray("seats")]
+script = ExtResource("vl_rest")
+seats = [NodePath("../../Benches/Bench_Dong/SeatLeft"), NodePath("../../Benches/Bench_Dong/SeatRight")]
+act_anim = "sit"
+act_time_min = 24.0
+act_time_max = 36.0
+
+[node name="2_TamSu" type="Node" parent="VillageLife_GiaoThuong/OngLao" unique_id=1529107442 node_paths=PackedStringArray("partner_spot", "spot")]
+script = ExtResource("vl_chat")
+partner_spot = NodePath("../../Spots/TamSu_1")
+spot = NodePath("../../Spots/TamSu_2")
+act_time_min = 14.0
+act_time_max = 22.0
+
+[node name="3_GheHangCa" type="Node" parent="VillageLife_GiaoThuong/OngLao" unique_id=1339858999 node_paths=PackedStringArray("partner_spot", "spot")]
+script = ExtResource("vl_chat")
+partner_spot = NodePath("../../Spots/BanCa")
+spot = NodePath("../../Spots/BanCa_Khach")
+act_time_min = 7.0
+act_time_max = 11.0
+
+[node name="4_ToiQuayThuongDoi" type="Node" parent="VillageLife_GiaoThuong/OngLao" unique_id=540219475 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Qua_QuayThuongDoi")
+act_time_min = 0.0
+act_time_max = 0.0
+
+[node name="5_GheThuongDoi" type="Node" parent="VillageLife_GiaoThuong/OngLao" unique_id=1803500646 node_paths=PackedStringArray("partner_spot", "spot")]
+script = ExtResource("vl_chat")
+partner_spot = NodePath("../../Spots/ThuongDoi_Quay")
+spot = NodePath("../../Spots/ThuongDoi_Khach")
+act_time_min = 7.0
+act_time_max = 11.0
+
+[node name="6_RoiQuayThuongDoi" type="Node" parent="VillageLife_GiaoThuong/OngLao" unique_id=642219824 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Qua_QuayThuongDoi")
+act_time_min = 0.0
+act_time_max = 0.0
+
+[node name="7_UongNuoc" type="Node" parent="VillageLife_GiaoThuong/OngLao" unique_id=1609135609 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/TamSu_2")
+act_anim = "drink"
+act_time_min = 5.0
+act_time_max = 8.0
+
+[node name="ChuThuong" type="Node" parent="VillageLife_GiaoThuong" unique_id=1853574084 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/GT_ChuThuong")
+
+[node name="1_MoiKhach" type="Node" parent="VillageLife_GiaoThuong/ChuThuong" unique_id=1019152387 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/ThuongDoi_Quay")
+act_anim = "sell"
+act_time_min = 22.0
+act_time_max = 32.0
+
+[node name="2_DemTien" type="Node" parent="VillageLife_GiaoThuong/ChuThuong" unique_id=1144607703 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/ThuongDoi_Quay")
+act_anim = "count_coins"
+act_time_min = 10.0
+act_time_max = 16.0
+
+[node name="3_CuoiNoi" type="Node" parent="VillageLife_GiaoThuong/ChuThuong" unique_id=566516527 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/ThuongDoi_Quay")
+act_anim = "laugh"
+
+[node name="4_TraoHang" type="Node" parent="VillageLife_GiaoThuong/ChuThuong" unique_id=1007782531 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/ThuongDoi_Quay")
+act_anim = "hand_over"
+act_time_min = 3.0
+act_time_max = 5.0
+
+[node name="PhuThuong1" type="Node" parent="VillageLife_GiaoThuong" unique_id=855742421 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/GT_PhuThuong1")
+
+[node name="1_QuaDong" type="Node" parent="VillageLife_GiaoThuong/PhuThuong1" unique_id=624571929 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Qua_DongDaiPhun")
+act_time_min = 0.0
+act_time_max = 0.0
+
+[node name="2_QuaBangTin" type="Node" parent="VillageLife_GiaoThuong/PhuThuong1" unique_id=448764764 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Qua_BangTin")
+act_time_min = 0.0
+act_time_max = 0.0
+
+[node name="3_LayThung" type="Node" parent="VillageLife_GiaoThuong/PhuThuong1" unique_id=1823773162 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/KhoHang")
+act_anim = "pick_up"
+act_time_min = 2.5
+act_time_max = 3.5
+
+[node name="4_VeBangTin" type="Node" parent="VillageLife_GiaoThuong/PhuThuong1" unique_id=1871741503 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Qua_BangTin")
+walk_anim = "carry_box"
+act_time_min = 0.0
+act_time_max = 0.0
+
+[node name="5_VeDong" type="Node" parent="VillageLife_GiaoThuong/PhuThuong1" unique_id=1883452058 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Qua_DongDaiPhun")
+walk_anim = "carry_box"
+act_time_min = 0.0
+act_time_max = 0.0
+
+[node name="6_DoHang" type="Node" parent="VillageLife_GiaoThuong/PhuThuong1" unique_id=1006921468 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/ThuongDoi_DoHang")
+walk_anim = "carry_box"
+act_anim = "pick_up"
+act_time_min = 2.5
+act_time_max = 3.5
+
+[node name="7_NgoiNghi" type="Node" parent="VillageLife_GiaoThuong/PhuThuong1" unique_id=1824283884 node_paths=PackedStringArray("seats")]
+script = ExtResource("vl_rest")
+seats = [NodePath("../../Benches/Bench_Dong/SeatLeft"), NodePath("../../Benches/Bench_Dong/SeatRight")]
+act_anim = "sit"
+act_time_min = 14.0
+act_time_max = 22.0
+
+[node name="PhuThuong2" type="Node" parent="VillageLife_GiaoThuong" unique_id=1175147589 node_paths=PackedStringArray("npc")]
+script = ExtResource("vl_routine")
+npc = NodePath("../../NPCs/GT_PhuThuong2")
+
+[node name="1_LayHang" type="Node" parent="VillageLife_GiaoThuong/PhuThuong2" unique_id=116219183 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/ThuongDoi_DoHang")
+act_anim = "pick_up"
+act_time_min = 2.5
+act_time_max = 3.5
+
+[node name="2_GiaoTraiCay" type="Node" parent="VillageLife_GiaoThuong/PhuThuong2" unique_id=1184384075 node_paths=PackedStringArray("partner_spot", "spot")]
+script = ExtResource("vl_chat")
+partner_spot = NodePath("../../Spots/BanTraiCay")
+spot = NodePath("../../Spots/BanTraiCay_Khach")
+walk_anim = "carry_box"
+act_time_min = 5.0
+act_time_max = 8.0
+
+[node name="3_QuayLaiLayHang" type="Node" parent="VillageLife_GiaoThuong/PhuThuong2" unique_id=913838943 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/ThuongDoi_DoHang")
+act_anim = "pick_up"
+act_time_min = 2.5
+act_time_max = 3.5
+
+[node name="4_GiaoCa" type="Node" parent="VillageLife_GiaoThuong/PhuThuong2" unique_id=1469309108 node_paths=PackedStringArray("partner_spot", "spot")]
+script = ExtResource("vl_chat")
+partner_spot = NodePath("../../Spots/BanCa")
+spot = NodePath("../../Spots/BanCa_Khach")
+walk_anim = "carry_box"
+act_time_min = 5.0
+act_time_max = 8.0
+
+[node name="5_NgoiNghi" type="Node" parent="VillageLife_GiaoThuong/PhuThuong2" unique_id=339170173 node_paths=PackedStringArray("seats")]
+script = ExtResource("vl_rest")
+seats = [NodePath("../../Benches/Bench_Nam/SeatLeft"), NodePath("../../Benches/Bench_Nam/SeatRight")]
+act_anim = "sit"
+act_time_min = 14.0
+act_time_max = 22.0
+
+[node name="6_UongNuoc" type="Node" parent="VillageLife_GiaoThuong/PhuThuong2" unique_id=1955592858 node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/ThuongDoi_DoHang")
+act_anim = "drink"
+act_time_min = 5.0
+act_time_max = 8.0
 
 [node name="MQ_MOC_01" type="Node3D" parent="." unique_id=1325717195]
 
@@ -924,13 +2456,50 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("21_84jg4")
+flag = "moc.village.welcome"
 require_flags = Array[String](["quest.mq_moc_01.active", "moc.gate.cleared", "moc.village.cleared"])
-timeline = "village_whispers"
-dialog_delay = 1.0
 metadata/_custom_type_script = "uid://bo2po3pv1nn58"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MQ_MOC_01/VillageReturn/ReturnZone" unique_id=1309189997]
 shape = SubResource("SphereShape3D_oeq8l")
+
+[node name="WelcomeCutScene" type="Node" parent="MQ_MOC_01/VillageReturn" unique_id=1079501294]
+script = ExtResource("22_disul")
+trigger_flag = "moc.village.welcome"
+world_mode = 0
+save_id = "moc_village_welcome"
+
+[node name="BarsIn" type="Node" parent="MQ_MOC_01/VillageReturn/WelcomeCutScene" unique_id=733968671]
+script = ExtResource("97_letterbox_step")
+wait = false
+
+[node name="ZoomOut" type="Node" parent="MQ_MOC_01/VillageReturn/WelcomeCutScene" unique_id=225638703]
+script = ExtResource("56_pwwxk")
+target_fov = 31.0
+duration = 1.2
+wait = false
+
+[node name="WaitBee" type="Node" parent="MQ_MOC_01/VillageReturn/WelcomeCutScene" unique_id=78712080]
+script = ExtResource("24_v3njd")
+duration = 0.6
+
+[node name="Welcome" type="Node" parent="MQ_MOC_01/VillageReturn/WelcomeCutScene" unique_id=2045591568 node_paths=PackedStringArray("npcs")]
+script = ExtResource("villagers_welcome_step")
+npcs = [NodePath("../../../../NPCs/OldHag"), NodePath("../../../../NPCs/MaleNPC"), NodePath("../../../../NPCs/FemaleNPC"), NodePath("../../../../NPCs/MaleNPC2"), NodePath("../../../../NPCs/FemaleNPC2"), NodePath("../../../../NPCs/MaleNPC3"), NodePath("../../../../NPCs/FemaleNPC3"), NodePath("../../../../NPCs/MaleNPC4"), NodePath("../../../../NPCs/FemaleNPC4"), NodePath("../../../../NPCs/MaleNPC5"), NodePath("../../../../NPCs/MaleNPC6")]
+
+[node name="Dialog" type="Node" parent="MQ_MOC_01/VillageReturn/WelcomeCutScene" unique_id=274927325]
+script = ExtResource("25_4hgso")
+timeline = "village_whispers"
+
+[node name="ZoomIn" type="Node" parent="MQ_MOC_01/VillageReturn/WelcomeCutScene" unique_id=904313335]
+script = ExtResource("56_pwwxk")
+restore = true
+duration = 0.7
+wait = false
+
+[node name="BarsOut" type="Node" parent="MQ_MOC_01/VillageReturn/WelcomeCutScene" unique_id=1409394798]
+script = ExtResource("97_letterbox_step")
+bars_in = false
 
 [node name="Target_Gate" type="Marker3D" parent="MQ_MOC_01" unique_id=1922429197]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 347.93515, 1.488, 143.31468)
@@ -1505,7 +3074,7 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 182.169, 1, 179.907)
 [node name="VillageNoticeBoard" parent="." unique_id=103930213 instance=ExtResource("89_52xty")]
 transform = Transform3D(0.7626737, 0, -0.6467835, 0, 1, 0, 0.6467835, 0, 0.7626737, 205.02917, 0.99609375, 169.14206)
 
-[node name="EquipmentShopSign" parent="." instance=ExtResource("89_shop_sign")]
+[node name="EquipmentShopSign" parent="." unique_id=622293558 instance=ExtResource("89_shop_sign")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 189, 1, 165)
 
 [node name="MQ_MOC_03A" type="Node3D" parent="." unique_id=1817471886]
@@ -1838,7 +3407,7 @@ loud_db = -8.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 215.45557, 0, 107.98961)
 
 [node name="CheckpointPillar" parent="Checkpoint" unique_id=137818699 instance=ExtResource("111_f3nmo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143.59949, 1, 1.7476807)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138.98093, 1, -12.221024)
 checkpoint_id = "moc_village_1"
 
 [node name="CheckpointPillar2" parent="Checkpoint" unique_id=206065153 instance=ExtResource("111_f3nmo")]
@@ -1855,29 +3424,44 @@ respawn_jitter = 5.0
 screen_margin = 3.0
 
 [node name="Boar1" parent="BoardGroup" unique_id=2114681307 instance=ExtResource("boar_scene")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 1)
 squeak_interval_min = 4.0
 squeak_interval_max = 9.0
+turn_min_angle = 38.0
+face_settle_time = 0.12
+detour_hold = 0.4
 
 [node name="Boar2" parent="BoardGroup" unique_id=672877405 instance=ExtResource("boar_scene")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.5, 1.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0.5, 1.2)
 squeak_interval_min = 4.0
 squeak_interval_max = 9.0
+turn_min_angle = 38.0
+face_settle_time = 0.12
+detour_hold = 0.4
 
 [node name="Boar3" parent="BoardGroup" unique_id=324236598 instance=ExtResource("boar_scene")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.5, 1.4)
 squeak_interval_min = 4.0
 squeak_interval_max = 9.0
+turn_min_angle = 38.0
+face_settle_time = 0.12
+detour_hold = 0.4
 
 [node name="Boar4" parent="BoardGroup" unique_id=210469131 instance=ExtResource("boar_scene")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0.5, 3.4)
 squeak_interval_min = 4.0
 squeak_interval_max = 9.0
+turn_min_angle = 38.0
+face_settle_time = 0.12
+detour_hold = 0.4
 
 [node name="Boar5" parent="BoardGroup" unique_id=1546003437 instance=ExtResource("boar_scene")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, -2.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.5, 3.6)
 squeak_interval_min = 4.0
 squeak_interval_max = 9.0
+turn_min_angle = 38.0
+face_settle_time = 0.12
+detour_hold = 0.4
 
 [node name="BoardGroup2" type="Node3D" parent="." unique_id=1097061141]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 271.94357, 2.0410676, 218.71852)
@@ -1889,29 +3473,50 @@ respawn_jitter = 5.0
 screen_margin = 3.0
 
 [node name="Boar1" parent="BoardGroup2" unique_id=1690565051 instance=ExtResource("boar_scene")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.5, 1)
 squeak_interval_min = 4.0
 squeak_interval_max = 9.0
+turn_min_angle = 38.0
+face_settle_time = 0.12
+detour_hold = 0.4
 
 [node name="Boar2" parent="BoardGroup2" unique_id=495843856 instance=ExtResource("boar_scene")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.5, 1.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0.5, 1.2)
 squeak_interval_min = 4.0
 squeak_interval_max = 9.0
+turn_min_angle = 38.0
+face_settle_time = 0.12
+detour_hold = 0.4
 
 [node name="Boar3" parent="BoardGroup2" unique_id=1088469736 instance=ExtResource("boar_scene")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.5, 1.4)
 squeak_interval_min = 4.0
 squeak_interval_max = 9.0
+turn_min_angle = 38.0
+face_settle_time = 0.12
+detour_hold = 0.4
 
 [node name="Boar4" parent="BoardGroup2" unique_id=348485522 instance=ExtResource("boar_scene")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0.5, 3.4)
 squeak_interval_min = 4.0
 squeak_interval_max = 9.0
+turn_min_angle = 38.0
+face_settle_time = 0.12
+detour_hold = 0.4
 
 [node name="Boar5" parent="BoardGroup2" unique_id=1895580855 instance=ExtResource("boar_scene")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, -2.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0.5, 3.6)
 squeak_interval_min = 4.0
 squeak_interval_max = 9.0
+turn_min_angle = 38.0
+face_settle_time = 0.12
+detour_hold = 0.4
+
+[node name="BoarBurrow" parent="." unique_id=1233224196 instance=ExtResource("boar_burrow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 379.63458, 3, 186.60654)
+
+[node name="BoarBurrow2" parent="." unique_id=52765579 instance=ExtResource("boar_burrow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 272.24356, 1, 213.71852)
 
 [node name="MocLinhGate" type="Node3D" parent="." unique_id=1035635413]
 
@@ -1935,10 +3540,10 @@ arrival_walk_duration = 5.0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MocLinhGate/Transition" unique_id=1003849959]
 shape = SubResource("BoxShape3D_moc_linh_gate")
 
-[node name="WalkTarget" type="Marker3D" parent="MocLinhGate/Transition"]
+[node name="WalkTarget" type="Marker3D" parent="MocLinhGate/Transition" unique_id=1118082305]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, -1, -4.4)
 
-[node name="Step2" type="Marker3D" parent="MocLinhGate/Transition/WalkTarget"]
+[node name="Step2" type="Marker3D" parent="MocLinhGate/Transition/WalkTarget" unique_id=1175199360]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -4.6)
 
 [node name="Target_mq_moc_06a" type="Marker3D" parent="MocLinhGate" unique_id=52013627]
@@ -1968,13 +3573,13 @@ quest_id = &"mq_moc_08"
 
 [node name="SpawnPoints" type="Node3D" parent="." unique_id=287558488]
 
-[node name="FromMocLinhForest" type="Marker3D" parent="SpawnPoints"]
+[node name="FromMocLinhForest" type="Marker3D" parent="SpawnPoints" unique_id=1391049594]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160, 3, 85.5)
 
-[node name="WalkTarget" type="Marker3D" parent="SpawnPoints/FromMocLinhForest"]
+[node name="WalkTarget" type="Marker3D" parent="SpawnPoints/FromMocLinhForest" unique_id=362416164]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 5.5)
 
-[node name="Step2" type="Marker3D" parent="SpawnPoints/FromMocLinhForest/WalkTarget"]
+[node name="Step2" type="Marker3D" parent="SpawnPoints/FromMocLinhForest/WalkTarget" unique_id=558995121]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0, 8.5)
 
 [node name="ForestBoundary" type="StaticBody3D" parent="." unique_id=1462166968 groups=["no_grapple"]]
@@ -1996,15 +3601,15 @@ shape = SubResource("BoxShape3D_boundary_3")
 transform = Transform3D(-0.999983, 0, 0.00578, 0, 1, 0, -0.00578, 0, -0.999983, 188.45, 15, 94.15)
 shape = SubResource("BoxShape3D_boundary_4")
 
-[node name="Wall5" type="CollisionShape3D" parent="ForestBoundary"]
+[node name="Wall5" type="CollisionShape3D" parent="ForestBoundary" unique_id=917154640]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 162.5, 15, 88.5)
 shape = SubResource("BoxShape3D_boundary_5")
 
-[node name="Wall6" type="CollisionShape3D" parent="ForestBoundary"]
+[node name="Wall6" type="CollisionShape3D" parent="ForestBoundary" unique_id=1706853957]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 158.1, 15, 83)
 shape = SubResource("BoxShape3D_boundary_6")
 
-[node name="Wall7" type="CollisionShape3D" parent="ForestBoundary"]
+[node name="Wall7" type="CollisionShape3D" parent="ForestBoundary" unique_id=42791071]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 153.7, 15, 89.5)
 shape = SubResource("BoxShape3D_boundary_7")
 
@@ -2070,6 +3675,26 @@ script = ExtResource("kn_open_step")
 knights = [NodePath("../../../NPCs/BlackKnight"), NodePath("../../../NPCs/WhiteKnight")]
 gate_point = NodePath("../../GateFrontPoint")
 gate = NodePath("../../../ForestFence/FenceGate")
+
+[node name="ForestCamp" type="Node3D" parent="." unique_id=841207310]
+
+[node name="Watchtower" parent="ForestCamp" unique_id=841207311 instance=ExtResource("forest_camp_watchtower")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 179, 1, 100.5)
+
+[node name="SupplyShelter" parent="ForestCamp" unique_id=841207312 instance=ExtResource("forest_camp_supply_shelter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 188.6, 1, 100.6)
+
+[node name="CommandTent" parent="ForestCamp" unique_id=841207313 instance=ExtResource("forest_camp_command_tent")]
+transform = Transform3D(0.951056, 0, -0.309017, 0, 1, 0, 0.309017, 0, 0.951056, 195.2, 1, 103.6)
+
+[node name="Campfire" parent="ForestCamp" unique_id=841207314 instance=ExtResource("forest_camp_campfire")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 187.2, 1, 106.3)
+
+[node name="PatrolTent" parent="ForestCamp" unique_id=841207315 instance=ExtResource("forest_camp_patrol_tent")]
+transform = Transform3D(0.743145, 0, 0.669131, 0, 1, 0, -0.669131, 0, 0.743145, 181.6, 1, 109.2)
+
+[node name="PatrolTent2" parent="ForestCamp" unique_id=841207316 instance=ExtResource("forest_camp_patrol_tent")]
+transform = Transform3D(0.766044, 0, -0.642788, 0, 1, 0, 0.642788, 0, 0.766044, 198.5, 1, 110.5)
 
 [editable path="GameCamera"]
 [editable path="Player"]

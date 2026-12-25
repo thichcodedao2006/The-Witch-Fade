@@ -68,6 +68,8 @@ directories/dch_directory={
 "villager_hang_rau": "res://dialog/characters/villager_hang_rau.dch",
 "villager_tho_ren": "res://dialog/characters/villager_tho_ren.dch",
 "villager_tieu_phu": "res://dialog/characters/villager_tieu_phu.dch",
+"villager_trader_1": "res://dialog/characters/villager_trader_1.dch",
+"villager_trader_2": "res://dialog/characters/villager_trader_2.dch",
 "white_knight": "res://dialog/characters/white_knight.dch",
 "witch": "res://dialog/characters/witch.dch"
 }
@@ -172,6 +174,7 @@ directories/dtl_directory={
 "summit_08_victory": "res://dialog/timelines/summit_08_victory.dtl",
 "summit_08_what": "res://dialog/timelines/summit_08_what.dtl",
 "trade_chief_idle": "res://dialog/timelines/trade_chief_idle.dtl",
+"trade_chief_market": "res://dialog/timelines/trade_chief_market.dtl",
 "trade_chief_moc02_offer": "res://dialog/timelines/trade_chief_moc02_offer.dtl",
 "trade_chief_moc02_progress": "res://dialog/timelines/trade_chief_moc02_progress.dtl",
 "trade_chief_moc02_report": "res://dialog/timelines/trade_chief_moc02_report.dtl",
@@ -192,6 +195,8 @@ directories/dtl_directory={
 "villager_hang_rau_after": "res://dialog/timelines/villager_hang_rau_after.dtl",
 "villager_tho_ren_after": "res://dialog/timelines/villager_tho_ren_after.dtl",
 "villager_tieu_phu_after": "res://dialog/timelines/villager_tieu_phu_after.dtl",
+"villager_trader_1_road_open": "res://dialog/timelines/villager_trader_1_road_open.dtl",
+"villager_trader_2_road_open": "res://dialog/timelines/villager_trader_2_road_open.dtl",
 "white_knight_blocked": "res://dialog/timelines/white_knight_blocked.dtl",
 "white_knight_open_gate": "res://dialog/timelines/white_knight_open_gate.dtl",
 "white_knight_opened_idle": "res://dialog/timelines/white_knight_opened_idle.dtl",

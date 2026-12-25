@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://66tdapyd4l50" path="res://assets/models/village/benchwood.glb" id="1_bench"]
+[ext_resource type="Script" uid="uid://bnifmypqo662f" path="res://scripts/npc/routine/routine_spot.gd" id="2_spot"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bench"]
+size = Vector3(2.6, 0.9, 0.12)
+
+[node name="VillageBench" type="StaticBody3D" unique_id=345906055]
+
+[node name="Mesh" parent="." unique_id=943273364 instance=ExtResource("1_bench")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0.226, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1939067056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.16)
+shape = SubResource("BoxShape3D_bench")
+
+[node name="SeatLeft" type="Marker3D" parent="." unique_id=1728795689]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, 0.28)
+script = ExtResource("2_spot")
+
+[node name="SeatRight" type="Marker3D" parent="." unique_id=1160220412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 0.28)
+script = ExtResource("2_spot")

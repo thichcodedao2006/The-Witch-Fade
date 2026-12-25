@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://cxhpxe2ujyfd3" path="res://resources/combat/status/stun_forest.tres" id="4_stun"]
 [ext_resource type="Resource" uid="uid://dpbtgr446cfx3" path="res://resources/combat/status/poison_moc.tres" id="5_poison"]
 [ext_resource type="Resource" uid="uid://ck55yroy8rfbu" path="res://resources/combat/status/entangle.tres" id="6_entangle"]
+[ext_resource type="PackedScene" path="res://scenes/skills/player/moc/previews/forest_burst_preview.tscn" id="preview_scene"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4lwc0"]
 atlas = ExtResource("1_ppdq0")
@@ -25,10 +26,11 @@ description = "Quỳ áp hai tay xuống đất gọi linh thú thần rừng. G
 icon = SubResource("AtlasTexture_4lwc0")
 power = Array[float]([200.0, 225.0])
 mana_cost = Array[float]([60.0, 60.0])
-cooldown = Array[float]([2.0, 75.0])
+cooldown = Array[float]([60.0, 75.0])
 area_shape = 1
 area_size = Array[Vector2]([Vector2(5, 0), Vector2(6, 0)])
 cast_mode = 1
 cast_anim = &""
 scene = ExtResource("2_scene")
+preview_scene = ExtResource("preview_scene")
 metadata/_custom_type_script = "uid://clvq2ref108tn"

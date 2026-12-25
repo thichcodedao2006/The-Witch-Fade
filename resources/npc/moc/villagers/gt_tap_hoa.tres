@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="NPCData" format=3]
+
+[ext_resource type="Script" uid="uid://cxvugdvgnuagx" path="res://scripts/npc/data/npc_data.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+npc_id = &"gt_tap_hoa"
+display_name = "Bà cụ tạp hóa"
+walk_speed = 1.2
+wait_min = 0.5
+wait_max = 3.0
+can_flee = true
+flee_safe_distance = 10.0
+calm_time = 2.5
+metadata/_custom_type_script = "uid://cxvugdvgnuagx"

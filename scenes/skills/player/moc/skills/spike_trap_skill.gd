@@ -42,6 +42,10 @@ var _was_cooling := false            # hồi chiêu frame trước (để bắt 
 
 # =================== Thi triển ===================
 
+## Vừa đi vừa ném: không vào state Cast, seed_flick chạy phủ lên lúc đi.
+func roots_caster() -> bool:
+	return false
+
 func _execute(level: int, dir: Vector3, target: Vector3) -> void:
 	if _chain_active:
 		# Hạt ném tiếp trong combo

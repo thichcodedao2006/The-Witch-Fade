@@ -30,6 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://4achowabs3c0" path="res://assets/ui/Man_00_SoPhuThuy_Chung/BK_Fade_Bottom.png" id="28_x"]
 [ext_resource type="PackedScene" uid="uid://c7fiswtxx8ksc" path="res://ui/scenes/skills/loadout_slot.tscn" id="29_x"]
 [ext_resource type="PackedScene" uid="uid://bupc0fba3iaok" path="res://ui/scenes/skills/skill_tooltip.tscn" id="30_x"]
+[ext_resource type="PackedScene" path="res://ui/scenes/skills/skill_preview_panel.tscn" id="31_preview"]
 
 [ext_resource type="FontVariation" path="res://ui/theme/font_body_fira_700.tres" id="tf_b700"]
 [node name="SkillTree" type="Control" unique_id=707981601]
@@ -694,4 +695,7 @@ ult_only = true
 key_action = &"skill_4"
 
 [node name="Tooltip" parent="." unique_id=1657020421 instance=ExtResource("30_x")]
+layout_mode = 0
+
+[node name="Preview" parent="." instance=ExtResource("31_preview")]
 layout_mode = 0

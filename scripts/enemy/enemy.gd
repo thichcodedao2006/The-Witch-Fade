@@ -253,6 +253,8 @@ func _on_status_applied(s: StatusData, _stacks: int) -> void:
 ## Bắt đầu lao tới mục tiêu ở xa: nới leash đủ để tới được chỗ mục tiêu.
 func _begin_pursuit(t: Node3D) -> void:
 	_pursue_until = Time.get_ticks_msec() / 1000.0 + PURSUE_GRACE
+	if data and data.strict_leash:
+		return                                  # giới hạn cứng: không nới leash
 	var d := t.global_position - home_position
 	d.y = 0.0
 	_leash_bonus = maxf(_leash_bonus, d.length())
@@ -295,6 +297,23 @@ func distance_to_target() -> float:
 
 func is_too_far_from_home() -> bool:
 	return data != null and flat_distance(home_position) > data.leash_range + _leash_bonus
+
+## Quét một khối cầu cỡ thân quái theo đường ngang tới point: có vướng cây / đá / tường không.
+## max_length > 0: chỉ quét chừng đó mét đầu.
+func has_clear_path_to(point: Vector3, max_length := 0.0, radius := 0.7) -> bool:
+	var motion := point - global_position
+	motion.y = 0.0
+	if max_length > 0.0:
+		motion = motion.limit_length(max_length)
+	var shape := SphereShape3D.new()
+	shape.radius = radius
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = shape
+	q.transform = Transform3D(Basis.IDENTITY, global_position + Vector3.UP * (radius + 0.3))
+	q.motion = motion
+	q.collision_mask = (1 << (Constants.Layers.WORLD - 1)) | (1 << (Constants.Layers.SKILL_WALL - 1))
+	q.exclude = [get_rid()]
+	return get_world_3d().direct_space_state.cast_motion(q)[0] >= 1.0
 
 func is_rooted() -> bool:
 	return status != null and status.is_rooted()
@@ -370,6 +389,8 @@ func pick_attack() -> EnemyAttack:
 		if not a.allowed_in_phase(phase) or dist < a.min_range or dist > a.max_range:
 			continue
 		if skill_caster.get_cooldown_left(a.skill) > 0.0:
+			continue
+		if a.needs_clear_path and not has_clear_path_to(target.global_position):
 			continue
 		pool.append(a)
 		total += a.weight
