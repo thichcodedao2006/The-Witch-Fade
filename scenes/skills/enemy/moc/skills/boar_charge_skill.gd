@@ -55,7 +55,7 @@ func _execute(level: int, dir: Vector3, _target: Vector3) -> void:
 		flat = boar.forward()
 
 	# Lấy đà: cúi đầu, cào đất (1 đám bụi dưới chân trước)
-	boar.face_direction(flat)
+	boar.face_direction(flat, true)
 	boar.play_anim("charge_windup")
 	boar.replay_animation()
 	var dust := _ground_sprite(&"paw_dust", boar.global_position + flat * 0.6)
@@ -79,6 +79,7 @@ func _execute(level: int, dir: Vector3, _target: Vector3) -> void:
 		if trail:
 			trail.sorting_offset = -0.5      # nằm dưới thân lợn
 	var travelled := 0.0
+	var stuck := 0.0
 	var prev := boar.global_position
 	var run_dust_left := run_dust_interval
 	while travelled < max_distance:
@@ -100,6 +101,11 @@ func _execute(level: int, dir: Vector3, _target: Vector3) -> void:
 		step.y = 0.0
 		prev = boar.global_position
 		travelled += step.length()
+		# Đang lao mà gần như không nhích (tì vào cây / tường) hoặc ra quá xa nhà: dừng húc
+		var dt := get_physics_process_delta_time()
+		stuck = stuck + dt if step.length() < speed * dt * 0.25 else 0.0
+		if stuck > 0.1 or boar.is_too_far_from_home():
+			break
 	_fade_out(trail)
 	if is_instance_valid(boar) and boar.is_charging():
 		boar.end_charge()

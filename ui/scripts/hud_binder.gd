@@ -500,6 +500,8 @@ func _use_quick_slot(index: int) -> void:
 	var err := ItemUse.use(_player, id)
 	if slot:
 		slot.flash(err == "")
+	if err == "":
+		ItemFlyVfx.drink(_player, ItemDB.get_item(id) as ConsumableData)
 	if err != "":
 		var data := ItemDB.get_item(id)
 		hud.toast(data.icon if data else null, data.display_name if data else "Ô dùng nhanh", err)

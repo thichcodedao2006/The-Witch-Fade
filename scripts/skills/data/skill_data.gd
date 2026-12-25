@@ -42,6 +42,8 @@ enum CastMode { AIM_RELEASE, INSTANT }
 ## Scene SkillInstance của skill này (dùng khi gắn skill theo id, vd. từ cây kỹ năng).
 ## Scene đó chỉ lưu skill_id (chuỗi) nên không bị vòng tham chiếu.
 @export var scene: PackedScene
+## Cảnh xem trước trong bảng Kỹ năng (gốc: SkillPreview). Để trống: không hiện nút Xem trước.
+@export var preview_scene: PackedScene
 
 
 func clamp_level(level: int) -> int:

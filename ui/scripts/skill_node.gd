@@ -1,7 +1,7 @@
 ## Một nút trên cây kỹ năng. Cấu hình trong scene (Inspector):
 ##   kind, skill_id, power_tier, required_points, requires (node_id các nút cha).
 ## Giữ chuột trái lên nút "có thể mở" ~1 giây để mở khoá (hiệu ứng TWFUnlockVFX).
-## Nút skill đã học có thể kéo thả vào thanh kỹ năng.
+## Nút skill đã học (kể cả nút nâng cấp Lv2) có thể kéo thả vào thanh kỹ năng.
 ## Nút gốc (ROOT = đòn nền) đã có: nhấp chuột trái để chọn làm đòn đánh thường.
 ##
 ## Phân biệt trạng thái cho người chơi:
@@ -215,12 +215,10 @@ func _process(delta: float) -> void:
 		_holding = false
 		unlock_requested.emit(self)
 
-## Kéo thả: chỉ nút mở khoá skill / tuyệt kỹ đã học.
+## Kéo thả: nút mở khoá, nút nâng cấp Lv2 và tuyệt kỹ đã học.
 func _get_drag_data(_at: Vector2) -> Variant:
-	if _holding or state != State.OWNED or skill_id == &"" or not (kind == Kind.UNLOCK or kind == Kind.ULT or kind == Kind.ROOT):
-		return null
-	if kind == Kind.ROOT:
-		return null           # đòn nền cố định, không gắn vào ô
+	if _holding or state != State.OWNED or skill_id == &"" or not (kind == Kind.UNLOCK or kind == Kind.UPGRADE or kind == Kind.ULT):
+		return null           # đòn nền (ROOT) cố định, nút Sức mạnh không có skill: không kéo
 	var p := TextureRect.new()
 	p.texture = icon.texture
 	p.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

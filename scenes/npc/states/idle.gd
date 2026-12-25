@@ -1,7 +1,7 @@
 # res://npc/core/states/idle.gd
 extends NPCState
 
-## Đứng chờ. Có quái thì bỏ chạy; đang đi theo ai thì đi theo; có cách đi lòng vòng thì chờ rồi đi.
+## Đứng chờ. Có quái thì bỏ chạy; đang đi theo ai thì đi theo; có lịch sinh hoạt hoặc cách đi lòng vòng thì chờ rồi đi.
 
 var _wait := 0.0
 
@@ -22,7 +22,9 @@ func _update(delta: float) -> void:
 	if n.is_following():
 		change_state(fsm.states.follow)
 		return
-	if n.can_wander():
+	if _wait > 0.0:
 		_wait -= delta
-		if _wait <= 0.0:
-			change_state(fsm.states.wander)
+	elif n.has_routine():
+		change_state(fsm.states.routine)
+	elif n.can_wander():
+		change_state(fsm.states.wander)

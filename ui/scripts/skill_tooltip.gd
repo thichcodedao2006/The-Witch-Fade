@@ -1,6 +1,7 @@
 ## Bảng thông tin khi rê chuột lên một nút kỹ năng.
 ## info = { name, code, header_color(Color), icon, type_line, level_line, status_line, status_good(bool),
-##          rows: [[tên, giá trị]…], lv2: String, desc: String, footer: String }
+##          rows: [[tên, giá trị]…], lv2: String, desc: String, footer: String,
+##          skill: SkillData, skill_level: int (tùy chọn, dùng cho nút Xem trước) }
 ##
 ## - Rời nút thì chờ hide_grace giây mới ẩn → kịp rê chuột sang bảng; đang ở trên bảng thì giữ nguyên.
 ## - Mô tả dài: cuộn bằng con lăn chuột trên phần mô tả.
@@ -8,6 +9,10 @@
 ##   Vẫn nhận BBCode viết tay trong SkillData.description ([b], [color=…]…).
 extends Control
 class_name TWFSkillTooltip
+
+## Bấm nút Xem trước.
+signal preview_requested(data: SkillData, level: int)
+
 const _FONT_ITALIC_HEAVY := preload("res://ui/theme/font_body_fira_italic_800.tres")
 const _FONT_ITALIC_BOLD := preload("res://ui/theme/font_body_fira_italic_700.tres")
 
@@ -43,6 +48,17 @@ static var _tag_re: RegEx
 @onready var lv2: Label = $Body/Lv2
 @onready var desc: RichTextLabel = $Body/Desc
 @onready var footer: Label = $Footer
+@onready var body: Control = $Body
+@onready var preview_button: Button = $PreviewButton
+
+## Đáy phần mô tả khi không có / có nút Xem trước bên dưới.
+const BODY_BOTTOM := 506.0
+const BODY_BOTTOM_WITH_BUTTON := 462.0
+
+## Khung xem trước (trang Kỹ năng gán). Đang mở thì chuột ở trên nó cũng tính là còn ở trong bảng.
+var companion: Control
+var _skill: SkillData
+var _skill_level := 1
 
 var _hide_timer := -1.0
 var _was_hovered := false
@@ -51,6 +67,7 @@ func _ready() -> void:
 	# Font mô tả: nghiêng đậm (chữ nhỏ ≤ 18 px); chữ nhấn mạnh = nghiêng đậm hơn cùng họ font.
 	desc.add_theme_font_override("normal_font", _FONT_ITALIC_BOLD)
 	desc.add_theme_font_override("bold_font", _FONT_ITALIC_HEAVY)
+	preview_button.pressed.connect(func(): preview_requested.emit(_skill, _skill_level))
 	set_process(false)
 
 func show_info(info: Dictionary, at: Vector2) -> void:
@@ -84,6 +101,10 @@ func show_info(info: Dictionary, at: Vector2) -> void:
 	desc.visible = d != ""
 	desc.scroll_to_line(0)
 	footer.text = info.get("footer", "")
+	_skill = info.get("skill")
+	_skill_level = info.get("skill_level", 1)
+	preview_button.visible = _skill != null and _skill.preview_scene != null
+	body.offset_bottom = BODY_BOTTOM_WITH_BUTTON if preview_button.visible else BODY_BOTTOM
 	visible = true
 	set_process(true)
 	await get_tree().process_frame
@@ -112,7 +133,7 @@ func _process(delta: float) -> void:
 	if get_viewport().gui_is_dragging():
 		hide_now()
 		return
-	if get_global_rect().has_point(get_global_mouse_position()):
+	if _hover_rect().has_point(get_global_mouse_position()):
 		_was_hovered = true
 		_hide_timer = -1.0
 	elif _was_hovered:
@@ -121,6 +142,13 @@ func _process(delta: float) -> void:
 		_hide_timer -= delta
 		if _hide_timer <= 0.0:
 			hide_now()
+
+## Vùng giữ bảng mở: bảng này, gộp cả khung xem trước khi đang mở.
+func _hover_rect() -> Rect2:
+	var r := get_global_rect()
+	if companion and companion.visible:
+		r = r.merge(companion.get_global_rect())
+	return r
 
 # =================== Tô màu mô tả ===================
 

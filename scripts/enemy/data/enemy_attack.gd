@@ -13,6 +13,8 @@ extends Resource
 @export var windup := 0.5             # gồng trước khi ra đòn, để người chơi kịp né
 @export var recover := 0.6            # đứng yên sau đòn
 @export var min_phase := 0            # chỉ dùng từ phase này trở đi
+## Chỉ ra đòn khi đường tới mục tiêu trống (không có cây / đá / tường). Bật cho đòn lao húc.
+@export var needs_clear_path := false
 @export var max_phase := -1           # chỉ dùng tới phase này (-1 = không giới hạn)
 
 func allowed_in_phase(p: int) -> bool:
