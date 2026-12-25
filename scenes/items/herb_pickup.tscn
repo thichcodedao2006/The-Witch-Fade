@@ -14,9 +14,9 @@ interactable = NodePath("Interactable")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1093208046]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
-pixel_size = 0.032
+pixel_size = 0.004
 billboard = 1
-texture_filter = 0
+texture_filter = 2
 texture = ExtResource("3_icon")
 
 [node name="HerbGlow" type="OmniLight3D" parent="." unique_id=1953994379]

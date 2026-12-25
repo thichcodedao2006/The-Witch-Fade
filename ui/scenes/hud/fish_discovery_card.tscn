@@ -131,7 +131,7 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="FishIcon" type="TextureRect" parent="Card/Clip/Content/VBox/ArtArea" unique_id=1806070759]
-texture_filter = 1
+texture_filter = 4
 layout_mode = 0
 offset_left = 60.0
 offset_top = 12.0

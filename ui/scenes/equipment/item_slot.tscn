@@ -26,6 +26,7 @@ texture = ExtResource("2_x")
 expand_mode = 1
 
 [node name="Icon" type="TextureRect" parent="." unique_id=2006332973]
+texture_filter = 4
 layout_mode = 0
 offset_left = 17.7
 offset_top = 17.7
