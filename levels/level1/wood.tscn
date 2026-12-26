@@ -84,6 +84,8 @@
 [ext_resource type="PackedScene" uid="uid://cwyp2xfttfxw5" path="res://scenes/objects/drawbridge/castle_drawbridge.tscn" id="89_drawbridge"]
 [ext_resource type="PackedScene" path="res://scenes/village/equipment_shop_sign.tscn" id="89_shop_sign"]
 [ext_resource type="PackedScene" uid="uid://dxlm2s3vaf0h5" path="res://scenes/enemy/moc/elite_bee.tscn" id="90_elite_bee"]
+[ext_resource type="PackedScene" path="res://scenes/village/fish_stall.tscn" id="89_fish_stall"]
+[ext_resource type="PackedScene" path="res://scenes/village/village_forge.tscn" id="89_village_forge"]
 [ext_resource type="PackedScene" uid="uid://dge14eyrpj0xs" path="res://scenes/npc/moc/old_hag.tscn" id="90_old_hag"]
 [ext_resource type="PackedScene" uid="uid://dtgfaorknd8y4" path="res://scenes/objects/interactables/decoy_hive_t2.tscn" id="91_decoy_hive"]
 [ext_resource type="Resource" uid="uid://qcpxn8hxhms6" path="res://resources/npc/moc/old_hag.tres" id="91_old_hag_data"]
@@ -551,7 +553,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh_library = ExtResource("7_2a27j")
 cell_center_y = false
 data = {
-"cells": PackedInt32Array(150, 3, 1048577, 589976, 6, 1048576, 721049, 6, 1048599, 721052, 7, 1048599, 65673, 8, 655362, 721046, 8, 1048599, 721052, 9, 1048599, 721043, 11, 1048599, 327841, 11, 1048576, 458900, 12, 1048576, 65711, 12, 655367, 131251, 12, 1048585, 131254, 14, 655360, 196794, 14, 1441814, 65680, 15, 1048577, 65684, 15, 1048577, 65711, 16, 9, 131252, 16, 1441810, 196800, 18, 655373, 145, 19, 1048577, 65712, 19, 1048583, 65709, 22, 8, 131254, 22, 655380, 196800, 22, 655382, 167, 23, 655378, 65713, 24, 1048597, 196796, 24, 1048602, 196804, 24, 1048597, 65710, 26, 1048589, 116, 28, 655362, 131257, 28, 1048601, 196798, 28, 1441813, 196804, 28, 21, 134, 29, 655362, 170, 29, 14, 65712, 29, 1441817, 65716, 29, 1048592, 122, 30, 655362, 167, 32, 16, 131260, 32, 26, 172, 34, 21, 65713, 34, 655379, 196804, 34, 25, 65613, 36, 655361, 106, 36, 1441794, 163, 36, 1441819, 65717, 36, 22, 127, 37, 1048601, 174, 37, 655379, 131260, 37, 1048599, 106, 38, 1048583, 170, 38, 27, 196803, 38, 655379, 65606, 39, 655361, 196808, 39, 1048599, 94, 40, 1441794, 165, 40, 655373, 86, 41, 1441794, 88, 41, 8, 90, 41, 10, 96, 41, 1048581, 99, 41, 9, 101, 41, 655363, 103, 41, 655369, 105, 41, 5, 65610, 42, 1441799, 65612, 42, 655367, 83, 42, 1441799, 92, 42, 5, 94, 42, 7, 65694, 42, 1048602, 173, 42, 20, 196803, 42, 1441816, 85, 43, 655369, 87, 43, 8, 96, 43, 1048581, 98, 43, 1441802, 103, 43, 7, 106, 43, 655382, 180, 43, 655397, 188, 43, 39, 65608, 44, 655362, 65612, 44, 1441801, 89, 44, 10, 94, 44, 1048577, 101, 44, 1441799, 186, 44, 44, 65605, 45, 1048581, 65610, 45, 8, 83, 45, 5, 86, 45, 655367, 91, 45, 1048584, 96, 45, 3, 98, 45, 5, 103, 45, 1441801, 105, 45, 5, 168, 45, 23, 171, 45, 44, 178, 45, 45, 196806, 45, 1048593, 184, 46, 55, 192, 46, 1048614, 67, 47, 1048579, 69, 47, 1441803, 71, 47, 655369, 73, 47, 1441799, 164, 47, 1441805, 196809, 47, 655379, 65694, 48, 1441816, 192, 48, 655404, 193, 48, 46, 64, 49, 9, 66, 49, 1441801, 70, 49, 1441801, 68, 50, 1048585, 167, 50, 21, 186, 50, 1048608, 58, 51, 1441794, 64, 51, 5, 66, 51, 1441794, 168, 51, 1048612, 196807, 51, 22, 81, 52, 655381, 193, 52, 1048613, 62, 53, 1048581, 87, 53, 1048601, 162, 53, 21, 65, 54, 8, 169, 54, 655404, 180, 54, 1048593, 191, 54, 48, 60, 55, 10, 78, 55, 1048601, 62, 56, 1441798, 64, 56, 1048587, 169, 56, 1048625, 181, 56, 1048607, 57, 57, 9, 60, 57, 1441797, 65669, 57, 1441821, 186, 57, 1048608, 55, 58, 655367, 65601, 58, 1441805, 160, 58, 1441815, 196809, 58, 19, 48, 59, 1441794, 65598, 59, 655364, 95, 59, 26, 167, 59, 1048606, 51, 60, 1048579, 54, 60, 9, 57, 60, 6, 65624, 60, 1048589, 49, 61, 1048584, 65597, 61, 655371, 195, 61, 1441829, 65587, 62, 3, 83, 62, 22, 196810, 62, 1048599, 49, 63, 655365, 161, 63, 1048592, 65589, 64, 1441805, 65587, 65, 7, 166, 66, 1048613, 196810, 66, 655382, 79, 67, 655386, 162, 68, 13, 185, 68, 655390, 191, 68, 37, 65570, 69, 655360, 98, 69, 13, 65607, 75, 16, 91, 75, 17, 75, 76, 13, 86, 76, 36, 180, 76, 655387, 131273, 76, 1048592, 99, 77, 36, 186, 77, 1048598, 196652, 78, 21, 65600, 78, 1048590, 88, 78, 48, 97, 79, 48, 101, 79, 1441836, 152, 79, 21, 196652, 80, 21, 131131, 80, 1048600, 79, 80, 22, 85, 80, 51, 181, 80, 1441806, 131272, 80, 1441811, 148, 81, 655386, 196653, 82, 655383, 89, 82, 1441836, 90, 82, 50, 94, 82, 53, 187, 82, 23, 65603, 83, 1048598, 131128, 84, 1048600, 79, 84, 1048613, 183, 84, 1441816, 196652, 85, 24, 196662, 85, 655382, 65731, 85, 1048592, 157, 86, 1048597, 178, 86, 24, 65735, 86, 26, 131138, 87, 1048600, 196684, 87, 655383, 83, 87, 1048625, 149, 87, 655385, 153, 87, 655384, 131135, 88, 1048600, 65719, 88, 1048595, 188, 88, 655376, 65729, 88, 19, -327633, 89, 29, 262191, 89, 196621, 77, 89, 17, 65696, 89, 1441819, 196665, 90, 655383, 131131, 90, 1441816, 65700, 90, 1441814, -65488, 92, 20, 65610, 92, 1048590, 65733, 92, 1441813, -65488, 93, 20, 196664, 93, 655383, 65718, 93, 655379, 65690, 94, 1441814, 65697, 94, 25, 196655, 95, 24, 65607, 95, 1048598, 196658, 96, 21, 196663, 96, 655383, 113, 96, 1441816, 65730, 96, 1048595, 131134, 97, 1048600, 65603, 97, 1048590, 83, 97, 655415, 126, 97, 1048592, 98, 98, 52, 196661, 98, 21, 131129, 98, 1441816, 131136, 98, 1048590, 90, 98, 655414, 131131, 99, 24, 65606, 99, 1048598, 79, 99, 1048606, 65720, 99, 1048592, 115, 100, 13, 131135, 101, 1441816, 65605, 101, 1048590, 80, 101, 22, 101, 102, 1048612, 102, 102, 1441818, 65645, 102, 1048600, 129, 102, 1048598, 65692, 102, 1441817, 85, 103, 39, 131258, 103, 25, 131261, 103, 23, 92, 104, 655396, 120, 104, 26, 140, 104, 655376, 133, 105, 23, 147, 105, 1441819, 74, 106, 13, 79, 106, 13, 111, 106, 16, 143, 106, 1441813, 65717, 107, 1441805, 115, 108, 1441805, 119, 108, 13, 125, 108, 1441808, 65688, 108, 21, 65707, 108, 21, 129, 109, 1048592, 138, 109, 1441813, 145, 109, 1048597, 65700, 109, 655381, 65713, 109, 23, 133, 111, 655380, 141, 111, 19, 65696, 111, 23, 65703, 111, 27)
+"cells": PackedInt32Array(150, 3, 1048577, 589976, 6, 1048576, 721049, 6, 1048599, 721052, 7, 1048599, 65673, 8, 655362, 721046, 8, 1048599, 721052, 9, 1048599, 721043, 11, 1048599, 327841, 11, 1048576, 458900, 12, 1048576, 65711, 12, 655367, 131251, 12, 1048585, 131254, 14, 655360, 196794, 14, 1441814, 65680, 15, 1048577, 65684, 15, 1048577, 65711, 16, 9, 131252, 16, 1441810, 196800, 18, 655373, 145, 19, 1048577, 65712, 19, 1048583, 65709, 22, 8, 131254, 22, 655380, 196800, 22, 655382, 167, 23, 655378, 65713, 24, 1048597, 196796, 24, 1048602, 196804, 24, 1048597, 65710, 26, 1048589, 116, 28, 655362, 131257, 28, 1048601, 196798, 28, 1441813, 196804, 28, 21, 134, 29, 655362, 170, 29, 14, 65712, 29, 1441817, 65716, 29, 1048592, 122, 30, 655362, 167, 32, 16, 131260, 32, 26, 172, 34, 21, 65713, 34, 655379, 196804, 34, 25, 65613, 36, 655361, 106, 36, 1441794, 163, 36, 1441819, 65717, 36, 22, 127, 37, 1048601, 174, 37, 655379, 131260, 37, 1048599, 106, 38, 1048583, 170, 38, 27, 196803, 38, 655379, 65606, 39, 655361, 196808, 39, 1048599, 94, 40, 1441794, 165, 40, 655373, 86, 41, 1441794, 88, 41, 8, 90, 41, 10, 96, 41, 1048581, 99, 41, 9, 101, 41, 655363, 103, 41, 655369, 105, 41, 5, 65610, 42, 1441799, 65612, 42, 655367, 83, 42, 1441799, 92, 42, 5, 94, 42, 7, 65694, 42, 1048602, 173, 42, 20, 196803, 42, 1441816, 85, 43, 655369, 87, 43, 8, 96, 43, 1048581, 98, 43, 1441802, 103, 43, 7, 106, 43, 655382, 180, 43, 655397, 188, 43, 39, 65608, 44, 655362, 65612, 44, 1441801, 89, 44, 10, 94, 44, 1048577, 101, 44, 1441799, 186, 44, 44, 65605, 45, 1048581, 65610, 45, 8, 83, 45, 5, 86, 45, 655367, 91, 45, 1048584, 96, 45, 3, 98, 45, 5, 103, 45, 1441801, 105, 45, 5, 168, 45, 23, 171, 45, 44, 178, 45, 45, 196806, 45, 1048593, 184, 46, 55, 192, 46, 1048614, 67, 47, 1048579, 69, 47, 1441803, 71, 47, 655369, 73, 47, 1441799, 164, 47, 1441805, 196809, 47, 655379, 65694, 48, 1441816, 192, 48, 655404, 193, 48, 46, 64, 49, 9, 66, 49, 1441801, 70, 49, 1441801, 68, 50, 1048585, 167, 50, 21, 186, 50, 1048608, 58, 51, 1441794, 64, 51, 5, 66, 51, 1441794, 168, 51, 1048612, 196807, 51, 22, 81, 52, 655381, 193, 52, 1048613, 62, 53, 1048581, 87, 53, 1048601, 162, 53, 21, 65, 54, 8, 169, 54, 655404, 180, 54, 1048593, 191, 54, 48, 60, 55, 10, 78, 55, 1048601, 62, 56, 1441798, 64, 56, 1048587, 169, 56, 1048625, 181, 56, 1048607, 57, 57, 9, 60, 57, 1441797, 65669, 57, 1441821, 186, 57, 1048608, 55, 58, 655367, 65601, 58, 1441805, 160, 58, 1441815, 196809, 58, 19, 48, 59, 1441794, 65598, 59, 655364, 95, 59, 26, 167, 59, 1048606, 51, 60, 1048579, 54, 60, 9, 57, 60, 6, 65624, 60, 1048589, 49, 61, 1048584, 65597, 61, 655371, 195, 61, 1441829, 65587, 62, 3, 83, 62, 22, 196810, 62, 1048599, 49, 63, 655365, 161, 63, 1048592, 65589, 64, 1441805, 65587, 65, 7, 166, 66, 1048613, 196810, 66, 655382, 79, 67, 655386, 162, 68, 13, 185, 68, 655390, 191, 68, 37, 65570, 69, 655360, 98, 69, 13, 65607, 75, 16, 91, 75, 17, 75, 76, 13, 86, 76, 36, 180, 76, 655387, 131273, 76, 1048592, 99, 77, 36, 186, 77, 1048598, 196652, 78, 21, 65600, 78, 1048590, 88, 78, 48, 97, 79, 48, 101, 79, 1441836, 152, 79, 21, 196652, 80, 21, 131131, 80, 1048600, 79, 80, 22, 85, 80, 51, 181, 80, 1441806, 131272, 80, 1441811, 148, 81, 655386, 196653, 82, 655383, 89, 82, 1441836, 90, 82, 50, 94, 82, 53, 187, 82, 23, 65603, 83, 1048598, 131128, 84, 1048600, 79, 84, 1048613, 183, 84, 1441816, 196652, 85, 24, 196662, 85, 655382, 65731, 85, 1048592, 157, 86, 1048597, 178, 86, 24, 65735, 86, 26, 131138, 87, 1048600, 196684, 87, 655383, 83, 87, 1048625, 149, 87, 655385, 153, 87, 655384, 131135, 88, 1048600, 65719, 88, 1048595, 188, 88, 655376, 65729, 88, 19, -327633, 89, 29, 262191, 89, 196621, 77, 89, 17, 65696, 89, 1441819, 196665, 90, 655383, 131131, 90, 1441816, 65700, 90, 1441814, -65488, 92, 20, 65610, 92, 1048590, 65733, 92, 1441813, -65488, 93, 20, 196664, 93, 655383, 65718, 93, 655379, 65690, 94, 1441814, 65697, 94, 25, 196655, 95, 24, 65607, 95, 1048598, 196658, 96, 21, 196663, 96, 655383, 113, 96, 1441816, 65730, 96, 1048595, 131134, 97, 1048600, 65603, 97, 1048590, 83, 97, 655415, 126, 97, 1048592, 98, 98, 52, 196661, 98, 21, 131129, 98, 1441816, 131136, 98, 1048590, 131131, 99, 24, 65606, 99, 1048598, 79, 99, 1048606, 65720, 99, 1048592, 115, 100, 13, 131135, 101, 1441816, 65605, 101, 1048590, 80, 101, 22, 101, 102, 1048612, 102, 102, 1441818, 65645, 102, 1048600, 129, 102, 1048598, 65692, 102, 1441817, 85, 103, 39, 131258, 103, 25, 131261, 103, 23, 92, 104, 655396, 120, 104, 26, 140, 104, 655376, 133, 105, 23, 147, 105, 1441819, 74, 106, 13, 79, 106, 13, 111, 106, 16, 143, 106, 1441813, 65717, 107, 1441805, 115, 108, 1441805, 119, 108, 13, 125, 108, 1441808, 65688, 108, 21, 65707, 108, 21, 129, 109, 1048592, 138, 109, 1441813, 145, 109, 1048597, 65700, 109, 655381, 65713, 109, 23, 133, 111, 655380, 141, 111, 19, 65696, 111, 23, 65703, 111, 27)
 }
 metadata/_editor_floor_ = Vector3(0, 3, 0)
 
@@ -769,7 +771,7 @@ data = ExtResource("45_fj8i2")
 scared_until_flag = "moc.village.cleared"
 
 [node name="MaleNPC2" parent="NPCs" unique_id=1400204302 instance=ExtResource("38_ftk7w")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 344.0741, 1.3433547, 95.29549)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 349, 1.3433547, 95.6)
 data = ExtResource("47_gatjw")
 
 [node name="MaleNPC3" parent="NPCs" unique_id=877419775 instance=ExtResource("38_ftk7w")]
@@ -822,7 +824,7 @@ objective_index = 0
 hide_flags = Array[String](["quest.sq_moc_05.active", "quest.sq_moc_05.done"])
 
 [node name="Merchant" parent="NPCs" unique_id=1122702699 instance=ExtResource("86_merchant")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199.05591, 1.25, 167.75546)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 183.6, 1.25, 169.2)
 
 [node name="EquipmentShopkeeper" parent="NPCs" unique_id=818886707 instance=ExtResource("86_equip_shopkeeper")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192.06151, 1.25, 168.26073)
@@ -844,7 +846,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 356, 1.34335, 127)
 scared_until_flag = "moc.village.cleared"
 
 [node name="GT_BanCa" parent="NPCs" unique_id=1952099019 instance=ExtResource("35_is43d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 184.1, 1.25, 196.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 197.15, 1.25, 165.6)
 data = ExtResource("data_gt_ban_ca")
 
 [node name="GT_BanTraiCay" parent="NPCs" unique_id=992695476 instance=ExtResource("36_qgl7e")]
@@ -925,7 +927,7 @@ use_8_directions = true
 [node name="Benches" type="Node3D" parent="VillageLife" unique_id=1208697360]
 
 [node name="Bench_ThoRen" parent="VillageLife/Benches" unique_id=692059121 instance=ExtResource("vl_bench")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 347.2, 1, 92.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 345.4, 1, 95.5)
 
 [node name="Bench_NhaLon" parent="VillageLife/Benches" unique_id=166002632 instance=ExtResource("vl_bench")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 361, 1, 94.4)
@@ -959,6 +961,10 @@ script = ExtResource("vl_spot")
 
 [node name="GocNhaTay" type="Marker3D" parent="VillageLife/Spots" unique_id=1961400455]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 344.6, 1.05, 108)
+script = ExtResource("vl_spot")
+
+[node name="LoRen_BenDe" type="Marker3D" parent="VillageLife/Spots"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 350.25, 1.05, 94.85)
 script = ExtResource("vl_spot")
 
 [node name="HenGap_1" type="Marker3D" parent="VillageLife/Spots" unique_id=100031541]
@@ -1030,11 +1036,11 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 357.3, 1.05, 115.6)
 script = ExtResource("vl_spot")
 
 [node name="Thung_NhaLon_1" type="Marker3D" parent="VillageLife/Spots" unique_id=329191802]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 356.1, 1.05, 93.3)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 357, 1.05, 93.3)
 script = ExtResource("vl_spot")
 
 [node name="Thung_NhaLon_2" type="Marker3D" parent="VillageLife/Spots" unique_id=1915063917]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 357.7, 1.05, 93.3)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 358.1, 1.05, 93.3)
 script = ExtResource("vl_spot")
 
 [node name="SapGo_Nam" type="Marker3D" parent="VillageLife/Spots" unique_id=329219096]
@@ -1054,7 +1060,7 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 353.9, 1.05, 120)
 script = ExtResource("vl_spot")
 
 [node name="GT_ThuongNhan" type="Marker3D" parent="VillageLife/Spots" unique_id=410323991]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 200.6, 1.05, 168)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 185.1, 1.05, 169.2)
 script = ExtResource("vl_spot")
 
 [node name="GT_ThoThuCong" type="Marker3D" parent="VillageLife/Spots" unique_id=554862429]
@@ -1073,6 +1079,13 @@ script = ExtResource("vl_spot")
 script = ExtResource("vl_routine")
 npc = NodePath("../../NPCs/MaleNPC2")
 active_flags = Array[String](["moc.village.welcome", "quest.mq_moc_01.done"])
+
+[node name="0_DungBenDe" type="Node" parent="VillageLife/ThoRen" node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/LoRen_BenDe")
+act_anim = "idle"
+act_time_min = 16.0
+act_time_max = 26.0
 
 [node name="1_LayThung" type="Node" parent="VillageLife/ThoRen" unique_id=1039027607 node_paths=PackedStringArray("spot")]
 script = ExtResource("vl_step")
@@ -1099,6 +1112,13 @@ script = ExtResource("vl_step")
 spot = NodePath("../../Spots/GocNhaTay")
 act_time_min = 0.0
 act_time_max = 0.0
+
+[node name="4b_DungBenDe" type="Node" parent="VillageLife/ThoRen" node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/LoRen_BenDe")
+act_anim = "idle"
+act_time_min = 14.0
+act_time_max = 22.0
 
 [node name="5_TanGau" type="Node" parent="VillageLife/ThoRen" unique_id=379434262 node_paths=PackedStringArray("partner_spot", "spot")]
 script = ExtResource("vl_chat")
@@ -1573,7 +1593,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 162.8, 1, 180)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 174.36453, 1, 194.90741)
 
 [node name="Bench_Dong" parent="VillageLife_GiaoThuong/Benches" unique_id=1847350149 instance=ExtResource("vl_bench")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 201.70581, 1, 164.32645)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 205.9, 1, 175.3)
 
 [node name="Spots" type="Node3D" parent="VillageLife_GiaoThuong" unique_id=1107537441]
 
@@ -1610,7 +1630,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 182.1, 1.05, 171.9)
 script = ExtResource("vl_spot")
 
 [node name="ThuongNhan_Quay" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=372251355]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 199.06, 1.05, 168)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 183.6, 1.05, 169.2)
+script = ExtResource("vl_spot")
+
+[node name="ThuongNhan_QuaShop" type="Marker3D" parent="VillageLife_GiaoThuong/Spots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 193, 1.05, 169.3)
 script = ExtResource("vl_spot")
 
 [node name="ThuongNhan_LayThung" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=1186159748]
@@ -1630,11 +1654,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 191, 1.05, 177.5)
 script = ExtResource("vl_spot")
 
 [node name="BanCa" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=360296977]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 184.1, 1.05, 196.6)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 197.15, 1.05, 165.6)
 script = ExtResource("vl_spot")
 
 [node name="BanCa_Khach" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=468166758]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 185.5, 1.05, 196.6)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 198.55, 1.05, 165.8)
 script = ExtResource("vl_spot")
 
 [node name="BanTraiCay" type="Marker3D" parent="VillageLife_GiaoThuong/Spots" unique_id=1641414082]
@@ -1850,12 +1874,25 @@ act_anim = "talk"
 act_time_min = 24.0
 act_time_max = 36.0
 
+[node name="1b_QuaShop" type="Node" parent="VillageLife_GiaoThuong/ThuongNhan" node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/ThuongNhan_QuaShop")
+act_time_min = 0.0
+act_time_max = 0.0
+
 [node name="2_LayThung" type="Node" parent="VillageLife_GiaoThuong/ThuongNhan" unique_id=458729071 node_paths=PackedStringArray("spot")]
 script = ExtResource("vl_step")
 spot = NodePath("../../Spots/ThuongNhan_LayThung")
 act_anim = "pick_up"
 act_time_min = 2.0
 act_time_max = 3.0
+
+[node name="2b_VeQuaShop" type="Node" parent="VillageLife_GiaoThuong/ThuongNhan" node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/ThuongNhan_QuaShop")
+walk_anim = "carry_box"
+act_time_min = 0.0
+act_time_max = 0.0
 
 [node name="3_BeThungVe" type="Node" parent="VillageLife_GiaoThuong/ThuongNhan" unique_id=1412695373 node_paths=PackedStringArray("spot")]
 script = ExtResource("vl_step")
@@ -1958,7 +1995,7 @@ act_time_max = 30.0
 
 [node name="4_NgoiNghi" type="Node" parent="VillageLife_GiaoThuong/BanCa" unique_id=591392957 node_paths=PackedStringArray("seats")]
 script = ExtResource("vl_rest")
-seats = [NodePath("../../Benches/Bench_Nam/SeatLeft"), NodePath("../../Benches/Bench_Nam/SeatRight")]
+seats = [NodePath("../../Benches/Bench_Dong/SeatLeft"), NodePath("../../Benches/Bench_Dong/SeatRight")]
 act_anim = "sit"
 act_time_min = 18.0
 act_time_max = 28.0
@@ -2046,6 +2083,12 @@ partner_spot = NodePath("../../Spots/BanCa")
 spot = NodePath("../../Spots/BanCa_Khach")
 act_time_min = 7.0
 act_time_max = 11.0
+
+[node name="2b_VongDaiPhun" type="Node" parent="VillageLife_GiaoThuong/DiCho" node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Qua_NamDaiPhun")
+act_time_min = 0.0
+act_time_max = 0.0
 
 [node name="3_MuaTraiCay" type="Node" parent="VillageLife_GiaoThuong/DiCho" unique_id=1633539354 node_paths=PackedStringArray("partner_spot", "spot")]
 script = ExtResource("vl_chat")
@@ -2324,6 +2367,12 @@ spot = NodePath("../../Spots/BanCa_Khach")
 walk_anim = "carry_box"
 act_time_min = 5.0
 act_time_max = 8.0
+
+[node name="4b_VongDaiPhun" type="Node" parent="VillageLife_GiaoThuong/PhuThuong2" node_paths=PackedStringArray("spot")]
+script = ExtResource("vl_step")
+spot = NodePath("../../Spots/Qua_NamDaiPhun")
+act_time_min = 0.0
+act_time_max = 0.0
 
 [node name="5_NgoiNghi" type="Node" parent="VillageLife_GiaoThuong/PhuThuong2" unique_id=339170173 node_paths=PackedStringArray("seats")]
 script = ExtResource("vl_rest")
@@ -3073,6 +3122,12 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 182.169, 1, 179.907)
 
 [node name="VillageNoticeBoard" parent="." unique_id=103930213 instance=ExtResource("89_52xty")]
 transform = Transform3D(0.7626737, 0, -0.6467835, 0, 1, 0, 0.6467835, 0, 0.7626737, 205.02917, 0.99609375, 169.14206)
+
+[node name="FishStall" parent="." instance=ExtResource("89_fish_stall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 197.9, 1.05, 163.4)
+
+[node name="VillageForge" parent="." instance=ExtResource("89_village_forge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 351.5, 1.05, 90.5)
 
 [node name="EquipmentShopSign" parent="." unique_id=622293558 instance=ExtResource("89_shop_sign")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 189, 1, 165)
