@@ -1,0 +1,520 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/village_forge.gd" id="1_qu0dh"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/village_forge/village_forge_damaged.res" id="2_jivvu"]
+[ext_resource type="Shader" path="res://assets/shaders/world/see_through_env.gdshader" id="3_7kyqs"]
+[ext_resource type="Texture2D" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_Brick_BaseColor.png" id="4_u2q02"]
+[ext_resource type="Texture2D" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_UnevenBrick_BaseColor.png" id="5_m4egt"]
+[ext_resource type="Texture2D" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_WoodTrim_BaseColor.png" id="6_klujs"]
+[ext_resource type="Texture2D" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_RoundTiles_BaseColor.png" id="7_1ysxv"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/village_forge/village_forge_repaired.res" id="8_8ougw"]
+[ext_resource type="Shader" path="res://assets/shaders/world/glow_fade.gdshader" id="9_6x7bs"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2m68d"]
+size = Vector3(5.15, 4, 4.15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e3d83"]
+size = Vector3(3.15, 6, 4.98)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_fe4jp"]
+height = 1.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6gkkl"]
+size = Vector3(0.9, 1, 0.75)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_kxw6c"]
+height = 1.0
+radius = 0.62
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pqttw"]
+resource_name = "gach"
+render_priority = 0
+shader = ExtResource("3_7kyqs")
+shader_parameter/albedo_texture = ExtResource("4_u2q02")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/use_vertex_color = true
+shader_parameter/alpha_scissor = null
+shader_parameter/uv1_scale = null
+shader_parameter/uv1_offset = null
+shader_parameter/fade_opacity = null
+shader_parameter/fade_shadow = null
+shader_parameter/auto_fade = true
+shader_parameter/occluder_bottom = 0.6
+shader_parameter/occluder_top = 5.9
+shader_parameter/occluder_radius = 4.6
+shader_parameter/occluder_center = Vector2(0, -0.5)
+shader_parameter/fade_corridor = null
+shader_parameter/player_height = null
+shader_parameter/view_slope = null
+shader_parameter/debug_fade = null
+shader_parameter/wind_strength = null
+shader_parameter/wind_speed = null
+shader_parameter/wind_height_start = null
+shader_parameter/wind_height_scale = null
+shader_parameter/leaf_flutter_strength = null
+shader_parameter/leaf_flutter_speed = null
+shader_parameter/wind_direction = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1c652"]
+resource_name = "da"
+render_priority = 0
+shader = ExtResource("3_7kyqs")
+shader_parameter/albedo_texture = ExtResource("5_m4egt")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/use_vertex_color = true
+shader_parameter/alpha_scissor = null
+shader_parameter/uv1_scale = null
+shader_parameter/uv1_offset = null
+shader_parameter/fade_opacity = null
+shader_parameter/fade_shadow = null
+shader_parameter/auto_fade = true
+shader_parameter/occluder_bottom = 0.6
+shader_parameter/occluder_top = 5.9
+shader_parameter/occluder_radius = 4.6
+shader_parameter/occluder_center = Vector2(0, -0.5)
+shader_parameter/fade_corridor = null
+shader_parameter/player_height = null
+shader_parameter/view_slope = null
+shader_parameter/debug_fade = null
+shader_parameter/wind_strength = null
+shader_parameter/wind_speed = null
+shader_parameter/wind_height_start = null
+shader_parameter/wind_height_scale = null
+shader_parameter/leaf_flutter_strength = null
+shader_parameter/leaf_flutter_speed = null
+shader_parameter/wind_direction = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1rb3l"]
+resource_name = "go"
+render_priority = 0
+shader = ExtResource("3_7kyqs")
+shader_parameter/albedo_texture = ExtResource("6_klujs")
+shader_parameter/albedo_color = Color(1.12, 1.08, 1.04, 1)
+shader_parameter/use_vertex_color = true
+shader_parameter/alpha_scissor = null
+shader_parameter/uv1_scale = null
+shader_parameter/uv1_offset = null
+shader_parameter/fade_opacity = null
+shader_parameter/fade_shadow = null
+shader_parameter/auto_fade = true
+shader_parameter/occluder_bottom = 0.6
+shader_parameter/occluder_top = 5.9
+shader_parameter/occluder_radius = 4.6
+shader_parameter/occluder_center = Vector2(0, -0.5)
+shader_parameter/fade_corridor = null
+shader_parameter/player_height = null
+shader_parameter/view_slope = null
+shader_parameter/debug_fade = null
+shader_parameter/wind_strength = null
+shader_parameter/wind_speed = null
+shader_parameter/wind_height_start = null
+shader_parameter/wind_height_scale = null
+shader_parameter/leaf_flutter_strength = null
+shader_parameter/leaf_flutter_speed = null
+shader_parameter/wind_direction = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2byl4"]
+resource_name = "ngoi"
+render_priority = 0
+shader = ExtResource("3_7kyqs")
+shader_parameter/albedo_texture = ExtResource("7_1ysxv")
+shader_parameter/albedo_color = Color(0.62, 1.12, 1.75, 1)
+shader_parameter/use_vertex_color = true
+shader_parameter/alpha_scissor = null
+shader_parameter/uv1_scale = null
+shader_parameter/uv1_offset = null
+shader_parameter/fade_opacity = null
+shader_parameter/fade_shadow = null
+shader_parameter/auto_fade = true
+shader_parameter/occluder_bottom = 0.6
+shader_parameter/occluder_top = 5.9
+shader_parameter/occluder_radius = 4.6
+shader_parameter/occluder_center = Vector2(0, -0.5)
+shader_parameter/fade_corridor = null
+shader_parameter/player_height = null
+shader_parameter/view_slope = null
+shader_parameter/debug_fade = null
+shader_parameter/wind_strength = null
+shader_parameter/wind_speed = null
+shader_parameter/wind_height_start = null
+shader_parameter/wind_height_scale = null
+shader_parameter/leaf_flutter_strength = null
+shader_parameter/leaf_flutter_speed = null
+shader_parameter/wind_direction = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vclvf"]
+resource_name = "son"
+render_priority = 0
+shader = ExtResource("3_7kyqs")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/use_vertex_color = true
+shader_parameter/alpha_scissor = null
+shader_parameter/uv1_scale = null
+shader_parameter/uv1_offset = null
+shader_parameter/fade_opacity = null
+shader_parameter/fade_shadow = null
+shader_parameter/auto_fade = true
+shader_parameter/occluder_bottom = 0.6
+shader_parameter/occluder_top = 5.9
+shader_parameter/occluder_radius = 4.6
+shader_parameter/occluder_center = Vector2(0, -0.5)
+shader_parameter/fade_corridor = null
+shader_parameter/player_height = null
+shader_parameter/view_slope = null
+shader_parameter/debug_fade = null
+shader_parameter/wind_strength = null
+shader_parameter/wind_speed = null
+shader_parameter/wind_height_start = null
+shader_parameter/wind_height_scale = null
+shader_parameter/leaf_flutter_strength = null
+shader_parameter/leaf_flutter_speed = null
+shader_parameter/wind_direction = null
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ox2is"]
+size = Vector3(1.75, 1, 1.45)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_k2csw"]
+height = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p4bqd"]
+resource_name = "sang"
+render_priority = 0
+shader = ExtResource("9_6x7bs")
+shader_parameter/fade_opacity = null
+shader_parameter/occluder_bottom = 0.6
+shader_parameter/occluder_top = 5.9
+shader_parameter/occluder_radius = 4.6
+shader_parameter/occluder_center = Vector2(0, -0.5)
+shader_parameter/player_height = null
+shader_parameter/view_slope = null
+shader_parameter/flame = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oc5up"]
+resource_name = "lua"
+render_priority = 0
+shader = ExtResource("9_6x7bs")
+shader_parameter/fade_opacity = null
+shader_parameter/occluder_bottom = 0.6
+shader_parameter/occluder_top = 5.9
+shader_parameter/occluder_radius = 4.6
+shader_parameter/occluder_center = Vector2(0, -0.5)
+shader_parameter/player_height = null
+shader_parameter/view_slope = null
+shader_parameter/flame = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xtxom"]
+size = Vector3(2.15, 1.6, 0.5)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_gtds1"]
+height = 1.2
+radius = 0.44
+
+[sub_resource type="Gradient" id="Gradient_prti4"]
+offsets = PackedFloat32Array(0, 0.15, 0.6, 1)
+colors = PackedColorArray(0.42, 0.4, 0.42, 0, 0.42, 0.4, 0.42, 0.62, 0.55, 0.53, 0.55, 0.35, 0.7, 0.68, 0.7, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_3gbbu"]
+gradient = SubResource("Gradient_prti4")
+
+[sub_resource type="Curve" id="Curve_mgxob"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.55), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_e52f1"]
+curve = SubResource("Curve_mgxob")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_i143v"]
+emission_shape = 3
+emission_box_extents = Vector3(0.2, 0.05, 0.2)
+direction = Vector3(0.25, 1, 0)
+spread = 8.0
+initial_velocity_min = 0.7
+initial_velocity_max = 1.1
+gravity = Vector3(0.25, 0.12, 0)
+scale_min = 0.9
+scale_max = 1.4
+scale_curve = SubResource("CurveTexture_e52f1")
+color_ramp = SubResource("GradientTexture1D_3gbbu")
+
+[sub_resource type="Gradient" id="Gradient_doo1p"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.75, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8r8jy"]
+gradient = SubResource("Gradient_doo1p")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xer8k"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_8r8jy")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_lfpev"]
+material = SubResource("StandardMaterial3D_xer8k")
+
+[sub_resource type="Gradient" id="Gradient_nwlcn"]
+offsets = PackedFloat32Array(0, 0.15, 0.6, 1)
+colors = PackedColorArray(1, 0.9, 0.5, 1, 1, 0.75, 0.25, 1, 1, 0.4, 0.08, 1, 0.8, 0.15, 0.02, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ovhne"]
+gradient = SubResource("Gradient_nwlcn")
+
+[sub_resource type="Curve" id="Curve_t2gtq"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.5), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_54hte"]
+curve = SubResource("Curve_t2gtq")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7lfq3"]
+emission_shape = 3
+emission_box_extents = Vector3(0.6, 0.1, 0.15)
+direction = Vector3(0.25, 1, 0)
+spread = 32.0
+initial_velocity_min = 0.8
+initial_velocity_max = 1.7
+gravity = Vector3(0.25, 0.5, 0)
+scale_min = 0.045
+scale_max = 0.08
+scale_curve = SubResource("CurveTexture_54hte")
+color_ramp = SubResource("GradientTexture1D_ovhne")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_163e4"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_vm02u"]
+material = SubResource("StandardMaterial3D_163e4")
+
+[sub_resource type="Gradient" id="Gradient_yllp6"]
+offsets = PackedFloat32Array(0, 0.15, 0.6, 1)
+colors = PackedColorArray(1, 0.9, 0.5, 1, 1, 0.7, 0.2, 1, 1, 0.4, 0.08, 1, 0.8, 0.15, 0.02, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_egbqj"]
+gradient = SubResource("Gradient_yllp6")
+
+[sub_resource type="Curve" id="Curve_vprh5"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.4), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_4hdio"]
+curve = SubResource("Curve_vprh5")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0mw2t"]
+emission_shape = 3
+emission_box_extents = Vector3(0.25, 0.05, 0.25)
+direction = Vector3(0.25, 1, 0)
+spread = 18.0
+initial_velocity_min = 1.0
+initial_velocity_max = 2.0
+gravity = Vector3(0.25, 0.2, 0)
+scale_min = 0.06
+scale_max = 0.1
+scale_curve = SubResource("CurveTexture_4hdio")
+color_ramp = SubResource("GradientTexture1D_egbqj")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n1kaw"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_cighf"]
+material = SubResource("StandardMaterial3D_n1kaw")
+
+[sub_resource type="Gradient" id="Gradient_xjakl"]
+offsets = PackedFloat32Array(0, 0.15, 0.6, 1)
+colors = PackedColorArray(0.42, 0.35, 0.28, 0, 0.42, 0.35, 0.28, 0.85, 0.48, 0.41, 0.34, 0.55, 0.52, 0.46, 0.39, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_3wu8o"]
+gradient = SubResource("Gradient_xjakl")
+
+[sub_resource type="Curve" id="Curve_8ls16"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.7), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_acvp4"]
+curve = SubResource("Curve_8ls16")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2uf0r"]
+emission_shape = 3
+emission_box_extents = Vector3(4.2, 1.6, 2.6)
+direction = Vector3(0.25, 1, 0)
+spread = 60.0
+initial_velocity_min = 0.8
+initial_velocity_max = 2.0
+gravity = Vector3(0.25, 0.1, 0)
+scale_min = 2.6
+scale_max = 3.9
+scale_curve = SubResource("CurveTexture_acvp4")
+color_ramp = SubResource("GradientTexture1D_3wu8o")
+
+[sub_resource type="Gradient" id="Gradient_ytan7"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.75, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qq10y"]
+gradient = SubResource("Gradient_ytan7")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_onyp4"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_qq10y")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_ua4ge"]
+material = SubResource("StandardMaterial3D_onyp4")
+
+[node name="VillageForge" type="Node3D" unique_id=381060529 node_paths=PackedStringArray("damaged_body", "repaired_body", "fire_light", "swap_dust")]
+script = ExtResource("1_qu0dh")
+damaged_body = NodePath("Damaged")
+repaired_body = NodePath("Repaired")
+fire_light = NodePath("Repaired/FireLight")
+swap_dust = NodePath("SwapDust")
+
+[node name="Building" type="StaticBody3D" parent="." unique_id=179334097]
+
+[node name="Workshop" type="CollisionShape3D" parent="Building" unique_id=700065679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.575, 2, -0.925)
+shape = SubResource("BoxShape3D_2m68d")
+
+[node name="Furnace" type="CollisionShape3D" parent="Building" unique_id=635427165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.575, 3, -0.51)
+shape = SubResource("BoxShape3D_e3d83")
+
+[node name="Anvil" type="CollisionShape3D" parent="Building" unique_id=1782011564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.6, 2.55)
+shape = SubResource("CylinderShape3D_fe4jp")
+
+[node name="Crate" type="CollisionShape3D" parent="Building" unique_id=32727792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 0.5, 2.525)
+shape = SubResource("BoxShape3D_6gkkl")
+
+[node name="Pile" type="CollisionShape3D" parent="Building" unique_id=2120804481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.15, 0.5, 2.6)
+shape = SubResource("CylinderShape3D_kxw6c")
+
+[node name="Damaged" type="StaticBody3D" parent="." unique_id=4857142]
+
+[node name="Mesh" type="MeshInstance3D" parent="Damaged" unique_id=1468474045]
+mesh = ExtResource("2_jivvu")
+surface_material_override/0 = SubResource("ShaderMaterial_pqttw")
+surface_material_override/1 = SubResource("ShaderMaterial_1c652")
+surface_material_override/2 = SubResource("ShaderMaterial_1rb3l")
+surface_material_override/3 = SubResource("ShaderMaterial_2byl4")
+surface_material_override/4 = SubResource("ShaderMaterial_vclvf")
+
+[node name="FallenRack" type="CollisionShape3D" parent="Damaged" unique_id=341811755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.875, 0.5, 2.475)
+shape = SubResource("BoxShape3D_ox2is")
+
+[node name="FallenBarrel" type="CollisionShape3D" parent="Damaged" unique_id=2031094083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.5, 3.05)
+shape = SubResource("CylinderShape3D_k2csw")
+
+[node name="Repaired" type="StaticBody3D" parent="." unique_id=2009471492]
+visible = false
+
+[node name="Mesh" type="MeshInstance3D" parent="Repaired" unique_id=13363516]
+mesh = ExtResource("8_8ougw")
+surface_material_override/0 = SubResource("ShaderMaterial_pqttw")
+surface_material_override/1 = SubResource("ShaderMaterial_1c652")
+surface_material_override/2 = SubResource("ShaderMaterial_1rb3l")
+surface_material_override/3 = SubResource("ShaderMaterial_2byl4")
+surface_material_override/4 = SubResource("ShaderMaterial_vclvf")
+surface_material_override/5 = SubResource("ShaderMaterial_p4bqd")
+surface_material_override/6 = SubResource("ShaderMaterial_oc5up")
+
+[node name="WeaponRack" type="CollisionShape3D" parent="Repaired" unique_id=1102249388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.675, 0.8, 1.75)
+shape = SubResource("BoxShape3D_xtxom")
+
+[node name="Barrel" type="CollisionShape3D" parent="Repaired" unique_id=1006020111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 0.6, 2.95)
+shape = SubResource("CylinderShape3D_gtds1")
+
+[node name="FireLight" type="OmniLight3D" parent="Repaired" unique_id=675362519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 1.5, 2.7)
+light_color = Color(1, 0.52, 0.16, 1)
+light_energy = 2.6
+omni_range = 6.5
+omni_attenuation = 1.3
+
+[node name="Smoke" type="GPUParticles3D" parent="Repaired" unique_id=1469419845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 8.9, -0.1)
+cast_shadow = 0
+amount = 12
+lifetime = 4.2
+preprocess = 4.2
+visibility_aabb = AABB(-4, -2, -4, 8, 12, 8)
+process_material = SubResource("ParticleProcessMaterial_i143v")
+draw_pass_1 = SubResource("QuadMesh_lfpev")
+
+[node name="Sparks" type="GPUParticles3D" parent="Repaired" unique_id=44036662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 1.3, 1.7)
+cast_shadow = 0
+amount = 9
+lifetime = 1.5
+preprocess = 1.5
+visibility_aabb = AABB(-4, -2, -4, 8, 12, 8)
+process_material = SubResource("ParticleProcessMaterial_7lfq3")
+draw_pass_1 = SubResource("QuadMesh_vm02u")
+
+[node name="ChimneySparks" type="GPUParticles3D" parent="Repaired" unique_id=337005894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 8.8, -0.1)
+cast_shadow = 0
+amount = 6
+lifetime = 1.8
+preprocess = 1.8
+visibility_aabb = AABB(-4, -2, -4, 8, 12, 8)
+process_material = SubResource("ParticleProcessMaterial_0mw2t")
+draw_pass_1 = SubResource("QuadMesh_cighf")
+
+[node name="SwapDust" type="GPUParticles3D" parent="." unique_id=992140010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 1.2)
+cast_shadow = 0
+emitting = false
+amount = 80
+lifetime = 1.7
+one_shot = true
+explosiveness = 0.75
+visibility_aabb = AABB(-4, -2, -4, 8, 12, 8)
+process_material = SubResource("ParticleProcessMaterial_2uf0r")
+draw_pass_1 = SubResource("QuadMesh_ua4ge")
+
+[node name="SmithPoint" type="Marker3D" parent="." unique_id=1010716049]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.25, 0, 4.35)
