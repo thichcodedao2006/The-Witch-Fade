@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/world/village_ground.gdshader" id="1_c5f8r"]
+[ext_resource type="Texture2D" path="res://assets/meshes/HeMoc_DiaHinh_v2/Textures/ChuyenTiep_CoToi_Co/CoToiCo_O.png" id="2_j6776"]
+[ext_resource type="Texture2D" path="res://assets/meshes/village_ground/cell_map.png" id="3_a3lq1"]
+[ext_resource type="Texture2D" path="res://assets/meshes/village_ground/pebble_color.png" id="4_1oev5"]
+[ext_resource type="Texture2D" path="res://assets/meshes/village_ground/pebble_id.png" id="5_snfdh"]
+[ext_resource type="Texture2D" path="res://assets/meshes/village_ground/route_map.png" id="6_373gg"]
+[ext_resource type="Texture2D" path="res://assets/meshes/village_ground/stone_color.png" id="7_u0ayt"]
+[ext_resource type="Texture2D" path="res://assets/meshes/village_ground/stone_data.png" id="8_yn7m2"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_c5f8r")
+shader_parameter/stone_color = ExtResource("7_u0ayt")
+shader_parameter/stone_data = ExtResource("8_yn7m2")
+shader_parameter/pebble_color = ExtResource("4_1oev5")
+shader_parameter/pebble_id = ExtResource("5_snfdh")
+shader_parameter/route_map = ExtResource("6_373gg")
+shader_parameter/cell_map = ExtResource("3_a3lq1")
+shader_parameter/around = ExtResource("2_j6776")
