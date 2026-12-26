@@ -367,7 +367,7 @@ func _entangle_bee(owl: Node) -> void:
 
 # ---------------------------------------------------------------- 4. Hướng dẫn đổi Hỏa & bắn
 
-func _on_reaction_triggered(target: Node, reaction_id: StringName, _pos: Vector3) -> void:
+func _on_reaction_triggered(target: Node, reaction_id: StringName, _pos: Vector3, _stacks: int) -> void:
 	if target != _bee or reaction_id != REACTION_ID or _step == Step.FINISHED:
 		return
 	_finish()

@@ -50,7 +50,7 @@
  },
  "fire_atk4_heavy": {
   "frames": 13,
-  "fps": 14,
+  "fps": 24,
   "loop": false,
   "size": 160,
   "impact_frame": 5
@@ -85,7 +85,7 @@
  },
  "leaf_atk4_heavy": {
   "frames": 13,
-  "fps": 14,
+  "fps": 24,
   "loop": false,
   "size": 160,
   "impact_frame": 5

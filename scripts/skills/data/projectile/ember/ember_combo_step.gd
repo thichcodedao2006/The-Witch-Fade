@@ -21,6 +21,10 @@ extends Resource
 @export var dash_cancel_after_fire := false
 ## Animation riêng của nhịp. Để trống: dùng cast_anim của skill.
 @export var anim: StringName = &""
+## Đạn riêng của nhịp (gốc: Ember). Để trống: dùng projectile_scenes của skill.
+@export var projectile_scene: PackedScene
+## Hình lớn dần trong tay lúc gồng (windup > 0). Để trống: không có.
+@export var charge_scene: PackedScene
 ## Hệ số kích thước viên đạn (> 1: đạn to, dùng hiệu ứng nổ lớn).
 @export var visual_scale := 1.0
 

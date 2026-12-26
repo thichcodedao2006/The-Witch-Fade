@@ -7,6 +7,8 @@ extends AreaSkillData
 ## Hết nghi thức: giữ phím chiêu để gồng qua 3 mức. Bị đánh vẫn gồng tiếp. Nhả phím / giữ quá
 ## charge_max: rừng gai đâm lên ở mức đang có. Quái trong vùng nhận sát thương + Choáng + Quấn quanh + Độc,
 ## quái thường bị xiên và giữ tại chỗ, boss / mini-boss chỉ choáng.
+## Mỗi con bị choáng có một dây hút sinh lực nối về người chơi (hồi máu). Nhấn lại phím chiêu, hoặc chờ
+## hết giờ: cú siết, gai chạy từ vành vào tâm rồi đâm mọi quái trong rừng.
 ## Vành gai chặn quái và đạn tới khi rừng tan. Người chơi kiệt sức (quỳ một gối, không đi được).
 ## Thời gian rừng tồn tại = thời gian Choáng quái thường = control_duration [Lv1, Lv2] (6 / 7 s).
 ## Mini-boss / boss choáng ngắn hơn theo miniboss_duration_mult / boss_duration_mult của stun_status.
@@ -33,8 +35,8 @@ extends AreaSkillData
 @export var radius_lv1 := Vector3(3.0, 4.0, 5.0)
 @export var radius_lv2 := Vector3(3.0, 4.5, 6.0)
 ## Sát thương theo mức gồng.
-@export var power_lv1 := Vector3(100.0, 150.0, 200.0)
-@export var power_lv2 := Vector3(115.0, 170.0, 225.0)
+@export var power_lv1 := Vector3(60.0, 80.0, 100.0)
+@export var power_lv2 := Vector3(70.0, 90.0, 115.0)
 ## Rung camera liên tục khi gồng theo mức (m). Lên mức: một nhịp gấp 3.
 @export var hold_shake := Vector3(0.05, 0.09, 0.14)
 
@@ -49,7 +51,27 @@ extends AreaSkillData
 @export var entangle_status: StatusData
 ## Độc Mộc (resources/combat/status/poison_moc.tres).
 @export var poison_status: StatusData
-@export var poison_stacks: Array[int] = [10, 12]
+@export var poison_stacks: Array[int] = [5, 6]
+
+@export_group("Dây hút sinh lực")
+## resources/combat/status/life_drain.tres: sát thương mỗi giây, tỉ lệ hồi máu. duration bị ghi đè.
+@export var drain_status: StatusData
+## Sát thương mỗi giây cộng thêm cho mỗi tầng Độc trên quái lúc nối dây.
+@export var drain_dps_per_poison := 1.0
+## Người chơi ra ngoài mép rừng quá chừng này mét thì mọi dây đứt.
+@export var drain_leash := 3.0
+## Quái thường đang bị nối dây không xuống dưới 1 máu, để cú siết kết liễu. Boss / mini-boss không áp dụng.
+@export var drain_keeps_alive := true
+
+@export_group("Siết gai (nhấn lại)")
+## Sát thương theo mức gồng.
+@export var crush_power_lv1 := Vector3(100.0, 150.0, 200.0)
+@export var crush_power_lv2 := Vector3(115.0, 170.0, 225.0)
+## Sau khi bùng chừng này giây mới nhấn siết được.
+@export var crush_ready_time := 0.5
+## Dây giật căng, gai chạy từ vành vào tâm chừng này giây rồi mới đâm. Không còn dây: crush_windup_no_drain.
+@export var crush_windup := 0.46
+@export var crush_windup_no_drain := 0.15
 
 @export_group("Kiệt sức")
 ## Tính từ lúc rừng bùng tới lúc bắt đầu đứng dậy. Khuỵu + thở + đứng dậy ≈ 1,3 giây.
@@ -70,6 +92,16 @@ func get_max_radius(level: int) -> float:
 
 func get_charge_power(level: int, charge: int) -> float:
 	return pick3(power_lv2 if level >= 2 else power_lv1, charge)
+
+func get_crush_power(level: int, charge: int) -> float:
+	return pick3(crush_power_lv2 if level >= 2 else crush_power_lv1, charge)
+
+## Dây hút cho một con quái đang có poison tầng Độc.
+func make_drain_status(level: int, poison: int) -> StatusData:
+	var s: StatusData = drain_status.duplicate()
+	s.duration = get_control_duration(level)
+	s.damage_per_second += drain_dps_per_poison * poison
+	return s
 
 func get_zone_time(level: int) -> float:
 	return get_control_duration(level)

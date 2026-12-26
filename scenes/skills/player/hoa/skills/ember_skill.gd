@@ -82,6 +82,7 @@ func _execute(level: int, dir: Vector3, target: Vector3) -> void:
 
 func _fire_after_windup(d: EmberSkillData, step: EmberComboStep, level: int, dir: Vector3) -> void:
 	caster.lock_movement(step.windup + 0.05)
+	_grow_in_hand(step, dir)
 	await get_tree().create_timer(step.windup, false).timeout
 	# Hurt / Dead rời state Cast sẽ gọi unlock_movement(): coi như bị ngắt.
 	if not is_instance_valid(caster) or not caster.is_movement_locked():
@@ -92,8 +93,26 @@ func _fire_after_windup(d: EmberSkillData, step: EmberComboStep, level: int, dir
 		return
 	_fire(d, step, level, dir)
 
+## Quả cầu lớn dần từ người ra tới chỗ đạn sẽ bay ra, hết gồng thì biến mất (đạn thật thế chỗ).
+func _grow_in_hand(step: EmberComboStep, dir: Vector3) -> void:
+	var cam := get_viewport().get_camera_3d()
+	if step.charge_scene == null or cam == null:
+		return
+	var to_cam := cam.global_basis.z.normalized() * 0.6       # như Projectile3D.toward_camera
+	var end := get_cast_origin(dir) + to_cam
+	var ball := spawn_effect(step.charge_scene, end - dir * 0.8)
+	ball.global_basis = cam.global_basis.orthonormalized()
+	ball.scale = Vector3.ONE * 0.15
+	ball.reset_physics_interpolation()
+	var tw := ball.create_tween().set_parallel()
+	tw.tween_property(ball, "scale", Vector3.ONE, step.windup).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_property(ball, "global_position", end, step.windup)
+	tw.chain().tween_callback(ball.queue_free)
+
 func _fire(d: EmberSkillData, step: EmberComboStep, level: int, dir: Vector3) -> void:
-	var scene: PackedScene = SkillData.pick(projectile_scenes, level)
+	var scene: PackedScene = step.projectile_scene
+	if scene == null:
+		scene = SkillData.pick(projectile_scenes, level)
 	if scene == null:
 		push_warning("%s: thiếu scene đạn" % skill_id)
 		return

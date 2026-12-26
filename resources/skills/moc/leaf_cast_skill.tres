@@ -35,6 +35,7 @@ kind = 1
 power = Array[float]([7.0, 8.0])
 anim = &"leaf_atk3_fan"
 fire_delay = 0.267
+arc_speed = 20.0
 metadata/_custom_type_script = "uid://dkncxtiun4p0x"
 
 [sub_resource type="Resource" id="Step_4"]
@@ -43,9 +44,10 @@ label = "Lốc lá"
 kind = 2
 power = Array[float]([4.0, 5.0])
 anim = &"leaf_atk4_heavy"
-fire_delay = 0.357
+fire_delay = 0.2083
 roots_caster = true
 dash_cancel_after_fire = true
+whirl_speed = 7.0
 metadata/_custom_type_script = "uid://dkncxtiun4p0x"
 
 [resource]
@@ -59,7 +61,7 @@ id = &"MOC-00"
 display_name = "Lá phi đao"
 element = 2
 category = 0
-description = "Đòn nền, combo 4 nhịp. 1–2: quạt 3 lá × 9, mỗi lá +1 Độc (tối đa 50 tầng). 3: hai lá bay vòng cung chạm nhau cách 5 m (14 mỗi lá, nổ 12). 4: lốc lá bay 5 m, 8 mỗi 0,25 s, Choáng 0,8 s."
+description = "Đòn nền, combo 4 nhịp. 1–2: quạt 3 lá × 9, mỗi lá +1 Độc (tối đa 50 tầng). 3: hai lá bay vòng cung chạm nhau cách 5 m (14 mỗi lá, nổ 12). 4: lốc lá bay 7 m, 8 mỗi 0,25 s, Choáng 0,8 s."
 icon = SubResource("AtlasTexture_lk5rr")
 power = Array[float]([4.0, 6.0])
 cooldown = Array[float]([0.3, 0.3])

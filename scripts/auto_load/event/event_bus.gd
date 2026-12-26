@@ -5,7 +5,7 @@ extends Node
 signal damage_dealt(target: Node, result: DamageResult)
 signal status_applied(target: Node, status_id: StringName, stacks: int)
 signal status_removed(target: Node, status_id: StringName)
-signal reaction_triggered(target: Node, reaction_id: StringName, position: Vector3)
+signal reaction_triggered(target: Node, reaction_id: StringName, position: Vector3, stacks: int)
 signal skill_cast(caster: Node, skill_id: StringName)
 signal entity_died(entity: Node, killer: Node)
 signal boss_fight_started(boss: Node)

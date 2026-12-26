@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/skills/enemy/moc/skills/scorpion_grab_skill.gd" id="1_skill"]
+[ext_resource type="PackedScene" uid="uid://cedkarbo7h0iw" path="res://scenes/skills/enemy/moc/instances/melee_hit.tscn" id="2_hit"]
+[ext_resource type="SpriteFrames" path="res://assets/monsters/moc/vfx/scorpion_frames.tres" id="3_vfx"]
+[ext_resource type="Resource" path="res://resources/combat/status/scorpion_clamp.tres" id="4_clamp"]
+[ext_resource type="Resource" path="res://resources/combat/status/scorpion_poison.tres" id="5_poison"]
+
+[node name="ScorpionGrabSkill" type="Node"]
+script = ExtResource("1_skill")
+clamp_status = ExtResource("4_clamp")
+poison_status = ExtResource("5_poison")
+attack_anim = "grab"
+hit_times = Array[float]([0.286])
+reach = 1.2
+hit_scene = ExtResource("2_hit")
+hit_height = 0.6
+vfx_frames = ExtResource("3_vfx")
+vfx_anim = &"pincer_snap"

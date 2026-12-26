@@ -1,0 +1,146 @@
+{
+  "name": "Ma Hươu giai đoạn 1",
+  "frame_size": [
+    320,
+    320
+  ],
+  "pivot": [
+    160,
+    238
+  ],
+  "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+  ],
+  "animations": {
+    "idle": {
+      "file": "ghost_stag_idle.png",
+      "frames": 6,
+      "fps": 8,
+      "loop": true,
+      "hit_frames": [],
+      "note": "Đứng gù, thở nặng, tay dài chống gần chạm đất"
+    },
+    "walk": {
+      "file": "ghost_stag_walk.png",
+      "frames": 8,
+      "fps": 9,
+      "loop": true,
+      "hit_frames": [],
+      "note": "Lê bước nặng, tay chống đất so le với chân"
+    },
+    "charge_windup": {
+      "file": "ghost_stag_charge_windup.png",
+      "frames": 6,
+      "fps": 10,
+      "loop": false,
+      "hit_frames": [],
+      "note": "Ngửa gầm → sụp thấp, chĩa gạc, bấu vuốt xuống đất (báo trước cú lao)"
+    },
+    "charge": {
+      "file": "ghost_stag_charge.png",
+      "frames": 6,
+      "fps": 14,
+      "loop": true,
+      "hit_frames": [],
+      "note": "Phi bốn chi, gạc chĩa thẳng tới"
+    },
+    "gore": {
+      "file": "ghost_stag_gore.png",
+      "frames": 7,
+      "fps": 14,
+      "loop": false,
+      "hit_frames": [
+        3
+      ],
+      "note": "Cúi xúc rồi hất gạc lên, húc văng mục tiêu ra xa (khung trúng: 3)"
+    },
+    "claw": {
+      "file": "ghost_stag_claw.png",
+      "frames": 8,
+      "fps": 14,
+      "loop": false,
+      "hit_frames": [
+        3,
+        5
+      ],
+      "note": "Cào hai nhát chéo: tay phải rồi tay trái (khung trúng: 3 và 5)"
+    },
+    "stomp": {
+      "file": "ghost_stag_stomp.png",
+      "frames": 8,
+      "fps": 12,
+      "loop": false,
+      "hit_frames": [
+        5
+      ],
+      "note": "Co chân cao rồi dậm guốc, chấn đất (khung chạm: 5)"
+    },
+    "teleport_out": {
+      "file": "ghost_stag_teleport_out.png",
+      "frames": 7,
+      "fps": 14,
+      "loop": false,
+      "hit_frames": [],
+      "note": "Co người ôm tay, tan thành khói rêu"
+    },
+    "teleport_in": {
+      "file": "ghost_stag_teleport_in.png",
+      "frames": 6,
+      "fps": 14,
+      "loop": false,
+      "hit_frames": [],
+      "note": "Hiện ra sau lưng mục tiêu, hai vuốt giơ cao — nối thẳng vào claw / slam"
+    },
+    "slam": {
+      "file": "ghost_stag_slam.png",
+      "frames": 7,
+      "fps": 14,
+      "loop": false,
+      "hit_frames": [
+        3
+      ],
+      "note": "Đập hai tay xuống từ trên cao (khung trúng: 3)"
+    },
+    "root_cast": {
+      "file": "ghost_stag_root_cast.png",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "hit_frames": [
+        3
+      ],
+      "note": "Cắm hai tay xuống đất gọi rễ (khung chạm: 3, giữ tới 6)"
+    },
+    "enrage": {
+      "file": "ghost_stag_enrage.png",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "hit_frames": [],
+      "note": "Thu người → ưỡn ngực dang tay gầm, lõi ngực bừng sáng"
+    },
+    "hurt": {
+      "file": "ghost_stag_hurt.png",
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "hit_frames": [],
+      "note": "Giật ngửa ra sau"
+    },
+    "death": {
+      "file": "ghost_stag_death.png",
+      "frames": 8,
+      "fps": 8,
+      "loop": false,
+      "hit_frames": [],
+      "note": "Ngửa → khuỵu gối → đổ sấp"
+    }
+  }
+}

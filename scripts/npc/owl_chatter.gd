@@ -12,6 +12,7 @@ const F_BOAR_AREA := "owl_chat.boar_area"
 const F_FIRST_LEVEL_UP := "owl_chat.first_level_up"
 const F_AFTER_CITY_LORD := "owl_chat.after_city_lord"
 const F_FIRST_COMBO_4 := "owl_chat.first_basic_combo_4"
+const F_REPORT := "owl_chat.report.%s"   # đã nhắc về báo cáo nhiệm vụ này
 
 const F_DISCOVERED_B := "discovered.moc_trade_hamlet"
 const F_DISCOVERED_C := "discovered.moc_city"
@@ -32,6 +33,7 @@ const LINE_LEAD_WAY := "Hãy đi lối này để thực hiện sứ mệnh củ
 const LINE_BOAR_AREA := "Đây là khu vực sinh sôi của loài động vật này. Có thể giết chúng để lấy thêm kinh nghiệm cho chiến đấu"
 const LINE_FIRST_LEVEL_UP := "Hãy thử sử dụng điểm kĩ năng của ngươi thu nhận các chiêu thức mới xem"
 const LINE_AFTER_CITY_LORD := "Tên con người đấy nói nhiều thật sự."
+const LINE_REPORT := "Xong việc rồi đấy. Về gặp [hl]%s[/hl] mà báo cáo đi."
 const LINE_FIRST_COMBO_4 := "Khoảng thời gian khi đòn đánh vừa được tung có thể sử dụng lộn để né. Hãy tận dụng nó"
 
 ## Tọa độ mốc chính trong levels/level1/wood.tscn:
@@ -62,6 +64,8 @@ var _wrong_way_cd := 0.0
 var _lead_cd := 12.0
 var _intro_wait := -1.0
 var _is_fishing := false
+## Nhiệm vụ vừa xong việc, chờ lúc cú nói được (hết trận boss, hết thoại…) thì nhắc về báo cáo.
+var _reports: Array[QuestData] = []
 
 func _ready() -> void:
 	_companion = get_parent() as Companion
@@ -70,6 +74,7 @@ func _ready() -> void:
 	EventBus.fishing_started.connect(_on_fishing_started)
 	EventBus.fishing_state_changed.connect(_on_fishing_state_changed)
 	EventBus.flag_changed.connect(_on_flag_changed)
+	EventBus.quest_progress_changed.connect(_on_quest_progress)
 	call_deferred("_bind_scene")
 
 func _bind_scene() -> void:
@@ -145,6 +150,8 @@ func _process(delta: float) -> void:
 	if not _can_chatter():
 		return
 
+	if _check_report():
+		return
 	if _check_fishing_spot():
 		return
 	if _check_boar_area():
@@ -162,6 +169,22 @@ func _on_flag_changed(flag: String, value: Variant) -> void:
 	if flag == F_HUD_TUTORIAL_DONE and bool(value) and not WorldState.is_set(F_AFTER_INTRO) \
 			and not WorldState.is_set(F_BEE_TUTORIAL_DONE):
 		_intro_wait = INTRO_DELAY_AFTER_HUD
+
+func _on_quest_progress(quest: QuestData) -> void:
+	if not _reports.has(quest) and not WorldState.is_set(F_REPORT % quest.id) \
+			and QuestManager.get_report_npc(quest) != &"":
+		_reports.append(quest)
+
+func _check_report() -> bool:
+	while not _reports.is_empty():
+		var quest: QuestData = _reports.pop_front()
+		var npc := QuestManager.get_report_npc(quest)      # hỏi lại: có thể đã trả trong lúc chờ
+		if npc == &"" or not QuestManager.is_shown(quest):
+			continue
+		WorldState.set_flag(F_REPORT % quest.id, true)
+		_say(LINE_REPORT % DialogManager.npc_name(npc))
+		return true
+	return false
 
 func _on_leveled_up(_level: int, _points: int) -> void:
 	if WorldState.is_set(F_FIRST_LEVEL_UP):

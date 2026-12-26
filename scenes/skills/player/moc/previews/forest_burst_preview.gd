@@ -22,7 +22,6 @@ func _build() -> float:
 	add_child(_field)
 	_field.set_physics_process(false)            # phần này dò và đẩy quái thật trong map
 	_field._next_fade_check = ForestField.NEVER  # không cần vẽ thưa cây che người
-	_field._shed = true                          # lá rụng do _wilt() gọi, theo nhịp của preview
 	var n := ceili((d.get_max_radius(level) + 1.0) / 0.8)
 	for x in range(-n, n + 1):                   # đất phẳng: khỏi dò tia tìm mặt đất
 		for z in range(-n, n + 1):
@@ -35,7 +34,7 @@ func _build() -> float:
 	if not d.charge_at.is_empty():
 		t += d.charge_at.back()
 	t += maxf(d.full_burst_delay, 0.0) + d.burst_impact_time
-	# ForestField tự tan ở zone_time, phải héo xong trước đó.
+	# Không đứng lâu hơn rừng thật trong game.
 	var stand := minf(stand_time, d.get_zone_time(level) - _field.wither_time - _field.sink_time - 0.1)
 	at(t, _burst.bind(d, stand))
 	at(t + stand, _field._shed_leaves)

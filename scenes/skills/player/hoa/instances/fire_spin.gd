@@ -4,7 +4,7 @@ extends SkillEntity
 ## Lốc lửa HOA-03 tại điểm nhắm. Số liệu đọc từ FireSpinSkillData theo cấp.
 ## Hình: vòng đất nằm phẳng (ground, Billboard tắt) + cột lửa billboard do code rải quanh mép.
 ## telegraph (tùy chọn) → rise → loop (gây đòn suốt rise + loop) → fade + Bùng nổ → tự xóa.
-## collapse(true): nhấn lại skill → lốc siết lại rồi nổ sớm.
+## collapse(true): nhấn lại skill → lốc siết, kéo quái vào tâm, cột lửa giáng xuống rồi Bùng nổ.
 
 signal finished
 
@@ -38,6 +38,24 @@ enum Side { OUT, WALL, IN }
 @export var squeeze_scale := 0.6
 @export var squeeze_time := 0.15
 
+@export_group("Cột lửa từ trời (nhấn lại)")
+## effects/fire_spin_column.tscn: AnimatedSprite3D dùng sheet 8-bit + bảng màu.
+@export var column_scene: PackedScene
+## effects/ember_stream.tscn: đốm lửa xoáy vào tâm lúc kéo quái.
+@export var stream_scene: PackedScene
+## Khung cột chạm đất (0 = khung đầu). Các khung trước đó là lúc cột đang rơi.
+@export var column_land_frame := 3
+## Nứt đất và vòng nổ dưới chân cột (HOA-02_frames.tres).
+@export var strike_ground_frames: SpriteFrames
+@export var strike_ember: Texture2D
+## Vòng lửa văng ra tới tỉ lệ bán kính này khi cột chạm đất.
+@export var strike_push_scale := 1.35
+@export var strike_glow_radius := 3.9
+@export var strike_hitstop := 0.06
+@export var strike_shake := 0.2
+@export var strike_shake_time := 0.25
+@export var strike_sound: StringName = &"hellfire_explode"
+
 @export_group("Băng qua")
 ## Frames chứa anim cross_hit (sheet cũ HOA-03_frames.tres).
 @export var cross_frames: SpriteFrames
@@ -65,6 +83,7 @@ var _cross_cd := {}               # owner -> giây còn lại
 var _pillar_root: Node3D
 var _pillars: Array[AnimatedSprite3D] = []
 var _pillar_dirs: Array[Vector3] = []
+var _pulls: Array[Dictionary] = []    # {body, dir, dist, done, t}
 
 func _ready() -> void:
 	_d = data as FireSpinSkillData
@@ -95,11 +114,16 @@ func _start() -> void:
 func is_ending() -> bool:
 	return _ending
 
+## Phần thời gian lốc còn lại (1 → 0): ô skill vẽ vòng xanh báo còn nhấn lại được.
+func time_ratio() -> float:
+	return clampf(_time_left / maxf(_d.get_duration(level), 0.01), 0.0, 1.0) if _d and not _ending else 0.0
+
 func _process(delta: float) -> void:
 	if _pillar_root and spin_speed != 0.0:
 		_pillar_root.rotate_y(deg_to_rad(spin_speed) * delta)
 
 func _physics_process(delta: float) -> void:
+	_move_pulled(delta)
 	for k in _cross_cd.keys():
 		_cross_cd[k] -= delta
 		if _cross_cd[k] <= 0.0:
@@ -115,28 +139,139 @@ func _physics_process(delta: float) -> void:
 	if _time_left <= 0.0:
 		collapse(false)
 
-## Kết thúc lốc: (siết) → Bùng nổ → fade → tự xóa.
+## Kết thúc lốc. Tự tan: Bùng nổ → fade → tự xóa. Nhấn lại: thêm kéo quái và cột lửa trước đó.
 func collapse(early := true) -> void:
 	if _ending:
 		return
 	_ending = true
 	_active = false
 	finished.emit()
-	if early and squeeze_scale < 1.0:
-		var tw := create_tween()
-		tw.tween_method(_set_squeeze, 1.0, squeeze_scale, squeeze_time) \
-			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
-		await tw.finished
+	if early:
+		await _strike()
 		if not is_inside_tree():
 			return
+	else:
+		_play(ground, fade_anim)
+		_fade_pillars(fade_spread)
 	var src: Node = caster if is_instance_valid(caster) else null
 	BurnBurst.detonate_area(self, global_position + Vector3.UP * probe_height,
-		_radius * _squeeze + _half_wall, src, _mask, data.id, _d.burst_mult)
-	_play(ground, fade_anim)
-	_fade_pillars()
+		_radius + _half_wall, src, _mask, data.id, _d.burst_mult)
 	await wait(_fade_total())
 	if is_inside_tree():
 		queue_free()
+
+# ---------- Nhấn lại: kéo quái + cột lửa ----------
+
+## Siết lốc và kéo quái → cột lửa rơi → chạm đất gây đòn → chờ strike_burst_delay (collapse() cho nổ).
+func _strike() -> void:
+	_start_pull()
+	if squeeze_scale < 1.0:
+		create_tween().tween_method(_set_squeeze, 1.0, squeeze_scale, squeeze_time) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	var column: AnimatedSprite3D = null
+	var fall := 0.0
+	if column_scene:
+		column = column_scene.instantiate() as AnimatedSprite3D
+		column.hide()
+		add_child(column)
+		fall = column_land_frame / maxf(column.sprite_frames.get_animation_speed(column.animation), 1.0)
+	await wait(maxf(_d.strike_time - fall, 0.0))
+	if not is_inside_tree():
+		return
+	if column:
+		_drop_column(column)
+	await wait(minf(fall, _d.strike_time))
+	if not is_inside_tree():
+		return
+	_strike_hit()
+	await wait(_d.strike_burst_delay)
+
+## Shader của cột không tự quay về camera: xoay theo camera một lần (góc camera cố định).
+## Nhích về phía camera để cột phủ lên quái đang tụm ở tâm mà không lệch chỗ trên màn hình.
+func _drop_column(column: AnimatedSprite3D) -> void:
+	column.show()
+	var cam := get_viewport().get_camera_3d()
+	if cam:
+		var b := cam.global_basis.orthonormalized()
+		column.global_basis = b
+		column.global_position = global_position + b.z * 1.5
+	column.animation_finished.connect(column.queue_free)
+	column.play()
+
+func _strike_hit() -> void:
+	var at := global_position + Vector3.UP * probe_height
+	var b := AreaBlast.new()
+	b.source = caster if is_instance_valid(caster) else null
+	b.skill_id = data.id
+	b.element = data.element
+	b.power = _d.get_strike_power(level)
+	b.radius = _radius + _half_wall              # theo vòng gốc: boss không bị kéo vẫn trúng
+	b.secondary_ratio = 1.0
+	b.mask = _mask
+	b.statuses = _burn_list(_d.strike_burn_stacks)
+	b.detonate(self, at)
+
+	# Vòng lửa văng ra rồi tắt
+	create_tween().tween_method(_set_squeeze, _squeeze, strike_push_scale, 0.3) \
+		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_play(ground, fade_anim)
+	_fade_pillars(0.0)
+	_ground_fx(&"crack_heavy", 1.15)
+	_ground_fx(&"blast_ground", 1.7)
+	ReactionFx.glow(get_parent(), at + Vector3.UP * 0.6, strike_glow_radius, Color(ReactionFx.FIRE_GLOW, 0.8),
+		[[Color(ReactionFx.FIRE_GLOW, 0.0), 0.36]])
+	if strike_ember:
+		Vfx.burst(get_parent(), strike_ember, at, 32, 5.0, 0.9, 0.25)
+	AudioManager.play_at(strike_sound, global_position)
+	shake_camera(strike_shake, strike_shake_time)
+	ScreenFX.hitstop(strike_hitstop)
+
+func _ground_fx(anim: StringName, size: float) -> void:
+	if strike_ground_frames == null or not strike_ground_frames.has_animation(anim):
+		return
+	var s := Vfx.make_sprite(strike_ground_frames, anim, 0.03125, Vector2.ZERO, false)
+	s.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
+	s.render_priority = -1
+	add_child(s)
+	lay_flat(s, 0.03)
+	s.scale = Vector3.ONE * size
+	s.play(anim)
+	s.animation_finished.connect(s.queue_free)
+
+func _start_pull() -> void:
+	var finder := AreaBlast.new()                  # chỉ mượn find_targets
+	finder.source = caster if is_instance_valid(caster) else null
+	finder.radius = _radius + _d.pull_margin
+	finder.mask = _mask
+	var seen := {}
+	for hurt in finder.find_targets(self, global_position + Vector3.UP * probe_height):
+		var body := hurt.owner as CharacterBody3D
+		if body == null or seen.has(body):
+			continue
+		seen[body] = true
+		if body.has_method(&"is_stagger_immune") and body.call(&"is_stagger_immune"):
+			continue
+		var to := global_position - body.global_position
+		to.y = 0.0
+		var dist := to.length() - _d.pull_min_distance
+		if dist > 0.01:
+			_pulls.append({body = body, dir = to.normalized(), dist = dist, done = 0.0, t = 0.0})
+	if stream_scene:
+		var stream := stream_scene.instantiate() as EmberStream
+		get_parent().add_child(stream)
+		stream.swirl_in(global_position, finder.radius, _d.pull_time)
+
+## Kéo nhanh lúc đầu, chậm dần khi tới tâm. Gặp tường hay quái khác thì dừng.
+func _move_pulled(delta: float) -> void:
+	for p in _pulls:
+		if p.t >= _d.pull_time or not is_instance_valid(p.body):
+			continue
+		p.t += delta
+		var k := 1.0 - pow(1.0 - clampf(p.t / maxf(_d.pull_time, 0.01), 0.0, 1.0), 3.0)
+		var step: float = p.dist * k - p.done
+		p.done += step
+		if (p.body as CharacterBody3D).move_and_collide(p.dir * step):
+			p.t = _d.pull_time
 
 # ---------- Dò mục tiêu ----------
 
@@ -258,11 +393,11 @@ func _on_pillar_finished(p: AnimatedSprite3D) -> void:
 	elif p.animation == fade_anim:
 		p.visible = false
 
-func _fade_pillars() -> void:
+func _fade_pillars(spread: float) -> void:
 	for p in _pillars:
 		if not p.visible:
 			continue
-		get_tree().create_timer(randf() * fade_spread, false).timeout.connect(
+		get_tree().create_timer(randf() * spread, false).timeout.connect(
 			func(): if is_instance_valid(p): _play(p, fade_anim))
 
 func _fade_total() -> float:

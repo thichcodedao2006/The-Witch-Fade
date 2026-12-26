@@ -102,6 +102,11 @@
 [ext_resource type="Resource" path="res://resources/audio/cues/footsteps/step_dirt.tres" id="c_step_dirt"]
 [ext_resource type="Resource" path="res://resources/audio/cues/footsteps/step_dungeon.tres" id="c_step_dungeon"]
 [ext_resource type="Resource" path="res://resources/audio/cues/footsteps/step_grass.tres" id="c_step_grass"]
+[ext_resource type="Resource" path="res://resources/audio/cues/reaction/reaction_burst_s.tres" id="c_reaction_burst_s"]
+[ext_resource type="Resource" path="res://resources/audio/cues/reaction/reaction_burst_m.tres" id="c_reaction_burst_m"]
+[ext_resource type="Resource" path="res://resources/audio/cues/reaction/reaction_burst_l.tres" id="c_reaction_burst_l"]
+[ext_resource type="Resource" path="res://resources/audio/cues/reaction/reaction_plant_burn.tres" id="c_reaction_plant_burn"]
+[ext_resource type="Resource" path="res://resources/audio/cues/reaction/reaction_toxic_gas.tres" id="c_reaction_toxic_gas"]
 
 [sub_resource type="Resource" id="Resource_5eott"]
 script = ExtResource("2_cue")
@@ -121,6 +126,11 @@ metadata/_custom_type_script = "uid://db4u6jdu8mgbc"
 [resource]
 script = ExtResource("1_lib")
 cues = Dictionary[StringName, ExtResource("2_cue")]({
+&"reaction_burst_s": ExtResource("c_reaction_burst_s"),
+&"reaction_burst_m": ExtResource("c_reaction_burst_m"),
+&"reaction_burst_l": ExtResource("c_reaction_burst_l"),
+&"reaction_plant_burn": ExtResource("c_reaction_plant_burn"),
+&"reaction_toxic_gas": ExtResource("c_reaction_toxic_gas"),
 &"HOA-01": ExtResource("c_hoa_01_flamethrower"),
 &"HOA-03": ExtResource("c_hoa_03_fire_spin"),
 &"HOA-03_shrink": ExtResource("c_hoa_03_shrink"),
@@ -129,7 +139,7 @@ cues = Dictionary[StringName, ExtResource("2_cue")]({
 &"HOA-02_explode": ExtResource("c_hoa_02_explode"),
 &"HOA-07_explode": ExtResource("c_hoa_07_explode"),
 &"hellfire_explode": ExtResource("c_hoa_hellfire_explode"),
-&"HOA-09": ExtResource("c_hoa_09_fire_fist"),
+&"hoa_fist_explode": ExtResource("c_hoa_09_fire_fist"),
 &"MOC-01": ExtResource("c_moc_01_vine_whip"),
 &"MOC-01_hit": ExtResource("c_moc_01_hit"),
 &"MOC-02": ExtResource("c_moc_02_root_bind"),

@@ -1,7 +1,17 @@
 [gd_scene format=3 uid="uid://cm4ikn05f4gu3"]
 
 [ext_resource type="Script" uid="uid://7y8eth8m6bcf" path="res://scenes/skills/player/hoa/instances/flamethrower.gd" id="1_flame"]
-[ext_resource type="SpriteFrames" uid="uid://c1qlcavpaba7i" path="res://assets/vfx/hoa/HOA-01/HOA-01_stream_frames.tres" id="2_4bu8v"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/hoa/HOA-01/HOA-01_stream_long_frames.tres" id="2_4bu8v"]
+[ext_resource type="Shader" path="res://assets/shaders/vfx/sprite_palette_unlit.gdshader" id="3_pshader"]
+[ext_resource type="Texture2D" uid="uid://bxp1lwy0wfysh" path="res://assets/vfx/hoa/HOA-01/spritesheets_idx/HOA-01_stream_long.png" id="4_idx"]
+[ext_resource type="Texture2D" uid="uid://bc4uwavehpeho" path="res://assets/vfx/hoa/HOA-01/spritesheets_idx/palette.png" id="5_pal"]
+
+[sub_resource type="ShaderMaterial" id="Mat_flame"]
+render_priority = 0
+shader = ExtResource("3_pshader")
+shader_parameter/sprite_texture = ExtResource("4_idx")
+shader_parameter/palette = ExtResource("5_pal")
+shader_parameter/palette_row = 0
 
 [node name="Flamethrower" type="Node3D" unique_id=952231047 node_paths=PackedStringArray("visual", "flame")]
 script = ExtResource("1_flame")
@@ -11,7 +21,8 @@ flame = NodePath("Visual/Flame")
 [node name="Visual" type="Node3D" parent="." unique_id=1326121811]
 
 [node name="Flame" type="AnimatedSprite3D" parent="Visual" unique_id=982766322]
-offset = Vector2(81, 0)
+material_override = SubResource("Mat_flame")
+offset = Vector2(117, 0)
 pixel_size = 0.03125
 alpha_cut = 1
 texture_filter = 0

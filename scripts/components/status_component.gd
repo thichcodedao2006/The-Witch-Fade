@@ -49,6 +49,8 @@ func _physics_process(delta: float) -> void:
 # ---------- Áp / gỡ ----------
 
 func apply(data: StatusData, source: Node, stacks := 1, duration_mult := 1.0) -> void:
+	if _health and _health.is_dead:             # đòn kết liễu không để lại hiệu ứng trên xác
+		return
 	if is_boss:
 		match data.boss_rule:
 			Constants.BossRule.IMMUNE:

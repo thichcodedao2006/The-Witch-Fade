@@ -1,0 +1,218 @@
+{
+  "claw_slash": {
+    "file": "claw_slash.png",
+    "code": "GHOST-01",
+    "used_by": "ghost_stag",
+    "frame_size": [
+      96,
+      64
+    ],
+    "pivot": [
+      48,
+      32
+    ],
+    "frames": 6,
+    "fps": 20,
+    "loop": false,
+    "layer": "front",
+    "note": "bốn vệt vuốt chéo, cho claw và slam"
+  },
+  "gore_arc": {
+    "file": "gore_arc.png",
+    "code": "GHOST-01",
+    "used_by": "ghost_stag",
+    "frame_size": [
+      96,
+      80
+    ],
+    "pivot": [
+      56,
+      50
+    ],
+    "frames": 6,
+    "fps": 18,
+    "loop": false,
+    "layer": "front",
+    "note": "vệt gạc hất ngược lên, dằm gỗ văng"
+  },
+  "claw_hit": {
+    "file": "claw_hit.png",
+    "code": "GHOST-01",
+    "used_by": "ghost_stag",
+    "frame_size": [
+      64,
+      48
+    ],
+    "pivot": [
+      32,
+      24
+    ],
+    "frames": 5,
+    "fps": 18,
+    "loop": false,
+    "layer": "front",
+    "note": "trúng đòn vuốt / gạc"
+  },
+  "vanish": {
+    "file": "vanish.png",
+    "code": "GHOST-02",
+    "used_by": "ghost_stag",
+    "frame_size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      78
+    ],
+    "frames": 8,
+    "fps": 14,
+    "loop": false,
+    "layer": "front",
+    "note": "khói rêu nuốt thân lúc biến mất"
+  },
+  "behind_mark": {
+    "file": "behind_mark.png",
+    "code": "GHOST-02",
+    "used_by": "ghost_stag",
+    "frame_size": [
+      80,
+      40
+    ],
+    "pivot": [
+      40,
+      20
+    ],
+    "frames": 6,
+    "fps": 10,
+    "loop": true,
+    "layer": "ground",
+    "note": "bóng gạc dưới đất sau lưng người chơi: dấu báo trước, lặp tới khi hiện ra"
+  },
+  "appear": {
+    "file": "appear.png",
+    "code": "GHOST-02",
+    "used_by": "ghost_stag",
+    "frame_size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      78
+    ],
+    "frames": 7,
+    "fps": 14,
+    "loop": false,
+    "layer": "front",
+    "note": "lá xoáy gom lại rồi hiện hình"
+  },
+  "stomp_shock": {
+    "file": "stomp_shock.png",
+    "code": "GHOST-03",
+    "used_by": "ghost_stag",
+    "frame_size": [
+      176,
+      80
+    ],
+    "pivot": [
+      88,
+      40
+    ],
+    "frames": 8,
+    "fps": 16,
+    "loop": false,
+    "layer": "ground",
+    "note": "đất nứt + vòng bụi quanh điểm guốc chạm"
+  },
+  "pincer_snap": {
+    "file": "pincer_snap.png",
+    "code": "SCORP-01",
+    "used_by": "scorpion",
+    "frame_size": [
+      68,
+      44
+    ],
+    "pivot": [
+      50,
+      22
+    ],
+    "frames": 6,
+    "fps": 20,
+    "loop": false,
+    "layer": "front",
+    "note": "hai lưỡi thép khép lại"
+  },
+  "clamp_lock": {
+    "file": "clamp_lock.png",
+    "code": "SCORP-01",
+    "used_by": "scorpion",
+    "frame_size": [
+      80,
+      44
+    ],
+    "pivot": [
+      40,
+      22
+    ],
+    "frames": 6,
+    "fps": 10,
+    "loop": true,
+    "layer": "ground",
+    "note": "vòng răng thép dưới chân: mục tiêu đang bị khóa"
+  },
+  "tail_stab": {
+    "file": "tail_stab.png",
+    "code": "SCORP-02",
+    "used_by": "scorpion",
+    "frame_size": [
+      64,
+      72
+    ],
+    "pivot": [
+      40,
+      50
+    ],
+    "frames": 6,
+    "fps": 20,
+    "loop": false,
+    "layer": "front",
+    "note": "vệt nọc đâm chéo xuống, phát một lần cho mỗi nhịp siết (khung 3 và 5 của sting)"
+  },
+  "venom_splash": {
+    "file": "venom_splash.png",
+    "code": "SCORP-02",
+    "used_by": "scorpion",
+    "frame_size": [
+      72,
+      48
+    ],
+    "pivot": [
+      36,
+      34
+    ],
+    "frames": 7,
+    "fps": 16,
+    "loop": false,
+    "layer": "front",
+    "note": "độc bắn tóe ở nhịp siết cuối"
+  },
+  "poisoned": {
+    "file": "poisoned.png",
+    "code": "SCORP-02",
+    "used_by": "scorpion",
+    "frame_size": [
+      40,
+      42
+    ],
+    "pivot": [
+      20,
+      38
+    ],
+    "frames": 8,
+    "fps": 10,
+    "loop": true,
+    "layer": "front",
+    "note": "bọt độc tím bay trên đầu khi trúng độc"
+  }
+}

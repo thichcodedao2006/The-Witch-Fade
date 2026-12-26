@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://d2f4167bvr4in" path="res://scenes/enemy/moc/wolf.tscn" id="5_wolf"]
 [ext_resource type="Script" uid="uid://blyyesq6feu50" path="res://scenes/area/enemy_group.gd" id="6_group"]
 [ext_resource type="PackedScene" path="res://scenes/enemy/moc/wolf_alpha.tscn" id="7_alpha"]
+[ext_resource type="PackedScene" uid="uid://c0kbmqlr72pvh" path="res://scenes/enemy/moc/scorpion.tscn" id="8_scorpion"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Sky_mat"]
 sky_top_color = Color(0.32, 0.45, 0.38, 1)
@@ -58,9 +59,10 @@ size = Vector3(1, 6, 60)
 [sub_resource type="BoxShape3D" id="Shape_wall_z"]
 size = Vector3(60, 6, 1)
 
-[node name="WolfTest" type="Node3D" unique_id=270893191 node_paths=PackedStringArray("pack", "player", "help_label")]
+[node name="WolfTest" type="Node3D" unique_id=270893191 node_paths=PackedStringArray("pack", "scorpions", "player", "help_label")]
 script = ExtResource("1_test")
 pack = NodePath("Enemies/WolfPack")
+scorpions = NodePath("Enemies/Scorpions")
 player = NodePath("Player")
 help_label = NodePath("TestUI/Help")
 
@@ -137,6 +139,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -5)
 
 [node name="LoneWolf" parent="Enemies" unique_id=1406512885 instance=ExtResource("5_wolf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 1.9, -10)
+
+[node name="Scorpions" type="Node3D" parent="Enemies" unique_id=905114234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 10)
+script = ExtResource("6_group")
+
+[node name="Scorpion" parent="Enemies/Scorpions" unique_id=905114235 instance=ExtResource("8_scorpion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 
 [node name="HUD" parent="." unique_id=574769696 instance=ExtResource("4_hud")]
 

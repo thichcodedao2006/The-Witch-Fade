@@ -1,0 +1,4 @@
+{
+  "_palette": { "path": "res://assets/vfx/hoa/HOA-01/spritesheets_idx/palette.png", "colors": [8] },
+  "HOA-01_stream_long.png": { "src": "res://assets/vfx/hoa/HOA-01/spritesheets/HOA-01_stream_long.png", "row": 0, "src_cell": [240, 240], "cell": [240, 92], "origin": [0, 74], "offset_delta": [0, 0] }
+}

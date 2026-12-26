@@ -15,10 +15,17 @@ extends ReactionData
 @export var stacks_per_tick := 1
 
 @export_group("VFX")
+## Vùng khí nằm trên đất: anim start → loop (vẽ cho bán kính 3 m).
+@export var zone_frames: SpriteFrames
+@export var sound: StringName = &"reaction_toxic_gas"
+## Tàn lửa bắn ra lúc độc bắt lửa.
+@export var ember_texture: Texture2D
 ## Ảnh một cụm khói (lấy vùng puff_region nếu ảnh là sprite sheet).
 @export var puff_texture: Texture2D
 ## Vùng cắt trong puff_texture. Kích thước 0 = dùng cả ảnh.
 @export var puff_region := Rect2()
+## Số khung xếp ngang trong ảnh khói (hạt chạy hết các khung trong đời của nó).
+@export var puff_frames := 1
 @export var color := Color(0.55, 0.9, 0.35, 0.65)
 @export var puff_size := 1.4
 @export var puff_amount := 28

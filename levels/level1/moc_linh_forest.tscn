@@ -1051,6 +1051,12 @@ script = ExtResource("92_quest_target")
 quest_id = &"mq_moc_06a"
 objective_index = 0
 
+[node name="Target_06A_Report" type="Marker3D" parent="MQ_MOC_06A"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 290.2, 2.2, 44.5)
+script = ExtResource("92_quest_target")
+quest_id = &"mq_moc_06a"
+show_on_turn_in = true
+
 [node name="Target_06A_BoarPack" type="Marker3D" parent="MQ_MOC_06A" unique_id=1894513208]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 281, 2.2, 49)
 script = ExtResource("92_quest_target")

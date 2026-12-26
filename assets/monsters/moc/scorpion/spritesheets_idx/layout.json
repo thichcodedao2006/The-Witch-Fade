@@ -1,0 +1,11 @@
+{
+  "_palette": { "path": "res://assets/monsters/moc/scorpion/spritesheets_idx/palette.png", "colors": [47] },
+  "scorpion_idle.png": { "src": "res://assets/monsters/moc/scorpion/scorpion_idle.png", "row": 0, "src_cell": [160, 160], "cell": [114, 112], "origin": [23, 24], "offset_delta": [0, 0] },
+  "scorpion_walk.png": { "src": "res://assets/monsters/moc/scorpion/scorpion_walk.png", "row": 0, "src_cell": [160, 160], "cell": [116, 110], "origin": [22, 25], "offset_delta": [0, 0] },
+  "scorpion_claw.png": { "src": "res://assets/monsters/moc/scorpion/scorpion_claw.png", "row": 0, "src_cell": [160, 160], "cell": [134, 118], "origin": [13, 21], "offset_delta": [0, 0] },
+  "scorpion_grab.png": { "src": "res://assets/monsters/moc/scorpion/scorpion_grab.png", "row": 0, "src_cell": [160, 160], "cell": [126, 112], "origin": [17, 24], "offset_delta": [0, 0] },
+  "scorpion_hold.png": { "src": "res://assets/monsters/moc/scorpion/scorpion_hold.png", "row": 0, "src_cell": [160, 160], "cell": [118, 108], "origin": [21, 26], "offset_delta": [0, 0] },
+  "scorpion_sting.png": { "src": "res://assets/monsters/moc/scorpion/scorpion_sting.png", "row": 0, "src_cell": [160, 160], "cell": [122, 110], "origin": [19, 25], "offset_delta": [0, 0] },
+  "scorpion_hurt.png": { "src": "res://assets/monsters/moc/scorpion/scorpion_hurt.png", "row": 0, "src_cell": [160, 160], "cell": [114, 110], "origin": [23, 25], "offset_delta": [0, 0] },
+  "scorpion_death.png": { "src": "res://assets/monsters/moc/scorpion/scorpion_death.png", "row": 0, "src_cell": [160, 160], "cell": [118, 120], "origin": [21, 20], "offset_delta": [0, 0] }
+}

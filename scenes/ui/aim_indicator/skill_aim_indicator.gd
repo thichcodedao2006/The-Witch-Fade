@@ -20,12 +20,15 @@ extends Node3D
 @export var edge_width := 0.08
 ## Độ dày vòng tầm (m).
 @export var range_width := 0.06
+## Đường chấm của LINE (SkillData.get_dotted_range): khoảng cách giữa hai chấm (m).
+@export var dot_gap := 0.45
 ## Số đoạn của một vòng tròn đầy.
 @export var segments := 64
 
 var _shape: SkillData.AreaShape = SkillData.AreaShape.NONE
 var _size := Vector2.ZERO
 var _range_m := 0.0
+var _dotted_m := 0.0
 var _range: MeshInstance3D
 var _area: MeshInstance3D
 var _fill_mat: StandardMaterial3D
@@ -48,7 +51,8 @@ func show_for(data: SkillData, level: int) -> void:
 	_shape = data.area_shape
 	_size = data.get_area_size(level)
 	_range_m = data.target_range
-	var key := "%d|%s|%s" % [_shape, _size, _range_m]
+	_dotted_m = data.get_dotted_range()
+	var key := "%d|%s|%s|%s" % [_shape, _size, _range_m, _dotted_m]
 	if key != _key:                              # chỉ dựng lại mesh khi đổi skill / cấp
 		_key = key
 		_range.mesh = _ring_mesh(_range_m) if _range_m > 0.0 else null
@@ -102,6 +106,8 @@ func _area_mesh() -> ArrayMesh:
 			edge.append_array(_rect(-w * 0.5, w * 0.5, 0.0, ew))
 			edge.append_array(_rect(-w * 0.5, w * 0.5, length - ew, length))
 			_add(m, edge, _edge_mat)
+			if _dotted_m > length:
+				_add(m, _dots(length + dot_gap, _dotted_m), _range_mat)
 		SkillData.AreaShape.CONE:
 			var r := _size.x
 			var half := deg_to_rad(_size.y) * 0.5
@@ -116,6 +122,18 @@ func _area_mesh() -> ArrayMesh:
 		_:
 			return null
 	return m
+
+## Chấm dọc hướng nhắm từ z0, kết thúc bằng một vòng nhỏ tại z1.
+func _dots(z0: float, z1: float) -> PackedVector3Array:
+	const RING := 0.28
+	var v := PackedVector3Array()
+	var z := z0
+	while z < z1 - RING:
+		v.append_array(_rect(-0.04, 0.04, z - 0.06, z + 0.06))
+		z += dot_gap
+	for p in _arc(RING - range_width, RING, 0.0, TAU, 20):
+		v.append(p + Vector3(0.0, 0.0, z1))
+	return v
 
 func _ring_mesh(r: float) -> ArrayMesh:
 	var m := ArrayMesh.new()

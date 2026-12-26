@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/vfx/ember_stream.gd" id="1_stream"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_ember"]
+render_priority = 1
+transparency = 1
+cull_mode = 2
+no_depth_test = true
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+
+[node name="EmberStream" type="MultiMeshInstance3D"]
+material_override = SubResource("Mat_ember")
+script = ExtResource("1_stream")

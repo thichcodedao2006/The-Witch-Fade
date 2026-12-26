@@ -4,5 +4,5 @@
 
 [node name="FlamethrowerPreview" type="Node3D"]
 script = ExtResource("1_script")
-view_center = Vector3(0, 0.8, 0)
-view_distance = 15.0
+view_center = Vector3(1.2, 0.8, 0)
+view_distance = 17.0

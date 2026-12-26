@@ -1,0 +1,14 @@
+{
+ "palette": "res://assets/vfx/hoa/HOA-01/spritesheets_idx/palette.png",
+ "rows": 1,
+ "layout": "res://assets/vfx/hoa/HOA-01/spritesheets_idx/layout.json",
+ "sheets": [
+  {
+   "src": "res://assets/vfx/hoa/HOA-01/spritesheets/HOA-01_stream_long.png",
+   "dst": "res://assets/vfx/hoa/HOA-01/spritesheets_idx/HOA-01_stream_long.png",
+   "cell": 240,
+   "row": 0,
+   "crop": "symmetric"
+  }
+ ]
+}

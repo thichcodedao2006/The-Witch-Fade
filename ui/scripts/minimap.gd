@@ -14,28 +14,28 @@ const ICONS := {
 
 ## Dấu X "địa điểm cần làm" — vẽ bằng code (chưa có PNG). Nét trắng + viền tối, tô màu qua modulate.
 static var _x_icon: Texture2D
-## Chấm tròn dấu nhiệm vụ (loại "quest") — vẽ bằng code, tô đỏ qua modulate, vòng sóng tỏa ra quanh chấm.
-static var _dot_icon: Texture2D
+## Dấu chấm than nhiệm vụ (loại "quest"), thu nhỏ từ ảnh gốc 64 px. Vòng sóng (ring_color) tỏa ra quanh dấu.
+const QUEST_ICON := preload("res://assets/ui/Man_01_HUD/02_Minimap/MM_Icon_Quest.png")
+const QUEST_ICON_SIZE := 44
+static var _quest_icon: Texture2D
 ## Túi tiền của cửa hàng (loại "shop"), thu nhỏ từ ảnh gốc 64 px cho cân với các dấu khác.
 const SHOP_ICON := preload("res://assets/ui/Man_01_HUD/02_Minimap/MM_Icon_Shop.png")
 const SHOP_ICON_SIZE := 34
 static var _shop_icon: Texture2D
 
-## Icon theo loại dấu. "target" = dấu X, "quest" = chấm tròn có quầng, đều vẽ bằng code.
+## Icon theo loại dấu. "target" = dấu X vẽ bằng code.
 static func get_icon(kind: String) -> Texture2D:
 	if kind == "quest":
-		if _dot_icon == null:
-			_dot_icon = _make_dot_icon()
-		return _dot_icon
+		if _quest_icon == null:
+			_quest_icon = _shrink(QUEST_ICON, QUEST_ICON_SIZE)
+		return _quest_icon
 	if kind == "target":
 		if _x_icon == null:
 			_x_icon = _make_x_icon()
 		return _x_icon
 	if kind == "shop":
 		if _shop_icon == null:
-			var img := SHOP_ICON.get_image()
-			img.resize(SHOP_ICON_SIZE, SHOP_ICON_SIZE, Image.INTERPOLATE_LANCZOS)
-			_shop_icon = ImageTexture.create_from_image(img)
+			_shop_icon = _shrink(SHOP_ICON, SHOP_ICON_SIZE)
 		return _shop_icon
 	return ICONS.get(kind)
 
@@ -57,20 +57,10 @@ static func _make_x_icon(size := 40, half_w := 1.9, outline := 1.5) -> Texture2D
 			var edge := clampf(half_w + outline + 0.5 - d, 0.0, 1.0)    # viền tối cho dễ nhìn trên nền map
 			img.set_pixel(x, y, Color(0.08, 0.04, 0.04, edge * 0.95).lerp(Color.WHITE, fill))
 	return ImageTexture.create_from_image(img)
-## Chấm ~14 px: lõi trắng (tô màu qua modulate) + viền tối + quầng mờ bên ngoài.
-static func _make_dot_icon(size := 40, core_r := 6.5, outline := 1.5, glow_r := 13.0) -> Texture2D:
-	var img := Image.create(size, size, false, Image.FORMAT_RGBA8)
-	var c := Vector2(size, size) * 0.5
-	for y in size:
-		for x in size:
-			var d := Vector2(x + 0.5, y + 0.5).distance_to(c)
-			var fill := clampf(core_r + 0.5 - d, 0.0, 1.0)
-			var edge := clampf(core_r + outline + 0.5 - d, 0.0, 1.0)
-			var glow := pow(clampf(1.0 - (d - core_r) / (glow_r - core_r), 0.0, 1.0), 2.0) * 0.55
-			var col := Color(1, 1, 1, glow)                                   # quầng: cùng màu chấm
-			col = col.lerp(Color(0.1, 0.03, 0.03, 0.95), edge)               # viền tối
-			col = col.lerp(Color.WHITE, fill)                                 # lõi
-			img.set_pixel(x, y, col)
+## Thu nhỏ ảnh icon gốc cho cân với các dấu khác.
+static func _shrink(tex: Texture2D, size: int) -> Texture2D:
+	var img := tex.get_image()
+	img.resize(size, size, Image.INTERPOLATE_LANCZOS)
 	return ImageTexture.create_from_image(img)
 
 @export var map_texture: Texture2D: set = set_map_texture
@@ -102,12 +92,13 @@ static func _make_dot_icon(size := 40, core_r := 6.5, outline := 1.5, glow_r := 
 @export var ring_count := 2
 @export var ring_width := 2.5
 @export var ring_alpha := 0.9
+@export var ring_color := Color("#F5C542")
 @export_group("")
 
 
 @export_group("Mũi tên chỉ đường")
-## Dấu nhiệm vụ (chấm đỏ) nằm ngoài vòng minimap → thay bằng mũi tên ở mép, chỉ về phía nó.
-## Chỉ có trên minimap nhỏ; bản đồ lớn vẫn vẽ chấm đỏ đúng chỗ.
+## Dấu nhiệm vụ ("!") nằm ngoài vòng minimap → thay bằng mũi tên ở mép, chỉ về phía nó.
+## Chỉ có trên minimap nhỏ; bản đồ lớn vẫn vẽ dấu "!" đúng chỗ.
 @export var arrows_enabled := true
 ## Màu mũi tên: xanh ngọc dịu để nổi trên nền đất vàng / cỏ xanh của bản đồ; viền tối bao quanh.
 @export var arrow_color := Color("#5FC4D6")
@@ -167,7 +158,7 @@ func _draw_rings() -> void:
 		if not is_instance_valid(m) or not m.visible or not m.get_meta("ring", false):
 			continue
 		var center: Vector2 = m.position + m.texture.get_size() * 0.5 / zoom
-		draw_rings_at(_rings, center, m.modulate, 1.0 / zoom)
+		draw_rings_at(_rings, center, ring_color, 1.0 / zoom)
 
 ## Vẽ bộ vòng sóng quanh một điểm. unit = số đơn vị toạ độ của `ci` ứng với 1 px màn hình.
 ## Dùng chung cho minimap và bản đồ lớn (TWFWorldMap).
@@ -229,7 +220,7 @@ func set_player_heading(forward_xz: Vector2) -> void:
 	# xoay mượt thay vì giật 45° mỗi lần đổi hướng (hàm này được gọi mỗi frame)
 	_player_icon.rotation = lerp_angle(_player_icon.rotation, target, 0.3)
 
-## id: khoá tuỳ ý; kind: quest (chấm đỏ nhiệm vụ) | objective | quest_npc | checkpoint | enemy | new_quest | goal | target | shop
+## id: khoá tuỳ ý; kind: quest (dấu "!" nhiệm vụ) | objective | quest_npc | checkpoint | enemy | new_quest | goal | target | shop
 ## pinned: ra ngoài vòng thì dính ở mép (chỉ hướng cần đi).
 func set_marker(id: String, kind: String, world_xz: Vector2, pinned := false, tint := Color.WHITE) -> void:
 	var tex := get_icon(kind)
@@ -325,7 +316,7 @@ func _update() -> void:
 		var d := (p - pmap) * zoom              # khoảng cách trên màn hình (px)
 		var outside := d.length() > radius
 		if arrows_enabled and outside and m.get_meta("arrow", false):
-			# Ngoài vòng: ẩn chấm, vẽ mũi tên ở mép chỉ về phía nó.
+			# Ngoài vòng: ẩn dấu, vẽ mũi tên ở mép chỉ về phía nó.
 			m.visible = false
 			_arrows.append({"pos": c + d.normalized() * radius, "angle": d.angle(),
 				"dist": (m.get_meta("w") as Vector2).distance_to(_player)})
