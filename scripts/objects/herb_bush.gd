@@ -89,10 +89,10 @@ func _on_hit_received(_result: DamageResult, dealt: float) -> void:
 	_harvest_by_attack()
 
 
-func _on_interacted(_by: Node3D) -> void:
+func _on_interacted(by: Node3D) -> void:
 	if _harvested:
 		return
-	_harvest_directly()
+	_harvest_directly(by)
 
 
 func _harvest_by_attack() -> void:
@@ -104,13 +104,14 @@ func _harvest_by_attack() -> void:
 	harvested.emit(self)
 
 
-func _harvest_directly() -> void:
+func _harvest_directly(by: Node3D) -> void:
 	var inv := ItemInventory.of_player(get_tree())
 	if inv == null or inv.add(item_id, amount) <= 0:
 		return
 	_harvested = true
 	WorldState.set_flag(_bush_flag, true)
 	WorldState.set_flag(pickup_flag, true)
+	ItemFlyVfx.collect(get_parent(), item_id, global_position + Vector3.UP * 0.65, by)
 	_play_harvest_fx()
 	_set_harvested_state(false)
 	harvested.emit(self)

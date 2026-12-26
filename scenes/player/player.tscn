@@ -34,8 +34,8 @@
 [ext_resource type="Script" uid="uid://cx5axqwydxt15" path="res://scripts/shaders/hit_flash.gd" id="25_007i1"]
 [ext_resource type="Script" uid="uid://ood1otiv0faj" path="res://scripts/inventory/equipment_component.gd" id="28_equip"]
 [ext_resource type="PackedScene" uid="uid://cveg5g618gyn6" path="res://scenes/skills/player/hoa/skills/ember_skill.tscn" id="30_bbmj2"]
-[ext_resource type="Shader" uid="uid://g3vqdkv15ugw" path="res://assets/shaders/enemy/hit_flash_palette.gdshader" id="palette_shader"]
 [ext_resource type="Texture2D" uid="uid://bbr0jsaydto0k" path="res://assets/characters/new_witch/spritesheets_idx/palette.png" id="palette"]
+[ext_resource type="Shader" uid="uid://g3vqdkv15ugw" path="res://assets/shaders/enemy/hit_flash_palette.gdshader" id="palette_shader"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tffgl"]
 resource_local_to_scene = true

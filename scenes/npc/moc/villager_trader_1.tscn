@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://b3r8bwpvfeod3" path="res://scenes/npc/npc_base.tscn" id="1_24mt2"]
+[ext_resource type="Script" uid="uid://5ovg3aj7e1ly" path="res://scripts/npc/land/land_npc.gd" id="2_r8p8u"]
+[ext_resource type="AnimationLibrary" uid="uid://3ndgj3r186hn" path="res://assets/characters/npc_v1/NPC07_phu_thuong_1/animations/phu_thuong_1_animations.tres" id="3_11oug"]
+[ext_resource type="Texture2D" uid="uid://dsdh5f6wduuha" path="res://assets/characters/npc_v1/NPC07_phu_thuong_1/spritesheets_idx/phu_thuong_1_spritesheet.png" id="4_r8p8u"]
+[ext_resource type="Shader" uid="uid://w225cn5t2t5h" path="res://assets/shaders/npc/sprite_palette_lit.gdshader" id="palette_shader"]
+[ext_resource type="Texture2D" uid="uid://dsvxh8r136le6" path="res://assets/characters/npc_v1/NPC07_phu_thuong_1/spritesheets_idx/palette.png" id="palette"]
+[ext_resource type="Resource" path="res://resources/npc/moc/villagers/villager_trader_1.tres" id="data"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_palette"]
+render_priority = 0
+shader = ExtResource("palette_shader")
+shader_parameter/sprite_texture = ExtResource("4_r8p8u")
+shader_parameter/palette = ExtResource("palette")
+shader_parameter/palette_row = 0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1fwc4"]
+radius = 0.36
+height = 2.0698242
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pimgl"]
+radius = 9.0
+
+[node name="VillagerTrader1" unique_id=667874076 node_paths=PackedStringArray("interactable", "threat_area") instance=ExtResource("1_24mt2")]
+script = ExtResource("2_r8p8u")
+avoid_obstacles = true
+probe_length = 1.2
+probe_height = 0.6
+probe_angles = [30.0, 60.0, 90.0, 120.0]
+probe_mask = 1
+check_ledge = false
+detour_hold = 0.4
+data = ExtResource("data")
+anim_walk = "walk"
+anim_run = "flee"
+anim_scared = "cower"
+interactable = NodePath("Direction/Interactable")
+threat_area = NodePath("ThreatArea")
+use_8_directions = true
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=692653151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.969731, 0)
+shape = SubResource("CapsuleShape3D_1fwc4")
+
+[node name="CollisionShape3D" parent="Direction/Interactable" parent_id_path=PackedInt32Array(827355837) index="0" unique_id=559674431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29204702, 0)
+
+[node name="CollisionShape3D" parent="ThreatArea" parent_id_path=PackedInt32Array(119365859) index="0" unique_id=1112709858]
+shape = SubResource("SphereShape3D_pimgl")
+
+[node name="AnimationPlayer" parent="." index="3" unique_id=1921030827]
+libraries/ = ExtResource("3_11oug")
+
+[node name="Sprite3D" parent="." index="4" unique_id=680664117]
+material_override = SubResource("ShaderMaterial_palette")
+offset = Vector2(0, 56)
+texture = ExtResource("4_r8p8u")
+hframes = 16
+vframes = 35
+frame = 192
+
+[node name="PromptPoint" parent="." index="5" unique_id=1157142945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4013638, 0)

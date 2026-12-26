@@ -150,6 +150,17 @@ theme_override_font_sizes/bold_font_size = 17
 bbcode_enabled = true
 autowrap_mode = 3
 
+[node name="PreviewButton" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 130.0
+offset_top = 468.0
+offset_right = 330.0
+offset_bottom = 510.0
+focus_mode = 0
+theme_type_variation = &"PaperButton"
+text = "Xem trước"
+
 [node name="Footer" type="Label" parent="." unique_id=1539661959]
 layout_mode = 0
 offset_left = 10.0

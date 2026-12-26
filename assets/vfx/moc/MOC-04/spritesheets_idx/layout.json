@@ -1,0 +1,4 @@
+{
+  "_palette": { "path": "res://assets/vfx/moc/MOC-04/spritesheets_idx/palette.png", "colors": [49] },
+  "MOC-04_spikes.png": { "src": "res://assets/vfx/moc/MOC-04/spritesheets/MOC-04_spikes.png", "row": 0, "src_cell": [96, 96], "cell": [58, 86], "origin": [19, 5], "offset_delta": [0, 0] }
+}

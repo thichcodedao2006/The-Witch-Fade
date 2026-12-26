@@ -35,4 +35,7 @@ func _on_interacted(by: Node3D) -> void:
 		return
 	WorldState.set_flag(pickup_flag, true)
 	EventBus.interact_prompt_hidden.emit()
+	var spr := get_node_or_null("Sprite3D") as Node3D
+	if spr != null:
+		ItemFlyVfx.collect(get_parent(), item_id, spr.global_position, by)
 	queue_free()

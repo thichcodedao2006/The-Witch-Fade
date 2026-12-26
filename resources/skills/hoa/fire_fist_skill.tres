@@ -15,6 +15,7 @@ burn_status = ExtResource("1_qt3oh")
 id = &"HOA-09"
 display_name = "Hỏa quyền"
 element = 4
+description = "Tung nắm đấm lửa tầm 2,3 m, nổ bán kính 1 m: 110 sát thương lên mục tiêu chính, 60% lên kẻ địch xung quanh, +2 tầng Cháy, đẩy lùi và hất tung. Giữ phím để tụ lực, đứng yên khi tụ; đầy sau 1,2 giây thì tự đấm: sát thương ×2,2, nổ rộng ×1,6, đẩy xa gấp đôi. Bị đánh trúng lúc gồng thì mất đòn nhưng không phải chờ hồi chiêu. Lv2: 130 sát thương, nổ bán kính 1,25 m, +3 tầng Cháy."
 icon = SubResource("AtlasTexture_vi7el")
 power = Array[float]([110.0, 130.0])
 mana_cost = Array[float]([30.0, 30.0])

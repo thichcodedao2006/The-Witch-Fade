@@ -79,7 +79,7 @@ func _stand(e: EnemyCharacter) -> void:
 	var d := e.target.global_position - e.global_position
 	d.y = 0.0
 	if d.length() > 0.01:
-		face(d.normalized())
+		e.face_direction(d.normalized())
 	e.play_anim(e.anim_chase_still)
 
 ## Khoảng đứng lại theo đòn gần nhất dùng được ở phase hiện tại. 0 = không giữ tầm.

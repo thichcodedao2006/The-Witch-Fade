@@ -5,14 +5,15 @@ extends SkillInstance
 ## MOC-09 Rừng Gai Trỗi Dậy (tối thượng). Năm pha:
 ##  1. Nghi thức (ritual_time): giữ thế giới, trời tối, camera zoom vào, người chơi bất tử, đứng yên.
 ##     Quỳ áp hai tay xuống đất (ult_moc_ritual_start → ult_moc_ritual). Linh thú hươu hiện sau lưng
-##     rồi tan thành lá. Lúc hai tay chạm đất: ForestField mở, đất nứt, rễ quắn trồi.
+##     rồi tan thành lá. Lúc hai tay chạm đất: ForestField mở, cỏ, khe nứt và gai lan ra.
 ##  2. Gồng: thế giới chạy lại. Giữ phím chiêu (ult_moc_gather): mức 1 → 2 → 3 theo charge_at,
-##     vết nứt và vòng rễ lan theo bán kính, camera rung liên tục. Nhả phím, bị đánh trúng (trừ khi Vững)
-##     hoặc giữ quá charge_max thì bùng ở mức đang có. Nhả phím trong lúc nghi thức: bùng ở mức 1.
-##  3. Bùng: ult_moc_burst, ở khung 2 ForestField.burst(): rừng trồi, quái trúng đòn / choáng / văng.
-##     Dừng hình, chớp sáng, rung theo mức. Camera lùi ra cho thấy cả khu rừng. Hồi chiêu tính từ đây.
-##  4. Kiệt sức (exhausted_time, tính từ lúc bùng): khụy gối (ult_moc_exhausted), không đi / lướt /
-##     dùng skill.
+##     gai lan theo bán kính, camera rung liên tục. Trong lúc gồng người chơi được Vững: bị đánh vẫn
+##     mất máu nhưng không khựng, không bùng sớm. Nhả phím hoặc giữ quá charge_max thì bùng ở mức
+##     đang có. Nhả phím trong lúc nghi thức: bùng ở mức 1.
+##  3. Bùng: ult_moc_burst (giật hai tay bung sang hai bên), ở khung thứ ba ForestField.burst(): gai đâm
+##     lên, xiên và giữ quái tại chỗ. Dừng hình, rung theo mức. Camera lùi ra. Hồi chiêu tính từ đây.
+##  4. Kiệt sức (exhausted_time, tính từ lúc bùng): cuối ult_moc_burst khuỵu xuống, rồi quỳ một gối chống
+##     tay thở mệt (ult_moc_exhausted). Không đi / lướt / dùng skill.
 ##  5. Đứng dậy (ult_moc_rise), đi lại được. Rừng vẫn còn tới hết zone_time.
 ## Số liệu: ForestBurstSkillData. Hình rừng / đòn / tường: ForestField.
 
@@ -42,6 +43,8 @@ enum AnimMode { NONE, RITUAL, CHARGE, EXHAUSTED }
 @export var stag_lift := 0.3
 ## stag 256×224, gốc (128, 220) → dịch hình lên 108 px.
 @export var stag_offset := Vector2(0, 108)
+## Tốc độ anim linh thú (nghi thức ngắn nên chạy nhanh hơn bản vẽ).
+@export var stag_speed := 1.8
 
 @export_group("Tên chiêu")
 ## Hiện tên chiêu (UltTitle, kiểu Mộc: dải giữa phía trên) từ lúc vào nghi thức tới lúc rừng bùng.
@@ -64,7 +67,6 @@ var _phase := Phase.IDLE
 var _level := 1
 var _charge := 1
 var _held := 0.0
-var _release_req := false
 var _action: StringName = &""
 var _feet := Vector3.ZERO
 var _field: ForestField
@@ -98,7 +100,6 @@ func _execute(level: int, _dir: Vector3, _target: Vector3) -> void:
 	_level = level
 	_charge = 1
 	_held = 0.0
-	_release_req = false
 	_action = _find_action()
 	_feet = _visual_feet_offset()
 	await _ritual(d)
@@ -166,8 +167,8 @@ func _gather(d: ForestBurstSkillData) -> void:
 	if _field:
 		_field.set_charge(1)
 	var player := caster as PlayerCharacter
-	if player and player.hurt_area and not player.hurt_area.hit_received.is_connected(_on_hit):
-		player.hurt_area.hit_received.connect(_on_hit)
+	if player:
+		player.set_steady(LOCK_SRC, true)        # trúng đòn vẫn gồng tiếp
 	var shake_left := 0.0
 	while _phase == Phase.CHARGE:
 		await get_tree().physics_frame
@@ -189,18 +190,10 @@ func _gather(d: ForestBurstSkillData) -> void:
 			_shake(ForestBurstSkillData.pick3(d.hold_shake, _charge), 0.15)
 		var full := _charge >= 3 and d.full_burst_delay >= 0.0 \
 			and _held >= d.charge_at[d.charge_at.size() - 1] + d.full_burst_delay
-		if _release_req or full or not _key_held(d) or _held >= d.charge_max:
+		if full or not _key_held(d) or _held >= d.charge_max:
 			break
-	if player and player.hurt_area and player.hurt_area.hit_received.is_connected(_on_hit):
-		player.hurt_area.hit_received.disconnect(_on_hit)
-
-## Bị đánh lúc gồng: nhả ở mức đang có (Vững trong Bãi Gai thì không bị ngắt).
-func _on_hit(_result: DamageResult, _dealt: float) -> void:
-	var player := caster as PlayerCharacter
-	if player and player.is_steady():
-		return
-	if _phase == Phase.CHARGE:
-		_release_req = true
+	if player:
+		player.set_steady(LOCK_SRC, false)
 
 ## Phím chiêu còn giữ không. Không gắn vào ô (gọi bằng code): tự gồng tới mức 3.
 func _key_held(d: ForestBurstSkillData) -> bool:
@@ -231,7 +224,6 @@ func _burst(d: ForestBurstSkillData) -> void:
 		_field.faded.connect(_zoom.bind(1.0, 0.8))
 	AudioManager.play_at(&"MOC-09_burst", caster.global_position)        # rừng bùng lên
 	_dismiss_title(title_linger)
-	ScreenFX.flash(ForestBurstSkillData.pick3(d.burst_flash, c))
 	_shake(ForestBurstSkillData.pick3(d.burst_shake, c), 0.5)
 	ScreenFX.hitstop(ForestBurstSkillData.pick3(d.hitstop, c))
 	_zoom(d.zoom_forest, 0.9)
@@ -266,6 +258,7 @@ func _unlock() -> void:
 	if player:
 		player.unblock_skills(LOCK_SRC)
 		player.block_dash(LOCK_SRC, false)
+		player.set_steady(LOCK_SRC, false)
 		player.facing_locked = false
 
 # =================== Anim nhân vật ===================
@@ -331,6 +324,7 @@ func _spawn_stag() -> void:
 	_stag = Vfx.spawn(world(), fx_frames, &"stag_in",
 		caster.global_position + _feet + away * stag_back + Vector3.UP * stag_lift, pixel_size, stag_offset)
 	var s := _stag
+	s.speed_scale = stag_speed
 	s.animation_finished.connect(func() -> void:
 		if is_instance_valid(s) and s.animation == &"stag_in":
 			s.play(&"stag_loop"))
@@ -392,16 +386,13 @@ func _abort() -> void:
 		ScreenFX.undim(0.2)
 	if is_instance_valid(caster):
 		_set_invulnerable(false)
-		var player := caster as PlayerCharacter
-		if player and player.hurt_area and player.hurt_area.hit_received.is_connected(_on_hit):
-			player.hurt_area.hit_received.disconnect(_on_hit)
 	_unlock()
 	_stop_anims()
 	_end_stag()
 	_hide_exhausted()
 	_dismiss_title(0.0)
 	if is_instance_valid(_field) and (_phase == Phase.RITUAL or _phase == Phase.CHARGE):
-		_field.abort()                           # chưa bùng: rễ chìm, vết nứt tắt
+		_field.abort()                           # chưa bùng: gai rút, cỏ tan
 		_zoom(1.0, 0.4)
 	_field = null
 	_phase = Phase.IDLE

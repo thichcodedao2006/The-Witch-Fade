@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/forest_camp/supply_shelter.tres" id="1_mesh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_Goods"]
+size = Vector3(4.4, 2.2, 1.7)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_Barrel"]
+height = 1.2
+radius = 0.42
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_PostLeft"]
+height = 2.7
+radius = 0.15
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_PostRight"]
+height = 2.7
+radius = 0.15
+
+[node name="SupplyShelter" type="Node3D"]
+
+[node name="Model" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_mesh")
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="Goods" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.85)
+shape = SubResource("BoxShape3D_Goods")
+
+[node name="Barrel" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.6, 0.35)
+shape = SubResource("CylinderShape3D_Barrel")
+
+[node name="PostLeft" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 1.35, 1.5)
+shape = SubResource("CylinderShape3D_PostLeft")
+
+[node name="PostRight" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 1.35, 1.5)
+shape = SubResource("CylinderShape3D_PostRight")

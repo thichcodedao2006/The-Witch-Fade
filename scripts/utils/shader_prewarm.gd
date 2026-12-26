@@ -15,6 +15,8 @@ const EXTRA_SCENES: PackedStringArray = [
 	# "res://scenes/enemy/moc/bee.tscn",
 	"res://scenes/skills/player/moc/instances/leaf.tscn",
 	"res://scenes/skills/player/hoa/instances/ember.tscn",
+	"res://scenes/skills/player/moc/instances/spike_trap.tscn",
+	"res://scenes/skills/player/moc/instances/forest_field.tscn",
 ]
 
 static var _vfx_warmed := false

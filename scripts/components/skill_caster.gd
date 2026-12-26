@@ -53,6 +53,8 @@ class Aim:
 	var target := Vector3.ZERO
 
 var basic: SkillInstance
+## Tạm khóa đòn đánh thường (vòng chọn hệ đang mở: chuột trái chỉ dùng để bấm ô).
+var block_basic := false
 var equipped: Array[SkillInstance] = []
 var _others: Dictionary = {}                 # id -> SkillInstance (đòn quái, gọi bằng code)
 var _cooldowns: Dictionary = {}              # id -> giây còn lại
@@ -283,7 +285,7 @@ func _read_input() -> void:
 	if _aiming_slot != -1 and not Input.is_action_pressed(_slot_action(_aiming_slot)):
 		_release_aim()
 
-	if _aiming_slot == -1 and basic and basic.data and _has_action(basic_action) \
+	if not block_basic and _aiming_slot == -1 and basic and basic.data and _has_action(basic_action) \
 			and Input.is_action_pressed(basic_action) and can_cast(basic.data) == &"":
 		_try_execute(basic, _compute_aim(basic.data))
 

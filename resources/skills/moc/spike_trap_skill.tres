@@ -1,11 +1,9 @@
 [gd_resource type="Resource" script_class="SpikeTrapSkillData" format=3 uid="uid://b5snhibajtcyd"]
 
-[ext_resource type="Texture2D" uid="uid://4i1nasy35ymg" path="res://assets/vfx/moc/MOC-04/MOC-04_thorn_sheet.png" id="1_jkb1h"]
+[ext_resource type="Texture2D" path="res://assets/vfx/moc/MOC-04/MOC-04_icon.png" id="1_jkb1h"]
 [ext_resource type="Script" uid="uid://bd6m2kndh5q6u" path="res://scripts/skills/data/area/trap/spike_trap_skill_data.gd" id="1_xwhv0"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_kk6m5"]
-atlas = ExtResource("1_jkb1h")
-region = Rect2(144.68451, 80.827095, 70.9241, 98.82955)
+[ext_resource type="PackedScene" uid="uid://6fm653emr583" path="res://scenes/skills/player/moc/skills/spike_trap_skill.tscn" id="2_scene"]
+[ext_resource type="PackedScene" path="res://scenes/skills/player/moc/previews/spike_trap_preview.tscn" id="preview_scene"]
 
 [resource]
 script = ExtResource("1_xwhv0")
@@ -14,9 +12,9 @@ id = &"MOC-04"
 display_name = "Bãi Gai"
 element = 2
 category = 3
-description = "Búng hạt gai tới điểm nhắm, hạt cắm đất mọc thành bãi gai bán kính 1,5 m. Có kẻ địch trong bãi thì cả bãi đâm lên: 20 sát thương, hất tung, đẩy lùi và Chậm 40% trong 2 giây, nghỉ 1 giây rồi đâm tiếp. Nhấn lại trong 2 giây để ném thêm hạt (tối đa 2 bãi). Đứng trong bãi được Vững: nhận ít hơn 20% sát thương, tụ lực tối thượng không bị ngắt. Nhấn lại khi đang hồi chiêu: mọi bãi bùng gai, 30 sát thương, hất văng rồi biến mất. Lv2: bán kính 1,75 m, tối đa 3 bãi, đâm 25 và cắm 2 Gai, Vững 25%, bùng 35."
-icon = SubResource("AtlasTexture_kk6m5")
-power = Array[float]([15.0, 20.0])
+description = "Búng hạt gai tới điểm nhắm, hạt cắm đất mọc thành bãi gai bán kính 1,5 m. Có kẻ địch trong bãi thì cả bãi đâm lên: 20 sát thương, cắm 1 Gai, hất tung, đẩy lùi và Chậm 40% trong 2 giây, nghỉ 1 giây rồi đâm tiếp. Nhấn lại trong 2 giây để ném thêm hạt (tối đa 2 bãi). Đứng trong bãi: hồi 2% máu tối đa mỗi giây (nhiều bãi không cộng dồn) và được Vững, nhận ít hơn 20% sát thương, trúng đòn không bị khựng hay đẩy lùi. Nhấn lại khi đang hồi chiêu: mọi bãi bùng gai, 30 sát thương, hất văng rồi biến mất. Lv2: bán kính 1,75 m, tối đa 3 bãi, đâm 25 và cắm 2 Gai, hồi 3% máu mỗi giây, Vững 25%, bùng 35."
+icon = ExtResource("1_jkb1h")
+power = Array[float]([20.0, 25.0])
 mana_cost = Array[float]([15.0, 15.0])
 cooldown = Array[float]([5.0, 5.0])
 knockback = Array[float]([3.0, 3.0])
@@ -24,6 +22,7 @@ knockup = Array[float]([3.5, 3.5])
 area_shape = 1
 area_size = Array[Vector2]([Vector2(1.5, 0), Vector2(1.75, 0)])
 target_range = 6.0
-cast_lock = 0.45
 cast_anim = &"seed_flick"
+scene = ExtResource("2_scene")
+preview_scene = ExtResource("preview_scene")
 metadata/_custom_type_script = "uid://bd6m2kndh5q6u"

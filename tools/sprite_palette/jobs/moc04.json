@@ -1,0 +1,14 @@
+{
+ "palette": "res://assets/vfx/moc/MOC-04/spritesheets_idx/palette.png",
+ "rows": 1,
+ "layout": "res://assets/vfx/moc/MOC-04/spritesheets_idx/layout.json",
+ "sheets": [
+  {
+   "src": "res://assets/vfx/moc/MOC-04/spritesheets/MOC-04_spikes.png",
+   "dst": "res://assets/vfx/moc/MOC-04/spritesheets_idx/MOC-04_spikes.png",
+   "cell": 96,
+   "row": 0,
+   "crop": "symmetric"
+  }
+ ]
+}

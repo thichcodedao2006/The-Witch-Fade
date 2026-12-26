@@ -20,6 +20,7 @@ const REACTION := preload("res://ui/scenes/hud/reaction_text.tscn")
 @onready var whisper_label: Label = $Root/Whisper/Text
 @onready var vignette: TextureRect = $Root/LowHPVignette
 @onready var world_layer: Control = $Root/WorldLayer
+@onready var owl_bubble: TWFOwlBubble = get_node_or_null("Root/WorldLayer/OwlBubble")
 ## Sổ phù thủy (Túi đồ / Kỹ năng / Nhiệm vụ). Có thể null nếu scene không gắn.
 @onready var book: TWFWitchBook = get_node_or_null("WitchBook")
 @onready var pact_gold: TWFPactGold = $Root/PactGold

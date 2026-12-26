@@ -19,6 +19,8 @@ enum Aggression { AGGRESSIVE, NEUTRAL }
 @export var aggression: Aggression = Aggression.AGGRESSIVE
 @export var lose_range := 12.0        # người chơi xa hơn thì bỏ đuổi
 @export var leash_range := 15.0       # cách vị trí gốc xa hơn thì quay về
+## Bật: leash_range là giới hạn cứng, bị đánh từ xa cũng không nới, và nhà không bao giờ bị dời.
+@export var strict_leash := false
 @export var patrol_wait := 1.5        # đứng chờ ở mỗi điểm tuần tra
 @export var wander_radius := 0.0
 @export var attacks: Array[EnemyAttack] = []

@@ -268,7 +268,7 @@ func _info_for(d: SkillData, lv: int, owned: bool, status: String, good: bool) -
 		"type_line": "%s · %s" % [el_name, CATEGORY_NAME[clampi(d.category, 0, CATEGORY_NAME.size() - 1)]],
 		"level_line": "Cấp %d / %d" % [lv, d.max_level],
 		"status_line": status if status != "" else ("Đã học" if owned else "Chưa học"), "status_good": good,
-		"rows": rows, "lv2": lv2, "desc": d.description,
+		"rows": rows, "lv2": lv2, "desc": d.description, "skill": d, "skill_level": lv,
 		"footer": "Kéo thả vào thanh kỹ năng để sử dụng" if owned and not d.is_basic() else ""}
 
 func _n(v: float) -> String:

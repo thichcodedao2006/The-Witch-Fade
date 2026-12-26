@@ -28,7 +28,8 @@ func _update(delta: float) -> void:
 
 	var stuck := _time > BLOCK_GRACE and e.is_path_blocked()
 	if stuck or _time > MAX_TIME:
-		e.home_position = e.global_position           # không về được: nhận chỗ hiện tại làm nhà
+		if e.data == null or not e.data.strict_leash:
+			e.home_position = e.global_position       # không về được: nhận chỗ hiện tại làm nhà
 		_arrive(e)
 
 func _arrive(e: EnemyCharacter) -> void:

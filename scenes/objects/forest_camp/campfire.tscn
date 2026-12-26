@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/forest_camp/campfire.tres" id="1_mesh"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/forest_camp/campfire_flame.tres" id="2_flame"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_Fire"]
+height = 1.6
+radius = 1.15
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_LogLeft"]
+size = Vector3(0.6, 0.6, 2.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_LogRight"]
+size = Vector3(0.6, 0.6, 2.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_LogBack"]
+size = Vector3(2.0, 0.6, 0.6)
+
+[node name="Campfire" type="Node3D"]
+
+[node name="Model" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_mesh")
+
+[node name="Flame" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("2_flame")
+
+[node name="Glow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.3)
+light_color = Color(1, 0.55, 0.2, 1)
+omni_range = 6.0
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="Fire" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("CylinderShape3D_Fire")
+
+[node name="LogLeft" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.35, 0.3, 0.5)
+shape = SubResource("BoxShape3D_LogLeft")
+
+[node name="LogRight" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 0.3, 0.5)
+shape = SubResource("BoxShape3D_LogRight")
+
+[node name="LogBack" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -2.35)
+shape = SubResource("BoxShape3D_LogBack")

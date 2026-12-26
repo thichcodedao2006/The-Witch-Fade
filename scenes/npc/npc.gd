@@ -16,13 +16,15 @@ signal left_scene
 @export var patrol_points: Array[Node3D] = []
 ## Cờ này đã bật thì NPC không xuất hiện nữa (vd. thương đội đã rời đi).
 @export var despawn_flag := ""
+## NPC chỉ có mặt từ khi cờ này bật (vd. thương đội đã về tới chợ). Trống = luôn có mặt.
+@export var spawn_flag := ""
 ## Còn sợ (state Scared) cho tới khi cờ này bật, vd. "moc.ambush.cleared". Trống = không dùng.
 @export var scared_until_flag := ""
 
 @export_group("Nói chuyện")
 ## State cho phép nói chuyện (tên node trong States, chữ thường). Ngoài các state này: không hiện nút.
-## Mặc định: đứng yên, đi dạo, đứng sợ tại chỗ (thoại "cứu với"), đi theo người chơi.
-@export var talk_states: PackedStringArray = ["idle", "wander", "scared", "follow"]
+## Mặc định: đứng yên, đi dạo, đang sinh hoạt, đứng sợ tại chỗ (thoại "cứu với"), đi theo người chơi.
+@export var talk_states: PackedStringArray = ["idle", "wander", "routine", "scared", "follow"]
 ## Cần MỌI cờ này mới nói chuyện được (vd. chỉ mở lời sau một sự kiện). Trống = không cần.
 @export var talk_require_flags: Array[String] = []
 
@@ -41,6 +43,8 @@ signal left_scene
 ## Đi thẳng tới đích: quay gần như ngay. Hướng dao động qua lại ở ranh giới: không quay → hết giật.
 @export var face_settle_time := 0.12
 
+## Lịch sinh hoạt, do node NPCRoutine trong map tự gắn vào. null = không có.
+var routine: NPCRoutine = null
 var follow_target: Node3D = null
 var home_position := Vector3.ZERO
 var patrol_index := 0
@@ -68,6 +72,23 @@ func _ready() -> void:
 	if fsm == null and has_node("States/Idle"):
 		fsm = FSM.new(self, $States, $States/Idle, false)
 	super._ready()
+	if spawn_flag != "" and not WorldState.is_set(spawn_flag):
+		_wait_for_spawn_flag()
+
+## Ẩn và ngừng hẳn (kể cả va chạm) cho tới khi spawn_flag bật.
+func _wait_for_spawn_flag() -> void:
+	remove_from_group(DistanceSleep.GROUP)       # nhóm này đánh thức NPC khi người chơi lại gần
+	set_asleep(true)
+	hide()
+	EventBus.flag_changed.connect(_on_spawn_flag_changed)
+
+func _on_spawn_flag_changed(_flag: String, _value: Variant) -> void:
+	if not WorldState.is_set(spawn_flag):
+		return
+	EventBus.flag_changed.disconnect(_on_spawn_flag_changed)
+	show()
+	set_asleep(false)
+	add_to_group(DistanceSleep.GROUP)
 
 # =================== Nói chuyện ===================
 
@@ -154,15 +175,22 @@ func is_following() -> bool:
 func is_scared() -> bool:
 	return scared_until_flag != "" and not WorldState.is_set(scared_until_flag)
 
+# =================== Sinh hoạt ===================
+
+func has_routine() -> bool:
+	return is_instance_valid(routine) and routine.is_active() and fsm.states.has("routine")
+
 # =================== Ngủ khi ở xa ===================
 
-## Chỉ ngủ khi đang đứng chờ hoặc đi dạo. Đang đi theo, nói chuyện, sợ, chạy trốn, về nhà hay rời đi mà dừng
+## Chỉ ngủ khi đang đứng chờ, đi dạo hoặc sinh hoạt. Đang đi theo, nói chuyện, sợ, chạy trốn, về nhà hay rời đi mà dừng
 ## giữa chừng thì nhiệm vụ kẹt. fsm = null: một bước cutscene đang tự điều khiển NPC.
 func can_sleep() -> bool:
 	if fsm == null or is_following() or is_scared() or has_threat() or talk_partner != null:
 		return false
+	if has_routine() and routine.keeps_awake():
+		return false
 	# Trạng thái HẸN chứ không phải đang chạy: FSM của NPC ngủ không chạy nên leave(), end_talk()… chỉ mới hẹn.
-	return fsm.get_pending_state() in [fsm.states.get("idle"), fsm.states.get("wander")]
+	return fsm.get_pending_state() in [fsm.states.get("idle"), fsm.states.get("wander"), fsm.states.get("routine")]
 
 # =================== Quái ===================
 

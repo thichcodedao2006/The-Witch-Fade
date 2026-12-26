@@ -27,6 +27,8 @@ extends FlyingNPC
 ## Thời gian hiệu ứng biến mất / hiện lại khi vào và rời trận Boss (giây).
 @export var boss_vanish_duration := 0.4
 
+enum Maneuver { NONE, ORBIT, LEAD }
+
 var _bob_t := 0.0
 var _offscreen_time := 0.0
 var _owner_char: BaseCharacter
@@ -35,6 +37,14 @@ var _hidden_for_boss := false
 var _boss_fx_tween: Tween
 var _sprite_base_scale := Vector3.ONE
 var _sprite_base_recorded := false
+var _maneuver := Maneuver.NONE
+var _maneuver_time := 0.0
+var _maneuver_duration := 0.0
+var _maneuver_center := Vector3.ZERO
+var _maneuver_radius := 2.4
+var _maneuver_height := 1.8
+var _maneuver_start_angle := 0.0
+var _maneuver_on_done: Callable = Callable()
 
 ## Luôn bám theo người chơi nên không bao giờ ngủ.
 func can_sleep() -> bool:
@@ -62,6 +72,10 @@ func _ready() -> void:
 	EventBus.area_change_finished.connect(_on_area_change_finished)
 	EventBus.boss_fight_started.connect(_on_boss_fight_started)
 	EventBus.boss_fight_ended.connect(_on_boss_fight_ended)
+	if get_node_or_null("OwlChatter") == null:
+		var chatter := OwlChatter.new()
+		chatter.name = "OwlChatter"
+		add_child(chatter)
 
 func _physics_process(delta: float) -> void:
 	if _hidden_for_boss:
@@ -75,6 +89,7 @@ func _physics_process(delta: float) -> void:
 	_bob_t += delta
 
 func _on_area_change_finished(_area_path: String) -> void:
+	cancel_maneuver()
 	if is_following() and not _hidden_for_boss:
 		teleport_to(follow_target.global_position, false)
 
@@ -111,6 +126,7 @@ func _handle_boss_retreat(boss: Node) -> void:
 func _vanish_for_boss() -> void:
 	if _hidden_for_boss:
 		return
+	cancel_maneuver()
 	_hidden_for_boss = true
 	velocity = Vector3.ZERO
 	_kill_boss_fx_tween()
@@ -195,6 +211,86 @@ func flat_offset(goal: Vector3) -> float:
 func face_like_owner() -> void:
 	if _owner_char:
 		change_direction(_owner_char.direction)
+
+# =================== Tương tác bay (vòng quanh / dẫn đường) ===================
+
+func has_maneuver() -> bool:
+	return _maneuver != Maneuver.NONE and not _hidden_for_boss
+
+func cancel_maneuver() -> void:
+	_maneuver = Maneuver.NONE
+	_maneuver_time = 0.0
+	_maneuver_duration = 0.0
+	_maneuver_on_done = Callable()
+
+## Bay một vòng tròn quanh center (vd. điểm câu cá), xong thì gọi on_done rồi quay lại bám Player.
+func orbit_around(center: Vector3, radius := 2.4, duration := 2.6, height := 1.8, on_done := Callable()) -> void:
+	if _hidden_for_boss:
+		return
+	_maneuver = Maneuver.ORBIT
+	_maneuver_center = center
+	_maneuver_radius = maxf(radius, 0.5)
+	_maneuver_duration = maxf(duration, 0.2)
+	_maneuver_height = height
+	_maneuver_time = 0.0
+	_maneuver_on_done = on_done
+	var offset := global_position - center
+	_maneuver_start_angle = atan2(offset.z, offset.x)
+
+## Bay vượt lên phía trước Player hướng về target_world (như đang dẫn đường) trong duration giây.
+func lead_toward(target_world: Vector3, ahead_distance := 4.5, duration := 3.5, height_offset := 1.8) -> void:
+	if _hidden_for_boss:
+		return
+	_maneuver = Maneuver.LEAD
+	_maneuver_center = target_world
+	_maneuver_radius = maxf(ahead_distance, 1.0)
+	_maneuver_duration = maxf(duration, 0.3)
+	_maneuver_height = height_offset
+	_maneuver_time = 0.0
+	_maneuver_on_done = Callable()
+
+## CompanionFollow / CompanionIdle gọi mỗi frame vật lý khi has_maneuver() = true.
+func update_maneuver(delta: float) -> void:
+	if _maneuver == Maneuver.NONE:
+		return
+	if _owner_char == null or not is_instance_valid(_owner_char) \
+			or CutsceneDirector.is_playing() or DialogManager.is_running():
+		cancel_maneuver()
+		return
+	_maneuver_time += delta
+	if _maneuver_time >= _maneuver_duration:
+		var done_cb := _maneuver_on_done
+		cancel_maneuver()
+		if done_cb.is_valid():
+			done_cb.call()
+		return
+	var bob := sin(_bob_t * bob_speed) * bob_height
+	var goal := global_position
+	match _maneuver:
+		Maneuver.ORBIT:
+			var t := clampf(_maneuver_time / _maneuver_duration, 0.0, 1.0)
+			var angle := _maneuver_start_angle + t * TAU
+			goal = Vector3(
+				_maneuver_center.x + cos(angle) * _maneuver_radius,
+				_maneuver_center.y + _maneuver_height + bob,
+				_maneuver_center.z + sin(angle) * _maneuver_radius
+			)
+		Maneuver.LEAD:
+			var to_dest := _maneuver_center - _owner_char.global_position
+			to_dest.y = 0.0
+			var dir := to_dest.normalized() if to_dest.length_squared() > 0.01 else _owner_char.forward()
+			goal = _owner_char.global_position + dir * _maneuver_radius \
+				+ Vector3.UP * (_maneuver_height + bob)
+	if global_position.distance_to(_owner_char.global_position) > hard_teleport_distance:
+		cancel_maneuver()
+		return
+	fly_toward(goal)
+	var move_dir := goal - global_position
+	if move_dir.length_squared() > 0.04:
+		face_direction(move_dir)
+	else:
+		face_direction(_maneuver_center - global_position)
+	play(anim_walk)
 
 
 ## Talk / Idle gọi stop_moving() → giữ độ cao theo điểm neo.

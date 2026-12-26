@@ -29,7 +29,7 @@ func control_moving() -> bool:
 		obj.velocity.x = 0.0
 		obj.velocity.z = 0.0
 		return false
-	if obj.is_movement_locked():
+	if obj.is_movement_locked() or (obj.has_method("is_movement_blocked") and obj.is_movement_blocked()):
 		obj.stop_horizontal()
 		return false
 	var input: Vector2 = Input.get_vector("left", "right", "up", "down")

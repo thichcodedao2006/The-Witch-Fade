@@ -351,7 +351,7 @@
  },
  "ult_moc_exhausted": {
   "frames": 6,
-  "fps": 6,
+  "fps": 8,
   "loop": true,
   "size": 160,
   "impact_frame": -1
@@ -369,5 +369,47 @@
   "loop": false,
   "size": 160,
   "impact_frame": 2
+ },
+ "grapple_throw": {
+  "frames": 7,
+  "fps": 16,
+  "loop": false,
+  "size": 160,
+  "impact_frame": 3
+ },
+ "grapple_launch": {
+  "frames": 3,
+  "fps": 16,
+  "loop": false,
+  "size": 160,
+  "impact_frame": -1
+ },
+ "grapple_fly": {
+  "frames": 6,
+  "fps": 14,
+  "loop": true,
+  "size": 160,
+  "impact_frame": -1
+ },
+ "grapple_kick": {
+  "frames": 11,
+  "fps": 16,
+  "loop": false,
+  "size": 160,
+  "impact_frame": 3
+ },
+ "root_clap": {
+  "frames": 10,
+  "fps": 16,
+  "loop": false,
+  "size": 160,
+  "impact_frame": 3
+ },
+ "root_clap_walk": {
+  "frames": 10,
+  "fps": 16,
+  "loop": false,
+  "size": 160,
+  "impact_frame": 3
  }
 }

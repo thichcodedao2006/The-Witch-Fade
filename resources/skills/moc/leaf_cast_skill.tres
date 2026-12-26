@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dkncxtiun4p0x" path="res://scripts/skills/data/projectile/leaf/leaf_combo_step.gd" id="3_step"]
 [ext_resource type="Resource" uid="uid://dpbtgr446cfx3" path="res://resources/combat/status/poison_moc.tres" id="4_poison"]
 [ext_resource type="Resource" uid="uid://dbrmm04qg50p8" path="res://resources/combat/status/stun.tres" id="5_stun"]
+[ext_resource type="PackedScene" path="res://scenes/skills/player/moc/previews/leaf_preview.tscn" id="6_preview"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lk5rr"]
 atlas = ExtResource("1_qcvel")
@@ -63,4 +64,5 @@ icon = SubResource("AtlasTexture_lk5rr")
 power = Array[float]([4.0, 6.0])
 cooldown = Array[float]([0.3, 0.3])
 scene = ExtResource("1_nxrqs")
+preview_scene = ExtResource("6_preview")
 metadata/_custom_type_script = "uid://bo8xuyyxsmcah"

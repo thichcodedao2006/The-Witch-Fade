@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://o2ig081ma3t4" path="res://scripts/skills/data/ultimate/hellfire_skill_data.gd" id="1_u021d"]
 [ext_resource type="Texture2D" uid="uid://uc7wdqgcyeq" path="res://assets/vfx/hoa/HOA-07/HOA-07_sheet.png" id="2_sg21w"]
 [ext_resource type="PackedScene" uid="uid://d3b1f0y4iafwo" path="res://scenes/skills/player/hoa/skills/hellfire_skill.tscn" id="3_ebjyw"]
+[ext_resource type="PackedScene" path="res://scenes/skills/player/hoa/previews/hellfire_preview.tscn" id="4_preview"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6vjw4"]
 atlas = ExtResource("2_sg21w")
@@ -16,13 +17,15 @@ id = &"HOA-07"
 display_name = "Viêm đế"
 element = 4
 category = 5
+description = "Dừng thế giới để tụ cầu lửa khổng lồ trên đầu, bất tử trong lúc tụ. Sau đó cầm cầu đi chậm, nhấn chuột trái hoặc nhấn lại phím chiêu để ném trong tầm 10 m; giữ quá 6 giây thì tự ném. Cầu nổ bán kính 4,5 m: 320 sát thương, +6 tầng Cháy rồi Bùng nổ, để lại hố nứt cháy 5 giây và 6 vũng lửa 6 giây. Ném xong kiệt sức 2,5 giây, không dùng được kỹ năng. Bị đánh trúng khi đang cầm: cầu vỡ ngay dưới chân, chỉ còn 40% sát thương, người chơi mất 15% máu tối đa và kiệt sức 3,5 giây."
 icon = SubResource("AtlasTexture_6vjw4")
 power = Array[float]([320.0, 380.0])
 mana_cost = Array[float]([60.0, 60.0])
-cooldown = Array[float]([2.0, 75.0])
+cooldown = Array[float]([60.0, 75.0])
 area_shape = 1
 area_size = Array[Vector2]([Vector2(4.5, 0), Vector2(5, 0)])
 target_range = 10.0
 cast_mode = 1
 scene = ExtResource("3_ebjyw")
+preview_scene = ExtResource("4_preview")
 metadata/_custom_type_script = "uid://o2ig081ma3t4"

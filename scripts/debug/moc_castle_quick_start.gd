@@ -77,6 +77,7 @@ func _apply_world_flags_sync() -> void:
 	WorldState.set_flag(GameManager.F_ENTITY_JOINED, true)
 	if skip_tutorials:
 		WorldState.set_flag("tutorial.hud_intro", true)
+		WorldState.set_flag(BeeCombatTutorial.DONE_FLAG, true)
 
 	# Đánh dấu hoàn thành ngược từ mốc cao xuống thấp để QuestManager._refresh()
 	# không tự động kích hoạt các nhiệm vụ trung gian đã bỏ qua.

@@ -24,6 +24,7 @@ max_range = 9.0
 weight = 1.5
 windup = 0.0
 recover = 1.9
+needs_clear_path = true
 metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
 
 [resource]
@@ -36,7 +37,8 @@ defense = 4.0
 move_speed = 3.5
 aggression = 1
 lose_range = 14.0
-leash_range = 18.0
+leash_range = 9.0
+strict_leash = true
 patrol_wait = 2.0
 wander_radius = 5.0
 attacks = Array[ExtResource("1_atk")]([SubResource("Resource_gore"), SubResource("Resource_charge")])

@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://b7b6numrqnrn3" path="res://scenes/npc/states/leave.gd" id="9_hahxb"]
 [ext_resource type="Script" uid="uid://fntrvxnrw0cw" path="res://scenes/npc/states/scared.gd" id="10_pimgl"]
 [ext_resource type="Script" uid="uid://1iq3icryftpo" path="res://scripts/npc/quest_indicator.gd" id="11_qind"]
+[ext_resource type="Script" path="res://scenes/npc/states/routine.gd" id="12_routine"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_wva7c"]
 radius = 1.9978241
@@ -98,3 +99,6 @@ script = ExtResource("9_hahxb")
 
 [node name="Scared" type="Node" parent="States" unique_id=1219446423]
 script = ExtResource("10_pimgl")
+
+[node name="Routine" type="Node" parent="States" unique_id=1530442817]
+script = ExtResource("12_routine")

@@ -22,6 +22,7 @@ const ELEM_NAME := {"moc": "Mộc", "hoa": "Hỏa", "tho": "Thổ", "kim": "Kim"
 @onready var tree_host: Control = $Right/Scroll/Trees
 @onready var empty_label: Label = $Right/Scroll/Trees/Empty
 @onready var tooltip: TWFSkillTooltip = $Tooltip
+@onready var preview: TWFSkillPreviewPanel = $Preview
 @onready var loadout: Array = [$Right/Loadout/Slot1, $Right/Loadout/Slot2, $Right/Loadout/Slot3, $Right/Loadout/Slot4]
 
 ## Binder gán: func(node: TWFSkillNode) -> Dictionary (xem TWFSkillTooltip)
@@ -49,6 +50,10 @@ func _ready() -> void:
 		s.clear_requested.connect(func(i: int): loadout_clear.emit(i))
 		s.hovered.connect(_on_slot_hover)
 	tooltip.visible = false
+	tooltip.companion = preview
+	tooltip.preview_requested.connect(_on_preview_requested)
+	tooltip.visibility_changed.connect(func():
+		if not tooltip.visible: preview.close())
 	select_element(current)
 
 ## Mọi nút của mọi cây.
@@ -114,12 +119,29 @@ func _on_node_hover(n: TWFSkillNode, on: bool) -> void:
 	var node_w := book.control_width_in_page(n, self)
 	var at := _local(n) + Vector2(-480, -40)
 	if at.x < 910: at.x = _local(n).x + node_w + 26.0
-	tooltip.show_info(info_provider.call(n), at)
+	_show_tooltip(info_provider.call(n), at)
 
 func _on_slot_hover(s: TWFLoadoutSlot, on: bool) -> void:
 	if not on or s.skill_id == &"" or not skill_info_provider.is_valid():
 		tooltip.request_hide()
 		return
-	tooltip.show_info(skill_info_provider.call(s.skill_id), _local(s) + Vector2(-40, -580))
+	_show_tooltip(skill_info_provider.call(s.skill_id), _local(s) + Vector2(-40, -580))
+
+## Rê sang chiêu khác thì đóng khung xem trước; quay lại đúng chiêu đang xem thì giữ.
+func _show_tooltip(info: Dictionary, at: Vector2) -> void:
+	if not preview.is_showing(info.get("skill"), info.get("skill_level", 1)):
+		preview.close()
+	tooltip.show_info(info, at)
+
+## Khung xem trước nằm sát bên phải bảng thông tin, hết chỗ thì sang bên trái.
+## Bấm lại khi đang xem đúng chiêu đó: đóng.
+func _on_preview_requested(data: SkillData, level: int) -> void:
+	if preview.is_showing(data, level):
+		preview.close()
+		return
+	var x := tooltip.position.x + tooltip.size.x
+	if x + preview.size.x > size.x - 16.0:
+		x = tooltip.position.x - preview.size.x
+	preview.open(data, level, Vector2(x, tooltip.position.y))
 
 ## Esc không đóng sổ nữa (Esc dành cho Cài đặt). Đóng / mở sổ bằng phím open_book (mặc định Tab) ở TWFWitchBook.

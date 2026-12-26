@@ -62,3 +62,10 @@ signal picture_view_requested(texture: Texture2D)
 signal sliding_puzzle_requested(board: SlidingPuzzleBoard, texture: Texture2D)
 ## Panel tranh (xem hoặc ghép) vừa đóng hẳn, điều khiển đã trả lại cho người chơi.
 signal picture_panel_closed
+
+# --- Cú ---
+## Câu nhắc ngắn của cú, hiện trong bong bóng, không dừng game.
+signal owl_hint_requested(text: String)
+## Câu hướng dẫn của cú: giữ trong bong bóng tới khi owl_prompt_hidden (tutorial chờ người chơi làm theo).
+signal owl_prompt_shown(text: String)
+signal owl_prompt_hidden

@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/skills/player/moc/instances/vine_grapple.gd" id="1_grapple"]
+[ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="2_hit"]
+[ext_resource type="Texture2D" uid="uid://cd2y8qgjqgfb1" path="res://assets/vfx/moc/MOC-01/MOC-01_vine_sheet.png" id="3_vine"]
+[ext_resource type="PackedScene" uid="uid://erf2p74vixcw" path="res://scenes/skills/player/moc/effects/vine_hit_effect.tscn" id="4_hitfx"]
+[ext_resource type="PackedScene" uid="uid://clby30g4g5igb" path="res://scenes/skills/player/moc/effects/leaf_clash_effect.tscn" id="5_kickfx"]
+[ext_resource type="Texture2D" uid="uid://s43fv6fvvoji" path="res://assets/vfx/moc/MOC-00/leaf_particle_0.png" id="6_leaf"]
+[ext_resource type="PackedScene" uid="uid://b83onjn3mvjln" path="res://scenes/skills/player/moc/effects/vine_cast_effect.tscn" id="7_castfx"]
+[ext_resource type="SpriteFrames" uid="uid://cxs331b3en2m4" path="res://assets/vfx/moc/MOC-00/MOC-00_leaf_frames.tres" id="8_leafframes"]
+[ext_resource type="SpriteFrames" uid="uid://cmtwugvgglx0u" path="res://assets/vfx/moc/MOC-01/MOC-01_fx_frames.tres" id="9_ringframes"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vine"]
+size = Vector3(0.05, 1.6, 1.2)
+
+[node name="VineGrapple" type="Node3D"]
+script = ExtResource("1_grapple")
+rope_texture = ExtResource("3_vine")
+cast_effect = ExtResource("7_castfx")
+hit_effect = ExtResource("4_hitfx")
+kick_effect = ExtResource("5_kickfx")
+leaf_texture = ExtResource("6_leaf")
+
+[node name="Pivot" type="Node3D" parent="."]
+
+[node name="HitArea3D" type="Area3D" parent="Pivot"]
+script = ExtResource("2_hit")
+auto_hit_on_enter = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pivot/HitArea3D"]
+shape = SubResource("BoxShape3D_vine")
+
+[node name="Rope" type="Node3D" parent="."]
+physics_interpolation_mode = 2
+
+[node name="Gather" type="AnimatedSprite3D" parent="."]
+physics_interpolation_mode = 2
+visible = false
+pixel_size = 0.022
+billboard = 1
+no_depth_test = true
+alpha_cut = 1
+texture_filter = 0
+render_priority = 1
+sprite_frames = ExtResource("8_leafframes")
+animation = &"cast"
+
+[node name="Ring" type="AnimatedSprite3D" parent="."]
+physics_interpolation_mode = 2
+visible = false
+pixel_size = 0.015
+no_depth_test = true
+alpha_cut = 1
+texture_filter = 0
+render_priority = 1
+sprite_frames = ExtResource("9_ringframes")
+animation = &"entangle"

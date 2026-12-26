@@ -55,6 +55,8 @@ var _last_dash_end := -1000.0
 var _skill_blocks: Dictionary = {}
 ## Ai đang chặn lướt (nguồn → true).
 var _dash_blocks: Dictionary = {}
+## Ai đang chặn đi bộ / chạy (nguồn → true). Vẫn cho xoay hướng, bắn skill và mở vòng chọn hệ.
+var _move_blocks: Dictionary = {}
 var _last_safe_pos := Vector3.ZERO
 var _has_safe_pos := false
 var _use_water_y_guard := true
@@ -133,6 +135,17 @@ func block_dash(source: StringName, on: bool) -> void:
 
 func is_dash_blocked() -> bool:
 	return not _dash_blocks.is_empty()
+
+## Chặn / mở đi bộ và chạy theo nguồn (không khóa skill hay vòng chọn hệ).
+func block_movement(source: StringName, on: bool) -> void:
+	if on:
+		_move_blocks[source] = true
+		stop_horizontal()
+	else:
+		_move_blocks.erase(source)
+
+func is_movement_blocked() -> bool:
+	return not _move_blocks.is_empty()
 	
 ## Bật / tắt Vững theo nguồn (vd. &"moc04:steady").
 func set_steady(source: StringName, on: bool) -> void:
@@ -184,7 +197,7 @@ func _on_hit_received(result: DamageResult, _dealt: float) -> void:
 	start_invulnerable(hurt_invulnerable_time)
 	var kb := result.packet.knockback
 	kb.y = 0.0
-	if kb.length() > 0.01 and fsm.states.has("hurt"):
+	if kb.length() > 0.01 and not is_steady() and fsm.states.has("hurt"):   # Vững: mất máu nhưng không khựng
 		velocity.x = kb.x
 		velocity.z = kb.z
 		fsm.change_state(fsm.states.hurt)

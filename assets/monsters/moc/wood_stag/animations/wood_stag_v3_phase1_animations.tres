@@ -1,13 +1,13 @@
-[gd_resource type="AnimationLibrary" format=3]
+[gd_resource type="AnimationLibrary" format=3 uid="uid://cnq6lv16uwise"]
 
-[ext_resource type="Texture2D" path="res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase1_antler_swipe.png" id="1_antler_swipe"]
-[ext_resource type="Texture2D" path="res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase1_beam.png" id="2_beam"]
-[ext_resource type="Texture2D" path="res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase1_enrage.png" id="3_enrage"]
-[ext_resource type="Texture2D" path="res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase1_hurt.png" id="4_hurt"]
-[ext_resource type="Texture2D" path="res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase1_idle.png" id="5_idle"]
-[ext_resource type="Texture2D" path="res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase1_shockwave.png" id="6_shockwave"]
-[ext_resource type="Texture2D" path="res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase1_throw.png" id="7_throw"]
-[ext_resource type="Texture2D" path="res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase1_walk.png" id="8_walk"]
+[ext_resource type="Texture2D" uid="uid://bbcprl528a143" path="res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase1_antler_swipe.png" id="1_antler_swipe"]
+[ext_resource type="Texture2D" uid="uid://bqejhdw8ng56u" path="res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase1_beam.png" id="2_beam"]
+[ext_resource type="Texture2D" uid="uid://cd6bn53ubf1hw" path="res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase1_enrage.png" id="3_enrage"]
+[ext_resource type="Texture2D" uid="uid://6lbns2uyu6wr" path="res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase1_hurt.png" id="4_hurt"]
+[ext_resource type="Texture2D" uid="uid://c50ogmgkn1l5t" path="res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase1_idle.png" id="5_idle"]
+[ext_resource type="Texture2D" uid="uid://bpg0vc5ce1br" path="res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase1_shockwave.png" id="6_shockwave"]
+[ext_resource type="Texture2D" uid="uid://dottommcwfcxn" path="res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase1_throw.png" id="7_throw"]
+[ext_resource type="Texture2D" uid="uid://ds8nvwsfecblp" path="res://assets/monsters/moc/wood_stag/spritesheets_v3/wood_stag_v3_phase1_walk.png" id="8_walk"]
 
 [sub_resource type="Animation" id="Animation_antler_swipe_down"]
 resource_name = "antler_swipe_down"

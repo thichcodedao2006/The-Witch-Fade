@@ -4,6 +4,7 @@
 [ext_resource type="Resource" uid="uid://cjk5cvnbts1b8" path="res://resources/combat/status/burn.tres" id="1_qk40j"]
 [ext_resource type="Texture2D" uid="uid://di7wcij6b5n3q" path="res://assets/vfx/hoa/HOA-03/HOA-03_sheet.png" id="2_ahaed"]
 [ext_resource type="PackedScene" uid="uid://cfjbbyo4krapo" path="res://scenes/skills/player/hoa/skills/fire_spin_skill.tscn" id="3_cjrdy"]
+[ext_resource type="PackedScene" path="res://scenes/skills/player/hoa/previews/fire_spin_preview.tscn" id="preview_scene"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3gfsn"]
 atlas = ExtResource("2_ahaed")
@@ -16,6 +17,7 @@ id = &"HOA-03"
 display_name = "Lốc lửa"
 element = 4
 category = 3
+description = "Đặt lốc lửa bán kính 2,5 m tại điểm nhắm, tầm 7 m, tồn tại 3 giây. Kẻ địch băng qua tường lửa nhận 40 sát thương và +3 tầng Cháy; đứng bên trong thì +1 tầng Cháy mỗi 0,5 giây. Khi lốc tan, mọi kẻ địch đang Cháy trong vùng bị Bùng nổ. Nhấn lại khi lốc còn để siết lốc và cho nổ sớm. Lv2: bán kính 3 m, tồn tại 3,5 giây, băng qua tường lửa 50 sát thương."
 icon = SubResource("AtlasTexture_3gfsn")
 power = Array[float]([40.0, 50.0])
 mana_cost = Array[float]([35.0, 35.0])
@@ -25,4 +27,5 @@ area_size = Array[Vector2]([Vector2(2.5, 0), Vector2(3, 0)])
 target_range = 7.0
 cast_anim = &"cast_target"
 scene = ExtResource("3_cjrdy")
+preview_scene = ExtResource("preview_scene")
 metadata/_custom_type_script = "uid://q28ywojhvsxd"

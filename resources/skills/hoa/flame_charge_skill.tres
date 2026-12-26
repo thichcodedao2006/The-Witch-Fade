@@ -5,6 +5,7 @@
 [ext_resource type="Resource" path="res://resources/combat/status/stun_charge.tres" id="4_stun"]
 [ext_resource type="Texture2D" uid="uid://cs5gvceotkyma" path="res://assets/vfx/hoa/HOA-02/HOA-02_sheet.png" id="2_5t6gg"]
 [ext_resource type="PackedScene" uid="uid://dfc6h5sie4h2f" path="res://scenes/skills/player/hoa/skills/flame_charge_skill.tscn" id="3_ownt1"]
+[ext_resource type="PackedScene" path="res://scenes/skills/player/hoa/previews/flame_charge_preview.tscn" id="preview_scene"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7gy18"]
 atlas = ExtResource("2_5t6gg")
@@ -18,6 +19,7 @@ id = &"HOA-02"
 display_name = "Hỏa tốc"
 element = 4
 category = 4
+description = "Đạp nứt đất rồi lướt 5 m theo phím di chuyển, bất tử khi lướt. Chạm kẻ địch phía trước hoặc hết đường thì húc vai, nổ bán kính 2 m: 70 sát thương, +2 tầng Cháy, Choáng 0,5 giây, rồi kích Bùng nổ kẻ địch đang Cháy. Đường lướt để lại vệt lửa 3 giây, 10 sát thương mỗi giây, quái bay không dính. Đòn kế tiếp trong 5 giây mạnh hơn 15%. Lv2: lướt 6 m, nổ 85 trong bán kính 2,5 m, đòn kế tiếp mạnh hơn 20%."
 icon = SubResource("AtlasTexture_7gy18")
 power = Array[float]([70.0, 85.0])
 mana_cost = Array[float]([15.0, 15.0])
@@ -27,4 +29,5 @@ area_size = Array[Vector2]([Vector2(5, 1.2), Vector2(6, 1.2)])
 cast_mode = 1
 cast_anim = &"charge"
 scene = ExtResource("3_ownt1")
+preview_scene = ExtResource("preview_scene")
 metadata/_custom_type_script = "uid://bnfc77f8a2ox7"

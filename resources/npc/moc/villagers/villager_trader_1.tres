@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="NPCData" format=3 uid="uid://bkrw5h3uddphj"]
+
+[ext_resource type="Script" uid="uid://cxvugdvgnuagx" path="res://scripts/npc/data/npc_data.gd" id="1_npc"]
+[ext_resource type="Script" uid="uid://cjapja56xd75c" path="res://scripts/dialog/data/npc_dialog.gd" id="2_dlg"]
+
+[sub_resource type="Resource" id="Resource_road_open"]
+script = ExtResource("2_dlg")
+timeline = "villager_trader_1_road_open"
+require_flags = Array[String](["quest.mq_moc_01.done", "moc.bridge.fire_log_cleared"])
+priority = 30
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[resource]
+script = ExtResource("1_npc")
+npc_id = &"villager_trader_1"
+display_name = "Lái buôn Khởi Nguyên"
+walk_speed = 2.8
+run_speed = 4.2
+idle_behavior = 1
+wander_radius = 2.0
+wait_min = 2.0
+can_flee = true
+flee_safe_distance = 10.0
+calm_time = 2.5
+dialogs = Array[ExtResource("2_dlg")]([SubResource("Resource_road_open")])
+metadata/_custom_type_script = "uid://cxvugdvgnuagx"

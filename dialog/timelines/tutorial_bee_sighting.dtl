@@ -1,0 +1,4 @@
+# Tutorial chiến đấu đầu game (phần 2): máy quay đứng sau lưng con ong, cú giải thích.
+# Phát từ BeeCombatTutorial (scripts/tutorial/bee_combat_tutorial.gd).
+
+entity: Một con ong, nhưng đã bị biến đổi do sự ô uế năng lượng ở vùng đất này.

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="NPCData" format=3 uid="uid://yxsp6uf6dbb7"]
+
+[ext_resource type="Script" uid="uid://cxvugdvgnuagx" path="res://scripts/npc/data/npc_data.gd" id="1_npc"]
+[ext_resource type="Script" uid="uid://cjapja56xd75c" path="res://scripts/dialog/data/npc_dialog.gd" id="2_dlg"]
+
+[sub_resource type="Resource" id="Resource_market"]
+script = ExtResource("2_dlg")
+timeline = "trade_chief_market"
+require_flags = Array[String](["moc.caravan.left"])
+priority = 10
+metadata/_custom_type_script = "uid://cjapja56xd75c"
+
+[resource]
+script = ExtResource("1_npc")
+npc_id = &"gt_chu_thuong"
+display_name = "Chủ thương"
+walk_speed = 1.7
+wait_min = 0.5
+wait_max = 3.0
+can_flee = true
+flee_safe_distance = 10.0
+calm_time = 2.5
+dialogs = Array[ExtResource("2_dlg")]([SubResource("Resource_market")])
+metadata/_custom_type_script = "uid://cxvugdvgnuagx"

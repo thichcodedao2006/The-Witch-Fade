@@ -1,7 +1,14 @@
-[gd_resource type="Resource" script_class="LineSkillData" format=3 uid="uid://p6alodrxgsck"]
+[gd_resource type="Resource" script_class="GrappleSkillData" format=3 uid="uid://p6alodrxgsck"]
 
 [ext_resource type="Texture2D" uid="uid://cd2y8qgjqgfb1" path="res://assets/vfx/moc/MOC-01/MOC-01_vine_sheet.png" id="1_n8shw"]
-[ext_resource type="Script" uid="uid://ifdc86ga6kte" path="res://scripts/skills/data/line/line_skill_data.gd" id="1_vurcc"]
+[ext_resource type="Script" path="res://scripts/skills/data/line/grapple_skill_data.gd" id="1_vurcc"]
+
+[ext_resource type="Script" uid="uid://gprm48dq260n" path="res://resources/combat/status_data.gd" id="s0"]
+[ext_resource type="Resource" path="res://resources/combat/status/stun.tres" id="s1"]
+[ext_resource type="Resource" path="res://resources/combat/status/entangle.tres" id="s2"]
+[ext_resource type="Resource" path="res://resources/combat/status/stun_vine.tres" id="s3"]
+[ext_resource type="PackedScene" uid="uid://bc1nviqt11afm" path="res://scenes/skills/player/moc/skills/vine_whip_skill.tscn" id="4_scene"]
+[ext_resource type="PackedScene" path="res://scenes/skills/player/moc/previews/vine_whip_preview.tscn" id="preview_scene"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bbmj2"]
 atlas = ExtResource("1_n8shw")
@@ -9,16 +16,19 @@ region = Rect2(0, 118.80518, 248.6175, 87.45846)
 
 [resource]
 script = ExtResource("1_vurcc")
-pull_distance = Array[float]([2.0, 2.5])
+vine_statuses = Array[ExtResource("s0")]([ExtResource("s1"), ExtResource("s2")])
+kick_statuses = Array[ExtResource("s0")]([ExtResource("s3")])
 id = &"MOC-01"
 display_name = "Roi Dây Leo"
 element = 2
+description = "Phóng dây leo thẳng theo hướng nhắm, tầm 9 m. Kẻ địch bị dây quét qua nhận 25 sát thương, Choáng 0,8 giây và bị Quấn quanh, Chậm 20% trong 1 giây. Dây bám được cây, đá, tường thì kéo người chơi bay tới, bất tử trong lúc bay, rồi tung cước nổ lá bán kính 2 m: 25 sát thương, Choáng 1,2 giây. Không bám được gì thì dây thu về. Đá trúng rồi có thể lướt ngay. Lv2: dây 35, cú đá 35, nổ bán kính 2,5 m."
 icon = SubResource("AtlasTexture_bbmj2")
 power = Array[float]([25.0, 35.0])
 mana_cost = Array[float]([10.0, 10.0])
 cooldown = Array[float]([3.0, 3.0])
 area_shape = 2
-area_size = Array[Vector2]([Vector2(6, 1.2), Vector2(7, 1.2)])
+area_size = Array[Vector2]([Vector2(9, 1.2), Vector2(9, 1.2)])
 cast_point = &"RoiCastPoint"
-cast_anim = &"whip"
-metadata/_custom_type_script = "uid://ifdc86ga6kte"
+cast_anim = &"grapple_throw"
+scene = ExtResource("4_scene")
+preview_scene = ExtResource("preview_scene")
