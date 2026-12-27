@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "architecture": "Separated 2-Object Layered Spritesheets + MountSocket Bone (Godot 4 Ready)",
+  "frame_size": 192,
+  "ground_y": 141,
+  "pivot": [96, 141],
+  "ortho_scale": 4.15,
+  "direction_order": ["down", "down_right", "right", "up_right", "up", "up_left", "left", "down_left"],
+  "layer_order_2d": [
+    {
+      "z_index": -1,
+      "node": "WitchBackSprite",
+      "source": "res://assets/characters/new_witch/spritesheets/new_witch_<anim>_back.png"
+    },
+    {
+      "z_index": 0,
+      "node": "HorseSprite",
+      "source": "res://assets/characters/horse/spritesheets/horse_<pair>.png"
+    },
+    {
+      "z_index": 1,
+      "node": "WitchFrontSprite",
+      "source": "res://assets/characters/new_witch/spritesheets/new_witch_<anim>_front.png"
+    }
+  ],
+  "mount_socket_bone": {
+    "armature": "Horse_Rig",
+    "bone_name": "MountSocket",
+    "parent_bone": "Spine_Mid",
+    "pixel_coords_source": "res://assets/characters/horse/spritesheets/horse_spritesheets.json",
+    "offset_alignment": "All horse and new_witch rider spritesheets share identical 192x192 ortho_scale=4.15 grid -> set all 3 sprite offsets to (0, 0)!"
+  },
+  "collision_rules": {
+    "mount_clearance_side": "left (+X local of horse)",
+    "recommended_clearance_radius_m": 0.75,
+    "on_mount_start_frame": 0,
+    "actions_on_mount_start": [
+      "Verify left-side clearance raycast/shapecast before locking Mount so Witch does not clip into walls.",
+      "Disable Rider <-> Horse physics collision (add_collision_exception_with).",
+      "Lock Player movement input during MountStart (f0..f5); allow clean cancel if interrupted before f6."
+    ],
+    "on_mount_land_frame": 6,
+    "actions_on_mount_land": [
+      "Enable unified Mounted CollisionShape covering horse footprint.",
+      "Transition State Machine to ride_idle after frame 9 completes."
+    ],
+    "on_dismount_start_frame": 0,
+    "actions_on_dismount_start": [
+      "Stop horse velocity (horse_idle) and verify left-side exit clearance before locking Dismount.",
+      "Play horse_idle + new_witch_dismount_back/front synchronized."
+    ],
+    "on_dismount_land_frame": 7,
+    "actions_on_dismount_land": [
+      "Re-enable independent Player CollisionShape at left-flank landing position.",
+      "Call remove_collision_exception_with(horse) only after Rider separates > 0.35m from horse footprint."
+    ]
+  },
+  "state_pairing": {
+    "mount":        {"horse_anim": "idle",   "witch_anim": "mount",       "frames": 10, "fps":  8, "loop": false, "phases": {"MountStart": [0, 5], "MountLand": [6, 9]}},
+    "ride_idle":    {"horse_anim": "idle",   "witch_anim": "ride_idle",   "frames":  8, "fps":  6, "loop": true},
+    "ride_walk":    {"horse_anim": "walk",   "witch_anim": "ride_walk",   "frames":  8, "fps": 10, "loop": true},
+    "ride_gallop":  {"horse_anim": "gallop", "witch_anim": "ride_gallop", "frames":  8, "fps": 14, "loop": true},
+    "dismount":     {"horse_anim": "idle",   "witch_anim": "dismount",    "frames": 10, "fps":  8, "loop": false, "phases": {"DismountStart": [0, 5], "DismountLand": [6, 9]}},
+    "horse_idle":   {"horse_anim": "idle",   "witch_anim": null,          "frames":  8, "fps":  6, "loop": true},
+    "horse_walk":   {"horse_anim": "walk",   "witch_anim": null,          "frames":  8, "fps": 10, "loop": true},
+    "horse_drink":  {"horse_anim": "drink",  "witch_anim": null,          "frames": 12, "fps":  8, "loop": true},
+    "horse_graze":  {"horse_anim": "graze",  "witch_anim": null,          "frames": 12, "fps":  8, "loop": true},
+    "horse_gallop": {"horse_anim": "gallop", "witch_anim": null,          "frames":  8, "fps": 14, "loop": true}
+  }
+}
