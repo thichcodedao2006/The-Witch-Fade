@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GrillFishData" format=3]
+
+[ext_resource type="Script" path="res://scripts/grilling/data/grill_fish_data.gd" id="1_fish"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/grill/ca_loc_bac.res" id="2_mesh"]
+
+[resource]
+script = ExtResource("1_fish")
+raw_id = &"ca_loc_bac"
+cooked_id = &"ca_loc_bac_nuong"
+mesh = ExtResource("2_mesh")
+hint = "Thân thon, chín rất nhanh"
+speed = 1.35
+back_thickness = 0.15
+flares = false
