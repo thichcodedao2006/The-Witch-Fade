@@ -1,0 +1,4 @@
+{
+  "_palette": { "path": "res://assets/characters/npc_v1/NPC26_nuoi_ngua_tan_thu/spritesheets_idx/palette.png", "colors": [61] },
+  "nuoi_ngua_tan_thu_spritesheet.png": { "src": "res://assets/characters/npc_v1/NPC26_nuoi_ngua_tan_thu/spritesheets/nuoi_ngua_tan_thu_spritesheet.png", "row": 0, "src_cell": [160, 160], "cell": [92, 142], "origin": [34, 9], "offset_delta": [0, 0] }
+}

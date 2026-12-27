@@ -1,0 +1,4 @@
+{
+  "_palette": { "path": "res://assets/characters/npc_v1/NPC28_phu_thuy_rung/spritesheets_idx/palette.png", "colors": [70] },
+  "phu_thuy_rung_spritesheet.png": { "src": "res://assets/characters/npc_v1/NPC28_phu_thuy_rung/spritesheets/phu_thuy_rung_spritesheet.png", "row": 0, "src_cell": [160, 160], "cell": [104, 140], "origin": [28, 10], "offset_delta": [0, 0] }
+}
