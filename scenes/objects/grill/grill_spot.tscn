@@ -1,0 +1,269 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/grilling/grill_spot.gd" id="1_spot"]
+[ext_resource type="Script" path="res://scripts/grilling/grill_view.gd" id="2_view"]
+[ext_resource type="Script" uid="uid://xs2yagvwkapl" path="res://scripts/area/interactable.gd" id="3_inter"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/grill/grill_stand.res" id="4_stand"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/grill/grill_skewer.res" id="5_skewer"]
+[ext_resource type="ArrayMesh" uid="uid://duukcrktv7gju" path="res://assets/meshes/forest_camp/campfire_flame.tres" id="6_flame"]
+[ext_resource type="Shader" path="res://assets/shaders/world/grill_fish.gdshader" id="7_fish"]
+[ext_resource type="Shader" path="res://assets/shaders/world/grill_backdrop.gdshader" id="8_backdrop"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/grill_fire.ogg" id="9_fire"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/grill_sizzle.ogg" id="10_sizzle"]
+[ext_resource type="Resource" path="res://resources/grilling/ca_ro_suoi.tres" id="11_ro"]
+[ext_resource type="Resource" path="res://resources/grilling/ca_chep_rung.tres" id="12_chep"]
+[ext_resource type="Resource" path="res://resources/grilling/ca_loc_bac.tres" id="13_loc"]
+[ext_resource type="Resource" path="res://resources/grilling/ca_moc_linh.tres" id="14_linh"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="15_pcam"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="16_tween"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="17_cam3d"]
+
+[sub_resource type="ShaderMaterial" id="mat_fish"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("7_fish")
+shader_parameter/burn_at = 1.31
+
+[sub_resource type="ShaderMaterial" id="mat_backdrop"]
+resource_local_to_scene = true
+render_priority = -10
+shader = ExtResource("8_backdrop")
+shader_parameter/tint = Color(0.16, 0.08, 0.07, 1)
+shader_parameter/amount = 0.0
+
+[sub_resource type="QuadMesh" id="quad_backdrop"]
+size = Vector2(12, 5)
+
+[sub_resource type="Gradient" id="grad_puff"]
+interpolation_color_space = 0
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 0.9, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="tex_puff"]
+gradient = SubResource("grad_puff")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="mat_smoke"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("tex_puff")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="quad_smoke"]
+material = SubResource("mat_smoke")
+size = Vector2(0.62, 0.62)
+
+[sub_resource type="Curve" id="curve_smoke"]
+_data = [Vector2(0, 0.25), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="ramp_light"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(1, 0.95, 0.88, 0, 1, 0.95, 0.88, 0.22, 1, 0.95, 0.88, 0)
+
+[sub_resource type="Gradient" id="ramp_dark"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(0.16, 0.13, 0.12, 0, 0.16, 0.13, 0.12, 0.5, 0.16, 0.13, 0.12, 0)
+
+[sub_resource type="StandardMaterial3D" id="mat_spark"]
+shading_mode = 0
+albedo_color = Color(1, 0.62, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="box_spark"]
+material = SubResource("mat_spark")
+size = Vector3(0.018, 0.028, 0.018)
+
+[sub_resource type="Curve" id="curve_spark"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Resource" id="cam_tween"]
+script = ExtResource("16_tween")
+duration = 0.9
+transition = 7
+
+[sub_resource type="Resource" id="cam_3d"]
+script = ExtResource("17_cam3d")
+fov = 35.0
+near = 2.4
+far = 90.0
+metadata/_custom_type_script = "uid://b8hhnqsugykly"
+
+[sub_resource type="BoxShape3D" id="shape_body"]
+size = Vector3(2.2, 1.4, 1.1)
+
+[sub_resource type="SphereShape3D" id="shape_inter"]
+radius = 2.6
+
+[node name="GrillSpot" type="Node3D" node_paths=PackedStringArray("interactable", "camera", "view")]
+script = ExtResource("1_spot")
+interactable = NodePath("Interactable")
+camera = NodePath("Camera")
+view = NodePath("View")
+fish = [ExtResource("11_ro"), ExtResource("12_chep"), ExtResource("13_loc"), ExtResource("14_linh")]
+
+[node name="View" type="Node3D" parent="." node_paths=PackedStringArray("skewer", "fish_mesh", "flame", "glow", "backdrop", "light_smoke", "dark_smoke", "fish_sparks", "flare_sparks", "fire_sound", "sizzle_sound")]
+script = ExtResource("2_view")
+skewer = NodePath("Skewer")
+fish_mesh = NodePath("Skewer/Fish")
+flame = NodePath("Flame")
+glow = NodePath("Glow")
+backdrop = NodePath("Backdrop")
+light_smoke = NodePath("LightSmoke")
+dark_smoke = NodePath("DarkSmoke")
+fish_sparks = NodePath("FishSparks")
+flare_sparks = NodePath("FlareSparks")
+fire_sound = NodePath("FireSound")
+sizzle_sound = NodePath("SizzleSound")
+
+[node name="Stand" type="MeshInstance3D" parent="View"]
+mesh = ExtResource("4_stand")
+
+[node name="Flame" type="MeshInstance3D" parent="View"]
+transform = Transform3D(0.8, 0, 0, 0, 0.5, 0, 0, 0, 0.7, 0, 0.03, 0.42)
+cast_shadow = 0
+mesh = ExtResource("6_flame")
+
+[node name="Glow" type="OmniLight3D" parent="View"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0.6)
+light_color = Color(1, 0.55, 0.2, 1)
+light_energy = 0.4
+omni_range = 4.0
+
+[node name="Skewer" type="Node3D" parent="View"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, 0)
+
+[node name="Stick" type="MeshInstance3D" parent="View/Skewer"]
+mesh = ExtResource("5_skewer")
+
+[node name="Fish" type="MeshInstance3D" parent="View/Skewer"]
+visible = false
+material_override = SubResource("mat_fish")
+cast_shadow = 0
+
+[node name="Backdrop" type="MeshInstance3D" parent="View"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, -1.3)
+visible = false
+material_override = SubResource("mat_backdrop")
+cast_shadow = 0
+mesh = SubResource("quad_backdrop")
+
+[node name="LightSmoke" type="CPUParticles3D" parent="View"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 0.08)
+cast_shadow = 0
+emitting = false
+amount = 12
+lifetime = 1.6
+randomness = 0.4
+mesh = SubResource("quad_smoke")
+emission_shape = 3
+emission_box_extents = Vector3(0.5, 0.03, 0.05)
+direction = Vector3(0, 1, 0)
+spread = 18.0
+gravity = Vector3(0.08, 0.1, 0)
+initial_velocity_min = 0.3
+initial_velocity_max = 0.5
+scale_amount_min = 0.7
+scale_amount_max = 1.1
+scale_amount_curve = SubResource("curve_smoke")
+color_ramp = SubResource("ramp_light")
+
+[node name="DarkSmoke" type="CPUParticles3D" parent="View"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.28, 0.08)
+cast_shadow = 0
+emitting = false
+amount = 30
+lifetime = 1.5
+randomness = 0.4
+mesh = SubResource("quad_smoke")
+emission_shape = 3
+emission_box_extents = Vector3(0.5, 0.03, 0.05)
+direction = Vector3(0, 1, 0)
+spread = 18.0
+gravity = Vector3(0.08, 0.1, 0)
+initial_velocity_min = 0.35
+initial_velocity_max = 0.55
+scale_amount_min = 0.7
+scale_amount_max = 1.1
+scale_amount_curve = SubResource("curve_smoke")
+color_ramp = SubResource("ramp_dark")
+
+[node name="FishSparks" type="CPUParticles3D" parent="View"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.04, 0.24)
+cast_shadow = 0
+emitting = false
+amount = 18
+lifetime = 0.8
+randomness = 0.4
+mesh = SubResource("box_spark")
+emission_shape = 3
+emission_box_extents = Vector3(0.45, 0.02, 0.12)
+direction = Vector3(0, 1, 0)
+spread = 40.0
+gravity = Vector3(0, -0.4, 0)
+initial_velocity_min = 0.25
+initial_velocity_max = 0.75
+scale_amount_min = 0.8
+scale_amount_max = 1.4
+scale_amount_curve = SubResource("curve_spark")
+
+[node name="FlareSparks" type="CPUParticles3D" parent="View"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0.5)
+cast_shadow = 0
+emitting = false
+amount = 34
+lifetime = 0.9
+randomness = 0.4
+mesh = SubResource("box_spark")
+emission_shape = 3
+emission_box_extents = Vector3(0.4, 0.05, 0.2)
+direction = Vector3(0, 1, 0)
+spread = 30.0
+gravity = Vector3(0, -0.4, 0)
+initial_velocity_min = 0.8
+initial_velocity_max = 2.2
+scale_amount_min = 0.9
+scale_amount_max = 1.7
+scale_amount_curve = SubResource("curve_spark")
+
+[node name="FireSound" type="AudioStreamPlayer" parent="View"]
+stream = ExtResource("9_fire")
+bus = &"SFX"
+
+[node name="SizzleSound" type="AudioStreamPlayer" parent="View"]
+stream = ExtResource("10_sizzle")
+bus = &"SFX"
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0.2)
+shape = SubResource("shape_body")
+
+[node name="PromptPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0)
+
+[node name="Interactable" type="Area3D" parent="." node_paths=PackedStringArray("prompt_marker")]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("3_inter")
+prompt_text = "Nướng cá"
+prompt_marker = NodePath("../PromptPoint")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("shape_inter")
+
+[node name="Camera" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.993490, 0.113920, 0, -0.113920, 0.993490, 0, 1.3, 3.75)
+script = ExtResource("15_pcam")
+tween_resource = SubResource("cam_tween")
+camera_3d_resource = SubResource("cam_3d")
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"

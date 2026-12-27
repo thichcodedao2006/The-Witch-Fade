@@ -51,6 +51,12 @@ signal fishing_state_changed(state: StringName, payload: Dictionary)
 signal fishing_ended(success: bool, fish: Resource)
 signal toast_requested(icon: Texture2D, text: String, sub_text: String, kind: String)
 
+# --- Nướng cá ---
+## Bếp (GrillSpot) báo giao diện: entering, picking, cooking, message, result, leaving, closed.
+signal grill_state_changed(state: StringName, payload: Dictionary)
+## Giao diện gửi thao tác chuột về bếp: select (int), turn (-1..1), confirm, back.
+signal grill_action_requested(action: StringName, value: Variant)
+
 # --- Shop ---
 signal shop_opened(shop_data: ShopData, shop_camera: Node3D)
 signal shop_closed(shop_data: ShopData)

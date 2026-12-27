@@ -34,6 +34,8 @@ var _player: PlayerCharacter
 var _inventory: ItemInventory
 var _boss: EnemyCharacter = null
 var _suppress_fish_toast: StringName = &""
+## Đang ở bếp nướng cá: khóa Sổ và Bản đồ, không hiện thông báo "+1" vì bảng kết quả đã nói rồi.
+var _grilling := false
 ## Dấu nhiệm vụ trên minimap: quét group QUEST_TARGET mỗi quest_marker_interval giây.
 var quest_marker_interval := 0.25
 var _quest_marker_timer := 0.0
@@ -68,6 +70,9 @@ func _ready() -> void:
 	EventBus.owl_prompt_shown.connect(_on_owl_prompt_shown)
 	EventBus.owl_prompt_hidden.connect(_on_owl_prompt_hidden)
 	EventBus.fishing_state_changed.connect(_on_fishing_state_changed)
+	EventBus.grill_state_changed.connect(_on_grill_state_changed)
+	if hud.grill_ui:
+		hud.grill_ui.action.connect(EventBus.grill_action_requested.emit)
 	EventBus.flag_changed.connect(_on_flag_changed)
 	EventBus.area_change_finished.connect(_refresh_consumable_slot.unbind(1))
 	EventBus.area_change_finished.connect(_refresh_map_availability.unbind(1))
@@ -92,6 +97,7 @@ func _ready() -> void:
 				and not CutsceneDirector.is_playing() \
 				and not DialogManager.is_running() \
 				and _boss == null \
+				and not _grilling \
 				and not (hud.shop_binder and hud.shop_binder.is_shop_open())
 		hud.book.open_denied.connect(_on_book_open_denied)
 		if hud.book_button:
@@ -169,6 +175,7 @@ func _setup_world_map() -> void:
 			and not DialogManager.is_running() \
 			and not CutsceneDirector.is_playing() \
 			and not (hud.book and hud.book.visible) \
+			and not _grilling \
 			and not (hud.shop_binder and hud.shop_binder.is_shop_open()) \
 			and not _picture_panel_open()
 	if hud.book:
@@ -292,7 +299,7 @@ func _on_item_changed(inventory: Node, item_id: StringName, _total: int, delta: 
 	if item_id == _suppress_fish_toast:
 		_suppress_fish_toast = &""
 		return
-	if hud.shop_binder and hud.shop_binder.is_shop_open():
+	if _grilling or (hud.shop_binder and hud.shop_binder.is_shop_open()):
 		return
 	var data := ItemDB.get_item(item_id)
 	if data:
@@ -446,6 +453,20 @@ func _on_fishing_state_changed(state: StringName, payload: Dictionary) -> void:
 
 	if hud.fishing_ui:
 		hud.fishing_ui.show_state(state, payload)
+
+
+func _on_grill_state_changed(state: StringName, payload: Dictionary) -> void:
+	match state:
+		&"entering":
+			_grilling = true
+			if hud.world_map and hud.world_map.visible:
+				hud.world_map.close()
+			hud.set_gameplay_hud_hidden(true, 0.2)
+		&"closed":
+			_grilling = false
+			hud.set_gameplay_hud_hidden(false, 0.25)
+	if hud.grill_ui:
+		hud.grill_ui.show_state(state, payload)
 
 
 # =================== Ô trạng thái buff Thuốc Mỡ Sáp ===================

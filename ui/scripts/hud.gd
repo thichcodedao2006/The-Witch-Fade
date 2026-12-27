@@ -26,6 +26,8 @@ const REACTION := preload("res://ui/scenes/hud/reaction_text.tscn")
 @onready var pact_gold: TWFPactGold = $Root/PactGold
 @onready var fishing_ui: TWFFishingUI = get_node_or_null("Root/FishingMinigame")
 @onready var fish_discovery: TWFFishDiscoveryCard = get_node_or_null("Root/FishDiscoveryCard")
+## Giao diện nướng cá (chọn cá, gợi ý phím, kết quả). Có thể null nếu scene không gắn.
+@onready var grill_ui: TWFGrillingUI = get_node_or_null("Root/GrillingUI")
 @onready var consumable_slot: TWFConsumableSlot = get_node_or_null("Root/ConsumableSlot")
 ## 2 ô dùng nhanh vật phẩm (Q / E) dưới khung nhân vật.
 @onready var quick_items: Control = get_node_or_null("Root/QuickItems")
@@ -82,7 +84,7 @@ func _ready() -> void:
 			_apply_cutscene_hud_hidden(true, true)
 		elif _cutscene_running:
 			_update_quest_panel(true)
-		for panel in [shop_ui, world_map, fishing_ui, fish_discovery,
+		for panel in [shop_ui, world_map, fishing_ui, fish_discovery, grill_ui,
 				get_node_or_null("Root/PictureViewer"), get_node_or_null("Root/SlidingPuzzle")]:
 			if panel:
 				(panel as CanvasItem).visibility_changed.connect(_on_hud_panel_visibility_changed.bind(panel))

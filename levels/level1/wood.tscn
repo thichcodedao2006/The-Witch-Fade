@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c5dpljs8k6ydc" path="res://scenes/camera/game_camera.tscn" id="1_disul"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_4hgso"]
+[ext_resource type="PackedScene" path="res://scenes/objects/grill/grill_spot.tscn" id="93_grill"]
 [ext_resource type="Shader" uid="uid://dpb5eo32g50ae" path="res://assets/shaders/post/depth_haze.gdshader" id="2_8cxpy"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_ejn1j"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="4_xghvy"]
@@ -3750,6 +3751,16 @@ transform = Transform3D(0.743145, 0, 0.669131, 0, 1, 0, -0.669131, 0, 0.743145, 
 
 [node name="PatrolTent2" parent="ForestCamp" unique_id=841207316 instance=ExtResource("forest_camp_patrol_tent")]
 transform = Transform3D(0.766044, 0, -0.642788, 0, 1, 0, 0.642788, 0, 0.766044, 198.5, 1, 110.5)
+
+[node name="GrillSpots" type="Node3D" parent="."]
+
+[node name="Grill_HoBenNam" parent="GrillSpots" instance=ExtResource("93_grill")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 345.2, 3, 184.2)
+
+[node name="Grill_LuaTrai" parent="GrillSpots" node_paths=PackedStringArray("hide_while_grilling") instance=ExtResource("93_grill")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 187.2, 1, 106.3)
+always_visible = false
+hide_while_grilling = [NodePath("../../ForestCamp/Campfire")]
 
 [editable path="GameCamera"]
 [editable path="Player"]
