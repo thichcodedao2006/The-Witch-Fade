@@ -1,12 +1,15 @@
 [gd_scene format=3 uid="uid://c0kbmqlr72pvh"]
 
 [ext_resource type="PackedScene" uid="uid://d36vt1p0tdpbg" path="res://scenes/enemy/enemy_base.tscn" id="1_base"]
-[ext_resource type="Script" uid="uid://c44m4chf4lrw0" path="res://scripts/enemy/land/land_enemy.gd" id="2_script"]
+[ext_resource type="Script" path="res://scenes/enemy/moc/scorpion.gd" id="2_script"]
 [ext_resource type="Resource" uid="uid://b30wk2ymtdami" path="res://resources/enemy/moc/scorpion.tres" id="3_data"]
 [ext_resource type="Texture2D" path="res://assets/monsters/moc/scorpion/spritesheets_idx/scorpion_idle.png" id="4_tex"]
 [ext_resource type="AnimationLibrary" uid="uid://lr5p6qk6qnvj" path="res://assets/monsters/moc/scorpion/animations/scorpion_animations.tres" id="5_anims"]
 [ext_resource type="Shader" uid="uid://g3vqdkv15ugw" path="res://assets/shaders/enemy/hit_flash_palette.gdshader" id="6_shader"]
 [ext_resource type="Texture2D" path="res://assets/monsters/moc/scorpion/spritesheets_idx/palette.png" id="7_palette"]
+[ext_resource type="Script" uid="uid://dbdhpf6wia4xe" path="res://scripts/enemy/data/enemy_attack.gd" id="8_atk"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/scorpion_charge.tres" id="9_charge"]
+[ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="10_hit"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_body"]
 resource_local_to_scene = true
@@ -34,8 +37,29 @@ radius = 8.0
 radius = 1.0
 height = 2.0
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_charge"]
+radius = 0.7
+
+[sub_resource type="Resource" id="Atk_charge"]
+script = ExtResource("8_atk")
+skill = ExtResource("9_charge")
+anim = "idle"
+windup = 0.0
+recover = 1.65
+metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
+
+[sub_resource type="Resource" id="Atk_charge_enraged"]
+script = ExtResource("8_atk")
+skill = ExtResource("9_charge")
+anim = "idle"
+windup = 0.0
+recover = 2.45
+metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
+
 [node name="Scorpion" unique_id=905114232 instance=ExtResource("1_base")]
 script = ExtResource("2_script")
+charge_attack = SubResource("Atk_charge")
+charge_attack_enraged = SubResource("Atk_charge_enraged")
 data = ExtResource("3_data")
 anim_run = "walk"
 anim_chase = "walk"
@@ -74,6 +98,22 @@ shape = SubResource("SphereShape3D_detect")
 [node name="CollisionShape3D" parent="Direction/HurtArea3D" parent_id_path=PackedInt32Array(687628246) index="0" unique_id=1376170875]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
 shape = SubResource("CapsuleShape3D_hurt")
+
+[node name="ChargeHitArea3D" type="Area3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590)]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("10_hit")
+element = 2
+auto_hit_on_enter = false
+metadata/_custom_type_script = "uid://bvv36o7f0oebf"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/ChargeHitArea3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.5)
+shape = SubResource("SphereShape3D_charge")
+
+[node name="TailPoint" type="Marker3D" parent="Direction" parent_id_path=PackedInt32Array(1255328590)]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.6)
 
 [node name="HeadPoint" parent="." index="10" unique_id=1151875831]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)

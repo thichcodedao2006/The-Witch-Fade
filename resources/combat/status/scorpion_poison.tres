@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="StatusData" format=3]
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://bj217rrcclyrn"]
 
 [ext_resource type="Script" uid="uid://gprm48dq260n" path="res://resources/combat/status_data.gd" id="1_status"]
-[ext_resource type="SpriteFrames" path="res://assets/monsters/moc/vfx/scorpion_frames.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" uid="uid://dg5eh705o725y" path="res://assets/monsters/moc/vfx/scorpion_frames.tres" id="2_frames"]
 [ext_resource type="Script" uid="uid://bitjutbw28a0t" path="res://resources/combat/state_modifier.gd" id="3_mod"]
 
 [sub_resource type="Resource" id="Mod_slow"]
