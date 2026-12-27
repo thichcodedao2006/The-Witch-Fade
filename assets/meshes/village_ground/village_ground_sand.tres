@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/world/village_ground.gdshader" id="1_v2m1l"]
+[ext_resource type="Texture2D" path="res://assets/meshes/HeMoc_DiaHinh_v2/Textures/Nen_SaMac/Cat_01.png" id="2_1gywy"]
+[ext_resource type="Texture2D" path="res://assets/meshes/village_ground/cell_map.png" id="3_o26qg"]
+[ext_resource type="Texture2D" path="res://assets/meshes/village_ground/pebble_color.png" id="4_6to2e"]
+[ext_resource type="Texture2D" path="res://assets/meshes/village_ground/pebble_id.png" id="5_5b6ig"]
+[ext_resource type="Texture2D" path="res://assets/meshes/village_ground/route_map.png" id="6_w0jh1"]
+[ext_resource type="Texture2D" path="res://assets/meshes/village_ground/stone_color.png" id="7_34666"]
+[ext_resource type="Texture2D" path="res://assets/meshes/village_ground/stone_data.png" id="8_rs68r"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_v2m1l")
+shader_parameter/stone_color = ExtResource("7_34666")
+shader_parameter/stone_data = ExtResource("8_rs68r")
+shader_parameter/pebble_color = ExtResource("4_6to2e")
+shader_parameter/pebble_id = ExtResource("5_5b6ig")
+shader_parameter/route_map = ExtResource("6_w0jh1")
+shader_parameter/cell_map = ExtResource("3_o26qg")
+shader_parameter/around = ExtResource("2_1gywy")

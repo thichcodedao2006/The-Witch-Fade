@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://dfofvtwdlxlpy" path="res://scripts/components/health_component.gd" id="12_ugbui"]
 [ext_resource type="Script" uid="uid://k8thp7emeynh" path="res://scenes/player/states/sprint.gd" id="13_cnsyf"]
 [ext_resource type="Script" uid="uid://dfsajn5c41g4h" path="res://scripts/components/mana_component.gd" id="13_fcs02"]
+[ext_resource type="Script" path="res://scripts/components/food_effect_component.gd" id="13_food"]
 [ext_resource type="Script" uid="uid://cong1kgfudcdb" path="res://scenes/player/states/cast.gd" id="14_007i1"]
 [ext_resource type="Script" uid="uid://xe60xdto00vl" path="res://scripts/components/stats_component.gd" id="14_myrg7"]
 [ext_resource type="Script" uid="uid://bgiyvlx083jrd" path="res://scenes/player/states/land.gd" id="15_kxw46"]
@@ -212,6 +213,12 @@ script = ExtResource("19_lgqa7")
 
 [node name="ItemInventory" type="Node" parent="." unique_id=788117328]
 script = ExtResource("24_6cv16")
+
+[node name="FoodEffectComponent" type="Node" parent="." node_paths=PackedStringArray("health", "mana", "stats")]
+script = ExtResource("13_food")
+health = NodePath("../HealthComponent")
+mana = NodePath("../ManaComponent")
+stats = NodePath("../StatsComponent")
 
 [node name="EquipmentComponent" type="Node" parent="." unique_id=564990420 node_paths=PackedStringArray("stats", "inventory")]
 script = ExtResource("28_equip")

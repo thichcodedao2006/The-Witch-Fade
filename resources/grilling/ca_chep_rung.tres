@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GrillFishData" format=3]
+
+[ext_resource type="Script" path="res://scripts/grilling/data/grill_fish_data.gd" id="1_fish"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/grill/ca_chep_rung.res" id="2_mesh"]
+
+[resource]
+script = ExtResource("1_fish")
+raw_id = &"ca_chep_rung"
+cooked_id = &"ca_chep_rung_nuong"
+mesh = ExtResource("2_mesh")
+hint = "Lưng dày, để lưng trên lửa lâu hơn"
+speed = 0.95
+back_thickness = 0.3
+flares = false

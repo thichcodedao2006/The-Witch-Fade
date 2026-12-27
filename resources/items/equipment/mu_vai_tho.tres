@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dq3h8yw43r1bp" path="res://scripts/items/data/equipment_data.gd" id="1_eq"]
 [ext_resource type="Script" uid="uid://bitjutbw28a0t" path="res://resources/combat/state_modifier.gd" id="2_mod"]
+[ext_resource type="Texture2D" uid="uid://dk7bjyulfiv44" path="res://assets/sprites/items/icon_mu_vai_tho.png" id="icon"]
 
 [sub_resource type="Resource" id="Mod_1"]
 script = ExtResource("2_mod")
@@ -15,6 +16,7 @@ modifiers = Array[ExtResource("2_mod")]([SubResource("Mod_1")])
 id = &"mu_vai_tho"
 display_name = "Mũ Vải Thô"
 description = "Chiếc mũ vải đơn sơ của dân xóm Giao Thương."
+icon = ExtResource("icon")
 category = 3
 max_stack = 1
 value = 40

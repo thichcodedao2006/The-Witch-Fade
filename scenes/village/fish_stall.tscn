@@ -1,0 +1,173 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/market/fish_stall.res" id="1_3lid4"]
+[ext_resource type="Shader" path="res://assets/shaders/world/see_through_env.gdshader" id="2_f1mkx"]
+[ext_resource type="Texture2D" path="res://assets/meshes/village/TheWitchFade_LauDai_NhaCua/02_VillageKit_Medieval/glTF/T_WoodTrim_BaseColor.png" id="3_3mq2d"]
+[ext_resource type="Shader" path="res://assets/shaders/world/glow_fade.gdshader" id="4_wy656"]
+[ext_resource type="Shader" path="res://assets/shaders/world/fish_swim.gdshader" id="5_ag71n"]
+[ext_resource type="Script" path="res://scripts/shop/fish_stall_counter.gd" id="6_counter"]
+[ext_resource type="Script" uid="uid://xs2yagvwkapl" path="res://scripts/area/interactable.gd" id="7_inter"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lfenp"]
+resource_name = "go"
+render_priority = 0
+shader = ExtResource("2_f1mkx")
+shader_parameter/albedo_texture = ExtResource("3_3mq2d")
+shader_parameter/albedo_color = Color(1.12, 1.08, 1.04, 1)
+shader_parameter/use_vertex_color = true
+shader_parameter/alpha_scissor = null
+shader_parameter/uv1_scale = null
+shader_parameter/uv1_offset = null
+shader_parameter/fade_opacity = null
+shader_parameter/fade_shadow = null
+shader_parameter/auto_fade = true
+shader_parameter/occluder_bottom = 0.8
+shader_parameter/occluder_top = 4.6
+shader_parameter/occluder_radius = 3.1
+shader_parameter/occluder_center = Vector2(0, 0)
+shader_parameter/fade_corridor = null
+shader_parameter/player_height = null
+shader_parameter/view_slope = null
+shader_parameter/debug_fade = null
+shader_parameter/wind_strength = null
+shader_parameter/wind_speed = null
+shader_parameter/wind_height_start = null
+shader_parameter/wind_height_scale = null
+shader_parameter/leaf_flutter_strength = null
+shader_parameter/leaf_flutter_speed = null
+shader_parameter/wind_direction = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_46thy"]
+resource_name = "son"
+render_priority = 0
+shader = ExtResource("2_f1mkx")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/use_vertex_color = true
+shader_parameter/alpha_scissor = null
+shader_parameter/uv1_scale = null
+shader_parameter/uv1_offset = null
+shader_parameter/fade_opacity = null
+shader_parameter/fade_shadow = null
+shader_parameter/auto_fade = true
+shader_parameter/occluder_bottom = 0.8
+shader_parameter/occluder_top = 4.6
+shader_parameter/occluder_radius = 3.1
+shader_parameter/occluder_center = Vector2(0, 0)
+shader_parameter/fade_corridor = null
+shader_parameter/player_height = null
+shader_parameter/view_slope = null
+shader_parameter/debug_fade = null
+shader_parameter/wind_strength = null
+shader_parameter/wind_speed = null
+shader_parameter/wind_height_start = null
+shader_parameter/wind_height_scale = null
+shader_parameter/leaf_flutter_strength = null
+shader_parameter/leaf_flutter_speed = null
+shader_parameter/wind_direction = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pjfh4"]
+resource_name = "sang"
+render_priority = 0
+shader = ExtResource("4_wy656")
+shader_parameter/fade_opacity = null
+shader_parameter/occluder_bottom = 0.8
+shader_parameter/occluder_top = 4.6
+shader_parameter/occluder_radius = 3.1
+shader_parameter/occluder_center = Vector2(0, 0)
+shader_parameter/player_height = null
+shader_parameter/view_slope = null
+shader_parameter/flame = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r21yo"]
+resource_name = "ca"
+render_priority = 0
+shader = ExtResource("5_ag71n")
+shader_parameter/fade_opacity = null
+shader_parameter/occluder_bottom = 0.8
+shader_parameter/occluder_top = 4.6
+shader_parameter/occluder_radius = 3.1
+shader_parameter/occluder_center = Vector2(0, 0)
+shader_parameter/player_height = null
+shader_parameter/view_slope = null
+shader_parameter/tank_center = Vector2(-2.05, 2.35)
+shader_parameter/swim_speed = null
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_771oi"]
+size = Vector3(6.1, 3, 1.15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sn7tp"]
+size = Vector3(6.35, 3, 0.45)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cr2ib"]
+size = Vector3(0.8, 3, 1.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yljtu"]
+size = Vector3(0.7, 3, 1.25)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_3urp7"]
+height = 1.4
+radius = 0.84
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g3vmr"]
+size = Vector3(0.9, 2.4, 0.8)
+
+[sub_resource type="SphereShape3D" id="shape_inter"]
+radius = 2.0
+
+[node name="FishStall" type="StaticBody3D" unique_id=1408895266]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=2125152561]
+mesh = ExtResource("1_3lid4")
+surface_material_override/0 = SubResource("ShaderMaterial_lfenp")
+surface_material_override/1 = SubResource("ShaderMaterial_46thy")
+surface_material_override/2 = SubResource("ShaderMaterial_pjfh4")
+surface_material_override/3 = SubResource("ShaderMaterial_r21yo")
+
+[node name="Counter" type="CollisionShape3D" parent="." unique_id=594503742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0.725)
+shape = SubResource("BoxShape3D_771oi")
+
+[node name="BackWall" type="CollisionShape3D" parent="." unique_id=1303713968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 1.5, -1.325)
+shape = SubResource("BoxShape3D_sn7tp")
+
+[node name="SideLeft" type="CollisionShape3D" parent="." unique_id=1647740169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.5, -0.25)
+shape = SubResource("BoxShape3D_cr2ib")
+
+[node name="SideRight" type="CollisionShape3D" parent="." unique_id=1410339410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, 1.5, -0.475)
+shape = SubResource("BoxShape3D_yljtu")
+
+[node name="Tank" type="CollisionShape3D" parent="." unique_id=254217377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.05, 0.7, 2.35)
+shape = SubResource("CylinderShape3D_3urp7")
+
+[node name="Scale" type="CollisionShape3D" parent="." unique_id=398537292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 1.2, 2)
+shape = SubResource("BoxShape3D_g3vmr")
+
+[node name="InteractPoint" type="Marker3D" parent="." unique_id=1355135908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 0, 3)
+
+[node name="PromptPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 2.9, 2)
+
+[node name="Interactable" type="Area3D" parent="." node_paths=PackedStringArray("prompt_marker")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 0.8, 2.7)
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("7_inter")
+prompt_text = "Bán cá"
+target_name = "Sạp cá"
+prompt_marker = NodePath("../PromptPoint")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+shape = SubResource("shape_inter")
+
+[node name="FishStallCounter" type="Node" parent="." node_paths=PackedStringArray("interactable")]
+script = ExtResource("6_counter")
+interactable = NodePath("../Interactable")
+
+[node name="SellerPoint" type="Marker3D" parent="." unique_id=154895748]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.75, 0, 2.2)

@@ -92,6 +92,7 @@ func _on_shop_opened(shop_data: ShopData, shop_camera: Node3D) -> void:
 
 	_is_transitioning = false
 	_is_open = true
+	_fade_quest_tracker(0.0)
 	# open_panel() reset bộ lọc / lựa chọn → phải gọi trước set_data() để lưới và chi tiết vẽ lại đúng
 	shop_ui.open_panel()
 	shop_ui.set_data(_build_view_data())
@@ -104,6 +105,7 @@ func _on_shop_closed() -> void:
 	_is_open = false
 	var closed_shop := _active_shop
 	shop_ui.close_panel()
+	_fade_quest_tracker(1.0)
 
 	_set_player_hidden(false)
 	if _active_camera:
@@ -122,6 +124,12 @@ func _on_shop_closed() -> void:
 	_is_transitioning = false
 	if closed_shop:
 		EventBus.shop_closed.emit(closed_shop)
+
+
+## Tủ hàng nằm giữa màn hình nên che mất nửa bảng nhiệm vụ: ẩn bảng khi mở tiệm, đóng tiệm thì hiện lại.
+func _fade_quest_tracker(alpha: float) -> void:
+	if hud and hud.tracker:
+		create_tween().tween_property(hud.tracker, "modulate:a", alpha, 0.2)
 
 
 ## Ẩn nhân vật khi camera quay trước gian hàng (khung hình chỉ còn shop + chủ tiệm),
@@ -187,26 +195,13 @@ func _on_buy_requested(item_id_str: String, equip_now: bool, quantity: int = 1) 
 	if equip_now and eq_data and _equipment:
 		equipped_ok = _equipment.equip(item_id) == &""
 
-	var toast_icon := entry.item.icon
-	if toast_icon == null and eq_data:
-		var sf: String = TWFItemSlot.SLOT_FILE.get(eq_data.slot_key(), "Mu")
-		toast_icon = load(TWFItemSlot.DIR + "03_IconTrangBi/Icon_Item_%s.png" % sf) as Texture2D
-
-	var sub_msg := ""
-	if equipped_ok:
-		sub_msg = "Đã mua & trang bị (-%s vàng)" % TWFUI.fmt_int(total_price)
-	elif qty > 1:
-		sub_msg = "Đã mua ×%d (-%s vàng)" % [qty, TWFUI.fmt_int(total_price)]
-	else:
-		sub_msg = "Đã mua (-%s vàng)" % TWFUI.fmt_int(total_price)
-
-	EventBus.toast_requested.emit(
-		toast_icon,
-		entry.item.display_name,
-		sub_msg,
-		"normal"
-	)
+	# Báo ngay trong tiệm: thông báo góc màn hình sẽ che mất nút mua.
 	shop_ui.set_data(_build_view_data())
+	shop_ui.show_notice("Đã mua%s %s%s." % [
+		" và mặc" if equipped_ok else "",
+		entry.item.display_name,
+		" ×%d" % qty if qty > 1 else "",
+	])
 
 
 func _build_view_data() -> Dictionary:
