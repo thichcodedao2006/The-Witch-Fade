@@ -60,6 +60,9 @@ signal grill_action_requested(action: StringName, value: Variant)
 # --- Shop ---
 signal shop_opened(shop_data: ShopData, shop_camera: Node3D)
 signal shop_closed(shop_data: ShopData)
+## Người chơi bấm vào cái cân của sạp thu mua cá / giao diện sạp vừa đóng. FishStallBinder (HUD) nghe và phát.
+signal fish_stall_opened
+signal fish_stall_closed
 
 # --- Picture puzzle ---
 ## Mở panel xem tranh cỡ lớn (chỉ để ngắm). PicturePanelBinder (HUD) nghe.

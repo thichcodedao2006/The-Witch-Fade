@@ -23,6 +23,9 @@
 [ext_resource type="Script" uid="uid://dnbji2qj71xhw" path="res://ui/scripts/world_map.gd" id="20_worldmap"]
 [ext_resource type="PackedScene" path="res://ui/scenes/shop/shop_ui.tscn" id="21_shop_ui"]
 [ext_resource type="Script" uid="uid://cd26qu85kfuir" path="res://ui/scripts/shop_binder.gd" id="22_shop_binder"]
+[ext_resource type="PackedScene" path="res://ui/scenes/shop/fish_stall_ui.tscn" id="27_fish_stall_ui"]
+[ext_resource type="Script" path="res://ui/scripts/fish_stall_binder.gd" id="28_fish_stall_binder"]
+[ext_resource type="Resource" path="res://resources/shops/moc_fish_stall.tres" id="29_fish_stall"]
 [ext_resource type="PackedScene" uid="uid://dojnuh5jddf7i" path="res://ui/scenes/hud/quick_item_slot.tscn" id="23_quick_slot"]
 [ext_resource type="PackedScene" path="res://ui/scenes/hud/picture_viewer.tscn" id="24_picture_viewer"]
 [ext_resource type="PackedScene" path="res://ui/scenes/hud/sliding_puzzle.tscn" id="25_sliding_puzzle"]
@@ -245,6 +248,9 @@ vertical_alignment = 1
 [node name="ShopUI" parent="Root" unique_id=1148666210 instance=ExtResource("21_shop_ui")]
 layout_mode = 1
 
+[node name="FishStallUI" parent="Root" instance=ExtResource("27_fish_stall_ui")]
+layout_mode = 1
+
 [node name="ToastStack" type="VBoxContainer" parent="Root" unique_id=786846543]
 layout_mode = 1
 anchors_preset = -1
@@ -365,6 +371,12 @@ script = ExtResource("15_x")
 script = ExtResource("22_shop_binder")
 shop_ui = NodePath("../Root/ShopUI")
 hud = NodePath("..")
+
+[node name="FishStallBinder" type="Node" parent="." node_paths=PackedStringArray("stall_ui", "hud")]
+script = ExtResource("28_fish_stall_binder")
+stall_ui = NodePath("../Root/FishStallUI")
+hud = NodePath("..")
+buyer = ExtResource("29_fish_stall")
 
 [node name="PicturePanelBinder" type="Node" parent="." unique_id=1307972752 node_paths=PackedStringArray("viewer_ui", "puzzle_ui", "hud")]
 script = ExtResource("26_picture_binder")

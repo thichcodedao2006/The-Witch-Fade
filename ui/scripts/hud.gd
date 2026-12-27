@@ -38,6 +38,9 @@ const REACTION := preload("res://ui/scenes/hud/reaction_text.tscn")
 ## Giao diện cửa hàng trang bị (mở khi tương tác chủ tiệm).
 @onready var shop_ui: TWFShopUI = get_node_or_null("Root/ShopUI")
 @onready var shop_binder: ShopBinder = get_node_or_null("ShopBinder")
+## Giao diện sạp thu mua cá (mở khi bấm vào cái cân trước sạp).
+@onready var fish_stall_ui: TWFFishStallUI = get_node_or_null("Root/FishStallUI")
+@onready var fish_stall_binder: FishStallBinder = get_node_or_null("FishStallBinder")
 ## Panel xem / ghép tranh (câu đố cửa hang Người giữ lễ). Có thể null nếu scene không gắn.
 @onready var picture_binder: PicturePanelBinder = get_node_or_null("PicturePanelBinder")
 ## Khi chạy game: khung Root phủ kín cửa sổ và thu phóng đồng đều sao cho vùng thiết kế
@@ -84,7 +87,7 @@ func _ready() -> void:
 			_apply_cutscene_hud_hidden(true, true)
 		elif _cutscene_running:
 			_update_quest_panel(true)
-		for panel in [shop_ui, world_map, fishing_ui, fish_discovery, grill_ui,
+		for panel in [shop_ui, fish_stall_ui, world_map, fishing_ui, fish_discovery, grill_ui,
 				get_node_or_null("Root/PictureViewer"), get_node_or_null("Root/SlidingPuzzle")]:
 			if panel:
 				(panel as CanvasItem).visibility_changed.connect(_on_hud_panel_visibility_changed.bind(panel))
@@ -237,6 +240,11 @@ func bind_skills(caster: SkillCaster) -> void:
 
 func _fit() -> void:
 	TWFUI.fit_control($Root, TWFUI.screen_size(self))
+
+## Đang mở tiệm trang bị hoặc sạp cá: chặn Sổ, Bản đồ, dùng vật phẩm nhanh.
+func is_shop_open() -> bool:
+	return (shop_binder != null and shop_binder.is_shop_open()) \
+		or (fish_stall_binder != null and fish_stall_binder.is_open())
 
 # ---- Nhân vật ----
 func set_hp(cur: float, max_value: float) -> void:

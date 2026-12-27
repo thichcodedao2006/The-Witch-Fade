@@ -98,7 +98,7 @@ func _ready() -> void:
 				and not DialogManager.is_running() \
 				and _boss == null \
 				and not _grilling \
-				and not (hud.shop_binder and hud.shop_binder.is_shop_open())
+				and not hud.is_shop_open()
 		hud.book.open_denied.connect(_on_book_open_denied)
 		if hud.book_button:
 			hud.book.set_dock_control(hud.book_button)
@@ -176,7 +176,7 @@ func _setup_world_map() -> void:
 			and not CutsceneDirector.is_playing() \
 			and not (hud.book and hud.book.visible) \
 			and not _grilling \
-			and not (hud.shop_binder and hud.shop_binder.is_shop_open()) \
+			and not hud.is_shop_open() \
 			and not _picture_panel_open()
 	if hud.book:
 		hud.book.opened.connect(func(_page: String) -> void: hud.world_map.close())
@@ -299,7 +299,7 @@ func _on_item_changed(inventory: Node, item_id: StringName, _total: int, delta: 
 	if item_id == _suppress_fish_toast:
 		_suppress_fish_toast = &""
 		return
-	if _grilling or (hud.shop_binder and hud.shop_binder.is_shop_open()):
+	if _grilling or hud.is_shop_open():
 		return
 	var data := ItemDB.get_item(item_id)
 	if data:
@@ -497,7 +497,7 @@ func _can_use_items() -> bool:
 		return false
 	if hud.book and hud.book.visible:
 		return false
-	if hud.shop_binder and hud.shop_binder.is_shop_open():
+	if hud.is_shop_open():
 		return false
 	if _picture_panel_open():
 		return false
