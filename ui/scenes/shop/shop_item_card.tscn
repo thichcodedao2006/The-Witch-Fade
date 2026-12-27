@@ -1,125 +1,383 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://ui/scripts/shop_item_card.gd" id="1_card"]
-[ext_resource type="PackedScene" path="res://ui/scenes/equipment/item_slot.tscn" id="2_slot"]
-[ext_resource type="Texture2D" path="res://assets/ui/01_HUD/05_GiaoKeo_Tien/HUD_Icon_Gold.png" id="3_gold"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_02_SoNhiemVu/QJ_Row_Hover.png" id="4_hover"]
-[ext_resource type="Texture2D" path="res://assets/ui/Man_02_SoNhiemVu/QJ_Row_Selected.png" id="5_sel"]
+[ext_resource type="Script" path="res://ui/scripts/shop_item_card.gd" id="script"]
+[ext_resource type="FontVariation" path="res://ui/theme/font_body_fira_700.tres" id="f700"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_07_TiemTrangBi/TB_Xu.svg" id="TB_Xu"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_07_TiemTrangBi/TB_Be.svg" id="TB_Be"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_07_TiemTrangBi/TB_Khoa.svg" id="TB_Khoa"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_07_TiemTrangBi/TB_Nut_Xong.svg" id="TB_Nut_Xong"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBox_normal"]
-bg_color = Color(0.93, 0.87, 0.76, 0.55)
+[sub_resource type="Gradient" id="Gradient_quang"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Quang"]
+gradient = SubResource("Gradient_quang")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StyleBoxEmpty" id="Rong"]
+
+[sub_resource type="StyleBoxFlat" id="The_thuong"]
+bg_color = Color(0.9412, 0.8863, 0.749, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.2902, 0.1804, 0.09412, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 1
+shadow_offset = Vector2(0, 6)
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxFlat" id="The_chon"]
+bg_color = Color(1, 0.9647, 0.8627, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.851, 0.4667, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 1
+shadow_offset = Vector2(0, 6)
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxFlat" id="The_khoa"]
+bg_color = Color(0.8039, 0.7412, 0.6157, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.2902, 0.1804, 0.09412, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 1
+shadow_offset = Vector2(0, 6)
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxFlat" id="The_het"]
+bg_color = Color(0.6588, 0.6078, 0.5098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.2314, 0.1647, 0.1098, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 1
+shadow_offset = Vector2(0, 6)
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxFlat" id="The_focus"]
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.851, 0.4667, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="StyleBoxFlat" id="Nhan_toi"]
+bg_color = Color(0.102, 0.06667, 0.0549, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.45, 0.34, 0.22, 0.45)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+border_color = Color(0.6392, 0.5059, 0.2353, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 9.0
+content_margin_top = 4.0
+content_margin_right = 9.0
+content_margin_bottom = 4.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBox_hover"]
-texture = ExtResource("4_hover")
-texture_margin_left = 14.0
-texture_margin_top = 12.0
-texture_margin_right = 14.0
-texture_margin_bottom = 12.0
+[sub_resource type="StyleBoxFlat" id="Nhan_xanh"]
+bg_color = Color(0.1412, 0.2863, 0.1059, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5255, 0.6588, 0.4196, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 9.0
+content_margin_top = 4.0
+content_margin_right = 9.0
+content_margin_bottom = 4.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBox_pressed"]
-texture = ExtResource("5_sel")
-texture_margin_left = 14.0
-texture_margin_top = 12.0
-texture_margin_right = 14.0
-texture_margin_bottom = 12.0
+[sub_resource type="StyleBoxFlat" id="Bang_ngoai"]
+bg_color = Color(0.702, 0.149, 0.1176, 1)
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 8
+shadow_offset = Vector2(0, 5)
+content_margin_left = 0.0
+content_margin_top = 4.0
+content_margin_right = 0.0
+content_margin_bottom = 4.0
 
-[sub_resource type="StyleBoxEmpty" id="StyleBox_focus"]
+[sub_resource type="StyleBoxFlat" id="Bang_trong"]
+bg_color = Color(0.702, 0.149, 0.1176, 1)
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color(0.9529, 0.902, 0.7765, 1)
 
 [node name="ShopItemCard" type="Button"]
-custom_minimum_size = Vector2(390, 126)
-size_flags_horizontal = 3
-focus_mode = 0
-toggle_mode = true
-theme_override_styles/normal = SubResource("StyleBox_normal")
-theme_override_styles/hover = SubResource("StyleBox_hover")
-theme_override_styles/pressed = SubResource("StyleBox_pressed")
-theme_override_styles/hover_pressed = SubResource("StyleBox_pressed")
-theme_override_styles/focus = SubResource("StyleBox_focus")
-script = ExtResource("1_card")
+custom_minimum_size = Vector2(311, 284)
+offset_right = 311.0
+offset_bottom = 284.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("Rong")
+theme_override_styles/hover = SubResource("Rong")
+theme_override_styles/pressed = SubResource("Rong")
+theme_override_styles/hover_pressed = SubResource("Rong")
+theme_override_styles/disabled = SubResource("Rong")
+theme_override_styles/focus = SubResource("Rong")
+script = ExtResource("script")
+tag_normal = SubResource("The_thuong")
+tag_selected = SubResource("The_chon")
+tag_locked = SubResource("The_khoa")
+tag_sold_out = SubResource("The_het")
 
-[node name="Margin" type="MarginContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Glow" type="TextureRect" parent="."]
+modulate = Color(1, 0.914, 0.69, 0.28)
+layout_mode = 0
+offset_left = 30.5
+offset_top = -6.0
+offset_right = 280.5
+offset_bottom = 184.0
 mouse_filter = 2
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 14
-theme_override_constants/margin_bottom = 10
+texture = SubResource("Quang")
+expand_mode = 1
 
-[node name="Row" type="HBoxContainer" parent="Margin"]
-layout_mode = 2
+[node name="Pedestal" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 53.5
+offset_top = 128.0
+offset_right = 257.5
+offset_bottom = 186.0
 mouse_filter = 2
-theme_override_constants/separation = 14
+texture = ExtResource("TB_Be")
+expand_mode = 1
 
-[node name="Slot" parent="Margin/Row" instance=ExtResource("2_slot")]
-layout_mode = 2
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 91.5
+offset_top = 32.0
+offset_right = 219.5
+offset_bottom = 160.0
 mouse_filter = 2
-
-[node name="Info" type="VBoxContainer" parent="Margin/Row"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-mouse_filter = 2
-theme_override_constants/separation = 4
-
-[node name="Name" type="Label" parent="Margin/Row/Info"]
-layout_mode = 2
-mouse_filter = 2
-theme_type_variation = &"InkHeading"
-theme_override_font_sizes/font_size = 22
-text = "Tên trang bị"
-text_overrun_behavior = 3
-
-[node name="Meta" type="Label" parent="Margin/Row/Info"]
-layout_mode = 2
-mouse_filter = 2
-theme_type_variation = &"InkSmall"
-theme_override_font_sizes/font_size = 17
-text = "Mũ · Cấp 1"
-
-[node name="Bottom" type="HBoxContainer" parent="Margin/Row/Info"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="GoldIcon" type="TextureRect" parent="Margin/Row/Info/Bottom"]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("3_gold")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Price" type="Label" parent="Margin/Row/Info/Bottom"]
+[node name="Ribbon" type="PanelContainer" parent="."]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = 57.5
+offset_top = 67.0
+offset_right = 253.5
+offset_bottom = 117.0
+rotation = -0.7853982
+pivot_offset = Vector2(98, 25)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Bang_ngoai")
+
+[node name="Band" type="PanelContainer" parent="Ribbon"]
 layout_mode = 2
 mouse_filter = 2
-theme_type_variation = &"InkBodyBold"
+theme_override_styles/panel = SubResource("Bang_trong")
+
+[node name="Label" type="Label" parent="Ribbon/Band"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("f700")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.9569, 0.8627, 1)
+text = "Hết hàng"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LockBadge" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 8.0
+offset_top = 24.0
+offset_right = 68.0
+offset_bottom = 58.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Nhan_toi")
+
+[node name="Row" type="HBoxContainer" parent="LockBadge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="LockBadge/Row"]
+custom_minimum_size = Vector2(18, 22)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("TB_Khoa")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="LockBadge/Row"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("f700")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.9137, 0.7412, 1)
+text = "Cấp 5"
+vertical_alignment = 1
+
+[node name="OwnedBadge" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 8.0
+offset_top = 24.0
+offset_right = 68.0
+offset_bottom = 58.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Nhan_xanh")
+
+[node name="Row" type="HBoxContainer" parent="OwnedBadge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="OwnedBadge/Row"]
+modulate = Color(0.9137, 0.9529, 0.8392, 1)
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("TB_Nut_Xong")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="OwnedBadge/Row"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("f700")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9137, 0.9529, 0.8392, 1)
+text = "Đã có"
+vertical_alignment = 1
+
+[node name="StockBadge" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 196.0
+offset_top = 118.0
+offset_right = 256.0
+offset_bottom = 152.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Nhan_toi")
+
+[node name="Label" type="Label" parent="StockBadge"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("f700")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.9137, 0.7412, 1)
+text = "×10"
+vertical_alignment = 1
+
+[node name="Tag" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(276, 66)
+layout_mode = 0
+offset_left = 17.5
+offset_top = 189.0
+offset_right = 293.5
+offset_bottom = 255.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("The_thuong")
+
+[node name="VBox" type="VBoxContainer" parent="Tag"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Name" type="Label" parent="Tag/VBox"]
+layout_mode = 2
+theme_override_constants/line_spacing = -2
+theme_override_fonts/font = ExtResource("f700")
 theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.2902, 0.2706, 0.251, 1)
+text = "Tên món"
+horizontal_alignment = 1
+autowrap_mode = 3
+max_lines_visible = 2
+
+[node name="PriceRow" type="HBoxContainer" parent="Tag/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+alignment = 1
+
+[node name="GoldIcon" type="TextureRect" parent="Tag/VBox/PriceRow"]
+custom_minimum_size = Vector2(20, 22)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("TB_Xu")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Price" type="Label" parent="Tag/VBox/PriceRow"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("f700")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.4275, 0.2588, 0.03137, 1)
 text = "100"
 
-[node name="Spacer" type="Control" parent="Margin/Row/Info/Bottom"]
-layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 2
-
-[node name="Status" type="Label" parent="Margin/Row/Info/Bottom"]
+[node name="FocusRing" type="Panel" parent="."]
 visible = false
-layout_mode = 2
+layout_mode = 0
+offset_left = 17.5
+offset_top = 189.0
+offset_right = 293.5
+offset_bottom = 255.0
 mouse_filter = 2
-theme_type_variation = &"InkSmall"
-theme_override_font_sizes/font_size = 17
-text = "Đã sở hữu"
-horizontal_alignment = 2
+theme_override_styles/panel = SubResource("The_focus")

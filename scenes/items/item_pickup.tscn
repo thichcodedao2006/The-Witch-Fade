@@ -8,6 +8,8 @@ script = ExtResource("1_nc1ct")
 interactable = NodePath("Interactable")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=260924536]
+pixel_size = 0.00125
+texture_filter = 2
 
 [node name="Interactable" type="Area3D" parent="." unique_id=1355426166]
 collision_layer = 64

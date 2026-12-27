@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/items/icon_soi_day_leo.tres" id="1_4lptg"]
+[ext_resource type="Texture2D" uid="uid://b2s17xnn0hw" path="res://assets/sprites/items/icon_soi_day_leo.png" id="1_4lptg"]
 [ext_resource type="Script" path="res://scripts/items/data/item_data.gd" id="1_item"]
 
 [resource]

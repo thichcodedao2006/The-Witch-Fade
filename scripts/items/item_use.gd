@@ -56,7 +56,9 @@ static func use(player: PlayerCharacter, id: StringName) -> String:
 	var mp := player.mana
 	var need_hp := data.heal_health > 0.0 and hp != null and not hp.is_dead and hp.current < hp.max_health
 	var need_mp := data.restore_mana > 0.0 and mp != null and mp.current < mp.max_mana
-	if not need_hp and not need_mp:
+	var food := player.get_node_or_null("FoodEffectComponent") as FoodEffectComponent
+	var need_buff := data.buff_percent != 0.0 and food != null and not food.has_buff(data)
+	if not need_hp and not need_mp and not need_buff:
 		if data.heal_health > 0.0 and data.restore_mana <= 0.0:
 			return "Máu đang đầy"
 		if data.restore_mana > 0.0 and data.heal_health <= 0.0:
@@ -65,10 +67,13 @@ static func use(player: PlayerCharacter, id: StringName) -> String:
 
 	if not inv.remove(id, 1):
 		return "Đã hết vật phẩm"
-	if need_hp:
-		hp.heal(data.heal_health)
-	if need_mp:
-		mp.restore(data.restore_mana)
+	if food != null and (data.over_seconds > 0.0 or data.buff_percent != 0.0):
+		food.eat(data)
+	if data.over_seconds <= 0.0:
+		if need_hp:
+			hp.heal(data.heal_health)
+		if need_mp:
+			mp.restore(data.restore_mana)
 	if data.cooldown > 0.0:
 		_ready_at[data.cooldown_group] = Time.get_ticks_msec() + int(data.cooldown * 1000.0)
 		_duration[data.cooldown_group] = data.cooldown

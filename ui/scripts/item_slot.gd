@@ -104,6 +104,7 @@ func _get_drag_data(_at: Vector2) -> Variant:
 		return null
 	var p := TextureRect.new()
 	p.texture = icon.texture
+	p.texture_filter = icon.texture_filter
 	p.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	p.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	p.size = Vector2(72, 72) * get_global_transform_with_canvas().get_scale()

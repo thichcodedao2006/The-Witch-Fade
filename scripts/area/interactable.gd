@@ -8,6 +8,8 @@ signal interacted(by: Node3D)
 
 ## Chữ gợi ý, vd. "Nói chuyện", "Nhặt", "Đọc".
 @export var prompt_text := "Tương tác"
+## Tên vật hiện dưới gợi ý, vd. "Sạp cá". NPC tự lấy tên trong data nên để trống.
+@export var target_name := ""
 ## Điểm hiện gợi ý (Marker3D trên đầu vật). Trống: dùng chính vùng này.
 @export var prompt_marker: Node3D
 @export var enabled := true
@@ -22,7 +24,7 @@ func _ready() -> void:
 		base = owner as BaseCharacter
 
 func show_interact() -> void:
-	var name_text: String = ""
+	var name_text := target_name
 	var npc_base: NPCCharacter
 	if base != null:
 		npc_base = base as NPCCharacter

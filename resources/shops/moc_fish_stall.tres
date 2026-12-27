@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="FishBuyerData" format=3]
+
+[ext_resource type="Script" path="res://scripts/shop/data/fish_buyer_data.gd" id="1_buyer"]
+[ext_resource type="Resource" uid="uid://d00og1g5ocyy" path="res://resources/fishing/wood_shared_pool.tres" id="2_pool"]
+
+[resource]
+script = ExtResource("1_buyer")
+stall_id = &"moc_fish_stall"
+pool = ExtResource("2_pool")

@@ -30,6 +30,7 @@ mouse_filter = 2
 theme_override_constants/separation = 10
 
 [node name="Icon" type="TextureRect" parent="HBox" unique_id=1662037599]
+texture_filter = 4
 custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
 mouse_filter = 2

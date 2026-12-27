@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ConsumableData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/data/consumable_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/icon_ca_loc_bac_nuong.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"ca_loc_bac_nuong"
+display_name = "Cá Lóc Bạc Nướng"
+description = "Cá lóc nướng than thơm mùi khói, ăn vào thấy tỉnh cả người. Hồi 35 Máu và 15 Mana trong 8 giây."
+icon = ExtResource("2_icon")
+category = 1
+max_stack = 10
+value = 0
+heal_health = 35.0
+restore_mana = 15.0
+cooldown = 8.0
+cooldown_group = &"food"
+over_seconds = 8.0

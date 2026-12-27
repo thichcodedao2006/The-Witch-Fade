@@ -1,0 +1,321 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/scripts/fish_tray.gd" id="script"]
+[ext_resource type="FontVariation" path="res://ui/theme/font_body_fira_700.tres" id="f700"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_07_TiemTrangBi/TB_Xu.svg" id="TB_Xu"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_08_SapCa/SC_Cuon.svg" id="SC_Cuon"]
+
+[sub_resource type="StyleBoxEmpty" id="Rong"]
+
+[sub_resource type="StyleBoxFlat" id="The_thuong"]
+bg_color = Color(0.9412, 0.8863, 0.749, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.2902, 0.1804, 0.09412, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 1
+shadow_offset = Vector2(0, 6)
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxFlat" id="The_chon"]
+bg_color = Color(1, 0.9647, 0.8627, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.851, 0.4667, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 1
+shadow_offset = Vector2(0, 6)
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxFlat" id="The_trong"]
+bg_color = Color(0.7255, 0.6784, 0.5765, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.2314, 0.1647, 0.1098, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 1
+shadow_offset = Vector2(0, 6)
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxFlat" id="The_focus"]
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.851, 0.4667, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="StyleBoxFlat" id="Nhan_toi"]
+bg_color = Color(0.102, 0.06667, 0.0549, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6392, 0.5059, 0.2353, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 9.0
+content_margin_top = 4.0
+content_margin_right = 9.0
+content_margin_bottom = 4.0
+
+[node name="FishTray" type="Button"]
+custom_minimum_size = Vector2(277, 384)
+offset_right = 277.0
+offset_bottom = 384.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("Rong")
+theme_override_styles/hover = SubResource("Rong")
+theme_override_styles/pressed = SubResource("Rong")
+theme_override_styles/hover_pressed = SubResource("Rong")
+theme_override_styles/disabled = SubResource("Rong")
+theme_override_styles/focus = SubResource("Rong")
+script = ExtResource("script")
+tag_normal = SubResource("The_thuong")
+tag_selected = SubResource("The_chon")
+tag_empty = SubResource("The_trong")
+
+[node name="Fishes" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 277.0
+offset_bottom = 300.0
+mouse_filter = 2
+
+[node name="Fish1" type="TextureRect" parent="Fishes"]
+layout_mode = 0
+offset_left = 48.5
+offset_top = 64.0
+offset_right = 228.5
+offset_bottom = 244.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Shadow" type="TextureRect" parent="Fishes/Fish1"]
+modulate = Color(0, 0.05, 0.09, 0.5)
+show_behind_parent = true
+layout_mode = 0
+offset_left = 0.0
+offset_top = 7.0
+offset_right = 180.0
+offset_bottom = 187.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Fish2" type="TextureRect" parent="Fishes"]
+layout_mode = 0
+offset_left = 48.5
+offset_top = 64.0
+offset_right = 228.5
+offset_bottom = 244.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Shadow" type="TextureRect" parent="Fishes/Fish2"]
+modulate = Color(0, 0.05, 0.09, 0.5)
+show_behind_parent = true
+layout_mode = 0
+offset_left = 0.0
+offset_top = 7.0
+offset_right = 180.0
+offset_bottom = 187.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Fish3" type="TextureRect" parent="Fishes"]
+layout_mode = 0
+offset_left = 48.5
+offset_top = 64.0
+offset_right = 228.5
+offset_bottom = 244.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Shadow" type="TextureRect" parent="Fishes/Fish3"]
+modulate = Color(0, 0.05, 0.09, 0.5)
+show_behind_parent = true
+layout_mode = 0
+offset_left = 0.0
+offset_top = 7.0
+offset_right = 180.0
+offset_bottom = 187.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QuestBadge" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 14.0
+offset_top = 40.0
+offset_right = 74.0
+offset_bottom = 74.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Nhan_toi")
+
+[node name="Row" type="HBoxContainer" parent="QuestBadge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="QuestBadge/Row"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("SC_Cuon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="QuestBadge/Row"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("f700")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.9137, 0.7412, 1)
+text = "Giữ 1 cho nhiệm vụ"
+vertical_alignment = 1
+
+[node name="CountBadge" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 201.0
+offset_top = 236.0
+offset_right = 261.0
+offset_bottom = 272.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Nhan_toi")
+
+[node name="Label" type="Label" parent="CountBadge"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("f700")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.9137, 0.7412, 1)
+text = "×1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tag" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(252, 66)
+layout_mode = 0
+offset_left = 12.5
+offset_top = 302.0
+offset_right = 264.5
+offset_bottom = 368.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("The_thuong")
+
+[node name="VBox" type="VBoxContainer" parent="Tag"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Name" type="Label" parent="Tag/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("f700")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.2902, 0.2706, 0.251, 1)
+text = "Tên cá"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="PriceRow" type="HBoxContainer" parent="Tag/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+alignment = 1
+
+[node name="GoldIcon" type="TextureRect" parent="Tag/VBox/PriceRow"]
+custom_minimum_size = Vector2(20, 22)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("TB_Xu")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="OldPrice" type="Label" parent="Tag/VBox/PriceRow"]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("f700")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.4902, 0.4275, 0.3294, 1)
+text = "15"
+
+[node name="Strike" type="ColorRect" parent="Tag/VBox/PriceRow/OldPrice"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -2.0
+offset_top = 0.0
+offset_right = 2.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.4902, 0.4275, 0.3294, 1)
+
+[node name="Price" type="Label" parent="Tag/VBox/PriceRow"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("f700")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.4275, 0.2588, 0.03137, 1)
+text = "15"
+
+[node name="FocusRing" type="Panel" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 12.5
+offset_top = 302.0
+offset_right = 264.5
+offset_bottom = 368.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("The_focus")
