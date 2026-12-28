@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/throw/throw_arc.gd" id="1_arc"]
+[ext_resource type="SpriteFrames" path="res://assets/monsters/moc/queen_bee/vfx/v23/qbee_v23_frames.tres" id="2_frames"]
+
+[node name="ScorpionVenomOrb" type="Node3D" node_paths=PackedStringArray("body")]
+script = ExtResource("1_arc")
+arc_height = 2.4
+body = NodePath("Body")
+
+[node name="Body" type="AnimatedSprite3D" parent="."]
+pixel_size = 0.08
+billboard = 1
+texture_filter = 0
+render_priority = 1
+sprite_frames = ExtResource("2_frames")
+animation = &"p_droplet_poison"

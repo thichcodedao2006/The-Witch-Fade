@@ -1,0 +1,114 @@
+{
+ "palette": "res://assets/monsters/moc/scorpion/spritesheets_idx/palette.png",
+ "rows": 1,
+ "recolors": [
+  {
+   "815b42": "532e2b",
+   "18161c": "18161c",
+   "614231": "402121",
+   "a07850": "663c33",
+   "432c23": "2e161a",
+   "7a5539": "4f2a26",
+   "2a1b19": "1f0e14",
+   "573a2a": "3a1d1e",
+   "614433": "402223",
+   "170f11": "140810",
+   "38241d": "281216",
+   "483025": "31181b",
+   "110c0e": "10060e",
+   "1e1413": "180a11",
+   "31211d": "231016",
+   "b99364": "754a3e",
+   "eed9ac": "eed9ac",
+   "1e1415": "180a12",
+   "8f4fd6": "d82222",
+   "d2a8ff": "ff8c5a",
+   "95c136": "ec461e",
+   "43207a": "680a16",
+   "d3b17d": "d3b17d",
+   "6a35ac": "a0141c",
+   "78a02c": "b42418",
+   "6b4a31": "462521",
+   "b27cf0": "f64c30",
+   "150f0f": "ff2c1a",
+   "e6f893": "ffc45a",
+   "926b46": "5e362d",
+   "ad8757": "6e4437",
+   "ffffff": "ffffff",
+   "281915": "1e0c12",
+   "472f21": "311818",
+   "5f8423": "8c1a16",
+   "b9e04c": "ff822e",
+   "7c5a3a": "502d26",
+   "4a3222": "321919",
+   "8cbf2e": "d6381c",
+   "f2e4ff": "ffe2be",
+   "0e0a0b": "ffbe78",
+   "5f9320": "8c1a16",
+   "3b5816": "5a1014",
+   "3b6a18": "601214",
+   "cf9bff": "ff7a48",
+   "24401a": "400c12",
+   "e2c4ff": "ffc896"
+  }
+ ],
+ "layout": "res://assets/monsters/moc/scorpion/spritesheets_idx/layout.json",
+ "sheets": [
+  {
+   "src": "res://assets/monsters/moc/scorpion/scorpion_idle.png",
+   "dst": "res://assets/monsters/moc/scorpion/spritesheets_idx/scorpion_idle.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/monsters/moc/scorpion/scorpion_walk.png",
+   "dst": "res://assets/monsters/moc/scorpion/spritesheets_idx/scorpion_walk.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/monsters/moc/scorpion/scorpion_claw.png",
+   "dst": "res://assets/monsters/moc/scorpion/spritesheets_idx/scorpion_claw.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/monsters/moc/scorpion/scorpion_grab.png",
+   "dst": "res://assets/monsters/moc/scorpion/spritesheets_idx/scorpion_grab.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/monsters/moc/scorpion/scorpion_hold.png",
+   "dst": "res://assets/monsters/moc/scorpion/spritesheets_idx/scorpion_hold.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/monsters/moc/scorpion/scorpion_sting.png",
+   "dst": "res://assets/monsters/moc/scorpion/spritesheets_idx/scorpion_sting.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/monsters/moc/scorpion/scorpion_hurt.png",
+   "dst": "res://assets/monsters/moc/scorpion/spritesheets_idx/scorpion_hurt.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/monsters/moc/scorpion/scorpion_death.png",
+   "dst": "res://assets/monsters/moc/scorpion/spritesheets_idx/scorpion_death.png",
+   "cell": 160,
+   "row": 0,
+   "crop": "symmetric"
+  }
+ ]
+}

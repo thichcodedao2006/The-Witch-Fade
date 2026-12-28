@@ -23,7 +23,7 @@ func _build() -> float:
 	var t := 0.0
 	for step in d.steps:
 		t += step.windup
-		var ember := borrow(scene) as Ember
+		var ember := borrow(step.projectile_scene if step.projectile_scene else scene) as Ember
 		if step.visual_scale > 1.0:
 			ember.empower(step.visual_scale)
 		at(t, _fire.bind(step, ember))

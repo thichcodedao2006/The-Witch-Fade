@@ -4,12 +4,20 @@
 [ext_resource type="SpriteFrames" uid="uid://6vrb4c44lh82" path="res://assets/vfx/hoa/HOA-03/HOA-03_frames.tres" id="2_jvmad"]
 [ext_resource type="SpriteFrames" uid="uid://d0eo713li1afn" path="res://assets/vfx/hoa/HOA-03/HOA-03_pillar_frames.tres" id="2_qj8oi"]
 [ext_resource type="SpriteFrames" uid="uid://ccr0itb0y6lal" path="res://assets/vfx/hoa/HOA-03/HOA-03_ground_frames.tres" id="4_dayqv"]
+[ext_resource type="PackedScene" path="res://scenes/skills/player/hoa/effects/fire_spin_column.tscn" id="5_column"]
+[ext_resource type="PackedScene" path="res://scenes/skills/player/hoa/effects/ember_stream.tscn" id="6_stream"]
+[ext_resource type="SpriteFrames" uid="uid://d14la34n5x33u" path="res://assets/vfx/hoa/HOA-02/HOA-02_frames.tres" id="7_hoa02"]
+[ext_resource type="Texture2D" uid="uid://b3g7iw26br0mo" path="res://assets/vfx/hoa/HOA-03/particle_0.png" id="8_ember"]
 
 [node name="FireSpin" type="Node3D" unique_id=837705569 node_paths=PackedStringArray("ground")]
 script = ExtResource("1_cafo6")
 ground = NodePath("Ground")
 pillar_frames = ExtResource("2_qj8oi")
 squeeze_time = 0.25
+column_scene = ExtResource("5_column")
+stream_scene = ExtResource("6_stream")
+strike_ground_frames = ExtResource("7_hoa02")
+strike_ember = ExtResource("8_ember")
 cross_frames = ExtResource("2_jvmad")
 
 [node name="Ground" type="AnimatedSprite3D" parent="." unique_id=615568316]

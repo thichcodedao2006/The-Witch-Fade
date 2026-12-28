@@ -19,21 +19,32 @@ extends SkillData
 ## Camera lùi ra: follow_offset × hệ số này.
 @export var zoom_factor := 1.22
 
+@export_group("Cộng hưởng lửa")
+## Lúc tụ cầu, mỗi stack Cháy trên quái trong bán kính này làm cầu mạnh thêm. Chỉ đếm, không xóa stack.
+@export var resonance_radius := 12.0
+@export var resonance_max_stacks := 30
+## Power cộng thêm cho cú nổ với mỗi stack.
+@export var resonance_power := 10.0
+
 @export_group("Cầm cầu")
 ## Giữ quá thời gian này thì tự ném vào chỗ đang ngắm.
 @export var hold_time := 6.0
 ## Tốc độ đi khi cầm cầu (tỉ lệ tốc độ thường).
-@export_range(0.05, 1.0) var hold_speed := 0.25
+@export_range(0.05, 1.0) var hold_speed := 0.5
 ## Thời gian cầu lao từ trên đầu xuống điểm ngắm.
 @export var fall_time := 0.42
 
 @export_group("Nổ")
+## Cầu chạm đất: tối sầm, đứng hình bấy nhiêu giây rồi mới nổ (0 = nổ ngay).
+@export var hush_time := 0.15
 @export var burn_status: StatusData
 ## Cháy cộng cho quái dính nổ, rồi kích Bùng nổ.
-@export var burn_stacks: Array[int] = [6, 6]
+@export var burn_stacks: Array[int] = [10, 10]
 ## Bùng nổ sau vụ nổ bao lâu (giây).
 @export var burst_delay := 0.25
-@export var exhausted_time: Array[float] = [2.5, 2.5]
+## Hệ số sát thương Bùng nổ do chiêu này kích.
+@export var burst_mult := 1.5
+@export var exhausted_time: Array[float] = [1.0, 1.0]
 
 @export_group("Hố nứt cháy")
 @export var crater_duration: Array[float] = [5.0, 5.0]

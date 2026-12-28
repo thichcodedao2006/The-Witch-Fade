@@ -4,10 +4,16 @@
 [ext_resource type="PackedScene" uid="uid://be4icsv6vvn4i" path="res://scenes/skills/player/hoa/instances/hellfire_zone.tscn" id="2_7g6gl"]
 [ext_resource type="SpriteFrames" uid="uid://bynbmioqs30kb" path="res://assets/vfx/hoa/HOA-07/HOA-07_frames.tres" id="3_ah81f"]
 [ext_resource type="Texture2D" uid="uid://babaxqj7a7ttm" path="res://assets/vfx/hoa/HOA-07/particle_0.png" id="4_c3rvf"]
+[ext_resource type="PackedScene" path="res://scenes/skills/player/hoa/effects/ember_stream.tscn" id="5_stream"]
+[ext_resource type="PackedScene" path="res://scenes/skills/player/hoa/effects/fire_wave.tscn" id="6_wave"]
+[ext_resource type="Font" path="res://ui/theme/font_stat_fira_800.tres" id="7_font"]
 
 [node name="HellfireSkill" type="Node" unique_id=538176673]
 script = ExtResource("1_sohpx")
 zone_scene = ExtResource("2_7g6gl")
 frames = ExtResource("3_ah81f")
 spark_texture = ExtResource("4_c3rvf")
+stream_scene = ExtResource("5_stream")
+resonance_font = ExtResource("7_font")
+wave_scene = ExtResource("6_wave")
 skill_id = &"HOA-07"

@@ -455,10 +455,10 @@ func _on_damage_dealt(target: Node, result: DamageResult) -> void:
 		return
 	var packet := result.packet
 	var pos := (target as Node3D).global_position
-	if target.is_in_group(Constants.Groups.PLAYER):
-		play_at(&"player_hurt", pos)
-	elif packet.tags.has(&"dot"):
+	if packet.tags.has(&"dot"):
 		play_at(&"hit_dot", pos)
+	elif target.is_in_group(Constants.Groups.PLAYER):
+		play_at(&"player_hurt", pos)
 	elif packet.is_reaction:
 		play_at(&"hit_reaction", pos, &"hit")
 	else:
@@ -474,7 +474,7 @@ func _on_entity_died(entity: Node, _killer: Node) -> void:
 	var id: StringName = StringName("enemy_death_%s" % (d as EnemyData).id) if d is EnemyData else &""
 	play_at(id, (entity as Node3D).global_position, &"enemy_death")
 
-## Tiếng ra skill: thêm cue tên đúng id skill (vd. "HOA-09") vào SoundLibrary là tự kêu.
+## Tiếng ra skill: thêm cue tên đúng id skill (vd. "HOA-03") vào SoundLibrary là tự kêu.
 func _on_skill_cast(caster: Node, skill_id: StringName) -> void:
 	if caster is Node3D:
 		play_at(skill_id, (caster as Node3D).global_position)

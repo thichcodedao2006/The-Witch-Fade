@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/vfx/fire_wave.gd" id="1_wave"]
+[ext_resource type="Shader" path="res://assets/shaders/vfx/fire_wave_ring.gdshader" id="2_ring"]
+[ext_resource type="Shader" path="res://assets/shaders/vfx/fire_wave_flames.gdshader" id="3_flames"]
+[ext_resource type="Texture2D" path="res://assets/vfx/hoa/HOA-03/HOA-03_pillar_sheet.png" id="4_sheet"]
+
+[sub_resource type="ShaderMaterial" id="Mat_ring"]
+render_priority = 0
+shader = ExtResource("2_ring")
+shader_parameter/radius = 1.5
+shader_parameter/progress = 0.0
+
+[sub_resource type="ShaderMaterial" id="Mat_flames"]
+render_priority = 0
+shader = ExtResource("3_flames")
+shader_parameter/sheet = ExtResource("4_sheet")
+shader_parameter/radius = 1.5
+
+[node name="FireWave" type="MeshInstance3D"]
+script = ExtResource("1_wave")
+ring_material = SubResource("Mat_ring")
+flame_material = SubResource("Mat_flames")

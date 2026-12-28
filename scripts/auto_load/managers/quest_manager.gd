@@ -23,6 +23,23 @@ const F_TRACKED := "quest.tracked"   # String id, "" = người chơi chủ đ�
 const F_ORDER := "quest.%s.order"    # int: thứ tự nhận (1, 2, 3…), để chọn quest theo dõi tiếp theo
 const F_ORDER_SEQ := "quest.order_seq"
 
+## Nhiệm vụ → npc_id của NPC nhận báo cáo. Dùng cho dòng "Quay về gặp…", lời nhắc của cú và mũi tên chỉ đường.
+const REPORT_NPC: Dictionary[StringName, StringName] = {
+	&"mq_moc_01": &"old_hag",
+	&"mq_moc_02": &"village_chief",
+	&"mq_moc_03a": &"village_chief",
+	&"mq_moc_03b": &"village_chief",
+	&"mq_moc_05": &"village_chief",
+	&"mq_moc_06a": &"ritual_keeper",
+	&"mq_moc_06c": &"ritual_keeper",
+	&"mq_moc_08": &"city_lord",
+	&"sq_moc_01": &"trade_chief",
+	&"sq_moc_02": &"fisherman",
+	&"sq_moc_03": &"craftsman",
+	&"sq_moc_04": &"village_scout",
+	&"sq_moc_05": &"carpenter",
+}
+
 ## Chặn đệ quy: mọi thay đổi cờ bên trong vòng duyệt sẽ bật _dirty
 ## thay vì gọi lại _refresh() lồng nhau.
 var _refreshing := false
@@ -69,6 +86,17 @@ func get_current_index(quest: QuestData) -> int:
 		if not quest.objectives[i].is_complete(quest.id, i):
 			return i
 	return -1
+
+## NPC cần về báo cáo ngay lúc này. &"" = còn việc phải làm, hoặc nhiệm vụ không cần báo cáo.
+## Nhiệm vụ auto_complete có mục tiêu cuối chính là bước báo cáo, nên chỉ xét các mục tiêu trước nó.
+func get_report_npc(quest: QuestData) -> StringName:
+	if quest == null or not is_active(quest.id):
+		return &""
+	var work := quest.objectives.size() - (1 if quest.auto_complete else 0)
+	for i in work:
+		if not quest.objectives[i].is_complete(quest.id, i):
+			return &""
+	return REPORT_NPC.get(quest.id, &"")
 
 ## Các mục tiêu nên vẽ trong nhật ký, theo thứ tự.
 func get_visible_indices(quest: QuestData) -> Array[int]:

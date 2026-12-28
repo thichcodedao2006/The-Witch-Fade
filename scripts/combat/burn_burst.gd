@@ -33,9 +33,13 @@ static func detonate(hurt: HurtArea3D, source: Node, skill_id: StringName,
 	p.apply_element_relation = false
 	p.hit_position = hurt.global_position
 	hurt.receive_hit(p)
+	if st.has_status(cfg.consumed_status):       # sau khi nổ mới xóa Quấn quanh và cộng Cháy mới
+		st.remove(cfg.consumed_status)
+		if not hurt.health.is_dead and cfg.reburn_status and not st.resists(cfg.reburn_status.id):
+			st.apply(cfg.reburn_status, p.source, cfg.reburn_stacks)
 
-	EventBus.reaction_triggered.emit(hurt.owner, cfg.id, p.hit_position)
-	_spawn_vfx(hurt, cfg)
+	EventBus.reaction_triggered.emit(hurt.owner, cfg.id, p.hit_position, stacks)
+	ReactionFx.burst(hurt.owner as Node3D, stacks, cfg)
 	return stacks
 
 ## Nổ mọi mục tiêu đang Cháy trong bán kính. radius <= 0: dùng cfg.default_radius.
@@ -54,16 +58,4 @@ static func detonate_area(space_from: Node3D, center: Vector3, radius: float, so
 		seen[hurt.owner] = true
 		if detonate(hurt, source, skill_id, mult, cfg) > 0:
 			count += 1
-	if count > 0 and cfg.shake_strength > 0.0 and space_from.is_inside_tree():
-		space_from.get_tree().call_group(Constants.Groups.CAMERA_RIG, &"shake",
-			cfg.shake_strength, 0.15)
 	return count
-
-static func _spawn_vfx(hurt: HurtArea3D, cfg: BurstData) -> void:
-	if cfg.vfx_frames == null or not cfg.vfx_frames.has_animation(cfg.vfx_anim):
-		return
-	var target := hurt.owner as Node3D
-	if target == null or target.get_parent() == null:
-		return
-	Vfx.spawn_once(target.get_parent(), cfg.vfx_frames, cfg.vfx_anim,
-		target.global_position + Vector3.UP * cfg.vfx_height, cfg.vfx_pixel_size)

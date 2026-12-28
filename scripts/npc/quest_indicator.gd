@@ -5,7 +5,7 @@ extends Label3D
 ## (nhận nhiệm vụ, trả nhiệm vụ, báo cáo… đều chung một dấu "!").
 ## Đọc NPCDialog.marker của hội thoại NPC sẽ nói tiếp theo.
 ## - Trên đầu NPC: một màu (marker_color), quầng sáng nhấp nháy phía sau, nhún lên xuống.
-## - Trên minimap / bản đồ: chỉ hiện CHẤM ĐỎ (QuestTarget.MARKER_COLOR) khi NPC có thoại
+## - Trên minimap / bản đồ: chỉ hiện dấu "!" (TWFMinimap, loại "quest") khi NPC có thoại
 ##   thuộc nhiệm vụ đang được theo dõi (vd. đi trả nhiệm vụ, đi báo cáo).
 ## Vị trí: đặt cao hơn PromptPoint của NPC height_above_prompt mét, để không bị ô "F Nói chuyện" che.
 
@@ -98,7 +98,7 @@ func _refresh() -> void:
 
 ## Có thoại (đang dùng được, có dấu) thuộc nhiệm vụ đang theo dõi không.
 ## Duyệt mọi thoại chứ không chỉ thoại ưu tiên nhất, để NPC vừa giao quest khác
-## vừa nhận trả quest đang theo dõi vẫn có chấm đỏ.
+## vừa nhận trả quest đang theo dõi vẫn có dấu trên bản đồ.
 func _find_tracked_quest() -> StringName:
 	var tracked: QuestData = QuestManager.get_tracked()
 	if tracked == null or _npc == null or _npc.data == null:
@@ -113,7 +113,7 @@ func _find_tracked_quest() -> StringName:
 func get_minimap_marker() -> Dictionary:
 	if _map_quest == &"" or not (_npc and _npc.is_visible_in_tree()):
 		return {}
-	return QuestTarget.marker_at(global_position)
+	return QuestTarget.marker_at(_npc.global_position, _npc.data.npc_id)
 
 ## Quầng sáng tròn mờ dần ra ngoài, nằm sau chữ, cùng màu dấu.
 func _make_halo() -> Sprite3D:

@@ -1,16 +1,23 @@
-[gd_resource type="Resource" script_class="ToxicGasReactionData" format=3]
+[gd_resource type="Resource" script_class="ToxicGasReactionData" format=3 uid="uid://dq3llikxbw1r4"]
 
-[ext_resource type="Script" path="res://resources/combat/toxic_gas_reaction_data.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://bini6p5p17g35" path="res://resources/combat/toxic_gas_reaction_data.gd" id="1_script"]
 [ext_resource type="Resource" uid="uid://dpbtgr446cfx3" path="res://resources/combat/status/poison_moc.tres" id="2_poison"]
-[ext_resource type="Texture2D" uid="uid://ct6odl0l2f35f" path="res://assets/monsters/moc/queen_bee/vfx/v23/p_smoke_puff.png" id="3_puff"]
+[ext_resource type="Texture2D" uid="uid://bwuouqn2yqfqx" path="res://assets/vfx/reaction/toxic_gas_puff.png" id="3_puff"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/reaction/toxic_gas_frames.tres" id="4_zone"]
+[ext_resource type="Texture2D" uid="uid://dml37uvdnxkpy" path="res://assets/vfx/hoa/HOA-00/particle_0.png" id="5_ember"]
 
 [resource]
 script = ExtResource("1_script")
+poison_status = ExtResource("2_poison")
+zone_frames = ExtResource("4_zone")
+ember_texture = ExtResource("5_ember")
+puff_texture = ExtResource("3_puff")
+puff_frames = 7
+color = Color(1, 1, 1, 0.9)
+puff_size = 1.25
+puff_amount = 22
 id = &"toxic_gas"
 display_name = "Khí độc"
 primer_tags = Array[StringName]([&"poison"])
 consume_primer = false
 base_power = 0.0
-poison_status = ExtResource("2_poison")
-puff_texture = ExtResource("3_puff")
-puff_region = Rect2(0, 0, 16, 16)

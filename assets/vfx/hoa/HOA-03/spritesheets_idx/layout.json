@@ -1,0 +1,4 @@
+{
+  "_palette": { "path": "res://assets/vfx/hoa/HOA-03/spritesheets_idx/palette.png", "colors": [7] },
+  "HOA-03_skyfall.png": { "src": "res://assets/vfx/hoa/HOA-03/spritesheets/HOA-03_skyfall.png", "row": 0, "src_cell": [432, 432], "cell": [134, 432], "origin": [149, 0], "offset_delta": [0, 0] }
+}

@@ -15,6 +15,7 @@ const EXTRA_SCENES: PackedStringArray = [
 	# "res://scenes/enemy/moc/bee.tscn",
 	"res://scenes/skills/player/moc/instances/leaf.tscn",
 	"res://scenes/skills/player/hoa/instances/ember.tscn",
+	"res://scenes/skills/player/hoa/instances/ember_sun.tscn",
 	"res://scenes/skills/player/moc/instances/spike_trap.tscn",
 	"res://scenes/skills/player/moc/instances/forest_field.tscn",
 ]
@@ -217,6 +218,7 @@ static func _spawn_warm_scenes(parent: Node) -> Array[Node3D]:
 	for dir in VFX_DIRS:
 		for path in _list_scenes(dir):
 			_add_instance(vfx, path)
+	ReactionFx.add_prewarm_samples(vfx)
 	var extra := Node3D.new()
 	extra.name = "_PrewarmExtra"
 	extra.process_mode = Node.PROCESS_MODE_DISABLED

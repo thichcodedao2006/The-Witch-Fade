@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/vfx/hoa/HOA-00/HOA-00_sun_frames.tres" id="1_frames"]
+[ext_resource type="Shader" path="res://assets/shaders/vfx/sprite_palette_ghost.gdshader" id="2_shader"]
+[ext_resource type="Texture2D" path="res://assets/vfx/hoa/HOA-00/spritesheets_idx/HOA-00_sun.png" id="3_idx"]
+[ext_resource type="Texture2D" path="res://assets/vfx/hoa/HOA-00/spritesheets_idx/palette.png" id="4_pal"]
+[ext_resource type="Script" path="res://scenes/skills/player/hoa/instances/ember_sun.gd" id="5_script"]
+[ext_resource type="PackedScene" path="res://scenes/skills/player/hoa/effects/ember_sun_ball.tscn" id="6_ball"]
+[ext_resource type="PackedScene" path="res://scenes/skills/player/hoa/effects/fire_fist_trail.tscn" id="7_trail"]
+[ext_resource type="PackedScene" uid="uid://cl8tk51rbh3ap" path="res://scenes/skills/player/hoa/effects/ember_big_hit_effect.tscn" id="8_hit"]
+[ext_resource type="Texture2D" uid="uid://b3g7iw26br0mo" path="res://assets/vfx/hoa/HOA-03/particle_0.png" id="9_spark"]
+
+[sub_resource type="SphereShape3D" id="Shape_sun"]
+radius = 0.573
+
+[sub_resource type="ShaderMaterial" id="Mat_ghost"]
+render_priority = 0
+shader = ExtResource("2_shader")
+shader_parameter/sprite_texture = ExtResource("3_idx")
+shader_parameter/palette = ExtResource("4_pal")
+shader_parameter/palette_row = 0
+
+[node name="EmberSun" type="Area3D" node_paths=PackedStringArray("trail", "visual")]
+collision_layer = 0
+collision_mask = 17
+monitorable = false
+script = ExtResource("5_script")
+trail = NodePath("Trail")
+spark_texture = ExtResource("9_spark")
+visual = NodePath("Visual")
+hit_effect = ExtResource("8_hit")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_sun")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Ghost1" type="AnimatedSprite3D" parent="Visual"]
+transform = Transform3D(0.86, 0, 0, 0, 0.86, 0, 0, 0, 1, -0.45, 0, -0.02)
+material_override = SubResource("Mat_ghost")
+cast_shadow = 0
+modulate = Color(1, 1, 1, 0.31)
+pixel_size = 0.03125
+texture_filter = 0
+sprite_frames = ExtResource("1_frames")
+animation = &"spin"
+autoplay = "spin"
+
+[node name="Ghost2" type="AnimatedSprite3D" parent="Visual"]
+transform = Transform3D(0.72, 0, 0, 0, 0.72, 0, 0, 0, 1, -0.9, 0, -0.04)
+material_override = SubResource("Mat_ghost")
+cast_shadow = 0
+modulate = Color(1, 1, 1, 0.22)
+pixel_size = 0.03125
+texture_filter = 0
+sprite_frames = ExtResource("1_frames")
+animation = &"spin"
+autoplay = "spin"
+
+[node name="Ghost3" type="AnimatedSprite3D" parent="Visual"]
+transform = Transform3D(0.58, 0, 0, 0, 0.58, 0, 0, 0, 1, -1.35, 0, -0.06)
+material_override = SubResource("Mat_ghost")
+cast_shadow = 0
+modulate = Color(1, 1, 1, 0.13)
+pixel_size = 0.03125
+texture_filter = 0
+sprite_frames = ExtResource("1_frames")
+animation = &"spin"
+autoplay = "spin"
+
+[node name="Ball" parent="Visual" instance=ExtResource("6_ball")]
+
+[node name="Trail" parent="." instance=ExtResource("7_trail")]
+
+[node name="Glow" parent="Trail" index="0"]
+transform = Transform3D(1.25, 0, 0, 0, 1, 0, 0, 0, 1.25, 0, -0.86, 0)
+
+[editable path="Trail"]

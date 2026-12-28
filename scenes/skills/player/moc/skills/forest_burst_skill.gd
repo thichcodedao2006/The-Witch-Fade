@@ -14,7 +14,9 @@ extends SkillInstance
 ##     lên, xiên và giữ quái tại chỗ. Dừng hình, rung theo mức. Camera lùi ra. Hồi chiêu tính từ đây.
 ##  4. Kiệt sức (exhausted_time, tính từ lúc bùng): cuối ult_moc_burst khuỵu xuống, rồi quỳ một gối chống
 ##     tay thở mệt (ult_moc_exhausted). Không đi / lướt / dùng skill.
-##  5. Đứng dậy (ult_moc_rise), đi lại được. Rừng vẫn còn tới hết zone_time.
+##  5. Đứng dậy (ult_moc_rise), đi lại được. Rừng vẫn còn tới hết zone_time, dây hút hồi máu cho người chơi.
+## Từ lúc rừng bùng (kể cả đang kiệt sức): nhấn lại phím chiêu để siết gai, đứng ở đâu cũng được, không tốn
+## mana. Không nhấn thì rừng tự siết khi sắp hết giờ. Ô skill có vòng xanh báo thời gian còn nhấn được.
 ## Số liệu: ForestBurstSkillData. Hình rừng / đòn / tường: ForestField.
 
 const LOCK_SRC := &"moc09:lock"
@@ -36,6 +38,9 @@ enum AnimMode { NONE, RITUAL, CHARGE, EXHAUSTED }
 @export var burst_anim: StringName = &"ult_moc_burst"
 @export var exhausted_anim: StringName = &"ult_moc_exhausted"
 @export var rise_anim: StringName = &"ult_moc_rise"
+
+## Nhấn lại để siết gai (anim phủ, vẫn đi được). Để trống: không chạy.
+@export var crush_anim: StringName = &"spin_close"
 
 @export_group("Linh thú")
 ## Đặt sau người chơi (phía xa camera) chừng này mét, nâng lên chừng này mét.
@@ -60,6 +65,9 @@ enum AnimMode { NONE, RITUAL, CHARGE, EXHAUSTED }
 
 @export_group("Cảm giác")
 @export var hands_down_shake := 0.12
+## Màn hình tối đi lúc dây giật căng (alpha = độ đậm).
+@export var crush_tint := Color(0.03, 0.06, 0.02, 0.5)
+@export var crush_flash := 0.45
 @export var exhausted_height := 1.7
 @export var exhausted_offset := Vector2(0, 10)
 
@@ -86,9 +94,24 @@ func get_cast_anim() -> StringName:
 func starts_cooldown_on_cast() -> bool:
 	return false
 
-## Đang dùng chiêu thì nhấn lại phím không làm gì (giữ phím đã đọc trong pha gồng).
+## Rừng đã bùng: nhấn lại là siết gai. Đang nghi thức / gồng thì không làm gì (giữ phím đã đọc trong pha gồng).
 func on_recast_pressed() -> bool:
+	if _can_crush():
+		_field.crush()
+		_play_crush_anim()
+		return true
 	return _phase != Phase.IDLE
+
+## Vòng xanh trên ô skill: thời gian còn nhấn siết được.
+func get_combo_ratio() -> float:
+	return _field.get_crush_ratio() if _can_crush() else 0.0
+
+## Siết không tốn mana: thiếu mana thì ô skill cũng không bị tô xám.
+func get_mana_cost(level: int) -> float:
+	return 0.0 if _can_crush() else super.get_mana_cost(level)
+
+func _can_crush() -> bool:
+	return is_instance_valid(_field) and _field.can_crush()
 
 func _execute(level: int, _dir: Vector3, _target: Vector3) -> void:
 	var d := data as ForestBurstSkillData
@@ -220,6 +243,8 @@ func _burst(d: ForestBurstSkillData) -> void:
 		return
 	var c := _charge
 	if _field:
+		_field.crush_started.connect(_on_crush_started)
+		_field.crushed.connect(_on_crushed.bind(c))
 		_field.burst(c)
 		_field.faded.connect(_zoom.bind(1.0, 0.8))
 	AudioManager.play_at(&"MOC-09_burst", caster.global_position)        # rừng bùng lên
@@ -260,6 +285,27 @@ func _unlock() -> void:
 		player.block_dash(LOCK_SRC, false)
 		player.set_steady(LOCK_SRC, false)
 		player.facing_locked = false
+
+# =================== Siết gai ===================
+
+func _on_crush_started(seconds: float) -> void:
+	AudioManager.play_at(&"MOC-09_tier", _field.global_position)
+	ScreenFX.tint(crush_tint, seconds + 0.15)
+
+func _on_crushed(c: int) -> void:
+	AudioManager.play_at(&"MOC-09_burst", _field.global_position)
+	ScreenFX.flash(crush_flash)
+	_shake(ForestBurstSkillData.pick3((data as ForestBurstSkillData).burst_shake, c), 0.5)
+	ScreenFX.hitstop(ForestBurstSkillData.pick3((data as ForestBurstSkillData).hitstop, c))
+
+func _play_crush_anim() -> void:
+	if _phase != Phase.IDLE:
+		return                                   # còn quỳ / đang đứng dậy: giữ anim của pha đó
+	var t_len := _anim_len(crush_anim)
+	if t_len <= 0.0:
+		return
+	caster.change_direction(BaseCharacter.direction_to(caster.global_position, _field.global_position))
+	caster.play_overlay_animation(String(crush_anim), t_len)
 
 # =================== Anim nhân vật ===================
 

@@ -1,0 +1,88 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bg5w5kb3h0oyi"]
+
+[ext_resource type="Texture2D" uid="uid://cjh7hopfnbbn4" path="res://assets/vfx/hoa/HOA-03/spritesheets_idx/HOA-03_skyfall.png" id="1_sky"]
+
+[sub_resource type="AtlasTexture" id="strike_0"]
+atlas = ExtResource("1_sky")
+region = Rect2(0, 0, 134, 432)
+
+[sub_resource type="AtlasTexture" id="strike_1"]
+atlas = ExtResource("1_sky")
+region = Rect2(134, 0, 134, 432)
+
+[sub_resource type="AtlasTexture" id="strike_2"]
+atlas = ExtResource("1_sky")
+region = Rect2(268, 0, 134, 432)
+
+[sub_resource type="AtlasTexture" id="strike_3"]
+atlas = ExtResource("1_sky")
+region = Rect2(402, 0, 134, 432)
+
+[sub_resource type="AtlasTexture" id="strike_4"]
+atlas = ExtResource("1_sky")
+region = Rect2(0, 432, 134, 432)
+
+[sub_resource type="AtlasTexture" id="strike_5"]
+atlas = ExtResource("1_sky")
+region = Rect2(134, 432, 134, 432)
+
+[sub_resource type="AtlasTexture" id="strike_6"]
+atlas = ExtResource("1_sky")
+region = Rect2(268, 432, 134, 432)
+
+[sub_resource type="AtlasTexture" id="strike_7"]
+atlas = ExtResource("1_sky")
+region = Rect2(402, 432, 134, 432)
+
+[sub_resource type="AtlasTexture" id="strike_8"]
+atlas = ExtResource("1_sky")
+region = Rect2(0, 864, 134, 432)
+
+[sub_resource type="AtlasTexture" id="strike_9"]
+atlas = ExtResource("1_sky")
+region = Rect2(134, 864, 134, 432)
+
+[sub_resource type="AtlasTexture" id="strike_10"]
+atlas = ExtResource("1_sky")
+region = Rect2(268, 864, 134, 432)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("strike_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("strike_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("strike_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("strike_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("strike_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("strike_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("strike_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("strike_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("strike_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("strike_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("strike_10")
+}],
+"loop": 0,
+"name": &"strike",
+"speed": 24.0
+}]

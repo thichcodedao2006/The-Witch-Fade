@@ -1,0 +1,4 @@
+{
+  "_palette": { "path": "res://assets/vfx/hoa/HOA-00/spritesheets_idx/palette.png", "colors": [7] },
+  "HOA-00_sun.png": { "src": "res://assets/vfx/hoa/HOA-00/spritesheets/HOA-00_sun.png", "row": 0, "src_cell": [72, 72], "cell": [70, 70], "origin": [1, 1], "offset_delta": [0, 0] }
+}

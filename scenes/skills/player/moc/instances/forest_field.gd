@@ -10,7 +10,11 @@ extends SkillEntity
 ##                   khoảng trước mặt người chơi (phía camera) vẫn trúng và bị giữ, nhưng không vẽ gai xiên
 ##                   để nhìn gọn. Boss / mini-boss chỉ choáng. Vành gai chặn quái và đạn của quái.
 ##  4. Sau tree_delay một số thân lớn hóa cây, xòe tán. Thân / tán che người chơi hay quái thì vẽ thưa đi.
-##  5. Cuối zone_time: lá vàng rồi nâu, rụng; hết giờ thì tất cả rút xuống đất, tự xóa.
+##  5. Dây hút: mỗi con bị choáng nối một dây về người chơi (trạng thái drain_status: trừ máu, hồi máu).
+##     Dây đứt khi quái hết choáng / chết, hoặc người chơi ra khỏi mép rừng quá drain_leash.
+##  6. crush() (nhấn lại phím) hoặc sắp hết zone_time: dây giật căng, gai chạy từ vành vào tâm rồi đâm mọi
+##     quái trong rừng. Sau đó lá vàng rồi nâu, rụng; hết wither_time thì tất cả rút xuống đất, tự xóa.
+## Thế giới bị giữ (Viêm Đế, cutscene) thì đồng hồ của rừng cũng dừng, khớp với Choáng trên quái.
 ## Phía trước người chơi chỉ có gai nhỏ, thấp hơn chân nên không che.
 ##
 ## Hình: assets/vfx/moc/MOC-09/spritesheets_idx (sheet bảng màu). Mấy trăm gai và cỏ gom vào 4 MultiMesh
@@ -18,6 +22,10 @@ extends SkillEntity
 ## Số liệu: ForestBurstSkillData.
 
 signal faded
+## Bắt đầu siết: seconds giây nữa thì gai đâm.
+signal crush_started(seconds: float)
+## Gai vừa siết xong.
+signal crushed
 
 enum Layer { BIG, MID, SMALL, CANOPY }
 
@@ -55,7 +63,7 @@ enum Layer { BIG, MID, SMALL, CANOPY }
 
 @export_group("Hóa cây, héo")
 @export var tree_delay := 0.9
-## Bắt đầu héo trước khi rừng tan chừng này giây.
+## Từ lúc siết tới lúc rừng rút xuống đất (giây).
 @export var wither_time := 1.3
 @export var sink_time := 0.75
 
@@ -66,6 +74,10 @@ enum Layer { BIG, MID, SMALL, CANOPY }
 @export var wall_height := 5.0
 
 const NEVER := 10000.0
+## Màu dây lúc giật căng [mid, main, core].
+const TAUT_COLORS := [Color("#FFF7A8"), Color("#FFF7A8"), Color("#FFFFFF")]
+## Quái bị dây kéo nhích về phía người chơi chừng này mét lúc giật căng.
+const TUG := 0.3
 const CAPACITY: Array[int] = [420, 420, 1100, 48]
 ## Nửa cạnh ô gốc (trước khi cắt viền) của từng sheet, xem spritesheets_idx/layout.json.
 const HALF_CELL: Array[float] = [114.0, 70.0, 25.0, 72.0]
@@ -105,13 +117,17 @@ const SPROUT_LOW := 0.8
 
 var _d: ForestBurstSkillData
 var _r := 3.0
+var _charge := 1
 var _reach := 0.0
 var _target_reach := 0.0
 var _now := 0.0
 var _impact := NEVER
 var _burst := false
 var _fading := false
-var _shed := false
+var _crush_from := NEVER                      # lúc bắt đầu giật dây
+var _crush_at := NEVER                        # lúc gai siết đâm
+var _crushed := false
+var _end_at := NEVER
 var _next_fade_check := 0.0
 var _side := Vector3.RIGHT                    # phải màn hình, trên mặt đất
 var _toward := Vector3.BACK                   # về phía camera, trên mặt đất
@@ -123,6 +139,7 @@ var _pending: Array[Dictionary] = []          # chưa nhú, xếp theo khoảng 
 var _rim: Array[Dictionary] = []              # vành gai của mức gồng hiện tại
 var _tall: Array[Dictionary] = []             # thân lớn và tán: xét che khuất
 var _held: Array[Dictionary] = []             # quái đang bị giữ: {e, base, lift, gravity}
+var _drains: Array[Dictionary] = []           # dây hút: {e, line, kept (đang giữ mạng), wave, px (cỡ gốc của dây)}
 var _sides: Dictionary = {}                   # instance_id quái → true: ở trong vùng
 var _heights: Dictionary = {}                 # ô 0,8 m → cao độ đất (null: vực / vách)
 
@@ -169,6 +186,7 @@ func burst(charge: int) -> int:
 		return 0
 	_burst = true
 	_r = _d.get_radius(level, charge)
+	_charge = charge
 	_impact = _now
 	_reach = _r
 	_sprout()
@@ -177,13 +195,30 @@ func burst(charge: int) -> int:
 		_write(it)
 	_pending.clear()
 	_set_all(&"impact", _impact)
-	_set_all(&"wilt_at", _impact + maxf(_d.get_zone_time(level) - wither_time, tree_delay))
 	_set_ground(&"radius", _r)
 	var targets := _strike(charge)
 	_clear_in_front_of(targets)
 	_grow_trees(targets)
 	_throw_dirt()
 	return targets.size()
+
+## Nhấn siết được không (rừng đã bùng, chưa siết).
+func can_crush() -> bool:
+	return _impact < NEVER and _crush_from >= NEVER and not _fading and _now - _impact >= _d.crush_ready_time
+
+## Phần thời gian còn nhấn siết được (1 → 0).
+func get_crush_ratio() -> float:
+	return clampf(1.0 - (_now - _impact) / _auto_crush_age(), 0.0, 1.0) if can_crush() else 0.0
+
+## Dây giật căng, gai chạy vào tâm; hết nhịp lấy đà thì _crush_strike().
+func crush() -> void:
+	if not can_crush():
+		return
+	var windup := _d.crush_windup_no_drain if _drains.is_empty() else _d.crush_windup
+	_crush_from = _now
+	_crush_at = _now + windup
+	_grow_crush_rings(windup)
+	crush_started.emit(windup)
 
 ## Người chơi chết / skill bị hủy trước khi bùng: gai rút xuống, xóa.
 func abort() -> void:
@@ -209,6 +244,8 @@ func _exit_tree() -> void:
 # =================== Mỗi frame ===================
 
 func _process(delta: float) -> void:
+	if _is_paused():
+		return
 	_now += delta
 	_set_all(&"now", _now)
 	if not _burst:
@@ -220,19 +257,28 @@ func _process(delta: float) -> void:
 	if _now >= _next_fade_check:
 		_next_fade_check = _now + 0.1
 		_thin_covering()
-	var age := _now - _impact
-	if not _shed and age >= _d.get_zone_time(level) - wither_time:
-		_shed = true
-		_shed_leaves()
-	if age >= _d.get_zone_time(level):
+	if _now >= _end_at:
 		fade()
 
 func _physics_process(_delta: float) -> void:
-	if _impact >= NEVER or _fading:
+	if _impact >= NEVER or _fading or _is_paused():
 		return
+	if _now - _impact >= _auto_crush_age():
+		crush()
 	_hold_enemies()
+	_update_drains()
+	if not _crushed and _now >= _crush_at:
+		_crush_strike()
 	_hold_wall()
 	_block_projectiles()
+
+## Thế giới bị giữ sau khi rừng bùng: quái và Choáng đứng yên thì rừng cũng đứng yên.
+func _is_paused() -> bool:
+	return _impact < NEVER and CutsceneDirector.is_world_held()
+
+## Tự siết khi rừng bùng được chừng này giây: gai đâm ngay trước khi quái hết choáng.
+func _auto_crush_age() -> float:
+	return maxf(_d.get_zone_time(level) - _d.crush_windup - 0.05, _d.crush_ready_time)
 
 # =================== Dựng lớp vẽ ===================
 
@@ -407,20 +453,25 @@ func _random_point(r: float) -> Vector2:
 
 # =================== Đòn, xiên ===================
 
-func _strike(charge: int) -> Array[HurtArea3D]:
+## Đánh mọi quái trong rừng. Trả về các mục tiêu trúng đòn.
+func _blast(power: float, statuses: Array[StatusData]) -> Array[HurtArea3D]:
 	var b := AreaBlast.new()
 	b.source = caster
 	b.skill_id = data.id
 	b.element = data.element
-	b.power = _d.get_charge_power(level, charge)
+	b.power = power
 	b.radius = _r + 0.2
 	b.secondary_ratio = 1.0                      # tối thượng: mọi quái trong vùng nhận đủ
 	b.mask = caster.target_hurt_mask
-	b.statuses = _d.get_burst_statuses(level)
+	b.statuses = statuses
 	b.can_trigger_reaction = true
 	var center := global_position + Vector3.UP * 1.0
 	var targets := b.find_targets(caster, center)
 	b.detonate(caster, center)
+	return targets
+
+func _strike(charge: int) -> Array[HurtArea3D]:
+	var targets := _blast(_d.get_charge_power(level, charge), _d.get_burst_statuses(level))
 	for hurt in targets:
 		if not is_instance_valid(hurt):
 			continue
@@ -434,6 +485,7 @@ func _strike(charge: int) -> Array[HurtArea3D]:
 		var front := is_front(at.x, at.y)
 		if not front and not boss:
 			_pierce(at)
+		_link_drain(enemy)
 		if boss or st == null or (enemy.health and enemy.health.is_dead) or not st.is_stunned():
 			continue                                # boss chỉ choáng; kháng choáng thì không bị giữ
 		_held.append({e = enemy, base = enemy.global_position, gravity = enemy.gravity_enabled,
@@ -441,13 +493,13 @@ func _strike(charge: int) -> Array[HurtArea3D]:
 		enemy.gravity_enabled = false
 	return targets
 
-## Ba thân gai đâm chéo qua một con quái.
-func _pierce(at: Vector2) -> void:
+## Ba thân gai đâm chéo qua một con quái. delay: giây tính từ lúc rừng bùng.
+func _pierce(at: Vector2, delay := 0.03) -> void:
 	var k := (randi() % 2) * 2
 	for a: Array in [[Layer.BIG, PIERCE + k, -0.95, 0.06], [Layer.BIG, PIERCE + 2 - k + 1, 0.9, -0.06],
 			[Layer.MID, _pick(3, 0.0, 1), -0.2, -0.1]]:
 		var off: Vector2 = OFFSETS[a[0]][a[1]]
-		_add(a[0], a[1], at.x + a[2], at.y + a[3], 0.0, off, 0.03)
+		_add(a[0], a[1], at.x + a[2], at.y + a[3], 0.0, off, delay)
 
 func _hold_enemies() -> void:
 	var t := _now - _impact
@@ -463,7 +515,7 @@ func _hold_enemies() -> void:
 			_held.remove_at(i)
 			continue
 		e.velocity = Vector3.ZERO
-		e.global_position = q.base + Vector3.UP * h * q.lift
+		e.global_position = q.base + Vector3.UP * h * q.lift + _tug_from(q.base)
 
 func _release(q: Dictionary) -> void:
 	var e: Variant = q.e
@@ -475,6 +527,113 @@ func _release_all() -> void:
 	for q in _held:
 		_release(q)
 	_held.clear()
+	_cut_all_drains()
+
+# =================== Dây hút sinh lực ===================
+
+func _link_drain(e: EnemyCharacter) -> void:
+	var st := e.status
+	if _d.drain_status == null or st == null or (e.health and e.health.is_dead) or not st.is_stunned():
+		return
+	if st.has_status(_d.drain_status.id) or st.resists(_d.drain_status.id):
+		return
+	st.apply(_d.make_drain_status(level, st.get_stacks_with_tag(&"poison")), caster)
+	# min_health đang > 0: nhiệm vụ / cutscene đang tự quản, không đụng vào.
+	var kept := _d.drain_keeps_alive and e.health != null and e.health.min_health <= 0.0 \
+		and not (st.is_boss or st.is_miniboss)
+	if kept:
+		e.health.min_health = 1.0
+	var line := StagTether.make(self, 0, pixel_size)
+	_drains.append({e = e, line = line, kept = kept, wave = line.wave_px, px = line.px_scale})
+
+func _update_drains() -> void:
+	if _drains.is_empty():
+		return
+	if not is_instance_valid(caster) or (caster.health and caster.health.is_dead) \
+			or _flat_distance(caster.global_position) > _r + _d.drain_leash:
+		_cut_all_drains()
+		return
+	var k := _taut()
+	for i in range(_drains.size() - 1, -1, -1):
+		var q := _drains[i]
+		var e: Variant = q.e
+		if not is_instance_valid(e) or not e.is_inside_tree() or (e.health and e.health.is_dead) \
+				or not e.status.is_stunned():
+			_cut_drain(q)
+			_drains.remove_at(i)
+			continue
+		var line: StagTether = q.line
+		line.set_points(caster.global_position + Vector3.UP, e.global_position + Vector3.UP)
+		line.active = k > 0.0 or e.health == null or e.health.current > 1.0     # cạn máu: dây mảnh đi
+		line.wave_px = q.wave * (1.0 - k)
+		line.px_scale = q.px * (1.0 + k)
+		if k > 0.6:
+			line.set_colors(TAUT_COLORS)
+
+func _cut_drain(q: Dictionary) -> void:
+	var e: Variant = q.e
+	if is_instance_valid(e):
+		if e.status:
+			e.status.remove(_d.drain_status.id)
+		if q.kept and e.health:
+			e.health.min_health = 0.0
+	if is_instance_valid(q.line):
+		q.line.queue_free()
+
+func _cut_all_drains() -> void:
+	for q in _drains:
+		_cut_drain(q)
+	_drains.clear()
+
+## Dây căng tới đâu (0 → 1) trong nhịp lấy đà của cú siết.
+func _taut() -> float:
+	if _crushed or _crush_from >= NEVER:
+		return 0.0
+	return clampf((_now - _crush_from) / maxf((_crush_at - _crush_from) * 0.65, 0.01), 0.0, 1.0)
+
+func _tug_from(base: Vector3) -> Vector3:
+	var k := _taut()
+	if k <= 0.0 or _drains.is_empty() or not is_instance_valid(caster):
+		return Vector3.ZERO
+	var v := caster.global_position - base
+	v.y = 0.0
+	return v.normalized() * TUG * k * k
+
+func _flat_distance(p: Vector3) -> float:
+	return Vector2(p.x - global_position.x, p.z - global_position.z).length()
+
+# =================== Siết gai ===================
+
+## Bốn vòng gai đâm lên lần lượt từ vành vào tâm trong nhịp lấy đà. Chỉ là hình.
+func _grow_crush_rings(windup: float) -> void:
+	var stand := _local(caster.global_position) if is_instance_valid(caster) else Vector2.ZERO
+	for k in 4:
+		var r := _r * (0.86 - 0.17 * k)
+		var n := roundi(r * 5.2)
+		for i in n:
+			var p := Vector2.from_angle((i + k * 0.5) / n * TAU) * r
+			if p.length() < clear_radius or p.distance_to(stand) < 0.8:
+				continue
+			var layer := Layer.SMALL if is_front(p.x, p.y) or p.y > 0.6 else Layer.MID
+			var cell := _pick(3, 0.15, i % 2)
+			_add(layer, cell, p.x, p.y, 0.0, OFFSETS[layer][cell], _now - _impact + windup * (k + 1) / 5.0)
+
+func _crush_strike() -> void:
+	_crushed = true
+	_cut_all_drains()                            # trả min_health trước, để cú siết giết được
+	for hurt in _blast(_d.get_crush_power(level, _charge), []):
+		if not is_instance_valid(hurt):
+			continue
+		_spawn_once(&"hit", hurt.global_position, Vector2.ZERO, 1.4)
+		var at := _local(hurt.global_position)
+		if not is_front(at.x, at.y):
+			for x: float in [-0.35, 0.35]:
+				_pierce(at + Vector2(x, -0.05), _now - _impact)
+	_throw_dirt()
+	_shed_leaves()
+	_end_at = _now + wither_time
+	_set_all(&"wilt_at", maxf(_now, _impact + tree_delay + 0.6))     # siết sớm: chờ tán xòe xong mới héo
+	crushed.emit()
 
 ## Gai đứng ngay trước quái (phía camera) chỉ đâm nửa chừng để thấy quái bị xiên.
 func _clear_in_front_of(targets: Array[HurtArea3D]) -> void:

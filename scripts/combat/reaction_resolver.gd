@@ -30,7 +30,7 @@ static func try_trigger(packet: DamagePacket, hurt: HurtArea3D, status: StatusCo
 		if r.consume_primer:
 			status.remove_with_tags(r.primer_tags)
 		status.start_reaction_cooldown(r.id, r.cooldown_per_target)
-		EventBus.reaction_triggered.emit(hurt.owner, r.id, packet.hit_position)
+		EventBus.reaction_triggered.emit(hurt.owner, r.id, packet.hit_position, stacks)
 		r.execute(packet, hurt, status, stacks)
 		return
 

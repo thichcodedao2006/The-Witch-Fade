@@ -1,0 +1,266 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dg5eh705o725y"]
+
+[ext_resource type="Texture2D" uid="uid://c8spj83b1u65p" path="res://assets/monsters/moc/vfx/clamp_lock.png" id="clamp_lock"]
+[ext_resource type="Texture2D" uid="uid://c041nxmx3bkew" path="res://assets/monsters/moc/vfx/pincer_snap.png" id="pincer_snap"]
+[ext_resource type="Texture2D" uid="uid://ca0bfncym8n7u" path="res://assets/monsters/moc/vfx/poisoned.png" id="poisoned"]
+[ext_resource type="Texture2D" uid="uid://7ebka1exwxwl" path="res://assets/monsters/moc/vfx/tail_stab.png" id="tail_stab"]
+[ext_resource type="Texture2D" uid="uid://igh8dj4rf5tr" path="res://assets/monsters/moc/vfx/venom_splash.png" id="venom_splash"]
+
+[sub_resource type="AtlasTexture" id="clamp_lock_0"]
+atlas = ExtResource("clamp_lock")
+region = Rect2(0, 0, 80, 44)
+
+[sub_resource type="AtlasTexture" id="clamp_lock_1"]
+atlas = ExtResource("clamp_lock")
+region = Rect2(80, 0, 80, 44)
+
+[sub_resource type="AtlasTexture" id="clamp_lock_2"]
+atlas = ExtResource("clamp_lock")
+region = Rect2(160, 0, 80, 44)
+
+[sub_resource type="AtlasTexture" id="clamp_lock_3"]
+atlas = ExtResource("clamp_lock")
+region = Rect2(240, 0, 80, 44)
+
+[sub_resource type="AtlasTexture" id="clamp_lock_4"]
+atlas = ExtResource("clamp_lock")
+region = Rect2(320, 0, 80, 44)
+
+[sub_resource type="AtlasTexture" id="clamp_lock_5"]
+atlas = ExtResource("clamp_lock")
+region = Rect2(400, 0, 80, 44)
+
+[sub_resource type="AtlasTexture" id="pincer_snap_0"]
+atlas = ExtResource("pincer_snap")
+region = Rect2(0, 0, 68, 44)
+
+[sub_resource type="AtlasTexture" id="pincer_snap_1"]
+atlas = ExtResource("pincer_snap")
+region = Rect2(68, 0, 68, 44)
+
+[sub_resource type="AtlasTexture" id="pincer_snap_2"]
+atlas = ExtResource("pincer_snap")
+region = Rect2(136, 0, 68, 44)
+
+[sub_resource type="AtlasTexture" id="pincer_snap_3"]
+atlas = ExtResource("pincer_snap")
+region = Rect2(204, 0, 68, 44)
+
+[sub_resource type="AtlasTexture" id="pincer_snap_4"]
+atlas = ExtResource("pincer_snap")
+region = Rect2(272, 0, 68, 44)
+
+[sub_resource type="AtlasTexture" id="pincer_snap_5"]
+atlas = ExtResource("pincer_snap")
+region = Rect2(340, 0, 68, 44)
+
+[sub_resource type="AtlasTexture" id="poisoned_0"]
+atlas = ExtResource("poisoned")
+region = Rect2(0, 0, 40, 42)
+
+[sub_resource type="AtlasTexture" id="poisoned_1"]
+atlas = ExtResource("poisoned")
+region = Rect2(40, 0, 40, 42)
+
+[sub_resource type="AtlasTexture" id="poisoned_2"]
+atlas = ExtResource("poisoned")
+region = Rect2(80, 0, 40, 42)
+
+[sub_resource type="AtlasTexture" id="poisoned_3"]
+atlas = ExtResource("poisoned")
+region = Rect2(120, 0, 40, 42)
+
+[sub_resource type="AtlasTexture" id="poisoned_4"]
+atlas = ExtResource("poisoned")
+region = Rect2(160, 0, 40, 42)
+
+[sub_resource type="AtlasTexture" id="poisoned_5"]
+atlas = ExtResource("poisoned")
+region = Rect2(200, 0, 40, 42)
+
+[sub_resource type="AtlasTexture" id="poisoned_6"]
+atlas = ExtResource("poisoned")
+region = Rect2(240, 0, 40, 42)
+
+[sub_resource type="AtlasTexture" id="poisoned_7"]
+atlas = ExtResource("poisoned")
+region = Rect2(280, 0, 40, 42)
+
+[sub_resource type="AtlasTexture" id="tail_stab_0"]
+atlas = ExtResource("tail_stab")
+region = Rect2(0, 0, 64, 72)
+
+[sub_resource type="AtlasTexture" id="tail_stab_1"]
+atlas = ExtResource("tail_stab")
+region = Rect2(64, 0, 64, 72)
+
+[sub_resource type="AtlasTexture" id="tail_stab_2"]
+atlas = ExtResource("tail_stab")
+region = Rect2(128, 0, 64, 72)
+
+[sub_resource type="AtlasTexture" id="tail_stab_3"]
+atlas = ExtResource("tail_stab")
+region = Rect2(192, 0, 64, 72)
+
+[sub_resource type="AtlasTexture" id="tail_stab_4"]
+atlas = ExtResource("tail_stab")
+region = Rect2(256, 0, 64, 72)
+
+[sub_resource type="AtlasTexture" id="tail_stab_5"]
+atlas = ExtResource("tail_stab")
+region = Rect2(320, 0, 64, 72)
+
+[sub_resource type="AtlasTexture" id="venom_splash_0"]
+atlas = ExtResource("venom_splash")
+region = Rect2(0, 0, 72, 48)
+
+[sub_resource type="AtlasTexture" id="venom_splash_1"]
+atlas = ExtResource("venom_splash")
+region = Rect2(72, 0, 72, 48)
+
+[sub_resource type="AtlasTexture" id="venom_splash_2"]
+atlas = ExtResource("venom_splash")
+region = Rect2(144, 0, 72, 48)
+
+[sub_resource type="AtlasTexture" id="venom_splash_3"]
+atlas = ExtResource("venom_splash")
+region = Rect2(216, 0, 72, 48)
+
+[sub_resource type="AtlasTexture" id="venom_splash_4"]
+atlas = ExtResource("venom_splash")
+region = Rect2(288, 0, 72, 48)
+
+[sub_resource type="AtlasTexture" id="venom_splash_5"]
+atlas = ExtResource("venom_splash")
+region = Rect2(360, 0, 72, 48)
+
+[sub_resource type="AtlasTexture" id="venom_splash_6"]
+atlas = ExtResource("venom_splash")
+region = Rect2(432, 0, 72, 48)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("clamp_lock_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("clamp_lock_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("clamp_lock_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("clamp_lock_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("clamp_lock_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("clamp_lock_5")
+}],
+"loop": 1,
+"name": &"clamp_lock",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("pincer_snap_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("pincer_snap_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("pincer_snap_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("pincer_snap_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("pincer_snap_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("pincer_snap_5")
+}],
+"loop": 0,
+"name": &"pincer_snap",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("poisoned_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("poisoned_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("poisoned_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("poisoned_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("poisoned_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("poisoned_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("poisoned_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("poisoned_7")
+}],
+"loop": 1,
+"name": &"poisoned",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("tail_stab_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("tail_stab_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("tail_stab_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("tail_stab_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("tail_stab_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("tail_stab_5")
+}],
+"loop": 0,
+"name": &"tail_stab",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("venom_splash_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("venom_splash_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("venom_splash_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("venom_splash_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("venom_splash_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("venom_splash_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("venom_splash_6")
+}],
+"loop": 0,
+"name": &"venom_splash",
+"speed": 16.0
+}]

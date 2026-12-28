@@ -10,6 +10,8 @@ signal pressed
 @onready var key_badge: Control = $KeyBadge
 @onready var key_label: Label = $KeyBadge/Label
 @onready var new_badge: Control = $NewBadge
+## Chấm đỏ: còn điểm kỹ năng chưa dùng. Là con của BookIcon nên tự ẩn / phóng theo sách.
+@onready var point_dot: Control = $BookIcon/PointDot
 
 var _hover_tween: Tween
 var _new_tween: Tween
@@ -54,6 +56,10 @@ func set_docked_visible(v: bool) -> void:
 	if v:
 		book_icon.scale = Vector2.ONE
 		book_icon.position = Vector2.ZERO
+
+## Bật / tắt chấm đỏ báo còn điểm kỹ năng chưa dùng.
+func set_has_points(on: bool) -> void:
+	point_dot.visible = on
 
 ## Bật / tắt badge NEW nhấp nháy trên cuốn sách góc HUD.
 func set_has_new(on: bool) -> void:

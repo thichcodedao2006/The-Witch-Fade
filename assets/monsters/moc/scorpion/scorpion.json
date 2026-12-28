@@ -1,0 +1,95 @@
+{
+  "name": "Bọ cạp ba nọc",
+  "frame_size": [
+    160,
+    160
+  ],
+  "pivot": [
+    80,
+    104
+  ],
+  "rows": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+  ],
+  "animations": {
+    "idle": {
+      "file": "scorpion_idle.png",
+      "frames": 6,
+      "fps": 8,
+      "loop": true,
+      "hit_frames": [],
+      "note": "Thủ thế, đuôi đung đưa, ba nọc hé mở rồi khép nhẹ"
+    },
+    "walk": {
+      "file": "scorpion_walk.png",
+      "frames": 8,
+      "fps": 12,
+      "loop": true,
+      "hit_frames": [],
+      "note": "Bò, 8 chân theo hai nhóm chéo, đuôi lắc theo nhịp"
+    },
+    "claw": {
+      "file": "scorpion_claw.png",
+      "frames": 8,
+      "fps": 14,
+      "loop": false,
+      "hit_frames": [
+        3,
+        5
+      ],
+      "note": "Quặp càng phải rồi càng trái (khung trúng: 3 và 5)"
+    },
+    "grab": {
+      "file": "scorpion_grab.png",
+      "frames": 7,
+      "fps": 14,
+      "loop": false,
+      "hit_frames": [
+        4
+      ],
+      "note": "Dang càng, vươn đuôi → chụp đầu gắp xuống, ba nọc và hai càng khóa con mồi (khung khóa: 4), nối vào hold"
+    },
+    "hold": {
+      "file": "scorpion_hold.png",
+      "frames": 6,
+      "fps": 10,
+      "loop": true,
+      "hit_frames": [],
+      "note": "Giữ chặt con mồi, ba nọc siết theo nhịp"
+    },
+    "sting": {
+      "file": "scorpion_sting.png",
+      "frames": 8,
+      "fps": 14,
+      "loop": false,
+      "hit_frames": [
+        3,
+        5
+      ],
+      "note": "Nhấc đuôi mở ba nọc → đâm khép cả ba vào con mồi, rồi siết lần nữa bơm độc (khung trúng: 3 và 5)"
+    },
+    "hurt": {
+      "file": "scorpion_hurt.png",
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "hit_frames": [],
+      "note": "Giật lùi, càng và ba nọc bật mở"
+    },
+    "death": {
+      "file": "scorpion_death.png",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "hit_frames": [],
+      "note": "Chồm lên → chân co quắp, đuôi đổ sang bên, ba nọc cụp lại"
+    }
+  }
+}

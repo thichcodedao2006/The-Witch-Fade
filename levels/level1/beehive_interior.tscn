@@ -294,6 +294,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.2, 52.2)
 
 [node name="Portals" type="Node3D" parent="." unique_id=547227722]
 
+[node name="Target_mq_moc_05" type="Marker3D" parent="Portals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 61.2)
+script = ExtResource("qt_script")
+quest_id = &"mq_moc_05"
+objective_index = 0
+
 [node name="ExitTransition" type="Area3D" parent="Portals" unique_id=144861743 node_paths=PackedStringArray("focus_camera", "camera_start_point", "camera_end_point", "walk_target", "disable_collider_on_walk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 61.2)
 collision_layer = 0

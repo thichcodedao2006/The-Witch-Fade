@@ -21,7 +21,16 @@ extends Node
 	&"toxic_gas": Color("#8BE36B"),
 }
 ## Độ cao chữ so với chân mục tiêu (m). Cao hơn số sát thương (1 m) để không đè nhau.
-@export var reaction_height := 2.0
+@export var reaction_height := 2.4
+## Chữ hiện sau hình chừng này giây.
+@export var reaction_delays: Dictionary[StringName, float] = {
+	&"burst": 0.18,
+	&"fire_burn": 0.26,
+	&"entangle_burn": 0.26,
+	&"toxic_gas": 0.15,
+}
+## Cỡ chữ mặc định. Bùng nổ lấy cỡ và độ cao theo BurstTier trong burst.tres.
+@export var reaction_font_size := 40
 
 ## Từ khóa đường dẫn scene thuộc dungeon / hang động: tự ẩn minimap và khóa phím M.
 const MAP_DISABLED_PATH_KEYWORDS: PackedStringArray = [
@@ -40,6 +49,10 @@ var _grilling := false
 var quest_marker_interval := 0.25
 var _quest_marker_timer := 0.0
 var _quest_marker_ids := {}
+## NPC đang chờ người chơi, gần nhất: {pos: Vector3, npc_id, dist}. {} = không có.
+var _guide := {}
+var _guide_npc: StringName = &""
+var _guide_portrait: Texture2D
 ## Vùng khám phá người chơi đang đứng trong (mới nhất ở cuối). Nhãn tên dưới minimap = vùng mới nhất,
 ## không đứng trong vùng nào thì để trống.
 var _zone_stack: Array = []
@@ -132,12 +145,12 @@ func bind_player(p: PlayerCharacter) -> void:
 	if p.experience:
 		p.experience.xp_changed.connect(hud.set_xp)
 		p.experience.level_changed.connect(hud.set_level)
-		p.experience.leveled_up.connect(hud.show_level_up)
 		# Vẽ ngay giá trị đang có (WorldState giữ cấp / XP qua hồi sinh, đổi khu, load save).
 		# Không chờ signal: ExperienceComponent phát _emit_all ở cuối frame đầu, TRƯỚC khi
 		# binder này kịp nối (binder đợi 1 process_frame) → HUD kẹt ở cấp 1.
 		hud.set_level(p.experience.get_level())
 		hud.set_xp(p.experience.get_xp(), p.experience.xp_to_next())
+		_refresh_point_dot()
 	if p.skill_caster:
 		hud.bind_skills(p.skill_caster)
 	if _inventory:
@@ -153,6 +166,13 @@ func _on_new_items_changed(has_new: bool) -> void:
 		hud.book.set_tab_new("Túi đồ", has_new)
 
 func _process(delta: float) -> void:
+	# Mũi tên chỉ NPC chạy cả trong hang (nơi minimap tắt) nên quét dấu trước khi xét minimap.
+	_quest_marker_timer -= delta
+	var sync := _quest_marker_timer <= 0.0
+	if sync:
+		_quest_marker_timer = quest_marker_interval
+		_sync_quest_markers()
+	_update_quest_guide()
 	if not hud.is_map_enabled():
 		return
 	if _player and is_instance_valid(_player):
@@ -160,11 +180,30 @@ func _process(delta: float) -> void:
 			Vector2(_player.global_position.x, _player.global_position.z))
 		var f := _player.forward()
 		hud.minimap.set_player_heading(Vector2(f.x, f.z))
-	_quest_marker_timer -= delta
-	if _quest_marker_timer <= 0.0:
-		_quest_marker_timer = quest_marker_interval
-		_sync_quest_markers()
+	if sync:
 		_sync_place_labels()
+
+## Chỉ mũi tên về NPC đang chờ; ẩn khi đang thoại / mở bảng / đánh boss hoặc NPC đã ở giữa màn hình.
+func _update_quest_guide() -> void:
+	if hud.quest_guide == null:
+		return
+	var cam := get_viewport().get_camera_3d()
+	if _guide.is_empty() or cam == null or _boss != null or not _can_use_items():
+		hud.quest_guide.clear()
+		return
+	var from := _player.global_position
+	var to: Vector3 = _guide["pos"]
+	if not cam.is_position_behind(to) and hud.quest_guide.covers(
+			TWFUI.screen_to_local(hud.world_layer, cam.unproject_position(to))):
+		hud.quest_guide.clear()
+		return
+	if _guide["npc_id"] != _guide_npc:
+		_guide_npc = _guide["npc_id"]
+		_guide_portrait = DialogManager.npc_portrait(_guide_npc)
+	# Đo hướng bằng một bước 1 m cạnh người chơi: điểm ở xa có thể nằm sau camera, chiếu ra sai.
+	var step := Vector3(to.x - from.x, 0.0, to.z - from.z).normalized()
+	hud.quest_guide.point(cam.unproject_position(from + step) - cam.unproject_position(from),
+		Vector2(to.x - from.x, to.z - from.z).length(), _guide_portrait)
 
 func _setup_world_map() -> void:
 	if hud.world_map == null:
@@ -207,6 +246,8 @@ func _on_book_open_denied() -> void:
 ## Vẽ dấu nhiệm vụ (QuestIndicator trên NPC, QuestTarget trong level) và dấu cửa hàng (ShopMapMarker) lên minimap.
 func _sync_quest_markers() -> void:
 	var seen := {}
+	_guide = {}
+	var has_player := _player != null and is_instance_valid(_player)
 	for n in get_tree().get_nodes_in_group(Constants.Groups.QUEST_TARGET):
 		if not n.has_method("get_minimap_marker"):
 			continue
@@ -216,6 +257,10 @@ func _sync_quest_markers() -> void:
 		var id := "quest_%d" % n.get_instance_id()
 		hud.minimap.set_marker(id, m["kind"], m["pos"], m.get("pinned", true), m.get("color", Color.WHITE))
 		seen[id] = true
+		if has_player and m.get("npc_id", &"") != &"":
+			var dist := _player.global_position.distance_to(m["world"])
+			if _guide.is_empty() or dist < _guide["dist"]:
+				_guide = {"pos": m["world"], "npc_id": m["npc_id"], "dist": dist}
 	for id in _quest_marker_ids.keys():
 		if not seen.has(id):
 			hud.minimap.remove_marker(id)
@@ -326,14 +371,21 @@ func _on_tracked_changed(quest: QuestData) -> void:
 	else:
 		hud.tracker.visible = false
 
-func _on_reaction_triggered(target: Node, reaction_id: StringName, pos: Vector3) -> void:
+func _on_reaction_triggered(target: Node, reaction_id: StringName, pos: Vector3, stacks: int) -> void:
 	var text: String = reaction_texts.get(reaction_id, "")
 	if text == "":
 		return
 	var node := target as Node3D
 	var at := node.global_position if node else pos
-	hud.spawn_reaction_text(at + Vector3.UP * reaction_height, text,
-		reaction_colors.get(reaction_id, Color("#FF8A3D")))
+	var tier := BurnBurst.DEFAULT.get_tier(stacks) if reaction_id == BurnBurst.DEFAULT.id else null
+	at += Vector3.UP * (tier.text_height if tier else reaction_height)
+	var delay: float = reaction_delays.get(reaction_id, 0.0)
+	if delay > 0.0:
+		await get_tree().create_timer(delay, false).timeout
+		if not is_inside_tree() or not is_instance_valid(hud):
+			return
+	hud.spawn_reaction_text(at, text, reaction_colors.get(reaction_id, Color("#FF8A3D")),
+		tier.text_size if tier else reaction_font_size)
 
 func _redraw_tracker() -> void:
 	_on_tracked_changed(QuestManager.get_tracked())
@@ -347,6 +399,9 @@ func _show_tracker(quest: QuestData) -> void:
 			progress = "%d/%d" % [obj.get_progress(quest.id, i), obj.get_required()]
 		rows.append({ "text": obj.description, "progress": progress,
 			"done": obj.is_complete(quest.id, i) })
+	var npc := QuestManager.get_report_npc(quest)
+	if npc != &"" and QuestManager.is_ready(quest.id):
+		rows.append({ "text": "Quay về gặp %s" % DialogManager.npc_name(npc) })
 	var header := "Nhiệm vụ chính" if quest.type == QuestData.Type.MAIN else "Nhiệm vụ phụ"
 	hud.tracker.set_quest(header, quest.title, rows)
 
@@ -476,6 +531,13 @@ func _on_grill_state_changed(state: StringName, payload: Dictionary) -> void:
 func _on_flag_changed(flag_name: String, _value: Variant) -> void:
 	if flag_name == "moc.buff.queen_resist":
 		_refresh_consumable_slot()
+	elif flag_name == ExperienceComponent.F_POINTS:   # lên cấp, thưởng nhiệm vụ, tiêu điểm đều đi qua cờ này
+		_refresh_point_dot()
+
+## Chấm đỏ trên nút Sổ Phù Thủy khi còn điểm kỹ năng chưa dùng.
+func _refresh_point_dot() -> void:
+	if hud.book_button:
+		hud.book_button.set_has_points(int(WorldState.get_flag(ExperienceComponent.F_POINTS, 0)) > 0)
 
 
 func _refresh_consumable_slot() -> void:

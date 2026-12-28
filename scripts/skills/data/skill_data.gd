@@ -64,6 +64,10 @@ func get_knockback(level: int) -> float:
 func get_knockup(level: int) -> float:
 	return _f(knockup, level)
 
+## > 0: vùng chỉ báo LINE vẽ thêm đường chấm tới tầm này (m), vd. tầm nắm đấm bay.
+func get_dotted_range() -> float:
+	return 0.0
+
 func get_area_size(level: int) -> Vector2:
 	var v: Variant = pick(area_size, level)
 	return v if v != null else Vector2.ZERO

@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://b30wk2ymtdami"]
+
+[ext_resource type="Script" uid="uid://bf8c01vytth2w" path="res://scripts/enemy/data/enemy_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://dbdhpf6wia4xe" path="res://scripts/enemy/data/enemy_attack.gd" id="2_atk"]
+[ext_resource type="Script" uid="uid://chvgrbydp4o5k" path="res://scripts/enemy/data/enemy_phase.gd" id="4_yo883"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/scorpion_claw.tres" id="claw"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/scorpion_grab.tres" id="grab"]
+[ext_resource type="Resource" path="res://resources/enemy/attack/scorpion_venom.tres" id="venom"]
+
+[sub_resource type="Resource" id="Atk_claw"]
+script = ExtResource("2_atk")
+skill = ExtResource("claw")
+anim = "idle"
+max_range = 2.2
+windup = 0.2
+recover = 0.75
+metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
+
+[sub_resource type="Resource" id="Atk_grab"]
+script = ExtResource("2_atk")
+skill = ExtResource("grab")
+anim = "idle"
+weight = 2.0
+windup = 0.3
+recover = 1.6
+metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
+
+[sub_resource type="Resource" id="Atk_venom"]
+script = ExtResource("2_atk")
+skill = ExtResource("venom")
+anim = "idle"
+min_range = 3.2
+max_range = 8.5
+windup = 0.0
+recover = 0.9
+metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
+
+[sub_resource type="Resource" id="Phase_enraged"]
+script = ExtResource("4_yo883")
+below_health_ratio = 0.4
+move_speed_multiplier = 1.35
+damage_multiplier = 1.3
+metadata/_custom_type_script = "uid://chvgrbydp4o5k"
+
+[resource]
+script = ExtResource("1_data")
+id = &"scorpion"
+display_name = "Bọ cạp ba nọc"
+element = 2
+max_health = 360.0
+defense = 6.0
+move_speed = 3.2
+lose_range = 14.0
+leash_range = 16.0
+patrol_wait = 2.0
+wander_radius = 5.0
+attacks = Array[ExtResource("2_atk")]([SubResource("Atk_claw"), SubResource("Atk_grab"), SubResource("Atk_venom")])
+phases = Array[ExtResource("4_yo883")]([SubResource("Phase_enraged")])
+hold_at_attack_range = true
+rest_after_attack = 0.4
+xp = 20
+metadata/_custom_type_script = "uid://bf8c01vytth2w"

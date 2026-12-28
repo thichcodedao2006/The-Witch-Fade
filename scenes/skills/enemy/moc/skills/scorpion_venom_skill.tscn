@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/skills/enemy/moc/skills/scorpion_venom_skill.gd" id="1_skill"]
+[ext_resource type="PackedScene" path="res://scenes/skills/enemy/moc/instances/queen_ground_marker.tscn" id="2_marker"]
+[ext_resource type="PackedScene" path="res://scenes/skills/enemy/moc/instances/scorpion_venom_orb.tscn" id="3_orb"]
+[ext_resource type="PackedScene" uid="uid://cay7kowuoqw7g" path="res://scenes/skills/enemy/moc/instances/queen_venom_puddle.tscn" id="4_puddle"]
+[ext_resource type="Resource" path="res://resources/combat/status/scorpion_poison.tres" id="5_poison"]
+[ext_resource type="Resource" path="res://resources/combat/status/scorpion_snare.tres" id="6_snare"]
+[ext_resource type="SpriteFrames" path="res://assets/monsters/moc/vfx/scorpion_frames.tres" id="7_vfx"]
+
+[node name="ScorpionVenomSkill" type="Node"]
+script = ExtResource("1_skill")
+marker_scene = ExtResource("2_marker")
+orb_scene = ExtResource("3_orb")
+puddle_scene = ExtResource("4_puddle")
+poison_status = ExtResource("5_poison")
+snare_status = ExtResource("6_snare")
+attack_anim = "spit"
+vfx_frames = ExtResource("7_vfx")

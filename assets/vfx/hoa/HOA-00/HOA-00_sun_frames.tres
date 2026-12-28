@@ -1,0 +1,81 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/vfx/hoa/HOA-00/spritesheets_idx/HOA-00_sun.png" id="1_sun"]
+
+[sub_resource type="AtlasTexture" id="spin_0"]
+atlas = ExtResource("1_sun")
+region = Rect2(0, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="spin_1"]
+atlas = ExtResource("1_sun")
+region = Rect2(70, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="spin_2"]
+atlas = ExtResource("1_sun")
+region = Rect2(140, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="spin_3"]
+atlas = ExtResource("1_sun")
+region = Rect2(210, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="spin_4"]
+atlas = ExtResource("1_sun")
+region = Rect2(280, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="spin_5"]
+atlas = ExtResource("1_sun")
+region = Rect2(0, 70, 70, 70)
+
+[sub_resource type="AtlasTexture" id="spin_6"]
+atlas = ExtResource("1_sun")
+region = Rect2(70, 70, 70, 70)
+
+[sub_resource type="AtlasTexture" id="spin_7"]
+atlas = ExtResource("1_sun")
+region = Rect2(140, 70, 70, 70)
+
+[sub_resource type="AtlasTexture" id="spin_8"]
+atlas = ExtResource("1_sun")
+region = Rect2(210, 70, 70, 70)
+
+[sub_resource type="AtlasTexture" id="spin_9"]
+atlas = ExtResource("1_sun")
+region = Rect2(280, 70, 70, 70)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("spin_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("spin_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("spin_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("spin_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("spin_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("spin_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("spin_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("spin_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("spin_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("spin_9")
+}],
+"loop": 1,
+"name": &"spin",
+"speed": 16.0
+}]

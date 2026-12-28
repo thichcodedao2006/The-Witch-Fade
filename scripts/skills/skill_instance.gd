@@ -93,6 +93,15 @@ func charge_end(_casted: bool) -> void:
 func should_auto_release(_held: float) -> bool:
 	return false
 
+## Skill AIM_RELEASE: người chơi bấm đánh thường trong lúc đang giữ phím. true = thi triển ngay
+## (vd. Hỏa Quyền: nắm đấm bay). false = bỏ qua, vẫn đang nhắm.
+func on_attack_while_aiming() -> bool:
+	return false
+
+## Gốc của vùng chỉ báo khi nhắm (SkillCaster tự hạ xuống mặt đất). Mặc định: điểm thi triển.
+func get_aim_origin(dir: Vector3) -> Vector3:
+	return get_cast_origin(dir)
+
 func execute(level: int, dir: Vector3, target: Vector3) -> void:
 	if data == null or caster == null:
 		return

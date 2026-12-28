@@ -283,3 +283,18 @@ func _voice_cue_for_speaker(character: Variant) -> StringName:
 	if char_id == "":
 		return &""
 	return VOICE_CUE_BY_CHARACTER.get(char_id, &"")
+
+# =================== Tra cứu nhân vật ===================
+## npc_id (NPCData) trùng tên file .dch nên dùng lại được tên và chân dung của hội thoại.
+
+func npc_name(npc_id: StringName) -> String:
+	var c := DialogicResourceUtil.get_character_resource(npc_id)
+	return c.display_name if c else ""
+
+func npc_portrait(npc_id: StringName) -> Texture2D:
+	var c := DialogicResourceUtil.get_character_resource(npc_id)
+	if c == null:
+		return null
+	var portrait: Dictionary = c.portraits.get(c.default_portrait, {})
+	var path := str(portrait.get("export_overrides", {}).get("image", "")).trim_prefix('"').trim_suffix('"')
+	return load(path) if ResourceLoader.exists(path) else null

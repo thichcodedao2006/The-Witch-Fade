@@ -282,6 +282,11 @@ func _read_input() -> void:
 			else:
 				_begin_aim(i)
 
+	# Bấm đánh thường lúc đang giữ phím skill: skill nào nhận thì thi triển luôn (vd. đấm bay)
+	if _aiming_slot != -1 and not block_basic and _has_action(basic_action) \
+			and Input.is_action_just_pressed(basic_action) and equipped[_aiming_slot].on_attack_while_aiming():
+		_release_aim()
+
 	if _aiming_slot != -1 and not Input.is_action_pressed(_slot_action(_aiming_slot)):
 		_release_aim()
 
@@ -314,7 +319,7 @@ func _update_aim() -> void:
 		return
 	var aim := _compute_aim(inst.data)
 	if _indicator:
-		var origin := _character.get_cast_origin(inst.data.cast_point, aim.dir)
+		var origin := inst.get_aim_origin(aim.dir)
 		origin.y = _character.global_position.y
 		_indicator.update_aim(origin, aim.dir, aim.target)
 	_face(aim.dir)

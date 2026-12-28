@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/vfx/hoa/HOA-03/HOA-03_skyfall_frames.tres" id="1_frames"]
+[ext_resource type="Shader" path="res://assets/shaders/vfx/sprite_palette_unlit.gdshader" id="2_shader"]
+[ext_resource type="Texture2D" path="res://assets/vfx/hoa/HOA-03/spritesheets_idx/HOA-03_skyfall.png" id="3_idx"]
+[ext_resource type="Texture2D" path="res://assets/vfx/hoa/HOA-03/spritesheets_idx/palette.png" id="4_pal"]
+
+[sub_resource type="ShaderMaterial" id="Mat_column"]
+render_priority = 0
+shader = ExtResource("2_shader")
+shader_parameter/sprite_texture = ExtResource("3_idx")
+shader_parameter/palette = ExtResource("4_pal")
+shader_parameter/palette_row = 0
+
+[node name="FireSpinColumn" type="AnimatedSprite3D"]
+material_override = SubResource("Mat_column")
+cast_shadow = 0
+offset = Vector2(0, 176)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = ExtResource("1_frames")
+animation = &"strike"

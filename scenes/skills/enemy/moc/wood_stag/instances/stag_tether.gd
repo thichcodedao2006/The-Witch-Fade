@@ -47,6 +47,10 @@ func _ready() -> void:
 	mat.render_priority = 1
 	material_override = mat
 
+## Đổi màu [mid, main, core].
+func set_colors(cols: Array) -> void:
+	_cols = cols
+
 func set_points(from: Vector3, to: Vector3) -> void:
 	a = from
 	b = to

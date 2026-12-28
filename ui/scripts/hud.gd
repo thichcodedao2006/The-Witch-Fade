@@ -21,6 +21,8 @@ const REACTION := preload("res://ui/scenes/hud/reaction_text.tscn")
 @onready var vignette: TextureRect = $Root/LowHPVignette
 @onready var world_layer: Control = $Root/WorldLayer
 @onready var owl_bubble: TWFOwlBubble = get_node_or_null("Root/WorldLayer/OwlBubble")
+## Mũi tên + chân dung chỉ về NPC đang chờ. Có thể null nếu scene không gắn.
+@onready var quest_guide: TWFQuestGuide = get_node_or_null("Root/WorldLayer/QuestGuide")
 ## Sổ phù thủy (Túi đồ / Kỹ năng / Nhiệm vụ). Có thể null nếu scene không gắn.
 @onready var book: TWFWitchBook = get_node_or_null("WitchBook")
 @onready var pact_gold: TWFPactGold = $Root/PactGold
@@ -256,8 +258,6 @@ func set_stamina_threshold(value: float) -> void: player.set_stamina_threshold(v
 func flash_stamina_denied() -> void: player.flash_stamina_denied()
 func set_xp(current: int, needed: int) -> void: player.set_xp(current, needed)
 func set_level(lv: int) -> void: player.set_level(lv)
-func show_level_up(lv: int, points: int) -> void:
-	show_quest_banner("done", "Lên cấp %d" % lv, "+%d điểm kỹ năng" % points if points > 0 else "")
 func add_status(kind: String, seconds: float) -> void: player.add_status(kind, seconds)
 
 # ---- Tiền ----

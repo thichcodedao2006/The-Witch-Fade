@@ -1,0 +1,14 @@
+{
+ "palette": "res://assets/vfx/hoa/HOA-03/spritesheets_idx/palette.png",
+ "rows": 1,
+ "layout": "res://assets/vfx/hoa/HOA-03/spritesheets_idx/layout.json",
+ "sheets": [
+  {
+   "src": "res://assets/vfx/hoa/HOA-03/spritesheets/HOA-03_skyfall.png",
+   "dst": "res://assets/vfx/hoa/HOA-03/spritesheets_idx/HOA-03_skyfall.png",
+   "cell": 432,
+   "row": 0,
+   "crop": "symmetric"
+  }
+ ]
+}

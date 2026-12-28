@@ -1,0 +1,112 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cmej8y2vrxt5n"]
+
+[ext_resource type="Texture2D" uid="uid://cim7lvy4jrxol" path="res://assets/vfx/reaction/toxic_gas_sheet.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="loop_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(204, 88, 198, 98)
+margin = Rect2(5, 6, 10, 14)
+
+[sub_resource type="AtlasTexture" id="loop_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 190, 197, 98)
+margin = Rect2(6, 6, 11, 14)
+
+[sub_resource type="AtlasTexture" id="loop_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(198, 190, 195, 98)
+margin = Rect2(7, 7, 13, 14)
+
+[sub_resource type="AtlasTexture" id="loop_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 289, 197, 98)
+margin = Rect2(6, 8, 11, 14)
+
+[sub_resource type="AtlasTexture" id="loop_4"]
+atlas = ExtResource("1_sheet")
+region = Rect2(198, 289, 198, 98)
+margin = Rect2(5, 8, 10, 14)
+
+[sub_resource type="AtlasTexture" id="loop_5"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 388, 197, 98)
+margin = Rect2(5, 8, 11, 14)
+
+[sub_resource type="AtlasTexture" id="loop_6"]
+atlas = ExtResource("1_sheet")
+region = Rect2(198, 388, 195, 98)
+margin = Rect2(6, 7, 13, 14)
+
+[sub_resource type="AtlasTexture" id="loop_7"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 487, 197, 98)
+margin = Rect2(5, 6, 11, 14)
+
+[sub_resource type="AtlasTexture" id="start_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 56, 28)
+margin = Rect2(76, 42, 152, 84)
+
+[sub_resource type="AtlasTexture" id="start_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(57, 0, 125, 63)
+margin = Rect2(42, 24, 83, 49)
+
+[sub_resource type="AtlasTexture" id="start_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(183, 0, 171, 87)
+margin = Rect2(19, 12, 37, 25)
+
+[sub_resource type="AtlasTexture" id="start_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 88, 203, 101)
+margin = Rect2(3, 6, 5, 11)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("loop_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("loop_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("loop_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("loop_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("loop_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("loop_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("loop_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("loop_7")
+}],
+"loop": 1,
+"name": &"loop",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("start_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("start_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("start_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("start_3")
+}],
+"loop": 0,
+"name": &"start",
+"speed": 20.0
+}]

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" uid="uid://gprm48dq260n" path="res://resources/combat/status_data.gd" id="1_status"]
+[ext_resource type="SpriteFrames" path="res://assets/monsters/moc/vfx/scorpion_frames.tres" id="2_frames"]
+
+[resource]
+script = ExtResource("1_status")
+id = &"scorpion_clamp"
+display_name = "Bị càng khóa"
+element = 2
+duration = 1.8
+tags = Array[StringName]([&"stun"])
+blocks_actions = true
+immunity_after = 3.0
+boss_rule = 1
+vfx_frames = ExtResource("2_frames")
+vfx_animation = &"clamp_lock"
+vfx_pixel_size = 0.03125
+vfx_anchor = 0
+metadata/_custom_type_script = "uid://gprm48dq260n"

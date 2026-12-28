@@ -71,6 +71,7 @@ func _ready() -> void:
 	_has_safe_pos = true
 	hurt_area.hit_received.connect(_on_hit_received)
 	health.died.connect(_on_died)
+	CutsceneDirector.player_protection_changed.connect(_on_protection_changed)
 	if skill_caster:
 		skill_caster.skill_cast.connect(_on_skill_cast)
 	if experience:
@@ -134,7 +135,7 @@ func block_dash(source: StringName, on: bool) -> void:
 		_dash_blocks.erase(source)
 
 func is_dash_blocked() -> bool:
-	return not _dash_blocks.is_empty()
+	return not _dash_blocks.is_empty() or (status != null and status.is_rooted())
 
 ## Chặn / mở đi bộ và chạy theo nguồn (không khóa skill hay vòng chọn hệ).
 func block_movement(source: StringName, on: bool) -> void:
@@ -145,7 +146,11 @@ func block_movement(source: StringName, on: bool) -> void:
 		_move_blocks.erase(source)
 
 func is_movement_blocked() -> bool:
-	return not _move_blocks.is_empty()
+	return not _move_blocks.is_empty() or (status != null and status.is_rooted())
+
+## Choáng / Ngủ: khóa cả đi lẫn skill. Trói chỉ khóa đi và lướt (hai hàm trên), vẫn đánh tại chỗ được.
+func is_movement_locked() -> bool:
+	return super.is_movement_locked() or (status != null and status.is_stunned())
 	
 ## Bật / tắt Vững theo nguồn (vd. &"moc04:steady").
 func set_steady(source: StringName, on: bool) -> void:
@@ -185,7 +190,14 @@ func get_dash_direction() -> Vector3:
 		return Vector3(input.x, 0.0, input.y).normalized()
 	return forward()
 
+## Cutscene / hội thoại bảo vệ người chơi: gỡ hiệu ứng để độc không giết giữa chừng.
+func _on_protection_changed(on: bool) -> void:
+	if on and status:
+		status.clear()
+
 func _on_died() -> void:
+	if status:
+		status.clear()
 	if fsm.states.has("dead"):
 		fsm.change_state(fsm.states.dead)
 

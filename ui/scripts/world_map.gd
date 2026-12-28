@@ -242,7 +242,7 @@ func _draw_rings() -> void:
 	for m in _markers_root.get_children():
 		if m.is_queued_for_deletion() or not m.get_meta("ring", false):
 			continue
-		source.draw_rings_at(_rings, m.get_meta("p"), m.modulate, icon_scale / _scale)
+		source.draw_rings_at(_rings, m.get_meta("p"), source.ring_color, icon_scale / _scale)
 
 # =================== Nhập liệu ===================
 

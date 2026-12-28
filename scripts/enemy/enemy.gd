@@ -368,11 +368,19 @@ func _check_phase(current: float, max_value: float) -> void:
 	for i in data.phases.size():
 		if ratio <= data.phases[i].below_health_ratio:
 			new_phase = i + 1
-	if new_phase > phase:
-		phase = new_phase
-		stats.add_modifier(Constants.Stat.MOVE_SPEED, Constants.ModifierOp.MULTIPLY,
-			data.phases[phase - 1].move_speed_multiplier, &"enemy:phase")
-		phase_changed.emit(phase)
+	enter_phase(new_phase)
+
+## Sang phase mới. Không lùi về phase thấp hơn.
+func enter_phase(new_phase: int) -> void:
+	if new_phase <= phase or data == null or new_phase > data.phases.size() or stats == null:
+		return
+	phase = new_phase
+	var p := data.phases[phase - 1]
+	stats.add_modifier(Constants.Stat.MOVE_SPEED, Constants.ModifierOp.MULTIPLY,
+		p.move_speed_multiplier, &"enemy:phase")
+	stats.add_modifier(Constants.Stat.DAMAGE_DEALT, Constants.ModifierOp.MULTIPLY,
+		p.damage_multiplier, &"enemy:phase")
+	phase_changed.emit(phase)
 
 # =================== Chọn đòn ===================
 

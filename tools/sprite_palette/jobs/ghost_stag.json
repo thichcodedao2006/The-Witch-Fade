@@ -1,0 +1,105 @@
+{
+ "palette": "res://assets/monsters/moc/ghost_stag/spritesheets_idx/palette.png",
+ "rows": 1,
+ "layout": "res://assets/monsters/moc/ghost_stag/spritesheets_idx/layout.json",
+ "sheets": [
+  {
+   "src": "res://assets/monsters/moc/ghost_stag/ghost_stag_idle.png",
+   "dst": "res://assets/monsters/moc/ghost_stag/spritesheets_idx/ghost_stag_idle.png",
+   "cell": 320,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/monsters/moc/ghost_stag/ghost_stag_walk.png",
+   "dst": "res://assets/monsters/moc/ghost_stag/spritesheets_idx/ghost_stag_walk.png",
+   "cell": 320,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/monsters/moc/ghost_stag/ghost_stag_charge_windup.png",
+   "dst": "res://assets/monsters/moc/ghost_stag/spritesheets_idx/ghost_stag_charge_windup.png",
+   "cell": 320,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/monsters/moc/ghost_stag/ghost_stag_charge.png",
+   "dst": "res://assets/monsters/moc/ghost_stag/spritesheets_idx/ghost_stag_charge.png",
+   "cell": 320,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/monsters/moc/ghost_stag/ghost_stag_gore.png",
+   "dst": "res://assets/monsters/moc/ghost_stag/spritesheets_idx/ghost_stag_gore.png",
+   "cell": 320,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/monsters/moc/ghost_stag/ghost_stag_claw.png",
+   "dst": "res://assets/monsters/moc/ghost_stag/spritesheets_idx/ghost_stag_claw.png",
+   "cell": 320,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/monsters/moc/ghost_stag/ghost_stag_stomp.png",
+   "dst": "res://assets/monsters/moc/ghost_stag/spritesheets_idx/ghost_stag_stomp.png",
+   "cell": 320,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/monsters/moc/ghost_stag/ghost_stag_teleport_out.png",
+   "dst": "res://assets/monsters/moc/ghost_stag/spritesheets_idx/ghost_stag_teleport_out.png",
+   "cell": 320,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/monsters/moc/ghost_stag/ghost_stag_teleport_in.png",
+   "dst": "res://assets/monsters/moc/ghost_stag/spritesheets_idx/ghost_stag_teleport_in.png",
+   "cell": 320,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/monsters/moc/ghost_stag/ghost_stag_slam.png",
+   "dst": "res://assets/monsters/moc/ghost_stag/spritesheets_idx/ghost_stag_slam.png",
+   "cell": 320,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/monsters/moc/ghost_stag/ghost_stag_root_cast.png",
+   "dst": "res://assets/monsters/moc/ghost_stag/spritesheets_idx/ghost_stag_root_cast.png",
+   "cell": 320,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/monsters/moc/ghost_stag/ghost_stag_enrage.png",
+   "dst": "res://assets/monsters/moc/ghost_stag/spritesheets_idx/ghost_stag_enrage.png",
+   "cell": 320,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/monsters/moc/ghost_stag/ghost_stag_hurt.png",
+   "dst": "res://assets/monsters/moc/ghost_stag/spritesheets_idx/ghost_stag_hurt.png",
+   "cell": 320,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/monsters/moc/ghost_stag/ghost_stag_death.png",
+   "dst": "res://assets/monsters/moc/ghost_stag/spritesheets_idx/ghost_stag_death.png",
+   "cell": 320,
+   "row": 0,
+   "crop": "symmetric"
+  }
+ ]
+}

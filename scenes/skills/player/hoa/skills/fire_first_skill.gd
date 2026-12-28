@@ -11,12 +11,16 @@ extends SkillInstance
 ## Thả ra: đấm mạnh hơn, nổ rộng hơn, đẩy xa hơn và hất lên. Số liệu tụ lực nằm trong FireFistSkillData.
 ## Đấm về phía camera (down…): nắm đấm được hạ thấp, đẩy xa thêm và vệt lửa thu ngắn theo góc nhìn
 ## để không đè lên người chơi. Chỉ đổi phần hình, vùng trúng và vụ nổ giữ nguyên.
+## Đấm bay: đang giữ phím mà bấm đánh thường → nắm đấm bay xa theo hướng chuột (_launch), nổ ở kẻ địch
+## đầu tiên / tường / cuối tầm. Số liệu trong FireFistSkillData, nhóm "Đấm bay".
 
 const ANIM_FIST := &"fist"
 const ANIM_HIT := &"hit"
 const ANIM_MARK := &"mark"
 const ANIM_SHOCK := &"shock"
 const CHARGE_SRC := &"hoa09:charge"
+## Cue tiếng nổ. Không đặt tên theo id skill, để đấm bay kêu lúc nổ chứ không phải lúc ra chiêu.
+const EXPLODE_SOUND := &"hoa_fist_explode"
 
 @export_group("VFX")
 ## HOA-09_frames.tres
@@ -45,6 +49,14 @@ const CHARGE_SRC := &"hoa09:charge"
 @export var fist_drop_toward_cam := 0.35
 ## Đấm thẳng về phía camera: nắm đấm sinh ra xa thêm chừng này mét (không vượt điểm chạm).
 @export var fist_push_toward_cam := 0.5
+
+@export_group("Đấm bay")
+## effects/fire_fist_trail.tscn: quầng sáng dưới đất (Glow) và tia lửa rơi lại phía sau (Sparks).
+@export var trail_scene: PackedScene
+@export var spark_texture: Texture2D
+## Số bóng mờ kéo theo sau nắm đấm và khoảng cách giữa chúng (m).
+@export var ghost_count := 4
+@export var ghost_gap := 0.42
 
 @export_group("Cảm giác đòn")
 ## Dừng hình khi trúng (giây thật). Mỗi mục tiêu phụ cộng thêm, tối đa hitstop_max.
@@ -81,6 +93,8 @@ var _charge_bar: ChargeArc
 ## true khi đang chạy charge_start_anim, chờ chuyển sang charge_anim.
 var _charge_in_start := false
 var _charge_snd: AudioStreamPlayer3D
+## Lần thi triển kế tiếp là đấm bay. _execute() đọc rồi xóa ngay.
+var _fly_next := false
 
 func get_cooldown_delay() -> float:
 	var d := data as FireFistSkillData
@@ -93,15 +107,19 @@ func _execute(level: int, dir: Vector3, _target: Vector3) -> void:
 		return
 	dir.y = 0.0
 	dir = dir.normalized() if dir.length_squared() > 0.0001 else caster.forward()
+	var fly := _fly_next
+	_fly_next = false
 	var k := d.get_charge_ratio(charge_time)
 	AudioManager.play_at(&"player_fist_punch", caster.global_position)   # tiếng người chơi tung đấm
+	if not fly:
+		AudioManager.play_at(EXPLODE_SOUND, caster.global_position)
 	var r := _radius(d, level, k)
-	var max_fly := maxf(d.get_reach(level) / maxf(fly_speed, 0.1), min_fly_time)
+	var max_fly := 0.0 if fly else maxf(d.get_reach(level) / maxf(fly_speed, 0.1), min_fly_time)
 	caster.lock_movement(d.windup + max_fly + 0.1)
 
 	# 1. Gồng: chỉ vòng báo tại chỗ dự kiến nổ
 	var mark: AnimatedSprite3D = null
-	if show_mark:
+	if show_mark and not fly:
 		var guess := _find_primary(d, level, dir)
 		mark = _spawn_flat(ANIM_MARK, _blast_center(d, level, dir, guess), r)
 	await get_tree().create_timer(d.windup, false).timeout
@@ -109,6 +127,9 @@ func _execute(level: int, dir: Vector3, _target: Vector3) -> void:
 		mark.queue_free()
 	if not _still_casting():
 		_cancel()
+		return
+	if fly:
+		_launch(d, level, dir, k)
 		return
 
 	# 2. Nắm đấm bay từ tay tới khi mặt đốt ngón chạm tâm nổ
@@ -137,11 +158,11 @@ func _execute(level: int, dir: Vector3, _target: Vector3) -> void:
 		return
 	if primary and not _is_target(primary):
 		primary = null
-	_hit(d, level, dir, primary, contact, k)
+	_hit(d, level, dir, primary, contact, k, _blast_center(d, level, dir, primary), caster.global_position)
 
-func _hit(d: FireFistSkillData, level: int, dir: Vector3, primary: HurtArea3D,
-		contact: Vector3, k: float) -> void:
-	var center := _blast_center(d, level, dir, primary)
+## center: tâm nổ trên mặt đất. origin: chỗ đứng lúc đấm (gốc của hướng đẩy lùi).
+func _hit(d: FireFistSkillData, level: int, dir: Vector3, primary: HurtArea3D, contact: Vector3,
+		k: float, center: Vector3, origin: Vector3, power_ratio := 1.0, push_ratio := 1.0) -> void:
 	var r := _radius(d, level, k)
 
 	# VFX trước, dừng hình sau: màn hình đứng lại đúng frame nắm đấm vừa chạm
@@ -154,14 +175,14 @@ func _hit(d: FireFistSkillData, level: int, dir: Vector3, primary: HurtArea3D,
 	b.source = caster
 	b.skill_id = data.id
 	b.element = data.element
-	b.power = data.get_power(level) * lerpf(1.0, d.charge_power_mult, k)
+	b.power = data.get_power(level) * lerpf(1.0, d.charge_power_mult, k) * power_ratio
 	b.radius = r
 	b.secondary_ratio = d.secondary_ratio
 	b.mask = caster.target_hurt_mask
 	b.statuses = _burn_list(d.burn_status, d.get_burn_stacks(level))
-	b.knockback = data.get_knockback(level) * lerpf(1.0, d.charge_knockback_mult, k)
-	b.knockup = data.get_knockup(level) + d.charge_knockup * k
-	b.knockback_origin = caster.global_position
+	b.knockback = data.get_knockback(level) * lerpf(1.0, d.charge_knockback_mult, k) * push_ratio
+	b.knockup = (data.get_knockup(level) + d.charge_knockup * k) * push_ratio
+	b.knockback_origin = origin
 	var blast_at := primary.global_position if primary else Vector3(center.x, contact.y, center.z)
 	var creatures := _creature_count(b, blast_at, primary)   # đếm trước khi nổ (sau nổ mục tiêu chết bị loại)
 	var count := b.detonate(caster, blast_at, primary)
@@ -177,6 +198,102 @@ func _hit(d: FireFistSkillData, level: int, dir: Vector3, primary: HurtArea3D,
 	var shake := (shake_strength if count > 0 else shake_strength * 0.4) * (1.0 + charge_shake_bonus * k)
 	get_tree().call_group(Constants.Groups.CAMERA_RIG, &"shake", shake,
 		shake_duration * (1.0 + 0.5 * k))
+
+# ---------- Đấm bay ----------
+
+func on_attack_while_aiming() -> bool:
+	_fly_next = true
+	return true
+
+## Tầm đấm đo từ người chơi, không phải từ nắm tay.
+func get_aim_origin(_dir: Vector3) -> Vector3:
+	return caster.global_position
+
+func _launch(d: FireFistSkillData, level: int, dir: Vector3, k: float) -> void:
+	var origin := caster.global_position
+	var hand := get_cast_origin(dir)
+	var hand_dist := Vector2(hand.x - origin.x, hand.z - origin.z).length()
+	# Kẻ địch / tường sát người, nằm trước chỗ nắm đấm hiện ra: nổ ngay
+	if _sweep(d, level, dir, Vector3(origin.x, hand.y, origin.z), hand_dist, k, origin):
+		return
+	if frames == null or trail_scene == null:
+		push_warning("%s: thiếu frames hoặc trail_scene" % skill_id)
+		return
+	var fist := _spawn_aligned(ANIM_FIST, hand, dir, fist_center_px, true)
+	var size := lerpf(1.0, charge_fist_scale, k)
+	fist.scale = Vector3.ONE * size
+	if foreshorten_fist:
+		fist.scale.x *= _screen_length(dir)
+	_add_ghosts(fist)
+
+	var root := spawn_effect(trail_scene, hand)
+	fist.reparent(root)
+	var glow := root.get_node(^"Glow") as Node3D
+	glow.position.y = origin.y - hand.y + 0.03
+	glow.scale = Vector3.ONE * size
+	root.reset_physics_interpolation()
+	CutsceneDirector.join_world_hold(root)
+	tree_exiting.connect(root.queue_free)        # tháo skill giữa đường: nắm đấm mất theo
+	Vfx.burst(world(), spark_texture, hand, 14, 3.0, 0.5, 0.12)
+
+	var dist := maxf(d.fly_range - hand_dist, 0.1)
+	var tw := root.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tw.tween_method(func(m: float) -> void:
+		if not is_instance_valid(caster):
+			root.queue_free()
+			return
+		var from := root.global_position
+		var to := hand + dir * m
+		if _sweep(d, level, dir, from, from.distance_to(to) + fist_half, k, origin):
+			tw.kill()
+			_end_flight(root, fist)
+			return
+		root.global_position = to
+		for i in fist.get_child_count():
+			(fist.get_child(i) as Node3D).visible = m > ghost_gap * size * (i + 1)
+		if m >= dist:
+			_explode_far(d, level, dir, null, to, k, origin)
+			_end_flight(root, fist)
+	, 0.0, dist, dist / maxf(d.fly_speed, 0.1))
+
+## Dò đoạn length mét phía trước from: có tường hay kẻ địch thì nổ và trả về true.
+func _sweep(d: FireFistSkillData, level: int, dir: Vector3, from: Vector3, length: float,
+		k: float, origin: Vector3) -> bool:
+	var wall: Variant = Ground.ray(caster, from, from + dir * length)
+	# Có tường: chỉ dò quá mặt tường một chút, đủ trúng vật cản có máu mà không đánh xuyên tường
+	var reach := length if wall == null else from.distance_to(wall) + 0.2
+	var primary := _nearest_in_box(Vector3(from.x, from.y - 1.0, from.z), dir, reach, d.get_width(level))
+	if primary == null and wall == null:
+		return false
+	var along := (primary.global_position - from).dot(dir) if primary else reach - 0.2
+	_explode_far(d, level, dir, primary, from + dir * maxf(along - fist_half, 0.0), k, origin)
+	return true
+
+func _explode_far(d: FireFistSkillData, level: int, dir: Vector3, primary: HurtArea3D,
+		contact: Vector3, k: float, origin: Vector3) -> void:
+	var center := Ground.snap(caster, primary.global_position if primary else contact)
+	AudioManager.play_at(EXPLODE_SOUND, contact)
+	ReactionFx.glow(world(), contact, 1.9 * lerpf(1.0, charge_fist_scale, k),
+		Color(ReactionFx.FIRE_GLOW, 0.65), [[Color(ReactionFx.FIRE_GLOW, 0.0), 0.3]])
+	Vfx.burst(world(), spark_texture, contact, roundi(18 + 20 * k), 4.0, 0.7, 0.12)
+	_hit(d, level, dir, primary, contact, k, center, origin, d.fly_power_ratio, d.fly_push_ratio)
+
+## Nắm đấm biến mất ngay, tia lửa còn lại rơi hết rồi mới xóa.
+func _end_flight(root: Node3D, fist: Node3D) -> void:
+	fist.queue_free()
+	Vfx.fade_trail(root)
+
+func _add_ghosts(fist: AnimatedSprite3D) -> void:
+	for i in range(1, ghost_count + 1):
+		var g := Vfx.make_sprite(frames, ANIM_FIST, pixel_size, fist.offset, false)
+		g.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
+		g.flip_v = fist.flip_v
+		g.modulate.a = 0.34 - 0.065 * i
+		g.position = Vector3(-ghost_gap * i, 0.0, -0.01 * i)
+		g.scale = Vector3.ONE * (1.0 - 0.1 * i)
+		g.visible = false
+		fist.add_child(g)
+		g.play(ANIM_FIST)
 
 ## Số mục tiêu không phải vật cản (ObstacleHurtArea3D) mà vụ nổ sẽ trúng.
 func _creature_count(b: AreaBlast, at: Vector3, primary: HurtArea3D) -> int:
@@ -221,6 +338,7 @@ func charge_begin() -> void:
 	var d := data as FireFistSkillData
 	if d == null or caster == null:
 		return
+	_fly_next = false
 	if caster.stats:
 		caster.stats.add_modifier(Constants.Stat.MOVE_SPEED, Constants.ModifierOp.MULTIPLY,
 			d.charge_move_speed, CHARGE_SRC)
@@ -305,10 +423,12 @@ func _stop_charge_sound() -> void:
 
 ## Mục tiêu gần nhất (theo hướng đấm) trong hộp dài reach, rộng width phía trước.
 func _find_primary(d: FireFistSkillData, level: int, dir: Vector3) -> HurtArea3D:
-	var reach := d.get_reach(level)
-	var origin := caster.global_position
+	return _nearest_in_box(caster.global_position, dir, d.get_reach(level), d.get_width(level))
+
+## Mục tiêu gần nhất trong hộp cao 2 m, dài reach, rộng width, bắt đầu từ origin (mặt đất).
+func _nearest_in_box(origin: Vector3, dir: Vector3, reach: float, width: float) -> HurtArea3D:
 	var shape := BoxShape3D.new()
-	shape.size = Vector3(d.get_width(level), 2.0, reach)
+	shape.size = Vector3(width, 2.0, reach)
 	var q := PhysicsShapeQueryParameters3D.new()
 	q.shape = shape
 	q.transform = Transform3D(Basis.looking_at(dir, Vector3.UP),

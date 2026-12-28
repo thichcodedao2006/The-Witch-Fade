@@ -1,13 +1,20 @@
-[gd_resource type="Resource" script_class="ReactionData" format=3]
+[gd_resource type="Resource" script_class="PlantBurnReactionData" format=3 uid="uid://k6xl1fx0nhrt"]
 
-[ext_resource type="Script" uid="uid://bo1p8tmmcm0tt" path="res://resources/combat/reaction_data.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://ugxfabgr0wap" path="res://resources/combat/plant_burn_reaction_data.gd" id="1_script"]
+[ext_resource type="SpriteFrames" uid="uid://dvwswiwrvtgd5" path="res://assets/vfx/reaction/entangle_burn_frames.tres" id="2_vine"]
+[ext_resource type="SpriteFrames" uid="uid://d14la34n5x33u" path="res://assets/vfx/hoa/HOA-02/HOA-02_frames.tres" id="3_flame"]
+[ext_resource type="Texture2D" uid="uid://dml37uvdnxkpy" path="res://assets/vfx/hoa/HOA-00/particle_0.png" id="4_ember"]
+[ext_resource type="Texture2D" uid="uid://dkwtoah1fmx67" path="res://assets/vfx/moc/MOC-00/particle_0.png" id="5_leaf"]
 
 [resource]
 script = ExtResource("1_script")
+vine_frames = ExtResource("2_vine")
+flame_frames = ExtResource("3_flame")
+ember_texture = ExtResource("4_ember")
+leaf_texture = ExtResource("5_leaf")
 id = &"entangle_burn"
 display_name = "Bùng Cháy"
 primer_tags = Array[StringName]([&"entangle"])
-trigger_element = 4
 consume_primer = false
 base_power = 0.0
 allow_basic_trigger = true

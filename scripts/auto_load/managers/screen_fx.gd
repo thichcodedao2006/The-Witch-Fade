@@ -26,6 +26,8 @@ var _freeze_until := 0.0
 var _freezing := false  
 var _flash_rect: ColorRect
 var _flash_tween: Tween
+var _tint_rect: ColorRect
+var _tint_tween: Tween
 
 # Rung màn hình kiểu "trauma" của bàn thử VFX Ong chúa (đơn vị px trên màn 800×450 của artifact).
 const SHAKE_REF_H := 450.0
@@ -195,15 +197,40 @@ func flash(strength := 0.9, fade := 0.35, color := Color(1.0, 0.97, 0.88)) -> vo
 	_flash_tween = create_tween().set_ignore_time_scale(true)
 	_flash_tween.tween_property(_flash_rect, "color:a", 0.0, maxf(fade, 0.01))
 
+## Nhuộm màu cảnh 3D (không nhuộm HUD) rồi phai dần trong fade giây. Độ đậm = color.a.
+func tint(color: Color, fade := 3.0) -> void:
+	if _tint_rect == null or not TWFSettings.flash_enabled():
+		return
+	if _tint_tween and _tint_tween.is_valid():
+		_tint_tween.kill()
+	_tint_rect.color = color
+	_tint_rect.show()
+	_tint_tween = create_tween()
+	_tint_tween.tween_property(_tint_rect, "color:a", 0.0, maxf(fade, 0.01))
+	_tint_tween.tween_callback(_tint_rect.hide)   # ẩn hẳn: không tốn một lượt tô cả màn hình
+
+## Tối sầm và đứng hình trong seconds giây thật rồi tự sáng lại (nhịp lặng trước cú nổ lớn).
+func blackout(amount: float, seconds: float) -> void:
+	dim_world(amount, 0.04)
+	hitstop(seconds)
+	await wait_real(seconds)
+	undim(0.08)
+
 func _make_flash_layer() -> void:
+	_flash_rect = _make_rect(100)                # trên HUD và hộp thoại
+	_tint_rect = _make_rect(-1)                  # dưới HUD, trên cảnh 3D
+	_tint_rect.hide()
+
+func _make_rect(layer_index: int) -> ColorRect:
 	var layer := CanvasLayer.new()
-	layer.layer = 100                            # trên HUD và hộp thoại
+	layer.layer = layer_index
 	add_child(layer)
-	_flash_rect = ColorRect.new()
-	_flash_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_flash_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_flash_rect.color = Color(1, 1, 1, 0)
-	layer.add_child(_flash_rect)
+	var rect := ColorRect.new()
+	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rect.color = Color(1, 1, 1, 0)
+	layer.add_child(rect)
+	return rect
 
 ## Chờ seconds giây thật (vẫn chạy khi time_scale = 0).
 func wait_real(seconds: float) -> void:

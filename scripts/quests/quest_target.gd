@@ -1,18 +1,18 @@
 class_name QuestTarget
 extends Marker3D
 
-## Điểm cần làm của nhiệm vụ — hiện CHẤM ĐỎ có hào quang trên minimap / bản đồ lớn,
+## Điểm cần làm của nhiệm vụ — hiện DẤU "!" có vòng sóng trên minimap / bản đồ lớn,
 ## chỉ khi nhiệm vụ này đang được THEO DÕI.
 ## Đặt trong level tại nơi người chơi cần tới; đặt làm con của vật cần tương tác
 ## (bụi thảo dược, thân cây, tổ ong, NPC…) thì dấu đi theo vật đó.
 ##
 ## Quy tắc hiện (dùng chung với QuestIndicator):
-##  - Quest hiện ĐỦ mục tiêu (sequential = false): mọi mục tiêu chưa xong đều có chấm.
-##  - Quest TỪNG BƯỚC (sequential = true): chỉ mục tiêu đang làm có chấm.
-##  - Đủ mục tiêu → chấm chuyển sang NPC trả nhiệm vụ (QuestIndicator lo).
+##  - Quest hiện ĐỦ mục tiêu (sequential = false): mọi mục tiêu chưa xong đều có dấu.
+##  - Quest TỪNG BƯỚC (sequential = true): chỉ mục tiêu đang làm có dấu.
+##  - Đủ mục tiêu → dấu chuyển sang NPC trả nhiệm vụ (QuestIndicator lo).
 
-## Màu duy nhất của mọi dấu nhiệm vụ trên bản đồ.
-const MARKER_COLOR := Color("#FF3B30")
+## Màu nhân lên icon dấu nhiệm vụ: trắng = giữ nguyên màu ảnh gốc.
+const MARKER_COLOR := Color.WHITE
 const MARKER_KIND := "quest"
 
 @export var quest_id: StringName = &""
@@ -41,13 +41,13 @@ func get_minimap_marker() -> Dictionary:
 			return {}
 	var quest := QuestDB.get_quest(quest_id)
 	if show_on_turn_in:
-		return marker_at(global_position) if QuestManager.is_ready(quest_id) else {}
+		return marker_at(global_position, QuestManager.get_report_npc(quest)) if QuestManager.is_ready(quest_id) else {}
 	if objective_index < 0:
 		if QuestManager.get_current_index(quest) == -1:
 			return {}
 	elif not is_objective_open(quest, objective_index):
 		return {}
-	return marker_at(global_position)
+	return marker_at(global_position, QuestManager.get_report_npc(quest))
 
 # =================== Dùng chung ===================
 
@@ -58,7 +58,7 @@ static func is_tracked(id: StringName) -> bool:
 	var t: QuestData = QuestManager.get_tracked()
 	return t != null and t.id == id
 
-## Mục tiêu có đang cần làm (để vẽ chấm) không.
+## Mục tiêu có đang cần làm (để vẽ dấu) không.
 static func is_objective_open(quest: QuestData, index: int) -> bool:
 	if quest == null or index < 0 or index >= quest.objectives.size():
 		return false
@@ -68,5 +68,7 @@ static func is_objective_open(quest: QuestData, index: int) -> bool:
 		return QuestManager.get_current_index(quest) == index
 	return true
 
-static func marker_at(pos: Vector3) -> Dictionary:
-	return {"kind": MARKER_KIND, "pos": Vector2(pos.x, pos.z), "color": MARKER_COLOR}
+## npc_id: NPC đang chờ người chơi tại đây (hoặc sau cổng này) → HudBinder vẽ thêm mũi tên có chân dung.
+static func marker_at(pos: Vector3, npc_id: StringName = &"") -> Dictionary:
+	return {"kind": MARKER_KIND, "pos": Vector2(pos.x, pos.z), "color": MARKER_COLOR,
+		"world": pos, "npc_id": npc_id}

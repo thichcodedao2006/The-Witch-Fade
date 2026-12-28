@@ -2,8 +2,62 @@
 
 [ext_resource type="Script" uid="uid://cmtdttbci7xny" path="res://resources/combat/burst_data.gd" id="1_umtmr"]
 [ext_resource type="SpriteFrames" uid="uid://bxfwww0f0872u" path="res://assets/vfx/hoa/HOA-00/HOA-00_explode_frames.tres" id="2_q5llu"]
+[ext_resource type="Resource" uid="uid://cjk5cvnbts1b8" path="res://resources/combat/status/burn.tres" id="3_20b8d"]
+[ext_resource type="Script" uid="uid://bysn1b61fw5qq" path="res://resources/combat/burst_tier.gd" id="3_tier"]
+[ext_resource type="SpriteFrames" uid="uid://d14la34n5x33u" path="res://assets/vfx/hoa/HOA-02/HOA-02_frames.tres" id="4_hoa02"]
+[ext_resource type="SpriteFrames" uid="uid://bynbmioqs30kb" path="res://assets/vfx/hoa/HOA-07/HOA-07_frames.tres" id="5_hoa07"]
+[ext_resource type="SpriteFrames" uid="uid://ckyswr5xhuxyc" path="res://assets/vfx/hoa/HOA-00/HOA-00_frames.tres" id="6_burn"]
+[ext_resource type="Texture2D" uid="uid://cjmhngj78wi6i" path="res://assets/monsters/moc/queen_bee/vfx/v23/fx_scorch.png" id="7_scorch"]
+[ext_resource type="Texture2D" uid="uid://dml37uvdnxkpy" path="res://assets/vfx/hoa/HOA-00/particle_0.png" id="8_ember"]
+
+[sub_resource type="Resource" id="tier_s"]
+script = ExtResource("3_tier")
+frames = ExtResource("2_q5llu")
+offset = Vector2(0, 25)
+ground_scale = 0.62
+ember_speed = 3.2
+shake_strength = 0.06
+shake_duration = 0.24
+sound = &"reaction_burst_s"
+
+[sub_resource type="Resource" id="tier_m"]
+script = ExtResource("3_tier")
+min_stacks = 6
+frames = ExtResource("4_hoa02")
+anim = &"blast"
+offset = Vector2(0, 48)
+ember_amount = 18
+ember_speed = 4.2
+glow_radius = 3.5
+text_size = 41
+text_height = 4.0
+shake_strength = 0.125
+shake_duration = 0.3
+hitstop = 0.045
+sound = &"reaction_burst_m"
+
+[sub_resource type="Resource" id="tier_l"]
+script = ExtResource("3_tier")
+min_stacks = 15
+frames = ExtResource("5_hoa07")
+anim = &"impact"
+offset = Vector2(0, 72)
+ground_scale = 1.5
+ember_amount = 34
+ember_speed = 6.2
+glow_radius = 5.1
+text_size = 48
+text_height = 4.1
+shake_strength = 0.25
+shake_duration = 0.42
+hitstop = 0.08
+sound = &"reaction_burst_l"
 
 [resource]
 script = ExtResource("1_umtmr")
-vfx_frames = ExtResource("2_q5llu")
+tiers = Array[ExtResource("3_tier")]([SubResource("tier_s"), SubResource("tier_m"), SubResource("tier_l")])
+windup_frames = ExtResource("6_burn")
+ground_frames = ExtResource("4_hoa02")
+scorch_texture = ExtResource("7_scorch")
+ember_texture = ExtResource("8_ember")
 metadata/_custom_type_script = "uid://cmtdttbci7xny"

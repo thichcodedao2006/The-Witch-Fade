@@ -73,6 +73,7 @@ size = Vector2(0.45, 0.45)
 [node name="Leaf" type="Area3D" unique_id=535958810 node_paths=PackedStringArray("visual")]
 script = ExtResource("1_tctsr")
 visual = NodePath("Visual")
+speed = 24.0
 hit_effect = ExtResource("2_e0xxa")
 metadata/_custom_type_script = "uid://bbloi2mcbkfh6"
 

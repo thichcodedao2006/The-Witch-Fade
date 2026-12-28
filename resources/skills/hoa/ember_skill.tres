@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://4o7det7ok73e" path="res://assets/vfx/hoa/HOA-00/HOA-00_projectile_sheet.png" id="2_owi1q"]
 [ext_resource type="Script" uid="uid://b7n4083om0p25" path="res://scripts/skills/data/projectile/ember/ember_combo_step.gd" id="4_nop0x"]
 [ext_resource type="PackedScene" path="res://scenes/skills/player/hoa/previews/ember_preview.tscn" id="preview_scene"]
+[ext_resource type="PackedScene" path="res://scenes/skills/player/hoa/instances/ember_sun.tscn" id="6_sun"]
+[ext_resource type="PackedScene" path="res://scenes/skills/player/hoa/effects/ember_sun_ball.tscn" id="7_ball"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6252v"]
 atlas = ExtResource("2_owi1q")
@@ -35,11 +37,12 @@ power = Array[float]([60.0, 70.0])
 explode_radius = 2.5
 explode_at_end = true
 burn_stacks = 3
-windup = 0.35
+windup = 0.2083
 roots_caster = true
 dash_cancel_after_fire = true
 anim = &"fire_atk4_heavy"
-visual_scale = 1.5
+projectile_scene = ExtResource("6_sun")
+charge_scene = ExtResource("7_ball")
 metadata/_custom_type_script = "uid://b7n4083om0p25"
 
 [resource]
@@ -52,7 +55,7 @@ id = &"HOA-00"
 display_name = "Tàn lửa"
 element = 4
 category = 0
-description = "Đòn nền, combo 4 nhịp, cầu lửa bay thẳng 12 m và nổ khi trúng, kẻ địch xung quanh nhận 60% sát thương. 1–2: một quả, 24 sát thương, +1 tầng Cháy. 3: hai quả, mỗi quả 16 sát thương, +1 tầng Cháy. 4: đứng yên gồng 0,35 giây rồi bắn quả lớn, nổ bán kính 2,5 m: 60 sát thương, +3 tầng Cháy, hết tầm cũng nổ. Bị đánh trúng lúc gồng thì mất đòn. Ngừng đánh quá 0,9 giây thì combo về nhịp đầu."
+description = "Đòn nền, combo 4 nhịp, cầu lửa bay thẳng 12 m và nổ khi trúng, kẻ địch xung quanh nhận 60% sát thương. 1–2: một quả, 24 sát thương, +1 tầng Cháy. 3: hai quả, mỗi quả 16 sát thương, +1 tầng Cháy. 4: đứng yên gồng 0,2 giây rồi ném quả cầu mặt trời, nổ bán kính 2,5 m: 60 sát thương, +3 tầng Cháy, hết tầm cũng nổ. Bị đánh trúng lúc gồng thì mất đòn. Ngừng đánh quá 0,9 giây thì combo về nhịp đầu."
 icon = SubResource("AtlasTexture_6252v")
 max_level = 1
 power = Array[float]([32.0, 0.0])

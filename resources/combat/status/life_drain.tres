@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" uid="uid://gprm48dq260n" path="res://resources/combat/status_data.gd" id="1_status"]
+
+[resource]
+script = ExtResource("1_status")
+id = &"life_drain"
+display_name = "Hút sinh lực"
+element = 2
+duration = 6.0
+damage_per_second = 10.0
+tick_interval = 0.5
+heal_source_ratio = 0.1

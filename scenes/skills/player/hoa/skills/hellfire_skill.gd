@@ -6,14 +6,17 @@ extends SkillInstance
 ##     Người chơi vào thế tấn, đan chéo tay trước ngực (ritual_start → ritual). Vòng lửa vẽ dưới chân,
 ##     đốm lửa bật lên rồi xoáy về trên đầu thành cầu lửa; lúc tụ cầu người chơi đứng dậy, giơ tay
 ##     phải đỡ cầu (raise → hold). Người chơi bất tử, đứng yên.
+##     Cộng hưởng: stack Cháy của quái quanh đó bắn tia lửa về cầu, cầu to và mạnh dần.
 ##  2. Cầm cầu: thế giới chạy lại. Đi chậm (hold_walk), không lướt, không dùng skill / đòn nền.
 ##     Chuột trái hoặc nhấn lại phím chiêu để ném vào điểm ngắm (kẹp trong target_range).
 ##     Hết hold_time thì tự ném. Bị đánh trúng (kể cả lúc đang lấy đà ném): cầu vỡ, nổ yếu ngay dưới
 ##     chân, người chơi mất máu và kiệt sức lâu hơn.
 ##  3. Ném: anim throw (cong tay ra sau rồi quăng), cầu rời tay ở throw_release_time, lao thẳng xuống,
-##     nhanh dần. Chạm đất: chớp trắng, dừng hình, rung, nổ + Cháy rồi Bùng nổ, hố nứt, vũng lửa.
+##     nhanh dần. Chạm đất: lặng đi hush_time giây, chớp trắng, dừng hình, rung, nổ + Cháy rồi
+##     Bùng nổ, sóng lửa quét màn hình (chỉ là hình), trời đỏ, hố nứt, vũng lửa.
 ##  4. Kiệt sức: không dùng skill / đòn nền một lúc. Đứng yên thì chạy anim exhausted, đi thì đi
-##     bình thường. Hồi chiêu tính lại từ lúc cầu rời tay (hoặc lúc vỡ).
+##     bình thường. Hồi chiêu bắt đầu từ lúc cầu rời tay (hoặc lúc vỡ); lúc cầm cầu ô skill có
+##     vòng xanh báo thời gian còn được ném.
 
 const HOLD_SRC := &"hoa07:hold"
 const EXHAUSTED_SRC := &"hoa07:exhausted"
@@ -60,6 +63,25 @@ enum AnimMode { NONE, RITUAL, HOLD, EXHAUSTED }
 @export var exhausted_height := 3.0
 @export var ember_count := 16
 
+@export_group("Cộng hưởng")
+## effects/ember_stream.tscn
+@export var stream_scene: PackedScene
+## Đủ stack thì cầu to thêm bấy nhiêu lần (0.6 = +60%).
+@export var resonance_growth := 0.6
+@export var resonance_text := "CỘNG HƯỞNG +%d"
+@export var resonance_color := Color("#FFDA60")
+@export var resonance_font: Font
+
+@export_group("Sau cú nổ")
+## effects/fire_wave.tscn: chỉ là hình ảnh, không gây đòn.
+@export var wave_scene: PackedScene
+@export_range(0.0, 1.0) var hush_dim := 0.85
+## Màu trời đỏ (alpha = độ đậm) và thời gian phai (giây). Alpha 0 = tắt.
+@export var sky_color := Color(0.7, 0.12, 0.05, 0.36)
+@export var sky_time := 3.2
+## Số đốm tro lửa rơi lúc trời đỏ.
+@export var ash_amount := 40
+
 @export_group("Đèn")
 @export var light_color := Color(1.0, 0.55, 0.2)
 @export var light_range := 7.0
@@ -81,8 +103,8 @@ enum AnimMode { NONE, RITUAL, HOLD, EXHAUSTED }
 @export_group("Cảm giác đòn")
 @export var flash_strength := 0.9
 @export var hitstop_time := 0.2
-@export var shake_strength := 0.6
-@export var shake_duration := 0.45
+@export var shake_strength := 0.8
+@export var shake_duration := 0.55
 @export var break_flash := 0.6
 @export var break_hitstop := 0.12
 @export var break_shake := 0.35
@@ -98,6 +120,15 @@ var _broken := false
 var _recast := false            # nhấn lại phím chiêu khi đang cầm cầu = ném
 var _title: UltTitle
 var _feet := Vector3.ZERO       # từ gốc player tới chỗ chân hiện trên màn hình (trên mặt đất)
+
+const ORB_RADIUS := 1.75                         # bán kính hình orb_loop ở scale 1 (m)
+const CORONA_MAX := 12
+var _resonance := 0             # stack Cháy đếm được (tính sát thương)
+var _burn_points: PackedVector3Array = []   # mỗi stack một điểm trên quái, tia lửa bay lên từ đó
+var _absorbed := 0              # tia lửa đã bay tới cầu (tính hình)
+var _corona: Node3D
+var _res_label: Label3D
+var _hold_left := 0.0           # phần thời gian cầm cầu còn lại (1 → 0)
 
 # Anim nhân vật: một anim chạy một lần (_once_until), sau đó anim lặp theo _anim_mode.
 var _anim_mode := AnimMode.NONE
@@ -115,6 +146,18 @@ func on_recast_pressed() -> bool:
 func get_cast_anim() -> StringName:
 	return &""
 
+## Hồi chiêu đặt lúc cầu rời tay / vỡ (_after_release) hoặc bị hủy (_abort).
+func starts_cooldown_on_cast() -> bool:
+	return false
+
+## Vòng xanh trên ô skill: thời gian còn được ném.
+func get_combo_ratio() -> float:
+	return _hold_left if _phase == Phase.HOLD else 0.0
+
+## Đang dùng chiêu: nhấn lại để ném không tốn mana, ô skill không bị tô xám.
+func get_mana_cost(level: int) -> float:
+	return super.get_mana_cost(level) if _phase == Phase.IDLE else 0.0
+
 func _execute(level: int, _dir: Vector3, _target: Vector3) -> void:
 	var d := data as HellfireSkillData
 	if d == null:
@@ -125,6 +168,8 @@ func _execute(level: int, _dir: Vector3, _target: Vector3) -> void:
 	_level = level
 	_broken = false
 	_recast = false
+	_resonance = 0
+	_absorbed = 0
 	_feet = _visual_feet_offset()
 	await _ritual(d)
 	if _phase != Phase.RITUAL:
@@ -137,6 +182,7 @@ func _ritual(d: HellfireSkillData) -> void:
 	_phase = Phase.RITUAL
 	caster.lock_movement(d.ritual_time() + 0.1)
 	_set_invulnerable(true)
+	_count_burns(d)                              # trước hold_world: quái bị dừng thì mất vùng va chạm, dò không ra
 	CutsceneDirector.hold_world(self)
 	ScreenFX.dim_world(d.dim_amount, 0.2)
 	_zoom(d.zoom_factor, 0.35)
@@ -160,6 +206,7 @@ func _ritual(d: HellfireSkillData) -> void:
 	_play_once(raise_anim)                       # đứng dậy, giơ tay đỡ cầu → hold lặp
 	_orb = _spawn_orb(d)
 	_gather(embers, d.ritual_gather)
+	_send_embers(d)
 	if not await _wait(d.ritual_gather):
 		return
 
@@ -181,6 +228,7 @@ func _ritual(d: HellfireSkillData) -> void:
 
 func _hold(d: HellfireSkillData) -> void:
 	_phase = Phase.HOLD
+	_hold_left = 1.0
 	_recast = false
 	var player := caster as PlayerCharacter
 	if player:
@@ -203,6 +251,7 @@ func _hold(d: HellfireSkillData) -> void:
 		if _phase != Phase.HOLD:
 			return                               # cầu vỡ (_on_hit) trong frame vừa rồi
 		t += get_physics_process_delta_time()
+		_hold_left = clampf(1.0 - t / maxf(d.hold_time, 0.01), 0.0, 1.0)
 		var aim := _aim()
 		_update_indicator(aim)
 		caster.change_direction(BaseCharacter.direction_to(caster.global_position, aim.target))
@@ -250,6 +299,10 @@ func _throw(d: HellfireSkillData, target: Vector3) -> void:
 	await _fall(d, target)
 	if not is_inside_tree():
 		return
+	if d.hush_time > 0.0:
+		await _hush(d)
+		if not is_inside_tree():
+			return
 	_explode(d, target, false)
 
 ## Cầu lao thẳng từ trên đầu xuống điểm ngắm, nhanh dần (t²).
@@ -259,16 +312,50 @@ func _fall(d: HellfireSkillData, target: Vector3) -> void:
 	var from := _orb.global_position
 	_orb.reparent(world())
 	_orb.global_position = from
+	if is_instance_valid(_res_label):
+		_res_label.queue_free()
+	var size := _orb_size()
+	var ghosts := _spawn_ghosts()
 	var to := target + Vector3.UP * 0.5
 	var t := 0.0
 	while t < d.fall_time:
 		await get_tree().physics_frame
 		if not is_instance_valid(_orb):
+			_free_all(ghosts)
 			return
 		t += get_physics_process_delta_time()
 		var k := minf(t / d.fall_time, 1.0)
 		_orb.global_position = from.lerp(to, k * k)
-		_orb.scale = Vector3.ONE * orb_scale * (1.0 - 0.25 * k * k)
+		_orb.scale = Vector3.ONE * size * (1.0 - 0.25 * k * k)
+		for i in ghosts.size():
+			ghosts[i].global_position = from.lerp(to, maxf(k * k - (i + 1) * 0.05, 0.0))
+			ghosts[i].scale = _orb.scale * (0.88 - i * 0.12)
+	_free_all(ghosts)
+
+## Bóng mờ kéo theo sau cầu lúc rơi.
+func _spawn_ghosts() -> Array[AnimatedSprite3D]:
+	var out: Array[AnimatedSprite3D] = []
+	for i in 5:
+		var s := Vfx.spawn(world(), frames, &"orb_loop", _orb.global_position, pixel_size)
+		s.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
+		s.modulate.a = 0.42 - i * 0.08
+		out.append(s)
+	return out
+
+func _free_all(nodes: Array[AnimatedSprite3D]) -> void:
+	for n in nodes:
+		if is_instance_valid(n):
+			n.queue_free()
+
+## Chạm đất: thế giới tối sầm, đứng hình; cầu co lại thành một điểm trắng rồi mới nổ.
+func _hush(d: HellfireSkillData) -> void:
+	ScreenFX.blackout(hush_dim, d.hush_time)
+	if is_instance_valid(_orb):
+		ReactionFx.glow(world(), _orb.global_position, 0.9, Color(1, 1, 1, 0.9), [[Color(1, 1, 1, 0), 0.05]])
+		var tw := _orb.create_tween().set_ignore_time_scale(true)
+		tw.tween_property(_orb, ^"scale", _orb.scale * 0.2, d.hush_time) \
+			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	await ScreenFX.wait_real(d.hush_time)
 
 func _break(d: HellfireSkillData) -> void:
 	_phase = Phase.FALL
@@ -291,13 +378,16 @@ func _after_release(d: HellfireSkillData, exhausted: float) -> void:
 		_exhaust_until = _now() + exhausted
 	else:
 		_anim_mode = AnimMode.NONE
+	_start_cooldown()
+
+func _start_cooldown() -> void:
 	var sc := get_parent() as SkillCaster
 	if sc:
 		sc.start_cooldown(data.id, data.get_cooldown(_level))
 
 func _explode(d: HellfireSkillData, center: Vector3, broken: bool) -> void:
 	var r := d.get_radius(_level) * (d.break_radius_ratio if broken else 1.0)
-	var power := data.get_power(_level) * (d.break_power_ratio if broken else 1.0)
+	var power := (data.get_power(_level) + _resonance * d.resonance_power) * (d.break_power_ratio if broken else 1.0)
 	var stacks := d.break_burn_stacks if broken else d.get_burn_stacks(_level)
 
 	# Hình trước, dừng hình sau: màn hình đứng đúng khung cầu vừa chạm đất
@@ -328,6 +418,7 @@ func _explode(d: HellfireSkillData, center: Vector3, broken: bool) -> void:
 		true, Vector3.INF)
 	if not broken:
 		_spawn_pools(d, center)
+		_spawn_aftermath(center)
 	_zoom(1.0, 0.8)
 	_phase = Phase.IDLE
 
@@ -335,7 +426,117 @@ func _explode(d: HellfireSkillData, center: Vector3, broken: bool) -> void:
 		await get_tree().create_timer(d.burst_delay, false).timeout
 		for hurt in targets:
 			if is_instance_valid(hurt) and hurt.health and not hurt.health.is_dead:
-				BurnBurst.detonate(hurt, caster, data.id)
+				BurnBurst.detonate(hurt, caster, data.id, d.burst_mult)
+
+## Sóng lửa quét ra khắp màn hình, trời đỏ và tro lửa rơi. Chỉ là hình ảnh.
+func _spawn_aftermath(center: Vector3) -> void:
+	if wave_scene:
+		var wave := wave_scene.instantiate() as FireWave
+		add_to_world(wave, center + Vector3.UP * 0.06)
+		wave.play()
+	if spark_texture:
+		Vfx.burst(world(), spark_texture, center + Vector3.UP * 0.5, 60, 9.0, 1.1, 0.25, -12.0)
+	if sky_color.a <= 0.0:
+		return
+	ScreenFX.tint(sky_color, sky_time)
+	if spark_texture == null or ash_amount <= 0:
+		return
+	var ash := CPUParticles3D.new()
+	ash.mesh = Vfx.particle_mesh(spark_texture, 0.16)
+	ash.amount = ash_amount
+	ash.lifetime = 2.0
+	ash.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	ash.emission_box_extents = Vector3(11.0, 1.5, 9.0)
+	ash.direction = Vector3(-0.35, -1.0, 0.0)
+	ash.spread = 12.0
+	ash.initial_velocity_min = 2.0
+	ash.initial_velocity_max = 3.4
+	ash.gravity = Vector3.ZERO
+	add_to_world(ash, center + Vector3.UP * 6.5)
+	var tw := ash.create_tween()
+	tw.tween_interval(maxf(sky_time - ash.lifetime, 0.1))
+	tw.tween_callback(ash.set_emitting.bind(false))
+	tw.tween_interval(ash.lifetime)
+	tw.tween_callback(ash.queue_free)
+
+# =================== Cộng hưởng ===================
+
+## Đếm stack Cháy của quái quanh người chơi (không xóa).
+func _count_burns(d: HellfireSkillData) -> void:
+	var finder := AreaBlast.new()                # chỉ mượn find_targets
+	finder.source = caster
+	finder.radius = d.resonance_radius
+	finder.mask = caster.target_hurt_mask
+	var seen := {}
+	_burn_points.clear()
+	for hurt in finder.find_targets(caster, caster.global_position):
+		if seen.has(hurt.owner) or hurt.status == null:
+			continue
+		seen[hurt.owner] = true
+		var n := mini(hurt.status.get_stacks_with_tag(&"burn"), d.resonance_max_stacks - _resonance)
+		_resonance += n
+		for i in n:
+			_burn_points.append(hurt.global_position + Vector3(randf_range(-0.3, 0.3), randf_range(-0.2, 0.5), 0.0))
+
+## Mỗi stack một tia lửa bay về cầu.
+func _send_embers(d: HellfireSkillData) -> void:
+	if _burn_points.is_empty() or stream_scene == null or not is_instance_valid(_orb):
+		return
+	var stream := stream_scene.instantiate() as EmberStream
+	world().add_child(stream)
+	stream.arrived.connect(_on_ember_arrived.bind(d))
+	stream.fly_to(_orb, _burn_points)
+
+func _on_ember_arrived(d: HellfireSkillData) -> void:
+	if not is_instance_valid(_orb) or _phase == Phase.THROW or _phase == Phase.FALL:
+		return
+	_absorbed += 1
+	_orb.scale = Vector3.ONE * _orb_size()
+	_orb.position = _feet + Vector3.UP * (orb_height + ORB_RADIUS * (_orb_size() - orb_scale))
+	_update_corona()
+	if _res_label == null or not is_instance_valid(_res_label):
+		_res_label = _make_resonance_label()
+		_orb.add_child(_res_label)
+	_res_label.text = resonance_text % roundi(_absorbed * d.resonance_power)
+	# Chữ là con của cầu: chia lại cho cỡ cầu để chỉ to lên nhẹ
+	_res_label.scale = Vector3.ONE * (1.0 + 0.33 * _absorbed / maxf(d.resonance_max_stacks, 1.0)) / _orb_size()
+
+func _orb_size() -> float:
+	var d := data as HellfireSkillData
+	return orb_scale * (1.0 + resonance_growth * _absorbed / maxf(d.resonance_max_stacks, 1.0))
+
+func _make_resonance_label() -> Label3D:
+	var l := Label3D.new()
+	l.font = resonance_font
+	l.font_size = 48
+	l.outline_size = 14
+	l.pixel_size = 0.012
+	l.modulate = resonance_color
+	l.outline_modulate = Color("#0b0907")
+	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	l.no_depth_test = true
+	l.render_priority = 2
+	l.outline_render_priority = 1
+	l.position.y = 2.45
+	return l
+
+## Đốm lửa quay quanh cầu, càng nhiều stack càng dày.
+func _update_corona() -> void:
+	if not is_instance_valid(_corona):
+		_corona = Node3D.new()
+		_orb.add_child(_corona)
+		_corona.create_tween().set_loops().tween_property(_corona, ^"rotation:y", TAU, 1.57).from(0.0)
+	var want := mini(ceili(_absorbed / 2.5), CORONA_MAX)
+	if _corona.get_child_count() >= want or not frames.has_animation(&"ember"):
+		return
+	var s := Vfx.make_sprite(frames, &"ember", pixel_size)
+	s.scale = Vector3.ONE * 1.3
+	_corona.add_child(s)
+	s.play(&"ember")
+	var n := _corona.get_child_count()
+	for i in n:
+		var a := TAU * i / n
+		(_corona.get_child(i) as Node3D).position = Vector3(cos(a), 0.0, sin(a)) * 1.94
 
 # =================== Anim nhân vật ===================
 
@@ -595,7 +796,8 @@ func _spawn_impact(center: Vector3, r: float, broken: bool) -> void:
 	if frames.has_animation(&"impact"):
 		var s := Vfx.spawn_once(world(), frames, &"impact", center, pixel_size, impact_offset)
 		s.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED   # giữ khói mờ
-		s.scale = Vector3.ONE * impact_scale * r / maxf(impact_art_radius, 0.01)
+		s.scale = Vector3.ONE * impact_scale * r / maxf(impact_art_radius, 0.01) \
+			* (1.0 + 0.3 * _absorbed / maxf((data as HellfireSkillData).resonance_max_stacks, 1.0))
 
 func _show_exhausted(time: float) -> void:
 	if frames == null or not frames.has_animation(&"exhausted"):
@@ -672,6 +874,7 @@ func _abort() -> void:
 			n.queue_free()
 	if is_instance_valid(_title):
 		_title.dismiss()
+	_start_cooldown()
 	_phase = Phase.IDLE
 
 func _set_invulnerable(on: bool) -> void:
