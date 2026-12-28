@@ -30,5 +30,20 @@
   "fps": 8,
   "loop": true,
   "note": "hang = huong, cot = frame lua chay + hoi sap"
+ },
+ "thung_sat": {
+  "frame": [
+   160,
+   160
+  ],
+  "hframes": 8,
+  "vframes": 1,
+  "ground_y": 136,
+  "offset": [
+   0,
+   56
+  ],
+  "pixel_size": 0.0182,
+  "note": "cot = huong (down, down_right, ... down_left), anh tinh thung go bo sat chua phoi thep cho NPC25_tho_ren"
  }
 }
