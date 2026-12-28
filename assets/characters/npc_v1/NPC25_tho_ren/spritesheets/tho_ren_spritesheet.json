@@ -1,0 +1,256 @@
+{
+ "code": "NPC25",
+ "folder": "NPC25_tho_ren",
+ "frame_size": 160,
+ "hframes": 16,
+ "vframes": 46,
+ "frame_count": 736,
+ "direction_order": [
+  "down",
+  "down_right",
+  "right",
+  "up_right",
+  "up",
+  "up_left",
+  "left",
+  "down_left"
+ ],
+ "ground_y": 136,
+ "name": "Thợ rèn",
+ "age": "~38",
+ "height_cm": 184,
+ "height_px": 97,
+ "pixel_size": 0.0182,
+ "offset": [
+  0,
+  56
+ ],
+ "style": "v6 (cùng kiểu new_witch)",
+ "layout": "khung đánh số liên tục theo hàng (hframes = 16); mỗi anim x hướng là một dải liên tục bắt đầu ở first_frame[hướng]",
+ "animations": {
+  "idle": {
+   "frames": 6,
+   "fps": 4,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 0,
+    "down_right": 6,
+    "right": 12,
+    "up_right": 18,
+    "up": 24,
+    "up_left": 30,
+    "left": 36,
+    "down_left": 42
+   }
+  },
+  "walk": {
+   "frames": 8,
+   "fps": 9,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 48,
+    "down_right": 56,
+    "right": 64,
+    "up_right": 72,
+    "up": 80,
+    "up_left": 88,
+    "left": 96,
+    "down_left": 104
+   }
+  },
+  "talk": {
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 112,
+    "down_right": 118,
+    "right": 124,
+    "up_right": 130,
+    "up": 136,
+    "up_left": 142,
+    "left": 148,
+    "down_left": 154
+   }
+  },
+  "forge_hammer": {
+   "frames": 6,
+   "fps": 10,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 160,
+    "down_right": 166,
+    "right": 172,
+    "up_right": 178,
+    "up": 184,
+    "up_left": 190,
+    "left": 196,
+    "down_left": 202
+   }
+  },
+  "pump_bellows": {
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 208,
+    "down_right": 214,
+    "right": 220,
+    "up_right": 226,
+    "up": 232,
+    "up_left": 238,
+    "left": 244,
+    "down_left": 250
+   }
+  },
+  "quench_metal": {
+   "frames": 8,
+   "fps": 7,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 256,
+    "down_right": 264,
+    "right": 272,
+    "up_right": 280,
+    "up": 288,
+    "up_left": 296,
+    "left": 304,
+    "down_left": 312
+   }
+  },
+  "inspect_blade": {
+   "frames": 8,
+   "fps": 6,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 320,
+    "down_right": 328,
+    "right": 336,
+    "up_right": 344,
+    "up": 352,
+    "up_left": 360,
+    "left": 368,
+    "down_left": 376
+   }
+  },
+  "wipe_sweat": {
+   "frames": 6,
+   "fps": 6,
+   "loop": false,
+   "size": 160,
+   "first_frame": {
+    "down": 384,
+    "down_right": 390,
+    "right": 396,
+    "up_right": 402,
+    "up": 408,
+    "up_left": 414,
+    "left": 420,
+    "down_left": 426
+   }
+  },
+  "carry_ingot": {
+   "frames": 8,
+   "fps": 9,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 432,
+    "down_right": 440,
+    "right": 448,
+    "up_right": 456,
+    "up": 464,
+    "up_left": 472,
+    "left": 480,
+    "down_left": 488
+   }
+  },
+  "drink": {
+   "frames": 6,
+   "fps": 6,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 496,
+    "down_right": 502,
+    "right": 508,
+    "up_right": 514,
+    "up": 520,
+    "up_left": 526,
+    "left": 532,
+    "down_left": 538
+   }
+  },
+  "scared": {
+   "frames": 4,
+   "fps": 10,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 544,
+    "down_right": 548,
+    "right": 552,
+    "up_right": 556,
+    "up": 560,
+    "up_left": 564,
+    "left": 568,
+    "down_left": 572
+   }
+  },
+  "flee": {
+   "frames": 8,
+   "fps": 12,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 576,
+    "down_right": 584,
+    "right": 592,
+    "up_right": 600,
+    "up": 608,
+    "up_left": 616,
+    "left": 624,
+    "down_left": 632
+   }
+  },
+  "cower": {
+   "frames": 4,
+   "fps": 8,
+   "loop": true,
+   "size": 160,
+   "first_frame": {
+    "down": 640,
+    "down_right": 644,
+    "right": 648,
+    "up_right": 652,
+    "up": 656,
+    "up_left": 660,
+    "left": 664,
+    "down_left": 668
+   }
+  },
+  "place_ingot": {
+   "frames": 8,
+   "fps": 8,
+   "loop": false,
+   "size": 160,
+   "first_frame": {
+    "down": 672,
+    "down_right": 680,
+    "right": 688,
+    "up_right": 696,
+    "up": 704,
+    "up_left": 712,
+    "left": 720,
+    "down_left": 728
+   }
+  }
+ }
+}

@@ -411,5 +411,75 @@
   "loop": false,
   "size": 160,
   "impact_frame": 3
+ },
+ "mount_back": {
+  "frames": 10,
+  "fps": 8,
+  "loop": false,
+  "size": 192,
+  "impact_frame": -1
+ },
+ "mount_front": {
+  "frames": 10,
+  "fps": 8,
+  "loop": false,
+  "size": 192,
+  "impact_frame": -1
+ },
+ "ride_idle_back": {
+  "frames": 8,
+  "fps": 6,
+  "loop": true,
+  "size": 192,
+  "impact_frame": -1
+ },
+ "ride_idle_front": {
+  "frames": 8,
+  "fps": 6,
+  "loop": true,
+  "size": 192,
+  "impact_frame": -1
+ },
+ "ride_walk_back": {
+  "frames": 8,
+  "fps": 10,
+  "loop": true,
+  "size": 192,
+  "impact_frame": -1
+ },
+ "ride_walk_front": {
+  "frames": 8,
+  "fps": 10,
+  "loop": true,
+  "size": 192,
+  "impact_frame": -1
+ },
+ "ride_gallop_back": {
+  "frames": 8,
+  "fps": 14,
+  "loop": true,
+  "size": 192,
+  "impact_frame": -1
+ },
+ "ride_gallop_front": {
+  "frames": 8,
+  "fps": 14,
+  "loop": true,
+  "size": 192,
+  "impact_frame": -1
+ },
+ "dismount_back": {
+  "frames": 10,
+  "fps": 8,
+  "loop": false,
+  "size": 192,
+  "impact_frame": -1
+ },
+ "dismount_front": {
+  "frames": 10,
+  "fps": 8,
+  "loop": false,
+  "size": 192,
+  "impact_frame": -1
  }
 }

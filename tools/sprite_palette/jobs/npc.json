@@ -250,5 +250,47 @@
     "crop": "symmetric"
    }
   ]
+ },
+ {
+  "palette": "res://assets/characters/npc_v1/NPC26_nuoi_ngua_tan_thu/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/characters/npc_v1/NPC26_nuoi_ngua_tan_thu/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/characters/npc_v1/NPC26_nuoi_ngua_tan_thu/spritesheets/nuoi_ngua_tan_thu_spritesheet.png",
+    "dst": "res://assets/characters/npc_v1/NPC26_nuoi_ngua_tan_thu/spritesheets_idx/nuoi_ngua_tan_thu_spritesheet.png",
+    "cell": 160,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
+  "palette": "res://assets/characters/npc_v1/NPC27_nuoi_ngua_giao_thuong/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/characters/npc_v1/NPC27_nuoi_ngua_giao_thuong/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/characters/npc_v1/NPC27_nuoi_ngua_giao_thuong/spritesheets/nuoi_ngua_giao_thuong_spritesheet.png",
+    "dst": "res://assets/characters/npc_v1/NPC27_nuoi_ngua_giao_thuong/spritesheets_idx/nuoi_ngua_giao_thuong_spritesheet.png",
+    "cell": 160,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
+  "palette": "res://assets/characters/npc_v1/NPC28_phu_thuy_rung/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/characters/npc_v1/NPC28_phu_thuy_rung/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/characters/npc_v1/NPC28_phu_thuy_rung/spritesheets/phu_thuy_rung_spritesheet.png",
+    "dst": "res://assets/characters/npc_v1/NPC28_phu_thuy_rung/spritesheets_idx/phu_thuy_rung_spritesheet.png",
+    "cell": 160,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
  }
 ]

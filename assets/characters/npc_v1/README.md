@@ -60,6 +60,9 @@ Mỗi animation trong `.tres` đã có sẵn track `Sprite3D:texture`, `hframes`
 | NPC22 | `NPC22_dan_ba_gia` | Dân làng bà lão | ~70 | 148 | 73 | 12 | 37 |
 | NPC23 | `NPC23_dan_ba_gia_2` | Dân làng bà lão – màu 2 | ~70 | 148 | 73 | 12 | 37 |
 | NPC24 | `NPC24_dan_thanh_ba_gia` | Dân làng bà lão (Mộc Thành) | ~70 | 148 | 73 | 12 | 37 |
+| NPC26 | `NPC26_nuoi_ngua_tan_thu` | Người nuôi ngựa Tân Thủ | — | 168 | — | 5 | 18 |
+| NPC27 | `NPC27_nuoi_ngua_giao_thuong` | Người nuôi ngựa Giao Thương | — | 176 | — | 5 | 18 |
+| NPC28 | `NPC28_phu_thuy_rung` | Phù thủy rừng | — | 150 | — | 5 | 18 |
 
 Chiều cao thật so với nhân vật chính (170 cm). Biến thể dân làng: `_2` là bộ màu/kiểu tóc thứ hai, `dan_thanh_` là dân Mộc Thành (hoa văn rễ cây trên gấu áo, áo gilê / khăn choàng).
 
@@ -189,6 +192,17 @@ Ký hiệu: **L** = lặp, **1** = chạy một lần rồi phát `animation_fin
 - Cơ bản: `idle` đứng yên (6f@3, L), `walk` đi bộ (8f@6, L), `talk` nói chuyện (6f@6, L)  
 - Sinh hoạt: `wave` vẫy tay (6f@8, 1), `sell` mời mua hàng (6f@6, L), `sit` ngồi nghỉ (không kèm ghế) (6f@4, L), `laugh` trò chuyện, cười (6f@8, L), `pray` cầu nguyện (6f@4, L), `pick_up` cúi nhặt đồ (8f@8, 1)  
 - ⚠ Khi gặp quái: `scared` hoảng sợ, run (4f@10, L), `flee` bỏ chạy (8f@9, L), `cower` ngồi thụp ôm đầu (4f@8, L)
+
+**NPC26 – Người nuôi ngựa Tân Thủ**  
+- `idle` (6f@4, L), `walk` (8f@8, L), `talk` (6f@7, L), `feeding` cho ngựa ăn (8f@7, L), `cleaning` quét chuồng (8f@8, L)
+
+**NPC27 – Người nuôi ngựa Giao Thương**  
+- `idle` (6f@5, L), `walk` (8f@9, L), `talk` (6f@8, L), `feeding` cho ngựa ăn (8f@7, L), `inspecting` soi dây cương (8f@6, L)
+
+**NPC28 – Phù thủy rừng**  
+- `idle` (6f@3, L), `walk` (8f@6, L), `talk` (6f@6, L), `reading` đọc sách (8f@5, L), `casting` phóng phép (8f@8, 1; khung phóng: 5)
+
+NPC26–NPC28 chưa có anim khi gặp quái (`scared`, `flee`, `cower`), nên giữ `can_flee = false`.
 
 Biên độ tay được cường điệu theo tính cách (lính trẻ, chủ thương, thanh niên vung tay rộng; người già, người hầu, chủ thành chừng mực). Váy / áo dài là vải mềm bám theo chân: ngồi thì phủ lên đùi rồi rủ từ gối, chạy thì vạt váy vắt lên chân trước. Tạp dề thợ mộc rủ theo trọng lực và vắt qua đầu gối.
 
