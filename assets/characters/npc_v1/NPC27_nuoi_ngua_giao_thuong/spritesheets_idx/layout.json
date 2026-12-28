@@ -1,0 +1,4 @@
+{
+  "_palette": { "path": "res://assets/characters/npc_v1/NPC27_nuoi_ngua_giao_thuong/spritesheets_idx/palette.png", "colors": [62] },
+  "nuoi_ngua_giao_thuong_spritesheet.png": { "src": "res://assets/characters/npc_v1/NPC27_nuoi_ngua_giao_thuong/spritesheets/nuoi_ngua_giao_thuong_spritesheet.png", "row": 0, "src_cell": [160, 160], "cell": [92, 132], "origin": [34, 14], "offset_delta": [0, 0] }
+}

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="NPCData" format=3 uid="uid://cwc1mht2gwelb"]
+
+[ext_resource type="Script" uid="uid://cxvugdvgnuagx" path="res://scripts/npc/data/npc_data.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+npc_id = &"trade_horse_keeper"
+display_name = "Người nuôi ngựa Giao Thương"
+metadata/_custom_type_script = "uid://cxvugdvgnuagx"
