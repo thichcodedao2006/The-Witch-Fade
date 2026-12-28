@@ -27,6 +27,8 @@ var _armed := false         # phím đang giữ từ trước khi lời nhắc h
 var _done := false
 var _screen: Control
 var _box: Control
+var _key: Label
+var _finger := -1           # ngón tay đang giữ lên lời nhắc (chơi bằng cảm ứng)
 var _ring: Ring
 
 ## Vòng tiến độ: nền tối + viền mờ, cung sáng chạy theo chiều kim đồng hồ từ đỉnh.
@@ -62,7 +64,7 @@ func _ready() -> void:
 func _process(dt: float) -> void:
 	if _done:
 		return
-	var pressed := Input.is_action_pressed(action)
+	var pressed := Input.is_action_pressed(action) or _finger != -1
 	if not _armed:
 		_armed = not pressed
 		pressed = false
@@ -80,6 +82,27 @@ func _process(dt: float) -> void:
 		_done = true
 		_pop()
 		skipped.emit()
+
+## Cảm ứng: chạm giữ ngay lên lời nhắc thay cho phím.
+func _input(event: InputEvent) -> void:
+	TWFTouch.observe(event)
+	var touch := event as InputEventScreenTouch
+	if touch == null:
+		return
+	if not touch.pressed:
+		if touch.index == _finger:
+			_finger = -1
+	elif _finger == -1 and _touch_area().has_point(touch.position):
+		_finger = touch.index
+		_armed = true
+		get_viewport().set_input_as_handled()
+
+func _touch_area() -> Rect2:
+	return (_box.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, _box.size)).grow(8.0)
+
+## Chữ trong vòng: tên phím, hoặc mũi tên tua khi chơi bằng cảm ứng.
+func _refresh_key() -> void:
+	_key.text = "»" if TWFTouch.is_active() else key_text
 
 ## Đầy vòng: nảy nhẹ cho người chơi biết đã nhận lệnh.
 func _pop() -> void:
@@ -127,7 +150,9 @@ func _build() -> void:
 	box.add_child(_ring)
 
 	var key := Label.new()
-	key.text = key_text
+	_key = key
+	_refresh_key()
+	TWFSettings.add_keybind_listener(_refresh_key)
 	key.set_anchors_preset(Control.PRESET_FULL_RECT)
 	key.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	key.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

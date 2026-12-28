@@ -25,6 +25,15 @@ static var _keycap_cache: Dictionary = {}
 static var _rmb_tex_cache: Texture2D = null
 
 ## Màn hướng dẫn đang chiếu (null = không có) — để hai chuỗi không chồng lên nhau.
+## Phần HUD của bản phím chuột → nút thay thế trên bản cảm ứng.
+const TOUCH_TARGETS := {
+	"Root/SkillBar/Orb": "TouchControls/Play/Attack",
+	"Root/SkillBar/KeyLMB": "TouchControls/Play/Attack",
+	"Root/SkillBar/Slot1": "TouchControls/Play/Skill1",
+	"Root/SkillBar/Slot2": "TouchControls/Play/Skill2",
+	"Root/SkillBar/Slot3": "TouchControls/Play/Skill3",
+	"Root/SkillBar/Slot4": "TouchControls/Play/Skill4",
+}
 static var active: TutorialOverlay = null
 
 @export var sequence: TutorialSequence
@@ -124,7 +133,7 @@ func _next() -> void:
 	var step: TutorialStep = sequence.steps[_index]
 	_step_time = Time.get_ticks_msec()
 	_counter.text = "%d / %d" % [_index + 1, sequence.steps.size()]
-	_hint.text = "Nhấp chuột / Space ▸ " + ("kết thúc" if _index == sequence.steps.size() - 1 else "tiếp tục")
+	_hint.text = ("Chạm ▸ " if TWFTouch.is_active() else "Nhấp chuột / Space ▸ ") + ("kết thúc" if _index == sequence.steps.size() - 1 else "tiếp tục")
 	var target: Variant = _target_rect(step)
 	if debug_log:
 		print("[Tutorial] %s bước %d/%d → khung sáng: %s" % [sequence.id, _index + 1, sequence.steps.size(),
@@ -167,7 +176,7 @@ func _show_text(step: TutorialStep) -> void:
 	_typing = true
 	_hint.modulate.a = 0.0
 	_text.visible_ratio = 0.0
-	await _set_rich_content(step.text)
+	await _set_rich_content(step.touch_text if TWFTouch.is_active() and step.touch_text != "" else step.text)
 	if not is_inside_tree() or _done:
 		return
 	_talk_timer.start()
@@ -250,7 +259,7 @@ func _target_rect(step: TutorialStep) -> Variant:
 	var out := Rect2()
 	var found := false
 	for path in step.targets:
-		var c := _resolve(hud, path)
+		var c := _resolve(hud, _touch_target(path))
 		if c == null:
 			if debug_log:
 				print("[Tutorial]   '%s' → KHÔNG THẤY NODE" % path)
@@ -270,6 +279,10 @@ func _target_rect(step: TutorialStep) -> Variant:
 	if not found:
 		return null
 	return out.grow(step.padding)
+
+## Chơi bằng cảm ứng: thanh kỹ năng được thay bằng các nút tròn, chiếu vào nút tương ứng.
+func _touch_target(path: String) -> String:
+	return TOUCH_TARGETS.get(path, path) if TWFTouch.is_active() else path
 
 ## Tìm node theo đường dẫn tính từ HUD. Cho phép có node chen giữa: Sổ phù thủy nhấc Left / Right /
 ## Detail của mỗi trang vào SubViewport uốn cong giấy (…/Skills/CurvedPages/PageWarpViewport/Offset/Right),
@@ -549,7 +562,8 @@ func _append_key_token(tag: String) -> void:
 			_text.append_text("[b][color=%s]Giữ [/color][/b]" % KEY_COLOR)
 			_text.add_image(LMB_TEX, 34, 34, Color.WHITE, INLINE_ALIGNMENT_CENTER)
 		"Kéo":
-			_text.add_image(LMB_TEX, 34, 34, Color.WHITE, INLINE_ALIGNMENT_CENTER)
+			if not TWFTouch.is_active():
+				_text.add_image(LMB_TEX, 34, 34, Color.WHITE, INLINE_ALIGNMENT_CENTER)
 			_text.append_text("[b][color=%s] Kéo[/color][/b]" % KEY_COLOR)
 		_:
 			if _is_keyboard_key(tag):

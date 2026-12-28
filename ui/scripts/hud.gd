@@ -235,6 +235,16 @@ func set_gameplay_hud_hidden(hidden: bool, duration := 0.2) -> void:
 				book_button.visible = false)
 
 
+## Mờ bảng nhiệm vụ và nút sổ lúc ngắm chiêu trên bản cảm ứng, nhường chỗ cho vòng hủy.
+func set_top_blocks_dimmed(dimmed: bool, duration := 0.12) -> void:
+	if not dimmed and (_cutscene_hud_hidden or _cutscene_running):
+		return                               # cutscene vừa ẩn chúng, đừng bật lại
+	var tw := create_tween().set_parallel(true)
+	for c: Control in [tracker, book_button]:
+		if c:
+			tw.tween_property(c, "modulate:a", _gameplay_alpha(c, dimmed), duration)
+
+
 ## Gọi lại khi Player được tạo mới (chuyển khu, hồi sinh).
 func bind_skills(caster: SkillCaster) -> void:
 	skills.bind(caster)

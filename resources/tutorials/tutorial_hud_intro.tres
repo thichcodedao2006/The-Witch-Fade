@@ -15,6 +15,7 @@ text = "Khoan đã. Trước khi ngươi lao đi, ta cần chắc rằng ngươi
 script = ExtResource("2_step")
 targets = Array[String](["Root/PlayerFrame/Bars/HP", "Root/PlayerFrame/Bars/Mana", "Root/PlayerFrame/Bars/Stamina", "Root/PlayerFrame/Bars/HPLabel", "Root/PlayerFrame/Bars/ManaLabel", "Root/PlayerFrame/Bars/StaminaLabel"])
 text = "Đây là thể trạng của ngươi. Thanh trên cùng là [hl]Máu[/hl] — cạn là ngươi gục ngã. Thanh giữa là [hl]Mana[/hl], thứ ngươi đốt để thi triển phép. Thanh dưới cùng là [hl]Thể lực[/hl], hao đi khi ngươi chạy nhanh bằng [key]Shift[/key] hoặc lướt né bằng [key]Space[/key]."
+touch_text = "Đây là thể trạng của ngươi. Thanh trên cùng là [hl]Máu[/hl] — cạn là ngươi gục ngã. Thanh giữa là [hl]Mana[/hl], thứ ngươi đốt để thi triển phép. Thanh dưới cùng là [hl]Thể lực[/hl], hao đi khi ngươi [key]đẩy cần sát viền[/key] để chạy nhanh hoặc bấm [key]nút lướt né[/key]."
 
 [sub_resource type="Resource" id="Step_level"]
 script = ExtResource("2_step")
@@ -25,16 +26,19 @@ text = "Vòng sáng quanh chân dung là [hl]kinh nghiệm[/hl]. Hạ quái, là
 script = ExtResource("2_step")
 targets = Array[String](["Root/SkillBar/Orb", "Root/SkillBar/KeyLMB"])
 text = "Đây là [hl]đòn đánh thường[/hl]. Nhấn [key]Chuột trái[/key] để tung đòn về phía [hl]con trỏ chuột[/hl], giữ chuột để đánh liên tục. Đánh dồn thành chuỗi thì [hl]đòn cuối chuỗi[/hl] sẽ mạnh nhất."
+touch_text = "Đây là [hl]đòn đánh thường[/hl]. Chạm [key]quả cầu lớn[/key] để tung đòn, đòn tự nhắm [hl]kẻ địch gần nhất[/hl]; giữ để đánh liên tục. Đánh dồn thành chuỗi thì [hl]đòn cuối chuỗi[/hl] sẽ mạnh nhất."
 
 [sub_resource type="Resource" id="Step_slots"]
 script = ExtResource("2_step")
 targets = Array[String](["Root/SkillBar/Slot1", "Root/SkillBar/Slot2", "Root/SkillBar/Slot3", "Root/SkillBar/Slot4"])
 text = "Bốn ô này chứa [hl]phép[/hl] ngươi mang theo, dùng bằng phím [key]Q[/key] [key]E[/key] [key]R[/key] [key]C[/key]. Phép mới học và gắn vào ô trong [hl]Cây kỹ năng[/hl] — mở Sổ phù thủy bằng phím [key]Tab[/key]."
+touch_text = "Bốn ô này chứa [hl]phép[/hl] ngươi mang theo, [key]chạm[/key] để tự ngắm, [key]kéo[/key] để ngắm tay, kéo vào [key]vòng X[/key] để hủy. Phép mới học và gắn vào ô trong [hl]Cây kỹ năng[/hl] — chạm [key]cuốn sách[/key] cạnh bản đồ để mở Sổ phù thủy."
 
 [sub_resource type="Resource" id="Step_minimap"]
 script = ExtResource("2_step")
 targets = Array[String](["Root/Minimap"])
 text = "Còn đây là [hl]bản đồ[/hl] quanh ngươi. [hl]Chấm đỏ[/hl] là nơi cần đến cho nhiệm vụ đang theo dõi; nếu nó ở xa, [hl]mũi tên[/hl] ở mép sẽ chỉ hướng và báo còn bao nhiêu mét. Nhấn [key]M[/key] để mở bản đồ lớn."
+touch_text = "Còn đây là [hl]bản đồ[/hl] quanh ngươi. [hl]Chấm đỏ[/hl] là nơi cần đến cho nhiệm vụ đang theo dõi; nếu nó ở xa, [hl]mũi tên[/hl] ở mép sẽ chỉ hướng và báo còn bao nhiêu mét. [key]Chạm[/key] vào đó để mở bản đồ lớn."
 
 [sub_resource type="Resource" id="Step_outro"]
 script = ExtResource("2_step")

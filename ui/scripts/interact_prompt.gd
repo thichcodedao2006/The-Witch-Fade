@@ -9,6 +9,14 @@ class_name TWFInteractPrompt
 @onready var target_name: Label = $Panel/Row/Text/Target
 var target: Node3D
 
+func _ready() -> void:
+	_refresh_key()
+	TWFSettings.add_keybind_listener(_refresh_key)
+
+## Cảm ứng: bỏ ô phím, người chơi chạm thẳng vào khung.
+func _refresh_key() -> void:
+	(key.get_parent() as CanvasItem).visible = not TWFTouch.is_active()
+
 func show_for(t: Node3D, action_text: String, name_text: String, key_text := "F") -> void:
 	target = t
 	key.text = key_text
@@ -30,4 +38,4 @@ func _process(_d: float) -> void:
 	# Prompt nằm trong Root đang bị scale: đổi tọa độ màn hình sang hệ tọa độ của cha
 	var parent := get_parent() as CanvasItem
 	var local := parent.get_global_transform().affine_inverse() * screen if parent else screen
-	position = local - Vector2(size.x * 0.5, size.y)  # cân giữa, đáy ô chạm điểm neo
+	position = local - Vector2(size.x * 0.5, size.y) * scale  # cân giữa, đáy ô chạm điểm neo

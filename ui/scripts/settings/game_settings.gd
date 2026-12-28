@@ -2,6 +2,7 @@
 ## Esc chỉ bật menu khi không có UI / hội thoại / cutscene nào khác đang mở (xem _can_open).
 ## UI nào mở lên mà KHÔNG đổi GameState (shop, câu cá, hướng dẫn) thì add_to_group(BLOCKER_GROUP).
 ## Mọi thay đổi có hiệu lực ngay, lưu vào user://settings.cfg khi đóng menu.
+class_name TWFGameSettings
 extends Control
 
 const TAB_AUDIO := "Âm thanh"
@@ -120,6 +121,15 @@ func _ready() -> void:
 	($Modal/Box/VBox/Buttons/Go as Button).pressed.connect(_go_main_menu)
 
 # ---------------------------------------------------------------- mở / đóng
+## Không có bảng, hội thoại hay cutscene nào khác đang chiếm màn hình.
+func can_open() -> bool:
+	return _can_open()
+
+## Nút ba gạch của bản cảm ứng: mở nếu được, giống bấm Esc.
+func request_open() -> void:
+	if not visible and _can_open():
+		open()
+
 func _can_open() -> bool:
 	if GameManager.state != Constants.GameState.PLAYING or GameManager.is_changing_area():
 		return false
