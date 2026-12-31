@@ -132,11 +132,11 @@ static func is_live(s, tok: int) -> bool:
 static func release(s, tok: int) -> void:
 	if not is_live(s, tok):
 		return
-	var tw: Variant = s.get_meta(META_TW, null)
+	var tw: Variant = s.get_meta(META_TW) if s.has_meta(META_TW) else null
 	if tw is Tween and (tw as Tween).is_valid():
 		(tw as Tween).kill()
 	s.remove_meta(META_TW)
-	var end: Variant = s.get_meta(META_END, null)
+	var end: Variant = s.get_meta(META_END) if s.has_meta(META_END) else null
 	if end is Callable and s.animation_finished.is_connected(end):
 		s.animation_finished.disconnect(end)
 	s.remove_meta(META_END)

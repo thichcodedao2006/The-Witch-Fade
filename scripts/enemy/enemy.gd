@@ -87,6 +87,7 @@ func _ready() -> void:
 	_spawn_gravity = gravity_enabled
 	add_to_group(Constants.Groups.ENEMY)
 	add_to_group(DistanceSleep.GROUP)
+	can_rest = true
 	home_position = global_position
 	_init_detect_player_area()
 	_init_hurt_area()
