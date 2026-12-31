@@ -70,9 +70,20 @@ func _ready() -> void:
 	if base_style is StyleBoxFlat:
 		_card_style = base_style.duplicate() as StyleBoxFlat
 		card.add_theme_stylebox_override("panel", _card_style)
+	for s in _stars:
+		s.draw.connect(_draw_star.bind(s))
 	_refresh_key_label()
 	TWFSettings.add_keybind_listener(_refresh_key_label)
 
+
+## Vẽ ngôi sao bằng hình: phông chữ của game không có ký hiệu sao, bản web sẽ ra ô vuông.
+func _draw_star(s: Label) -> void:
+	var points := PackedVector2Array()
+	for i in 10:
+		points.append(s.size * 0.5 + Vector2.from_angle(TAU * i / 10.0 - PI * 0.5) * (21.0 if i % 2 == 0 else 9.0))
+	s.draw_colored_polygon(points, s.get_theme_color("font_color"))
+	points.append(points[0])
+	s.draw_polyline(points, s.get_theme_color("font_outline_color"), 3.0, true)
 
 func _refresh_key_label() -> void:
 	if not is_node_ready() or footer_prompt == null:

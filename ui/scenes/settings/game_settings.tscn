@@ -321,7 +321,7 @@ custom_minimum_size = Vector2(260, 46)
 layout_mode = 2
 size_flags_horizontal = 0
 theme_type_variation = &"PaperButton"
-text = "▶  Giai điệu nhạc nền"
+text = "»  Giai điệu nhạc nền"
 alignment = 0
 
 [node name="PlaySfx" type="Button" parent="Audio/Preview"]
@@ -329,7 +329,7 @@ custom_minimum_size = Vector2(260, 46)
 layout_mode = 2
 size_flags_horizontal = 0
 theme_type_variation = &"PaperButton"
-text = "▶  Tiếng phép thuật"
+text = "»  Tiếng phép thuật"
 alignment = 0
 
 [node name="Heading" type="Label" parent="Audio/Preview"]
