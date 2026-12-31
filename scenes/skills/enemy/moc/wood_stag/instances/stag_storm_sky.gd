@@ -10,6 +10,10 @@ extends Node3D
 ## WoodStag tạo bằng StagStormSky.create(boss); set_density() để kéo tới / tan; flash() khi sét đánh.
 
 const MIST_SHADER := preload("res://scenes/skills/enemy/moc/wood_stag/instances/stag_ground_mist.gdshader")
+const MIST_SHADER_MOBILE := preload("res://scenes/skills/enemy/moc/wood_stag/instances/stag_ground_mist_mobile.gdshader")
+## Ảnh nhiễu cho shader bản điện thoại: cạnh (điểm ảnh) và số ô nhiễu mỗi cạnh (khớp NOISE_CELLS trong shader).
+const NOISE_SIZE := 256
+const NOISE_CELLS := 16
 
 @export var mist_color := Color(0.30, 0.22, 0.42)
 ## Lớp sát đất / lớp cao: độ cao (m), độ đục, số ô noise mỗi mét, gió (m/s theo ô noise).
@@ -68,7 +72,9 @@ func _add_mist(h: float, opacity: float, sc: float, wind: Vector2, seed_v: float
 	mi.mesh = pm
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var mat := ShaderMaterial.new()
-	mat.shader = MIST_SHADER
+	mat.shader = MIST_SHADER_MOBILE if MobileWeb.active() else MIST_SHADER
+	if MobileWeb.active():
+		mat.set_shader_parameter(&"noise_tex", noise_texture())
 	mat.render_priority = -1          # vẽ trước sprite trong suốt: sương nằm dưới nhân vật, không chập chờn
 	mat.set_shader_parameter(&"opacity", opacity)
 	mat.set_shader_parameter(&"mist_scale", sc)
@@ -83,6 +89,21 @@ func _add_mist(h: float, opacity: float, sc: float, wind: Vector2, seed_v: float
 	add_child(mi)
 	_mists.append(mi)
 	_mats.append(mat)
+
+static var _noise: ImageTexture = null
+
+## Cùng kiểu nhiễu với hàm fbm của shader gốc (value noise 4 bậc), dựng một lần, lát kín.
+static func noise_texture() -> ImageTexture:
+	if _noise == null:
+		var n := FastNoiseLite.new()
+		n.noise_type = FastNoiseLite.TYPE_VALUE
+		n.frequency = float(NOISE_CELLS) / NOISE_SIZE
+		n.fractal_type = FastNoiseLite.FRACTAL_FBM
+		n.fractal_octaves = 4
+		n.fractal_lacunarity = 2.07
+		n.fractal_gain = 0.5
+		_noise = ImageTexture.create_from_image(n.get_seamless_image(NOISE_SIZE, NOISE_SIZE, false, false, 0.1, false))
+	return _noise
 
 ## Kéo tới (d = 1) / mỏng đi / tan (0) trong time giây.
 func set_density(d: float, time := 1.0) -> void:
