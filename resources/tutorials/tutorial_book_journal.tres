@@ -12,6 +12,7 @@ script = ExtResource("2_step")
 targets = Array[String](["WitchBook/FocusPoint/TabQuest"])
 allow_hidden = true
 text = "Đây là [hl]sổ nhiệm vụ[/hl]. Nhiệm vụ có hai loại: [hl]Chính[/hl] — mạch truyện dẫn ngươi qua từng vùng, và [hl]Phụ[/hl] — việc vặt của dân làng đổi lấy phần thưởng nhỏ. Dùng các thẻ [key]Tất cả[/key] [key]Chính[/key] [key]Phụ[/key] [key]Đã xong[/key] để lọc, nhấn [key]Chuột trái[/key] vào một nhiệm vụ để xem chi tiết."
+touch_text = "Đây là [hl]sổ nhiệm vụ[/hl]. Nhiệm vụ có hai loại: [hl]Chính[/hl] — mạch truyện dẫn ngươi qua từng vùng, và [hl]Phụ[/hl] — việc vặt của dân làng đổi lấy phần thưởng nhỏ. Dùng các thẻ [key]Tất cả[/key] [key]Chính[/key] [key]Phụ[/key] [key]Đã xong[/key] để lọc, [key]chạm[/key] vào một nhiệm vụ để xem chi tiết."
 
 [sub_resource type="Resource" id="Step_detail"]
 script = ExtResource("2_step")

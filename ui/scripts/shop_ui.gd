@@ -102,10 +102,17 @@ var _by_keyboard := false
 var _cards: Array[Array] = []
 
 
+## Dòng gợi ý phím ở chân bảng: cảm ứng không dùng tới.
+func _refresh_key_hint() -> void:
+	($Cabinet/Hint as CanvasItem).visible = not TWFTouch.is_active()
+
+
 func _ready() -> void:
 	add_to_group(&"esc_menu_blocker")    # đang mở shop thì Esc không bật menu Cài đặt
 	visible = false
 	confirm_overlay.visible = false
+	_refresh_key_hint()
+	TWFSettings.add_keybind_listener(_refresh_key_hint)
 	for shelf in shelves:
 		var row: Array = []
 		for c in shelf.get_node("Row").get_children():

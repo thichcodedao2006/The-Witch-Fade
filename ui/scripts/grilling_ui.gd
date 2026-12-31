@@ -68,7 +68,7 @@ func show_state(state: StringName, payload: Dictionary) -> void:
 			_set_hints("Chọn cá", "Nướng", "Rời bếp")
 			_open()
 		&"cooking":
-			_set_hints("Giữ để xoay, hoặc kéo chuột", "Nhấc cá", "Bỏ ngang")
+			_set_hints("Giữ để xoay, hoặc kéo %s" % ["ngón tay" if TWFTouch.is_active() else "chuột"], "Nhấc cá", "Bỏ ngang")
 			_open()
 		&"result":
 			_fill_result(payload)
@@ -181,11 +181,11 @@ func _fade_to(alpha: float) -> void:
 func _refresh_key_labels() -> void:
 	if not is_node_ready():
 		return
-	_set_key(turn_left, &"left", "A")
-	_set_key(turn_right, &"right", "D")
-	_set_key(confirm, &"interact", "F")
+	_set_key(turn_left, &"left", "A", "<")
+	_set_key(turn_right, &"right", "D", ">")
+	_set_key(confirm, &"interact", "F", "OK")
+	(back.get_node("Label") as Label).text = "X" if TWFTouch.is_active() else "Esc"
 
 
-func _set_key(button: Button, input_action: StringName, fallback: String) -> void:
-	var k := TWFSkillSlot.key_label(input_action)
-	(button.get_node("Label") as Label).text = k if k != "" else fallback
+func _set_key(button: Button, input_action: StringName, fallback: String, touch_text: String) -> void:
+	(button.get_node("Label") as Label).text = TWFSkillSlot.key_or(input_action, fallback, touch_text)

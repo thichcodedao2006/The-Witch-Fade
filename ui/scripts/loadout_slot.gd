@@ -32,6 +32,7 @@ func _ready() -> void:
 func refresh_key_label() -> void:
 	if not is_node_ready():
 		return
+	(key_label.get_parent() as CanvasItem).visible = not TWFTouch.is_active()
 	var k := TWFSkillSlot.key_label(key_action)
 	if k != "":
 		key_label.text = k

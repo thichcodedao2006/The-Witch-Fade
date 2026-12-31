@@ -78,6 +78,9 @@ class _ActionStep extends CutsceneStep:
 @export_group("Lời cú")
 @export_multiline var line_switch_hoa := "Nó đã bị [hl]Quấn quanh[/hl]. Nhấn [key]Caps Lock[/key] rồi chọn hệ [hl]Hỏa[/hl] để đổi đòn đánh thường."
 @export_multiline var line_shoot_hoa := "Dùng [key]Chuột trái[/key] bắn đòn hệ [hl]Hỏa[/hl] vào nó để kích hoạt tương tác với [hl]Quấn quanh[/hl]."
+## Hai câu trên khi chơi bằng cảm ứng.
+@export_multiline var line_switch_hoa_touch := "Nó đã bị [hl]Quấn quanh[/hl]. Chạm [key]quả cầu nhỏ[/key] dưới bản đồ để đổi đòn đánh thường sang hệ [hl]Hỏa[/hl]."
+@export_multiline var line_shoot_hoa_touch := "Chạm [key]quả cầu lớn[/key] để bắn đòn hệ [hl]Hỏa[/hl] vào nó, kích hoạt tương tác với [hl]Quấn quanh[/hl]."
 @export_multiline var line_outro_1 := "Thấy chưa? [hl]Quấn quanh[/hl] gặp [hl]Cháy[/hl] sẽ kích hoạt tương tác, khiến mục tiêu chịu thêm sát thương thiêu đốt."
 @export_multiline var line_outro_2 := "Các hiệu ứng nguyên tố khác nhau có thể bổ trợ cho nhau như thế. Tự tìm thêm những cách kết hợp khác đi."
 
@@ -116,10 +119,10 @@ func _process(delta: float) -> void:
 		Step.SWITCH_HOA, Step.SHOOT_HOA:
 			if _basic_element() == Constants.Element.HOA:
 				_step = Step.SHOOT_HOA
-				_show_prompt(line_shoot_hoa)
+				_show_prompt(line_shoot_hoa_touch if TWFTouch.is_active() else line_shoot_hoa)
 			else:
 				_step = Step.SWITCH_HOA
-				_show_prompt(line_switch_hoa)
+				_show_prompt(line_switch_hoa_touch if TWFTouch.is_active() else line_switch_hoa)
 
 func _ready_to_start() -> bool:
 	for f in require_flags:

@@ -1,0 +1,468 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/scripts/touch/touch_controls.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://ui/scripts/touch/touch_hud_layout.gd" id="2_layout"]
+[ext_resource type="Script" path="res://ui/scripts/touch/touch_aim.gd" id="3_aim"]
+[ext_resource type="Script" path="res://ui/scripts/touch/touch_joystick.gd" id="4_joy"]
+[ext_resource type="Script" path="res://ui/scripts/touch/touch_button.gd" id="5_btn"]
+[ext_resource type="Script" path="res://ui/scripts/touch/touch_glyph.gd" id="6_glyph"]
+[ext_resource type="Script" path="res://ui/scripts/touch/touch_cancel_zone.gd" id="7_cancel"]
+[ext_resource type="PackedScene" path="res://ui/scenes/hud/touch/touch_skill_button.tscn" id="8_skill"]
+[ext_resource type="PackedScene" uid="uid://cyjxxu3yq8fnp" path="res://ui/scenes/hud/element_orb.tscn" id="9_orb"]
+[ext_resource type="Theme" uid="uid://bjtkfbuskiyeu" path="res://ui/theme/twf_theme_hud.tres" id="10_theme"]
+[ext_resource type="Texture2D" uid="uid://dwaq6rdq7rdci" path="res://assets/ui/Man_01_HUD/03_ThanhKyNang/SS_Frame.png" id="11_frame"]
+[ext_resource type="Theme" uid="uid://cn2xph4q8xklx" path="res://ui/theme/twf_theme.tres" id="12_book_theme"]
+
+[node name="TouchControls" type="Control"]
+visible = false
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+theme = ExtResource("10_theme")
+script = ExtResource("1_ctrl")
+
+[node name="HudLayout" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_layout")
+
+[node name="PlayerFrame" type="Control" parent="HudLayout"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 111.0
+offset_top = 22.0
+offset_right = 791.0
+offset_bottom = 292.0
+scale = Vector2(0.9, 0.9)
+mouse_filter = 2
+
+[node name="QuestTracker" type="Control" parent="HudLayout"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 111.0
+offset_top = 299.0
+offset_right = 581.0
+offset_bottom = 657.0
+scale = Vector2(1.0, 1.0)
+mouse_filter = 2
+
+[node name="Minimap" type="Control" parent="HudLayout"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -383.0
+offset_top = 17.0
+offset_right = -83.0
+offset_bottom = 391.0
+grow_horizontal = 0
+scale = Vector2(0.87, 0.87)
+mouse_filter = 2
+
+[node name="BookButton" type="Control" parent="HudLayout"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -554.0
+offset_top = 22.0
+offset_right = -410.0
+offset_bottom = 166.0
+grow_horizontal = 0
+scale = Vector2(1.0, 1.0)
+mouse_filter = 2
+
+[node name="QuickItems" type="Control" parent="HudLayout"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -141.0
+offset_top = -180.0
+offset_right = 46.0
+offset_bottom = -92.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(1.51, 1.51)
+mouse_filter = 2
+
+[node name="ConsumableSlot" type="Control" parent="HudLayout"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -457.0
+offset_top = -147.0
+offset_right = -157.0
+offset_bottom = -79.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(1.0, 1.0)
+mouse_filter = 2
+
+[node name="BossBar" type="Control" parent="HudLayout"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -373.5
+offset_top = -293.5
+offset_right = 526.5
+offset_bottom = -163.5
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.83, 0.83)
+mouse_filter = 2
+
+[node name="ToastStack" type="Control" parent="HudLayout"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -794.0
+offset_top = 360.0
+offset_right = -358.0
+offset_bottom = 710.0
+grow_horizontal = 0
+scale = Vector2(1.2, 1.2)
+mouse_filter = 2
+
+[node name="InteractPrompt" type="Control" parent="HudLayout"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 320.0
+offset_bottom = 80.0
+scale = Vector2(1.66, 1.66)
+mouse_filter = 2
+
+[node name="Aim" type="Node" parent="."]
+script = ExtResource("3_aim")
+
+[node name="Play" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Joystick" type="Control" parent="Play"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 149.5
+offset_top = -426.5
+offset_right = 504.0
+offset_bottom = -72.0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("4_joy")
+hit_scale = 1.25
+
+[node name="Attack" type="Control" parent="Play"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -432.0
+offset_top = -321.2
+offset_right = -166.2
+offset_bottom = -55.4
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("5_btn")
+draw_face = false
+hit_scale = 1.0
+
+[node name="Orb" parent="Play/Attack" instance=ExtResource("9_orb")]
+layout_mode = 0
+scale = Vector2(1.5456, 1.5456)
+
+[node name="Skill1" parent="Play" instance=ExtResource("8_skill")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -634.2
+offset_top = -216.0
+offset_right = -490.2
+offset_bottom = -72.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Skill2" parent="Play" instance=ExtResource("8_skill")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -600.9
+offset_top = -393.2
+offset_right = -456.9
+offset_bottom = -249.2
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Skill3" parent="Play" instance=ExtResource("8_skill")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -468.0
+offset_top = -506.8
+offset_right = -324.0
+offset_bottom = -362.8
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Skill4" parent="Play" instance=ExtResource("8_skill")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -290.8
+offset_top = -531.7
+offset_right = -91.4
+offset_bottom = -332.3
+grow_horizontal = 0
+grow_vertical = 0
+gold_rim = true
+
+[node name="Dash" type="Control" parent="Play"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -800.3
+offset_top = -210.5
+offset_right = -667.4
+offset_bottom = -77.5
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("5_btn")
+
+[node name="Glyph" type="Control" parent="Play/Dash"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_top = -21.0
+offset_right = 25.0
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_glyph")
+shape = 0
+color = Color(0.952941, 0.87451, 0.627451, 1)
+line_width = 6.5
+
+[node name="Swap" type="Control" parent="Play"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -249.2
+offset_top = 371.1
+offset_right = -116.3
+offset_bottom = 504.0
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("5_btn")
+draw_face = false
+
+[node name="Orb" parent="Play/Swap" instance=ExtResource("9_orb")]
+layout_mode = 0
+scale = Vector2(0.7728, 0.7728)
+
+[node name="Settings" type="Control" parent="Play"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -703.4
+offset_top = 24.9
+offset_right = -570.5
+offset_bottom = 157.8
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("5_btn")
+draw_face = false
+
+[node name="Frame" type="TextureRect" parent="Play/Settings"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("11_frame")
+expand_mode = 1
+
+[node name="Glyph" type="Control" parent="Play/Settings"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.0
+offset_top = -16.0
+offset_right = 23.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_glyph")
+shape = 1
+line_width = 7.0
+
+[node name="CancelZone" type="Control" parent="Play"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -786.5
+offset_top = 199.4
+offset_right = -598.2
+offset_bottom = 387.7
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("7_cancel")
+hit_scale = 1.24
+
+[node name="Glyph" type="Control" parent="Play/CancelZone"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -27.0
+offset_top = -27.0
+offset_right = 27.0
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_glyph")
+shape = 2
+line_width = 9.0
+
+[node name="Label" type="Label" parent="Play/CancelZone"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -194.0
+offset_top = 196.0
+offset_right = 194.0
+offset_bottom = 246.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.894118, 0.839216, 0.662745, 1)
+theme_override_colors/font_outline_color = Color(0.0588235, 0.0509804, 0.0431373, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 36
+text = "Kéo vào đây để hủy"
+horizontal_alignment = 1
+
+[node name="Menu" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("12_book_theme")
+
+[node name="Close" type="Button" parent="Menu"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -310.2
+offset_top = -199.4
+offset_right = -94.2
+offset_bottom = -72.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+theme_override_font_sizes/font_size = 41
+text = "Đóng"
+
+[node name="ZoomIn" type="Button" parent="Menu"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -254.8
+offset_top = -498.5
+offset_right = -127.4
+offset_bottom = -371.1
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+theme_override_font_sizes/font_size = 60
+text = "+"
+
+[node name="ZoomOut" type="Button" parent="Menu"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -254.8
+offset_top = -354.5
+offset_right = -127.4
+offset_bottom = -227.1
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+theme_override_font_sizes/font_size = 60
+text = "−"
