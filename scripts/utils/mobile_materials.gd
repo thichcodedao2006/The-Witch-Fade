@@ -41,7 +41,13 @@ static func simplify(material: Material) -> void:
 		m.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
 
 
+## Vật liệu này đã đúng ý, đừng sửa nữa.
+static func leave_alone(material: Material) -> void:
+	_done[material.get_instance_id()] = true
+
+
 static func _on_node_added(node: Node) -> void:
+	BakedLight.apply(node)
 	if node is MeshInstance3D:
 		_mesh(node.mesh)
 		simplify(node.material_override)
@@ -57,6 +63,9 @@ static func _on_node_added(node: Node) -> void:
 	elif node is MultiMeshInstance3D:
 		if node.multimesh != null:
 			_mesh(node.multimesh.mesh)
+		simplify(node.material_override)
+	elif node is CPUParticles3D:
+		_mesh(node.mesh)
 		simplify(node.material_override)
 	elif node is GPUParticles3D:
 		for i: int in node.draw_passes:

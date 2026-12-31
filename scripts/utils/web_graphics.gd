@@ -30,6 +30,8 @@ static func apply(area: Node) -> void:
 		we.environment = env
 	for sun: DirectionalLight3D in area.find_children("*", "DirectionalLight3D", true, false):
 		sun.directional_shadow_max_distance = minf(sun.directional_shadow_max_distance, SUN_SHADOW_DISTANCE)
+		if MobileWeb.active():      # hang ong để mặc định 4 lớp: mọi khối bị vẽ thêm 4 lần. Mộc Quốc và rừng vốn đã 1 lớp.
+			sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	RenderingServer.directional_shadow_atlas_set_size(shadow_size(), true)
 	RenderingServer.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW)
 
