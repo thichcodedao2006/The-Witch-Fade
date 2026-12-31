@@ -161,6 +161,13 @@ func _cost_label() -> String:
 	var cost := data.get_mana_cost(caster.get_level(data))
 	return "" if cost <= 0.0 else str(int(round(cost)))
 
+## Chữ trên ô phím: tên phím đang gán (fallback nếu chưa gán), hoặc touch_text khi chơi bằng cảm ứng.
+static func key_or(action: StringName, fallback: String, touch_text: String) -> String:
+	if TWFTouch.is_active():
+		return touch_text
+	var k := key_label(action)
+	return k if k != "" else fallback
+
 ## Chữ ngắn cho phím của một input action. Ưu tiên chuột: "LMB", "RMB".
 static func key_label(action: StringName) -> String:
 	if not InputMap.has_action(action):

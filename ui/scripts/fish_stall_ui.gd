@@ -78,10 +78,17 @@ var _fade_tween: Tween
 var _by_keyboard := false
 
 
+## Dòng gợi ý phím ở chân bảng: cảm ứng không dùng tới.
+func _refresh_key_hint() -> void:
+	($Cabinet/Hint as CanvasItem).visible = not TWFTouch.is_active()
+
+
 func _ready() -> void:
 	add_to_group(&"esc_menu_blocker")    # đang mở sạp thì Esc không bật menu Cài đặt
 	visible = false
 	confirm_overlay.visible = false
+	_refresh_key_hint()
+	TWFSettings.add_keybind_listener(_refresh_key_hint)
 	for tray: TWFFishTray in trays:
 		tray.fish_selected.connect(_on_fish_selected)
 	close_btn.pressed.connect(_request_close)

@@ -213,6 +213,10 @@ static func add_keybind_listener(cb: Callable) -> void:
 	if not _keybind_listeners.has(cb):
 		_keybind_listeners.append(cb)
 
+## Vẽ lại mọi nhãn phím trên UI (dùng khi đổi giữa phím chuột và cảm ứng).
+static func refresh_key_labels() -> void:
+	_notify_keybinds_changed()
+
 static func _notify_keybinds_changed() -> void:
 	var alive: Array[Callable] = []
 	for cb in _keybind_listeners:

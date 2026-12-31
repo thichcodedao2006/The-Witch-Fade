@@ -32,6 +32,7 @@
 [ext_resource type="Script" uid="uid://c6bowwexhfx5a" path="res://ui/scripts/picture_panel_binder.gd" id="26_picture_binder"]
 [ext_resource type="Script" uid="uid://d3h3q1eh7n8jh" path="res://ui/scripts/element_wheel.gd" id="element_wheel"]
 [ext_resource type="PackedScene" path="res://ui/scenes/settings/game_settings.tscn" id="game_settings"]
+[ext_resource type="PackedScene" path="res://ui/scenes/hud/touch/touch_controls.tscn" id="touch_controls"]
 [ext_resource type="Theme" uid="uid://bjtkfbuskiyeu" path="res://ui/theme/twf_theme_hud.tres" id="hud_font_theme"]
 [ext_resource type="Script" uid="uid://dt0nelncj5wi4" path="res://ui/scripts/owl_bubble.gd" id="owl_bubble"]
 [ext_resource type="Script" path="res://ui/scripts/quest_guide.gd" id="quest_guide"]
@@ -397,3 +398,9 @@ skills_sequence = ExtResource("tut_skills")
 journal_sequence = ExtResource("tut_journal")
 
 [node name="GameSettings" parent="." unique_id=1572752038 instance=ExtResource("game_settings")]
+
+[node name="TouchControls" parent="." node_paths=PackedStringArray("hud", "binder", "game_settings", "wheel") instance=ExtResource("touch_controls")]
+hud = NodePath("..")
+binder = NodePath("../HUDBinder")
+game_settings = NodePath("../GameSettings")
+wheel = NodePath("../Root/ElementWheel")

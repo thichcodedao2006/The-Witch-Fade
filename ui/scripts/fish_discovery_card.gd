@@ -79,8 +79,8 @@ func _refresh_key_label() -> void:
 		return
 	var lbl := footer_prompt.get_node_or_null("Key/Label") as Label
 	if lbl:
-		var k := TWFSkillSlot.key_label(&"interact")
-		lbl.text = k if k != "" else "F"
+		(lbl.get_parent() as CanvasItem).visible = not TWFTouch.is_active()
+		lbl.text = TWFSkillSlot.key_or(&"interact", "F", "")
 
 
 func show_discovery(payload: Dictionary) -> void:

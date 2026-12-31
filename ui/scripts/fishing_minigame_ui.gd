@@ -63,14 +63,25 @@ func _ready() -> void:
 
 
 func _interact_key_text() -> String:
-	var k := TWFSkillSlot.key_label(&"interact")
-	return k if k != "" else "F"
+	return TWFSkillSlot.key_or(&"interact", "F", "")
+
+
+## "Nhấn [F]" trên bản phím chuột, "Chạm màn hình" trên bản cảm ứng.
+func _tap_text(verb: String) -> String:
+	if TWFTouch.is_active():
+		return "Chạm màn hình" if verb == verb.capitalize() else "chạm màn hình"
+	return "%s [%s]" % [verb, _interact_key_text()]
 
 
 func _refresh_key_labels() -> void:
 	if not is_node_ready():
 		return
 	var k := _interact_key_text()
+	# Cảm ứng: chạm chỗ nào cũng được, nút Đóng lo việc dừng câu nên bỏ các ô phím
+	var show_keys := not TWFTouch.is_active()
+	prompt_key.visible = show_keys
+	(hint_recast.get_node("Key") as CanvasItem).visible = show_keys
+	(hint_cancel_label.get_parent().get_node("Key") as CanvasItem).visible = show_keys
 	var prompt_lbl := prompt_key.get_node_or_null("Label") as Label
 	if prompt_lbl:
 		prompt_lbl.text = k
@@ -140,25 +151,24 @@ func _set_tutorial(step: StringName) -> void:
 	if not changed:
 		return
 
-	var k := _interact_key_text()
 	var title := ""
 	var body := ""
 	match step:
 		&"wait":
 			title = "Bước 1/3 · Chờ cá cắn"
-			body = "Quan sát mặt nước và chờ dấu [!] hiện trên phao. Đừng vội bấm [%s] sớm!" % k
+			body = "Quan sát mặt nước và chờ dấu [!] hiện trên phao. Đừng vội %s sớm!" % _tap_text("bấm")
 		&"wait_early":
 			title = "Bước 1/3 · Khoan đã!"
-			body = "Chưa có cá cắn đâu! Hãy chờ phao chìm hẳn và dấu [!] bật lên rồi mới nhấn [%s]." % k
+			body = "Chưa có cá cắn đâu! Hãy chờ phao chìm hẳn và dấu [!] bật lên rồi mới %s." % _tap_text("nhấn")
 		&"bite":
 			title = "Bước 2/3 · Giật cần!"
-			body = "Cá cắn mồi rồi! Nhấn [%s] ngay để giật cần (đang tạm dừng chờ bạn thao tác)." % k
+			body = "Cá cắn mồi rồi! %s ngay để giật cần (đang tạm dừng chờ bạn thao tác)." % _tap_text("Nhấn")
 		&"reel":
 			title = "Bước 3/3 · Kéo cá vào bờ"
-			body = "Nhấp [%s] liên tục để đẩy kim vào vùng sáng trên vòng tròn cho tới khi đầy thanh kéo." % k
+			body = "%s liên tục để đẩy kim vào vùng sáng trên vòng tròn cho tới khi đầy thanh kéo." % _tap_text("Nhấp")
 		&"reel_in_zone":
 			title = "Bước 3/3 · Giữ vững nhịp!"
-			body = "Đúng rồi! Tiếp tục nhấp [%s] đều tay giữ kim trong vùng sáng để kéo cá lên bờ." % k
+			body = "Đúng rồi! Tiếp tục %s đều tay giữ kim trong vùng sáng để kéo cá lên bờ." % _tap_text("nhấp")
 		_:
 			tutorial_panel.visible = false
 			return
