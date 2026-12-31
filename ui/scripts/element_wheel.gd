@@ -87,6 +87,14 @@ func _exit_tree() -> void:
 	if _caster and is_instance_valid(_caster):
 		_caster.block_basic = false
 
+## Game tạm dừng (mở bản đồ, sổ, Cài đặt): vòng không chạy tiếp hiệu ứng thu lại được nên phải ẩn ngay,
+## không thì nó đứng im đè lên bảng vừa mở.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED and visible:
+		close()
+		_closing = false
+		visible = false
+
 # =================== Input ===================
 
 func _unhandled_input(e: InputEvent) -> void:
@@ -197,14 +205,14 @@ func _pick(el: String) -> void:
 
 # =================== Bản cảm ứng ===================
 
-## Chạm màn hình khi vòng đang mở: trúng ô thì chọn, ra ngoài nền tròn thì đóng.
-## Trả về true nếu cú chạm đã dùng cho vòng.
+## Chạm màn hình khi vòng đang mở: trúng ô thì chọn. Trả về true nếu cú chạm rơi vào nền tròn;
+## chạm ra ngoài thì TWFTouchControls quyết định đóng vòng hay không (đi và né thì không đóng).
 func tap(screen_pos: Vector2) -> bool:
 	if not is_open:
 		return false
 	var p := get_global_transform_with_canvas().affine_inverse() * screen_pos
 	if p.distance_to(size / 2.0) > panel_radius:
-		return false                     # vẫn chạy / né bình thường khi vòng đang mở
+		return false
 	for i in ORDER.size():
 		# Vùng chạm rộng hơn ô một chút cho vừa ngón tay
 		if p.distance_to(_slot_center(i)) <= slot_size * 0.75:

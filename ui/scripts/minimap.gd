@@ -131,9 +131,10 @@ var _arrows_layer: Control
 ## [{pos: Vector2 (toạ độ Mask), angle: float, dist: float}]
 var _arrows: Array = []
 
-## Nhãn phím mở bản đồ: cảm ứng chạm thẳng vào khung nên không cần.
+## Nhãn trong ô nhỏ cạnh hình bản đồ (ô vẽ sẵn trong khung): phím mở bản đồ;
+## cảm ứng chạm thẳng vào khung nên ghi dấu + cho biết là phóng to được.
 func _refresh_key() -> void:
-	($Frame/MapKey as CanvasItem).visible = not TWFTouch.is_active()
+	($Frame/MapKey as Label).text = "+" if TWFTouch.is_active() else "M"
 
 func _ready() -> void:
 	_refresh_key()

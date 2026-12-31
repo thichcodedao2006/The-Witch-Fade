@@ -8,19 +8,24 @@ class_name TWFInteractPrompt
 @onready var action: Label = $Panel/Row/Text/Action
 @onready var target_name: Label = $Panel/Row/Text/Target
 var target: Node3D
+var _action_text := ""
 
 func _ready() -> void:
 	_refresh_key()
 	TWFSettings.add_keybind_listener(_refresh_key)
 
-## Cảm ứng: bỏ ô phím, người chơi chạm thẳng vào khung.
+## Cảm ứng: bỏ ô phím, người chơi chạm thẳng vào khung nên lời nhắc nói luôn là "Chạm để…".
 func _refresh_key() -> void:
-	(key.get_parent() as CanvasItem).visible = not TWFTouch.is_active()
+	var touch := TWFTouch.is_active()
+	(key.get_parent() as CanvasItem).visible = not touch
+	action.text = "Chạm để " + _action_text.left(1).to_lower() + _action_text.substr(1) \
+		if touch and _action_text != "" else _action_text
 
 func show_for(t: Node3D, action_text: String, name_text: String, key_text := "F") -> void:
 	target = t
 	key.text = key_text
-	action.text = action_text
+	_action_text = action_text
+	_refresh_key()
 	target_name.text = name_text
 	target_name.visible = name_text != ""
 	visible = true

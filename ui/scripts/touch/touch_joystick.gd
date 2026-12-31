@@ -1,6 +1,7 @@
 class_name TWFTouchJoystick
 extends TWFTouchButton
 ## Cần di chuyển. Đẩy sát viền để chạy nhanh.
+## Núm là một lớp con: ngón tay kéo thì chỉ dời lớp đó, không vẽ lại cả cần ở mỗi khung hình.
 
 ## direction: hướng đi (độ dài 1, hoặc ZERO khi thả). running: núm đã chạm viền.
 signal moved(direction: Vector2, running: bool)
@@ -20,7 +21,20 @@ const KNOB_BOTTOM := Color("#1D1611")
 @export var run_color := Color("#EBC27A")
 
 var _offset := Vector2.ZERO
-var _running := false
+var _running := false:
+	set(v):
+		if v != _running:
+			_running = v
+			queue_redraw()               # viền và mũi tên đổi màu
+var _knob: Control
+
+func _ready() -> void:
+	super()
+	_knob = Control.new()
+	_knob.name = "Knob"
+	_knob.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_knob.draw.connect(_draw_knob)
+	add_child(_knob)
 
 func press(screen_pos: Vector2) -> void:
 	is_held = true
@@ -29,15 +43,15 @@ func press(screen_pos: Vector2) -> void:
 func drag(screen_pos: Vector2) -> void:
 	_offset = to_offset(screen_pos)
 	_running = _offset.length() >= run_distance
+	_knob.position = _offset.limit_length(knob_travel)
 	moved.emit(Vector2.ZERO if _offset.length() < dead_zone else _offset.normalized(), _running)
-	queue_redraw()
 
 func release() -> void:
 	is_held = false
 	_offset = Vector2.ZERO
 	_running = false
+	_knob.position = Vector2.ZERO
 	moved.emit(Vector2.ZERO, false)
-	queue_redraw()
 
 func _draw() -> void:
 	var c := size * 0.5
@@ -51,8 +65,10 @@ func _draw() -> void:
 		var side := d.orthogonal() * 16.0
 		draw_colored_polygon(PackedVector2Array([c + d * (r - 19.0), c + d * (r - 41.0) + side,
 			c + d * (r - 41.0) - side]), run_color if _running else rim_color)
-	var k := c + _offset.limit_length(knob_travel)
-	draw_circle(k, knob_radius, KNOB_BOTTOM, true, -1.0, true)
-	draw_circle(k - Vector2(0.0, knob_radius * 0.12), knob_radius * 0.7, KNOB_BOTTOM.lerp(KNOB_TOP, 0.55), true, -1.0, true)
-	draw_circle(k - Vector2(0.0, knob_radius * 0.18), knob_radius * 0.45, KNOB_TOP, true, -1.0, true)
-	_draw_disc_texture(RING, k, knob_radius, Vector2.ONE)
+
+func _draw_knob() -> void:
+	var k := size * 0.5
+	_knob.draw_circle(k, knob_radius, KNOB_BOTTOM, true, -1.0, true)
+	_knob.draw_circle(k - Vector2(0.0, knob_radius * 0.12), knob_radius * 0.7, KNOB_BOTTOM.lerp(KNOB_TOP, 0.55), true, -1.0, true)
+	_knob.draw_circle(k - Vector2(0.0, knob_radius * 0.18), knob_radius * 0.45, KNOB_TOP, true, -1.0, true)
+	_draw_disc_texture(RING, k, knob_radius, Vector2.ONE, Color.WHITE, _knob)

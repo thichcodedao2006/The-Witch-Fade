@@ -3,6 +3,8 @@ extends TWFTouchButton
 ## Nút chiêu tròn: icon, quạt hồi chiêu, số giây, báo thiếu mana, vòng kéo để ngắm.
 ## Mọi trạng thái đọc thẳng từ SkillCaster, giống TWFSkillSlot của bản máy tính.
 
+## Quạt hồi chiêu nhích từng nấc chừng này phần của vòng tròn, đỡ phải vẽ lại nút ở mọi khung hình.
+const SWEEP_STEPS := 60
 const SWEEP_COLOR := Color(EDGE_COLOR, 0.8)
 const NO_MANA_TINT := Color(0.55, 0.6, 0.75)
 const AIM_RIM := Color("#EBC27A")
@@ -47,8 +49,8 @@ func bind(p_caster: SkillCaster, p_data: SkillData) -> void:
 func _process(_delta: float) -> void:
 	if caster == null or data == null or not is_instance_valid(caster) or not is_visible_in_tree():
 		return
-	var cooldown := caster.get_cooldown_ratio(data)
-	var combo := caster.get_combo_ratio(data)
+	var cooldown := ceilf(caster.get_cooldown_ratio(data) * SWEEP_STEPS) / SWEEP_STEPS
+	var combo := ceilf(caster.get_combo_ratio(data) * SWEEP_STEPS) / SWEEP_STEPS
 	var affordable := caster.can_afford(data)
 	if not is_equal_approx(cooldown, _cooldown) or not is_equal_approx(combo, _combo) or affordable != _affordable:
 		_cooldown = cooldown

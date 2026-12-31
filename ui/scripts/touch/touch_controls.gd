@@ -142,6 +142,7 @@ func _set_playing(on: bool) -> void:
 			Input.action_release(_caster.basic_action)
 	else:
 		_release_all()
+		wheel.close()                        # vừa mở bảng khác: đừng để vòng đè lên bảng đó
 
 func _update_menu() -> void:
 	var map_open := hud.world_map != null and hud.world_map.visible
@@ -276,10 +277,21 @@ func _on_finger_down(index: int, pos: Vector2) -> void:
 		return
 	for button: TWFTouchButton in _all_buttons():
 		if not button.is_held and button.hit_test(pos):
+			if _close_wheel(button) and button == swap:
+				return                       # chạm lại cầu nhỏ chỉ để đóng vòng, không đổi hệ
 			_owners[index] = button
 			button.press(pos)
 			return
+	_close_wheel(null)
 	_tap_hud(pos)
+
+## Vòng Ngũ hành đang mở mà chạm ra ngoài thì đóng, trừ cần di chuyển và nút né: vẫn chạy né được.
+## Trả về true nếu vừa đóng vòng.
+func _close_wheel(button: TWFTouchButton) -> bool:
+	if not wheel.is_open or button == joystick or button == dash:
+		return false
+	wheel.close()
+	return true
 
 func _on_finger_up(index: int) -> void:
 	if not _owners.has(index):
