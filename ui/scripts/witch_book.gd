@@ -276,7 +276,7 @@ func _fit_flip_layer() -> void:
 	# Mốc được vẽ trong editor ở khung 480×270 = trang scale 0.25.
 	var fp := get_node_or_null("FocusPoint") as Control
 	if fp:
-		var fs: float = minf(scr.x / TWFUI.SCREEN.x, scr.y / TWFUI.SCREEN.y)
+		var fs := TWFUI.page_scale(scr)
 		fp.scale = Vector2.ONE * (fs / 0.25)
 		fp.position = ((scr - TWFUI.SCREEN * fs) * 0.5).floor()
 

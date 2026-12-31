@@ -52,6 +52,8 @@ class Aim:
 	var dir := Vector3.MODEL_FRONT
 	var target := Vector3.ZERO
 
+## Điểm ngắm (Vector3) do nguồn khác con trỏ đặt, vd. điều khiển cảm ứng. null: ngắm theo con trỏ.
+var aim_point_override: Variant = null
 var basic: SkillInstance
 ## Tạm khóa đòn đánh thường (vòng chọn hệ đang mở: chuột trái chỉ dùng để bấm ô).
 var block_basic := false
@@ -381,6 +383,8 @@ func _compute_aim(data: SkillData) -> Aim:
 ## Lý do: camera nhìn chéo xuống, điểm chạm càng cao thì càng lệch về phía camera khi chiếu
 ## xuống mặt ngang → bấm ngang 90° vào tường lại ra hướng ~45° / 135°.
 func _mouse_ground_point() -> Variant:
+	if aim_point_override != null:
+		return aim_point_override
 	var cam := get_viewport().get_camera_3d()
 	if cam == null:
 		return null
@@ -402,6 +406,8 @@ func _mouse_ground_point() -> Variant:
 ## 1. Con trỏ trên hình quái → ngắm vào chân quái đó.
 ## 2. Không thì chiếu lên mặt phẳng cao aim_dir_height so với chân.
 func _mouse_aim_point() -> Variant:
+	if aim_point_override != null:
+		return aim_point_override
 	var cam := get_viewport().get_camera_3d()
 	if cam == null:
 		return null

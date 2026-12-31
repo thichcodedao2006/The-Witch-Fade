@@ -227,7 +227,7 @@ func _node_info(n: TWFSkillNode) -> Dictionary:
 	var good := owned
 	match n.state:
 		TWFSkillNode.State.OWNED: status = "Đã học"
-		TWFSkillNode.State.AVAILABLE: status = "Giữ chuột trái để mở · 1 điểm"
+		TWFSkillNode.State.AVAILABLE: status = "%s để mở · 1 điểm" % ["Chạm giữ" if TWFTouch.is_active() else "Giữ chuột trái"]
 		TWFSkillNode.State.LOCKED:
 			status = "Cần %d điểm đã đầu tư vào hệ" % n.required_points if n.required_points > 0 else "Cần mở nút trước"
 	if n.kind == TWFSkillNode.Kind.POWER:
@@ -248,8 +248,10 @@ func _node_info(n: TWFSkillNode) -> Dictionary:
 		status = "Đang dùng làm đòn đánh thường" if _is_current_basic(n.skill_id) else "Đòn nền · chưa dùng"
 	var info := _info_for(d, show_lv, owned, status, good)
 	if is_root and owned:
-		info["footer"] = "Chuột trái trong trận: đòn đánh thường" if _is_current_basic(n.skill_id) \
-			else "Nhấp chuột trái để đổi thành đòn đánh thường"
+		var touch := TWFTouch.is_active()
+		info["footer"] = ("%s trong trận: đòn đánh thường" % ["Quả cầu lớn" if touch else "Chuột trái"]) \
+			if _is_current_basic(n.skill_id) \
+			else ("%s để đổi thành đòn đánh thường" % ["Chạm" if touch else "Nhấp chuột trái"])
 	info["header_color"] = Color(ELEM_COLOR.get(el, "#1d3a30"))
 	return info
 

@@ -16,5 +16,7 @@ extends Resource
 ##   [key]Chuột trái[/key]  → phím bấm (chữ vàng đậm, nền ô phím)
 ##   [hl]Máu[/hl]          → thông tin quan trọng (chữ xanh ngọc đậm)
 @export_multiline var text := ""
+## Lời thoại khi chơi bằng cảm ứng (không có phím, chuột). Để trống = dùng text.
+@export_multiline var touch_text := ""
 ## Ảnh chân dung cho bước này (để trống = ảnh mặc định của TutorialSequence).
 @export var portrait: Texture2D

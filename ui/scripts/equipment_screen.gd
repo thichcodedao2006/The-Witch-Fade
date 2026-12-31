@@ -77,6 +77,9 @@ func _ready() -> void:
 func _refresh_quick_hint() -> void:
 	if quick_hint == null:
 		return
+	if TWFTouch.is_active():
+		quick_hint.text = "Kéo bình thuốc vào ô để dùng nhanh trong trận."
+		return
 	var k1 := TWFSkillSlot.key_label(QuickSlots.ACTIONS[0])
 	var k2 := TWFSkillSlot.key_label(QuickSlots.ACTIONS[1])
 	quick_hint.text = "Kéo bình thuốc vào ô để dùng bằng phím %s / %s. Chuột phải để gỡ." % [
