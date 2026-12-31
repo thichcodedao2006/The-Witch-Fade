@@ -770,12 +770,14 @@ func _make_sparks() -> CPUParticles3D:
 	p.scale_amount_max = 1.2
 	var mesh := QuadMesh.new()
 	mesh.size = Vector2(0.375, 0.375)
-	var mat := StandardMaterial3D.new()
-	mat.albedo_texture = spark_texture
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-	mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	var mat := MaterialBank.shared([&"hellfire_spark", spark_texture], func() -> StandardMaterial3D:
+		var m := StandardMaterial3D.new()
+		m.albedo_texture = spark_texture
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+		m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		return m)
 	mesh.material = mat
 	p.mesh = mesh
 	return p

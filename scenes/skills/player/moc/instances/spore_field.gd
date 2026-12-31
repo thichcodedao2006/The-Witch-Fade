@@ -311,12 +311,14 @@ func _update_orbits(delta: float) -> void:
 func _spawn_motes() -> void:
 	if spore_frames == null or not spore_frames.has_animation(&"spore_mote"):
 		return
-	var mat := StandardMaterial3D.new()
-	mat.albedo_texture = spore_frames.get_frame_texture(&"spore_mote", 1)
-	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	var mat := MaterialBank.shared([&"spore_mote", spore_frames], func() -> StandardMaterial3D:
+		var m := StandardMaterial3D.new()
+		m.albedo_texture = spore_frames.get_frame_texture(&"spore_mote", 1)
+		m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+		return m)
 	var mesh := QuadMesh.new()
 	mesh.size = Vector2.ONE * 8.0 * billboard_pixel_size
 	mesh.material = mat
