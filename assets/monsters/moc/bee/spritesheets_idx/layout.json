@@ -1,0 +1,4 @@
+{
+  "_palette": { "path": "res://assets/monsters/moc/bee/spritesheets_idx/palette.png", "colors": [22] },
+  "bee_spritesheet.png": { "src": "res://assets/monsters/moc/bee/spritesheets/bee_spritesheet.png", "row": 0, "src_cell": [128, 128], "cell": [88, 118], "origin": [20, 5], "offset_delta": [0, 0], "grid": { "src": [8, 56], "parts": [{ "file": "bee_spritesheet.png", "first": 0, "frames": 448, "hframes": 28, "vframes": 16 }] } }
+}

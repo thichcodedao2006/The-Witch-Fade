@@ -1,10 +1,19 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/skills/enemy/moc/instances/queen_swarm_bee.gd" id="1_bee"]
-[ext_resource type="Texture2D" uid="uid://qouyom2dmptu" path="res://assets/monsters/moc/bee/spritesheets/bee_spritesheet.png" id="2_tex"]
+[ext_resource type="Texture2D" uid="uid://bca8ftvh6vcoy" path="res://assets/monsters/moc/bee/spritesheets_idx/bee_spritesheet.png" id="2_tex"]
 [ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="3_hit"]
 [ext_resource type="Script" path="res://scripts/area/hurt_area_3d.gd" id="4_hurt"]
 [ext_resource type="Script" path="res://scripts/components/health_component.gd" id="5_hp"]
+[ext_resource type="Shader" uid="uid://c82uyk3kg3jbb" path="res://assets/shaders/npc/sprite_palette_fade.gdshader" id="palette_shader"]
+[ext_resource type="Texture2D" uid="uid://dklisrvl5t8s3" path="res://assets/monsters/moc/bee/spritesheets_idx/palette.png" id="palette"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_palette"]
+render_priority = 0
+shader = ExtResource("palette_shader")
+shader_parameter/sprite_texture = ExtResource("2_tex")
+shader_parameter/palette = ExtResource("palette")
+shader_parameter/palette_row = 0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_bee"]
 radius = 0.5
@@ -17,14 +26,15 @@ hurt_area = NodePath("HurtArea3D")
 health = NodePath("HealthComponent")
 
 [node name="Sprite3D" type="Sprite3D" parent="."]
+material_override = SubResource("ShaderMaterial_palette")
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
 offset = Vector2(0, 42)
 pixel_size = 0.03125
 billboard = 1
 texture_filter = 0
 texture = ExtResource("2_tex")
-hframes = 8
-vframes = 56
+hframes = 28
+vframes = 16
 frame = 32
 
 [node name="HitArea3D" type="Area3D" parent="."]

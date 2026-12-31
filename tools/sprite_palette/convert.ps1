@@ -2,22 +2,26 @@
 #   powershell -ExecutionPolicy Bypass -File tools/sprite_palette/convert.ps1 -Job tools/sprite_palette/jobs/npc.json
 # Chay xong thi: godot --headless --path . --import
 # roi kiem tra: godot --headless --path . -s res://scripts/tests/palette_sheet_check.gd -- <layout.json>
-param([Parameter(Mandatory = $true)][string[]]$Job, [int]$Threads = 4)
+# Sheet qua $MaxSide diem thi tu xep lai luoi, khong vua nua thi tach hai anh ("split" trong job: khung dau cua anh thu hai).
+param([Parameter(Mandatory = $true)][string[]]$Job, [int]$Threads = 4, [int]$MaxSide = 4096, [string]$Root)
 $ErrorActionPreference = 'Stop'
-$root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+if (-not $Root) { $Root = Join-Path $PSScriptRoot '..\..' }    # PowerShell 5.1 chua co $PSScriptRoot luc doc gia tri mac dinh
+$Root = (Resolve-Path $Root).Path
 Add-Type -Path (Join-Path $PSScriptRoot 'PaletteSheet.cs') -ReferencedAssemblies System.Drawing, System.Core
-function ConvertTo-DiskPath([string]$res) { Join-Path $root ($res -replace '^res://', '' -replace '/', '\') }
+[PaletteSheet]::MaxSide = $MaxSide
+function ConvertTo-DiskPath([string]$res) { Join-Path $Root ($res -replace '^res://', '' -replace '/', '\') }
 
 # Mot file job chua mot viec hoac mot mang nhieu viec (moi viec mot bang mau rieng).
 foreach ($file in $Job) { foreach ($j in (Get-Content -Raw -Encoding UTF8 $file | ConvertFrom-Json)) {
     $list = @(foreach ($s in $j.sheets) {
         $x = New-Object SheetJob
         $x.Src = ConvertTo-DiskPath $s.src; $x.SrcRes = $s.src; $x.Dst = ConvertTo-DiskPath $s.dst
-        $x.Cell = $s.cell; $x.Row = $s.row; $x.Crop = $s.crop
+        $x.Cell = $s.cell; $x.Row = $s.row; $x.Crop = $s.crop; $x.Split = [int]$s.split
         $x
     })
     $t = [Diagnostics.Stopwatch]::StartNew()
-    $msg = [PaletteSheet]::Convert([SheetJob[]]$list, (ConvertTo-DiskPath $j.palette), $j.palette, (ConvertTo-DiskPath $j.layout), $j.rows, $Threads)
+    try { $msg = [PaletteSheet]::Convert([SheetJob[]]$list, (ConvertTo-DiskPath $j.palette), $j.palette, (ConvertTo-DiskPath $j.layout), $j.rows, $Threads) }
+    catch { throw $_.Exception.GetBaseException().Message }    # loi trong luong song song bi goi trong AggregateException
     # "cuts": cat nguyen mau mot vung cua sheet ra anh RGBA rieng (cho hieu ung doc diem anh truc tiep).
     foreach ($c in $j.cuts) {
         $bmp = New-Object Drawing.Bitmap (ConvertTo-DiskPath $c.src)

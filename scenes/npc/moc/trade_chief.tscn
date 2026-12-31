@@ -35,8 +35,8 @@ libraries/ = ExtResource("3_vg2py")
 material_override = SubResource("ShaderMaterial_palette")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05178523, 0)
 texture = ExtResource("4_plp63")
-hframes = 16
-vframes = 37
+hframes = 37
+vframes = 16
 frame = 160
 
 [node name="PromptPoint" parent="." index="5" unique_id=1157142945]

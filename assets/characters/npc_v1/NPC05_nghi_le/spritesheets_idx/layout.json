@@ -1,4 +1,4 @@
 {
   "_palette": { "path": "res://assets/characters/npc_v1/NPC05_nghi_le/spritesheets_idx/palette.png", "colors": [60] },
-  "nghi_le_spritesheet.png": { "src": "res://assets/characters/npc_v1/NPC05_nghi_le/spritesheets/nghi_le_spritesheet.png", "row": 0, "src_cell": [160, 160], "cell": [94, 150], "origin": [33, 5], "offset_delta": [0, 0] }
+  "nghi_le_spritesheet.png": { "src": "res://assets/characters/npc_v1/NPC05_nghi_le/spritesheets/nghi_le_spritesheet.png", "row": 0, "src_cell": [160, 160], "cell": [94, 150], "origin": [33, 5], "offset_delta": [0, 0], "grid": { "src": [16, 39], "parts": [{ "file": "nghi_le_spritesheet.png", "first": 0, "frames": 624, "hframes": 26, "vframes": 24 }] } }
 }
