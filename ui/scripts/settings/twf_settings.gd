@@ -128,7 +128,7 @@ static func apply_video() -> void:
 				DisplayServer.window_set_size(res)
 				DisplayServer.window_set_position(usable.position + (usable.size - res) / 2)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if bool(get_value("video", "vsync")) else DisplayServer.VSYNC_DISABLED)
-	Engine.max_fps = FPS_LIMITS[clampi(int(get_value("video", "fps_limit")), 0, FPS_LIMITS.size() - 1)]
+	Engine.max_fps = MobileWeb.cap_fps(FPS_LIMITS[clampi(int(get_value("video", "fps_limit")), 0, FPS_LIMITS.size() - 1)])
 	_apply_brightness_all()
 	_apply_particles_all()
 

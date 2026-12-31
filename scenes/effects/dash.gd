@@ -80,12 +80,17 @@ func get_progress() -> float:
 	return clampf(1.0 - duration_timer.time_left / _duration, 0.0, 1.0)
 
 ## Quãng đường p(u) = 1 - (1 - u)^n  →  tốc độ = n·(1 - u)^(n-1) · distance / thời gian.
+## Điện thoại chỉ tính 30 bước vật lý mỗi giây: lấy trung bình tốc độ ở từng mốc 1/60 giây nằm trong bước đó, để né xa đúng
+## bằng máy tính. Ở 60 bước thì chỉ có một mốc, tức là tốc độ hiện tại.
 func get_velocity() -> Vector3:
 	if not is_dashing():
 		return Vector3.ZERO
 	var u := get_progress()
-	var k := ease_power * pow(1.0 - u, ease_power - 1.0)
-	return direction * (distance / _duration) * k
+	var marks := maxi(1, roundi(60.0 / Engine.physics_ticks_per_second))
+	var k := 0.0
+	for i in marks:
+		k += ease_power * pow(maxf(0.0, 1.0 - u - i / (60.0 * _duration)), ease_power - 1.0)
+	return direction * (distance / _duration) * (k / marks)
 
 ## Đã qua phần lộn chính, được hủy phần đứng dậy.
 func can_cancel() -> bool:

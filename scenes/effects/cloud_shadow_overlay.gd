@@ -9,6 +9,11 @@ extends MeshInstance3D
 @export var hover_height: float = 1.3
 
 func _ready() -> void:
+	# Điện thoại: lớp này tính lại hình mây cho từng điểm ảnh trên cả màn hình, tốn 27% thời gian mỗi khung trên Samsung A51.
+	if MobileWeb.active():
+		visible = false
+		queue_free()
+		return
 	if not target:
 		target = get_tree().get_first_node_in_group(&"player") as Node3D
 
