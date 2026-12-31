@@ -30,7 +30,8 @@ const BATCH_SIZE := 16
 
 ## Quét 6 hướng quanh `origin` bằng camera tạm. Lần gọi đầu tiên trong phiên chơi còn vẽ thêm VFX.
 ## `budget_ms` > 0: quá thời gian thì thôi không vẽ thêm đợt nào. Phần VFX chưa kịp vẽ để lần vào khu sau làm tiếp.
-## `samples_too` = false (điện thoại): chỉ quét cảnh thật, không vẽ mẫu vật rời và hiệu ứng ẩn, và quét đủ 6 hướng dù quá giờ.
+## `samples_too` = false (điện thoại): chỉ quét cảnh thật cùng những hiệu ứng đã biết là khu này dùng (EffectKinds), không vẽ mẫu
+## vật rời và mọi hiệu ứng ẩn, và quét đủ 6 hướng dù quá giờ.
 static func warm_area(area: Node3D, origin: Vector3, budget_ms: int = 0, samples_too: bool = true) -> void:
 	var deadline := Time.get_ticks_msec() + budget_ms if budget_ms > 0 else 0
 	progress = 0.0
@@ -53,11 +54,17 @@ static func warm_area(area: Node3D, origin: Vector3, budget_ms: int = 0, samples
 	cam.global_position = origin + Vector3.UP * 1.5
 
 	var holders: Array = [_spawn_area_samples(area)] if samples_too else []
+	var effects: Array[Node3D] = []
 	var with_vfx := samples_too and not _vfx_warmed
 	if with_vfx:
 		holders.append_array(_spawn_warm_scenes(area))
 
 	cam.make_current()
+	if not samples_too:
+		effects = await EffectKinds.hold(area, cam)
+		if not is_instance_valid(area) or not is_instance_valid(cam):
+			_cleanup(cam, holders, old_cam, effects)
+			return
 	# 1) Từng đợt nhỏ: chỉ hiện BATCH_SIZE mẫu trước camera, vẽ 2 khung rồi ẩn đi.
 	# Lưu ý: mẫu (hoặc cả khu) có thể bị free trong lúc await (VFX tự queue_free, đổi map…),
 	# nên biến lặp KHÔNG khai kiểu (gán instance đã free vào biến có kiểu sẽ báo lỗi) và kiểm tra trước khi dùng.
@@ -101,22 +108,31 @@ static func warm_area(area: Node3D, origin: Vector3, budget_ms: int = 0, samples
 		for h in holders:
 			if is_instance_valid(h):
 				(h as Node3D).global_position = cam.global_position - cam.global_basis.z * 3.0
+		for k in effects.size():
+			if is_instance_valid(effects[k]):
+				effects[k].global_position = EffectKinds.in_front(cam, k)
 		await RenderingServer.frame_post_draw
 		await RenderingServer.frame_post_draw
 		if not is_instance_valid(area) or not is_instance_valid(cam):
-			_cleanup(cam, holders, old_cam)
+			_cleanup(cam, holders, old_cam, effects)
 			return
 		progress = minf(1.0, progress + 0.15 / dirs.size())
 
-	_cleanup(cam, holders, old_cam)
+	_cleanup(cam, holders, old_cam, effects)
 	progress = 1.0
+	if not samples_too and EffectKinds.learning():
+		EffectKinds.watch(area.get_tree(), WebShaderWait.zone_of(area.scene_file_path))
 
 static func _out_of_time(deadline: int) -> bool:
 	return deadline > 0 and Time.get_ticks_msec() >= deadline
 
 ## Dọn camera tạm + các node mẫu, trả lại camera cũ. An toàn khi một phần đã bị free.
 ## Tham số không khai kiểu: camera có thể đã bị free, gán vào tham số có kiểu sẽ báo lỗi.
-static func _cleanup(cam, holders: Array, old_cam) -> void:
+## effects: hiệu ứng dựng sẵn của khu, chỉ ẩn chứ không xóa (xóa thì Godot bỏ luôn shader).
+static func _cleanup(cam, holders: Array, old_cam, effects: Array = []) -> void:
+	for n in effects:
+		if is_instance_valid(n):
+			(n as Node3D).visible = false
 	for h in holders:
 		if is_instance_valid(h):
 			(h as Node).queue_free()
@@ -132,10 +148,6 @@ static func _restart_particles(n: Node) -> void:
 		(n as CPUParticles3D).restart()
 	for c in n.get_children():
 		_restart_particles(c)
-
-## Thuộc tính quyết định shader của Sprite3D / AnimatedSprite3D (ảnh không ảnh hưởng).
-const SPRITE_PROPS := ["billboard", "transparent", "shaded", "double_sided", "no_depth_test",
-	"fixed_size", "alpha_cut", "alpha_antialiasing_mode", "texture_filter", "render_priority"]
 
 ## Mỗi khu: 1 bản sao cho từng mesh trong GridMap / MeshInstance3D và từng kiểu Sprite3D,
 ## đặt trước camera làm nóng → shader của cả chỗ ở xa (làng, lâu đài…) cũng được biên dịch.
@@ -172,7 +184,7 @@ static func _spawn_area_samples(area: Node3D) -> Node3D:
 		holder.add_child(mi)
 	for src: SpriteBase3D in area.find_children("*", "SpriteBase3D", true, false):
 		var skey := "sprite"
-		for p in SPRITE_PROPS:
+		for p in EffectKinds.SPRITE_PROPS:
 			skey += "|" + str(src.get(p))
 		if seen.has(skey):
 			continue
@@ -188,7 +200,7 @@ static func _spawn_area_samples(area: Node3D) -> Node3D:
 		seen[skey] = true
 		var s := Sprite3D.new()
 		s.texture = tex
-		for p in SPRITE_PROPS:
+		for p in EffectKinds.SPRITE_PROPS:
 			s.set(p, src.get(p))
 		holder.add_child(s)
 	for src: GPUParticles3D in area.find_children("*", "GPUParticles3D", true, false):

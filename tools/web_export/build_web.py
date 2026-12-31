@@ -9,6 +9,7 @@
    Gói điện thoại: ảnh hiệu ứng lớn ghi trong mobile_half.txt còn một nửa mỗi chiều (mobile_textures.gd)
 4. Gắn vào index.html phần dịch trước shader (shader_warm.js + shaders.json.gz) và phần đỡ phải hỏi GPU mỗi khung
    (gl_cache.js); gói điện thoại được vá thêm phần gửi tiếng (audio_patch.py)
+   phần đọc chuỗi (string_patch.py) và nhịp khung hình (frame_patch.py)
 
 --mobile: xuất thêm gói cho điện thoại (preset "Web Mobile": mobile.*) vào cùng thư mục, trang tự chọn gói theo máy
           (pick_build.js). Không có --mobile thì chỉ có bản máy tính, như trước.
@@ -22,6 +23,8 @@ import subprocess
 import sys
 
 import audio_patch
+import frame_patch
+import string_patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -141,6 +144,8 @@ def main():
     html = read(page)
     if args.mobile:
         audio_patch.patch(build)
+        string_patch.patch(build)
+        frame_patch.patch(build)
         html = merge_pages(html, read(os.path.join(build, "mobile.html")))
         extra.append("pick_build.js")
         for name in ("mobile.html", "mobile.png", "mobile.icon.png", "mobile.apple-touch-icon.png"):  # dùng chung của index

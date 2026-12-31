@@ -19,6 +19,7 @@ static func zone_of(area_path: String) -> String:
 
 ## Báo cho trang biết sắp vào khu nào: máy không dịch song song được (điện thoại) chỉ dịch trước shader của khu đó.
 static func js_enter(area_path: String) -> void:
+	EffectKinds.stop()
 	if OS.has_feature("web"):
 		JavaScriptBridge.eval("window.ShaderWarm && window.ShaderWarm.enter && window.ShaderWarm.enter(%s)"
 			% JSON.stringify(zone_of(area_path)), true)
