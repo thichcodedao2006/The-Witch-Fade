@@ -186,6 +186,14 @@ static func use_pool_sprite(e: Node, base: StringName, radius_m: float) -> void:
 
 # =================== Hạt (CPUParticles3D) ===================
 
+## Lưới hạt, dải màu, đường phóng to của các chùm giống nhau: dùng chung, không tạo lại mỗi lần bắn. Không sửa trực tiếp.
+static var _parts := {}
+
+static func _part(key: Array, make_it: Callable) -> Resource:
+	if not _parts.has(key):
+		_parts[key] = make_it.call()
+	return _parts[key]
+
 ## Chùm hạt dùng sheet artifact (p_*): mỗi hạt lấy 1 frame ngẫu nhiên (biến thể) hoặc chạy hết anim
 ## trong đời hạt (animate). emit_time > 0: phun liên tục trong emit_time giây thay vì 1 phát.
 ## emit_time < 0: phun mãi tới khi bị free / tắt emitting. Hạt luôn mờ dần cuối đời; grow > 1: phóng to theo tuổi (khói).
@@ -194,27 +202,46 @@ static func burst(parent: Node, anim: StringName, pos: Vector3, amount: int, spe
 		animate := false, grow := 1.0, emit_time := 0.0) -> CPUParticles3D:
 	if parent == null or not FRAMES.has_animation(anim):
 		return null
+	var p := new_burst(anim, amount, speed, life, gravity, size, tint, spread, dir, animate, grow, emit_time)
+	parent.add_child(p)
+	p.global_position = pos
+	p.emitting = true
+	if emit_time > 0.0:
+		# weakref: hạt có thể bị hủy theo node cha (vd. quả bom) trước khi hết giờ.
+		var ref: WeakRef = weakref(p)
+		p.get_tree().create_timer(emit_time, false).timeout.connect(func() -> void:
+			var pp := ref.get_ref() as CPUParticles3D
+			if pp:
+				pp.emitting = false
+				pp.get_tree().create_timer(life + 0.1, false).timeout.connect(pp.queue_free))
+	elif emit_time == 0.0:
+		p.finished.connect(p.queue_free)
+	return p
+
+## Chùm hạt như burst() nhưng chưa thêm vào cảnh, không tự hủy (nơi gọi dùng lại nhiều lần).
+static func new_burst(anim: StringName, amount: int, speed: float, life: float, gravity := -9.8, size := 1.0,
+		tint := Color.WHITE, spread := 70.0, dir := Vector3.UP, animate := false, grow := 1.0, emit_time := 0.0) -> CPUParticles3D:
 	var at := FRAMES.get_frame_texture(anim, 0) as AtlasTexture
 	var n := FRAMES.get_frame_count(anim)
 	var p := CPUParticles3D.new()
-	var mesh := QuadMesh.new()
-	mesh.size = at.region.size * PX * size
-	var mat := StandardMaterial3D.new()
-	mat.albedo_texture = at.atlas
-	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.vertex_color_use_as_albedo = true
-	mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-	mat.particles_anim_h_frames = n
-	mat.particles_anim_v_frames = 1
-	mat.particles_anim_loop = false
-	if ADD_ANIMS.has(anim):
-		mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	else:
-		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mesh.material = mat
-	p.mesh = mesh
+	p.mesh = _part([&"hạt", anim, size], func() -> QuadMesh:
+		var mesh := QuadMesh.new()
+		mesh.size = at.region.size * PX * size
+		mesh.material = MaterialBank.shared([&"queen_burst", anim], func() -> StandardMaterial3D:
+			var m := StandardMaterial3D.new()
+			m.albedo_texture = at.atlas
+			m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+			m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			m.vertex_color_use_as_albedo = true
+			m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+			m.particles_anim_h_frames = n
+			m.particles_anim_v_frames = 1
+			m.particles_anim_loop = false
+			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			if ADD_ANIMS.has(anim):
+				m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+			return m)
+		return mesh)
 	p.amount = maxi(amount, 1)
 	p.lifetime = life
 	p.local_coords = false
@@ -236,31 +263,20 @@ static func burst(parent: Node, anim: StringName, pos: Vector3, amount: int, spe
 		p.anim_speed_max = 1.0
 	else:
 		p.anim_offset_max = 1.0
-	var ramp := Gradient.new()
-	ramp.set_color(0, tint)
-	ramp.set_color(1, Color(tint, 0.0))
-	ramp.add_point(0.6, tint)
-	p.color_ramp = ramp
+	p.color_ramp = _part([&"màu", tint], func() -> Gradient:
+		var ramp := Gradient.new()
+		ramp.set_color(0, tint)
+		ramp.set_color(1, Color(tint, 0.0))
+		ramp.add_point(0.6, tint)
+		return ramp)
 	if grow != 1.0:
-		var c := Curve.new()
-		c.add_point(Vector2(0, 1.0 / grow))
-		c.add_point(Vector2(1, 1.0))
-		p.scale_amount_curve = c
+		p.scale_amount_curve = _part([&"phồng", grow], func() -> Curve:
+			var c := Curve.new()
+			c.add_point(Vector2(0, 1.0 / grow))
+			c.add_point(Vector2(1, 1.0))
+			return c)
 		p.scale_amount_min = grow
 		p.scale_amount_max = grow
-	parent.add_child(p)
-	p.global_position = pos
-	p.emitting = true
-	if emit_time > 0.0:
-		# weakref: hạt có thể bị hủy theo node cha (vd. quả bom) trước khi hết giờ.
-		var ref: WeakRef = weakref(p)
-		p.get_tree().create_timer(emit_time, false).timeout.connect(func() -> void:
-			var pp := ref.get_ref() as CPUParticles3D
-			if pp:
-				pp.emitting = false
-				pp.get_tree().create_timer(life + 0.1, false).timeout.connect(pp.queue_free))
-	elif emit_time == 0.0:
-		p.finished.connect(p.queue_free)
 	return p
 
 ## Mảnh vụn văng (p_shard_<kind>) + khói tại pos.
@@ -279,7 +295,11 @@ class AddSprite extends MeshInstance3D:
 	var fps := 12.0
 	var looping := true
 	var _t := 0.0
+	var _shown := 0
 	var _mat: StandardMaterial3D
+	var _kind := []
+	## Loại quầng → vật liệu của các quầng đã tan. Chép một vật liệu mới mất 1,5 ms trên Samsung A51, mỗi viên gai có 3 quầng.
+	static var _spare := {}
 	var modulate := Color.WHITE:
 		set(v):
 			modulate = v
@@ -291,30 +311,49 @@ class AddSprite extends MeshInstance3D:
 		frames = FRAMES.get_frame_count(anim)
 		fps = FRAMES.get_animation_speed(anim)
 		looping = FRAMES.get_animation_loop(anim)
-		var q := QuadMesh.new()
-		q.size = at.region.size * PX
-		var off: Vector2 = OFFSETS.get(anim, Vector2.ZERO)
-		q.center_offset = Vector3(off.x, off.y, 0.0) * PX
-		mesh = q
-		_mat = StandardMaterial3D.new()
-		_mat.albedo_texture = at.atlas
-		_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-		_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-		_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-		_mat.no_depth_test = false
-		_mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED if billboard else BaseMaterial3D.BILLBOARD_DISABLED
-		_mat.billboard_keep_scale = true
-		_mat.uv1_scale = Vector3(1.0 / frames, 1.0, 1.0)
+		mesh = QueenFx._part([&"quầng", anim], func() -> QuadMesh:
+			var q := QuadMesh.new()
+			q.size = at.region.size * PX
+			var off: Vector2 = OFFSETS.get(anim, Vector2.ZERO)
+			q.center_offset = Vector3(off.x, off.y, 0.0) * PX
+			return q)
+		_kind = [anim, billboard]
+		if not _spare.has(_kind):
+			_spare[_kind] = []
+		_mat = _spare[_kind].pop_back()
+		if _mat == null:
+			_mat = _new_material(at, anim, billboard)
+		_mat.uv1_offset = Vector3.ZERO
 		_mat.albedo_color = modulate
 		material_override = _mat
 		cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+	func _new_material(at: AtlasTexture, anim: StringName, billboard: bool) -> StandardMaterial3D:
+		return MaterialBank.shared([&"queen_glow", anim, billboard], func() -> StandardMaterial3D:
+			var m := StandardMaterial3D.new()
+			m.albedo_texture = at.atlas
+			m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+			m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+			m.cull_mode = BaseMaterial3D.CULL_DISABLED
+			m.no_depth_test = false
+			m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED if billboard else BaseMaterial3D.BILLBOARD_DISABLED
+			m.billboard_keep_scale = true
+			m.uv1_scale = Vector3(1.0 / frames, 1.0, 1.0)
+			return m).duplicate()      # mỗi quầng tự đổi màu và khung hình
+
+	func _notification(what: int) -> void:
+		if what == NOTIFICATION_PREDELETE and _mat:
+			_spare[_kind].append(_mat)
 
 	func _process(delta: float) -> void:
 		_t += delta
 		var f := int(_t * fps)
 		f = f % frames if looping else mini(f, frames - 1)
+		if f == _shown:
+			return
+		_shown = f
 		_mat.uv1_offset = Vector3(float(f) / frames, 0.0, 0.0)
 
 ## Sprite cộng sáng tại pos (billboard), sống life giây rồi mờ dần. life <= 0: sống tới khi bị free.
