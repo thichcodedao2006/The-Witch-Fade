@@ -123,13 +123,18 @@ func _ledge_ahead() -> bool:
 		return false
 	return _no_ground_toward(h.normalized(), ledge_probe_ahead)
 
+var _ledge_ray: PhysicsRayQueryParameters3D     # dùng lại cho mọi lần dò
+
 ## Cách thân `ahead` mét theo hướng dir (ngang, đã chuẩn hoá) có hụt đất không.
 func _no_ground_toward(dir: Vector3, ahead: float) -> bool:
+	if _ledge_ray == null:
+		_ledge_ray = PhysicsRayQueryParameters3D.new()
+		_ledge_ray.collision_mask = 1 << (Constants.Layers.WORLD - 1)
+		_ledge_ray.exclude = [get_rid()]
 	var probe := global_position + dir * ahead
-	var q := PhysicsRayQueryParameters3D.create(
-		probe + Vector3.UP * 0.5, probe + Vector3.DOWN * ledge_max_drop,
-		1 << (Constants.Layers.WORLD - 1), [get_rid()])
-	return get_world_3d().direct_space_state.intersect_ray(q).is_empty()
+	_ledge_ray.from = probe + Vector3.UP * 0.5
+	_ledge_ray.to = probe + Vector3.DOWN * ledge_max_drop
+	return get_world_3d().direct_space_state.intersect_ray(_ledge_ray).is_empty()
 
 # =================== Tách đàn ===================
 

@@ -89,11 +89,7 @@ func _hit(hurt: HurtArea3D) -> void:
 		p.apply_statuses.append(_stun)
 	p.hit_position = hurt.global_position
 	hurt.receive_hit(p)
-	if hit_effect:
-		var fx: Node3D = hit_effect.instantiate()
-		Vfx.draw_on_top(fx)
-		get_parent().add_child(fx)
-		fx.global_position = hurt.global_position + Vector3.UP * hit_effect_height
+	OneShotEffect.hit(hit_effect, get_parent(), hurt.global_position + Vector3.UP * hit_effect_height)
 
 ## Cuốn địch về tâm. move_and_collide nên không kéo xuyên tường; quái miễn khựng (boss…) không bị cuốn.
 func _pull(targets: Array[HurtArea3D], delta: float) -> void:

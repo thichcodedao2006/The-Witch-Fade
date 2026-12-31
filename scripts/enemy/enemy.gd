@@ -299,6 +299,10 @@ func distance_to_target() -> float:
 func is_too_far_from_home() -> bool:
 	return data != null and flat_distance(home_position) > data.leash_range + _leash_bonus
 
+## Khối dò đường, dùng lại cho mọi lần dò: tạo mới mỗi lần thì đàn heo đuổi người chơi tốn hơn cả phần va chạm.
+var _probe: PhysicsShapeQueryParameters3D
+static var _probe_balls := {}            # bán kính → khối cầu, mọi con dùng chung
+
 ## Quét một khối cầu cỡ thân quái theo đường ngang tới point: có vướng cây / đá / tường không.
 ## max_length > 0: chỉ quét chừng đó mét đầu.
 func has_clear_path_to(point: Vector3, max_length := 0.0, radius := 0.7) -> bool:
@@ -306,15 +310,18 @@ func has_clear_path_to(point: Vector3, max_length := 0.0, radius := 0.7) -> bool
 	motion.y = 0.0
 	if max_length > 0.0:
 		motion = motion.limit_length(max_length)
-	var shape := SphereShape3D.new()
-	shape.radius = radius
-	var q := PhysicsShapeQueryParameters3D.new()
-	q.shape = shape
-	q.transform = Transform3D(Basis.IDENTITY, global_position + Vector3.UP * (radius + 0.3))
-	q.motion = motion
-	q.collision_mask = (1 << (Constants.Layers.WORLD - 1)) | (1 << (Constants.Layers.SKILL_WALL - 1))
-	q.exclude = [get_rid()]
-	return get_world_3d().direct_space_state.cast_motion(q)[0] >= 1.0
+	if _probe == null:
+		_probe = PhysicsShapeQueryParameters3D.new()
+		_probe.collision_mask = (1 << (Constants.Layers.WORLD - 1)) | (1 << (Constants.Layers.SKILL_WALL - 1))
+		_probe.exclude = [get_rid()]
+	if not _probe_balls.has(radius):
+		var ball := SphereShape3D.new()
+		ball.radius = radius
+		_probe_balls[radius] = ball
+	_probe.shape = _probe_balls[radius]
+	_probe.transform = Transform3D(Basis.IDENTITY, global_position + Vector3.UP * (radius + 0.3))
+	_probe.motion = motion
+	return get_world_3d().direct_space_state.cast_motion(_probe)[0] >= 1.0
 
 func is_rooted() -> bool:
 	return status != null and status.is_rooted()
