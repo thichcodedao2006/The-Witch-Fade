@@ -44,6 +44,31 @@
     document.body.append(box);
   }
 
+  // Lên toàn màn hình rồi xoay ngang. Cầm ngang mà không làm vậy thì thanh địa chỉ và nút điều hướng ăn mất gần 1/4 màn hình.
+  // Trình duyệt chỉ cho phép ngay sau một cú chạm. Trả về true nếu vừa lên được.
+  async function goFull(doc, screen) {
+    const page = doc.documentElement;                 // cả trang, không riêng khung vẽ: các lớp phủ ở dưới vẫn phải hiện được
+    if (doc.fullscreenElement || !doc.fullscreenEnabled || !page.requestFullscreen) return false;
+    try { await page.requestFullscreen({ navigationUI: "hide" }); } catch { return false; }
+    try { await screen.orientation.lock("landscape"); } catch { /* iPhone, máy bảng: tự xoay bằng tay */ }
+    return true;
+  }
+
+  // Cầm dọc thì HUD không đủ chỗ: che bằng lời nhắc xoay máy tới khi màn hình nằm ngang.
+  function rotateHint(portrait) {
+    const box = document.createElement("div"), phone = document.createElement("div"), text = document.createElement("div");
+    box.id = "twf-rotate";
+    box.style.cssText = "position:fixed;inset:0;z-index:9;flex-direction:column;align-items:center;justify-content:center;gap:26px;"
+      + "padding:24px;box-sizing:border-box;background:#17120d;color:#f0e4cc;font:20px/1.5 system-ui,sans-serif;text-align:center";
+    phone.style.cssText = "width:112px;height:60px;border:4px solid #b08b4f;border-radius:12px";
+    text.textContent = "Xoay ngang máy rồi chạm vào màn hình để chơi";
+    const update = () => { box.style.display = portrait.matches ? "flex" : "none"; };
+    box.append(phone, text);
+    document.body.append(box);
+    portrait.addEventListener("change", update);
+    update();
+  }
+
   // Chạy trong <head>. Trả về {kind, script, ready, watch}: ready xong thì mới được dựng khung vẽ và khởi động game.
   function boot(hasMobile) {
     const kind = hasMobile
@@ -58,6 +83,9 @@
     const play = session(storage), died = play.died();
     root.addEventListener("pagehide", play.end);
     root.addEventListener("pageshow", (e) => { if (e.persisted) play.begin(); });
+    // Chạm lúc nào mà chưa toàn màn hình thì xin lúc đó, kể cả khi vừa lỡ thoát ra bằng nút quay lại.
+    root.addEventListener("touchend", () => goFull(document, root.screen), true);
+    root.addEventListener("DOMContentLoaded", () => rotateHint(matchMedia("(orientation: portrait)")));
     const ready = !died ? Promise.resolve() : new Promise((go) => {
       root.addEventListener("DOMContentLoaded", () => overlay("Lần trước game bị tắt giữa chừng",
         "Có thể điện thoại thiếu bộ nhớ. Hãy đóng bớt ứng dụng và thẻ khác rồi chơi lại.", "Chơi lại", go));
@@ -78,7 +106,7 @@
     };
   }
 
-  const api = { choose, config, capDpr, session, boot, MAX_DPR };
+  const api = { choose, config, capDpr, session, goFull, boot, MAX_DPR };
   if (typeof module !== "undefined") {
     module.exports = api;
   } else {

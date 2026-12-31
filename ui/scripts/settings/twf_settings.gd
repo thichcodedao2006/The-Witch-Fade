@@ -110,9 +110,22 @@ static func apply_all() -> void:
 	apply_audio()
 	apply_keybinds()
 
+## Trên điện thoại, trang web tự lên toàn màn hình khi chạm (tools/web_export/pick_build.js). Game mà đặt lại
+## chế độ "Cửa sổ" thì mỗi lần chỉnh Cài đặt lại bị đẩy ra khỏi toàn màn hình.
+static func controls_window() -> bool:
+	return not MobileWeb.active()
+
 static func apply_video() -> void:
 	if Engine.is_editor_hint():
 		return
+	if controls_window():
+		_apply_window()
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if bool(get_value("video", "vsync")) else DisplayServer.VSYNC_DISABLED)
+	MobileWeb.limit_fps(FPS_LIMITS[clampi(int(get_value("video", "fps_limit")), 0, FPS_LIMITS.size() - 1)])
+	_apply_brightness_all()
+	_apply_particles_all()
+
+static func _apply_window() -> void:
 	var mode := int(get_value("video", "window_mode"))
 	match mode:
 		1: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
@@ -127,10 +140,6 @@ static func apply_video() -> void:
 			if DisplayServer.window_get_size() != res:
 				DisplayServer.window_set_size(res)
 				DisplayServer.window_set_position(usable.position + (usable.size - res) / 2)
-	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if bool(get_value("video", "vsync")) else DisplayServer.VSYNC_DISABLED)
-	MobileWeb.limit_fps(FPS_LIMITS[clampi(int(get_value("video", "fps_limit")), 0, FPS_LIMITS.size() - 1)])
-	_apply_brightness_all()
-	_apply_particles_all()
 
 static func apply_audio() -> void:
 	for key in AUDIO_BUSES.keys():

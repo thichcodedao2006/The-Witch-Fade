@@ -1,6 +1,7 @@
 ## Menu Cài đặt trong game (Esc): tab Âm thanh + Điều khiển, nút về Main Menu.
 ## Esc chỉ bật menu khi không có UI / hội thoại / cutscene nào khác đang mở (xem _can_open).
 ## UI nào mở lên mà KHÔNG đổi GameState (shop, câu cá, hướng dẫn) thì add_to_group(BLOCKER_GROUP).
+## Chơi bằng cảm ứng thì trang Điều khiển là hướng dẫn các nút trên màn hình (TWFTouchGuide).
 ## Mọi thay đổi có hiệu lực ngay, lưu vào user://settings.cfg khi đóng menu.
 class_name TWFGameSettings
 extends Control
@@ -24,6 +25,10 @@ const BIND_GROUPS := [
 	["Mở sổ & bản đồ", [[&"open_book", "Sổ phù thủy"], [&"open_map", "Bản đồ"]]],
 	["Giao diện", [[&"toggle_hud", "Ẩn / hiện HUD"]]],
 ]
+
+## Phần của trang Điều khiển chỉ có nghĩa khi chơi bằng phím chuột.
+const KEYBOARD_ONLY: Array[NodePath] = [^"Controls/DropCap", ^"Controls/TitleRest", ^"Controls/Rule",
+	^"Controls/Binds", ^"Controls/Message", ^"Controls/Buttons/Defaults"]
 
 @export var music_sample: AudioStream
 ## Mục "Chuột" (độ nhạy, đảo trục Y, ô thử) ở trang Điều khiển. Tạm ẩn: game ngắm theo vị trí con trỏ
@@ -56,6 +61,7 @@ const BIND_GROUPS := [
 @onready var modal: Control = $Modal
 @onready var toast: Label = $Toast
 
+var _touch_guide: TWFTouchGuide
 var _syncing := false
 var _tween: Tween
 var _toast_tween: Tween
@@ -119,6 +125,18 @@ func _ready() -> void:
 		_show_toast("Đã trả về mặc định."))
 	($Modal/Box/VBox/Buttons/Stay as Button).pressed.connect(_close_modal)
 	($Modal/Box/VBox/Buttons/Go as Button).pressed.connect(_go_main_menu)
+	TWFTouch.add_listener(_refresh_touch_guide)
+	_refresh_touch_guide()
+
+func _exit_tree() -> void:
+	TWFTouch.remove_listener(_refresh_touch_guide)
+
+func _refresh_touch_guide() -> void:
+	var touch := TWFTouch.is_active()
+	for path in KEYBOARD_ONLY:
+		(get_node(path) as CanvasItem).visible = not touch
+	if _touch_guide:
+		_touch_guide.visible = touch
 
 # ---------------------------------------------------------------- mở / đóng
 ## Không có bảng, hội thoại hay cutscene nào khác đang chiếm màn hình.
@@ -181,6 +199,11 @@ func _show_tab(tab: String) -> void:
 	book.active_tab = tab
 	page_audio.visible = tab == TAB_AUDIO
 	page_ctrl.visible = tab == TAB_CTRL
+	if tab == TAB_CTRL and TWFTouch.is_active() and _touch_guide == null:
+		_touch_guide = TWFTouchGuide.new()          # chỉ dựng khi cần: hầu hết lượt chơi không mở trang này
+		_touch_guide.name = "TouchGuide"
+		page_ctrl.add_child(_touch_guide)
+		page_ctrl.move_child(_touch_guide, 0)
 	if tab != TAB_CTRL:
 		_wait.clear()
 		_refresh_binds()

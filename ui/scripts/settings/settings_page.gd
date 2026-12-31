@@ -38,6 +38,8 @@ func _ready() -> void:
 	($Book/TitlePanel/Title as Label).text = "Cài đặt"
 	TWFSettings.ensure_loaded(get_tree())
 	_fill_options()
+	for path in ["Left/Rows/WindowMode", "Left/Rows/Resolution"]:
+		(get_node(path) as CanvasItem).visible = TWFSettings.controls_window()
 	_sync_from_settings()
 	opt_window.item_selected.connect(func(i): _apply_setting("video", "window_mode", i); opt_res.disabled = i != 0)
 	opt_res.item_selected.connect(func(i): _apply_setting("video", "resolution", i))
@@ -96,7 +98,7 @@ func open() -> void:
 	if _tween: _tween.kill()
 	_tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_tween.tween_property(self, "modulate:a", 1.0, 0.22)
-	opt_window.grab_focus.call_deferred()
+	(opt_window if opt_window.is_visible_in_tree() else btn_done).grab_focus.call_deferred()
 
 func close() -> void:
 	if not visible:
