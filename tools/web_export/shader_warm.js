@@ -15,14 +15,32 @@
 
   // Tiến độ dịch trước, để màn hình nạp của game chờ dịch xong rồi mới cho chơi (scripts/utils/web_shader_wait.gd).
   // idle: chưa khởi động (không có gì để chờ). loading: đang tải gói. warming: đang dịch. done: xong, hoặc không dịch được.
-  const status = { phase: "idle", total: 0, left: 0 };
+  // serial: máy không dịch song song được, dịch lần lượt theo khu; khi đó tiến độ chỉ tính shader của khu sắp vào.
+  const status = { phase: "idle", total: 0, left: 0, area: null, zone: null, mark: "", gl: null, waitFor: null, downloaded: false };
   function progress() {
     if (status.phase === "loading") return 0;
+    if (status.phase === "serial") {
+      const left = status.area ? status.gl.shaderWarmLeft(status.waitFor([status.area])) : 0;
+      status.total = Math.max(status.total, left);
+      return left ? (status.total - left) / status.total : 1;
+    }
     if (status.phase !== "warming" || status.total === 0) return 1;
     return (status.total - status.left) / status.total;
   }
 
-  // Bọc các lệnh WebGL của khung vẽ. onMiss(d) được gọi khi phải dịch một nguồn chưa có trong gói.
+  // Game báo sắp vào khu nào (tên file scene), lúc màn hình nạp đang che.
+  function enter(area) {
+    Object.assign(status, { area, zone: area === null ? null : area + status.mark });
+    if (status.phase === "serial") status.total = 0;
+  }
+
+  // Trang báo đã tải xong game: engine sắp khởi động trên cùng luồng này, máy dịch chậm phải nhường cho nó.
+  function downloaded(done = true) {
+    status.downloaded = done;
+  }
+
+  // Bọc các lệnh WebGL của khung vẽ. onMiss(d, n, khu) được gọi khi phải dịch một nguồn chưa có trong gói, khi cần nhiều
+  // bản hơn gói đã biết, hoặc khi gói chưa ghi rằng khu đang chơi dùng tới nó.
   function install(gl, onMiss) {
     const real = {};
     const pool = new Map(); // khóa nguồn → các chương trình đã dịch, đang rảnh
@@ -35,6 +53,13 @@
     // Nhiều vật liệu chỉ khác cách lọc ảnh sinh ra cùng một shader, nên game có thể giữ cùng lúc vài bản giống hệt.
     const live = new Map(); // khóa nguồn → số bản game đang giữ
     const copies = new Map(); // khóa nguồn → số bản gói cho dịch sẵn (n), hoặc đã báo cần
+    const zones = new Map(); // khóa nguồn → các khu đã biết là dùng tới nó
+    const zonesOf = (key) => zones.get(key) || zones.set(key, new Set()).get(key);
+    let playing = false; // Godot đã xin shader đầu tiên
+    // Dùng chung một chương trình cho mọi vật liệu cùng nguồn (khóa nguồn → chương trình thật, giữ tới hết phiên). Được
+    // vì Godot đặt lại mọi uniform mỗi khi đổi vật liệu. Chỉ bật trên máy dịch chậm: máy tính giữ cách cũ.
+    let shared = null;
+    gl.shaderWarmShare = () => { shared = shared || new Map(); };
     const wrap = (name, f) => {
       real[name] = gl[name].bind(gl);
       gl[name] = f;
@@ -91,13 +116,23 @@
       const d = { s: i.shaders.map((s) => [shaders.get(s).type, shaders.get(s).text]), a: i.a, v: i.v };
       i.key = keyOf(d);
       live.set(i.key, (live.get(i.key) || 0) + 1);
-      const ready = pool.get(i.key)?.pop();
+      playing = true;
+      const fresh = status.zone !== null && !zonesOf(i.key).has(status.zone);
+      if (fresh) zonesOf(i.key).add(status.zone);
+      const report = (n) => {
+        copies.set(i.key, Math.max(n, copies.get(i.key) || 0));
+        if (onMiss) onMiss(d, copies.get(i.key), status.zone);
+      };
+      const ready = shared?.get(i.key) || pool.get(i.key)?.pop();
       if (ready) {
+        shared?.set(i.key, ready);
+        if (fresh) report(live.get(i.key));
         alias.set(p, ready);
         return undefined;
       }
       i.shaders.forEach(compileNow);
       real.linkProgram(p);
+      shared?.set(i.key, p);
       // Còn xếp hàng: Godot cần trước nên tự dịch luôn, bớt một bản khỏi hàng. Cái đó đã có trong gói, không báo thiếu.
       const waiting = queue.get(i.key);
       if (waiting) {
@@ -106,18 +141,18 @@
       }
       // Không có sẵn bản nào: báo số bản game đang cần cùng lúc, nếu nhiều hơn gói đã biết (nguồn lạ: 0 bản).
       const need = live.get(i.key);
-      if (onMiss && !waiting && need > (copies.get(i.key) || 0)) {
-        copies.set(i.key, need);
-        onMiss(d, need);
-      }
+      if (onMiss && ((!waiting && need > (copies.get(i.key) || 0)) || fresh)) report(need);
       return undefined;
     });
     wrap("deleteProgram", (p) => {
       const i = p && programs.get(p);
       if (!i || !i.key) return real.deleteProgram(p);
       live.set(i.key, live.get(i.key) - 1);
-      if (!pool.has(i.key)) pool.set(i.key, []);
-      pool.get(i.key).push(alias.get(p) || p);
+      const kept = alias.get(p) || p;
+      if (shared?.get(i.key) !== kept) {
+        if (!pool.has(i.key)) pool.set(i.key, []);
+        pool.get(i.key).push(kept);
+      }
       if (alias.has(p)) {
         alias.delete(p);
         real.deleteProgram(p);
@@ -147,6 +182,7 @@
       real.linkProgram(p); // không hỏi kết quả: hỏi là phải chờ
       const key = keyOf(d);
       copies.set(key, Math.max(copies.get(key) || 0, d.n || 1));
+      for (const z of d.z || []) zonesOf(key).add(z);
       if (!pool.has(key)) pool.set(key, []);
       pool.get(key).push(p);
       return p;
@@ -156,16 +192,22 @@
         const key = keyOf(d);
         if (queue.has(key)) continue;
         queue.set(key, { d, left: d.n || 1 });
+        for (const z of d.z || []) zonesOf(key).add(z);
         queued += d.n || 1;
       }
     };
     gl.shaderWarmPending = () => queued > 0;
-    gl.shaderWarmLeft = () => queued;
-    gl.shaderWarmNext = () => {
-      for (const [key, w] of queue) {
-        queued--;
-        if (--w.left === 0) queue.delete(key);
-        return gl.shaderWarm(w.d);
+    gl.shaderWarmPlaying = () => playing;
+    // inZones: chỉ tính những khu này, theo thứ tự ưu tiên. Bỏ trống: cả hàng.
+    const waitingIn = (zone) => [...queue].filter(([, w]) => zone === null || (w.d.z || []).includes(zone));
+    gl.shaderWarmLeft = (inZones) => (inZones ? inZones.flatMap(waitingIn).reduce((n, [, w]) => n + w.left, 0) : queued);
+    gl.shaderWarmNext = (inZones = [null]) => {
+      for (const zone of inZones) {
+        for (const [key, w] of zone === null ? queue : waitingIn(zone)) {
+          queued--;
+          if (--w.left === 0) queue.delete(key);
+          return gl.shaderWarm(w.d);
+        }
       }
       return null;
     };
@@ -176,6 +218,7 @@
   }
 
   // Các nguồn giống nhau tới 95%: lưu mỗi dòng một lần. n: số bản game cần cùng lúc (không ghi khi chỉ 1 bản).
+  // z: những khu dùng tới (tên file scene, "menu" cho menu chính); chưa biết thì không ghi.
   function pack(list) {
     const lines = [], at = new Map(), seen = new Map(), programs = [];
     const id = (line) => {
@@ -187,10 +230,12 @@
       if (seen.has(key)) {
         const q = seen.get(key);
         if (n > (q.n || 1)) q.n = n;
+        if (d.z) q.z = [...new Set([...(q.z || []), ...d.z])];
         continue;
       }
       const q = { s: d.s.map(([type, text]) => [type, text.split("\n").map(id)]), a: d.a, v: d.v };
       if (n > 1) q.n = n;
+      if (d.z) q.z = d.z;
       seen.set(key, q);
       programs.push(q);
     }
@@ -199,7 +244,7 @@
 
   function unpack(p) {
     return p.programs.map((d) => ({ s: d.s.map(([type, ids]) => [type, ids.map((i) => p.lines[i]).join("\n")]), a: d.a, v: d.v,
-      ...(d.n > 1 ? { n: d.n } : {}) }));
+      ...(d.n > 1 ? { n: d.n } : {}), ...(d.z ? { z: d.z } : {}) }));
   }
 
   // Đúng các tham số Godot dùng khi mở khung vẽ: lần gọi sau của Godot sẽ nhận lại chính khung này.
@@ -212,15 +257,44 @@
   const POLL_MS = 8;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  // Dịch trước cả danh sách, nhỏ giọt. wait(ms) để kiểm thử thay được.
-  async function warmGently(gl, list, { limit = LIMIT, wait = sleep } = {}) {
-    // Có phần mở rộng này thì hỏi "xong chưa" không phải chờ. Không có thì không giữ được nhịp: gửi cả gói là màn hình
-    // đầu phải chờ dịch hết, nên thôi không dịch trước, Godot tự dịch như khi không có gói.
-    const ext = gl.getExtension("KHR_parallel_shader_compile");
-    if (!ext) {
-      status.phase = "done";
-      return;
+  // Máy không dịch song song (điện thoại GPU Mali): mỗi shader khoảng 0,2 giây và phải chờ từng cái, nên chỉ dịch
+  //  - lúc trang còn đang tải game: những cái của menu và map đầu;
+  //  - lúc màn hình nạp che: những cái của khu sắp vào (enter()).
+  // Mỗi lượt tối đa SLICE_MS rồi nhường cho trang vẽ; màn hình nạp chỉ cần nhích thanh tiến độ nên được AREA_SLICE_MS.
+  // Lúc đang chơi thì không dịch gì.
+  const SLICE_MS = 100, AREA_SLICE_MS = 600, REST_MS = 16, IDLE_MS = 60;
+  const FIRST = ["menu", "wood"];
+  // Khu kèm dấu "!" (ghi khi chạy thử gói điện thoại) là những shader game thật sự vẽ tới ở khu đó, không kể hiệu ứng ẩn
+  // mà bản máy tính làm nóng sẵn. Có danh sách ấy thì chỉ chờ nó; hiệu ứng ẩn để Godot tự dịch khi xuất hiện.
+  const needed = (list) => {
+    const known = new Set(list.flatMap((d) => d.z || []));
+    return (areas) => areas.map((a) => (known.has(a + "!") ? a + "!" : a));
+  };
+  async function warmSerially(gl, list, { wait, now = () => performance.now(), slice = SLICE_MS, areaSlice = AREA_SLICE_MS, first = FIRST }) {
+    gl.shaderWarmShare();
+    gl.shaderWarmQueue(list.filter((d) => d.z && d.z.length).map((d) => ({ ...d, n: 1 })));
+    Object.assign(status, { phase: "serial", total: 0, gl, waitFor: needed(list) });
+    while (gl.shaderWarmPending()) {
+      const zones = status.waitFor(status.area ? [status.area] : status.downloaded || gl.shaderWarmPlaying() ? [] : first);
+      const start = now();
+      let any = false;
+      const most = status.area ? areaSlice : slice;
+      for (let p; now() - start < most && (p = gl.shaderWarmNext(zones));) {
+        gl.getProgramParameter(p, gl.LINK_STATUS); // hỏi là chờ dịch xong, nên mới đo được thời gian
+        any = true;
+      }
+      await wait(any ? REST_MS : IDLE_MS);
     }
+    status.phase = "done";
+  }
+
+  // Dịch trước cả danh sách, nhỏ giọt. wait(ms) để kiểm thử thay được.
+  // drawn: gói điện thoại (khu kèm "!"). Hai gói đặt đồ họa khác nhau nên shader khác nhau; nguồn chưa rõ khu thì gói nào cũng dịch.
+  async function warmGently(gl, whole, { limit = LIMIT, wait = sleep, drawn = false, ...serial } = {}) {
+    const list = whole.filter((d) => !d.z || d.z.some((z) => z.endsWith("!") === drawn));
+    // Có phần mở rộng này thì hỏi "xong chưa" không phải chờ, nên giữ được nhịp trong lúc game vẫn chạy.
+    const ext = gl.getExtension("KHR_parallel_shader_compile");
+    if (!ext) return warmSerially(gl, list, { wait, ...serial });
     gl.shaderWarmQueue(list);
     Object.assign(status, { phase: "warming", total: gl.shaderWarmLeft(), left: gl.shaderWarmLeft() });
     let busy = [];
@@ -247,17 +321,21 @@
     return unpack(JSON.parse(new TextDecoder().decode(data)));
   }
 
-  async function boot(canvas, url) {
+  // drawn: gói điện thoại, không làm nóng hiệu ứng ẩn, nên shader nào được xin cũng là thứ thật sự vẽ tới.
+  async function boot(canvas, url, { drawn = false } = {}) {
     const gl = canvas.getContext("webgl2", CONTEXT);
     if (!gl) return;
+    if (root.GLCache) root.GLCache.install(gl);
     // Godot bật mọi phần mở rộng trước khi dịch; bật sau thì nguồn đã dịch có thể không hợp lệ.
     for (const e of gl.getSupportedExtensions()) {
       if (!/lose_context|debug/.test(e)) gl.getExtension(e);
     }
     install(gl, /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? recorder() : null);
-    status.phase = "loading";
+    if (!gl.getExtension("KHR_parallel_shader_compile")) gl.shaderWarmShare();
+    status.mark = drawn ? "!" : "";
+    Object.assign(status, { phase: "loading", zone: "menu" + status.mark });
     try {
-      await warmGently(gl, await readPack(await (await fetch(url)).arrayBuffer()));
+      await warmGently(gl, await readPack(await (await fetch(url)).arrayBuffer()), { drawn });
     } catch (e) {
       status.phase = "done";
       console.warn("Không dịch trước được shader, game vẫn chạy nhưng vào map lần đầu sẽ lâu:", e);
@@ -267,9 +345,9 @@
   // Chạy thử tại máy: gửi nguồn chưa có trong gói cho serve.py ghi lại.
   function recorder() {
     let waiting = [], off = false;
-    return (d, n) => {
+    return (d, n, zone) => {
       if (off) return;
-      if (waiting.push(n > 1 ? { ...d, n } : d) === 1) {
+      if (waiting.push({ ...d, ...(n > 1 ? { n } : {}), ...(zone ? { z: [zone] } : {}) }) === 1) {
         setTimeout(() => {
           const list = waiting;
           waiting = [];
@@ -279,7 +357,7 @@
     };
   }
 
-  const api = { install, warm, warmGently, readPack, pack, unpack, boot, progress };
+  const api = { install, warm, warmGently, readPack, pack, unpack, boot, progress, enter, downloaded };
   if (typeof module !== "undefined") {
     module.exports = api;
   } else {

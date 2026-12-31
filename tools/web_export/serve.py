@@ -32,7 +32,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         body = self.rfile.read(int(self.headers["Content-Length"]))
         with LOCK:
             added = shader_pack.add(json.loads(body))
-        print("Ghi vào shaders.json.gz: %d shader mới hoặc cần thêm bản" % added, flush=True)
+        print("Ghi vào shaders.json.gz: %d shader mới, cần thêm bản hoặc thêm khu" % added, flush=True)
         self.send_response(204)
         self.end_headers()
 
