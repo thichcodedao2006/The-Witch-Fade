@@ -36,7 +36,7 @@ touch_text = "Đây là [hl]túi đồ[/hl]. [key]Chạm[/key] vào một món �
 script = ExtResource("2_step")
 targets = Array[String](["WitchBook/FocusPoint/QuickUseOverview"])
 allow_hidden = true
-text = "[key]Kéo[/key] bình thuốc hay vật phẩm tiêu hao thả vào các ô này, rồi trong trận nhấn [key]Q[/key] hoặc [key]E[/key] để [hl]dùng nhanh[/hl] mà không cần mở sổ."
+text = "[key]Kéo[/key] bình thuốc hay vật phẩm tiêu hao thả vào các ô này, rồi trong trận nhấn [key]1[/key] hoặc [key]2[/key] để [hl]dùng nhanh[/hl] mà không cần mở sổ."
 touch_text = "[key]Kéo[/key] bình thuốc hay vật phẩm tiêu hao thả vào các ô này, rồi trong trận [key]chạm[/key] hai ô giữa cạnh dưới để [hl]dùng nhanh[/hl] mà không cần mở sổ."
 
 [resource]

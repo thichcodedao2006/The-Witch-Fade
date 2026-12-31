@@ -11,11 +11,23 @@
 script = ExtResource("2_step")
 text = "Khoan đã. Trước khi ngươi lao đi, ta cần chắc rằng ngươi hiểu những thứ mình đang mang theo. Kẻ ký khế ước với ta mà gục ngã vì ngu ngốc thì ta cũng chẳng thu về được gì."
 
+[sub_resource type="Resource" id="Step_touch_move"]
+script = ExtResource("2_step")
+targets = Array[String](["TouchControls/Play/Joystick"])
+text = "Đây là [hl]cần di chuyển[/hl]. [key]Đẩy[/key] về phía nào, ngươi đi về phía đó. [key]Đẩy sát viền[/key] thì ngươi chạy."
+touch_only = true
+
+[sub_resource type="Resource" id="Step_touch_dash"]
+script = ExtResource("2_step")
+targets = Array[String](["TouchControls/Play/Dash"])
+text = "Nút này để [hl]lướt né[/hl]. Thấy đòn sắp giáng xuống thì [key]chạm[/key], ngươi sẽ lướt theo hướng đang đi."
+touch_only = true
+
 [sub_resource type="Resource" id="Step_bars"]
 script = ExtResource("2_step")
 targets = Array[String](["Root/PlayerFrame/Bars/HP", "Root/PlayerFrame/Bars/Mana", "Root/PlayerFrame/Bars/Stamina", "Root/PlayerFrame/Bars/HPLabel", "Root/PlayerFrame/Bars/ManaLabel", "Root/PlayerFrame/Bars/StaminaLabel"])
 text = "Đây là thể trạng của ngươi. Thanh trên cùng là [hl]Máu[/hl] — cạn là ngươi gục ngã. Thanh giữa là [hl]Mana[/hl], thứ ngươi đốt để thi triển phép. Thanh dưới cùng là [hl]Thể lực[/hl], hao đi khi ngươi chạy nhanh bằng [key]Shift[/key] hoặc lướt né bằng [key]Space[/key]."
-touch_text = "Đây là thể trạng của ngươi. Thanh trên cùng là [hl]Máu[/hl] — cạn là ngươi gục ngã. Thanh giữa là [hl]Mana[/hl], thứ ngươi đốt để thi triển phép. Thanh dưới cùng là [hl]Thể lực[/hl], hao đi khi ngươi [key]đẩy cần sát viền[/key] để chạy nhanh hoặc bấm [key]nút lướt né[/key]."
+touch_text = "Đây là thể trạng của ngươi. Thanh trên cùng là [hl]Máu[/hl] — cạn là ngươi gục ngã. Thanh giữa là [hl]Mana[/hl], thứ ngươi đốt để thi triển phép. Thanh dưới cùng là [hl]Thể lực[/hl], hao đi khi ngươi chạy nhanh hoặc lướt né."
 
 [sub_resource type="Resource" id="Step_level"]
 script = ExtResource("2_step")
@@ -28,11 +40,22 @@ targets = Array[String](["Root/SkillBar/Orb", "Root/SkillBar/KeyLMB"])
 text = "Đây là [hl]đòn đánh thường[/hl]. Nhấn [key]Chuột trái[/key] để tung đòn về phía [hl]con trỏ chuột[/hl], giữ chuột để đánh liên tục. Đánh dồn thành chuỗi thì [hl]đòn cuối chuỗi[/hl] sẽ mạnh nhất."
 touch_text = "Đây là [hl]đòn đánh thường[/hl]. Chạm [key]quả cầu lớn[/key] để tung đòn, đòn tự nhắm [hl]kẻ địch gần nhất[/hl]; giữ để đánh liên tục. Đánh dồn thành chuỗi thì [hl]đòn cuối chuỗi[/hl] sẽ mạnh nhất."
 
+[sub_resource type="Resource" id="Step_touch_swap"]
+script = ExtResource("2_step")
+targets = Array[String](["TouchControls/Play/Swap"])
+text = "[hl]Quả cầu nhỏ[/hl] này cho biết hệ kế tiếp. [key]Chạm[/key] để đổi đòn đánh thường sang hệ đó, hoặc [key]giữ[/key] để mở [hl]vòng Ngũ hành[/hl] mà chọn."
+touch_only = true
+
 [sub_resource type="Resource" id="Step_slots"]
 script = ExtResource("2_step")
 targets = Array[String](["Root/SkillBar/Slot1", "Root/SkillBar/Slot2", "Root/SkillBar/Slot3", "Root/SkillBar/Slot4"])
 text = "Bốn ô này chứa [hl]phép[/hl] ngươi mang theo, dùng bằng phím [key]Q[/key] [key]E[/key] [key]R[/key] [key]C[/key]. Phép mới học và gắn vào ô trong [hl]Cây kỹ năng[/hl] — mở Sổ phù thủy bằng phím [key]Tab[/key]."
 touch_text = "Bốn ô này chứa [hl]phép[/hl] ngươi mang theo, [key]chạm[/key] để tự ngắm, [key]kéo[/key] để ngắm tay, kéo vào [key]vòng X[/key] để hủy. Phép mới học và gắn vào ô trong [hl]Cây kỹ năng[/hl] — chạm [key]cuốn sách[/key] cạnh bản đồ để mở Sổ phù thủy."
+
+[sub_resource type="Resource" id="Step_touch_interact"]
+script = ExtResource("2_step")
+text = "Lại gần người, cây thuốc hay vật lạ, một [hl]dòng chữ[/hl] sẽ nổi lên. [key]Chạm[/key] vào dòng đó để nói chuyện, nhặt hoặc xem xét."
+touch_only = true
 
 [sub_resource type="Resource" id="Step_minimap"]
 script = ExtResource("2_step")
@@ -43,6 +66,7 @@ touch_text = "Còn đây là [hl]bản đồ[/hl] quanh ngươi. [hl]Chấm đ�
 [sub_resource type="Resource" id="Step_outro"]
 script = ExtResource("2_step")
 text = "Vậy thôi. Giờ thì đi — năng lượng Mộc sẽ không tự tìm đến ngươi."
+touch_text = "Vậy thôi. Quên nút nào thì chạm [key]ba gạch[/key], mở trang [hl]Điều khiển[/hl] mà xem lại. Giờ thì đi — năng lượng Mộc sẽ không tự tìm đến ngươi."
 
 [resource]
 script = ExtResource("1_seq")
@@ -50,5 +74,5 @@ id = &"hud_intro"
 done_flag = "tutorial.hud_intro"
 portrait = ExtResource("3_neutral")
 talk_frames = Array[Texture2D]([ExtResource("4_talk0"), ExtResource("5_talk1"), ExtResource("6_talk2")])
-steps = Array[ExtResource("2_step")]([SubResource("Step_intro"), SubResource("Step_bars"), SubResource("Step_level"), SubResource("Step_basic"), SubResource("Step_slots"), SubResource("Step_minimap"), SubResource("Step_outro")])
+steps = Array[ExtResource("2_step")]([SubResource("Step_intro"), SubResource("Step_touch_move"), SubResource("Step_touch_dash"), SubResource("Step_bars"), SubResource("Step_level"), SubResource("Step_basic"), SubResource("Step_touch_swap"), SubResource("Step_slots"), SubResource("Step_touch_interact"), SubResource("Step_minimap"), SubResource("Step_outro")])
 panel_placement = 1

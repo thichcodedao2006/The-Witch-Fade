@@ -53,7 +53,7 @@ text = "Trên cây có ba loại nút: [hl]học phép mới[/hl], [hl]nâng ph�
 script = ExtResource("2_step")
 targets = Array[String](["WitchBook/FocusPoint/SkillSlotOverview"])
 allow_hidden = true
-text = "Đây là [hl]thanh kỹ năng[/hl] mang ra trận, ứng với phím [key]1[/key] [key]2[/key] [key]3[/key] [key]4[/key]. [key]Kéo[/key] phép đã học từ cây thả vào ô để mang theo — phép của [hl]nhiều hệ[/hl] mang chung được. Kéo giữa các ô để [hl]đổi chỗ[/hl], thả đè lên ô có phép thì phép cũ bị gỡ, [key]Chuột phải[/key] để gỡ. Ô thứ tư chỉ dành cho [hl]Tối thượng[/hl]."
+text = "Đây là [hl]thanh kỹ năng[/hl] mang ra trận, ứng với phím [key]Q[/key] [key]E[/key] [key]R[/key] [key]C[/key]. [key]Kéo[/key] phép đã học từ cây thả vào ô để mang theo — phép của [hl]nhiều hệ[/hl] mang chung được. Kéo giữa các ô để [hl]đổi chỗ[/hl], thả đè lên ô có phép thì phép cũ bị gỡ, [key]Chuột phải[/key] để gỡ. Ô thứ tư chỉ dành cho [hl]Tối thượng[/hl]."
 touch_text = "Đây là [hl]thanh kỹ năng[/hl] mang ra trận, ứng với bốn nút tròn quanh quả cầu lớn. [key]Kéo[/key] phép đã học từ cây thả vào ô để mang theo — phép của [hl]nhiều hệ[/hl] mang chung được. Kéo giữa các ô để [hl]đổi chỗ[/hl], thả đè lên ô có phép thì phép cũ bị gỡ. Ô thứ tư chỉ dành cho [hl]Tối thượng[/hl]."
 
 [sub_resource type="Resource" id="Step_base"]

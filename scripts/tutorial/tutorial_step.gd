@@ -18,5 +18,7 @@ extends Resource
 @export_multiline var text := ""
 ## Lời thoại khi chơi bằng cảm ứng (không có phím, chuột). Để trống = dùng text.
 @export_multiline var touch_text := ""
+## Chỉ chiếu khi chơi bằng cảm ứng (nút mà bản phím chuột không có, vd. cần di chuyển).
+@export var touch_only := false
 ## Ảnh chân dung cho bước này (để trống = ảnh mặc định của TutorialSequence).
 @export var portrait: Texture2D
