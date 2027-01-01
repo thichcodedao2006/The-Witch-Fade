@@ -1,0 +1,8 @@
+{
+  "_palette": { "path": "res://assets/characters/horse/spritesheets_idx/palette.png", "colors": [24] },
+  "horse_idle.png": { "src": "res://assets/characters/horse/spritesheets/horse_idle.png", "row": 0, "src_cell": [192, 192], "cell": [114, 126], "origin": [39, 33], "offset_delta": [0, 0] },
+  "horse_walk.png": { "src": "res://assets/characters/horse/spritesheets/horse_walk.png", "row": 0, "src_cell": [192, 192], "cell": [114, 138], "origin": [39, 27], "offset_delta": [0, 0] },
+  "horse_drink.png": { "src": "res://assets/characters/horse/spritesheets/horse_drink.png", "row": 0, "src_cell": [192, 192], "cell": [120, 126], "origin": [36, 33], "offset_delta": [0, 0] },
+  "horse_graze.png": { "src": "res://assets/characters/horse/spritesheets/horse_graze.png", "row": 0, "src_cell": [192, 192], "cell": [114, 128], "origin": [39, 32], "offset_delta": [0, 0] },
+  "horse_gallop.png": { "src": "res://assets/characters/horse/spritesheets/horse_gallop.png", "row": 0, "src_cell": [192, 192], "cell": [170, 136], "origin": [11, 28], "offset_delta": [0, 0] }
+}

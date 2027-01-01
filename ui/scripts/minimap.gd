@@ -128,7 +128,7 @@ var _places := {}
 var _rings: Control
 ## Lớp vẽ mũi tên chỉ đường (con của Mask, trên cùng). Toạ độ = toạ độ Mask.
 var _arrows_layer: Control
-## [{pos: Vector2 (toạ độ Mask), angle: float, dist: float}]
+## [{pos: Vector2 (toạ độ Mask), angle: float, color: Color, dist: float}]
 var _arrows: Array = []
 
 ## Nhãn trong ô nhỏ cạnh hình bản đồ (ô vẽ sẵn trong khung): phím mở bản đồ;
@@ -165,7 +165,7 @@ func _draw_rings() -> void:
 		if not is_instance_valid(m) or not m.visible or not m.get_meta("ring", false):
 			continue
 		var center: Vector2 = m.position + m.texture.get_size() * 0.5 / zoom
-		draw_rings_at(_rings, center, ring_color, 1.0 / zoom)
+		draw_rings_at(_rings, center, ring_color * m.modulate, 1.0 / zoom)
 
 ## Vẽ bộ vòng sóng quanh một điểm. unit = số đơn vị toạ độ của `ci` ứng với 1 px màn hình.
 ## Dùng chung cho minimap và bản đồ lớn (TWFWorldMap).
@@ -326,6 +326,8 @@ func _update() -> void:
 			# Ngoài vòng: ẩn dấu, vẽ mũi tên ở mép chỉ về phía nó.
 			m.visible = false
 			_arrows.append({"pos": c + d.normalized() * radius, "angle": d.angle(),
+				# dấu có màu riêng (quest phụ) → mũi tên cùng màu vòng sóng của nó
+				"color": arrow_color if m.modulate == Color.WHITE else ring_color * m.modulate,
 				"dist": (m.get_meta("w") as Vector2).distance_to(_player)})
 			continue
 		m.visible = true
@@ -358,7 +360,7 @@ func _draw_arrows() -> void:
 		for q in pts:
 			out.append(center + (q - center) * (1.0 + arrow_outline * 2.0 / arrow_length))
 		_arrows_layer.draw_colored_polygon(out, arrow_outline_color)
-		_arrows_layer.draw_colored_polygon(pts, arrow_color)
+		_arrows_layer.draw_colored_polygon(pts, a["color"])
 		if show_distance and i == nearest and font:
 			var txt := "%d m" % roundi(a["dist"])
 			var sz := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, distance_font_size)

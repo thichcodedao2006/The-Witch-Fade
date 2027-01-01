@@ -63,6 +63,10 @@ func apply(data: StatusData, source: Node, stacks := 1, duration_mult := 1.0) ->
 		return
 
 	var duration := data.duration * duration_mult
+	if data.tags.has(&"poison"):
+		duration *= _source_stat(source, Constants.Stat.POISON_DURATION)
+	if data.tags.has(&"entangle"):
+		duration *= _source_stat(source, Constants.Stat.ENTANGLE_DURATION)
 	if is_boss:
 		duration *= data.boss_duration_mult
 	elif is_miniboss:
@@ -214,6 +218,8 @@ func _tick(s: ActiveStatus) -> void:
 	packet.skill_id = s.data.id
 	var dot_mult := 1.15 if (s.data.tags.has(&"burn") and has_any_tag(ENTANGLE_TAGS)) else 1.0
 	packet.power = s.data.damage_per_second * s.data.tick_interval * s.stacks * dot_mult
+	if s.data.tags.has(&"poison"):
+		packet.power *= _source_stat(packet.source, Constants.Stat.POISON_DAMAGE)
 	packet.element = s.data.element
 	packet.can_trigger_reaction = false
 	packet.apply_element_relation = false
@@ -254,6 +260,11 @@ func _spawn_vfx(s: ActiveStatus) -> void:
 	owner.add_child(sprite)
 	sprite.play(s.data.vfx_animation)
 	s.vfx = sprite
+
+## Chỉ số của người gây hiệu ứng (trang bị cộng thêm). Không có thì 1.0.
+func _source_stat(source: Node, stat: Constants.Stat) -> float:
+	var st := source.get_node_or_null("StatsComponent") as StatsComponent if is_instance_valid(source) else null
+	return st.get_value(stat) if st else 1.0
 
 func _find(node_name: StringName) -> Node:
 	return owner.get_node_or_null(NodePath(node_name)) if owner else null

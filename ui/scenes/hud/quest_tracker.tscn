@@ -11,7 +11,7 @@
 layout_mode = 3
 anchors_preset = 0
 offset_right = 470.0
-offset_bottom = 358.0
+offset_bottom = 404.0
 mouse_filter = 2
 script = ExtResource("1_x")
 
@@ -41,31 +41,6 @@ offset_bottom = 34.0
 mouse_filter = 2
 texture = ExtResource("3_x")
 
-[node name="Header" type="Control" parent="." unique_id=55358092]
-anchors_preset = 0
-offset_left = 30.0
-offset_top = 46.0
-offset_right = 390.0
-offset_bottom = 78.0
-mouse_filter = 2
-
-[node name="Icon" type="TextureRect" parent="Header" unique_id=1965311784]
-layout_mode = 0
-offset_right = 30.0
-offset_bottom = 30.0
-mouse_filter = 2
-texture = ExtResource("4_x")
-
-[node name="Text" type="Label" parent="Header" unique_id=856693734]
-layout_mode = 0
-offset_left = 38.0
-offset_top = -8.0
-offset_right = 478.0
-offset_bottom = 36.0
-theme_type_variation = &"TrackerKind"
-text = "NHIỆM VỤ CHÍNH"
-vertical_alignment = 1
-
 [node name="Key" type="TextureRect" parent="." unique_id=145089407]
 visible = false
 layout_mode = 0
@@ -86,31 +61,133 @@ text = "J"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Title" type="Label" parent="." unique_id=1714011731]
+[node name="Main" type="Control" parent="." unique_id=1500015839]
+anchors_preset = 0
+offset_top = 46.0
+offset_right = 470.0
+offset_bottom = 196.0
+mouse_filter = 2
+
+[node name="Header" type="Control" parent="Main" unique_id=55358092]
+anchors_preset = 0
+offset_left = 30.0
+offset_top = 0.0
+offset_right = 390.0
+offset_bottom = 32.0
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Main/Header" unique_id=1965311784]
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+mouse_filter = 2
+texture = ExtResource("4_x")
+
+[node name="Text" type="Label" parent="Main/Header" unique_id=856693734]
+layout_mode = 0
+offset_left = 38.0
+offset_top = -8.0
+offset_right = 478.0
+offset_bottom = 36.0
+theme_type_variation = &"TrackerKind"
+text = "NHIỆM VỤ CHÍNH"
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="Main" unique_id=1714011731]
 layout_mode = 0
 offset_left = 30.0
-offset_top = 82.0
+offset_top = 36.0
 offset_right = 440.0
-offset_bottom = 132.0
+offset_bottom = 86.0
 theme_type_variation = &"TrackerTitle"
 text = "Tên nhiệm vụ"
 vertical_alignment = 1
 text_overrun_behavior = 3
 
-[node name="Rule" type="TextureRect" parent="." unique_id=1722561751]
+[node name="Rule" type="TextureRect" parent="Main" unique_id=1722561751]
 layout_mode = 0
 offset_left = 30.0
-offset_top = 130.0
+offset_top = 84.0
 offset_right = 440.0
-offset_bottom = 140.0
+offset_bottom = 94.0
 mouse_filter = 2
 texture = ExtResource("6_x")
 
-[node name="Rows" type="VBoxContainer" parent="." unique_id=1246052194]
+[node name="Rows" type="VBoxContainer" parent="Main" unique_id=1246052194]
 layout_mode = 0
 offset_left = 22.0
-offset_top = 150.0
+offset_top = 104.0
 offset_right = 448.0
-offset_bottom = 334.0
+offset_bottom = 288.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Divider" type="TextureRect" parent="." unique_id=1500007920]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 208.0
+offset_right = 440.0
+offset_bottom = 218.0
+mouse_filter = 2
+texture = ExtResource("6_x")
+
+[node name="Side" type="Control" parent="." unique_id=1500023758]
+anchors_preset = 0
+offset_top = 230.0
+offset_right = 470.0
+offset_bottom = 380.0
+mouse_filter = 2
+
+[node name="Header" type="Control" parent="Side" unique_id=1500031677]
+anchors_preset = 0
+offset_left = 30.0
+offset_top = 0.0
+offset_right = 390.0
+offset_bottom = 32.0
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Side/Header" unique_id=1500039596]
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+mouse_filter = 2
+texture = ExtResource("4_x")
+
+[node name="Text" type="Label" parent="Side/Header" unique_id=1500047515]
+layout_mode = 0
+offset_left = 38.0
+offset_top = -8.0
+offset_right = 478.0
+offset_bottom = 36.0
+theme_type_variation = &"TrackerKind"
+text = "NHIỆM VỤ PHỤ"
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="Side" unique_id=1500055434]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 36.0
+offset_right = 440.0
+offset_bottom = 86.0
+theme_type_variation = &"TrackerTitle"
+text = "Tên nhiệm vụ"
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Rule" type="TextureRect" parent="Side" unique_id=1500063353]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 84.0
+offset_right = 440.0
+offset_bottom = 94.0
+mouse_filter = 2
+texture = ExtResource("6_x")
+
+[node name="Rows" type="VBoxContainer" parent="Side" unique_id=1500071272]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 104.0
+offset_right = 448.0
+offset_bottom = 288.0
 mouse_filter = 2
 theme_override_constants/separation = 0

@@ -436,6 +436,48 @@
    "cell": 160,
    "row": 0,
    "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_mount_back.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_mount_back.png",
+   "cell": 192,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_mount_front.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_mount_front.png",
+   "cell": 192,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_ride_gallop_back.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_ride_gallop_back.png",
+   "cell": 192,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_ride_gallop_front.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_ride_gallop_front.png",
+   "cell": 192,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_dismount_back.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_dismount_back.png",
+   "cell": 192,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/new_witch/spritesheets/new_witch_dismount_front.png",
+   "dst": "res://assets/characters/new_witch/spritesheets_idx/new_witch_dismount_front.png",
+   "cell": 192,
+   "row": 0,
+   "crop": "symmetric"
   }
  ]
 }

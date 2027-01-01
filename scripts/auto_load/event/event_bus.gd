@@ -35,7 +35,7 @@ signal gold_changed(inventory: Node, total: int, delta: int)
 signal quest_started(quest: QuestData)
 signal quest_progress_changed(quest: QuestData)
 signal quest_completed(quest: QuestData)
-signal quest_tracked_changed(quest: QuestData)   # null = không theo dõi gì
+signal quest_tracked_changed   # ô theo dõi chính hoặc phụ vừa đổi, hỏi lại QuestManager.get_tracked()
 
 # --- Exp ---
 ## Cộng XP cho Player. source: kẻ địch bị hạ, QuestData…
@@ -61,6 +61,8 @@ signal grill_action_requested(action: StringName, value: Variant)
 signal shop_opened(shop_data: ShopData, shop_camera: Node3D)
 signal shop_closed(shop_data: ShopData)
 ## Người chơi bấm vào cái cân của sạp thu mua cá / giao diện sạp vừa đóng. FishStallBinder (HUD) nghe và phát.
+## Thợ rèn mở lò (signal "forge:open" trong thoại). ForgeBinder trên HUD nghe.
+signal forge_opened
 signal fish_stall_opened
 signal fish_stall_closed
 

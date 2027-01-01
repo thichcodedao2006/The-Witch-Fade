@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/icon_loi_than_moc.png" id="icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"loi_than_moc"
+display_name = "Lõi Thần Mộc"
+description = "Trái tim của Mộc Hươu, đập chậm rãi như nhịp thở của rừng."
+icon = ExtResource("icon")
+can_discard = false

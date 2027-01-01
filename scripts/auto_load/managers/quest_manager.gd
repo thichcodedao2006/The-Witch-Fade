@@ -19,7 +19,12 @@ const F_READY := "quest.%s.ready"
 const F_DONE := "quest.%s.done"
 const F_KILL := "kill.%s"
 const F_REVEALED := "quest.%s.revealed"
-const F_TRACKED := "quest.tracked"   # String id, "" = người chơi chủ động bỏ theo dõi
+## Mỗi loại một ô theo dõi. String id, "" = đang trống / người chơi bỏ theo dõi.
+## Chưa có cờ (save cũ) = quest cùng loại nhận sớm nhất.
+const F_TRACKED: Dictionary[QuestData.Type, String] = {
+	QuestData.Type.MAIN: "quest.tracked.main",
+	QuestData.Type.SIDE: "quest.tracked.side",
+}
 const F_ORDER := "quest.%s.order"    # int: thứ tự nhận (1, 2, 3…), để chọn quest theo dõi tiếp theo
 const F_ORDER_SEQ := "quest.order_seq"
 
@@ -127,7 +132,7 @@ func reveal(id: StringName) -> void:
 		return
 	WorldState.set_flag(F_REVEALED % id, true)
 	EventBus.quest_progress_changed.emit(quest)      # để HUD vẽ lại
-	_auto_track_on_start(quest)                      # vừa lộ ra = vừa nhận → theo dõi luôn
+	_auto_track_on_start(quest)                      # vừa lộ ra = vừa nhận
 
 # =================== Điều khiển ===================
 
@@ -259,36 +264,41 @@ func _on_entity_died(entity: Node, _killer: Node) -> void:
 
 # =================== Theo dõi (HUD) ===================
 
-## Quest đang hiện trên HUD. null nếu không có hoặc quest đó không còn hợp lệ.
-func get_tracked() -> QuestData:
-	var id := StringName(str(WorldState.get_flag(F_TRACKED, "")))
-	if id == &"":
+## Quest loại này đang hiện trên HUD. null nếu ô trống hoặc quest đó không còn hợp lệ.
+func get_tracked(type: QuestData.Type) -> QuestData:
+	var id: Variant = WorldState.get_flag(F_TRACKED[type])
+	if id == null:
+		return _pick_fallback(type)
+	if str(id) == "":
 		return null
-	var quest := QuestDB.get_quest(id)
-	if quest == null or not is_active(id) or not is_shown(quest):
+	var quest := QuestDB.get_quest(StringName(str(id)))
+	if quest == null or not is_active(quest.id) or not is_shown(quest):
 		return null
 	return quest
 
-## Chọn quest hiện trên HUD. Truyền &"" để bỏ theo dõi.
+## Cho quest này vào ô theo dõi của loại nó, thay quest đang ở đó. Ô của loại kia giữ nguyên.
 func track(id: StringName) -> bool:
-	if id != &"":
-		var quest := QuestDB.get_quest(id)
-		if quest == null or not is_active(id) or not is_shown(quest):
-			push_warning("QuestManager: không thể theo dõi '%s'" % id)
-			return false
-	WorldState.set_flag(F_TRACKED, String(id))
-	EventBus.quest_tracked_changed.emit(get_tracked())
+	var quest := QuestDB.get_quest(id)
+	if quest == null or not is_active(id) or not is_shown(quest):
+		push_warning("QuestManager: không thể theo dõi '%s'" % id)
+		return false
+	_set_tracked(quest.type, quest)
 	return true
 
-## Quest thay thế khi quest đang theo dõi xong: nhiệm vụ chính trước, rồi nhiệm vụ phụ;
-## cùng loại thì quest nhận trước đi trước (F_ORDER). Save cũ chưa có thứ tự → xếp sau, theo id.
-func _pick_fallback() -> QuestData:
-	var shown := get_active().filter(func(q: QuestData): return is_shown(q))
+## Bỏ theo dõi: để trống ô của loại này.
+func untrack(type: QuestData.Type) -> void:
+	_set_tracked(type, null)
+
+func _set_tracked(type: QuestData.Type, quest: QuestData) -> void:
+	WorldState.set_flag(F_TRACKED[type], String(quest.id) if quest else "")
+	EventBus.quest_tracked_changed.emit()
+
+## Quest cùng loại nhận sớm nhất (F_ORDER). Save cũ chưa có thứ tự → xếp sau, theo id.
+func _pick_fallback(type: QuestData.Type) -> QuestData:
+	var shown := get_active().filter(func(q: QuestData): return q.type == type and is_shown(q))
 	if shown.is_empty():
 		return null
 	shown.sort_custom(func(a: QuestData, b: QuestData):
-		if a.type != b.type:
-			return a.type == QuestData.Type.MAIN
 		var oa := _order_of(a.id)
 		var ob := _order_of(b.id)
 		if oa != ob:
@@ -301,14 +311,16 @@ func _order_of(id: StringName) -> int:
 	var n := int(v) if typeof(v) in [TYPE_INT, TYPE_FLOAT] else 0
 	return n if n > 0 else 1 << 30
 
-## Nhận quest (chính hay phụ) → theo dõi ngay quest vừa nhận, kể cả khi đang theo dõi quest khác.
-## Lý do: nhận 1 trong 3 thử thách phụ của MQ-MOC-02 thì người chơi cần thấy ngay chấm đỏ nơi làm.
+## Nhận quest → chỉ tự theo dõi khi ô của loại đó đang trống; không giành ô của quest đang theo dõi.
 func _auto_track_on_start(quest: QuestData) -> void:
-	if is_active(quest.id) and is_shown(quest):
+	if not is_active(quest.id) or not is_shown(quest):
+		return
+	var current := get_tracked(quest.type)
+	if current == null or current == quest:
 		track(quest.id)
 
 func _auto_track_on_complete(quest: QuestData) -> void:
-	if str(WorldState.get_flag(F_TRACKED, "")) != String(quest.id):
+	var id := String(quest.id)
+	if str(WorldState.get_flag(F_TRACKED[quest.type], id)) != id:
 		return                                   # không phải quest đang theo dõi
-	var next := _pick_fallback()
-	track(next.id if next else &"")
+	_set_tracked(quest.type, _pick_fallback(quest.type))

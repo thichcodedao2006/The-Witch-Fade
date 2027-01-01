@@ -5,6 +5,7 @@
 [ext_resource type="Resource" path="res://resources/enemy/attack/vine_bind.tres" id="3_bind"]
 [ext_resource type="Script" uid="uid://chvgrbydp4o5k" path="res://scripts/enemy/data/enemy_phase.gd" id="4_231jc"]
 [ext_resource type="Script" uid="uid://bf8c01vytth2w" path="res://scripts/enemy/data/enemy_data.gd" id="4_data"]
+[ext_resource type="Script" path="res://scripts/enemy/data/item_drop.gd" id="drop_script"]
 
 [sub_resource type="Resource" id="Resource_whip"]
 script = ExtResource("1_atk")
@@ -26,6 +27,11 @@ windup = 0.15
 recover = 1.0
 metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
 
+[sub_resource type="Resource" id="Drop_1"]
+script = ExtResource("drop_script")
+item_id = &"day_leo_ky_sinh"
+chance = 0.7
+
 [resource]
 script = ExtResource("4_data")
 id = &"vine"
@@ -39,4 +45,5 @@ leash_range = 30.0
 attacks = Array[ExtResource("1_atk")]([SubResource("Resource_whip"), SubResource("Resource_bind")])
 rest_after_attack = 0.45
 stagger_immune = true
+drops = Array[ExtResource("drop_script")]([SubResource("Drop_1")])
 metadata/_custom_type_script = "uid://bf8c01vytth2w"

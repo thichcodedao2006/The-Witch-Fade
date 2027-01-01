@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="NPCData" format=3 uid="uid://b8k5fc84htcg"]
+
+[ext_resource type="Script" uid="uid://cxvugdvgnuagx" path="res://scripts/npc/data/npc_data.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+npc_id = &"horse"
+display_name = "Ngựa"
+walk_speed = 1.2
+metadata/_custom_type_script = "uid://cxvugdvgnuagx"

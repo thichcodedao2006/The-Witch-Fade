@@ -1,0 +1,131 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/scripts/forge_card.gd" id="1_fehm7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/icon_nhan_sat.png" id="2_wp6h6"]
+[ext_resource type="Texture2D" path="res://assets/ui/Man_07_TiemTrangBi/TB_Nut_Xong.svg" id="3_ig7v8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cg1jo"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.29411766, 0.1764706, 0.09803922, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.9372549, 0.8784314, 0.7294118, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0.16, 0.09, 0.03, 0.45)
+shadow_size = 5
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xovj8"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.36078432, 0.22745098, 0.13333334, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.9372549, 0.8784314, 0.7294118, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0.16, 0.09, 0.03, 0.45)
+shadow_size = 5
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o7kyo"]
+
+[sub_resource type="Gradient" id="Gradient_jsxx7"]
+colors = PackedColorArray(1, 1, 1, 0.85, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tw6kv"]
+gradient = SubResource("Gradient_jsxx7")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sfnb2"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 0)
+draw_center = false
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.76862746, 0.3372549, 0.10980392, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="ForgeCard" type="Button" unique_id=1218124290]
+custom_minimum_size = Vector2(160, 196)
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_cg1jo")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xovj8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_xovj8")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_xovj8")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_cg1jo")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_o7kyo")
+theme_override_colors/font_color = Color(0.2, 0.1254902, 0.05882353, 1)
+theme_override_colors/font_focus_color = Color(0.2, 0.1254902, 0.05882353, 1)
+theme_override_colors/font_pressed_color = Color(0.2, 0.1254902, 0.05882353, 1)
+theme_override_colors/font_hover_color = Color(0.2, 0.1254902, 0.05882353, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.2, 0.1254902, 0.05882353, 1)
+theme_override_constants/outline_size = 0
+script = ExtResource("1_fehm7")
+
+[node name="Glow" type="TextureRect" parent="." unique_id=593235679]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 14.0
+offset_right = 155.0
+offset_bottom = 182.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_tw6kv")
+expand_mode = 1
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1267290719]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 36.0
+offset_right = 142.0
+offset_bottom = 160.0
+mouse_filter = 2
+texture = ExtResource("2_wp6h6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Done" type="TextureRect" parent="." unique_id=1034458637]
+modulate = Color(1, 0.8862745, 0.627451, 1)
+layout_mode = 0
+offset_left = 116.0
+offset_top = 150.0
+offset_right = 148.0
+offset_bottom = 182.0
+mouse_filter = 2
+texture = ExtResource("3_ig7v8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Frame" type="Panel" parent="." unique_id=1275792654]
+visible = false
+layout_mode = 0
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 165.0
+offset_bottom = 201.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sfnb2")

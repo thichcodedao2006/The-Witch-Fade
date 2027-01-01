@@ -27,6 +27,7 @@
 [ext_resource type="Resource" path="res://resources/enemy/attack/wood_supernova.tres" id="s21"]
 [ext_resource type="Resource" path="res://resources/enemy/attack/wood_leap.tres" id="s22"]
 [ext_resource type="Resource" path="res://resources/enemy/attack/wood_sun_ult.tres" id="s23"]
+[ext_resource type="Script" path="res://scripts/enemy/data/item_drop.gd" id="drop_script"]
 
 [sub_resource type="Resource" id="Atk_0"]
 script = ExtResource("1_atk")
@@ -240,6 +241,14 @@ script = ExtResource("8_0d1dp")
 below_health_ratio = 0.4
 metadata/_custom_type_script = "uid://chvgrbydp4o5k"
 
+[sub_resource type="Resource" id="Drop_1"]
+script = ExtResource("drop_script")
+item_id = &"loi_than_moc"
+
+[sub_resource type="Resource" id="Drop_2"]
+script = ExtResource("drop_script")
+item_id = &"ban_ve_trai_tim_than_moc"
+
 [resource]
 script = ExtResource("3_data")
 id = &"wood_stag"
@@ -256,3 +265,4 @@ hold_at_attack_range = true
 stagger_immune = true
 xp = 150
 is_boss = true
+drops = Array[ExtResource("drop_script")]([SubResource("Drop_1"), SubResource("Drop_2")])

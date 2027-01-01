@@ -5,6 +5,7 @@
 [ext_resource type="Resource" path="res://resources/enemy/attack/boar_charge.tres" id="3_charge"]
 [ext_resource type="Script" uid="uid://chvgrbydp4o5k" path="res://scripts/enemy/data/enemy_phase.gd" id="4_68k6a"]
 [ext_resource type="Script" uid="uid://bf8c01vytth2w" path="res://scripts/enemy/data/enemy_data.gd" id="4_data"]
+[ext_resource type="Script" path="res://scripts/enemy/data/item_drop.gd" id="drop_script"]
 
 [sub_resource type="Resource" id="Resource_gore"]
 script = ExtResource("1_atk")
@@ -27,6 +28,11 @@ recover = 1.9
 needs_clear_path = true
 metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
 
+[sub_resource type="Resource" id="Drop_1"]
+script = ExtResource("drop_script")
+item_id = &"nanh_lon_cay"
+chance = 0.65
+
 [resource]
 script = ExtResource("4_data")
 id = &"boar"
@@ -44,4 +50,5 @@ wander_radius = 5.0
 attacks = Array[ExtResource("1_atk")]([SubResource("Resource_gore"), SubResource("Resource_charge")])
 rest_after_attack = 0.6
 xp = 15
+drops = Array[ExtResource("drop_script")]([SubResource("Drop_1")])
 metadata/_custom_type_script = "uid://bf8c01vytth2w"

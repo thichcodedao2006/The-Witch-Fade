@@ -1,0 +1,9 @@
+# Người nuôi ngựa Tân Thủ: mời cưỡi ngựa sang làng kia (đường qua cầu đã thông).
+novice_horse_keeper: Chào cậu! Đường qua cầu thông rồi, con ngựa nhà tôi cũng đang sung sức lắm.
+novice_horse_keeper: Cậu có muốn tôi cho ngựa đưa cậu sang [b][color=#1B5E3A]xóm Giao Thương[/color][/b] không?
+
+- Có, cho tôi đi nhờ với.
+	novice_horse_keeper: Lên yên đi, bám chắc dây cương nhé! Nó thuộc đường lắm, chẳng cần cậu dắt đâu.
+	[signal arg="flag:moc.horse_ride.to_trade"]
+- Để khi khác.
+	novice_horse_keeper: Ừ, khi nào mỏi chân thì cứ ghé tôi.

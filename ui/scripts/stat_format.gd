@@ -26,6 +26,11 @@ static func stat_name(stat: Constants.Stat) -> String:
 		Constants.Stat.DAMAGE_THUY: return "Sát thương hệ Thủy"
 		Constants.Stat.DAMAGE_HOA: return "Sát thương hệ Hỏa"
 		Constants.Stat.DAMAGE_THO: return "Sát thương hệ Thổ"
+		Constants.Stat.ATTACK_SPEED: return "Tốc độ đánh"
+		Constants.Stat.COOLDOWN: return "Hồi chiêu kỹ năng"
+		Constants.Stat.POISON_DAMAGE: return "Sát thương Độc"
+		Constants.Stat.POISON_DURATION: return "Thời gian Độc"
+		Constants.Stat.ENTANGLE_DURATION: return "Thời gian Quấn quanh"
 	return "Chỉ số"
 
 static func row_key(stat: Constants.Stat) -> String:
@@ -89,6 +94,6 @@ static func compare_entries(new_entries: Dictionary, cur_entries: Dictionary) ->
 		var dv := nv - cv
 		if is_zero_approx(dv):
 			continue
-		var positive := dv < 0.0 if stat == Constants.Stat.DAMAGE_TAKEN else dv > 0.0
+		var positive := dv < 0.0 if stat in [Constants.Stat.DAMAGE_TAKEN, Constants.Stat.COOLDOWN] else dv > 0.0
 		out.append(["%s %s" % [format_signed(dv, pct), stat_name(stat)], positive])
 	return out

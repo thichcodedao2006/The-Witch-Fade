@@ -28,6 +28,12 @@ enum Stat {
 	DAMAGE_THUY,
 	DAMAGE_HOA,
 	DAMAGE_THO,
+	# Thêm chỉ số mới ở CUỐI: file .tres lưu theo số thứ tự.
+	ATTACK_SPEED,      # tốc độ đánh thường (mặc định 1.0)
+	COOLDOWN,          # hệ số hồi chiêu kỹ năng (mặc định 1.0; 0.8 = hồi nhanh hơn 20%)
+	POISON_DAMAGE,     # sát thương hiệu ứng Độc mình gây ra (mặc định 1.0)
+	POISON_DURATION,   # thời gian hiệu ứng Độc mình gây ra (mặc định 1.0)
+	ENTANGLE_DURATION, # thời gian Quấn quanh mình gây ra (mặc định 1.0)
 }
 
 ## Cách một modifier tác động lên chỉ số.

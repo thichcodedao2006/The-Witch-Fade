@@ -1,0 +1,159 @@
+[gd_resource type="Resource" script_class="ForgeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/forge/data/forge_data.gd" id="1_forge"]
+[ext_resource type="Script" path="res://scripts/forge/data/forge_recipe.gd" id="2_rec"]
+[ext_resource type="Resource" path="res://resources/items/equipment/nhan_sat.tres" id="i1"]
+[ext_resource type="Resource" path="res://resources/items/blueprints/ban_ve_nhan_sat.tres" id="b1"]
+[ext_resource type="Resource" path="res://resources/items/equipment/bua_linh_moc.tres" id="i2"]
+[ext_resource type="Resource" path="res://resources/items/blueprints/ban_ve_bua_linh_moc.tres" id="b2"]
+[ext_resource type="Resource" path="res://resources/items/equipment/an_ong_rung.tres" id="i3"]
+[ext_resource type="Resource" path="res://resources/items/blueprints/ban_ve_an_ong_rung.tres" id="b3"]
+[ext_resource type="Resource" path="res://resources/items/equipment/vong_nanh_lon.tres" id="i4"]
+[ext_resource type="Resource" path="res://resources/items/blueprints/ban_ve_vong_nanh_lon.tres" id="b4"]
+[ext_resource type="Resource" path="res://resources/items/equipment/nanh_thu_hoang.tres" id="i5"]
+[ext_resource type="Resource" path="res://resources/items/blueprints/ban_ve_nanh_thu_hoang.tres" id="b5"]
+[ext_resource type="Resource" path="res://resources/items/equipment/vong_gai_ky_sinh.tres" id="i6"]
+[ext_resource type="Resource" path="res://resources/items/blueprints/ban_ve_vong_gai_ky_sinh.tres" id="b6"]
+[ext_resource type="Resource" path="res://resources/items/equipment/an_doc_trung.tres" id="i7"]
+[ext_resource type="Resource" path="res://resources/items/blueprints/ban_ve_an_doc_trung.tres" id="b7"]
+[ext_resource type="Resource" path="res://resources/items/equipment/an_soi_san_moi.tres" id="i8"]
+[ext_resource type="Resource" path="res://resources/items/blueprints/ban_ve_an_soi_san_moi.tres" id="b8"]
+[ext_resource type="Resource" path="res://resources/items/equipment/ho_phu_dai_thu.tres" id="i9"]
+[ext_resource type="Resource" path="res://resources/items/blueprints/ban_ve_ho_phu_dai_thu.tres" id="b9"]
+[ext_resource type="Resource" path="res://resources/items/equipment/vuong_an_ong_chua.tres" id="i10"]
+[ext_resource type="Resource" path="res://resources/items/blueprints/ban_ve_vuong_an_ong_chua.tres" id="b10"]
+[ext_resource type="Resource" path="res://resources/items/equipment/an_ma_huou.tres" id="i11"]
+[ext_resource type="Resource" path="res://resources/items/blueprints/ban_ve_an_ma_huou.tres" id="b11"]
+[ext_resource type="Resource" path="res://resources/items/equipment/trai_tim_than_moc.tres" id="i12"]
+[ext_resource type="Resource" path="res://resources/items/blueprints/ban_ve_trai_tim_than_moc.tres" id="b12"]
+
+[sub_resource type="Resource" id="R1"]
+script = ExtResource("2_rec")
+item = ExtResource("i1")
+blueprint = ExtResource("b1")
+materials = Dictionary[StringName, int]({
+&"quang_sat": 3
+})
+fee = 30
+
+[sub_resource type="Resource" id="R2"]
+script = ExtResource("2_rec")
+item = ExtResource("i2")
+blueprint = ExtResource("b2")
+materials = Dictionary[StringName, int]({
+&"go_linh_moc": 4
+})
+fee = 30
+
+[sub_resource type="Resource" id="R3"]
+script = ExtResource("2_rec")
+item = ExtResource("i3")
+blueprint = ExtResource("b3")
+materials = Dictionary[StringName, int]({
+&"kim_ong": 4,
+&"quang_sat": 2
+})
+fee = 40
+
+[sub_resource type="Resource" id="R4"]
+script = ExtResource("2_rec")
+item = ExtResource("i4")
+blueprint = ExtResource("b4")
+materials = Dictionary[StringName, int]({
+&"nanh_lon_cay": 3,
+&"go_linh_moc": 2
+})
+fee = 40
+
+[sub_resource type="Resource" id="R5"]
+script = ExtResource("2_rec")
+item = ExtResource("i5")
+blueprint = ExtResource("b5")
+materials = Dictionary[StringName, int]({
+&"nanh_soi_rung": 3,
+&"quang_sat": 2
+})
+fee = 40
+
+[sub_resource type="Resource" id="R6"]
+script = ExtResource("2_rec")
+item = ExtResource("i6")
+blueprint = ExtResource("b6")
+materials = Dictionary[StringName, int]({
+&"day_leo_ky_sinh": 5,
+&"tinh_thach_moc": 2
+})
+fee = 100
+
+[sub_resource type="Resource" id="R7"]
+script = ExtResource("2_rec")
+item = ExtResource("i7")
+blueprint = ExtResource("b7")
+materials = Dictionary[StringName, int]({
+&"tui_doc_bo_cap": 3,
+&"kim_ong": 4
+})
+fee = 120
+
+[sub_resource type="Resource" id="R8"]
+script = ExtResource("2_rec")
+item = ExtResource("i8")
+blueprint = ExtResource("b8")
+materials = Dictionary[StringName, int]({
+&"nanh_soi_rung": 6,
+&"quang_sat": 3,
+&"tinh_thach_moc": 1
+})
+fee = 120
+
+[sub_resource type="Resource" id="R9"]
+script = ExtResource("2_rec")
+item = ExtResource("i9")
+blueprint = ExtResource("b9")
+materials = Dictionary[StringName, int]({
+&"go_linh_moc": 5,
+&"nanh_lon_cay": 4,
+&"tinh_thach_moc": 2
+})
+fee = 120
+
+[sub_resource type="Resource" id="R10"]
+script = ExtResource("2_rec")
+item = ExtResource("i10")
+blueprint = ExtResource("b10")
+materials = Dictionary[StringName, int]({
+&"tinh_hoa_ong_chua": 1,
+&"kim_ong": 8,
+&"tui_doc_bo_cap": 2,
+&"tinh_thach_moc": 2
+})
+fee = 250
+
+[sub_resource type="Resource" id="R11"]
+script = ExtResource("2_rec")
+item = ExtResource("i11")
+blueprint = ExtResource("b11")
+materials = Dictionary[StringName, int]({
+&"sung_ma_huou": 1,
+&"nanh_soi_rung": 5,
+&"tinh_thach_moc": 3,
+&"tinh_thach_tha_hoa": 1
+})
+fee = 300
+
+[sub_resource type="Resource" id="R12"]
+script = ExtResource("2_rec")
+item = ExtResource("i12")
+blueprint = ExtResource("b12")
+materials = Dictionary[StringName, int]({
+&"loi_than_moc": 1,
+&"tinh_thach_moc": 5,
+&"tinh_thach_tha_hoa": 3,
+&"go_linh_moc": 8
+})
+fee = 500
+
+[resource]
+script = ExtResource("1_forge")
+forge_name = "Lò Rèn Thôn Khởi Nguyên"
+recipes = Array[ExtResource("2_rec")]([SubResource("R1"), SubResource("R2"), SubResource("R3"), SubResource("R4"), SubResource("R5"), SubResource("R6"), SubResource("R7"), SubResource("R8"), SubResource("R9"), SubResource("R10"), SubResource("R11"), SubResource("R12")])

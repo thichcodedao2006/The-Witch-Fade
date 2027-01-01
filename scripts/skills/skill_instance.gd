@@ -55,6 +55,12 @@ func get_cast_anim() -> StringName:
 func get_cooldown_delay() -> float:
 	return 0.0
 
+## Tốc độ đánh của người dùng: đòn nền chia thời gian gồng và animation cho số này.
+func attack_speed() -> float:
+	if data == null or not data.is_basic() or caster == null or caster.stats == null:
+		return 1.0
+	return maxf(caster.stats.get_value(Constants.Stat.ATTACK_SPEED), 0.1)
+
 ## Sau chừng này giây kể từ lúc bấm thì được Dash hủy state Cast. < 0: không cho hủy.
 func get_dash_cancel_delay() -> float:
 	return -1.0

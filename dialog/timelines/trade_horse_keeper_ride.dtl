@@ -1,0 +1,9 @@
+# Người nuôi ngựa Giao Thương: mời cưỡi ngựa sang làng kia (đường qua cầu đã thông).
+trade_horse_keeper: Chào cậu! Cầu thông rồi, ngựa của tôi chạy một mạch là sang tới bên kia.
+trade_horse_keeper: Cậu có muốn tôi cho ngựa đưa cậu sang [b][color=#1B5E3A]thôn Khởi Nguyên[/color][/b] không?
+
+- Có, cho tôi đi nhờ với.
+	trade_horse_keeper: Được, mời cậu lên yên. Ngồi cho vững, nó phi nhanh lắm đấy!
+	[signal arg="flag:moc.horse_ride.to_origin"]
+- Để khi khác.
+	trade_horse_keeper: Không sao, cần đi lúc nào cứ gọi tôi.

@@ -11,6 +11,9 @@
 [ext_resource type="Resource" uid="uid://cve5hu0yage64" path="res://resources/items/equipment/giay_da_nai.tres" id="9_giay_da_nai"]
 [ext_resource type="Resource" uid="uid://bxs8isrrjerjw" path="res://resources/items/equipment/nhan_ngoc_luc.tres" id="10_nhan_ngoc_luc"]
 [ext_resource type="Resource" uid="uid://bdvtx7mwkvgax" path="res://resources/items/equipment/day_chuyen_tinh_moc.tres" id="11_day_chuyen_tinh_moc"]
+[ext_resource type="Resource" path="res://resources/items/materials/quang_sat.tres" id="12_quang_sat"]
+[ext_resource type="Resource" path="res://resources/items/blueprints/ban_ve_bua_linh_moc.tres" id="13_bv_bua"]
+[ext_resource type="Resource" path="res://resources/items/blueprints/ban_ve_vong_nanh_lon.tres" id="14_bv_vong"]
 
 [sub_resource type="Resource" id="Entry_1"]
 script = ExtResource("2_entry")
@@ -51,8 +54,24 @@ item = ExtResource("10_nhan_ngoc_luc")
 script = ExtResource("2_entry")
 item = ExtResource("11_day_chuyen_tinh_moc")
 
+[sub_resource type="Resource" id="Entry_10"]
+script = ExtResource("2_entry")
+item = ExtResource("12_quang_sat")
+price_override = 12
+stock = -1
+
+[sub_resource type="Resource" id="Entry_11"]
+script = ExtResource("2_entry")
+item = ExtResource("13_bv_bua")
+price_override = 60
+
+[sub_resource type="Resource" id="Entry_12"]
+script = ExtResource("2_entry")
+item = ExtResource("14_bv_vong")
+price_override = 80
+
 [resource]
 script = ExtResource("1_shop")
 shop_id = &"moc_equipment_shop"
 shop_name = "Tiệm Trang Bị Xóm Giao Thương"
-entries = Array[ExtResource("2_entry")]([SubResource("Entry_1"), SubResource("Entry_2"), SubResource("Entry_3"), SubResource("Entry_4"), SubResource("Entry_5"), SubResource("Entry_6"), SubResource("Entry_7"), SubResource("Entry_8"), SubResource("Entry_9")])
+entries = Array[ExtResource("2_entry")]([SubResource("Entry_1"), SubResource("Entry_2"), SubResource("Entry_3"), SubResource("Entry_4"), SubResource("Entry_5"), SubResource("Entry_6"), SubResource("Entry_7"), SubResource("Entry_8"), SubResource("Entry_9"), SubResource("Entry_10"), SubResource("Entry_11"), SubResource("Entry_12")])

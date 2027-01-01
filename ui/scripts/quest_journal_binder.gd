@@ -2,7 +2,7 @@ class_name QuestJournalBinder
 extends Node
 
 ## Cầu nối QuestManager ↔ TWFQuestJournal. Đổ dữ liệu mỗi lần Nhật ký được mở,
-## và chuyển checkbox "Theo dõi" thành QuestManager.track().
+## và chuyển checkbox "Theo dõi" thành QuestManager.track() / untrack().
 
 @export var journal: TWFQuestJournal
 
@@ -12,7 +12,7 @@ func _ready() -> void:
 	assert(journal != null, "QuestJournalBinder: phải là con của QuestJournal hoặc gán 'journal'")
 	journal.track_toggled.connect(_on_track_toggled)
 	journal.visibility_changed.connect(_refresh_if_open)
-	EventBus.quest_tracked_changed.connect(_refresh_if_open.unbind(1))
+	EventBus.quest_tracked_changed.connect(_refresh_if_open)
 	_refresh_if_open()
 
 func _refresh_if_open() -> void:
@@ -21,12 +21,14 @@ func _refresh_if_open() -> void:
 
 func _on_track_toggled(quest_id: String, tracked: bool) -> void:
 	# Thất bại (quest không còn hợp lệ) thì vẽ lại để nút không kẹt ở trạng thái sai.
-	if not QuestManager.track(StringName(quest_id) if tracked else &""):
+	var quest := QuestDB.get_quest(StringName(quest_id))
+	if not tracked and quest:
+		QuestManager.untrack(quest.type)
+	elif not QuestManager.track(StringName(quest_id)):
 		_refresh_if_open()
 
 func _build_data() -> Array:
 	var out: Array = []
-	var tracked := QuestManager.get_tracked()
 	for quest in QuestDB.get_all():
 		var active := QuestManager.is_active(quest.id)
 		var done := QuestManager.is_done(quest.id)
@@ -50,7 +52,7 @@ func _build_data() -> Array:
 			"giver": str(quest.get("giver_name")) if quest.get("giver_name") != null else "",
 			"location": str(quest.get("location")) if quest.get("location") != null else "",
 			"journal": quest.summary,
-			"tracked": quest == tracked,
+			"tracked": quest == QuestManager.get_tracked(quest.type),
 			"objectives": _objectives(quest, done),
 			"rewards": _rewards(quest),
 		})

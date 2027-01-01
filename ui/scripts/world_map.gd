@@ -248,7 +248,7 @@ func _draw_rings() -> void:
 	for m in _markers_root.get_children():
 		if m.is_queued_for_deletion() or not m.get_meta("ring", false):
 			continue
-		source.draw_rings_at(_rings, m.get_meta("p"), source.ring_color, icon_scale / _scale)
+		source.draw_rings_at(_rings, m.get_meta("p"), source.ring_color * m.modulate, icon_scale / _scale)
 
 # =================== Nhập liệu ===================
 
@@ -302,7 +302,9 @@ func _build_legend() -> void:
 	panel.add_child(rows)
 
 	rows.add_child(_legend_row([_legend_icon(TWFMinimap.get_icon(QuestTarget.MARKER_KIND), legend_quest_color)],
-		"Mục tiêu nhiệm vụ đang theo dõi"))
+		"Nhiệm vụ chính đang theo dõi"))
+	rows.add_child(_legend_row([_legend_icon(TWFMinimap.get_icon(QuestTarget.MARKER_KIND), QuestTarget.SIDE_MARKER_COLOR)],
+		"Nhiệm vụ phụ đang theo dõi"))
 	_shop_legend = _legend_row([_legend_icon(TWFMinimap.get_icon(ShopMapMarker.MARKER_KIND), Color.WHITE)], "Tiệm trang bị")
 	rows.add_child(_shop_legend)
 

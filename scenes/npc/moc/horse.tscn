@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://nqkc7ssj3oi2"]
+
+[ext_resource type="PackedScene" uid="uid://b3r8bwpvfeod3" path="res://scenes/npc/npc_base.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://5ovg3aj7e1ly" path="res://scripts/npc/land/land_npc.gd" id="2_land"]
+[ext_resource type="Resource" uid="uid://b8k5fc84htcg" path="res://resources/npc/moc/horse.tres" id="3_data"]
+[ext_resource type="AnimationLibrary" uid="uid://nf4r4mytvgvi" path="res://assets/characters/horse/animations/horse_animations.tres" id="4_anim"]
+[ext_resource type="Texture2D" path="res://assets/characters/horse/spritesheets_idx/horse_idle.png" id="5_sheet"]
+[ext_resource type="Shader" uid="uid://w225cn5t2t5h" path="res://assets/shaders/npc/sprite_palette_lit.gdshader" id="palette_shader"]
+[ext_resource type="Texture2D" path="res://assets/characters/horse/spritesheets_idx/palette.png" id="palette"]
+[ext_resource type="AnimationLibrary" uid="uid://tjvas1yctitn" path="res://assets/characters/horse/animations/horse_rider_animations.tres" id="6_rider"]
+[ext_resource type="Texture2D" path="res://assets/characters/new_witch/spritesheets_idx/new_witch_mount_back.png" id="7_back"]
+[ext_resource type="Texture2D" path="res://assets/characters/new_witch/spritesheets_idx/new_witch_mount_front.png" id="8_front"]
+[ext_resource type="Texture2D" uid="uid://bbr0jsaydto0k" path="res://assets/characters/new_witch/spritesheets_idx/palette.png" id="9_rider_palette"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_palette"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("palette_shader")
+shader_parameter/sprite_texture = ExtResource("5_sheet")
+shader_parameter/palette = ExtResource("palette")
+shader_parameter/palette_row = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_back"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("palette_shader")
+shader_parameter/sprite_texture = ExtResource("7_back")
+shader_parameter/palette = ExtResource("9_rider_palette")
+shader_parameter/palette_row = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_front"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("palette_shader")
+shader_parameter/sprite_texture = ExtResource("8_front")
+shader_parameter/palette = ExtResource("9_rider_palette")
+shader_parameter/palette_row = 0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.75
+height = 2.2
+
+[node name="Horse" unique_id=1522030352 node_paths=PackedStringArray("interactable") instance=ExtResource("1_base")]
+script = ExtResource("2_land")
+avoid_obstacles = true
+probe_length = 1.2
+probe_height = 0.6
+probe_angles = [30.0, 60.0, 90.0, 120.0]
+probe_mask = 1
+check_ledge = false
+detour_hold = 0.4
+data = ExtResource("3_data")
+anim_walk = "walk"
+anim_run = "gallop"
+interactable = NodePath("Direction/Interactable")
+use_8_directions = true
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=692653151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.055, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="CollisionShape3D" parent="Direction/Interactable" parent_id_path=PackedInt32Array(827355837) index="0" unique_id=559674431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23194146, 0)
+
+[node name="AnimationPlayer" parent="." index="3" unique_id=1921030827]
+libraries/ = ExtResource("4_anim")
+libraries/rider = ExtResource("6_rider")
+
+[node name="Sprite3D" parent="." index="4" unique_id=680664117]
+material_override = SubResource("ShaderMaterial_palette")
+offset = Vector2(0, 60)
+pixel_size = 0.033046875
+texture = ExtResource("5_sheet")
+hframes = 8
+vframes = 8
+frame = 0
+
+[node name="PromptPoint" parent="." index="5" unique_id=1157142945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+
+[node name="Rider" type="Node3D" parent="." index="8"]
+visible = false
+
+[node name="Back" type="Sprite3D" parent="Rider"]
+material_override = SubResource("ShaderMaterial_back")
+offset = Vector2(0, 60)
+pixel_size = 0.033046875
+billboard = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("7_back")
+hframes = 10
+vframes = 8
+
+[node name="Front" type="Sprite3D" parent="Rider"]
+material_override = SubResource("ShaderMaterial_front")
+offset = Vector2(0, 60)
+pixel_size = 0.033046875
+billboard = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_front")
+hframes = 10
+vframes = 8

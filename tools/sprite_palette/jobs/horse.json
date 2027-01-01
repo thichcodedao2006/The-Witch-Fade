@@ -1,0 +1,42 @@
+{
+ "palette": "res://assets/characters/horse/spritesheets_idx/palette.png",
+ "rows": 1,
+ "layout": "res://assets/characters/horse/spritesheets_idx/layout.json",
+ "sheets": [
+  {
+   "src": "res://assets/characters/horse/spritesheets/horse_idle.png",
+   "dst": "res://assets/characters/horse/spritesheets_idx/horse_idle.png",
+   "cell": 192,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/horse/spritesheets/horse_walk.png",
+   "dst": "res://assets/characters/horse/spritesheets_idx/horse_walk.png",
+   "cell": 192,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/horse/spritesheets/horse_drink.png",
+   "dst": "res://assets/characters/horse/spritesheets_idx/horse_drink.png",
+   "cell": 192,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/horse/spritesheets/horse_graze.png",
+   "dst": "res://assets/characters/horse/spritesheets_idx/horse_graze.png",
+   "cell": 192,
+   "row": 0,
+   "crop": "symmetric"
+  },
+  {
+   "src": "res://assets/characters/horse/spritesheets/horse_gallop.png",
+   "dst": "res://assets/characters/horse/spritesheets_idx/horse_gallop.png",
+   "cell": 192,
+   "row": 0,
+   "crop": "symmetric"
+  }
+ ]
+}

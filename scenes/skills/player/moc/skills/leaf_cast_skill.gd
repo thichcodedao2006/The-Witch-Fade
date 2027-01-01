@@ -41,12 +41,12 @@ func get_cast_anim() -> StringName:
 
 func get_cooldown_delay() -> float:
 	# Hồi chiêu tính từ lúc lá bay ra, không phải lúc bấm.
-	return _current.fire_delay if _current else 0.0
+	return _current.fire_delay / attack_speed() if _current else 0.0
 
 func get_dash_cancel_delay() -> float:
 	if _current == null or not _current.dash_cancel_after_fire:
 		return -1.0
-	return _current.fire_delay      # lá bay ra rồi mới cho lướt
+	return _current.fire_delay / attack_speed()      # lá bay ra rồi mới cho lướt
 
 # ---------- Thi triển ----------
 
@@ -74,9 +74,10 @@ func _execute(level: int, dir: Vector3, target: Vector3) -> void:
 		_fire(d, _current, level, dir)
 
 func _fire_later(d: LeafSkillData, step: LeafComboStep, level: int, dir: Vector3) -> void:
+	var delay := step.fire_delay / attack_speed()
 	if step.roots_caster:
-		caster.lock_movement(step.fire_delay + 0.05)
-	await get_tree().create_timer(step.fire_delay, false).timeout
+		caster.lock_movement(delay + 0.05)
+	await get_tree().create_timer(delay, false).timeout
 	if not is_instance_valid(caster) or (caster.health and caster.health.is_dead):
 		return
 	# Hurt / Dead rời state Cast sẽ gọi unlock_movement(): coi như bị ngắt.

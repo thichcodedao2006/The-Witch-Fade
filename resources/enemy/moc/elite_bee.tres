@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://c3qq362i5xw32" path="res://resources/enemy/attack/elite_bee_spit.tres" id="3_spit"]
 [ext_resource type="Script" uid="uid://bf8c01vytth2w" path="res://scripts/enemy/data/enemy_data.gd" id="4_data"]
 [ext_resource type="Script" uid="uid://chvgrbydp4o5k" path="res://scripts/enemy/data/enemy_phase.gd" id="4_dpwiu"]
+[ext_resource type="Script" path="res://scripts/enemy/data/item_drop.gd" id="drop_script"]
 
 [sub_resource type="Resource" id="Resource_sting"]
 script = ExtResource("1_atk")
@@ -26,6 +27,11 @@ windup = 0.34
 recover = 0.65
 metadata/_custom_type_script = "uid://dbdhpf6wia4xe"
 
+[sub_resource type="Resource" id="Drop_1"]
+script = ExtResource("drop_script")
+item_id = &"kim_ong"
+chance = 0.7
+
 [resource]
 script = ExtResource("4_data")
 id = &"elite_bee"
@@ -43,4 +49,5 @@ hold_at_attack_range = true
 rest_after_attack = 0.55
 xp = 24
 is_flying = true
+drops = Array[ExtResource("drop_script")]([SubResource("Drop_1")])
 metadata/_custom_type_script = "uid://bf8c01vytth2w"
