@@ -1,20 +1,23 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" uid="uid://d36vt1p0tdpbg" path="res://scenes/enemy/enemy_base.tscn" id="1_base"]
-[ext_resource type="Shader" uid="uid://d3jxdmqjmfl5q" path="res://assets/shaders/enemy/hit_flash.gdshader" id="2_shader"]
-[ext_resource type="Texture2D" uid="uid://cxgl1pkrbexx3" path="res://assets/monsters/moc/vine/spritesheets/vine_spritesheet.png" id="3_sheet"]
+[ext_resource type="Texture2D" uid="uid://b4ijo6oenj83v" path="res://assets/monsters/moc/vine/spritesheets_idx/vine_spritesheet.png" id="3_sheet"]
 [ext_resource type="AnimationLibrary" uid="uid://ccfig50jppjgg" path="res://assets/monsters/moc/vine/animations/vine_animations.tres" id="4_anims"]
 [ext_resource type="Script" path="res://scenes/enemy/moc/vine.gd" id="5_script"]
 [ext_resource type="Resource" path="res://resources/enemy/moc/vine.tres" id="6_data"]
 [ext_resource type="SpriteFrames" path="res://assets/monsters/moc/vine/vfx/VINE-02/VINE-02_frames.tres" id="7_tele"]
 [ext_resource type="Script" path="res://scenes/enemy/states/vine_hidden.gd" id="8_hidden"]
 [ext_resource type="Script" path="res://scenes/enemy/states/vine_retract.gd" id="9_retract"]
+[ext_resource type="Shader" uid="uid://g3vqdkv15ugw" path="res://assets/shaders/enemy/hit_flash_palette.gdshader" id="palette_shader"]
+[ext_resource type="Texture2D" uid="uid://co2re6ivyhehg" path="res://assets/monsters/moc/vine/spritesheets_idx/palette.png" id="palette"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vine"]
 resource_local_to_scene = true
 render_priority = 0
-shader = ExtResource("2_shader")
+shader = ExtResource("palette_shader")
 shader_parameter/sprite_texture = ExtResource("3_sheet")
+shader_parameter/palette = ExtResource("palette")
+shader_parameter/palette_row = 0
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_amount = 0.0
 shader_parameter/dissolve_amount = 0.0
@@ -53,8 +56,8 @@ material_override = SubResource("ShaderMaterial_vine")
 offset = Vector2(0, 56)
 pixel_size = 0.03125
 texture = ExtResource("3_sheet")
-hframes = 8
-vframes = 56
+hframes = 28
+vframes = 16
 
 [node name="AnimationPlayer" parent="." index="1" unique_id=1326072137]
 libraries/ = ExtResource("4_anims")

@@ -1,18 +1,21 @@
 [gd_scene format=3 uid="uid://d2f4167bvr4in"]
 
 [ext_resource type="PackedScene" uid="uid://d36vt1p0tdpbg" path="res://scenes/enemy/enemy_base.tscn" id="1_5l25k"]
-[ext_resource type="Shader" uid="uid://d3jxdmqjmfl5q" path="res://assets/shaders/enemy/hit_flash.gdshader" id="2_r177c"]
 [ext_resource type="PackedScene" uid="uid://rrwhc688mwj4" path="res://scenes/effects/dust_puff.tscn" id="3_o3g2g"]
-[ext_resource type="Texture2D" uid="uid://oumcm1ukfvs8" path="res://assets/monsters/moc/wolf/spritesheet2/wolf.png" id="6_itdvq"]
+[ext_resource type="Texture2D" uid="uid://b7vkgut4m1dln" path="res://assets/monsters/moc/wolf/spritesheets_idx/wolf.png" id="6_itdvq"]
 [ext_resource type="Script" uid="uid://cc6hjd6hyl6vr" path="res://scenes/enemy/moc/wolf.gd" id="6_script"]
 [ext_resource type="AnimationLibrary" uid="uid://deia7y1mxasi0" path="res://assets/monsters/moc/wolf/animations/wolf2_animations.tres" id="7_cmrwj"]
 [ext_resource type="Resource" uid="uid://cjabux105kyvx" path="res://resources/enemy/moc/wolf.tres" id="7_data"]
+[ext_resource type="Shader" uid="uid://g3vqdkv15ugw" path="res://assets/shaders/enemy/hit_flash_palette.gdshader" id="palette_shader"]
+[ext_resource type="Texture2D" uid="uid://dl7fnj7esxajb" path="res://assets/monsters/moc/wolf/spritesheets_idx/palette.png" id="palette"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_p8uag"]
 resource_local_to_scene = true
 render_priority = 0
-shader = ExtResource("2_r177c")
+shader = ExtResource("palette_shader")
 shader_parameter/sprite_texture = ExtResource("6_itdvq")
+shader_parameter/palette = ExtResource("palette")
+shader_parameter/palette_row = 0
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_amount = 0.0
 shader_parameter/dissolve_amount = 0.0
@@ -61,8 +64,8 @@ material_override = SubResource("ShaderMaterial_p8uag")
 offset = Vector2(0, 56)
 pixel_size = 0.03125
 texture = ExtResource("6_itdvq")
-hframes = 8
-vframes = 60
+hframes = 20
+vframes = 24
 frame = 71
 
 [node name="AnimationPlayer" parent="." index="1" unique_id=1326072137]

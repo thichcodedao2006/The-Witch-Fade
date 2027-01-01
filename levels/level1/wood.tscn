@@ -827,7 +827,7 @@ hide_flags = Array[String](["quest.sq_moc_05.active", "quest.sq_moc_05.done"])
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 184.8174, 1.25, 169.2)
 
 [node name="EquipmentShopkeeper" parent="NPCs" unique_id=818886707 instance=ExtResource("86_equip_shopkeeper")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192.06151, 1.25, 168.26073)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 189, 1.25, 167.4)
 
 [node name="ShopComponent" parent="NPCs/EquipmentShopkeeper" index="8" unique_id=1049697581 node_paths=PackedStringArray("shop_camera")]
 shop_camera = NodePath("../../../PhantomCamera/EquipmentShopCam")

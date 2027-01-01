@@ -29,6 +29,18 @@ extends EnemyCharacter
 @export var separation_speed := 1.6
 
 const SEPARATION_GROUP := &"land_enemy_separation"
+## Không có con nào trong bán kính tách đàn cộng chừng này mét thì nghỉ dò SEPARATION_REST giây: lao tới nhanh nhất cũng chưa
+## kịp áp sát trong khoảng đó.
+const SEPARATION_CLEAR := 2.0
+const SEPARATION_REST := 0.12
+## Danh sách quái đất, cả đàn dùng chung trong một bước vật lý (hỏi cây scene một lần thay vì mỗi con một lần).
+static var _pack: Array[Node] = []
+static var _pack_step := -1
+var _separation_wait := 0
+## Những con trong bán kính tách đàn cộng SEPARATION_CLEAR, dò lại mỗi SEPARATION_REST giây. Đàn chen nhau (hang heo) phải tản mỗi
+## nhịp, nhưng chỉ xét các con này chứ không duyệt mọi quái đất trên map.
+var _near: Array[LandEnemy] = []
+var _near_wait := 0
 
 var front_ray_cast: RayCast3D
 var down_ray_cast: RayCast3D
@@ -111,13 +123,18 @@ func _ledge_ahead() -> bool:
 		return false
 	return _no_ground_toward(h.normalized(), ledge_probe_ahead)
 
+var _ledge_ray: PhysicsRayQueryParameters3D     # dùng lại cho mọi lần dò
+
 ## Cách thân `ahead` mét theo hướng dir (ngang, đã chuẩn hoá) có hụt đất không.
 func _no_ground_toward(dir: Vector3, ahead: float) -> bool:
+	if _ledge_ray == null:
+		_ledge_ray = PhysicsRayQueryParameters3D.new()
+		_ledge_ray.collision_mask = 1 << (Constants.Layers.WORLD - 1)
+		_ledge_ray.exclude = [get_rid()]
 	var probe := global_position + dir * ahead
-	var q := PhysicsRayQueryParameters3D.create(
-		probe + Vector3.UP * 0.5, probe + Vector3.DOWN * ledge_max_drop,
-		1 << (Constants.Layers.WORLD - 1), [get_rid()])
-	return get_world_3d().direct_space_state.intersect_ray(q).is_empty()
+	_ledge_ray.from = probe + Vector3.UP * 0.5
+	_ledge_ray.to = probe + Vector3.DOWN * ledge_max_drop
+	return get_world_3d().direct_space_state.intersect_ray(_ledge_ray).is_empty()
 
 # =================== Tách đàn ===================
 
@@ -126,24 +143,34 @@ func _no_ground_toward(dir: Vector3, ahead: float) -> bool:
 ## cộng vào velocity (state Idle không reset velocity mỗi khung → sẽ bị cộng dồn).
 ## Hướng đẩy ra là vực thì không đẩy.
 func _apply_separation(delta: float) -> void:
+	if _separation_wait > 0:
+		_separation_wait -= 1
+		return
 	if separation_radius <= 0.0 or not is_on_floor() or is_launching() or is_movement_locked():
 		return
 	if (health and health.is_dead) or (data and data.is_boss):
 		return
 	if fsm and fsm.current_state == fsm.states.get("attack"):
 		return
+	_near_wait -= 1
+	if _near_wait <= 0:
+		_find_near()
+		if _near.is_empty():
+			_separation_wait = roundi(SEPARATION_REST * Engine.physics_ticks_per_second)
+			return
+		_near_wait = roundi(SEPARATION_REST * Engine.physics_ticks_per_second)
 	var push := Vector3.ZERO
 	var r2 := separation_radius * separation_radius
-	for n in get_tree().get_nodes_in_group(SEPARATION_GROUP):
-		if n == self or not (n is Node3D):
+	var here := global_position
+	for other in _near:
+		if not is_instance_valid(other) or not other.is_inside_tree():
 			continue
-		var other := n as LandEnemy
-		if other == null or not other.is_inside_tree() or (other.health and other.health.is_dead):
+		var d := here - other.global_position
+		if absf(d.y) > 2.0:
 			continue
-		var d := global_position - other.global_position
 		d.y = 0.0
 		var l2 := d.length_squared()
-		if l2 >= r2 or absf(global_position.y - other.global_position.y) > 2.0:
+		if l2 >= r2 or (other.health and other.health.is_dead):
 			continue
 		if l2 < 0.0001:                       # trùng khít: tách theo hướng ngẫu nhiên ổn định
 			d = Vector3.RIGHT.rotated(Vector3.UP, float(get_instance_id() % 628) / 100.0)
@@ -156,6 +183,28 @@ func _apply_separation(delta: float) -> void:
 	if ledge_guard and _no_ground_toward(push.normalized(), ledge_probe_ahead):
 		return
 	move_and_collide(push * delta)
+	# Gói điện thoại: chỉ bị đẩy nhích trên mặt đất thì coi như vẫn đứng yên, khỏi tính trượt va chạm mỗi nhịp
+	# (_is_resting vẫn dò lại đất mỗi REST_RECHECK giây).
+	if MobileWeb.active() and velocity.is_zero_approx():
+		_rest_position = global_position
+
+func _find_near() -> void:
+	_near.clear()
+	if _pack_step != Engine.get_physics_frames():
+		_pack_step = Engine.get_physics_frames()
+		_pack = get_tree().get_nodes_in_group(SEPARATION_GROUP)
+	var here := global_position
+	var reach2 := (separation_radius + SEPARATION_CLEAR) ** 2
+	for n in _pack:
+		if n == self or not is_instance_valid(n):
+			continue
+		var other := n as LandEnemy
+		if other == null or not other.is_inside_tree() or (other.health and other.health.is_dead):
+			continue
+		var d := here - other.global_position
+		d.y = 0.0
+		if d.length_squared() <= reach2:
+			_near.append(other)
 
 func reset_for_spawn() -> void:
 	_blocked_dir = Vector3.ZERO

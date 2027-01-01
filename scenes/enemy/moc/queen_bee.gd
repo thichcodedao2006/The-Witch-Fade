@@ -93,6 +93,8 @@ func _ready() -> void:
 	# Bóng đổ 3D của sprite in cả hình cánh → tắt, thay bằng bóng blob co theo độ bay.
 	QueenFx.no_cast_shadow(sprite)
 	_blob_shadow = QueenFx.blob_shadow(self, 1.5, true)
+	if sprite:
+		sprite.texture_changed.connect(_sync_hit_flash_texture)
 
 	if wait_for_intro and intro_done_flag != "" and WorldState.is_set(intro_done_flag):
 		wait_for_intro = false
@@ -148,6 +150,14 @@ func _on_phase_changed(new_phase: int) -> void:
 				and fsm.current_state != fsm.states.get("attack"):
 			fsm.change_state(fsm.states.attack)
 
+## Như WoodStag._keep_shift_pending: tụt mốc máu đúng nhịp vừa đánh xong (đã hẹn về Chase) thì hẹn lại, kẻo ong chúa đuổi mãi
+## mà không đánh, không vào giai đoạn 2.
+func _physics_process(delta: float) -> void:
+	super._physics_process(delta)
+	if _enrage_pending and active_boss_skill == null and fsm and fsm.states.has("attack") \
+			and not (health and health.is_dead) and fsm.get_pending_state() != fsm.states.attack:
+		fsm.change_state(fsm.states.attack)
+
 ## Đổi sprite + bật aura theo phase thật (chiêu Tổ Vỡ gọi sau cú nổ).
 func apply_phase_visual() -> void:
 	if _visual_phase == phase:
@@ -175,7 +185,7 @@ func _sync_phase_visual() -> void:
 	if anim_name == "":
 		return
 	var keep_pos := anim_player.is_playing()
-	var pos := anim_player.current_animation_position
+	var pos := anim_player.current_animation_position if keep_pos else 0.0
 	anim_player.play(anim_name)
 	var anim := anim_player.get_animation(anim_name)
 	if keep_pos and anim and anim.loop_mode != Animation.LOOP_NONE and anim.length > 0.0:
@@ -184,12 +194,15 @@ func _sync_phase_visual() -> void:
 		anim_player.advance(0.0)
 	_sync_hit_flash_texture()
 
+## Shader phải đọc đúng ảnh đang hiện (mỗi giai đoạn một sheet, mỗi sheet hai ảnh) với đúng hàng bảng màu.
+## Hàng lấy theo tên sheet, không theo phase: lúc vừa đổi giai đoạn, sheet cũ còn hiện thêm một nhịp.
 func _sync_hit_flash_texture() -> void:
 	if sprite == null:
 		return
 	var mat := sprite.material_override as ShaderMaterial
 	if mat and sprite.texture:
 		mat.set_shader_parameter("sprite_texture", sprite.texture)
+		mat.set_shader_parameter("palette_row", 1 if "_phase2_" in sprite.texture.resource_path else 0)
 
 # =================== Điều phối Skill, Di chuyển lướt & Triệu hồi ===================
 

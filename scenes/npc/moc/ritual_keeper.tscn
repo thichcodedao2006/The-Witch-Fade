@@ -52,8 +52,8 @@ material_override = SubResource("ShaderMaterial_palette")
 offset = Vector2(0, 56)
 pixel_size = 0.0234375
 texture = ExtResource("5_tex")
-hframes = 16
-vframes = 39
+hframes = 26
+vframes = 24
 frame = 0
 
 [node name="PromptPoint" parent="." index="5"]

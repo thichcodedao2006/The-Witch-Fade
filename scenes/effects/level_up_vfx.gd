@@ -90,14 +90,15 @@ func _build_visuals() -> void:
 	add_child(_light)
 
 	# 4. Hạt sao 4 cánh lấp lánh (✦) tỏa quanh nhân vật + hạt sáng nhỏ bay lên
-	var star_tex := _make_star_tex()
-	var star_mat := StandardMaterial3D.new()
-	star_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	star_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	star_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	star_mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-	star_mat.vertex_color_use_as_albedo = true
-	star_mat.albedo_texture = star_tex
+	var star_mat := MaterialBank.shared(&"level_up_star", func() -> StandardMaterial3D:
+		var m := StandardMaterial3D.new()
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+		m.vertex_color_use_as_albedo = true
+		m.albedo_texture = _make_star_tex()
+		return m)
 
 	var star_quad := QuadMesh.new()
 	star_quad.size = Vector2(0.32, 0.32)
@@ -132,14 +133,15 @@ func _build_visuals() -> void:
 	stars.emitting = true
 
 	# Các đốm sáng vàng ấm nhỏ trôi nhẹ lên trên
-	var orb_tex := _make_glow_orb_tex()
-	var orb_mat := StandardMaterial3D.new()
-	orb_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	orb_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	orb_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	orb_mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-	orb_mat.vertex_color_use_as_albedo = true
-	orb_mat.albedo_texture = orb_tex
+	var orb_mat := MaterialBank.shared(&"level_up_orb", func() -> StandardMaterial3D:
+		var m := StandardMaterial3D.new()
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+		m.vertex_color_use_as_albedo = true
+		m.albedo_texture = _make_glow_orb_tex()
+		return m)
 
 	var orb_quad := QuadMesh.new()
 	orb_quad.size = Vector2(0.16, 0.16)

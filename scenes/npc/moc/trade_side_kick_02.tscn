@@ -33,8 +33,8 @@ libraries/ = ExtResource("3_lsush")
 [node name="Sprite3D" parent="." index="4" unique_id=680664117]
 material_override = SubResource("ShaderMaterial_palette")
 texture = ExtResource("4_sir0p")
-hframes = 16
-vframes = 35
+hframes = 28
+vframes = 20
 frame = 192
 
 [node name="PromptPoint" parent="." index="5" unique_id=1157142945]

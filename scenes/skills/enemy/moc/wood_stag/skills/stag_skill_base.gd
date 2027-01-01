@@ -340,7 +340,7 @@ static func _fade_stop(p: AudioStreamPlayer3D, fade: float, delay := 0.0) -> voi
 		return
 	if int(p.get_meta(&"t", 0)) != int(p.get_meta(&"stag_t", -1)):
 		return
-	var old: Variant = p.get_meta(&"fade", null)
+	var old: Variant = p.get_meta(&"fade") if p.has_meta(&"fade") else null
 	if old is Tween and (old as Tween).is_valid():
 		(old as Tween).kill()
 	var tw := p.create_tween()

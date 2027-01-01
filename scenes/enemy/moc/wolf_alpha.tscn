@@ -1,18 +1,21 @@
 [gd_scene format=3 uid="uid://d3t1udsaxhm43"]
 
 [ext_resource type="PackedScene" uid="uid://d36vt1p0tdpbg" path="res://scenes/enemy/enemy_base.tscn" id="1_5l25k"]
-[ext_resource type="Shader" uid="uid://d3jxdmqjmfl5q" path="res://assets/shaders/enemy/hit_flash.gdshader" id="2_r177c"]
 [ext_resource type="PackedScene" uid="uid://rrwhc688mwj4" path="res://scenes/effects/dust_puff.tscn" id="3_qr4bv"]
-[ext_resource type="Texture2D" uid="uid://bsjpc6mjfnoeq" path="res://assets/monsters/moc/alpha_wolf/spritesheet/wolf_corrupted.png" id="6_gs6t1"]
+[ext_resource type="Texture2D" uid="uid://ji5w5x0aajg8" path="res://assets/monsters/moc/alpha_wolf/spritesheets_idx/wolf_corrupted.png" id="6_gs6t1"]
 [ext_resource type="Script" uid="uid://cc6hjd6hyl6vr" path="res://scenes/enemy/moc/wolf.gd" id="6_script"]
 [ext_resource type="AnimationLibrary" uid="uid://kwfxgiier2ac" path="res://assets/monsters/moc/alpha_wolf/animations/alpha_wolf_animations.tres" id="7_1oeki"]
 [ext_resource type="Resource" uid="uid://cobvyr3kqkw5y" path="res://resources/enemy/moc/wolf_alpha.tres" id="7_data"]
+[ext_resource type="Shader" uid="uid://g3vqdkv15ugw" path="res://assets/shaders/enemy/hit_flash_palette.gdshader" id="palette_shader"]
+[ext_resource type="Texture2D" uid="uid://bbapfofb8uauw" path="res://assets/monsters/moc/alpha_wolf/spritesheets_idx/palette.png" id="palette"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_n5isx"]
 resource_local_to_scene = true
 render_priority = 0
-shader = ExtResource("2_r177c")
+shader = ExtResource("palette_shader")
 shader_parameter/sprite_texture = ExtResource("6_gs6t1")
+shader_parameter/palette = ExtResource("palette")
+shader_parameter/palette_row = 0
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_amount = 0.0
 shader_parameter/dissolve_amount = 0.0
@@ -61,8 +64,8 @@ material_override = SubResource("ShaderMaterial_n5isx")
 offset = Vector2(0, 56)
 pixel_size = 0.036
 texture = ExtResource("6_gs6t1")
-hframes = 8
-vframes = 60
+hframes = 20
+vframes = 24
 frame = 129
 
 [node name="AnimationPlayer" parent="." index="1" unique_id=1326072137]

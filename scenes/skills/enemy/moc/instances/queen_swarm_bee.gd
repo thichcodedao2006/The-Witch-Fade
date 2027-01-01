@@ -6,7 +6,7 @@ extends SkillEntity
 ## - chase: đuổi người chơi (lái mượt + nhiễu), sống `life` giây.
 ## - charge_dir != 0: chờ `wait` giây rồi lao thẳng theo hướng đó (đàn xung trận).
 ## Chạm người chơi: anim sting 0,36 s → death 0,6 s (rơi, mờ dần). Hết giờ: chỉ death.
-## Khung hình đọc thẳng từ bee_spritesheet (8 cột, 8 hướng).
+## Khung hình đọc thẳng từ bee_spritesheet, đánh số theo thứ tự khung (8 hướng), không phụ thuộc sheet xếp mấy cột.
 
 const DIRS := [&"down", &"down_right", &"right", &"up_right", &"up", &"up_left", &"left", &"down_left"]
 ## [số frame, fps, lặp, frame đầu của hướng 0, bước theo hướng]

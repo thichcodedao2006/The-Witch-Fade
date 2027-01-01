@@ -65,6 +65,8 @@ func _ready() -> void:
 		btn.mouse_exited.connect(_on_tab_hover.bind(btn, false))
 	_refresh_tabs(true)
 	_refresh_hints()
+	if not Engine.is_editor_hint():
+		TWFSettings.add_keybind_listener(_refresh_hints)     # đổi giữa phím chuột và cảm ứng
 	if enable_page_warp and not Engine.is_editor_hint():
 		_attach_page_warp.call_deferred()
 	set_process(not Engine.is_editor_hint())

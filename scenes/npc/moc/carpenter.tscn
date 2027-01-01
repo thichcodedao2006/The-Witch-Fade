@@ -46,8 +46,8 @@ libraries/ = ExtResource("4_onxf1")
 material_override = SubResource("ShaderMaterial_palette")
 offset = Vector2(0, 56)
 texture = ExtResource("5_dmgb8")
-hframes = 16
-vframes = 42
+hframes = 32
+vframes = 21
 frame = 304
 
 [node name="PromptPoint" parent="." index="5" unique_id=1157142945]

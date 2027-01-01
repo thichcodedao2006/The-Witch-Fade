@@ -209,11 +209,11 @@ void fragment() {
 		}
 	}
 	if (rim_on > 0.5 && reach > 0.0) {
-		vec3 strands[3] = vec3[3](root_dark.rgb, root_mid.rgb, root_light.rgb);
 		for (int j = 0; j < 3; j++) {
 			float line = reach + sin(ang * (9.0 + float(j) * 4.0) + float(j) * 2.0) * 0.09;
 			if (abs(r - line) < (3.0 - float(j) * 1.1) * px_size) {
-				col = vec4(strands[j], 1.0);
+				// Không dùng mảng dựng tại chỗ vec3[3](…): GPU Mali trên điện thoại không dịch được.
+				col = vec4(j == 0 ? root_dark.rgb : (j == 1 ? root_mid.rgb : root_light.rgb), 1.0);
 			}
 		}
 	}

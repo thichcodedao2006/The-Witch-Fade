@@ -48,10 +48,10 @@ func show_item(item: Dictionary, player_level: int, compare_name: String, compar
 		level_label.text = lv_text
 		level_label.visible = true
 		var req: int = item.get("req_level", 1)
-		req_label.text = "Yêu cầu: Cấp %d %s" % [req, "✓" if player_level >= req else "✗"]
+		req_label.text = "Yêu cầu: Cấp %d %s" % [req, "(đủ)" if player_level >= req else "(chưa đủ)"]
 		req_label.add_theme_color_override("font_color", UP if player_level >= req else DOWN)
 		req_label.visible = true
-		_fill(lines, item.get("lines", []).map(func(t): return ["◆ " + str(t), null]))
+		_fill(lines, item.get("lines", []).map(func(t): return ["• " + str(t), null]))
 		lore.text = item.get("lore", "")
 		lore.visible = lore.text != ""
 		compare_head.text = ("So với đang mặc: %s" % compare_name) if compare_name != "" else "Ô này đang trống"
@@ -78,7 +78,7 @@ func show_item(item: Dictionary, player_level: int, compare_name: String, compar
 			req_label.visible = true
 		else:
 			req_label.visible = false
-		_fill(lines, item.get("lines", []).map(func(t): return ["◆ " + str(t), null]))
+		_fill(lines, item.get("lines", []).map(func(t): return ["• " + str(t), null]))
 		lore.text = item.get("lore", "")
 		lore.visible = lore.text != ""
 		compare_head.visible = false
@@ -95,7 +95,7 @@ func _fill(box: VBoxContainer, rows: Array) -> void:
 	for row in rows:
 		var lb := Label.new()
 		lb.theme_type_variation = &"InkBodyBold"
-		lb.text = (("▲ " if row[1] else "▼ ") if row[1] != null else "") + str(row[0])
+		lb.text = (("↑ " if row[1] else "↓ ") if row[1] != null else "") + str(row[0])
 		lb.add_theme_color_override("font_color", INK if row[1] == null else (UP if row[1] else DOWN))
 		box.add_child(lb)
 

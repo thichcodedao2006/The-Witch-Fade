@@ -81,12 +81,12 @@ func _draw() -> void:
 func _draw_content(_center: Vector2, _radius: float) -> void:
 	pass
 
-## Vẽ texture cắt theo hình tròn. cover = cỡ texture so với đường kính nút.
-func _draw_disc_texture(tex: Texture2D, center: Vector2, r: float, cover: Vector2, tint := Color.WHITE) -> void:
+## Vẽ texture cắt theo hình tròn. cover = cỡ texture so với đường kính nút; on = lớp để vẽ lên (mặc định: chính nút).
+func _draw_disc_texture(tex: Texture2D, center: Vector2, r: float, cover: Vector2, tint := Color.WHITE, on: CanvasItem = self) -> void:
 	var pts := PackedVector2Array()
 	var uvs := PackedVector2Array()
 	for i in SEGMENTS:
 		var d := Vector2.from_angle(TAU * i / SEGMENTS)
 		pts.append(center + d * r)
 		uvs.append(Vector2(0.5, 0.5) + d * 0.5 / cover)
-	draw_colored_polygon(pts, tint, uvs, tex)
+	on.draw_colored_polygon(pts, tint, uvs, tex)

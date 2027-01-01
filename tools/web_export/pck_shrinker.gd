@@ -1,11 +1,13 @@
 extends SceneTree
 ## Nén lại gói web sau khi xuất, KHÔNG đổi nội dung: itch.io chỉ nhận file dưới 200.000.000 byte.
-## Chạy: godot --headless --path . -s res://tools/web_export/pck_shrinker.gd -- <thư mục build>
-## Ghi đè index.pck và cập nhật dung lượng trong index.html (thanh tiến độ tải).
+## Riêng gói điện thoại (mobile): ảnh trong mobile_half.txt còn một nửa mỗi chiều cho vừa bộ nhớ điện thoại.
+## Chạy: godot --headless --path . -s res://tools/web_export/pck_shrinker.gd -- <thư mục build> [index|mobile]
+## Ghi đè index.pck (hoặc mobile.pck) và cập nhật dung lượng trong trang cùng tên (thanh tiến độ tải).
 ##  - Mesh, scene, animation… (RSRC) được Godot xuất ra không nén → nén zstd, Godot tự đọc được (RSCC).
 ##  - Ảnh "Lossless" (WebP) → nén lại ở mức kỹ hơn, từng điểm ảnh được so lại với bản cũ.
 ## Kết quả được giữ trong user://web_shrink_cache nên lần xuất sau chỉ nén lại file đã đổi.
 
+const MobileTextures := preload("res://tools/web_export/mobile_textures.gd")
 const ITCH_LIMIT := 200_000_000
 const PACK_REL_FILEBASE := 2
 ## Khối lớn thường nén tốt hơn mức 4 KB mặc định mà vẫn nhảy tới chỗ cần đọc được; mesh nhỏ thì có khi ngược lại.
@@ -21,12 +23,14 @@ const CTEX_WEBP := 2
 
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
-	if args.size() != 1:
+	if args.is_empty() or args.size() > 2:
 		return
-	var pck := args[0].path_join("index.pck")
+	var pack_name := args[1] if args.size() == 2 else "index"   # gói điện thoại tên là mobile
+	var pck := args[0].path_join(pack_name + ".pck")
 	var t := Time.get_ticks_msec()
 	var before := FileAccess.get_size(pck)
-	var err := shrink_pack(pck, pck + ".tmp", args[0].path_join("index.html"))
+	var err := shrink_pack(pck, pck + ".tmp", args[0].path_join(pack_name + ".html"),
+		MobileTextures.read_list() if pack_name == "mobile" else PackedStringArray())
 	if err == OK:
 		err = DirAccess.rename_absolute(pck + ".tmp", pck)
 	var after := FileAccess.get_size(pck)
@@ -159,7 +163,8 @@ static func _recompress_texture(data: PackedByteArray) -> PackedByteArray:
 
 
 ## Đọc gói src, ghi gói đã nén ra dst. html khác rỗng thì sửa dung lượng ghi trong đó.
-static func shrink_pack(src: String, dst: String, html: String) -> Error:
+## half: mẫu đường dẫn của những ảnh thu nhỏ còn một nửa mỗi chiều.
+static func shrink_pack(src: String, dst: String, html: String, half := PackedStringArray()) -> Error:
 	use_best_webp()
 	DirAccess.make_dir_recursive_absolute(CACHE)
 	var f := FileAccess.open(src, FileAccess.READ)
@@ -184,9 +189,10 @@ static func shrink_pack(src: String, dst: String, html: String) -> Error:
 		f.seek(base + e.at)
 		e.data = f.get_buffer(e.size)
 	f.close()
+	var halved := _halved(entries, half)
 
 	var task := WorkerThreadPool.add_group_task(func(i: int) -> void:
-		var small := _shrink_cached(entries[i].data, entries[i].md5.hex_encode())
+		var small := _shrink_cached(entries[i].data, entries[i].md5.hex_encode(), halved.has(_res_path(entries[i].name)))
 		if small.size() != entries[i].size:
 			var md5 := HashingContext.new()
 			md5.start(HashingContext.HASH_MD5)
@@ -223,16 +229,33 @@ static func shrink_pack(src: String, dst: String, html: String) -> Error:
 	return _patch_html(html, total)
 
 
-static func _shrink_cached(data: PackedByteArray, md5: String) -> PackedByteArray:
+static func _res_path(name: PackedByteArray) -> String:
+	return "res://" + name.get_string_from_utf8().trim_prefix("res://")
+
+
+## Tập các file .ctex phải thu nhỏ, tra qua file .import của những ảnh khớp mẫu.
+static func _halved(entries: Array[Dictionary], patterns: PackedStringArray) -> Dictionary:
+	var out := {}
+	for e in entries:
+		var path := _res_path(e.name)
+		for pattern in patterns:
+			if path.ends_with(".import") and path.trim_suffix(".import").match(pattern):
+				var config := ConfigFile.new()
+				config.parse(e.data.get_string_from_utf8())
+				out[config.get_value("remap", "path", "")] = true
+	return out
+
+
+static func _shrink_cached(data: PackedByteArray, md5: String, half := false) -> PackedByteArray:
 	if not data.slice(0, 4).get_string_from_ascii() in ["RSRC", "GST2"]:
 		return data
-	var path := CACHE.path_join(CACHE_VERSION + md5)
+	var path := CACHE.path_join(CACHE_VERSION + md5 + ("-half" if half else ""))
 	var known := FileAccess.get_file_as_bytes(path) if FileAccess.file_exists(path) else PackedByteArray()
 	if known.size() >= 4:
 		return known
 	if known.size() == 1:  # lần trước đã biết là không giảm được
 		return data
-	var small := shrink(data)
+	var small := shrink(MobileTextures.half(data) if half else data)
 	# Ghi ra file tạm rồi đổi tên: bị ngắt giữa chừng cũng không để lại file dở.
 	var f := FileAccess.open(path + ".tmp", FileAccess.WRITE)
 	if f:

@@ -99,11 +99,7 @@ func _deal_tick() -> void:
 		if not _in_cone(center, hurt.global_position):
 			continue
 		hurt.receive_hit(_make_packet(hurt))
-		if hit_effect:
-			var fx := hit_effect.instantiate() as Node3D
-			Vfx.draw_on_top(fx)
-			get_parent().add_child(fx)
-			fx.global_position = hurt.global_position + Vector3.UP * 0.5
+		OneShotEffect.hit(hit_effect, get_parent(), hurt.global_position + Vector3.UP * 0.5)
 
 func _in_cone(center: Vector3, pos: Vector3) -> bool:
 	var to := pos - center

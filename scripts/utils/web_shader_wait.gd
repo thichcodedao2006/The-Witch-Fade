@@ -12,6 +12,19 @@ const TIMEOUT_MS := 120000
 static var gave_up := false
 
 
+## Tên khu dùng trong gói shader: tên file scene, không đuôi.
+static func zone_of(area_path: String) -> String:
+	return area_path.get_file().get_basename()
+
+
+## Báo cho trang biết sắp vào khu nào: máy không dịch song song được (điện thoại) chỉ dịch trước shader của khu đó.
+static func js_enter(area_path: String) -> void:
+	EffectKinds.stop()
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("window.ShaderWarm && window.ShaderWarm.enter && window.ShaderWarm.enter(%s)"
+			% JSON.stringify(zone_of(area_path)), true)
+
+
 ## Tiến độ dịch trước 0..1 do trang báo. Không chạy trên web, hay trang không có ShaderWarm: 1 (không có gì để chờ).
 static func js_progress() -> float:
 	if not OS.has_feature("web"):

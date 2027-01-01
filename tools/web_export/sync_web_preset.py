@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Đồng bộ danh sách file của preset "Web" với những gì game thật sự dùng.
+"""Đồng bộ danh sách file của hai preset "Web" và "Web Mobile" với những gì game thật sự dùng.
 
     python tools/web_export/sync_web_preset.py           ghi lại export_files trong export_presets.cfg
     python tools/web_export/sync_web_preset.py --check    chỉ kiểm tra; thiếu file thì in ra và thoát mã 1
@@ -20,7 +20,7 @@ import urllib.parse
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")).replace("\\", "/") + "/"
 PRESET_FILE = ROOT + "export_presets.cfg"
-PRESET_NAME = "Web"
+PRESET_NAMES = ("Web", "Web Mobile")
 SKIP_DIRS = {".git", ".godot", ".superpowers", ".codegraph", "Claude outputs", "AI"}
 ## Thư mục nạp động (quét thư mục, ghép tên file): lấy hết.
 ROOT_DIRS = ("resources/", "dialog/", "ui/scenes/", "addons/dialogic/", "addons/phantom_camera/",
@@ -200,20 +200,40 @@ def sources(files):
             yield open(to_fs(res), encoding="utf8", errors="ignore").read()
 
 
-def read_preset():
-    text = open(PRESET_FILE, encoding="utf8", newline="").read()
+def block_of(text, name):
+    """Phần chung (không kể mục .options) của một preset trong export_presets.cfg, kèm vị trí đầu và cuối."""
     for m in re.finditer(r"(?ms)^\[preset\.(\d+)\]\r?\n.*?(?=^\[preset\.\d+\.options\])", text):
-        if re.search(r'^name="%s"' % PRESET_NAME, m[0], re.M):
-            return text, m.start(), m.end()
-    sys.exit('Không thấy preset "%s" trong export_presets.cfg' % PRESET_NAME)
+        if re.search(r'^name="%s"\r?$' % name, m[0], re.M):
+            return m[0], m.start(), m.end()
+    raise SystemExit('Không thấy preset "%s" trong export_presets.cfg' % name)
+
+
+def exclude_of(block):
+    return re.search(r'^exclude_filter="([^"]*)"', block, re.M)[1]
+
+
+def files_of(block):
+    return set(re.findall(r'"(res://[^"]+)"', re.search(r"^export_files=PackedStringArray\((.*?)\)\r?$", block, re.M | re.S)[1]))
+
+
+def rewrite(text, want):
+    """export_presets.cfg với cùng danh sách file want cho cả hai preset web."""
+    listing = "export_files=PackedStringArray(" + ", ".join('"%s"' % r for r in sorted(want)) + ")"
+    for name in PRESET_NAMES:
+        block, start, end = block_of(text, name)
+        exclude = with_left_out(exclude_of(block))
+        block = re.sub(r"(?ms)^export_files=PackedStringArray\(.*?\)(?=\r?$)", lambda _: listing, block, count=1)
+        block = re.sub(r'(?m)^exclude_filter="[^"]*"', lambda _: 'exclude_filter="%s"' % exclude, block, count=1)
+        text = text[:start] + block + text[end:]
+    return text
 
 
 def main():
-    text, start, end = read_preset()
-    block = text[start:end]
-    exclude = re.search(r'^exclude_filter="([^"]*)"', block, re.M)[1]
+    text = open(PRESET_FILE, encoding="utf8", newline="").read()
+    blocks = [block_of(text, name)[0] for name in PRESET_NAMES]
+    exclude = exclude_of(blocks[0])
     patterns = exclude.split(", ")
-    current = set(re.findall(r'"(res://[^"]+)"', re.search(r"^export_files=PackedStringArray\((.*?)\)\r?$", block, re.M | re.S)[1]))
+    current = files_of(blocks[0])
     project = Project()
     want = needed(project, patterns)
     want -= unused_stag_fx(want, sources(want))
@@ -223,16 +243,16 @@ def main():
             print("THIẾU ", res)
         for res in stale:
             print("KHÔNG CÒN TRÊN ĐĨA ", res)
-        unblocked = with_left_out(exclude) != exclude
+        unblocked = any(with_left_out(exclude_of(b)) != exclude_of(b) for b in blocks)
+        apart = [n for n, b in zip(PRESET_NAMES, blocks) if files_of(b) != current or exclude_of(b) != exclude]
+        if apart:
+            print("Danh sách file hoặc bộ lọc khác preset Web: %s" % ", ".join(apart))
         if unblocked:
             print("exclude_filter chưa chặn ảnh cố ý bỏ ngoài (LEFT_OUT)")
         print("Cần %d file, preset có %d, thiếu %d, thừa do đã xóa %d" % (len(want), len(current), len(missing), len(stale)))
-        sys.exit(1 if missing or stale or unblocked else 0)
-    listing = "export_files=PackedStringArray(" + ", ".join('"%s"' % r for r in sorted(want)) + ")"
-    block = re.sub(r"(?ms)^export_files=PackedStringArray\(.*?\)(?=\r?$)", lambda _: listing, block, count=1)
-    block = re.sub(r'(?m)^exclude_filter="[^"]*"', lambda _: 'exclude_filter="%s"' % with_left_out(exclude), block, count=1)
+        sys.exit(1 if missing or stale or unblocked or apart else 0)
     with open(PRESET_FILE, "w", encoding="utf8", newline="") as f:
-        f.write(text[:start] + block + text[end:])
+        f.write(rewrite(text, want))
     print("Đã ghi %d file (thêm %d, bỏ %d)" % (len(want), len(missing), len(current - want)))
 
 

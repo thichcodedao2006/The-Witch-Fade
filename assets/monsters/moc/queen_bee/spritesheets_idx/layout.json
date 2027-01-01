@@ -1,0 +1,5 @@
+{
+  "_palette": { "path": "res://assets/monsters/moc/queen_bee/spritesheets_idx/palette.png", "colors": [76, 3478] },
+  "queen_bee_spritesheet.png": { "src": "res://assets/monsters/moc/queen_bee/spritesheets/queen_bee_spritesheet.png", "row": 0, "src_cell": [224, 224], "cell": [202, 224], "origin": [11, 0], "offset_delta": [0, 0], "grid": { "src": [8, 60], "parts": [{ "file": "queen_bee_spritesheet.png", "first": 0, "frames": 240, "hframes": 16, "vframes": 15 }, { "file": "queen_bee_spritesheet_2.png", "first": 240, "frames": 240, "hframes": 16, "vframes": 15 }] } },
+  "queen_bee_phase2_spritesheet.png": { "src": "res://assets/monsters/moc/queen_bee/spritesheets/queen_bee_phase2_spritesheet.png", "row": 1, "src_cell": [224, 224], "cell": [224, 224], "origin": [0, 0], "offset_delta": [0, 0], "grid": { "src": [8, 60], "parts": [{ "file": "queen_bee_phase2_spritesheet.png", "first": 0, "frames": 240, "hframes": 15, "vframes": 16 }, { "file": "queen_bee_phase2_spritesheet_2.png", "first": 240, "frames": 240, "hframes": 15, "vframes": 16 }] } }
+}

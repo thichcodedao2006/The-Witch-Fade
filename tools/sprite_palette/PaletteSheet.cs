@@ -1,4 +1,5 @@
 // Đổi sheet RGBA thành ảnh xám 8-bit chứa số thứ tự màu, kèm ảnh bảng màu 256 × số hàng, và cắt viền trống của khung.
+// Sheet đã cắt mà vẫn quá MaxSide thì xếp lại lưới (thứ tự khung giữ nguyên); một ảnh không chứa hết thì tách làm hai.
 // Gọi qua convert.ps1. Viết theo C# 5 để Add-Type của Windows PowerShell 5.1 biên dịch được.
 using System;
 using System.Collections.Generic;
@@ -14,21 +15,32 @@ using System.Threading.Tasks;
 public class SheetJob
 {
     public string Src, Dst, SrcRes, Crop;
-    public int Cell, Row;
+    public int Cell, Row, Split;      // Split: khung đầu của ảnh thứ hai khi phải tách, 0 = giữa sheet
     // Kết quả
     public int Width, Height, X0, Y0, W, H;
+    public SheetPart[] Parts;         // một phần, lưới như sheet gốc, nếu sheet vừa MaxSide
     public Dictionary<int, long> Colors;
+}
+
+// Một ảnh đã đổi: chứa các khung [First, First + Frames) của sheet gốc, xếp thành Cols × Rows ô.
+public class SheetPart
+{
+    public string File;
+    public int First, Frames, Cols, Rows;
 }
 
 public static class PaletteSheet
 {
+    // Khoảng 1/4 máy Android không nhận ảnh có cạnh quá 4096: nhân vật thành ô đen hoặc biến mất.
+    public static int MaxSide = 4096;
+
     const int OpaqueAlpha = 128;      // alpha thấp hơn thì coi là trong suốt (shader cũng cắt ở 0.5)
     const int MaxColors = 255;        // ô 0 dành cho trong suốt
 
     public static string Convert(SheetJob[] jobs, string palettePath, string paletteRes, string layoutPath, int rows, int threads)
     {
         var opt = new ParallelOptions { MaxDegreeOfParallelism = threads };
-        Parallel.ForEach(jobs, opt, Measure);
+        Parallel.ForEach(jobs, opt, j => { Measure(j); j.Parts = Arrange(j); });
 
         var lookup = new Dictionary<int, byte>[rows];
         var palette = new byte[256 * 4 * rows];
@@ -48,7 +60,7 @@ public static class PaletteSheet
         File.WriteAllText(layoutPath, Layout(jobs, paletteRes, counts), new UTF8Encoding(false));
 
         long before = jobs.Sum(j => (long)j.Width * j.Height * 4);
-        long after = jobs.Sum(j => (long)(j.Width / j.Cell * j.W) * (j.Height / j.Cell * j.H));
+        long after = jobs.Sum(j => j.Parts.Sum(p => (long)(p.Cols * j.W) * (p.Rows * j.H)));
         return string.Format("{0} sheet: {1:0.0} MB -> {2:0.0} MB; so mau moi hang: {3}",
             jobs.Length, before / 1048576.0, after / 1048576.0, string.Join(", ", counts));
     }
@@ -112,6 +124,34 @@ public static class PaletteSheet
         else throw new Exception("crop phai la symmetric hoac box: " + j.Crop);
     }
 
+    static SheetPart[] Arrange(SheetJob j)
+    {
+        int cols = j.Width / j.Cell, rows = j.Height / j.Cell, total = cols * rows;
+        if (cols * j.W <= MaxSide && rows * j.H <= MaxSide)
+            return new[] { new SheetPart { File = j.Dst, Frames = total, Cols = cols, Rows = rows } };
+        var one = Pack(j, j.Dst, 0, total);
+        if (one != null) return new[] { one };
+        int cut = j.Split > 0 ? j.Split : (rows + 1) / 2 * cols;
+        string second = Path.Combine(Path.GetDirectoryName(j.Dst), Path.GetFileNameWithoutExtension(j.Dst) + "_2.png");
+        var parts = new[] { Pack(j, j.Dst, 0, cut), Pack(j, second, cut, total - cut) };
+        if (parts.Contains(null))
+            throw new Exception(string.Format("{0}: {1} khung {2}x{3} khong vua hai anh {4} (tach o khung {5})", j.Src, total, j.W, j.H, MaxSide, cut));
+        return parts;
+    }
+
+    // Lưới chứa đủ số khung mà ít ô thừa nhất, bằng nhau thì vuông nhất. null: một ảnh không chứa hết.
+    static SheetPart Pack(SheetJob j, string file, int first, int frames)
+    {
+        SheetPart best = null; int waste = 0, side = 0;
+        for (int c = 1; c <= MaxSide / j.W && frames > 0; c++)
+        {
+            int r = (frames + c - 1) / c, w = c * r - frames, s = Math.Max(c * j.W, r * j.H);
+            if (r * j.H > MaxSide || best != null && (w > waste || w == waste && s >= side)) continue;
+            best = new SheetPart { File = file, First = first, Frames = frames, Cols = c, Rows = r }; waste = w; side = s;
+        }
+        return best;
+    }
+
     static void Add(Dictionary<int, long> hist, int color, long n)
     {
         if (n == 0) return;
@@ -155,14 +195,19 @@ public static class PaletteSheet
     {
         int w, h, c = j.Cell;
         var px = Load(j.Src, out w, out h);
-        int cols = w / c, rows = h / c, nw = cols * j.W, nh = rows * j.H;
-        var idx = new byte[nw * nh];
-        int last = -1; byte lastIdx = 0;
-        for (int gy = 0; gy < rows; gy++)
-            for (int y = 0; y < j.H; y++)
-                for (int gx = 0; gx < cols; gx++)
+        int cols = w / c;
+        Directory.CreateDirectory(Path.GetDirectoryName(j.Dst));
+        foreach (var part in j.Parts)
+        {
+            int nw = part.Cols * j.W, nh = part.Rows * j.H;
+            var idx = new byte[nw * nh];
+            int last = -1; byte lastIdx = 0;
+            for (int f = 0; f < part.Frames; f++)
+            {
+                int gx = (part.First + f) % cols, gy = (part.First + f) / cols, px0 = f % part.Cols * j.W, py0 = f / part.Cols * j.H;
+                for (int y = 0; y < j.H; y++)
                 {
-                    int s = (gy * c + j.Y0 + y) * w + gx * c + j.X0, d = (gy * j.H + y) * nw + gx * j.W;
+                    int s = (gy * c + j.Y0 + y) * w + gx * c + j.X0, d = (py0 + y) * nw + px0;
                     for (int x = 0; x < j.W; x++)
                     {
                         int v = px[s + x];
@@ -172,8 +217,9 @@ public static class PaletteSheet
                         idx[d + x] = lastIdx;
                     }
                 }
-        Directory.CreateDirectory(Path.GetDirectoryName(j.Dst));
-        WritePng(j.Dst, nw, nh, 1, idx);
+            }
+            WritePng(part.File, nw, nh, 1, idx);
+        }
     }
 
     static string Layout(SheetJob[] jobs, string paletteRes, int[] counts)
@@ -183,10 +229,20 @@ public static class PaletteSheet
         foreach (var j in jobs)
         {
             int dx = j.X0 + j.W / 2 - j.Cell / 2, dy = -(j.Y0 + j.H / 2 - j.Cell / 2);
-            sb.AppendFormat(",\n  \"{0}\": {{ \"src\": \"{1}\", \"row\": {2}, \"src_cell\": [{3}, {3}], \"cell\": [{4}, {5}], \"origin\": [{6}, {7}], \"offset_delta\": [{8}, {9}] }}",
-                Path.GetFileName(j.Dst), j.SrcRes, j.Row, j.Cell, j.W, j.H, j.X0, j.Y0, dx, dy);
+            sb.AppendFormat(",\n  \"{0}\": {{ \"src\": \"{1}\", \"row\": {2}, \"src_cell\": [{3}, {3}], \"cell\": [{4}, {5}], \"origin\": [{6}, {7}], \"offset_delta\": [{8}, {9}]{10} }}",
+                Path.GetFileName(j.Dst), j.SrcRes, j.Row, j.Cell, j.W, j.H, j.X0, j.Y0, dx, dy, Grid(j));
         }
         return sb.Append("\n}\n").ToString();
+    }
+
+    // Chỉ sheet phải xếp lại mới có khóa "grid": lưới gốc, và mỗi ảnh chứa những khung nào, lưới bao nhiêu.
+    static string Grid(SheetJob j)
+    {
+        int cols = j.Width / j.Cell, rows = j.Height / j.Cell;
+        if (j.Parts.Length == 1 && j.Parts[0].Cols == cols && j.Parts[0].Rows == rows) return "";
+        return string.Format(", \"grid\": {{ \"src\": [{0}, {1}], \"parts\": [{2}] }}", cols, rows, string.Join(", ", j.Parts.Select(p =>
+            string.Format("{{ \"file\": \"{0}\", \"first\": {1}, \"frames\": {2}, \"hframes\": {3}, \"vframes\": {4} }}",
+                Path.GetFileName(p.File), p.First, p.Frames, p.Cols, p.Rows))));
     }
 
     // PNG 8-bit: 1 kênh (xám) hoặc 4 kênh (RGBA). System.Drawing không ghi được PNG xám.

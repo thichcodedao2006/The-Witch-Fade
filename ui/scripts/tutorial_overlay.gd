@@ -70,6 +70,8 @@ var _hint: Label
 var _counter: Label
 var _skip: SkipHoldPrompt
 
+## Các bước sẽ chiếu: bỏ những bước chỉ dành cho cảm ứng khi chơi bằng phím chuột.
+var _steps: Array[TutorialStep] = []
 var _index := -1
 var _spot_on := false
 var _move_tween: Tween
@@ -87,7 +89,9 @@ func _init() -> void:
 
 func _ready() -> void:
 	add_to_group(&"esc_menu_blocker")    # đang hiện hướng dẫn thì Esc không bật menu Cài đặt
-	if sequence == null or sequence.steps.is_empty():
+	if sequence:
+		_steps.assign(sequence.steps.filter(func(s: TutorialStep) -> bool: return not s.touch_only or TWFTouch.is_active()))
+	if _steps.is_empty():
 		push_warning("TutorialOverlay: chưa có sequence / steps")
 		_finish.call_deferred()
 		return
@@ -127,16 +131,16 @@ func _input(event: InputEvent) -> void:
 
 func _next() -> void:
 	_index += 1
-	if _index >= sequence.steps.size():
+	if _index >= _steps.size():
 		_finish()
 		return
-	var step: TutorialStep = sequence.steps[_index]
+	var step: TutorialStep = _steps[_index]
 	_step_time = Time.get_ticks_msec()
-	_counter.text = "%d / %d" % [_index + 1, sequence.steps.size()]
-	_hint.text = ("Chạm ▸ " if TWFTouch.is_active() else "Nhấp chuột / Space ▸ ") + ("kết thúc" if _index == sequence.steps.size() - 1 else "tiếp tục")
+	_counter.text = "%d / %d" % [_index + 1, _steps.size()]
+	_hint.text = ("Chạm » " if TWFTouch.is_active() else "Nhấp chuột / Space » ") + ("kết thúc" if _index == _steps.size() - 1 else "tiếp tục")
 	var target: Variant = _target_rect(step)
 	if debug_log:
-		print("[Tutorial] %s bước %d/%d → khung sáng: %s" % [sequence.id, _index + 1, sequence.steps.size(),
+		print("[Tutorial] %s bước %d/%d → khung sáng: %s" % [sequence.id, _index + 1, _steps.size(),
 			str(target) if target is Rect2 else "KHÔNG CÓ"])
 	_show_text(step)
 	_move_spot(target)
@@ -192,7 +196,7 @@ func _finish_typing() -> void:
 	_typing = false
 	_hint.modulate.a = 1.0
 	_talk_timer.stop()
-	var step: TutorialStep = sequence.steps[_index]
+	var step: TutorialStep = _steps[_index]
 	_portrait.texture = step.portrait if step.portrait else sequence.portrait
 
 func _on_talk_tick() -> void:
@@ -330,9 +334,12 @@ func _place_panel() -> void:
 	var pos := (s - ps) * 0.5                                  # giữa màn hình
 	if mode == TutorialSequence.PanelPlacement.AUTO:
 		pos.y = s.y * 0.62 - ps.y * 0.5
-	if _spot_on and mode != TutorialSequence.PanelPlacement.CENTER:
+	if _spot_on:
 		var hole := _current_hole()
-		if mode == TutorialSequence.PanelPlacement.OPPOSITE_SIDE:
+		if mode == TutorialSequence.PanelPlacement.CENTER:
+			if hole.intersects(Rect2(pos, ps)):      # màn hẹp: né sang bên cho khỏi che nút đang chỉ
+				pos.x = hole.position.x - panel_gap - ps.x if hole.get_center().x > s.x * 0.5 else hole.end.x + panel_gap
+		elif mode == TutorialSequence.PanelPlacement.OPPOSITE_SIDE:
 			pos = _pos_opposite(hole, ps, s)
 		else:
 			pos = _pos_auto(hole, ps, s)
@@ -344,7 +351,7 @@ func _place_panel() -> void:
 func _current_hole() -> Rect2:
 	var hole := Rect2(_spot.position, _spot.size)
 	if _move_tween and _move_tween.is_valid() and _move_tween.is_running():
-		var t: Variant = _target_rect(sequence.steps[_index])
+		var t: Variant = _target_rect(_steps[_index])
 		if t is Rect2:
 			hole = t
 	return hole

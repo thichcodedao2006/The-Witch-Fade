@@ -249,7 +249,7 @@ func play_dialog_voice(id: StringName, fade_in := 0.03) -> void:
 		stop_dialog_voice(0.05)
 		return
 	var stream := _get_looping_voice_stream(base_stream)
-	var old_tw: Variant = _dialog_voice.get_meta(&"fade", null)
+	var old_tw: Variant = _dialog_voice.get_meta(&"fade") if _dialog_voice.has_meta(&"fade") else null
 	if old_tw is Tween and (old_tw as Tween).is_valid():
 		(old_tw as Tween).kill()
 	_dialog_voice.remove_meta(&"fade")
@@ -290,6 +290,7 @@ func play_cue(cue: SoundCue) -> AudioStreamPlayer:
 		return null
 	var p := _take(_pool_2d) as AudioStreamPlayer
 	p.stream = cue.pick()
+	p.playback_type = MobileAudio.playback_type(p.stream)
 	p.bus = cue.bus
 	p.volume_db = cue.volume_db + randf_range(-cue.random_volume_db, cue.random_volume_db)
 	p.pitch_scale = cue.pitch * (1.0 + randf_range(-cue.random_pitch, cue.random_pitch))
@@ -302,6 +303,7 @@ func play_cue_at(cue: SoundCue, pos: Vector3) -> AudioStreamPlayer3D:
 		return null
 	var p := _take(_pool_3d) as AudioStreamPlayer3D
 	p.stream = cue.pick()
+	p.playback_type = MobileAudio.playback_type(p.stream)
 	p.bus = cue.bus
 	p.volume_db = cue.volume_db + randf_range(-cue.random_volume_db, cue.random_volume_db)
 	p.pitch_scale = cue.pitch * (1.0 + randf_range(-cue.random_pitch, cue.random_pitch))
@@ -341,10 +343,10 @@ func _can_play(cue: SoundCue) -> bool:
 func _playing_of(cue: SoundCue) -> Array[Node]:
 	var out: Array[Node] = []
 	for p in _pool_2d:
-		if p.playing and p.get_meta(&"cue", null) == cue:
+		if p.playing and p.has_meta(&"cue") and p.get_meta(&"cue") == cue:
 			out.append(p)
 	for p in _pool_3d:
-		if p.playing and p.get_meta(&"cue", null) == cue:
+		if p.playing and p.has_meta(&"cue") and p.get_meta(&"cue") == cue:
 			out.append(p)
 	return out
 
@@ -367,7 +369,7 @@ func _take(pool: Array) -> Node:
 	return oldest
 
 func _mark(p: Node, cue: SoundCue) -> void:
-	var tw: Variant = p.get_meta(&"fade", null)  # player tái sử dụng khi đang fade tắt: bỏ tween cũ
+	var tw: Variant = p.get_meta(&"fade") if p.has_meta(&"fade") else null  # player tái sử dụng khi đang fade tắt: bỏ tween cũ
 	if tw is Tween and (tw as Tween).is_valid():
 		(tw as Tween).kill()
 	p.remove_meta(&"fade")
@@ -482,7 +484,7 @@ func _on_skill_cast(caster: Node, skill_id: StringName) -> void:
 # ======================= Nội bộ =======================
 
 func _fade(p: Node, to_db: float, time: float, stop_after := false) -> Tween:
-	var old: Variant = p.get_meta(&"fade", null)
+	var old: Variant = p.get_meta(&"fade") if p.has_meta(&"fade") else null
 	if old is Tween and (old as Tween).is_valid():
 		(old as Tween).kill()
 	if time <= 0.0:

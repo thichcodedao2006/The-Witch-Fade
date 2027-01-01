@@ -1,0 +1,4 @@
+{
+  "_palette": { "path": "res://assets/monsters/moc/vine/spritesheets_idx/palette.png", "colors": [37] },
+  "vine_spritesheet.png": { "src": "res://assets/monsters/moc/vine/spritesheets/vine_spritesheet.png", "row": 0, "src_cell": [128, 128], "cell": [90, 128], "origin": [19, 0], "offset_delta": [0, 0], "grid": { "src": [8, 56], "parts": [{ "file": "vine_spritesheet.png", "first": 0, "frames": 448, "hframes": 28, "vframes": 16 }] } }
+}

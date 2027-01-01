@@ -45,6 +45,15 @@ static func preload_phase(phase: int) -> void:
 				_pending[code] = path
 
 
+## Cho gói điện thoại, nơi preload_phase() không chạy được: nạp ngay một mã còn thiếu của giai đoạn. false = đã đủ.
+## Gọi rải rác trong cảnh chuyển giai đoạn; để tới lúc tung chiêu mới nạp thì mỗi chiêu đầu tiên khựng 0,1–0,3 giây.
+static func warm_next(phase: int) -> bool:
+	for code in codes_for_phase(phase):
+		if not _frames.has(code) and ResourceLoader.exists(_path(code)):     # gói web bỏ những ảnh không chiêu nào dùng
+			return frames(code) != null
+	return false
+
+
 static func pending_codes() -> PackedStringArray:
 	return PackedStringArray(_pending.keys())
 

@@ -108,9 +108,10 @@ func _sonic_trail(p: Projectile3D) -> void:
 	var dir := p.direction
 	var step := 34.0 * QueenFx.PX
 	var t := 0.0
-	while is_instance_valid(p) and p.is_inside_tree():
+	var gen: int = (p as QueenSpike).pool_gen
+	while is_instance_valid(p) and (p as QueenSpike).is_live(gen):
 		await get_tree().physics_frame
-		if not is_instance_valid(p):
+		if not is_instance_valid(p) or not (p as QueenSpike).is_live(gen):
 			return
 		ScreenFX.rumble(2.5)
 		t += get_physics_process_delta_time() * pierce_speed
