@@ -34,6 +34,11 @@ func _ready() -> void:
 		S.DAMAGE_THUY: 1.0,
 		S.DAMAGE_HOA: 1.0,
 		S.DAMAGE_THO: 1.0,
+		S.ATTACK_SPEED: 1.0,
+		S.COOLDOWN: 1.0,
+		S.POISON_DAMAGE: 1.0,
+		S.POISON_DURATION: 1.0,
+		S.ENTANGLE_DURATION: 1.0,
 	}
 	for stat in _base:
 		_cache[stat] = _compute(stat)

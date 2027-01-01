@@ -36,15 +36,19 @@ const VOICE_CUE_BY_CHARACTER := {
 	"gate_guard_old": &"dialog_voice_man",
 	"gate_guard_young": &"dialog_voice_man",
 	"merchant": &"dialog_voice_man",
+	"novice_horse_keeper": &"dialog_voice_man",
 	"ritual_keeper": &"dialog_voice_woman",
+	"repair_foreman": &"dialog_voice_man",
+	"repair_apprentice": &"dialog_voice_man",
 	"trade_chief": &"dialog_voice_man",
+	"trade_horse_keeper": &"dialog_voice_man",
 	"trade_sidekick_01": &"dialog_voice_man",
 	"trade_sidekick_02": &"dialog_voice_man",
 	"village_chief": &"dialog_voice_man",
 	"village_scout": &"dialog_voice_man",
 	"villager_chan_de": &"dialog_voice_man",
 	"villager_ganh_hang": &"dialog_voice_man",
-	"villager_tho_ren": &"dialog_voice_man",
+	"blacksmith": &"dialog_voice_man",
 	"villager_tieu_phu": &"dialog_voice_man",
 }
 
@@ -180,6 +184,9 @@ func _on_signal_event(argument: Variant) -> void:
 			var pl := get_tree().get_first_node_in_group(Constants.Groups.PLAYER)
 			if pl and pl.has_method("play_anim"):
 				pl.play_anim(parts[1])
+		"forge":
+			# "forge:open" → mở giao diện lò rèn khi thoại kết thúc
+			EventBus.forge_opened.emit()
 		"shop":
 			# "shop:open" → mở ShopComponent gắn trên NPC đang nói chuyện ngay khi thoại kết thúc
 			if parts.size() > 1 and parts[1] == "open":

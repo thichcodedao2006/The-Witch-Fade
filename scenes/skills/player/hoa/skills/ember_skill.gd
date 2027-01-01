@@ -37,13 +37,13 @@ func get_cast_anim() -> StringName:
 func get_cooldown_delay() -> float:
 	# Nhịp có gồng: hồi chiêu bắt đầu tính sau khi gồng xong.
 	if not _dash_strike and _current:
-		return _current.windup
+		return _current.windup / attack_speed()
 	return 0.0
 
 func get_dash_cancel_delay() -> float:
 	if _dash_strike or _current == null or not _current.dash_cancel_after_fire:
 		return -1.0
-	return _current.windup          # gồng xong là đạn đã bay
+	return _current.windup / attack_speed()          # gồng xong là đạn đã bay
 
 # ---------- Thi triển ----------
 
@@ -81,9 +81,10 @@ func _execute(level: int, dir: Vector3, target: Vector3) -> void:
 		_fire(d, _current, level, dir)
 
 func _fire_after_windup(d: EmberSkillData, step: EmberComboStep, level: int, dir: Vector3) -> void:
-	caster.lock_movement(step.windup + 0.05)
+	var windup := step.windup / attack_speed()
+	caster.lock_movement(windup + 0.05)
 	_grow_in_hand(step, dir)
-	await get_tree().create_timer(step.windup, false).timeout
+	await get_tree().create_timer(windup, false).timeout
 	# Hurt / Dead rời state Cast sẽ gọi unlock_movement(): coi như bị ngắt.
 	if not is_instance_valid(caster) or not caster.is_movement_locked():
 		_step = -1
@@ -105,8 +106,8 @@ func _grow_in_hand(step: EmberComboStep, dir: Vector3) -> void:
 	ball.scale = Vector3.ONE * 0.15
 	ball.reset_physics_interpolation()
 	var tw := ball.create_tween().set_parallel()
-	tw.tween_property(ball, "scale", Vector3.ONE, step.windup).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tw.tween_property(ball, "global_position", end, step.windup)
+	tw.tween_property(ball, "scale", Vector3.ONE, step.windup / attack_speed()).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_property(ball, "global_position", end, step.windup / attack_speed())
 	tw.chain().tween_callback(ball.queue_free)
 
 func _fire(d: EmberSkillData, step: EmberComboStep, level: int, dir: Vector3) -> void:

@@ -8,6 +8,8 @@ extends Node
 ## - Quái: input_enabled = false, AI gọi cast_skill(data, dir, target).
 
 const SLOT_COUNT := 4
+## Trang bị giảm hồi chiêu tối đa 40%.
+const MIN_COOLDOWN_SCALE := 0.6
 
 signal skill_cast(data: SkillData, level: int)
 signal cast_failed(data: SkillData, reason: StringName)   # &"cooldown", &"mana", &"locked"
@@ -144,6 +146,7 @@ func start_cooldown(id: StringName, seconds: float) -> void:
 	if seconds <= 0.0:
 		clear_cooldown(id)
 		return
+	seconds *= _cooldown_scale(id)
 	_cooldowns[id] = seconds
 	_cooldown_totals[id] = seconds
 
@@ -475,7 +478,7 @@ func _try_execute(inst: SkillInstance, aim: Aim) -> bool:
 	inst.execute(level, aim.dir, aim.target)
 
 	if inst.starts_cooldown_on_cast():
-		var cd := data.get_cooldown(level) + inst.get_cooldown_delay()
+		var cd := data.get_cooldown(level) * _cooldown_scale(data.id) + inst.get_cooldown_delay()
 		if cd > 0.0:
 			_cooldowns[data.id] = cd
 			_cooldown_totals[data.id] = cd
@@ -507,6 +510,14 @@ func _create_from_id(id: StringName) -> SkillInstance:
 	if inst and inst.skill_id != id:
 		push_warning("SkillCaster: scene của '%s' đang ghi skill_id '%s'" % [id, inst.skill_id])
 	return inst
+
+## Đòn nền hồi theo tốc độ đánh, skill hồi theo chỉ số giảm hồi chiêu.
+func _cooldown_scale(id: StringName) -> float:
+	if _character.stats == null:
+		return 1.0
+	if basic and basic.skill_id == id:
+		return 1.0 / maxf(_character.stats.get_value(Constants.Stat.ATTACK_SPEED), 0.1)
+	return maxf(_character.stats.get_value(Constants.Stat.COOLDOWN), MIN_COOLDOWN_SCALE)
 
 func _tick_cooldowns(delta: float) -> void:
 	for id in _cooldowns.keys():

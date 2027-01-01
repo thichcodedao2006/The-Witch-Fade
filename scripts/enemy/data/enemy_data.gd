@@ -39,6 +39,8 @@ enum Aggression { AGGRESSIVE, NEUTRAL }
 
 @export_group("Khi bị hạ")
 @export var xp := 10
+## Vật phẩm rơi, mỗi dòng tung riêng (GameManager trao thẳng vào túi người chơi).
+@export var drops: Array[ItemDrop] = []
 ## Cờ WorldState bật khi bị hạ, vd. "moc.miniboss.defeated".
 @export var defeat_flag := ""
 

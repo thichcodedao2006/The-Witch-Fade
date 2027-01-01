@@ -252,6 +252,20 @@
   ]
  },
  {
+  "palette": "res://assets/characters/npc_v1/NPC25_tho_ren/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/characters/npc_v1/NPC25_tho_ren/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/characters/npc_v1/NPC25_tho_ren/spritesheets/tho_ren_spritesheet.png",
+    "dst": "res://assets/characters/npc_v1/NPC25_tho_ren/spritesheets_idx/tho_ren_spritesheet.png",
+    "cell": 160,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
   "palette": "res://assets/characters/npc_v1/NPC26_nuoi_ngua_tan_thu/spritesheets_idx/palette.png",
   "rows": 1,
   "layout": "res://assets/characters/npc_v1/NPC26_nuoi_ngua_tan_thu/spritesheets_idx/layout.json",
@@ -288,6 +302,48 @@
     "src": "res://assets/characters/npc_v1/NPC28_phu_thuy_rung/spritesheets/phu_thuy_rung_spritesheet.png",
     "dst": "res://assets/characters/npc_v1/NPC28_phu_thuy_rung/spritesheets_idx/phu_thuy_rung_spritesheet.png",
     "cell": 160,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
+  "palette": "res://assets/characters/npc_v1/NPC29_tho_ca/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/characters/npc_v1/NPC29_tho_ca/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/characters/npc_v1/NPC29_tho_ca/spritesheets/tho_ca_spritesheet.png",
+    "dst": "res://assets/characters/npc_v1/NPC29_tho_ca/spritesheets_idx/tho_ca_spritesheet.png",
+    "cell": 160,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
+  "palette": "res://assets/characters/npc_v1/NPC30_phu_tho/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/characters/npc_v1/NPC30_phu_tho/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/characters/npc_v1/NPC30_phu_tho/spritesheets/phu_tho_spritesheet.png",
+    "dst": "res://assets/characters/npc_v1/NPC30_phu_tho/spritesheets_idx/phu_tho_spritesheet.png",
+    "cell": 160,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
+  "palette": "res://assets/characters/npc_v1/props/xe_sua_lo/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/characters/npc_v1/props/xe_sua_lo/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/characters/npc_v1/props/xe_sua_lo/spritesheets/xe_sua_lo_sheet.png",
+    "dst": "res://assets/characters/npc_v1/props/xe_sua_lo/spritesheets_idx/xe_sua_lo_sheet.png",
+    "cell": 256,
     "row": 0,
     "crop": "symmetric"
    }

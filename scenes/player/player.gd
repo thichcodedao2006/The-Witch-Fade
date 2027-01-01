@@ -90,12 +90,14 @@ func _on_skill_cast(data: SkillData, _level: int) -> void:
 	var anim: StringName = inst.get_cast_anim() if inst else data.cast_anim
 	if anim == &"":
 		return
+	var speed := inst.attack_speed() if inst else 1.0
+	anim_player.speed_scale = speed              # _update_movement() trả về 1 khi đòn xong
 	if inst and not inst.roots_caster():
 		# Đòn trước là đòn đứng im (Cast đang chờ 2 frame mới về Idle): thoát Cast ngay,
 		# nếu không _can_show_overlay() = false sẽ xóa mất animation phủ.
 		_leave_cast_state()
 		# Vừa đi vừa đánh: không vào Cast, mặt giữ theo hướng bắn trong lúc animation chạy.
-		play_overlay_animation(String(anim), get_animation_length(String(anim)))
+		play_overlay_animation(String(anim), get_animation_length(String(anim)) / speed)
 		return
 	var cast: FSMState = fsm.states.get("cast")
 	if cast:
@@ -339,6 +341,8 @@ func face_input(input: Vector2) -> void:
 
 
 func _update_movement(delta: float) -> void:
+	if anim_player.speed_scale != 1.0 and not is_overlay_active() and fsm.get_pending_state() != fsm.states.get("cast"):
+		anim_player.speed_scale = 1.0
 	if ledge_guard_enabled and not is_movement_locked() and not has_scripted_move():
 		_apply_ledge_guard(delta)
 	super._update_movement(delta)

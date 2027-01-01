@@ -1,0 +1,4 @@
+{
+  "_palette": { "path": "res://assets/characters/npc_v1/props/xe_sua_lo/spritesheets_idx/palette.png", "colors": [68] },
+  "xe_sua_lo_sheet.png": { "src": "res://assets/characters/npc_v1/props/xe_sua_lo/spritesheets/xe_sua_lo_sheet.png", "row": 0, "src_cell": [256, 256], "cell": [208, 234], "origin": [24, 11], "offset_delta": [0, 0] }
+}

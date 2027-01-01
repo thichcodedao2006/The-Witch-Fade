@@ -74,7 +74,7 @@ func _ready() -> void:
 	EventBus.quest_started.connect(_on_quest_started)
 	EventBus.quest_completed.connect(_on_quest_completed)
 	EventBus.quest_progress_changed.connect(_on_quest_progress)
-	EventBus.quest_tracked_changed.connect(_on_tracked_changed)
+	EventBus.quest_tracked_changed.connect(_redraw_tracker)
 	EventBus.area_change_finished.connect(_redraw_tracker.unbind(1))   # sau load save / đổi map
 	EventBus.boss_fight_started.connect(_on_boss_fight_started)
 	EventBus.boss_fight_ended.connect(_on_boss_fight_ended)
@@ -362,14 +362,8 @@ func _on_quest_completed(quest: QuestData) -> void:
 ## _evaluate() phát signal này cho MỌI quest active ở MỖI lần đổi cờ,
 ## nên chỉ vẽ lại khi đúng quest đang theo dõi.
 func _on_quest_progress(quest: QuestData) -> void:
-	if quest == QuestManager.get_tracked():
-		_show_tracker(quest)
-
-func _on_tracked_changed(quest: QuestData) -> void:
-	if quest:
-		_show_tracker(quest)
-	else:
-		hud.tracker.visible = false
+	if quest == QuestManager.get_tracked(quest.type):
+		_redraw_tracker()
 
 func _on_reaction_triggered(target: Node, reaction_id: StringName, pos: Vector3, stacks: int) -> void:
 	var text: String = reaction_texts.get(reaction_id, "")
@@ -388,9 +382,12 @@ func _on_reaction_triggered(target: Node, reaction_id: StringName, pos: Vector3,
 		tier.text_size if tier else reaction_font_size)
 
 func _redraw_tracker() -> void:
-	_on_tracked_changed(QuestManager.get_tracked())
+	hud.tracker.set_quests(_tracker_data(QuestManager.get_tracked(QuestData.Type.MAIN)),
+		_tracker_data(QuestManager.get_tracked(QuestData.Type.SIDE)))
 
-func _show_tracker(quest: QuestData) -> void:
+func _tracker_data(quest: QuestData) -> Dictionary:
+	if quest == null:
+		return {}
 	var rows: Array = []
 	for i in QuestManager.get_visible_indices(quest):
 		var obj: QuestObjective = quest.objectives[i]
@@ -402,8 +399,7 @@ func _show_tracker(quest: QuestData) -> void:
 	var npc := QuestManager.get_report_npc(quest)
 	if npc != &"" and QuestManager.is_ready(quest.id):
 		rows.append({ "text": "Quay về gặp %s" % DialogManager.npc_name(npc) })
-	var header := "Nhiệm vụ chính" if quest.type == QuestData.Type.MAIN else "Nhiệm vụ phụ"
-	hud.tracker.set_quest(header, quest.title, rows)
+	return { "title": quest.title, "objectives": rows }
 
 func _reward_text(quest: QuestData) -> String:
 	var parts: PackedStringArray = []

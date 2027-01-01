@@ -28,6 +28,8 @@ const BOX_BOTTOM := -28.0    # đuôi cao 36, chồng lên khung 8
 
 ## HudBinder gán: trả về false thì bong bóng tạm ẩn và ngừng đếm giờ.
 var can_show: Callable
+## Người nói. Trống = cú.
+var speaker: Node3D
 var _queue: Array[String] = []
 var _time_left := 0.0
 ## Câu hướng dẫn đang giữ ("" = không có).
@@ -110,7 +112,7 @@ func clear() -> void:
 func _process(delta: float) -> void:
 	if _prompt == "" and _time_left <= 0.0 and _queue.is_empty():
 		return
-	var owl := get_tree().get_first_node_in_group(&"companion") as Node3D
+	var owl := speaker if speaker else get_tree().get_first_node_in_group(&"companion") as Node3D
 	var cam := get_viewport().get_camera_3d()
 	if owl == null or cam == null or not owl.is_visible_in_tree() \
 			or (can_show.is_valid() and not can_show.call()):

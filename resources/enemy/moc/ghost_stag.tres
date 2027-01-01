@@ -1,6 +1,15 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://dvj5gb8ecl3b5"]
 
 [ext_resource type="Script" uid="uid://bf8c01vytth2w" path="res://scripts/enemy/data/enemy_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://scripts/enemy/data/item_drop.gd" id="drop_script"]
+
+[sub_resource type="Resource" id="Drop_1"]
+script = ExtResource("drop_script")
+item_id = &"sung_ma_huou"
+
+[sub_resource type="Resource" id="Drop_2"]
+script = ExtResource("drop_script")
+item_id = &"ban_ve_an_ma_huou"
 
 [resource]
 script = ExtResource("1_data")
@@ -15,4 +24,5 @@ leash_range = 35.0
 stagger_immune = true
 xp = 50
 is_miniboss = true
+drops = Array[ExtResource("drop_script")]([SubResource("Drop_1"), SubResource("Drop_2")])
 metadata/_custom_type_script = "uid://bf8c01vytth2w"

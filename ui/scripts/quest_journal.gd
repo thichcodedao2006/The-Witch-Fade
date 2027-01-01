@@ -147,10 +147,12 @@ func _select(id: String) -> void:
 	btn_track.set_pressed_no_signal(q.get("tracked", false))
 	_update_track_text()
 
-## Chỉ theo dõi 1 nhiệm vụ một lúc. Theo dõi = hiện trên HUD + dấu địa điểm trên minimap.
+## Mỗi loại (chính / phụ) theo dõi tối đa 1 nhiệm vụ một lúc. Theo dõi = hiện trên HUD + dấu địa điểm trên minimap.
 func _set_tracked(on: bool) -> void:
+	var type: String = _quest(_selected).get("type", "")
 	for q in _data:
-		q.tracked = on and q.id == _selected
+		if q.type == type:
+			q.tracked = on and q.id == _selected
 	for it in list.get_children(): it.set_tracked(_quest(it.quest_id).get("tracked", false))
 	_update_track_text()
 	track_toggled.emit(_selected, on)

@@ -1,0 +1,57 @@
+{
+ "frame_size": 256,
+ "hframes": 8,
+ "vframes": 5,
+ "frame_count": 40,
+ "ground_y": 176,
+ "pixel_size": 0.0234375,
+ "offset": [
+  0,
+  48
+ ],
+ "note": "pull_*: gộp thợ cả + xe + phụ thợ trong một khung, một vòng đi 1.30 m (khoảng 1.47 m/s). flip / wrecked / parked: chỉ có xe",
+ "animations": {
+  "pull_right": {
+   "frames": 8,
+   "fps": 9,
+   "loop": true,
+   "first_frame": 0
+  },
+  "pull_up_right": {
+   "frames": 8,
+   "fps": 9,
+   "loop": true,
+   "first_frame": 8
+  },
+  "pull_up": {
+   "frames": 8,
+   "fps": 9,
+   "loop": true,
+   "first_frame": 16
+  },
+  "flip_right": {
+   "frames": 14,
+   "fps": 11,
+   "loop": false,
+   "first_frame": 24
+  },
+  "wrecked_right": {
+   "frames": 1,
+   "fps": 1,
+   "loop": false,
+   "first_frame": 37
+  },
+  "parked_right": {
+   "frames": 1,
+   "fps": 1,
+   "loop": false,
+   "first_frame": 38
+  },
+  "parked_down_right": {
+   "frames": 1,
+   "fps": 1,
+   "loop": false,
+   "first_frame": 39
+  }
+ }
+}

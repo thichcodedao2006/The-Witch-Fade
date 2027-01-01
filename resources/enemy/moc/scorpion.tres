@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://resources/enemy/attack/scorpion_claw.tres" id="claw"]
 [ext_resource type="Resource" path="res://resources/enemy/attack/scorpion_grab.tres" id="grab"]
 [ext_resource type="Resource" path="res://resources/enemy/attack/scorpion_venom.tres" id="venom"]
+[ext_resource type="Script" path="res://scripts/enemy/data/item_drop.gd" id="drop_script"]
 
 [sub_resource type="Resource" id="Atk_claw"]
 script = ExtResource("2_atk")
@@ -42,6 +43,11 @@ move_speed_multiplier = 1.35
 damage_multiplier = 1.3
 metadata/_custom_type_script = "uid://chvgrbydp4o5k"
 
+[sub_resource type="Resource" id="Drop_1"]
+script = ExtResource("drop_script")
+item_id = &"tui_doc_bo_cap"
+chance = 0.4
+
 [resource]
 script = ExtResource("1_data")
 id = &"scorpion"
@@ -59,4 +65,5 @@ phases = Array[ExtResource("4_yo883")]([SubResource("Phase_enraged")])
 hold_at_attack_range = true
 rest_after_attack = 0.4
 xp = 20
+drops = Array[ExtResource("drop_script")]([SubResource("Drop_1")])
 metadata/_custom_type_script = "uid://bf8c01vytth2w"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/icon_day_leo_ky_sinh.png" id="icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"day_leo_ky_sinh"
+display_name = "Dây Leo Ký Sinh"
+description = "Đoạn dây leo còn ngọ nguậy dù đã lìa gốc."
+icon = ExtResource("icon")
+value = 8

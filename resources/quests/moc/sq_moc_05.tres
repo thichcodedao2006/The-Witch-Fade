@@ -21,6 +21,9 @@ objectives = Array[ExtResource("1_obj")]([SubResource("Obj_destroy")])
 require_flags = Array[String](["moc.trial.unlocked"])
 reward_gold = 200
 reward_xp = 60
+reward_items = Dictionary[StringName, int]({
+&"ban_ve_ho_phu_dai_thu": 1
+})
 reward_flags = Array[String](["destroy_objects_complete"])
 reward_counters = Array[String](["moc.trust.trials_done"])
 metadata/_custom_type_script = "uid://boc5lo5v53qj5"

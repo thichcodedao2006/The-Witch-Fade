@@ -1,0 +1,11 @@
+# Thợ rèn khi lò đã sửa xong: mở lò rèn.
+blacksmith: Lò nóng rồi, cậu muốn rèn gì nào?
+
+- Rèn trang bị
+	blacksmith: Đưa bản thiết kế với nguyên liệu đây, phần còn lại để tôi lo.
+	[signal arg="forge:open"]
+- Kiếm nguyên liệu ở đâu?
+	blacksmith: Thấy tảng đá nào lấp lánh thì đập ra lấy [b][color=#8A4B08]quặng sắt[/color][/b]. Nanh, kim, túi độc thì lấy từ quái trong rừng.
+	blacksmith: [b][color=#8A4B08]Bản thiết kế[/color][/b] thì hay nằm trong rương, có khi [b][color=#1B5E3A]Tiệm Trang Bị[/color][/b] bên Xóm Giao Thương cũng bán.
+- Rời đi
+	blacksmith: Đi cẩn thận nhé, cần gì cứ ghé.

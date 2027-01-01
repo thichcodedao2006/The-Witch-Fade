@@ -23,22 +23,25 @@
 [ext_resource type="Script" uid="uid://dnbji2qj71xhw" path="res://ui/scripts/world_map.gd" id="20_worldmap"]
 [ext_resource type="PackedScene" path="res://ui/scenes/shop/shop_ui.tscn" id="21_shop_ui"]
 [ext_resource type="Script" uid="uid://cd26qu85kfuir" path="res://ui/scripts/shop_binder.gd" id="22_shop_binder"]
-[ext_resource type="PackedScene" path="res://ui/scenes/shop/fish_stall_ui.tscn" id="27_fish_stall_ui"]
-[ext_resource type="Script" path="res://ui/scripts/fish_stall_binder.gd" id="28_fish_stall_binder"]
-[ext_resource type="Resource" path="res://resources/shops/moc_fish_stall.tres" id="29_fish_stall"]
 [ext_resource type="PackedScene" uid="uid://dojnuh5jddf7i" path="res://ui/scenes/hud/quick_item_slot.tscn" id="23_quick_slot"]
 [ext_resource type="PackedScene" path="res://ui/scenes/hud/picture_viewer.tscn" id="24_picture_viewer"]
 [ext_resource type="PackedScene" path="res://ui/scenes/hud/sliding_puzzle.tscn" id="25_sliding_puzzle"]
 [ext_resource type="Script" uid="uid://c6bowwexhfx5a" path="res://ui/scripts/picture_panel_binder.gd" id="26_picture_binder"]
+[ext_resource type="PackedScene" path="res://ui/scenes/shop/fish_stall_ui.tscn" id="27_fish_stall_ui"]
+[ext_resource type="Script" uid="uid://b0efhvvm6vfum" path="res://ui/scripts/fish_stall_binder.gd" id="28_fish_stall_binder"]
+[ext_resource type="Resource" path="res://resources/shops/moc_fish_stall.tres" id="29_fish_stall"]
 [ext_resource type="Script" uid="uid://d3h3q1eh7n8jh" path="res://ui/scripts/element_wheel.gd" id="element_wheel"]
 [ext_resource type="PackedScene" path="res://ui/scenes/settings/game_settings.tscn" id="game_settings"]
 [ext_resource type="Theme" uid="uid://bjtkfbuskiyeu" path="res://ui/theme/twf_theme_hud.tres" id="hud_font_theme"]
 [ext_resource type="Script" uid="uid://dt0nelncj5wi4" path="res://ui/scripts/owl_bubble.gd" id="owl_bubble"]
-[ext_resource type="Script" path="res://ui/scripts/quest_guide.gd" id="quest_guide"]
+[ext_resource type="Script" uid="uid://nd2wr8bl1twl" path="res://ui/scripts/quest_guide.gd" id="quest_guide"]
 [ext_resource type="Script" uid="uid://cwjok3l0f7bu2" path="res://scripts/tutorial/book_tutorial_trigger.gd" id="tut_book"]
 [ext_resource type="Resource" uid="uid://4fk4p2sqwaw7" path="res://resources/tutorials/tutorial_book_inventory.tres" id="tut_inv"]
 [ext_resource type="Resource" uid="uid://bohfrb0mua461" path="res://resources/tutorials/tutorial_book_journal.tres" id="tut_journal"]
 [ext_resource type="Resource" uid="uid://b3v26piflnj86" path="res://resources/tutorials/tutorial_book_skills.tres" id="tut_skills"]
+[ext_resource type="PackedScene" path="res://ui/scenes/forge/forge_ui.tscn" id="forge_ui"]
+[ext_resource type="Script" path="res://ui/scripts/forge_binder.gd" id="forge_binder"]
+[ext_resource type="Resource" path="res://resources/forge/khoi_nguyen_forge.tres" id="forge_data"]
 
 [node name="HUD" type="CanvasLayer" unique_id=2012168031]
 script = ExtResource("1_x")
@@ -80,7 +83,7 @@ anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("owl_bubble")
 
-[node name="QuestGuide" type="Control" parent="Root/WorldLayer"]
+[node name="QuestGuide" type="Control" parent="Root/WorldLayer" unique_id=1969577656]
 anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("quest_guide")
@@ -91,9 +94,9 @@ anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
 offset_left = 40.0
-offset_top = -179.0
+offset_top = -240.0
 offset_right = 510.0
-offset_bottom = 179.0
+offset_bottom = 118.0
 grow_vertical = 2
 scale = Vector2(0.7, 0.7)
 theme = ExtResource("hud_font_theme")
@@ -254,7 +257,10 @@ vertical_alignment = 1
 [node name="ShopUI" parent="Root" unique_id=1148666210 instance=ExtResource("21_shop_ui")]
 layout_mode = 1
 
-[node name="FishStallUI" parent="Root" instance=ExtResource("27_fish_stall_ui")]
+[node name="ForgeUI" parent="Root" unique_id=1840226713 instance=ExtResource("forge_ui")]
+layout_mode = 1
+
+[node name="FishStallUI" parent="Root" unique_id=284273060 instance=ExtResource("27_fish_stall_ui")]
 layout_mode = 1
 
 [node name="ToastStack" type="VBoxContainer" parent="Root" unique_id=786846543]
@@ -292,7 +298,7 @@ offset_bottom = 205.0
 grow_vertical = 2
 theme = ExtResource("hud_font_theme")
 
-[node name="GrillingUI" parent="Root" instance=ExtResource("18_grilling")]
+[node name="GrillingUI" parent="Root" unique_id=889699313 instance=ExtResource("18_grilling")]
 layout_mode = 1
 theme = ExtResource("hud_font_theme")
 
@@ -373,12 +379,18 @@ skill_bar = NodePath("../SkillBar")
 [node name="HUDBinder" type="Node" parent="." unique_id=1804237236]
 script = ExtResource("15_x")
 
+[node name="ForgeBinder" type="Node" parent="." unique_id=1027714469 node_paths=PackedStringArray("forge_ui", "hud")]
+script = ExtResource("forge_binder")
+forge_ui = NodePath("../Root/ForgeUI")
+hud = NodePath("..")
+forge = ExtResource("forge_data")
+
 [node name="ShopBinder" type="Node" parent="." unique_id=1590396172 node_paths=PackedStringArray("shop_ui", "hud")]
 script = ExtResource("22_shop_binder")
 shop_ui = NodePath("../Root/ShopUI")
 hud = NodePath("..")
 
-[node name="FishStallBinder" type="Node" parent="." node_paths=PackedStringArray("stall_ui", "hud")]
+[node name="FishStallBinder" type="Node" parent="." unique_id=1799609122 node_paths=PackedStringArray("stall_ui", "hud")]
 script = ExtResource("28_fish_stall_binder")
 stall_ui = NodePath("../Root/FishStallUI")
 hud = NodePath("..")

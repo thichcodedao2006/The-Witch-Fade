@@ -99,21 +99,25 @@ func _refresh() -> void:
 ## Có thoại (đang dùng được, có dấu) thuộc nhiệm vụ đang theo dõi không.
 ## Duyệt mọi thoại chứ không chỉ thoại ưu tiên nhất, để NPC vừa giao quest khác
 ## vừa nhận trả quest đang theo dõi vẫn có dấu trên bản đồ.
+## NPC dính cả quest chính lẫn quest phụ đang theo dõi thì hiện dấu của quest chính.
 func _find_tracked_quest() -> StringName:
-	var tracked: QuestData = QuestManager.get_tracked()
-	if tracked == null or _npc == null or _npc.data == null:
+	if _npc == null or _npc.data == null:
 		return &""
-	for dlg in _npc.data.dialogs:
-		if dlg and dlg.marker != NPCDialog.Marker.NONE and dlg.quest_id == tracked.id \
-				and dlg.is_available():
-			return tracked.id
+	for type: QuestData.Type in [QuestData.Type.MAIN, QuestData.Type.SIDE]:
+		var tracked: QuestData = QuestManager.get_tracked(type)
+		if tracked == null:
+			continue
+		for dlg in _npc.data.dialogs:
+			if dlg and dlg.marker != NPCDialog.Marker.NONE and dlg.quest_id == tracked.id \
+					and dlg.is_available():
+				return tracked.id
 	return &""
 
 ## HudBinder đọc để vẽ lên minimap. {} = không vẽ.
 func get_minimap_marker() -> Dictionary:
 	if _map_quest == &"" or not (_npc and _npc.is_visible_in_tree()):
 		return {}
-	return QuestTarget.marker_at(_npc.global_position, _npc.data.npc_id)
+	return QuestTarget.marker_at(_npc.global_position, QuestDB.get_quest(_map_quest).type, _npc.data.npc_id)
 
 ## Quầng sáng tròn mờ dần ra ngoài, nằm sau chữ, cùng màu dấu.
 func _make_halo() -> Sprite3D:

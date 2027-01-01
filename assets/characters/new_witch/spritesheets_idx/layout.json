@@ -61,5 +61,11 @@
   "new_witch_ult_moc_ritual.png": { "src": "res://assets/characters/new_witch/spritesheets/new_witch_ult_moc_ritual.png", "row": 0, "src_cell": [160, 160], "cell": [82, 154], "origin": [39, 3], "offset_delta": [0, 0] },
   "new_witch_ult_moc_ritual_start.png": { "src": "res://assets/characters/new_witch/spritesheets/new_witch_ult_moc_ritual_start.png", "row": 0, "src_cell": [160, 160], "cell": [88, 154], "origin": [36, 3], "offset_delta": [0, 0] },
   "new_witch_walk.png": { "src": "res://assets/characters/new_witch/spritesheets/new_witch_walk.png", "row": 0, "src_cell": [160, 160], "cell": [62, 142], "origin": [49, 9], "offset_delta": [0, 0] },
-  "new_witch_whip.png": { "src": "res://assets/characters/new_witch/spritesheets/new_witch_whip.png", "row": 0, "src_cell": [160, 160], "cell": [108, 150], "origin": [26, 5], "offset_delta": [0, 0] }
+  "new_witch_whip.png": { "src": "res://assets/characters/new_witch/spritesheets/new_witch_whip.png", "row": 0, "src_cell": [160, 160], "cell": [108, 150], "origin": [26, 5], "offset_delta": [0, 0] },
+  "new_witch_mount_back.png": { "src": "res://assets/characters/new_witch/spritesheets/new_witch_mount_back.png", "row": 0, "src_cell": [192, 192], "cell": [92, 122], "origin": [50, 35], "offset_delta": [0, 0] },
+  "new_witch_mount_front.png": { "src": "res://assets/characters/new_witch/spritesheets/new_witch_mount_front.png", "row": 0, "src_cell": [192, 192], "cell": [92, 122], "origin": [50, 35], "offset_delta": [0, 0] },
+  "new_witch_ride_gallop_back.png": { "src": "res://assets/characters/new_witch/spritesheets/new_witch_ride_gallop_back.png", "row": 0, "src_cell": [192, 192], "cell": [48, 96], "origin": [72, 48], "offset_delta": [0, 0] },
+  "new_witch_ride_gallop_front.png": { "src": "res://assets/characters/new_witch/spritesheets/new_witch_ride_gallop_front.png", "row": 0, "src_cell": [192, 192], "cell": [48, 96], "origin": [72, 48], "offset_delta": [0, 0] },
+  "new_witch_dismount_back.png": { "src": "res://assets/characters/new_witch/spritesheets/new_witch_dismount_back.png", "row": 0, "src_cell": [192, 192], "cell": [94, 124], "origin": [49, 34], "offset_delta": [0, 0] },
+  "new_witch_dismount_front.png": { "src": "res://assets/characters/new_witch/spritesheets/new_witch_dismount_front.png", "row": 0, "src_cell": [192, 192], "cell": [94, 124], "origin": [49, 34], "offset_delta": [0, 0] }
 }

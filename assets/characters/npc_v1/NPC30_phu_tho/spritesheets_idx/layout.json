@@ -1,0 +1,4 @@
+{
+  "_palette": { "path": "res://assets/characters/npc_v1/NPC30_phu_tho/spritesheets_idx/palette.png", "colors": [40] },
+  "phu_tho_spritesheet.png": { "src": "res://assets/characters/npc_v1/NPC30_phu_tho/spritesheets/phu_tho_spritesheet.png", "row": 0, "src_cell": [160, 160], "cell": [84, 136], "origin": [38, 12], "offset_delta": [0, 0] }
+}

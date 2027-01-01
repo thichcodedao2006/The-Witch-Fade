@@ -22,7 +22,7 @@ func begin_anim(anim_name: StringName, dash_cancel_after := -1.0) -> void:
 	_dash_cancel_at = INF if dash_cancel_after < 0.0 else _now() + dash_cancel_after + DASH_CANCEL_MARGIN
 	obj.clear_overlay_animation()
 	obj.stop_horizontal()
-	obj.lock_movement(obj.get_animation_length(anim))
+	obj.lock_movement(obj.get_animation_length(anim) / obj.anim_player.speed_scale)
 	obj.change_animation(anim)
 	obj.replay_animation()
 	fsm.change_state(self)

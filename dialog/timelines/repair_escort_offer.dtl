@@ -1,0 +1,15 @@
+# Thợ cả và Phụ thợ: ong đã sạch, cầu đã thông → hỏi người chơi có hộ tống không (SQ-MOC-07).
+repair_apprentice: Bác ơi, thông cầu rồi! [b][color=#7A1C3E]Đàn ong[/color][/b] bên [b][color=#1B5E3A]thôn Khởi Nguyên[/color][/b] cũng bị dẹp sạch rồi!
+repair_foreman: Ừ... ta nghe rồi, khẽ thôi. Vậy là phải đi thật à... Haa.
+witch: Hai người định sang [b][color=#1B5E3A]thôn Khởi Nguyên[/color][/b] sao?
+repair_foreman: Sửa [b][color=#8A4B08]lò rèn[/color][/b] cho cậu thợ rèn. Xe thì nặng, đường thì vắng, mà ta với thằng nhỏ có biết đánh đấm gì đâu.
+repair_apprentice: Anh đi cùng bọn em nhé? Có anh hộ tống thì em đẩy xe một mạch tới nơi luôn!
+
+- Được, tôi sẽ hộ tống hai người.
+	repair_apprentice: Tuyệt quá! Em ra sau đẩy, bác kéo đằng trước nhé!
+	repair_foreman: Haa... thì đi. Đi chậm thôi, lưng ta không còn như xưa đâu.
+	[signal arg="quest:start:sq_moc_07"]
+	[signal arg="flag:moc.escort.start"]
+- Để lúc khác, tôi còn việc phải làm.
+	repair_foreman: Không vội. Ta ngồi nghỉ thêm chút nữa cũng tốt.
+	repair_apprentice: Bọn em chờ ở đây, anh rảnh thì quay lại nhé!

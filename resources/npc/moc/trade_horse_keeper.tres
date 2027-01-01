@@ -1,9 +1,27 @@
 [gd_resource type="Resource" script_class="NPCData" format=3 uid="uid://cwc1mht2gwelb"]
 
 [ext_resource type="Script" uid="uid://cxvugdvgnuagx" path="res://scripts/npc/data/npc_data.gd" id="1_npc"]
+[ext_resource type="Script" uid="uid://cjapja56xd75c" path="res://scripts/dialog/data/npc_dialog.gd" id="2_dlg"]
+
+[sub_resource type="Resource" id="Dlg_ride"]
+script = ExtResource("2_dlg")
+timeline = "trade_horse_keeper_ride"
+require_flags = Array[String](["moc.bridge.open", "moc.gate.cleared", "moc.village.cleared"])
+priority = 10
+
+[sub_resource type="Resource" id="Dlg_bees"]
+script = ExtResource("2_dlg")
+timeline = "trade_horse_keeper_bees"
+require_flags = Array[String](["moc.bridge.open"])
+priority = 5
+
+[sub_resource type="Resource" id="Dlg_blocked"]
+script = ExtResource("2_dlg")
+timeline = "trade_horse_keeper_blocked"
 
 [resource]
 script = ExtResource("1_npc")
 npc_id = &"trade_horse_keeper"
 display_name = "Người nuôi ngựa Giao Thương"
+dialogs = Array[ExtResource("2_dlg")]([SubResource("Dlg_ride"), SubResource("Dlg_bees"), SubResource("Dlg_blocked")])
 metadata/_custom_type_script = "uid://cxvugdvgnuagx"

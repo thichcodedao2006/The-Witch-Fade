@@ -22,6 +22,7 @@ require_flags = Array[String](["moc.trial.unlocked"])
 reward_gold = 100
 reward_xp = 60
 reward_items = Dictionary[StringName, int]({
+&"ban_ve_an_soi_san_moi": 1,
 &"binh_hoi_mana": 1
 })
 reward_flags = Array[String](["clear_area_complete"])

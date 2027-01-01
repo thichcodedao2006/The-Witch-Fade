@@ -504,6 +504,14 @@ func _place_player_at_position(player: Node3D, pos: Vector3) -> void:
 	if player.has_method("reset_physics_interpolation"):
 		player.reset_physics_interpolation()
 
+## Đưa người chơi tới chỗ khác trong CÙNG khu (gọi dưới màn đen): thực thể và camera nhảy theo ngay.
+func teleport_player(pos: Vector3) -> void:
+	var player := _find_player()
+	var scene := get_tree().current_scene
+	_place_player_at_position(player, pos)
+	_snap_companion_to_player(scene, player)
+	_snap_camera_to_player(scene, player)
+
 ## Khu vừa nạp chưa có thực thể (cutscene mở đầu đã xem nên không chiếu lại) → tạo lại.
 func _ensure_companion(scene_root: Node) -> void:
 	if scene_root == null or not WorldState.is_set(F_ENTITY_JOINED):
@@ -699,6 +707,21 @@ func _to_vec3(v: Variant) -> Variant:
 func _on_entity_died(entity: Node, _killer: Node) -> void:
 	if entity.is_in_group(Constants.Groups.PLAYER):
 		respawn_player()
+	elif entity is EnemyCharacter and (entity as EnemyCharacter).data:
+		_grant_drops(entity)
+
+func _grant_drops(enemy: EnemyCharacter) -> void:
+	var inv := ItemInventory.of_player(get_tree())
+	if inv == null:
+		return
+	for d in enemy.data.drops:
+		var item := ItemDB.get_item(d.item_id)
+		if item == null or randf() >= d.chance:
+			continue
+		if item.max_stack == 1 and inv.has(d.item_id):     # bản thiết kế: chỉ cần một
+			continue
+		inv.add(d.item_id, d.amount)
+		ItemFlyVfx.collect(enemy.get_parent(), d.item_id, enemy.global_position + Vector3.UP, inv.get_parent() as Node3D)
 
 ## Player chìm hẳn (state Dead phát entity_died) → nạp lại khu của điểm hồi sinh, hồi đầy.
 ## Nạp lại khu vực nên nhóm quái QUEST chưa xong tự hiện đủ, quái thường cũng có lại.
