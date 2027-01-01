@@ -267,9 +267,11 @@ func _fire(scene: PackedScene, dir: Vector3, speed: float, power: float, range_m
 		size := 1.0) -> Projectile3D:
 	if scene == null:
 		return null
-	var p := scene.instantiate() as Projectile3D
+	var node := PoolManager.acquire(scene, world(), _sting_pos())
+	var p := node as QueenSpike
 	if p == null:
-		push_warning("%s: scene gai không phải Projectile3D" % data.id)
+		push_warning("%s: scene gai không phải QueenSpike" % data.id)
+		PoolManager.release(node)
 		return null
 	p.direction = dir
 	p.speed = speed
@@ -292,9 +294,9 @@ func _fire(scene: PackedScene, dir: Vector3, speed: float, power: float, range_m
 		spr.offset = QueenFx.OFFSETS[&"spr_spike_poison_big"]
 		if p.visual:
 			p.visual.scale = Vector3.ONE
-	if p is QueenSpike and spr:
-		(p as QueenSpike).set_trail_points(10 if spr.animation == &"spr_spike_poison_big" else 7)
-	add_to_world(p, _sting_pos())
+	if spr:
+		p.set_trail_points(10 if spr.animation == &"spr_spike_poison_big" else 7)
+	p.launch()
 	AudioManager.play_at(&"queen_energy_bullet", _sting_pos())
 	var kind := &"honey" if spr and spr.animation == &"spr_spike_honey" else &"poison"
 	QueenFx.muzzle(world(), _sting_pos() + dir * 0.4, dir, kind, size)
@@ -307,15 +309,13 @@ func _fire(scene: PackedScene, dir: Vector3, speed: float, power: float, range_m
 	return p
 
 ## Gai bay hết tầm / chạm tường (không trúng người chơi): cắm nghiêng xuống đất, tan dần + vòng sóng nhỏ.
-func _spike_stuck_on_expire(p: Projectile3D, kind: StringName) -> void:
-	var hit := [false]
-	p.hitted.connect(func(_a: Area3D) -> void: hit[0] = true)
+func _spike_stuck_on_expire(p: QueenSpike, kind: StringName) -> void:
 	var parent := world()
 	var gy := _ground_y()
 	var spr := spike_sprite(p)
 	var big := spr != null and spr.animation != &"spr_spike_honey" and spr.animation != &"spr_spike_poison"
 	p.tree_exiting.connect(func() -> void:
-		if (hit[0] and not p.pierce) or not is_instance_valid(parent) or not parent.is_inside_tree():
+		if (p.hit_someone and not p.pierce) or not is_instance_valid(parent) or not parent.is_inside_tree():
 			return
 		var pos := Vector3(p.global_position.x, gy, p.global_position.z)
 		# Đang trong lúc gỡ node khỏi cây → thêm node mới ở frame sau.
@@ -329,28 +329,8 @@ static func _defer_stuck(parent: Node, pos: Vector3, dir: Vector3, kind: StringN
 static func _spawn_stuck(parent: Node, pos: Vector3, dir: Vector3, kind: StringName, big: bool) -> void:
 	if not is_instance_valid(parent) or not parent.is_inside_tree():
 		return
-	var s := QueenFx.make(StringName("fx_spike_stuck_" + str(kind)))
-	parent.add_child(s)
-	s.global_position = pos
-	s.scale = Vector3.ONE * (1.8 if big else 1.4)
-	var cam := s.get_viewport().get_camera_3d()
-	if cam and dir.dot(cam.global_basis.x) < 0.0:
-		s.flip_h = true
-	var tw := s.create_tween()
-	tw.tween_interval(0.12)
-	tw.tween_callback(s.play.bind(s.animation))
-	tw.tween_property(s, "modulate:a", 0.0, 0.7 if big else 0.48)
-	tw.tween_callback(s.queue_free)
+	QueenSpikeLanding.play(parent, pos, dir, kind, big)
 	ScreenFX.shake(3.0 if big else 1.4)
-	# Spec "hết tầm": vòng sóng r 20 px, 5 tia, 4 mảnh (gai độc: mảnh độc + vết độc nhỏ bốc bọt).
-	var col := Color(1.0, 0.8, 0.3) if kind == &"honey" else Color(0.75, 0.45, 1.0)
-	QueenFx.shockwave(parent, pos, 20.0 * QueenFx.PX, kind)
-	QueenFx.burst(parent, &"p_spark_streak", pos + Vector3.UP * 0.2, 5, 4.0, 0.25, 0.0, 1.0, col, 80.0)
-	QueenFx.burst(parent, StringName("p_shard_" + ("chitin" if kind == &"honey" else "poison")),
-		pos + Vector3.UP * 0.2, 4, 2.5, 0.8, -18.0, 1.1, Color.WHITE, 70.0)
-	if kind == &"poison":
-		QueenFx.ground(parent, &"fx_poison_wake", pos, 0.5)
-		QueenFx.burst(parent, &"p_droplet_poison", pos + Vector3.UP * 0.2, 5, 3.0, 0.5, -14.0, 1.5)
 
 ## AnimatedSprite3D của gai (Visual/Sprite), null nếu scene gai không có.
 static func spike_sprite(p: Projectile3D) -> AnimatedSprite3D:

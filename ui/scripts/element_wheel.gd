@@ -13,6 +13,9 @@ class_name TWFElementWheel
 ## Hệ mở sẵn, phải giống SkillTreeBinder.starting_elements.
 @export var starting_elements: PackedStringArray = ["moc", "hoa"]
 
+## Quả cầu thay cho ngọc trên thanh kỹ năng (bản cảm ứng, thanh kỹ năng đang ẩn).
+var orb_override: TWFElementOrb
+
 @export_group("Bố cục (đơn vị khung HUD 1920×1080)")
 ## Khoảng cách từ tâm tới tâm mỗi ô.
 @export var radius := 175.0
@@ -83,6 +86,14 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	if _caster and is_instance_valid(_caster):
 		_caster.block_basic = false
+
+## Game tạm dừng (mở bản đồ, sổ, Cài đặt): vòng không chạy tiếp hiệu ứng thu lại được nên phải ẩn ngay,
+## không thì nó đứng im đè lên bảng vừa mở.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED and visible:
+		close()
+		_closing = false
+		visible = false
 
 # =================== Input ===================
 
@@ -191,6 +202,42 @@ func _pick(el: String) -> void:
 		_cur = el
 		_core_color = ELEM_COLOR[el]
 	close()
+
+# =================== Bản cảm ứng ===================
+
+## Chạm màn hình khi vòng đang mở: trúng ô thì chọn. Trả về true nếu cú chạm rơi vào nền tròn;
+## chạm ra ngoài thì TWFTouchControls quyết định đóng vòng hay không (đi và né thì không đóng).
+func tap(screen_pos: Vector2) -> bool:
+	if not is_open:
+		return false
+	var p := get_global_transform_with_canvas().affine_inverse() * screen_pos
+	if p.distance_to(size / 2.0) > panel_radius:
+		return false
+	for i in ORDER.size():
+		# Vùng chạm rộng hơn ô một chút cho vừa ngón tay
+		if p.distance_to(_slot_center(i)) <= slot_size * 0.75:
+			_pick(ORDER[i])
+			return true
+	return true
+
+## Đòn nền của hệ kế tiếp trên vòng; null nếu chưa mở thêm hệ nào.
+func next_basic(caster: SkillCaster) -> SkillData:
+	var available := _available()
+	var start := ORDER.find(_elem_of(caster.basic.skill_id)) if caster and caster.basic else -1
+	for step in range(1, ORDER.size()):
+		var d: SkillData = available.get(ORDER[posmod(start + step, ORDER.size())])
+		if d:
+			return d
+	return null
+
+## Đổi thẳng sang hệ kế tiếp, không mở vòng.
+func cycle_next(caster: SkillCaster) -> void:
+	var d := next_basic(caster)
+	if d == null:
+		return
+	var reason := caster.set_basic(d.id)
+	if reason != &"":
+		push_warning("Không đổi được đòn đánh thường sang %s: %s" % [d.id, reason])
 
 # =================== Dòng thời gian ===================
 
@@ -375,8 +422,8 @@ func _blocked() -> bool:
 
 ## Tâm ngọc nguyên tố, đổi sang tọa độ của vòng (HUD có scale nên phải đổi qua canvas).
 func _orb_point(fallback: Vector2) -> Vector2:
-	if skill_bar and skill_bar.orb and skill_bar.orb.is_visible_in_tree():
-		var orb := skill_bar.orb
+	var orb: TWFElementOrb = orb_override if orb_override else (skill_bar.orb if skill_bar else null)
+	if orb and orb.is_visible_in_tree():
 		return get_global_transform_with_canvas().affine_inverse() \
 			* (orb.get_global_transform_with_canvas() * (orb.size / 2.0))
 	return Vector2(fallback.x, size.y)

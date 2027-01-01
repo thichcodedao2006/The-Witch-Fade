@@ -2,9 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://d36vt1p0tdpbg" path="res://scenes/enemy/enemy_base.tscn" id="1_gldu3"]
 [ext_resource type="Script" uid="uid://dhnet50d2gqg8" path="res://scenes/enemy/moc/queen_bee.gd" id="2_ecdpc"]
-[ext_resource type="Shader" uid="uid://d3jxdmqjmfl5q" path="res://assets/shaders/enemy/hit_flash.gdshader" id="3_j27cw"]
 [ext_resource type="Resource" uid="uid://bjkhtket7tus8" path="res://resources/enemy/moc/queen_bee.tres" id="3_wi4xi"]
-[ext_resource type="Texture2D" uid="uid://dog00rqq21hf2" path="res://assets/monsters/moc/queen_bee/spritesheets/queen_bee_spritesheet.png" id="5_qv7bn"]
+[ext_resource type="Texture2D" uid="uid://cwf820bk3qcde" path="res://assets/monsters/moc/queen_bee/spritesheets_idx/queen_bee_spritesheet.png" id="5_qv7bn"]
 [ext_resource type="AnimationLibrary" uid="uid://clq8etpus1hm3" path="res://assets/monsters/moc/queen_bee/animations/queen_bee_animations.tres" id="6_cvkvo"]
 [ext_resource type="AnimationLibrary" uid="uid://cd3fyaxyr5c3b" path="res://assets/monsters/moc/queen_bee/animations/queen_bee_phase2_animations.tres" id="7_mn83e"]
 [ext_resource type="Script" uid="uid://bvv36o7f0oebf" path="res://scripts/area/hit_area_3d.gd" id="8_kkvd7"]
@@ -12,12 +11,16 @@
 [ext_resource type="Script" uid="uid://ccj4vi2jdxp5e" path="res://scenes/enemy/states/queen_attack.gd" id="10_qatk"]
 [ext_resource type="Resource" path="res://resources/enemy/attack/queen_transition.tres" id="qb_transition"]
 [ext_resource type="SpriteFrames" path="res://assets/monsters/moc/queen_bee/vfx/v23/qbee_v23_frames.tres" id="qb_v23"]
+[ext_resource type="Shader" uid="uid://g3vqdkv15ugw" path="res://assets/shaders/enemy/hit_flash_palette.gdshader" id="palette_shader"]
+[ext_resource type="Texture2D" uid="uid://cmapvs8g8r8b4" path="res://assets/monsters/moc/queen_bee/spritesheets_idx/palette.png" id="palette"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qv7bn"]
 resource_local_to_scene = true
 render_priority = 0
-shader = ExtResource("3_j27cw")
+shader = ExtResource("palette_shader")
 shader_parameter/sprite_texture = ExtResource("5_qv7bn")
+shader_parameter/palette = ExtResource("palette")
+shader_parameter/palette_row = 0
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_amount = 0.0
 
@@ -81,8 +84,8 @@ material_override = SubResource("ShaderMaterial_qv7bn")
 offset = Vector2(0, 86)
 pixel_size = 0.03125
 texture = ExtResource("5_qv7bn")
-hframes = 8
-vframes = 60
+hframes = 16
+vframes = 15
 frame = 135
 
 [node name="AnimationPlayer" parent="." index="1" unique_id=1326072137]

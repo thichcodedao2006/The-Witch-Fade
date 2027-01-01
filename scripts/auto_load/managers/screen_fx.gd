@@ -194,8 +194,10 @@ func flash(strength := 0.9, fade := 0.35, color := Color(1.0, 0.97, 0.88)) -> vo
 		_flash_tween.kill()
 	color.a = clampf(strength, 0.0, 1.0)
 	_flash_rect.color = color
+	_flash_rect.show()
 	_flash_tween = create_tween().set_ignore_time_scale(true)
 	_flash_tween.tween_property(_flash_rect, "color:a", 0.0, maxf(fade, 0.01))
+	_flash_tween.tween_callback(_flash_rect.hide)   # như _tint_rect: trong suốt mà còn hiện thì vẫn tô cả màn hình
 
 ## Nhuộm màu cảnh 3D (không nhuộm HUD) rồi phai dần trong fade giây. Độ đậm = color.a.
 func tint(color: Color, fade := 3.0) -> void:
@@ -218,6 +220,7 @@ func blackout(amount: float, seconds: float) -> void:
 
 func _make_flash_layer() -> void:
 	_flash_rect = _make_rect(100)                # trên HUD và hộp thoại
+	_flash_rect.hide()
 	_tint_rect = _make_rect(-1)                  # dưới HUD, trên cảnh 3D
 	_tint_rect.hide()
 

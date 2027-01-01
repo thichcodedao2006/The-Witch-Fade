@@ -483,11 +483,13 @@ func _make_glow_quad(size: Vector2, color: Color, priority: int) -> MeshInstance
 	q.size = size
 	mi.mesh = q
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	mat.no_depth_test = true
+	var mat: StandardMaterial3D = MaterialBank.shared(&"stag_assembly_glow", func() -> StandardMaterial3D:
+		var m := StandardMaterial3D.new()
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		m.no_depth_test = true
+		return m).duplicate()                 # mỗi quầng tự đổi độ mờ
 	mat.albedo_texture = _glow_tex
 	mat.albedo_color = color
 	mat.render_priority = priority

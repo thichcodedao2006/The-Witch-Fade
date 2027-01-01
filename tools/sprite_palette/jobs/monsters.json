@@ -1,0 +1,79 @@
+[
+ {
+  "palette": "res://assets/monsters/moc/wolf/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/monsters/moc/wolf/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/monsters/moc/wolf/spritesheet2/wolf.png",
+    "dst": "res://assets/monsters/moc/wolf/spritesheets_idx/wolf.png",
+    "cell": 128,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
+  "palette": "res://assets/monsters/moc/alpha_wolf/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/monsters/moc/alpha_wolf/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/monsters/moc/alpha_wolf/spritesheet/wolf_corrupted.png",
+    "dst": "res://assets/monsters/moc/alpha_wolf/spritesheets_idx/wolf_corrupted.png",
+    "cell": 128,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
+  "palette": "res://assets/monsters/moc/bee/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/monsters/moc/bee/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/monsters/moc/bee/spritesheets/bee_spritesheet.png",
+    "dst": "res://assets/monsters/moc/bee/spritesheets_idx/bee_spritesheet.png",
+    "cell": 128,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
+  "palette": "res://assets/monsters/moc/vine/spritesheets_idx/palette.png",
+  "rows": 1,
+  "layout": "res://assets/monsters/moc/vine/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/monsters/moc/vine/spritesheets/vine_spritesheet.png",
+    "dst": "res://assets/monsters/moc/vine/spritesheets_idx/vine_spritesheet.png",
+    "cell": 128,
+    "row": 0,
+    "crop": "symmetric"
+   }
+  ]
+ },
+ {
+  "palette": "res://assets/monsters/moc/queen_bee/spritesheets_idx/palette.png",
+  "rows": 2,
+  "layout": "res://assets/monsters/moc/queen_bee/spritesheets_idx/layout.json",
+  "sheets": [
+   {
+    "src": "res://assets/monsters/moc/queen_bee/spritesheets/queen_bee_spritesheet.png",
+    "dst": "res://assets/monsters/moc/queen_bee/spritesheets_idx/queen_bee_spritesheet.png",
+    "cell": 224,
+    "row": 0,
+    "crop": "symmetric"
+   },
+   {
+    "src": "res://assets/monsters/moc/queen_bee/spritesheets/queen_bee_phase2_spritesheet.png",
+    "dst": "res://assets/monsters/moc/queen_bee/spritesheets_idx/queen_bee_phase2_spritesheet.png",
+    "cell": 224,
+    "row": 1,
+    "crop": "symmetric"
+   }
+  ]
+ }
+]

@@ -152,4 +152,4 @@ grow_vertical = 2
 focus_mode = 0
 theme_type_variation = &"PaperButton"
 theme_override_font_sizes/font_size = 30
-text = "✕"
+text = "×"

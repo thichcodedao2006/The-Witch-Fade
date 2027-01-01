@@ -98,14 +98,10 @@ func _build() -> void:
 	add_child(_title)
 
 	var hint := Label.new()
-	var map_key := TWFSkillSlot.key_label(&"open_map")
-	if map_key == "":
-		map_key = "M"
-	hint.text = "%s / Esc: Đóng   ·   Lăn chuột: Phóng to   ·   Kéo chuột: Di chuyển" % map_key
+	hint.text = _hint_text()
 	TWFSettings.add_keybind_listener(func():
 		if is_instance_valid(hint):
-			var k := TWFSkillSlot.key_label(&"open_map")
-			hint.text = "%s / Esc: Đóng   ·   Lăn chuột: Phóng to   ·   Kéo chuột: Di chuyển" % (k if k != "" else "M"))
+			hint.text = _hint_text())
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	hint.offset_top = -70.0
@@ -119,6 +115,12 @@ func _build() -> void:
 		_build_legend()
 
 # =================== Mở / đóng ===================
+
+func _hint_text() -> String:
+	if TWFTouch.is_active():
+		return "Kéo để di chuyển bản đồ"
+	return "%s / Esc: Đóng   ·   Lăn chuột: Phóng to   ·   Kéo chuột: Di chuyển" \
+		% TWFSkillSlot.key_or(&"open_map", "M", "")
 
 func toggle() -> void:
 	if visible:
@@ -230,6 +232,10 @@ func _zoom_at(local_pos: Vector2, factor: float) -> void:
 	_zoom = z
 	var s := _fit * _zoom
 	_apply(s, in_view - map_pt * s)
+
+## Phóng to / thu nhỏ quanh giữa khung (nút + và − của bản cảm ứng).
+func zoom_by(factor: float) -> void:
+	_zoom_at(size * 0.5, factor)
 
 func _process(_d: float) -> void:
 	if visible and _has_rings:

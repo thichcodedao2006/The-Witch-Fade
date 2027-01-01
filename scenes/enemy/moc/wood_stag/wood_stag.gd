@@ -302,6 +302,7 @@ func _on_damage_dealt(target: Node, result: DamageResult) -> void:
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
+	_keep_shift_pending()
 	_update_creep(delta)
 	_update_core(delta)
 	_update_grunt(delta)
@@ -428,9 +429,17 @@ func emit_point_px(kind: StringName) -> Vector2:
 	var frames: Array = a.get("dirs", {}).get(ba[1], [])
 	if frames.is_empty():
 		return Vector2(0, -150)
-	var k := sprite.frame % maxi(sprite.hframes, 1) if sprite else 0
-	var p: Array = frames[clampi(k, 0, frames.size() - 1)]
+	var p: Array = frames[clampi(_frame_in_pose(), 0, frames.size() - 1)]
 	return Vector2(p[0], p[1]) if kind == &"mouth" else Vector2(p[2], p[3])
+
+## Đang hiện khung thứ mấy của hướng này (0 = khung đầu animation). Không tính theo cột của sheet: sheet lớn được xếp lại
+## lưới cho vừa điện thoại nên một hướng không còn nằm gọn một hàng. assigned_animation vẫn còn khi animation đã chạy hết.
+func _frame_in_pose() -> int:
+	if sprite == null or anim_player == null or not anim_player.has_animation(anim_player.assigned_animation):
+		return 0
+	var anim := anim_player.get_animation(anim_player.assigned_animation)
+	var track := anim.find_track(^"Sprite3D:frame", Animation.TYPE_VALUE)
+	return sprite.frame - int(anim.track_get_key_value(track, 0)) if track >= 0 else 0
 
 ## Vị trí thế giới của điểm phát: sprite billboard nên lệch theo trục phải / lên của camera.
 func emit_point(kind: StringName) -> Vector3:
@@ -680,6 +689,26 @@ func _set_visual_phase(p: int) -> void:
 	if not (health and health.is_dead):
 		_apply_phase_sky(visual_phase())
 
+## Gói điện thoại: cảnh chuyển GĐ3 dài khoảng 30 giây, nạp dần ảnh hiệu ứng GĐ3 trong lúc đó (66 ảnh, cách nhau WARM_GAP giây).
+## Thả ảnh giai đoạn cũ trước, để hai bộ không cùng nằm trong bộ nhớ.
+const WARM_GAP := 0.3
+
+func _warm_final_fx(gen: int) -> void:
+	if not MobileWeb.active():
+		return
+	StagFxCache.release_phases(2)
+	while gen == _shift_gen and StagFxCache.warm_next(2):
+		await get_tree().create_timer(WARM_GAP).timeout
+		if not is_inside_tree():
+			return
+
+## Tụt mốc máu đúng nhịp vừa đánh xong: FSM còn ở Attack nhưng đã hẹn về Chase, _on_phase_changed không đổi được. Không hẹn lại
+## thì boss đuổi mãi, không đánh, không chuyển giai đoạn (pick_attack không ra đòn khi còn chờ chuyển).
+func _keep_shift_pending() -> void:
+	if _shift_pending and fsm and fsm.states.has("attack") and not (health and health.is_dead) \
+			and fsm.get_pending_state() != fsm.states.attack:
+		fsm.change_state(fsm.states.attack)
+
 ## Cảnh hắc hóa. StagAttackState gọi (không await) rồi chờ is_phase_shifting() = false.
 func play_phase_shift() -> void:
 	_shift_gen += 1
@@ -823,7 +852,7 @@ func _shift_sfx_fade(p: Node, fade: float) -> void:
 		return
 	if int(p.get_meta(&"t", 0)) != int(p.get_meta(&"shift_t", -1)):
 		return
-	var old: Variant = p.get_meta(&"fade", null)
+	var old: Variant = p.get_meta(&"fade") if p.has_meta(&"fade") else null
 	if old is Tween and (old as Tween).is_valid():
 		(old as Tween).kill()
 	var tw := p.create_tween()
@@ -926,6 +955,8 @@ func _play_final_shift(gen: int, tag: String, px: float) -> void:
 		body.play(&"play")
 		if sprite:
 			sprite.visible = false
+
+	_warm_final_fx(gen)
 
 	# ---- hươu gục: trời sáng lại, người chơi thở phào ----
 	_apply_phase_sky(0, final_relief_fade)

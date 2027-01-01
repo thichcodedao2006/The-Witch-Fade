@@ -1,0 +1,6 @@
+# Ảnh hiệu ứng còn một nửa mỗi chiều trong gói điện thoại (mobile_textures.gd). Mỗi dòng một mẫu đường dẫn, * khớp cả "/".
+# Chỉ ảnh màu từ 1 triệu điểm trở lên mới bị thu nhỏ.
+# Đừng thêm tranh điểm ảnh có viền nét (nhân vật, kỹ năng người chơi trong assets/vfx): thu nhỏ thì mờ thấy rõ.
+res://assets/monsters/moc/wood_stag/vfx_mh/*
+# Hai ảnh mở khóa kỹ năng: màn game trên điện thoại chỉ cao ~540 điểm nên không mất nét. Để nguyên thì A51 nạp mất 0,6 giây.
+res://assets/ui/Man_04_KyNang/06_VFX/*

@@ -20,6 +20,12 @@ const STUCK_MOVE := 0.3
 ## Tốc độ tối thiểu khi phanh gần đích (m/s), để chắc chắn tới nơi chứ không nhích mãi.
 const ARRIVE_MIN_SPEED := 0.8
 
+const SEPARATION_GROUP := &"flying_enemy_separation"
+## Mỗi SEPARATION_REST giây mới dò lại các con trong bán kính giãn đàn cộng chừng này mét: lao tới nhanh nhất cũng chưa kịp áp
+## sát trong khoảng đó.
+const SEPARATION_CLEAR := 3.0
+const SEPARATION_REST := 0.12
+
 @export_group("Độ cao")
 ## Khoảng cách từ mặt đất tới chân thân (mét). Giữ nhỏ để HurtArea còn phủ độ cao của đạn.
 @export var hover_height := 0.2
@@ -76,6 +82,10 @@ var _wall_normal := Vector3.ZERO
 var _wall_time := -INF
 var _follow_sign := 0.0
 
+# Giãn đàn: những con ở gần, dùng tới bước vật lý _near_until thì dò lại
+var _near: Array[FlyingEnemy] = []
+var _near_until := -1
+
 # Kẹt
 var _stuck_anchor := Vector3.ZERO
 var _stuck_time := 0.0
@@ -90,6 +100,7 @@ func _ready() -> void:
 	down_ray = get_node_or_null("Direction/DownRayCast3D")
 	_ground_y = global_position.y          # coi chỗ đặt trong map là mặt đất ban đầu
 	_stuck_anchor = global_position
+	add_to_group(SEPARATION_GROUP)
 	super._ready()
 
 # =================== Di chuyển ===================
@@ -281,17 +292,33 @@ func _steer(target_xz: Vector2, delta: float) -> void:
 func _separation() -> Vector3:
 	if separation_strength <= 0.0:
 		return Vector3.ZERO
+	if Engine.get_physics_frames() >= _near_until:
+		_find_near()
 	var push := Vector3.ZERO
-	for n in get_tree().get_nodes_in_group(Constants.Groups.ENEMY):
-		var other := n as FlyingEnemy
-		if other == null or other == self or (other.health and other.health.is_dead):
+	var here := global_position
+	for other in _near:
+		if not is_instance_valid(other) or not other.is_inside_tree() or (other.health and other.health.is_dead):
 			continue
-		var d := global_position - other.global_position
+		var d := here - other.global_position
 		d.y = 0.0
 		var dist := d.length()
 		if dist > 0.001 and dist < separation_radius:
 			push += d / dist * (1.0 - dist / separation_radius)
 	return push
+
+func _find_near() -> void:
+	_near.clear()
+	_near_until = Engine.get_physics_frames() + roundi(SEPARATION_REST * Engine.physics_ticks_per_second)
+	var here := global_position
+	var reach2 := (separation_radius + SEPARATION_CLEAR) ** 2
+	for n in get_tree().get_nodes_in_group(SEPARATION_GROUP):
+		var other := n as FlyingEnemy
+		if other == null or other == self:
+			continue
+		var d := here - other.global_position
+		d.y = 0.0
+		if d.length_squared() <= reach2:
+			_near.append(other)
 
 # =================== Sinh lại ===================
 
@@ -302,6 +329,7 @@ func reset_for_spawn() -> void:
 	_climb_until = 0.0
 	_target_floor_y = -INF
 	_target_ref = null
+	_near_until = -1
 	_braking = false
 	_wall_ahead = false
 	_wall_time = -INF

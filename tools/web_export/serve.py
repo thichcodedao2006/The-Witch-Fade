@@ -4,7 +4,8 @@
     python tools/web_export/serve.py <thư mục build> [cổng=8060]
 
 Trong lúc chơi thử, shader nào chưa có trong tools/web_export/shaders.json.gz sẽ được ghi thêm vào đó
-(xem shader_warm.js). Xuất bản lần sau thì người chơi được dịch trước cả những shader ấy.
+(xem shader_warm.js), cùng các kiểu hiệu ứng của từng khu (scripts/utils/effect_kinds.gd). Xuất bản lần sau thì người chơi
+được dịch trước cả những shader ấy.
 """
 import functools
 import http.server
@@ -26,13 +27,17 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def do_POST(self):
         # Chỉ nhận từ trang do chính máy chủ này phát: trang web khác đang mở trong trình duyệt không ghi được.
-        if self.path != "/__shaders" or self.headers.get("Origin") != "http://" + self.headers.get("Host", ""):
+        if self.path not in ("/__shaders", "/__kinds") or self.headers.get("Origin") != "http://" + self.headers.get("Host", ""):
             self.send_error(404)
             return
         body = self.rfile.read(int(self.headers["Content-Length"]))
+        data = json.loads(body)
         with LOCK:
-            added = shader_pack.add(json.loads(body))
-        print("Ghi vào shaders.json.gz: %d shader mới hoặc cần thêm bản" % added, flush=True)
+            if self.path == "/__kinds":
+                print("Ghi vào shaders.json.gz: %d kiểu hiệu ứng mới của khu %s" % (
+                    shader_pack.add_kinds(data["zone"], data["kinds"]), data["zone"]), flush=True)
+            else:
+                print("Ghi vào shaders.json.gz: %d shader mới, cần thêm bản hoặc thêm khu" % shader_pack.add(data), flush=True)
         self.send_response(204)
         self.end_headers()
 

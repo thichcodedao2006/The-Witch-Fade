@@ -83,6 +83,14 @@ var _overlay_until := 0.0
 ## Đang ngủ vì ở xa người chơi (DistanceSleep).
 var _asleep := false
 
+## Đứng yên trên mặt đất thì không tính va chạm ở mọi bước vật lý (một phần tư thời gian của mỗi con trong rừng).
+## Quái và NPC bật; người chơi luôn được tính đủ.
+var can_rest := false
+## Đang nghỉ thì cứ chừng này giây vẫn tính lại một lần, để biết nền còn đó không.
+const REST_RECHECK := 0.25
+var _rest_ticks := 0
+var _rest_position := Vector3.INF
+
 func _ready() -> void:
 	_next_direction = direction
 	_apply_direction()
@@ -131,10 +139,27 @@ func _update_movement(delta: float) -> void:
 			velocity.y -= gravity * delta
 		if count == 0:
 			coyote_time -= delta
-	move_and_slide()
+	if _is_resting():
+		return
+	_slide()
+	_rest_position = global_position
 	if is_on_floor():
 		count = 0
 		coyote_time = 0.2
+
+func _slide() -> void:
+	move_and_slide()
+
+## Vẫn đứng đúng chỗ của lần tính va chạm trước, trên mặt đất, không có vận tốc: kết quả sẽ y như cũ.
+func _is_resting() -> bool:
+	if not can_rest or not is_on_floor() or not velocity.is_zero_approx() or global_position != _rest_position:
+		_rest_ticks = 0
+		return false
+	_rest_ticks += 1
+	if _rest_ticks < maxi(1, roundi(REST_RECHECK * Engine.physics_ticks_per_second)):
+		return true
+	_rest_ticks = 0
+	return false
 
 ## Hướng từ vector input (x: phải +, y: xuống +).
 ## eight = true: chia 8 ô 45°. false: trục mạnh hơn thắng (4 hướng như cũ).
@@ -290,7 +315,7 @@ func _check_changed_animation() -> void:
 	if anim_name == anim_player.current_animation:
 		return
 	var keep_pos := not anim_changed and anim_player.is_playing()
-	var pos := anim_player.current_animation_position
+	var pos := anim_player.current_animation_position if keep_pos else 0.0
 	anim_player.play(anim_name)
 	if keep_pos and anim_player.current_animation_length > 0.0:
 		anim_player.seek(fmod(pos, anim_player.current_animation_length), true)

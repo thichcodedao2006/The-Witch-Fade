@@ -65,6 +65,8 @@ func _ready() -> void:
 		btn.mouse_exited.connect(_on_tab_hover.bind(btn, false))
 	_refresh_tabs(true)
 	_refresh_hints()
+	if not Engine.is_editor_hint():
+		TWFSettings.add_keybind_listener(_refresh_hints)     # đổi giữa phím chuột và cảm ứng
 	if enable_page_warp and not Engine.is_editor_hint():
 		_attach_page_warp.call_deferred()
 	set_process(not Engine.is_editor_hint())
@@ -222,6 +224,7 @@ func _refresh_tabs(immediate := false) -> void:
 		_animate_tab(btn, 14.0 if is_active else 0.0, immediate)
 
 func _refresh_hints() -> void:
+	_hints.visible = not TWFTouch.is_active()     # cảm ứng không có phím để gợi ý
 	var slots := _hints.get_children()
 	for i in slots.size():
 		var slot := slots[i] as Control

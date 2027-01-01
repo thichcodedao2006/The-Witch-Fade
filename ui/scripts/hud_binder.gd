@@ -562,6 +562,11 @@ func _can_use_items() -> bool:
 	return true
 
 
+## Người chơi đang tự điều khiển nhân vật, không bảng nào che (điều khiển cảm ứng hỏi mỗi frame).
+func can_play() -> bool:
+	return _can_use_items() and not _grilling
+
+
 ## Đang mở panel xem / ghép tranh (câu đố cửa hang): chặn Sổ, Bản đồ, dùng vật phẩm nhanh.
 func _picture_panel_open() -> bool:
 	return hud.picture_binder != null and hud.picture_binder.is_open()

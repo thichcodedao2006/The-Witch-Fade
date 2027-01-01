@@ -1,6 +1,6 @@
 [gd_resource type="AnimationLibrary" format=3 uid="uid://biuno53o6xvak"]
 
-[ext_resource type="Texture2D" uid="uid://qouyom2dmptu" path="res://assets/monsters/moc/bee/spritesheets/bee_spritesheet.png" id="1_sheet"]
+[ext_resource type="Texture2D" uid="uid://bca8ftvh6vcoy" path="res://assets/monsters/moc/bee/spritesheets_idx/bee_spritesheet.png" id="1_sheet"]
 
 [sub_resource type="Animation" id="Animation_death_down"]
 resource_name = "death_down"
@@ -28,7 +28,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -40,7 +40,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -81,7 +81,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -93,7 +93,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -134,7 +134,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -146,7 +146,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -187,7 +187,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -199,7 +199,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -240,7 +240,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -252,7 +252,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -293,7 +293,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -305,7 +305,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -346,7 +346,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -358,7 +358,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -399,7 +399,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -411,7 +411,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -452,7 +452,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -464,7 +464,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -505,7 +505,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -517,7 +517,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -558,7 +558,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -570,7 +570,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -611,7 +611,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -623,7 +623,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -664,7 +664,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -676,7 +676,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -717,7 +717,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -729,7 +729,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -770,7 +770,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -782,7 +782,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -823,7 +823,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -835,7 +835,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -877,7 +877,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -889,7 +889,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -931,7 +931,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -943,7 +943,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -985,7 +985,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -997,7 +997,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1039,7 +1039,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -1051,7 +1051,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1093,7 +1093,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -1105,7 +1105,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1147,7 +1147,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -1159,7 +1159,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1201,7 +1201,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -1213,7 +1213,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1255,7 +1255,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -1267,7 +1267,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1308,7 +1308,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -1320,7 +1320,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1361,7 +1361,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -1373,7 +1373,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1414,7 +1414,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -1426,7 +1426,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1467,7 +1467,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -1479,7 +1479,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1520,7 +1520,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -1532,7 +1532,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1573,7 +1573,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -1585,7 +1585,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1626,7 +1626,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -1638,7 +1638,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1679,7 +1679,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -1691,7 +1691,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1733,7 +1733,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -1745,7 +1745,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1787,7 +1787,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -1799,7 +1799,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1841,7 +1841,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -1853,7 +1853,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1895,7 +1895,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -1907,7 +1907,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1949,7 +1949,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -1961,7 +1961,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -2003,7 +2003,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -2015,7 +2015,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -2057,7 +2057,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -2069,7 +2069,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -2111,7 +2111,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -2123,7 +2123,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -2165,7 +2165,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -2177,7 +2177,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -2219,7 +2219,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -2231,7 +2231,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -2273,7 +2273,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -2285,7 +2285,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -2327,7 +2327,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -2339,7 +2339,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -2381,7 +2381,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -2393,7 +2393,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -2435,7 +2435,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -2447,7 +2447,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -2489,7 +2489,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -2501,7 +2501,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -2543,7 +2543,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -2555,7 +2555,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -2596,7 +2596,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -2608,7 +2608,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -2649,7 +2649,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -2661,7 +2661,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -2702,7 +2702,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -2714,7 +2714,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -2755,7 +2755,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -2767,7 +2767,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -2808,7 +2808,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -2820,7 +2820,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -2861,7 +2861,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -2873,7 +2873,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -2914,7 +2914,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -2926,7 +2926,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -2967,7 +2967,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -2979,7 +2979,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -3021,7 +3021,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -3033,7 +3033,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -3075,7 +3075,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -3087,7 +3087,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -3129,7 +3129,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -3141,7 +3141,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -3183,7 +3183,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -3195,7 +3195,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -3237,7 +3237,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -3249,7 +3249,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -3291,7 +3291,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -3303,7 +3303,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -3345,7 +3345,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -3357,7 +3357,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -3399,7 +3399,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [28]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -3411,7 +3411,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [56]
+"values": [16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false

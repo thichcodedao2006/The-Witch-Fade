@@ -180,11 +180,7 @@ func _hit_new_targets() -> void:
 		var target := a.owner as Node3D
 		if target and not _targets.has(target):
 			_targets.append(target)
-		if hit_effect:
-			var fx: Node3D = hit_effect.instantiate()
-			Vfx.draw_on_top(fx)
-			get_parent().add_child(fx)
-			fx.global_position = a.global_position + Vector3.UP * hit_effect_height
+		OneShotEffect.hit(hit_effect, get_parent(), a.global_position + Vector3.UP * hit_effect_height)
 	if hit_any:
 		shake_camera(shake_strength, shake_time)
 		if hitstop_time > 0.0:

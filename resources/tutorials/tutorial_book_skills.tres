@@ -16,6 +16,7 @@ script = ExtResource("2_step")
 targets = Array[String](["WitchBook/FocusPoint/ElementOverview"])
 allow_hidden = true
 text = "Đây là [hl]vòng Ngũ hành[/hl]: Mộc, Hỏa, Thổ, Kim, Thủy. Lúc này ngươi dùng được [hl]Mộc[/hl] và [hl]Hỏa[/hl]; các hệ khác mở dần trên hành trình. Nhấn [key]Chuột trái[/key] vào một hệ để xem cây kỹ năng của hệ đó."
+touch_text = "Đây là [hl]vòng Ngũ hành[/hl]: Mộc, Hỏa, Thổ, Kim, Thủy. Lúc này ngươi dùng được [hl]Mộc[/hl] và [hl]Hỏa[/hl]; các hệ khác mở dần trên hành trình. [key]Chạm[/key] vào một hệ để xem cây kỹ năng của hệ đó."
 
 [sub_resource type="Resource" id="Step_sinh"]
 script = ExtResource("2_step")
@@ -40,6 +41,7 @@ script = ExtResource("2_step")
 targets = Array[String](["WitchBook/FocusPoint/SkillOverview"])
 allow_hidden = true
 text = "Đây là [hl]cây kỹ năng[/hl] của hệ đang chọn. Nút đang sáng là nút học được: [key]Giữ chuột trái[/key] khoảng [hl]1 giây[/hl] để học. Muốn mở một nút, phải học [hl]các nút nối phía trên[/hl] trước; nút càng sâu còn đòi [hl]tổng điểm đã đầu tư vào hệ[/hl] đủ lớn. Rê chuột lên nút để xem điều kiện còn thiếu."
+touch_text = "Đây là [hl]cây kỹ năng[/hl] của hệ đang chọn. Nút đang sáng là nút học được: [key]Chạm giữ[/key] khoảng [hl]1 giây[/hl] để học. Muốn mở một nút, phải học [hl]các nút nối phía trên[/hl] trước; nút càng sâu còn đòi [hl]tổng điểm đã đầu tư vào hệ[/hl] đủ lớn. Chạm vào nút để xem điều kiện còn thiếu."
 
 [sub_resource type="Resource" id="Step_nodes"]
 script = ExtResource("2_step")
@@ -51,19 +53,22 @@ text = "Trên cây có ba loại nút: [hl]học phép mới[/hl], [hl]nâng ph�
 script = ExtResource("2_step")
 targets = Array[String](["WitchBook/FocusPoint/SkillSlotOverview"])
 allow_hidden = true
-text = "Đây là [hl]thanh kỹ năng[/hl] mang ra trận, ứng với phím [key]1[/key] [key]2[/key] [key]3[/key] [key]4[/key]. [key]Kéo[/key] phép đã học từ cây thả vào ô để mang theo — phép của [hl]nhiều hệ[/hl] mang chung được. Kéo giữa các ô để [hl]đổi chỗ[/hl], thả đè lên ô có phép thì phép cũ bị gỡ, [key]Chuột phải[/key] để gỡ. Ô thứ tư chỉ dành cho [hl]Tối thượng[/hl]."
+text = "Đây là [hl]thanh kỹ năng[/hl] mang ra trận, ứng với phím [key]Q[/key] [key]E[/key] [key]R[/key] [key]C[/key]. [key]Kéo[/key] phép đã học từ cây thả vào ô để mang theo — phép của [hl]nhiều hệ[/hl] mang chung được. Kéo giữa các ô để [hl]đổi chỗ[/hl], thả đè lên ô có phép thì phép cũ bị gỡ, [key]Chuột phải[/key] để gỡ. Ô thứ tư chỉ dành cho [hl]Tối thượng[/hl]."
+touch_text = "Đây là [hl]thanh kỹ năng[/hl] mang ra trận, ứng với bốn nút tròn quanh quả cầu lớn. [key]Kéo[/key] phép đã học từ cây thả vào ô để mang theo — phép của [hl]nhiều hệ[/hl] mang chung được. Kéo giữa các ô để [hl]đổi chỗ[/hl], thả đè lên ô có phép thì phép cũ bị gỡ. Ô thứ tư chỉ dành cho [hl]Tối thượng[/hl]."
 
 [sub_resource type="Resource" id="Step_base"]
 script = ExtResource("2_step")
 targets = Array[String](["WitchBook/FocusPoint/BaseSkillOverview"])
 allow_hidden = true
 text = "Đây là [hl]đòn đánh thường[/hl] của mỗi hệ — chính là đòn [key]Chuột trái[/key] của ngươi. Muốn đổi, chỉ cần [key]nhấn[/key] vào đòn đánh thường của hệ ngươi muốn dùng. Đổi bao nhiêu lần cũng được, [hl]không tốn điểm[/hl]."
+touch_text = "Đây là [hl]đòn đánh thường[/hl] của mỗi hệ — chính là [key]quả cầu lớn[/key] của ngươi. Muốn đổi, chỉ cần [key]nhấn[/key] vào đòn đánh thường của hệ ngươi muốn dùng. Đổi bao nhiêu lần cũng được, [hl]không tốn điểm[/hl]."
 
 [sub_resource type="Resource" id="Step_combo"]
 script = ExtResource("2_step")
 targets = Array[String](["WitchBook/FocusPoint/BaseSkillOverview"])
 allow_hidden = true
 text = "Nhấn [key]Chuột trái[/key] liên tục để đánh thành [hl]chuỗi[/hl]. [hl]Nhịp cuối[/hl] là đòn nặng, mạnh nhất, rồi chuỗi quay lại từ đầu. Ngừng tay quá lâu, hoặc [hl]bị đánh trúng lúc đang gồng[/hl], thì chuỗi bị ngắt."
+touch_text = "Chạm [key]quả cầu lớn[/key] liên tục để đánh thành [hl]chuỗi[/hl]. [hl]Nhịp cuối[/hl] là đòn nặng, mạnh nhất, rồi chuỗi quay lại từ đầu. Ngừng tay quá lâu, hoặc [hl]bị đánh trúng lúc đang gồng[/hl], thì chuỗi bị ngắt."
 
 [sub_resource type="Resource" id="Step_outro"]
 script = ExtResource("2_step")

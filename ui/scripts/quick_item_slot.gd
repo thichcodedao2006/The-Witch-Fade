@@ -60,6 +60,7 @@ func _on_keybinds_changed() -> void:
 func refresh_key_label() -> void:
 	if not is_node_ready():
 		return
+	(key_label.get_parent() as CanvasItem).visible = not TWFTouch.is_active()
 	var k := TWFSkillSlot.key_label(QuickSlots.ACTIONS[slot_index])
 	key_label.text = k if k != "" else ("1" if slot_index == 0 else "2")
 
@@ -209,7 +210,8 @@ func _set_tip(title: String, hint: String) -> void:
 
 
 func _show_tip() -> void:
-	if get_viewport().gui_is_dragging():
+	# Cảm ứng không có rê chuột: gợi ý phím hiện ra chỉ che tay
+	if TWFTouch.is_active() or get_viewport().gui_is_dragging():
 		return
 	tip.visible = true
 	tip.size = tip.get_combined_minimum_size()

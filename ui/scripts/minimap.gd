@@ -131,7 +131,14 @@ var _arrows_layer: Control
 ## [{pos: Vector2 (toạ độ Mask), angle: float, color: Color, dist: float}]
 var _arrows: Array = []
 
+## Nhãn trong ô nhỏ cạnh hình bản đồ (ô vẽ sẵn trong khung): phím mở bản đồ;
+## cảm ứng chạm thẳng vào khung nên ghi dấu + cho biết là phóng to được.
+func _refresh_key() -> void:
+	($Frame/MapKey as Label).text = "+" if TWFTouch.is_active() else "M"
+
 func _ready() -> void:
+	_refresh_key()
+	TWFSettings.add_keybind_listener(_refresh_key)
 	_rings = Control.new()
 	_rings.name = "Rings"
 	_rings.mouse_filter = Control.MOUSE_FILTER_IGNORE

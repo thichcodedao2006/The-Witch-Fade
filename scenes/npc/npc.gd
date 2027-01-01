@@ -62,6 +62,7 @@ func _ready() -> void:
 		return
 	home_position = global_position
 	add_to_group(DistanceSleep.GROUP)
+	can_rest = true
 	if threat_area:
 		threat_area.body_entered.connect(_on_threat_entered)
 		threat_area.body_exited.connect(_on_threat_exited)
@@ -69,11 +70,18 @@ func _ready() -> void:
 		interactable.interacted.connect(_on_interacted)
 		interactable.condition = can_talk
 	DialogManager.dialog_ended.connect(_on_dialog_ended)
+	sprite.texture_changed.connect(_sync_sheet)
 	if fsm == null and has_node("States/Idle"):
 		fsm = FSM.new(self, $States, $States/Idle, false)
 	super._ready()
 	if spawn_flag != "" and not WorldState.is_set(spawn_flag):
 		_wait_for_spawn_flag()
+
+## Sheet của lính canh tách hai ảnh, animation đổi qua lại; vật liệu bảng màu không tự theo ảnh của sprite.
+func _sync_sheet() -> void:
+	var mat := sprite.material_override as ShaderMaterial
+	if mat and sprite.texture:
+		mat.set_shader_parameter(&"sprite_texture", sprite.texture)
 
 ## Ẩn và ngừng hẳn (kể cả va chạm) cho tới khi spawn_flag bật.
 func _wait_for_spawn_flag() -> void:

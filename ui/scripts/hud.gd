@@ -237,6 +237,16 @@ func set_gameplay_hud_hidden(hidden: bool, duration := 0.2) -> void:
 				book_button.visible = false)
 
 
+## Mờ bảng nhiệm vụ và nút sổ lúc ngắm chiêu trên bản cảm ứng, nhường chỗ cho vòng hủy.
+func set_top_blocks_dimmed(dimmed: bool, duration := 0.12) -> void:
+	if not dimmed and (_cutscene_hud_hidden or _cutscene_running):
+		return                               # cutscene vừa ẩn chúng, đừng bật lại
+	var tw := create_tween().set_parallel(true)
+	for c: Control in [tracker, book_button]:
+		if c:
+			tw.tween_property(c, "modulate:a", _gameplay_alpha(c, dimmed), duration)
+
+
 ## Gọi lại khi Player được tạo mới (chuyển khu, hồi sinh).
 func bind_skills(caster: SkillCaster) -> void:
 	skills.bind(caster)
@@ -325,12 +335,22 @@ func whisper(text: String, seconds := 3.0) -> void:
 func spawn_damage(world_pos: Vector3, amount: int, kind := "thuong") -> void:
 	var cam := get_viewport().get_camera_3d()
 	if cam: spawn_damage_screen(cam.unproject_position(world_pos), amount, kind)
-## screen_pos: pixel viewport (480×270) → đổi sang toạ độ thiết kế của WorldLayer.
 
+## Số sát thương đã bay hết, chờ dùng lại: tạo mới mỗi số mất khoảng 2 ms trên điện thoại, chiêu lan đánh cả đàn là chục số một lúc.
+var _idle_numbers: Array[TWFDamageNumber] = []
+
+## screen_pos: pixel viewport (480×270) → đổi sang toạ độ thiết kế của WorldLayer.
 func spawn_damage_screen(screen_pos: Vector2, amount: int, kind := "thuong", animate := true) -> void:
-	var d: TWFDamageNumber = DMG.instantiate()
+	var d: TWFDamageNumber = _idle_numbers.pop_back()
+	if d == null:
+		d = DMG.instantiate()
+		world_layer.add_child(d)
+		d.done.connect(func(n: TWFDamageNumber) -> void: _idle_numbers.append(n))
+	else:
+		d.show()
+		d.modulate.a = 1.0
+		d.move_to_front()
 	d.animate = animate
-	world_layer.add_child(d)
 	d.position = TWFUI.screen_to_local(world_layer, screen_pos)
 	d.setup(amount, kind)
 	

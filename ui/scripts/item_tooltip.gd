@@ -48,16 +48,17 @@ func show_item(item: Dictionary, player_level: int, compare_name: String, compar
 		level_label.text = lv_text
 		level_label.visible = true
 		var req: int = item.get("req_level", 1)
-		req_label.text = "Yêu cầu: Cấp %d %s" % [req, "✓" if player_level >= req else "✗"]
+		req_label.text = "Yêu cầu: Cấp %d %s" % [req, "(đủ)" if player_level >= req else "(chưa đủ)"]
 		req_label.add_theme_color_override("font_color", UP if player_level >= req else DOWN)
 		req_label.visible = true
-		_fill(lines, item.get("lines", []).map(func(t): return ["◆ " + str(t), null]))
+		_fill(lines, item.get("lines", []).map(func(t): return ["• " + str(t), null]))
 		lore.text = item.get("lore", "")
 		lore.visible = lore.text != ""
 		compare_head.text = ("So với đang mặc: %s" % compare_name) if compare_name != "" else "Ô này đang trống"
 		compare_head.visible = not item.get("equipped", false)
 		_fill(compare, compare_lines if compare_head.visible else [])
-		footer.text = "Chuột trái: Tùy chọn · Chuột phải: %s" % ["Mở khoá" if item.get("locked", false) else "Khoá"]
+		footer.text = "Chạm: Tùy chọn" if TWFTouch.is_active() \
+			else "Chuột trái: Tùy chọn · Chuột phải: %s" % ["Mở khoá" if item.get("locked", false) else "Khoá"]
 	else:
 		var cat: String = item.get("category", "material")
 		var cm: Array = CATEGORY_META.get(cat, CATEGORY_META["material"])
@@ -77,12 +78,12 @@ func show_item(item: Dictionary, player_level: int, compare_name: String, compar
 			req_label.visible = true
 		else:
 			req_label.visible = false
-		_fill(lines, item.get("lines", []).map(func(t): return ["◆ " + str(t), null]))
+		_fill(lines, item.get("lines", []).map(func(t): return ["• " + str(t), null]))
 		lore.text = item.get("lore", "")
 		lore.visible = lore.text != ""
 		compare_head.visible = false
 		_fill(compare, [])
-		footer.text = "Chuột trái: Tùy chọn · Kéo vào ô dùng nhanh" if item.get("can_use", false) else "Vật phẩm trong túi đồ"
+		footer.text = "%s: Tùy chọn · Kéo vào ô dùng nhanh" % ["Chạm" if TWFTouch.is_active() else "Chuột trái"] if item.get("can_use", false) else "Vật phẩm trong túi đồ"
 	visible = true
 	await get_tree().process_frame
 	_place(at)
@@ -94,7 +95,7 @@ func _fill(box: VBoxContainer, rows: Array) -> void:
 	for row in rows:
 		var lb := Label.new()
 		lb.theme_type_variation = &"InkBodyBold"
-		lb.text = (("▲ " if row[1] else "▼ ") if row[1] != null else "") + str(row[0])
+		lb.text = (("↑ " if row[1] else "↓ ") if row[1] != null else "") + str(row[0])
 		lb.add_theme_color_override("font_color", INK if row[1] == null else (UP if row[1] else DOWN))
 		box.add_child(lb)
 

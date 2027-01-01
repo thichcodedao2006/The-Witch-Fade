@@ -25,6 +25,15 @@ static var _keycap_cache: Dictionary = {}
 static var _rmb_tex_cache: Texture2D = null
 
 ## Màn hướng dẫn đang chiếu (null = không có) — để hai chuỗi không chồng lên nhau.
+## Phần HUD của bản phím chuột → nút thay thế trên bản cảm ứng.
+const TOUCH_TARGETS := {
+	"Root/SkillBar/Orb": "TouchControls/Play/Attack",
+	"Root/SkillBar/KeyLMB": "TouchControls/Play/Attack",
+	"Root/SkillBar/Slot1": "TouchControls/Play/Skill1",
+	"Root/SkillBar/Slot2": "TouchControls/Play/Skill2",
+	"Root/SkillBar/Slot3": "TouchControls/Play/Skill3",
+	"Root/SkillBar/Slot4": "TouchControls/Play/Skill4",
+}
 static var active: TutorialOverlay = null
 
 @export var sequence: TutorialSequence
@@ -61,6 +70,8 @@ var _hint: Label
 var _counter: Label
 var _skip: SkipHoldPrompt
 
+## Các bước sẽ chiếu: bỏ những bước chỉ dành cho cảm ứng khi chơi bằng phím chuột.
+var _steps: Array[TutorialStep] = []
 var _index := -1
 var _spot_on := false
 var _move_tween: Tween
@@ -78,7 +89,9 @@ func _init() -> void:
 
 func _ready() -> void:
 	add_to_group(&"esc_menu_blocker")    # đang hiện hướng dẫn thì Esc không bật menu Cài đặt
-	if sequence == null or sequence.steps.is_empty():
+	if sequence:
+		_steps.assign(sequence.steps.filter(func(s: TutorialStep) -> bool: return not s.touch_only or TWFTouch.is_active()))
+	if _steps.is_empty():
 		push_warning("TutorialOverlay: chưa có sequence / steps")
 		_finish.call_deferred()
 		return
@@ -118,16 +131,16 @@ func _input(event: InputEvent) -> void:
 
 func _next() -> void:
 	_index += 1
-	if _index >= sequence.steps.size():
+	if _index >= _steps.size():
 		_finish()
 		return
-	var step: TutorialStep = sequence.steps[_index]
+	var step: TutorialStep = _steps[_index]
 	_step_time = Time.get_ticks_msec()
-	_counter.text = "%d / %d" % [_index + 1, sequence.steps.size()]
-	_hint.text = "Nhấp chuột / Space ▸ " + ("kết thúc" if _index == sequence.steps.size() - 1 else "tiếp tục")
+	_counter.text = "%d / %d" % [_index + 1, _steps.size()]
+	_hint.text = ("Chạm » " if TWFTouch.is_active() else "Nhấp chuột / Space » ") + ("kết thúc" if _index == _steps.size() - 1 else "tiếp tục")
 	var target: Variant = _target_rect(step)
 	if debug_log:
-		print("[Tutorial] %s bước %d/%d → khung sáng: %s" % [sequence.id, _index + 1, sequence.steps.size(),
+		print("[Tutorial] %s bước %d/%d → khung sáng: %s" % [sequence.id, _index + 1, _steps.size(),
 			str(target) if target is Rect2 else "KHÔNG CÓ"])
 	_show_text(step)
 	_move_spot(target)
@@ -167,7 +180,7 @@ func _show_text(step: TutorialStep) -> void:
 	_typing = true
 	_hint.modulate.a = 0.0
 	_text.visible_ratio = 0.0
-	await _set_rich_content(step.text)
+	await _set_rich_content(step.touch_text if TWFTouch.is_active() and step.touch_text != "" else step.text)
 	if not is_inside_tree() or _done:
 		return
 	_talk_timer.start()
@@ -183,7 +196,7 @@ func _finish_typing() -> void:
 	_typing = false
 	_hint.modulate.a = 1.0
 	_talk_timer.stop()
-	var step: TutorialStep = sequence.steps[_index]
+	var step: TutorialStep = _steps[_index]
 	_portrait.texture = step.portrait if step.portrait else sequence.portrait
 
 func _on_talk_tick() -> void:
@@ -250,7 +263,7 @@ func _target_rect(step: TutorialStep) -> Variant:
 	var out := Rect2()
 	var found := false
 	for path in step.targets:
-		var c := _resolve(hud, path)
+		var c := _resolve(hud, _touch_target(path))
 		if c == null:
 			if debug_log:
 				print("[Tutorial]   '%s' → KHÔNG THẤY NODE" % path)
@@ -270,6 +283,10 @@ func _target_rect(step: TutorialStep) -> Variant:
 	if not found:
 		return null
 	return out.grow(step.padding)
+
+## Chơi bằng cảm ứng: thanh kỹ năng được thay bằng các nút tròn, chiếu vào nút tương ứng.
+func _touch_target(path: String) -> String:
+	return TOUCH_TARGETS.get(path, path) if TWFTouch.is_active() else path
 
 ## Tìm node theo đường dẫn tính từ HUD. Cho phép có node chen giữa: Sổ phù thủy nhấc Left / Right /
 ## Detail của mỗi trang vào SubViewport uốn cong giấy (…/Skills/CurvedPages/PageWarpViewport/Offset/Right),
@@ -317,9 +334,12 @@ func _place_panel() -> void:
 	var pos := (s - ps) * 0.5                                  # giữa màn hình
 	if mode == TutorialSequence.PanelPlacement.AUTO:
 		pos.y = s.y * 0.62 - ps.y * 0.5
-	if _spot_on and mode != TutorialSequence.PanelPlacement.CENTER:
+	if _spot_on:
 		var hole := _current_hole()
-		if mode == TutorialSequence.PanelPlacement.OPPOSITE_SIDE:
+		if mode == TutorialSequence.PanelPlacement.CENTER:
+			if hole.intersects(Rect2(pos, ps)):      # màn hẹp: né sang bên cho khỏi che nút đang chỉ
+				pos.x = hole.position.x - panel_gap - ps.x if hole.get_center().x > s.x * 0.5 else hole.end.x + panel_gap
+		elif mode == TutorialSequence.PanelPlacement.OPPOSITE_SIDE:
 			pos = _pos_opposite(hole, ps, s)
 		else:
 			pos = _pos_auto(hole, ps, s)
@@ -331,7 +351,7 @@ func _place_panel() -> void:
 func _current_hole() -> Rect2:
 	var hole := Rect2(_spot.position, _spot.size)
 	if _move_tween and _move_tween.is_valid() and _move_tween.is_running():
-		var t: Variant = _target_rect(sequence.steps[_index])
+		var t: Variant = _target_rect(_steps[_index])
 		if t is Rect2:
 			hole = t
 	return hole
@@ -549,7 +569,8 @@ func _append_key_token(tag: String) -> void:
 			_text.append_text("[b][color=%s]Giữ [/color][/b]" % KEY_COLOR)
 			_text.add_image(LMB_TEX, 34, 34, Color.WHITE, INLINE_ALIGNMENT_CENTER)
 		"Kéo":
-			_text.add_image(LMB_TEX, 34, 34, Color.WHITE, INLINE_ALIGNMENT_CENTER)
+			if not TWFTouch.is_active():
+				_text.add_image(LMB_TEX, 34, 34, Color.WHITE, INLINE_ALIGNMENT_CENTER)
 			_text.append_text("[b][color=%s] Kéo[/color][/b]" % KEY_COLOR)
 		_:
 			if _is_keyboard_key(tag):

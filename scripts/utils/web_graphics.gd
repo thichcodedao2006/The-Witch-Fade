@@ -9,6 +9,9 @@ extends RefCounted
 const SUN_SHADOW_DISTANCE := 60.0
 ## Cạnh ảnh bóng (điểm ảnh). Bản PC dùng 4096.
 const SUN_SHADOW_SIZE := 2048
+## Điện thoại: 1024 → 512 làm khung hình ở chỗ nhiều cây nhanh hơn 22% trên Samsung A51 (tắt hẳn bóng cũng chỉ 27%), viền bóng
+## mềm hơn một chút. Bóng vẫn đủ hình nhà, cây, nhân vật; đừng hạ nữa.
+const SUN_SHADOW_SIZE_MOBILE := 512
 ## WorldEnvironment có trời động: set_sky() bật / tắt trời của nhóm này.
 const SKY_GROUP := &"web_sky"
 
@@ -27,8 +30,14 @@ static func apply(area: Node) -> void:
 		we.environment = env
 	for sun: DirectionalLight3D in area.find_children("*", "DirectionalLight3D", true, false):
 		sun.directional_shadow_max_distance = minf(sun.directional_shadow_max_distance, SUN_SHADOW_DISTANCE)
-	RenderingServer.directional_shadow_atlas_set_size(SUN_SHADOW_SIZE, true)
+		if MobileWeb.active():      # hang ong để mặc định 4 lớp: mọi khối bị vẽ thêm 4 lần. Mộc Quốc và rừng vốn đã 1 lớp.
+			sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+	RenderingServer.directional_shadow_atlas_set_size(shadow_size(), true)
 	RenderingServer.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW)
+
+
+static func shadow_size() -> int:
+	return SUN_SHADOW_SIZE_MOBILE if MobileWeb.active() else SUN_SHADOW_SIZE
 
 
 ## Camera chơi luôn nhìn xuống, không bao giờ thấy trời. Camera cutscene thì có (trận Mộc Hươu, nghi lễ…):

@@ -56,11 +56,7 @@ func _on_reach_max_distance() -> void:
 
 func _finish(effect_pos: Vector3) -> void:
 	_done = true
-	if hit_effect:
-		var fx: Node3D = hit_effect.instantiate()
-		Vfx.draw_on_top(fx)
-		get_parent().add_child(fx)
-		fx.global_position = effect_pos
+	OneShotEffect.hit(hit_effect, get_parent(), effect_pos)
 	despawn()
 
 ## Gán hình MH-<base> theo giai đoạn trước khi add vào thế giới.

@@ -1,19 +1,5 @@
 [
  {
-  "palette": "res://assets/characters/npc/NPC08_phu_thuong_2/spritesheets_idx/palette.png",
-  "rows": 1,
-  "layout": "res://assets/characters/npc/NPC08_phu_thuong_2/spritesheets_idx/layout.json",
-  "sheets": [
-   {
-    "src": "res://assets/characters/npc/NPC08_phu_thuong_2/spritesheets/phu_thuong_2_spritesheet.png",
-    "dst": "res://assets/characters/npc/NPC08_phu_thuong_2/spritesheets_idx/phu_thuong_2_spritesheet.png",
-    "cell": 128,
-    "row": 0,
-    "crop": "symmetric"
-   }
-  ]
- },
- {
   "palette": "res://assets/characters/npc_v1/NPC01_truong_lang/spritesheets_idx/palette.png",
   "rows": 1,
   "layout": "res://assets/characters/npc_v1/NPC01_truong_lang/spritesheets_idx/layout.json",
@@ -51,7 +37,8 @@
     "dst": "res://assets/characters/npc_v1/NPC03_linh_canh_gia/spritesheets_idx/linh_canh_gia_spritesheet.png",
     "cell": 160,
     "row": 0,
-    "crop": "symmetric"
+    "crop": "symmetric",
+    "split": 480
    }
   ]
  },
@@ -65,7 +52,8 @@
     "dst": "res://assets/characters/npc_v1/NPC04_linh_canh_tre/spritesheets_idx/linh_canh_tre_spritesheet.png",
     "cell": 160,
     "row": 0,
-    "crop": "symmetric"
+    "crop": "symmetric",
+    "split": 480
    }
   ]
  },

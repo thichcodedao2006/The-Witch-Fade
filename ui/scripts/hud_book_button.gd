@@ -28,6 +28,7 @@ func _ready() -> void:
 func refresh_key_label() -> void:
 	if not is_node_ready() or key_label == null:
 		return
+	key_badge.visible = not _dock_hidden and not TWFTouch.is_active()
 	var k := TWFSkillSlot.key_label(&"open_book")
 	key_label.text = k if k != "" else "Tab"
 
@@ -51,7 +52,7 @@ func _on_hover(on: bool) -> void:
 func set_docked_visible(v: bool) -> void:
 	_dock_hidden = not v
 	book_icon.visible = v
-	key_badge.visible = v
+	key_badge.visible = v and not TWFTouch.is_active()
 	_refresh_new_badge()
 	if v:
 		book_icon.scale = Vector2.ONE

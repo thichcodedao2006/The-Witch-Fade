@@ -35,6 +35,10 @@ func _ready() -> void:
 	add_child(PerfOverlay.new())                # F9: FPS, draw call, VRAM
 	_create_distance_sleep()
 	if _web:
+		MobileWeb.apply()
+		if MobileWeb.active():
+			MobileMaterials.watch(get_tree())
+			MobileAudio.watch(get_tree())
 		CutsceneDirector.camera_focus_changed.connect(func(on: bool) -> void: WebGraphics.set_sky(get_tree(), on))
 	EventBus.entity_died.connect(_on_entity_died)
 	_init_boot_area()
@@ -156,7 +160,7 @@ func change_area(area_path: String, spawn_id: String = "Default", options: Dicti
 		if packed == null:
 			push_error("GameManager.change_area: lỗi load nền '%s', load lại kiểu thường" % area_path)
 			packed = load(area_path)
-		await _wait_web_shaders(loading)
+		await _wait_web_shaders(area_path, loading)
 		_current_area = packed.instantiate()
 		_world.add_child(_current_area)
 		if _web:
@@ -181,7 +185,7 @@ func change_area(area_path: String, spawn_id: String = "Default", options: Dicti
 			loading.set_status("Đang chuẩn bị hình ảnh và hiệu ứng…")
 			loading.follow_prewarm(0.78, 1.0)
 		await ShaderPrewarm.warm_area(_current_area as Node3D,
-			_player.global_position if _player else Vector3.ZERO, _prewarm_budget())
+			_player.global_position if _player else Vector3.ZERO, _prewarm_budget(), not MobileWeb.active())
 		if loading:
 			await loading.finish()
 		await _finish_arrival(
@@ -192,7 +196,7 @@ func change_area(area_path: String, spawn_id: String = "Default", options: Dicti
 		if _web:
 			await _unload_current_area()
 		var packed := await _load_area(area_path, loading)
-		await _wait_web_shaders(loading)
+		await _wait_web_shaders(area_path, loading)
 		var err: Error = _enter_scene(packed, area_path)
 		if err != OK:
 			push_error("GameManager.change_area: lỗi đổi scene '%s' (%d)" % [area_path, err])
@@ -253,7 +257,7 @@ func change_area(area_path: String, spawn_id: String = "Default", options: Dicti
 			if loading:
 				loading.set_status("Đang chuẩn bị hình ảnh và hiệu ứng…")
 				loading.follow_prewarm(0.78, 1.0)
-			await ShaderPrewarm.warm_area(_current_area as Node3D, _player.global_position, _prewarm_budget())
+			await ShaderPrewarm.warm_area(_current_area as Node3D, _player.global_position, _prewarm_budget(), not MobileWeb.active())
 		if loading:
 			await loading.finish()                   # đầy thanh rồi mờ đi, bên dưới vẫn là màn đen
 
@@ -297,7 +301,7 @@ func start_game(area_path: String) -> void:
 		await _unload_current_area()
 	var packed := await _load_area(area_path, loading)
 	print("[start_game] nạp map xong: %d ms" % (Time.get_ticks_msec() - t0))
-	await _wait_web_shaders(loading)
+	await _wait_web_shaders(area_path, loading)
 	print("[start_game] chờ dịch shader xong: %d ms" % (Time.get_ticks_msec() - t0))
 	var err: Error = _enter_scene(packed, area_path)
 	if err != OK:
@@ -335,7 +339,7 @@ func start_game(area_path: String) -> void:
 	if _player != null:
 		loading.set_status("Đang chuẩn bị hình ảnh và hiệu ứng…")
 		loading.follow_prewarm(0.78, 1.0)
-		await ShaderPrewarm.warm_area(_current_area as Node3D, _player.global_position, _prewarm_budget())
+		await ShaderPrewarm.warm_area(_current_area as Node3D, _player.global_position, _prewarm_budget(), not MobileWeb.active())
 		print("[start_game] làm nóng shader xong: %d ms" % (Time.get_ticks_msec() - t0))
 		if is_instance_valid(_player) and _player.has_method("set_controls_enabled"):
 			_player.set_controls_enabled(true)   # bật TRƯỚC khi cutscene chạy để cutscene khóa lại được
@@ -363,8 +367,11 @@ func _load_area(path: String, loading: LoadingScreen) -> PackedScene:
 
 ## Web: lần đầu vào game, chờ trình duyệt dịch xong gói shader dịch trước rồi mới đưa map vào cây (WebShaderWait).
 ## Lúc này chỉ màn hình nạp được vẽ, nên Godot không xin shader nào của map chen ngang. Gói đã xong thì không chờ.
-func _wait_web_shaders(loading: LoadingScreen) -> void:
-	if not _web or WebShaderWait.js_progress() >= 1.0:
+func _wait_web_shaders(area_path: String, loading: LoadingScreen) -> void:
+	if not _web:
+		return
+	WebShaderWait.js_enter(area_path)
+	if WebShaderWait.js_progress() >= 1.0:
 		return
 	await WebShaderWait.wait(get_tree(), WebShaderWait.js_progress, func(p: float) -> void:
 		if loading:

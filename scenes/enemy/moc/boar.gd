@@ -32,6 +32,10 @@ extends LandEnemy
 ## Giữ một hướng lách ít nhất chừng này giây.
 @export var detour_hold := 0.4
 
+## Vừa dò thấy trống thì chừng này giây sau mới dò lại: heo đi 3,5 m/s, mỗi lần dò trước mặt 2 m (đường đi) và 0,5 m (tường).
+const PATH_RECHECK := 0.1
+const WALL_RECHECK := 0.066
+
 @onready var charge_hit_area: HitArea3D = get_node_or_null("Direction/ChargeHitArea3D") as HitArea3D
 
 var _calm_idle := ""
@@ -45,6 +49,8 @@ var _charge_velocity := Vector2.ZERO
 var _detour_side := 1.0
 var _detour_dir := Vector3.ZERO
 var _detour_left := 0.0
+var _path_left := 0.0
+var _wall_left := 0.0
 var _face_wait := 0.0
 
 func _ready() -> void:
@@ -72,9 +78,14 @@ func move_to_point(point: Vector3, arrive_distance := 0.3) -> bool:
 	if to.length() <= arrive_distance + 0.5:
 		_detour_left = 0.0
 		return super.move_to_point(point, arrive_distance)
-	_detour_left -= get_physics_process_delta_time()
-	if _detour_left <= 0.0 or not has_clear_path_to(global_position + _detour_dir):
-		_detour_left = detour_hold if _pick_detour(to.normalized(), point) else 0.0
+	var delta := get_physics_process_delta_time()
+	_detour_left -= delta
+	_path_left -= delta
+	_wall_left -= delta
+	if _path_left <= 0.0:
+		if _detour_left <= 0.0 or not has_clear_path_to(global_position + _detour_dir):
+			_detour_left = detour_hold if _pick_detour(to.normalized(), point) else 0.0
+		_path_left = PATH_RECHECK
 	if _detour_left > 0.0:
 		super.move_to_point(global_position + _detour_dir * 2.0)
 		return false
@@ -97,7 +108,12 @@ func _pick_detour(dir: Vector3, point: Vector3) -> bool:
 func is_touch_wall() -> bool:
 	if is_charging() or _move_dir == Vector3.ZERO:
 		return super.is_touch_wall()
-	return not has_clear_path_to(global_position + _move_dir * 0.5)
+	if _wall_left > 0.0:
+		return false
+	if not has_clear_path_to(global_position + _move_dir * 0.5):
+		return true                          # đang bị chặn thì dò mỗi nhịp, để tường mất là đi tiếp ngay
+	_wall_left = WALL_RECHECK
+	return false
 
 # =================== Quay mặt ===================
 

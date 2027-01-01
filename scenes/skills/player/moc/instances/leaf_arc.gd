@@ -70,11 +70,7 @@ func hit(hurt_area: Area3D) -> bool:
 
 ## Ghi đè Projectile3D: trúng chỉ hiện hiệu ứng, không tự hủy.
 func _on_hitted(area: Area3D) -> void:
-	if hit_effect:
-		var fx: Node3D = hit_effect.instantiate()
-		Vfx.draw_on_top(fx)
-		get_parent().add_child(fx)
-		fx.global_position = area.global_position + Vector3.UP * hit_effect_height
+	OneShotEffect.hit(hit_effect, get_parent(), area.global_position + Vector3.UP * hit_effect_height)
 
 func _arrive() -> void:
 	_done = true
